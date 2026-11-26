@@ -1,0 +1,41 @@
+.book-lesson { margin: .35rem 0; font-size: .9rem; }
+.lesson-prose { max-width: 45rem; margin: .8rem 0; font-size: .97rem; line-height: 1.8; }
+.lesson-prose h4 { margin: 0 0 .3rem; font-weight: 700; }
+.lesson-prose p { margin: .35rem 0; overflow-wrap: anywhere; }
+.lesson-prose code { white-space: pre-wrap; }
+.lesson-prose .display-math { max-width: 100%; overflow-x: auto; }
+.guide-topic:first-child { margin-top: 0; }
+.guide-topic > p, #textbooks > p { max-width: 43rem; color: var(--muted); font-size: .94rem; }
+.guide-items { border-block: 1px solid var(--line); }
+.guide-item + .guide-item { border-top: 1px solid var(--line); }
+.guide-item > summary { display: flex; gap: .64rem; align-items: center; min-height: 2.95rem; padding: .58rem .32rem; color: var(--ink); }
+.guide-item > summary::-webkit-details-marker { display: none; }
+.guide-item > summary::before { content: ""; border: solid var(--blue-dark); border-width: 0 1.5px 1.5px 0; width: .44rem; height: .44rem; transform: rotate(-45deg); flex: none; }
+.guide-item[open] > summary::before { transform: rotate(45deg); }
+.guide-item > summary:hover { background: var(--page); }
+.guide-item h3 { font-size: 1rem; }
+.guide-content { padding: 0 .35rem .95rem 1.38rem; font-size: .94rem; }
+.guide-content summary { display: list-item; min-height: 2.35rem; line-height: 1.55; padding-block: .48rem; font-size: .88rem; }
+.guide-content strong { margin-inline-end: .4rem; color: var(--muted); font-size: .84rem; }
+.catalog-description { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.catalog-sections .lesson-number { color: var(--muted); }
+.catalog-sections > li:target { background: var(--blue-soft); }
+@media (max-width: 38rem) {
+  .guide-content { padding-inline-start: .32rem; }
+  .guide-content summary, .catalog summary { min-height: 2.75rem; }
+  .catalog-children { margin-inline-start: .32rem; padding-inline-start: .45rem; }
+  .catalog-sections > li { column-gap: .4rem; }
+}
+
+.lesson-readings, .lesson-sources, .lesson-neighbors { margin-top: 1rem; }
+.crumbs { margin-bottom: .5rem; color: var(--muted); font-size: .88rem; }
+.lesson-prose { max-width: 100%; }
+.lesson-prose .display-math { display: block; }
+.lesson-prose p { overflow-x: auto; }
+.lesson-neighbors { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .65rem; }
+.outline details + details { margin-top: .35rem; }
+.outline > details > summary { font-weight: 700; }
+.outline details > summary { color: var(--ink); }
+.outline .contents { gap: .1rem; }
+.outline summary a { color: inherit; }
+.outline .outline-book-title { margin-bottom: .6rem; font-size: 1rem; }
