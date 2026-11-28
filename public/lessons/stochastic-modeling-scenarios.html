@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 情景分析、尾部风险与方案比较 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 情景分析、尾部风险与方案比较</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-3.html">3.1 决策论与期望损失<span>随机建模与仿真 · 先修</span></a><div class="graph-neighbor graph-pending">2.4 分位数、尾部概率与分位数损失<span>概率论 · 先修 · 待发布</span></div><a class="graph-neighbor" href="../lessons/stochastic-modeling-mc-error.html">1.3 模拟重复、标准误与共同随机数<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-3.html">4.1 不确定性传播与稳健决策<span>建模方法与验证 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="tail-risk-card">条件风险价值<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-pro-study.html">《随机建模与仿真》4.5 仿真实验设计 (simulation experiment design) 与方案比较 (policy comparison)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/stochastic-modeling.html">随机建模与仿真</a></h2>
+      <details><summary>第 1 章 · 随机输入与重复模拟</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-1.html"><span class="lesson-number">1.1</span><span>离散概率模型</span></a></li><li><a href="../lessons/mathematical-modeling-2-2.html"><span class="lesson-number">1.2</span><span>蒙特卡罗模拟与模拟误差</span></a></li><li><a href="../lessons/stochastic-modeling-mc-error.html"><span class="lesson-number">1.3</span><span>模拟重复、标准误与共同随机数</span></a></li></ol></details><details><summary>第 2 章 · 事件、队列与可靠性</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-4.html"><span class="lesson-number">2.1</span><span>随机过程与离散事件仿真</span></a></li><li><a href="../lessons/mathematical-modeling-2-5.html"><span class="lesson-number">2.2</span><span>状态转移、吸收状态与可靠性模型</span></a></li><li><a href="../lessons/stochastic-modeling-initialization.html"><span class="lesson-number">2.3</span><span>预热期与稳态输出分析</span></a></li></ol></details><details open><summary>第 3 章 · 随机环境下选方案</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-3.html"><span class="lesson-number">3.1</span><span>决策论与期望损失</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>情景分析、尾部风险与方案比较</span></a></li></ol></details><details><summary>第 4 章 · 高精度仿真与输出分析</summary><ol class="contents"><li><a href="../lessons/stochastic-modeling-variance-reduction.html"><span class="lesson-number">4.1</span><span>控制变量与分层抽样</span></a></li><li><a href="../lessons/stochastic-modeling-importance.html"><span class="lesson-number">4.2</span><span>重要性采样、似然比与罕见事件</span></a></li><li><a href="../lessons/stochastic-modeling-batch-means.html"><span class="lesson-number">4.3</span><span>批均值、初值偏差与自相关</span></a></li><li><a href="../lessons/stochastic-modeling-calibration.html"><span class="lesson-number">4.4</span><span>输入模型不确定性与仿真输出误差</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study.html"><span class="lesson-number">4.5</span><span>仿真实验设计与方案比较</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study-mastery.html"><span class="lesson-number">4.6</span><span>罕见事件的加权抽样</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#scenario-model">用同一套情景描述每个方案面对的需求</a></li><li><a href="#tail">计算最坏一部分情景的平均损失</a></li><li><a href="#example">例题 · 在长期成本和极端损失之间选方案</a></li><li><a href="#exercise">核对分位线上要取多少概率</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.2</span> 随机环境下选方案</p>
+        <h1>情景分析、尾部风险与方案比较</h1>
+        <p class="translation" lang="en">(scenario analysis, tail risk, and policy comparison)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-2-3.html">《随机建模与仿真》3.1 决策论 (decision theory) 与期望损失 (expected loss)</a></li><li>《概率论》2.4 分位数 (quantile)、尾部概率 (tail probability) 与分位数损失 (quantile loss) <small class="catalog-status">待发布</small></li><li><a href="../lessons/stochastic-modeling-mc-error.html">《随机建模与仿真》1.3 模拟重复 (simulation replication)、标准误 (standard error) 与共同随机数 (common random numbers)</a></li></ul></section><p>某个设备方案平日省钱，赶上大型活动时却可能积累严重延迟。比较方案时，可以先算长期平均损失，再问最糟的一小部分工况会损失多少。</p>
+<section class="topic" id="scenario-model"><h2>用同一套情景描述每个方案面对的需求</h2><p>情景分析 (scenario analysis) 根据问题划分工况，并记录每种工况的概率及各方案在其中的损失。要把多个情景合成长期平均，概率应覆盖全部情景且总和为 1。对概率缺乏依据的极端工况，可单独报告压力测试 (stress test) 的结果，并说明结论在不同概率假设下怎样变化。</p>
+<p>记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 为情景编号，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 为情景数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>j</mi></msub></mrow></math></span> 为第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 个情景的概率，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x02113;</mi><mi>j</mi></msub></mrow></math></span> 为某方案在该情景的损失。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span> 表示随机情景下的损失，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="double-struck">E</mi></mrow></math></span> 表示期望。该方案的期望损失为</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>L</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></munderover><msub><mi>p</mi><mi>j</mi></msub><msub><mi>&#x02113;</mi><mi>j</mi></msub></mrow></math>
+</div>
+</section><section class="topic" id="tail"><h2>计算最坏一部分情景的平均损失</h2><div class="formal definition">
+<h3><span class="statement-label">定义 3.2.1</span> <button type="button" class="term" data-card="tail-risk-card">条件风险价值 (conditional value at risk, CVaR)</button></h3>
+<p>取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math></span> 为置信水平，例如 0.95，则最坏的概率质量占 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B1;</mi></mrow></math></span>，即 5%。从损失最大处向下取足这段质量。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>j</mi></msub></mrow></math></span> 表示从第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 个情景取到的那部分概率，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><msub><mi>r</mi><mi>j</mi></msub><mo>&#x02264;</mo><msub><mi>p</mi><mi>j</mi></msub></mrow></math></span>，且所有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>j</mi></msub></mrow></math></span> 加起来等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B1;</mi></mrow></math></span>。在这部分里求损失的加权平均。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>CVaR</mo><mrow><mi>&#x003B1;</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></msubsup><msub><mi>r</mi><mi>j</mi></msub><msub><mi>&#x02113;</mi><mi>j</mi></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B1;</mi></mrow></mfrac></mrow></math>
+</div>
+</div>
+<p>如果某个离散损失跨过了分位线，只取使尾部概率凑足的那部分。把该情景的概率全算进去会改变所比较的尾部大小。实际使用时可预先规定平均损失与尾部风险的优先级，例如先满足尾部上限，再比较期望损失。 <a href="https://sites.math.washington.edu/~rtr/papers/rtr187-CVaR2.pdf">Rockafellar 与 Uryasev，一般损失分布的条件风险价值</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>在长期成本和极端损失之间选方案</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>正常、拥堵和极端工况概率分别为 90%、8% 和 2%。甲的损失依次为 10、30、120，乙为 13、28、45，均使用同一损失单位。规定最坏 5% 的平均损失不超过 40。</dd></div>
+  <div><dt>问题</dt><dd>求两个方案的期望损失和最坏 5% 的平均损失，给出选择。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>甲的期望为 <strong>13.80</strong>，乙为 <strong>14.84</strong>。两种方案的最大损失都出现在极端工况，各取完整的 2%，再取拥堵工况的 3%。甲的尾部加权损失总和是 0.02 乘 120 加 0.03 乘 30，再除以 0.05 得 <strong>66</strong>。乙同理为 <strong>34.8</strong>。</p>
+<p>只有乙满足尾部上限，因此按给定准则选乙。若目标只看期望，甲的平均损失较低。这个区别来自题目对高损失情景的要求。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>核对分位线上要取多少概率</h2><section class="practice">
+<h3>练习 · 改看损失最高的 1%</h3>
+<p>保持例题数据，改为比较最坏 1% 的平均损失。两项尾部风险各是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>极端工况本身占 2%，从这一类各取 1% 已经足够。甲、乙的最坏 1% 的平均损失分别为 120 和 45。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 情景分析、尾部风险与方案比较</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-3.html">3.1 决策论与期望损失<span>随机建模与仿真 · 先修</span></a><div class="graph-neighbor graph-pending">2.4 分位数、尾部概率与分位数损失<span>概率论 · 先修 · 待发布</span></div><a class="graph-neighbor" href="../lessons/stochastic-modeling-mc-error.html">1.3 模拟重复、标准误与共同随机数<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-3.html">4.1 不确定性传播与稳健决策<span>建模方法与验证 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="tail-risk-card">条件风险价值<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-pro-study.html">《随机建模与仿真》4.5 仿真实验设计 (simulation experiment design) 与方案比较 (policy comparison)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么报告只写平均损失，可能让人忽略一个方案在大型活动时的表现？你会同时报告哪两种信息？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>极端工况概率较低，平均值会把较大的极端损失稀释。可以一起报告期望损失和事先规定尾部大小的平均损失，并说明尾部概率从什么证据获得。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="tail-risk-card" aria-label="条件风险价值 (conditional value at risk, CVaR)"><div class="term-inner"><h2>条件风险价值 (conditional value at risk, CVaR)</h2><p>最坏的一段概率质量内的平均损失。离散情景在分位线处可以只取一部分概率，使比较的尾部大小保持一致。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 有效不等式、分支定界与最优性差距 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 有效不等式、分支定界与最优性差距</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-modeling-strong-formulations.html">4.1 混合整数规划、线性松弛与紧形式<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-duality.html">3.3 拉格朗日对偶、强对偶与互补松弛<span>最优化 · 先修</span></a><div class="graph-neighbor graph-pending">4.3 整数规划与松弛<span>高级算法 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="bound-card">有效不等式<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-modeling-decomposition.html">《离散与优化建模》4.3 Benders 分解 (Benders decomposition)、主问题 (master problem) 与子问题 (subproblem)</a></li><li><a href="../lessons/discrete-modeling-stress.html">《离散与优化建模》4.4 实例族 (instance family)、可行性诊断 (feasibility diagnosis) 与求解性能 (solver performance)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
+      <details><summary>第 1 章 · 把离散选择变成约束</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details><summary>第 2 章 · 在网络上建模</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模与网络优化</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 互动决策与多目标权衡</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details open><summary>第 4 章 · 大规模离散优化的建模与证书</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#cuts">找一条整数方案必须满足的限制</a></li><li><a href="#branching">用上下界判断还有多少没证实</a></li><li><a href="#example">例题 · 为整数任务数补一个可核查的下界</a></li><li><a href="#exercise">把分支产生的下界合并</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 大规模离散优化的建模与证书</p>
+        <h1>有效不等式、分支定界与最优性差距</h1>
+        <p class="translation" lang="en">(valid inequalities, branch and bound, and optimality gaps)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/discrete-modeling-strong-formulations.html">《离散与优化建模》4.1 混合整数规划 (mixed-integer programming, MIP)、线性松弛 (linear relaxation) 与紧形式 (tight formulation)</a></li><li><a href="../lessons/optimization-duality.html">《最优化》3.3 拉格朗日对偶 (Lagrange duality)、强对偶 (strong duality) 与互补松弛 (complementary slackness)</a></li></ul></section><p>线性松弛可能建议做 2.5 份整数订单。可以推导一条所有整数方案都满足的限制，也可以把情况分成若干互不遗漏的分支。两种办法都能让可证明的下界更接近当前找到的方案。</p>
+<section class="topic" id="cuts"><h2>找一条整数方案必须满足的限制</h2><div class="formal definition">
+<h3><span class="statement-label">定义 4.2.1</span> <button type="button" class="term" data-card="bound-card">有效不等式 (valid inequality)</button></h3>
+<p>一条不等式若对原问题的所有可行解成立，就是有效的。如果它还排除了当前的松弛解，就可作为切割平面 (cutting plane) 使用。</p>
+</div>
+<p>例如，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 是非负整数，约束为每种任务提供 2 单位容量，合计至少 5 单位。松弛可让总任务数为 2.5。整数总数必须向上取到至少 3，故可以直接加上 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo>&#x02265;</mo><mn>3</mn></mrow></math></span>。</p>
+</section><section class="topic" id="branching"><h2>用上下界判断还有多少没证实</h2><p>分支定界 (branch and bound) 把可行整数方案分到不同子问题。若松弛解的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 是 2.5，两个分支可以规定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 至多为 2、或至少为 3。每个分支的松弛给出该部分的下界。若一个分支不可行，或它的下界已经不低于当前可行方案，就可以结束这部分搜索。</p>
+<p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span> 是已找到的最小整数可行成本，它是原最优值的上界。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span> 是考虑所有仍可能改进的分支后得到的全局下界。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x02212;</mo><mi>L</mi></mrow></math></span> 表示绝对最优性差距 (absolute optimality gap)。它给出当前方案可能比最优值多出的最大费用。</p>
+<p>如果已知原整数问题的每个可行方案的成本都是整数，就可把 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span> 提高到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x02308;</mi><mi>L</mi><mi>&#x02309;</mi></mrow></math></span>，即不小于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span> 的最小整数。收紧后的下界达到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span> 时，已有方案就是最优方案。<a href="https://docs.gurobi.com/projects/optimizer/en/current/reference/attributes/model.html#objbound">Gurobi，目标值取整与下界</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>为整数任务数补一个可核查的下界</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>两种任务数量 x、y 都为非负整数，总容量至少 5，每项都贡献 2 单位。成本每个 x 为 2 分，每个 y 为 3 分。</dd></div>
+  <div><dt>问题</dt><dd>算原松弛下界，再用整数性给出更强的下界和一个最优方案。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>原松弛取 x 为 2.5、y 为 0，成本 5。整数时至少要 3 项，每项至少 2 分，所以成本至少 <strong>6</strong>。取 x 为 3、y 为 0 正好达到 6 且满足容量，得到一个最优整数方案。这里切割使上下界相遇。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>把分支产生的下界合并</h2><section class="practice">
+<h3>练习 · 先对 x 小于等于 2 或大于等于 3 分支</h3>
+<p>使用上题。不加整数切割，两个分支的松弛下界各是多少？已知可行成本为 6，先用原始松弛下界计算差距，再判断能否利用成本的整数性证明最优。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>左分支有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo>&#x02265;</mo><mn>2.5</mn></mrow></math></span> 且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x02264;</mo><mn>2</mn></mrow></math></span>，所以成本 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>x</mi><mo>&#x0002B;</mo><mn>3</mn><mi>y</mi><mo>&#x0003D;</mo><mn>3</mn><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>x</mi><mo>&#x02265;</mo><mn>5.5</mn></mrow></math></span>。松弛解取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003D;</mo><mn>0.5</mn></mrow></math></span> 可达到 5.5。右分支有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x02265;</mo><mn>3</mn></mrow></math></span>，取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 达到该分支的松弛下界 <strong>6</strong>。</p>
+<p>两部分覆盖全部整数可行方案，原始全局下界取较小的 <strong>5.5</strong>。它和可行成本 6 相差 <strong>0.5 分</strong>。由于整数方案的成本 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>x</mi><mo>&#x0002B;</mo><mn>3</mn><mi>y</mi></mrow></math></span> 必为整数，最优值至少为 <strong>6</strong>。已有方案达到 6，因此它最优，收紧后的上下界差为 <strong>0 分</strong>。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 有效不等式、分支定界与最优性差距</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-modeling-strong-formulations.html">4.1 混合整数规划、线性松弛与紧形式<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-duality.html">3.3 拉格朗日对偶、强对偶与互补松弛<span>最优化 · 先修</span></a><div class="graph-neighbor graph-pending">4.3 整数规划与松弛<span>高级算法 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="bound-card">有效不等式<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-modeling-decomposition.html">《离散与优化建模》4.3 Benders 分解 (Benders decomposition)、主问题 (master problem) 与子问题 (subproblem)</a></li><li><a href="../lessons/discrete-modeling-stress.html">《离散与优化建模》4.4 实例族 (instance family)、可行性诊断 (feasibility diagnosis) 与求解性能 (solver performance)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>已有成本为 6 的可行方案，两个分支合起来给出下界 5.5。为什么已经可以证明该方案最优？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>任一可行方案的成本至少为 5.5，而且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 和成本系数都是整数，所以成本最少为 6。已有方案的成本正好是 6，上下界相遇，最优性已证实。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="bound-card" aria-label="有效不等式 (valid inequality)"><div class="term-inner"><h2>有效不等式 (valid inequality)</h2><p>有效不等式对所有原问题的可行解成立。若它排除了当前的松弛解，就能用作切割，在保留整数可行解的同时收紧松弛。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

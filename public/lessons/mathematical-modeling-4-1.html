@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 常微分方程模型 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 常微分方程模型</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-2.html">2.1 离散时间模型<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-5.html">1.3 量纲分析与无量纲化<span>建模方法与验证 · 先修</span></a><div class="graph-neighbor graph-pending">1.1 常微分方程与初值问题<span>微分方程与动力系统 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="ode-card">常微分方程模型<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-balance.html">《连续系统建模》1.2 守恒方程 (conservation equation) 与源汇项 (source and sink terms)</a></li><li><a href="../lessons/mathematical-modeling-4-2.html">《连续系统建模》2.1 耦合方程组 (coupled system of equations) 与参数估计 (parameter estimation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
+      <details open><summary>第 1 章 · 从守恒关系写模型</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="../lessons/mathematical-modeling-4-3.html"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 仿真怎样检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details><summary>第 4 章 · 从守恒方程到离散模型</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="../lessons/continuous-modeling-manufactured.html"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details><summary>第 5 章 · 带观测的逆问题与预测检验</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-inverse.html"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#rates">用变化率规定状态怎样演变</a></li><li><a href="#solution">用初始温度选择一条曲线</a></li><li><a href="#example">例题 · 算十分钟后的温度</a></li><li><a href="#exercise">用半衰减时间解释系数</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 从守恒关系写模型</p>
+        <h1>常微分方程模型</h1>
+        <p class="translation" lang="en">(ordinary differential equation models)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-1-2.html">《建模方法与验证》2.1 离散时间模型 (discrete-time model)</a></li><li><a href="../lessons/mathematical-modeling-1-5.html">《建模方法与验证》1.3 量纲分析 (dimensional analysis) 与无量纲化 (nondimensionalization)</a></li><li>《微分方程与动力系统》1.1 常微分方程 (ordinary differential equation, ODE) 与初值问题 (initial value problem) <small class="catalog-status">待发布</small></li></ul></section><p>热水刚放下时降温很快，后来越来越慢。与其规定每分钟都减同一个数，可以规定「当前温度与室温差得越多，降温越快」。这样写下的是温度在每一时刻的变化率。</p>
+<section class="topic" id="rates"><h2>用变化率规定状态怎样演变</h2><div class="formal definition">
+<h3><span class="statement-label">定义 1.1.1</span> <button type="button" class="term" data-card="ode-card">常微分方程 (ordinary differential equation, ODE)</button></h3>
+<p>当未知量是一个自变量的函数，用它的导数与现有状态、外部输入建立等式，就得到常微分方程模型。给定初始时刻的状态后，可用方程求此后可能的演变。</p>
+</div>
+<p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 表示分钟数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示水温，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mi>a</mi></msub></mrow></math></span> 表示固定室温。下标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 标记环境。令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 为冷却系数，单位为每分钟。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>T</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是温度对时间的变化率，单位为摄氏度/分钟。在牛顿冷却模型 (Newton's law of cooling) 中，</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>T</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>k</mi><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>T</mi><mi>a</mi></msub><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></math>
+</div>
+<p>水温高于室温时括号为正，所以变化率为负。差值缩小时，变化率的绝对值也缩小。</p>
+</section><section class="topic" id="solution"><h2>用初始温度选择一条曲线</h2><p>记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mn>0</mn></msub></mrow></math></span> 为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 的温度。指数函数中的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>k</mi><mi>t</mi></mrow></math></span> 是没有单位的数。满足初始条件的解是</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>T</mi><mi>a</mi></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>T</mi><mn>0</mn></msub><mo>&#x02212;</mo><msub><mi>T</mi><mi>a</mi></msub><mo stretchy="false">&#x00029;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>k</mi><mi>t</mi></mrow></msup></mrow></math>
+</div>
+<p>验证时先把 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 代回，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mn>0</mn></msub></mrow></math></span>。再求导，常数室温不变，指数项乘上 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>k</mi></mrow></math></span>，刚好等于右边所需的负系数乘温差。这个模型假设水内部温度近似均匀，环境温度和系数在考察期间可视为常数。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>算十分钟后的温度</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>室温 20 摄氏度，液体开始时 80 摄氏度，冷却系数为每分钟 0.1。</dd></div>
+  <div><dt>问题</dt><dd>求十分钟后的水温。判断是否已经低于 50 摄氏度。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>初始温差为 60 摄氏度。十分钟后指数里的数是 −1，温差变为 60 除以 e，约 22.07。加回 20，水温约 <strong>42.07 摄氏度</strong>，已经低于 50 摄氏度。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>用半衰减时间解释系数</h2><section class="practice">
+<h3>练习 · 温差减半需要多久</h3>
+<p>沿用同一参数，算水温第一次降到 50 摄氏度的时间。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>此时温差从 60 变成 30。指数因子等于二分之一，因此时间为自然对数 2 除以 0.1，约 6.93 分钟。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 常微分方程模型</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-2.html">2.1 离散时间模型<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-5.html">1.3 量纲分析与无量纲化<span>建模方法与验证 · 先修</span></a><div class="graph-neighbor graph-pending">1.1 常微分方程与初值问题<span>微分方程与动力系统 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="ode-card">常微分方程模型<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-balance.html">《连续系统建模》1.2 守恒方程 (conservation equation) 与源汇项 (source and sink terms)</a></li><li><a href="../lessons/mathematical-modeling-4-2.html">《连续系统建模》2.1 耦合方程组 (coupled system of equations) 与参数估计 (parameter estimation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么同一个冷却方程能描述从 80 摄氏度出发和从 60 摄氏度出发的两条曲线？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>方程规定当下温差对应的变化率。出发点由各自的初始温度选择，因而后面的温差和曲线会不同。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="ode-card" aria-label="常微分方程模型 (ODE model)"><div class="term-inner"><h2>常微分方程模型 (ODE model)</h2><p>选一个状态，用模型描述它在每一时刻的变化率，再用初始条件挑出从观测起点出发的曲线。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

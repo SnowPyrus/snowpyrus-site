@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 结构可辨识性、实际可辨识性与试验设计 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 结构可辨识性、实际可辨识性与试验设计</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-3.html">2.2 模型拟合与残差<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-4.html">2.3 实验设计与经验模型<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/continuous-modeling-identifiability.html">2.3 灵敏度矩阵与参数可识别性<span>连续系统建模 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="identifiability-card">可辨识性<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/modeling-discrepancy.html">《建模方法与验证》5.2 模型偏差 (model discrepancy)、观测误差 (observation error) 与校准混淆 (calibration confounding)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematical-modeling.html">建模方法与验证</a></h2>
+      <details><summary>第 1 章 · 从现实问题到模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-1.html"><span class="lesson-number">1.1</span><span>问题抽象与建模假设</span></a></li><li><a href="../lessons/modeling-objectives-criteria.html"><span class="lesson-number">1.2</span><span>评价标准与适用范围</span></a></li><li><a href="../lessons/mathematical-modeling-1-5.html"><span class="lesson-number">1.3</span><span>量纲分析与无量纲化</span></a></li></ol></details><details><summary>第 2 章 · 从基线到经验模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-2.html"><span class="lesson-number">2.1</span><span>离散时间模型</span></a></li><li><a href="../lessons/mathematical-modeling-1-3.html"><span class="lesson-number">2.2</span><span>模型拟合与残差</span></a></li><li><a href="../lessons/mathematical-modeling-1-4.html"><span class="lesson-number">2.3</span><span>实验设计与经验模型</span></a></li><li><a href="../lessons/modeling-baseline-outliers.html"><span class="lesson-number">2.4</span><span>基线模型与异常观测</span></a></li></ol></details><details><summary>第 3 章 · 怎样验证和比较</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-1.html"><span class="lesson-number">3.1</span><span>模型验证与灵敏度分析</span></a></li><li><a href="../lessons/mathematical-modeling-5-2.html"><span class="lesson-number">3.2</span><span>模型比较与建模报告</span></a></li><li><a href="../lessons/modeling-evidence-report.html"><span class="lesson-number">3.3</span><span>证据链与结果复核</span></a></li></ol></details><details><summary>第 4 章 · 从不确定性到综合项目</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-3.html"><span class="lesson-number">4.1</span><span>不确定性传播与稳健决策</span></a></li><li><a href="../lessons/mathematical-modeling-5-4.html"><span class="lesson-number">4.2</span><span>综合项目第一阶段与资源配置</span></a></li></ol></details><details open><summary>第 5 章 · 校准、验证与模型外推</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>结构可辨识性、实际可辨识性与试验设计</span></a></li><li><a href="../lessons/modeling-discrepancy.html"><span class="lesson-number">5.2</span><span>模型偏差、观测误差与校准混淆</span></a></li><li><a href="../lessons/modeling-independent-validation.html"><span class="lesson-number">5.3</span><span>外部验证、验证域与外推</span></a></li><li><a href="../lessons/modeling-decision-sensitivity.html"><span class="lesson-number">5.4</span><span>情景敏感性、决策阈值与稳健性边界</span></a></li><li><a href="../lessons/modeling-validation-dossier-mastery.html"><span class="lesson-number">5.5</span><span>服务成本与方案翻转</span></a></li><li><a href="../lessons/modeling-validation-dossier.html"><span class="lesson-number">5.6</span><span>验证论证与独立复核</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#identifiability">分开问能否区分和能否估准</a></li><li><a href="#error-bound">页数间隔怎样影响估计误差</a></li><li><a href="#example">例题 · 测 20 和 21 页，还是测 10 和 30 页</a></li><li><a href="#exercise">新观测应该提供一种不同的信息</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 校准、验证与模型外推</p>
+        <h1>结构可辨识性、实际可辨识性与试验设计</h1>
+        <p class="translation" lang="en">(structural identifiability, practical identifiability, and experimental design)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-1-3.html">《建模方法与验证》2.2 模型拟合 (model fitting) 与残差 (residual)</a></li><li><a href="../lessons/mathematical-modeling-1-4.html">《建模方法与验证》2.3 实验设计 (experimental design) 与经验模型 (empirical model)</a></li></ul></section><p>要用打印耗时估计准备时间与每页用时，先问现有观测能否区分这两个量。即使理想情况下能算出唯一一组参数，页数设置得很接近时，几秒测量误差也可能让估出的速度差很多。</p>
+<section class="topic" id="identifiability"><h2>分开问能否区分和能否估准</h2><div class="formal definition">
+<h3><span class="statement-label">定义 5.1.1</span> <button type="button" class="term" data-card="identifiability-card">结构与实际可辨识性 (structural and practical identifiability)</button></h3>
+<p>结构可辨识性 (structural identifiability) 问的是，在给定模型和观测方式下，两组不同参数能否产生完全相同的理想观测。如果理想观测能唯一确定这组参数，参数在该设置下就是结构可辨识的。</p>
+<p>实际可辨识性 (practical identifiability) 还考虑观测数量和测量误差。即使参数能够唯一确定，现有数据也可能允许很宽的参数范围。<a href="https://lup.lub.lu.se/search/publication/8867202">Bellman 与 Åström，1970</a> · <a href="https://academic.oup.com/bioinformatics/article/25/15/1923/213246">Raue 等，2009</a></p>
+</div>
+<p>以准备时间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 和每页用时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 为例，两者分别以秒和秒/页计。若每次都打印 20 页，理想观测只有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0002B;</mo><mn>20</mn><mi>a</mi></mrow></math></span> 这一项。给每页用时增加一点，再把准备时间扣去相应的 20 页增量，总用时保持不变。要区分两项参数，可以再观测另一种页数，或直接记录准备阶段的起止时刻。</p>
+</section><section class="topic" id="error-bound"><h2>页数间隔怎样影响估计误差</h2><p>做两种页数的任务。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>n</mi><mn>1</mn></msub></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>n</mi><mn>2</mn></msub></mrow></math></span> 表示两种页数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>n</mi><mn>2</mn></msub></mrow></math></span> 大于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>n</mi><mn>1</mn></msub></mrow></math></span>，下标区分这两种设置。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mi>i</mi></msub></mrow></math></span> 表示第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 种设置的理想用时，服从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>s</mi><mo>&#x0002B;</mo><mi>a</mi><msub><mi>n</mi><mi>i</mi></msub></mrow></math></span>。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>t</mi><mo stretchy="false">&#x0007E;</mo></mover><mi>i</mi></msub></mrow></math></span> 表示计时器读到的用时，上方的波浪线区别理想值和实测值。令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover><mi>t</mi><mo stretchy="false">&#x0007E;</mo></mover><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>t</mi><mi>i</mi></msub></mrow></math></span> 为计时误差。</p>
+<p>用实测时间之差除以页数之差，得到每页用时的估计 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mi>a</mi><mo>&#x0005E;</mo></mover></mrow></math></span>。帽子表示它由观测算出。</p>
+<div class="formal proposition">
+<h3><span class="statement-label">命题 5.1.2</span> 计时误差对每页用时的影响上界</h3>
+<p>设两次计时误差的绝对值都不超过 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></span> 秒，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></span> 表示允许的最大计时误差。在题设直线模型下，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mi>a</mi><mo>&#x0005E;</mo></mover></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 的差等于两项计时误差之差除以页数之差。因此</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x0007C;</mo><mover accent="true"><mi>a</mi><mo>&#x0005E;</mo></mover><mo>&#x02212;</mo><mi>a</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mfrac><mrow><mn>2</mn><mi>&#x003B5;</mi></mrow><mrow><msub><mi>n</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>n</mi><mn>1</mn></msub></mrow></mfrac></mrow></math>
+</div>
+<p><strong>证明。</strong> 两项理想用时相减后，准备时间抵消，所得时间差等于每页用时乘以页数之差。实测时间差在此基础上增加了 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>e</mi><mn>1</mn></msub></mrow></math></span>。除以页数之差后，估计的变化只剩下这一误差项。两个误差的方向相反时，差的绝对值最多能到两倍的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></span>。</p>
+</div>
+<p>这个上界可以用来比较试验设计 (experimental design)。拉开两种页数能减小这个上界，前提是同一台机器在所选范围内仍符合固定准备时间和恒定速度的模型。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>测 20 和 21 页，还是测 10 和 30 页</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>机器在 10 到 30 页之间符合前述模型。每次计时最多偏离理想用时 1 秒。估出的每页用时最多只能误差 0.2 秒/页。</dd></div>
+  <div><dt>问题</dt><dd>比较 20 与 21 页、10 与 30 页两种设计。哪个设计能够保证达到给定的误差要求？</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两种设计都有不同页数，所以理想用时能区分参数。实际计时有误差时，20 与 21 页的间隔只有 1 页，每页用时的误差上界是 <strong>2 秒/页</strong>。10 与 30 页相差 20 页，上界是 <strong>0.1 秒/页</strong>。</p>
+<p>在题设的模型和测量误差范围下，<strong>10 与 30 页的设计</strong>能保证达到要求。若机器在某个页数后会暂停，还需重新检查直线模型是否适用。可以增加中间页数做验证，或在同一有效工况内另选两个有足够间距的设置。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>新观测应该提供一种不同的信息</h2><section class="practice">
+<h3>练习 · 两个阶段都与页数成正比</h3>
+<p>每页耗时分成每页送纸时间与每页成像时间。你只能测整批任务的总用时。只增加更多页数设置，能否分别确定两项每页时间？怎样改变测量？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>总用时随页数增加的幅度只由两项每页时间之和决定。即使有许多页数，也只测到了这个和。可以记录送纸与成像的阶段时刻，或设计一次单独测量其中一个过程的试验。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 结构可辨识性、实际可辨识性与试验设计</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-3.html">2.2 模型拟合与残差<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-4.html">2.3 实验设计与经验模型<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/continuous-modeling-identifiability.html">2.3 灵敏度矩阵与参数可识别性<span>连续系统建模 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="identifiability-card">可辨识性<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/modeling-discrepancy.html">《建模方法与验证》5.2 模型偏差 (model discrepancy)、观测误差 (observation error) 与校准混淆 (calibration confounding)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>同页数多测几次、把页数间隔拉开、改为单独记录准备阶段，这三种做法各能解决什么问题？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<ul>
+<li>同一设置下重复测量，可以更好地估计这类任务的平均用时与波动。</li>
+<li>拉开有效范围内的页数间隔，能减少计时误差对斜率估计的影响。</li>
+<li>单独记录准备阶段，为准备时间提供一项独立信息，有助于从总用时中分开两类参数。</li>
+</ul>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="identifiability-card" aria-label="可辨识性 (identifiability)"><div class="term-inner"><h2>可辨识性 (identifiability)</h2><p>先检查理想观测能否区分参数，再检查测量精度能把参数范围缩到多窄。同一种输出在不同设置下也能区分参数，例如用两个不同页数的总用时分开估计准备时间和每页用时。若所有可用设置都只反映同一个无法拆分的参数组合，就需要增加能区分参数的工况、观测量或其他独立信息。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

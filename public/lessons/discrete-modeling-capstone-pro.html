@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.5 方案报告与可复核求解证书 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.5 方案报告与可复核求解证书</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-modeling-decomposition.html">4.3 Benders 分解、主问题与子问题<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/discrete-modeling-stress.html">4.4 实例族、可行性诊断与求解性能<span>离散与优化建模 · 先修</span></a><button type="button" class="graph-neighbor" data-card="certificate-card">求解证书<span>概念卡</span></button></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
+      <details><summary>第 1 章 · 把离散选择变成约束</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details><summary>第 2 章 · 在网络上建模</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模与网络优化</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 互动决策与多目标权衡</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details open><summary>第 4 章 · 大规模离散优化的建模与证书</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#certificate">用一个方案和一个下界证实最优</a></li><li><a href="#independent">让复核可以从原始输入重算</a></li><li><a href="#example">例题 · 手写一份只需几步就能复核的证书</a></li><li><a href="#exercise">用更弱的下界写出可保证的结果</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.5</span> 大规模离散优化的建模与证书</p>
+        <h1>方案报告与可复核求解证书</h1>
+        <p class="translation" lang="en">(solution reports and independently checkable solver certificates)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/discrete-modeling-decomposition.html">《离散与优化建模》4.3 Benders 分解 (Benders decomposition)、主问题 (master problem) 与子问题 (subproblem)</a></li><li><a href="../lessons/discrete-modeling-stress.html">《离散与优化建模》4.4 实例族 (instance family)、可行性诊断 (feasibility diagnosis) 与求解性能 (solver performance)</a></li></ul></section><p>报告说「最低成本为 6」，复核者可以拆开检查两件事。一件是记录里的计划真能做，且重新计费得到 6。另一件是所有允许的计划都花至少 6 分。</p>
+<section class="topic" id="certificate"><h2>用一个方案和一个下界证实最优</h2><div class="formal definition">
+<h3><span class="statement-label">定义 4.5.1</span> <button type="button" class="term" data-card="certificate-card">最优性证书 (optimality certificate)</button></h3>
+<p>一组可以独立检查的信息，用来说明声称的最优解确实可行，且没有别的可行解更优。最小化问题中，一份可行解给上界，可核查的全局下界与它相等时就证实最优。</p>
+</div>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>复核环节</th>
+<th>报告中保留的信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原问题</td>
+<td>输入版本、变量含义和单位、整数要求、全部限制</td>
+</tr>
+<tr>
+<td>可行解</td>
+<td>各项决策值、逐条约束的检查结果、重算的目标值</td>
+</tr>
+<tr>
+<td>下界</td>
+<td>有效不等式、对偶解或能覆盖所有分支的下界证明</td>
+</tr>
+<tr>
+<td>停止时的结论</td>
+<td>求解状态、上下界、差距与使用的容差</td>
+</tr>
+</tbody>
+</table></div>
+<p>部署前把实际舍入和原单位代回模型复查。若上下界仍有差距，可以明确报告当前能保证的范围。成本恰等与在给定容差内接近也要分别说明。</p>
+</section><section class="topic" id="independent"><h2>让复核可以从原始输入重算</h2><p>将方案与所用实例绑定。同一组变量数值放在不同需求或容量下，可能具有不同的可行性。先检查每条限制，再核对每个成本项，最后检查下界证明所用的每个前提。证书中若用到了整数约束，复核时也要核对变量是否确实声明为整数。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>手写一份只需几步就能复核的证书</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>要用两类整数任务达到至少 5 单位容量，每项贡献 2 单位。两类各项成本依次为 2 分和 3 分。</dd></div>
+  <div><dt>问题</dt><dd>为第一类取 3 项、第二类取 0 项的计划给出可行性和最优性证书。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>计划用的数量都为非负整数，容量 6 达到要求，费用为 6。任意可行计划至少有 3 项任务，每项至少花 2 分，所以全局下界也是 6。两项核对后，可确认 <strong>6 为最优值</strong>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>用更弱的下界写出可保证的结果</h2><section class="practice">
+<h3>练习 · 报告时只有 5.5 分的全局下界</h3>
+<p>若另一个更大实例的可行成本为 6 分，下界为 5.5 分，能写下什么结论？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>最优成本在 5.5 到 6 分之间，当前方案至多比最优多花 0.5 分。报告保留这两个数与时限，供后续恢复求解。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.5 方案报告与可复核求解证书</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-modeling-decomposition.html">4.3 Benders 分解、主问题与子问题<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/discrete-modeling-stress.html">4.4 实例族、可行性诊断与求解性能<span>离散与优化建模 · 先修</span></a><button type="button" class="graph-neighbor" data-card="certificate-card">求解证书<span>概念卡</span></button></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>两次运行的求解日志都说到达最优，为什么还要保留实例数据和可复核下界？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>要确认两次计算的是哪个原问题、求解器按什么容差停止。独立核对可行性与下界，才能说明报告里的费用和结论对得上。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="certificate-card" aria-label="求解证书 (solver certificate)"><div class="term-inner"><h2>求解证书 (solver certificate)</h2><p>交出可行解和可复核下界，并写清实例与容差。两界相遇时可确认最优，仍有差距时可报告界限。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.1 控制变量与分层抽样 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 控制变量与分层抽样</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/stochastic-modeling-mc-error.html">1.3 模拟重复、标准误与共同随机数<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><button type="button" class="graph-neighbor" data-card="variance-reduction-card">控制变量<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-importance.html">《随机建模与仿真》4.2 重要性采样 (importance sampling)、似然比 (likelihood ratio) 与罕见事件 (rare event)</a></li><li>《计算机图形学与可视化》7.2 多重重要性采样 (multiple importance sampling, MIS) 与方差比较 (variance comparison) <small class="catalog-status">待发布</small></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/stochastic-modeling.html">随机建模与仿真</a></h2>
+      <details><summary>第 1 章 · 随机输入与重复模拟</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-1.html"><span class="lesson-number">1.1</span><span>离散概率模型</span></a></li><li><a href="../lessons/mathematical-modeling-2-2.html"><span class="lesson-number">1.2</span><span>蒙特卡罗模拟与模拟误差</span></a></li><li><a href="../lessons/stochastic-modeling-mc-error.html"><span class="lesson-number">1.3</span><span>模拟重复、标准误与共同随机数</span></a></li></ol></details><details><summary>第 2 章 · 事件、队列与可靠性</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-4.html"><span class="lesson-number">2.1</span><span>随机过程与离散事件仿真</span></a></li><li><a href="../lessons/mathematical-modeling-2-5.html"><span class="lesson-number">2.2</span><span>状态转移、吸收状态与可靠性模型</span></a></li><li><a href="../lessons/stochastic-modeling-initialization.html"><span class="lesson-number">2.3</span><span>预热期与稳态输出分析</span></a></li></ol></details><details><summary>第 3 章 · 随机环境下选方案</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-3.html"><span class="lesson-number">3.1</span><span>决策论与期望损失</span></a></li><li><a href="../lessons/stochastic-modeling-scenarios.html"><span class="lesson-number">3.2</span><span>情景分析、尾部风险与方案比较</span></a></li></ol></details><details open><summary>第 4 章 · 高精度仿真与输出分析</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>控制变量与分层抽样</span></a></li><li><a href="../lessons/stochastic-modeling-importance.html"><span class="lesson-number">4.2</span><span>重要性采样、似然比与罕见事件</span></a></li><li><a href="../lessons/stochastic-modeling-batch-means.html"><span class="lesson-number">4.3</span><span>批均值、初值偏差与自相关</span></a></li><li><a href="../lessons/stochastic-modeling-calibration.html"><span class="lesson-number">4.4</span><span>输入模型不确定性与仿真输出误差</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study.html"><span class="lesson-number">4.5</span><span>仿真实验设计与方案比较</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study-mastery.html"><span class="lesson-number">4.6</span><span>罕见事件的加权抽样</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#control-variate">用已知平均值抵消共同波动</a></li><li><a href="#stratification">分到各层模拟，再按总体比例合成</a></li><li><a href="#example">例题 · 给较少见的拥堵工况多分一些样本</a></li><li><a href="#exercise">检查辅助修正的方向</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.1</span> 高精度仿真与输出分析</p>
+        <h1>控制变量与分层抽样</h1>
+        <p class="translation" lang="en">(control variates and stratified sampling)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/stochastic-modeling-mc-error.html">《随机建模与仿真》1.3 模拟重复 (simulation replication)、标准误 (standard error) 与共同随机数 (common random numbers)</a></li><li><a href="../lessons/mathematics-5-4.html">《概率论》3.1 联合分布 (joint distribution)、条件期望 (conditional expectation) 与协方差 (covariance)</a></li></ul></section><p>忙碌的时段只占一成，却最容易让每日等待的估计来回波动。可以在忙和闲两类工况里各选样本，再按真实比例合起来。若同时知道某项辅助量的平均值，也可以把它在抽样时多出来的波动扣掉。</p>
+<section class="topic" id="control-variate"><h2>用已知平均值抵消共同波动</h2><p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 为模拟得到的目标量，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 为同次模拟中记录的辅助量。已知 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 的理论均值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mi>X</mi></msub></mrow></math></span>，下标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 表明均值属于辅助量。令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 为提前设定的调整系数。调整后的输出记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi></mrow></math></span>，它仍估计 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 的期望。</p>
+<div class="formal definition">
+<h3><span class="statement-label">定义 4.1.1</span> <button type="button" class="term" data-card="variance-reduction-card">控制变量 (control variate)</button></h3>
+<p>将同次抽样中辅助量偏离其已知均值的部分，从目标量里按固定权重扣除。辅助偏差的期望为零，所以调整不改变目标均值。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Z</mi><mo>&#x0003D;</mo><mi>Y</mi><mo>&#x02212;</mo><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x02212;</mo><msub><mi>&#x003BC;</mi><mi>X</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math>
+</div>
+</div>
+<p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x0002C;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示协方差，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Var</mo></mrow></math></span> 表示方差。当辅助量方差大于零时，展开调整量的方差，是关于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 的二次式。取最小方差的系数，记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>b</mi><mo>&#x022C6;</mo></msup></mrow></math></span>，星号表示最优系数。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>Z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msup><mi>b</mi><mn>2</mn></msup><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mn>2</mn><mi>b</mi><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x0002C;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><msup><mi>b</mi><mo>&#x022C6;</mo></msup><mo>&#x0003D;</mo><mfrac><mrow><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x0002C;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math>
+</div>
+<p>系数可以用独立的试运行估算，在正式样本中保持固定。相关很弱时，方差收益也可能很小。</p>
+</section><section class="topic" id="stratification"><h2>分到各层模拟，再按总体比例合成</h2><p>在分层抽样 (stratified sampling) 中，每次正式抽样先指定是哪一层，再按该层自己的条件分布生成样本。设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span> 为层数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 为层编号，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>h</mi></msub></mrow></math></span> 为总体属于该层的概率，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>n</mi><mi>h</mi></msub></mrow></math></span> 为该层抽样数。该层样本均值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>Y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>h</mi></msub></mrow></math></span>，单次输出的条件方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>&#x003C3;</mi><mi>h</mi><mn>2</mn></msubsup></mrow></math></span>。假设样本在层内和层之间都独立。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mi>&#x003BC;</mi><mo>&#x0005E;</mo></mover></mrow></math></span> 表示合成的总体均值估计，帽子表示估计值。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover accent="true"><mi>&#x003BC;</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>h</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>H</mi></mrow></munderover><msub><mi>w</mi><mi>h</mi></msub><msub><mover><mi>Y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>h</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>&#x003BC;</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>h</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>H</mi></mrow></munderover><mfrac><mrow><msubsup><mi>w</mi><mi>h</mi><mn>2</mn></msubsup><msubsup><mi>&#x003C3;</mi><mi>h</mi><mn>2</mn></msubsup></mrow><mrow><msub><mi>n</mi><mi>h</mi></msub></mrow></mfrac></mrow></math>
+</div>
+<p>第一式来自按层取条件期望，第二式使用了层之间的独立性。各层单次成本相同且总次数固定时，把次数大致按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>h</mi></msub><msub><mi>&#x003C3;</mi><mi>h</mi></msub></mrow></math></span> 的比例分配可以缩小方差，这叫 Neyman 分配 (Neyman allocation)。实际要为每个有权重的层留足样本，并用试运行估计条件标准差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C3;</mi><mi>h</mi></msub></mrow></math></span>。 <a href="https://artowen.su.domains/mc/Ch-var-basic.pdf">Owen，控制变量与分层抽样</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>给较少见的拥堵工况多分一些样本</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>正常和拥堵工况概率为 0.9 和 0.1。根据试运行，等待指标在两层的标准差分别约为 2 和 6 分钟。正式计算共可抽 240 次，单次成本相同。</dd></div>
+  <div><dt>问题</dt><dd>比较按工况概率分配与按 Neyman 比例分配时的估计方差。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>按概率分配得到 216 和 24 次。两层方差贡献分别为 0.9² 乘 4 除以 216，和 0.1² 乘 36 除以 24，合计约 <strong>0.030 平方分钟</strong>。</p>
+<p>按概率乘标准差分配，两层权重为 1.8 和 0.6，得到 180 和 60 次。方差贡献变成 0.018 和 0.006，合计 <strong>0.024 平方分钟</strong>。拥堵层得到更多计算次数，但汇总均值时仍用 0.1 加权。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>检查辅助修正的方向</h2><section class="practice">
+<h3>练习 · 目标与辅助量一起升高</h3>
+<p>设目标等于辅助量的两倍加上一项独立扰动。辅助量和扰动的方差都为 1，辅助均值已知。怎样取控制系数？可把单次方差从多少降到多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>系数取 2。原方差为 4 加 1 等于 5。扣掉辅助量偏离其均值的两倍，剩余波动来自独立扰动，方差变为 1。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 控制变量与分层抽样</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/stochastic-modeling-mc-error.html">1.3 模拟重复、标准误与共同随机数<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><button type="button" class="graph-neighbor" data-card="variance-reduction-card">控制变量<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-importance.html">《随机建模与仿真》4.2 重要性采样 (importance sampling)、似然比 (likelihood ratio) 与罕见事件 (rare event)</a></li><li>《计算机图形学与可视化》7.2 多重重要性采样 (multiple importance sampling, MIS) 与方差比较 (variance comparison) <small class="catalog-status">待发布</small></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么可以让拥堵工况在样本里出现得比现实更多，同时还估计同一个总体平均？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>层内分别估计各工况的条件平均，最后按现实工况概率汇总。抽样次数决定每层估得多准，现实概率决定每层对总体平均的贡献。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="variance-reduction-card" aria-label="控制变量 (control variate)"><div class="term-inner"><h2>控制变量 (control variate)</h2><p>在每次模拟中记录一个与目标共同波动的辅助量。把辅助量偏离已知均值的部分按固定系数从目标输出中扣除。因为辅助偏差的均值为零，调整保留了估计目标。系数选得合适可以减小方差。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

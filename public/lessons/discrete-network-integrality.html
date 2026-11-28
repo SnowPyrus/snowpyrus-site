@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 网络矩阵的全幺模性与整数流 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 网络矩阵的全幺模性与整数流</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-modeling-flow.html">2.2 费用流与守恒约束<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-linear-programming.html">1.2 线性规划与极点<span>最优化 · 先修</span></a><div class="graph-neighbor graph-pending">2.3 行列式、可逆性与体积缩放<span>线性代数 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="integrality-card">全幺模性与整数流<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-modeling-strong-formulations.html">《离散与优化建模》4.1 混合整数规划 (mixed-integer programming, MIP)、线性松弛 (linear relaxation) 与紧形式 (tight formulation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
+      <details><summary>第 1 章 · 把离散选择变成约束</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details open><summary>第 2 章 · 在网络上建模</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模与网络优化</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 互动决策与多目标权衡</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details><summary>第 4 章 · 大规模离散优化的建模与证书</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#determinants">一条弧在守恒式里只出现两次</a></li><li><a href="#integer-vertices">整数供应和容量怎样传到顶点</a></li><li><a href="#example">例题 · 给两条运输路线找出可行区间的顶点</a></li><li><a href="#exercise">检查加入限制后是否还整箱</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.3</span> 在网络上建模</p>
+        <h1>网络矩阵的全幺模性与整数流</h1>
+        <p class="translation" lang="en">(total unimodularity and integral network flows)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/discrete-modeling-flow.html">《离散与优化建模》2.2 费用流 (min-cost flow) 与守恒约束 (flow conservation)</a></li><li><a href="../lessons/optimization-linear-programming.html">《最优化》1.2 线性规划 (linear programming, LP) 与极点 (extreme point)</a></li><li>《线性代数》2.3 行列式 (determinant)、可逆性 (invertibility) 与体积缩放 (volume scaling) <small class="catalog-status">待发布</small></li></ul></section><p>运输计划要用整箱计数。设费用流模型只含节点守恒和各弧的流量上下界，且节点的净供需和弧的上下界都是整数。若可行集非空且有界，求解允许小数的线性规划时，也能在最优顶点找到整箱方案。这个性质来自网络方程里的矩阵结构。</p>
+<section class="topic" id="determinants"><h2>一条弧在守恒式里只出现两次</h2><p>把节点的守恒式排成矩阵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span>。每一列对应一条弧，在出发节点行是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span>，到达节点行是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>，其余为零。这叫节点—弧关联矩阵 (node–arc incidence matrix)。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 表示全部流量列向量，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 表示各节点的净供应量，则守恒可写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>b</mi></mrow></math></span>。</p>
+<div class="formal definition">
+<h3><span class="statement-label">定义 2.3.1</span> <button type="button" class="term" data-card="integrality-card">全幺模性 (total unimodularity)</button></h3>
+<p>若矩阵任意方形子矩阵的行列式 (determinant) 都是 0、1 或 −1，称该矩阵全幺模。</p>
+</div>
+<div class="formal proposition">
+<h3><span class="statement-label">命题 2.3.2</span> 有向图的关联矩阵全幺模</h3>
+<p>取任意方形子矩阵。一列若没有非零元，行列式为零。若只有一个非零元，该元为正负 1，可以按这一列展开，归结到更小的方阵。若每列都有两个非零元，它们必定一正一负，各行加起来为零，行列式也为零。从一阶子矩阵开始即得结论。</p>
+</div>
+</section><section class="topic" id="integer-vertices"><h2>整数供应和容量怎样传到顶点</h2><p>假设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 与每条弧的上下界都是整数。在线性规划的顶点 (vertex) 处，先把固定在容量上下界的变量代入等式。它们是整数。余下没有贴住上下界的那些弧，对应的列必须线性无关，否则可以沿零空间方向向前后各挪一点，该点就不是顶点。于是可选同样多的独立方程解出剩余变量。这个方阵的行列式是正负 1，整数右端项经克拉默法则 (Cramer's rule) 得到整数解。</p>
+<p>有界且可行时，至少有一个最优顶点，所以有整数最优解。若再加入不同形式的额外约束，要重新检查矩阵和整数性。<a href="https://ocw.mit.edu/courses/15-083j-integer-programming-and-combinatorial-optimization-fall-2009/resources/mit15_083jf09_lec05/">MIT 15.083J 关于全幺模性的讲义</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>给两条运输路线找出可行区间的顶点</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>S 到 T 要运 3 箱。经中转 A 的两段各最多运 2 箱，每段每箱 1 分。直达可运 3 箱，每箱 5 分。中转无存货。</dd></div>
+  <div><dt>问题</dt><dd>允许非整数流量时，经 A 可取哪些数？最优顶点是什么？</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>若经 A 的流量是 x，两段都等于 x，直达是 3 减 x。可行范围为 0 到 2。两个端点给出整数流量。经 A 每箱花 2 分，比直达少 3 分，故最优顶点取 <strong>x=2</strong>，直达 <strong>1 箱</strong>，总费用 <strong>9 分</strong>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>检查加入限制后是否还整箱</h2><section class="practice">
+<h3>练习 · 给两段的流量和另设上限</h3>
+<p>若再加一条限制，经 A 的两段流量之和至多为 3，允许非整数时最优经 A 流量是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>两段流量都等于 x，新约束相当于 2x 至多为 3。线性规划会取 x 等于 1.5。原来只靠网络守恒和整数弧容量得到的整数性，不能直接覆盖这个额外上限。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 网络矩阵的全幺模性与整数流</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-modeling-flow.html">2.2 费用流与守恒约束<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-linear-programming.html">1.2 线性规划与极点<span>最优化 · 先修</span></a><div class="graph-neighbor graph-pending">2.3 行列式、可逆性与体积缩放<span>线性代数 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="integrality-card">全幺模性与整数流<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-modeling-strong-formulations.html">《离散与优化建模》4.1 混合整数规划 (mixed-integer programming, MIP)、线性松弛 (linear relaxation) 与紧形式 (tight formulation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么整数性结论要说「存在整数最优顶点」？如果两端都是最优，取两端中间会怎样？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>整数性论证对应顶点。线性目标若在两端相同，中间的组合也最优，组合中可以出现小数。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="integrality-card" aria-label="全幺模性与整数流 (total unimodularity and integral flow)"><div class="term-inner"><h2>全幺模性与整数流 (total unimodularity and integral flow)</h2><p>有向关联矩阵的每个非零方形子行列式是正负 1。配上整数供应和弧界，顶点流量为整数。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

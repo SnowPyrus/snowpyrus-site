@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1 联合分布、条件期望与协方差 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 联合分布、条件期望与协方差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-2.html">2.1 随机变量、期望与方差<span>概率论 · 先修</span></a><div class="graph-neighbor graph-pending">4.1 测度概率与条件期望<span>随机过程 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="joint-card">联合分布<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li>《概率论》3.2 全期望公式 (law of total expectation) 与全方差公式 (law of total variance) <small class="catalog-status">待发布</small></li><li>《概率论》3.3 联合密度 (joint density) 与独立随机变量之和 (sum of independent random variables) <small class="catalog-status">待发布</small></li><li><a href="../lessons/mathematics-5-5.html">《概率论》4.2 大数定律 (law of large numbers, LLN) 与中心极限定理 (central limit theorem, CLT)</a></li><li>《概率论》5.1 特征函数 (characteristic function) 与矩母函数 (moment-generating function) <small class="catalog-status">待发布</small></li><li>《数理统计》2.2 似然 (likelihood)、最大似然估计 (maximum likelihood estimation, MLE) 与贝叶斯估计 (Bayesian estimation) <small class="catalog-status">待发布</small></li><li>《数理统计》4.2 多元分布 (multivariate distribution)、协方差矩阵 (covariance matrix) 与收缩估计 (shrinkage estimation) <small class="catalog-status">待发布</small></li><li>《数理统计》5.1 伪随机数发生器 (pseudorandom number generator, PRNG) 与随机性检验 (randomness test) <small class="catalog-status">待发布</small></li><li>《最优化》4.2 随机优化 (stochastic optimization) 与收敛诊断 (convergence diagnostics) <small class="catalog-status">待发布</small></li><li>《随机过程》1.1 随机过程 (stochastic process)、马尔可夫链 (Markov chain) 与平稳分布 (stationary distribution) <small class="catalog-status">待发布</small></li><li>《随机过程》3.1 宽平稳 (weak stationarity)、自协方差 (autocovariance) 与单位根 (unit root) <small class="catalog-status">待发布</small></li><li>《随机过程》4.1 测度概率 (measure-theoretic probability) 与条件期望 (conditional expectation) <small class="catalog-status">待发布</small></li><li>《信息论》1.1 熵 (entropy)、互信息 (mutual information) 与相对熵 (relative entropy, KL divergence) <small class="catalog-status">待发布</small></li><li>《信息论》3.1 数据处理不等式 (data processing inequality) 与马尔可夫结构 (Markov structure) <small class="catalog-status">待发布</small></li><li><a href="../lessons/stochastic-modeling-variance-reduction.html">《随机建模与仿真》4.1 控制变量 (control variate) 与分层抽样 (stratified sampling)</a></li><li>《高级算法》3.2 概率尾界 (tail bound) 与成功概率放大 (probability amplification) <small class="catalog-status">待发布</small></li><li>《人工智能基础》4.1 贝叶斯网络 (Bayesian network) 与条件独立 (conditional independence) <small class="catalog-status">待发布</small></li><li>《数据科学》3.2 关联 (association)、分组比较 (group comparison) 与辛普森悖论 (Simpson&#x27;s paradox) <small class="catalog-status">待发布</small></li><li>《统计学习》1.4 线性判别分析 (linear discriminant analysis, LDA) <small class="catalog-status">待发布</small></li><li>《统计学习》5.2 主成分分析 (principal component analysis, PCA) <small class="catalog-status">待发布</small></li><li>《统计学习》6.1 无向图模型 (undirected graphical model) 与条件独立 (conditional independence) <small class="catalog-status">待发布</small></li><li>《统计学习》7.5 条件异方差 (conditional heteroskedasticity) 与 GARCH <small class="catalog-status">待发布</small></li><li>《深度学习》7.1 自回归生成 (autoregressive generation) 与解码策略 (decoding strategy) <small class="catalog-status">待发布</small></li><li>《可信机器学习》3.6 共形预测 (conformal prediction) 与边际覆盖率 (marginal coverage) <small class="catalog-status">待发布</small></li><li>《可信机器学习》4.1 分布偏移 (distribution shift) 与目标环境 (target environment) <small class="catalog-status">待发布</small></li><li>《可信机器学习》5.2 特征归因 (feature attribution) 与部分依赖 (partial dependence) <small class="catalog-status">待发布</small></li><li>《可信机器学习》7.2 差分隐私 (differential privacy, DP) 与隐私预算 (privacy budget) <small class="catalog-status">待发布</small></li><li>《物理人工智能》3.2 状态估计 (state estimation) 与部分可观测性 (partial observability) <small class="catalog-status">待发布</small></li><li>《金融学基础》5.3 随机折现因子 (stochastic discount factor)、Euler 方程 (Euler equation) 与风险溢价 (risk premium) <small class="catalog-status">待发布</small></li><li>《投资学与资产定价》1.2 投资组合 (portfolio)、协方差 (covariance) 与分散化 (diversification) <small class="catalog-status">待发布</small></li><li>《金融风险管理》5.5 概率质量点与共同极端损失 (atoms and joint extreme losses) <small class="catalog-status">待发布</small></li><li>《量化研究》3.6 实现波动率 (realized volatility) 与条件波动率 (conditional volatility) <small class="catalog-status">待发布</small></li><li>《量化研究》3.7 组合收益 (portfolio return)、协方差 (covariance) 与分散化 (diversification) <small class="catalog-status">待发布</small></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/probability-theory.html">概率论</a></h2>
+      <details><summary>第 1 章 · 随机试验与条件概率</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">1.1</span><span class="outline-title">样本空间、事件与概率公理 <small class="outline-status">待发布</small></span></li><li><a href="../lessons/mathematics-5-1.html"><span class="lesson-number">1.2</span><span>条件概率与贝叶斯公式</span></a></li><li class="outline-row"><span class="lesson-number">1.3</span><span class="outline-title">独立性与全概率公式 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 2 章 · 随机变量、分布与尾部</summary><ol class="contents"><li><a href="../lessons/mathematics-5-2.html"><span class="lesson-number">2.1</span><span>随机变量、期望与方差</span></a></li><li><a href="../lessons/mathematics-5-3.html"><span class="lesson-number">2.2</span><span>常见分布与概率密度</span></a></li><li class="outline-row"><span class="lesson-number">2.3</span><span class="outline-title">累积分布函数与分布变换 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">2.4</span><span class="outline-title">分位数、尾部概率与分位数损失 <small class="outline-status">待发布</small></span></li></ol></details><details open><summary>第 3 章 · 联合结构与条件化</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">3.1</span><span>联合分布、条件期望与协方差</span></a></li><li class="outline-row"><span class="lesson-number">3.2</span><span class="outline-title">全期望公式与全方差公式 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">3.3</span><span class="outline-title">联合密度与独立随机变量之和 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 4 章 · 大样本规律</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">4.1</span><span class="outline-title">马尔可夫不等式与切比雪夫不等式 <small class="outline-status">待发布</small></span></li><li><a href="../lessons/mathematics-5-5.html"><span class="lesson-number">4.2</span><span>大数定律与中心极限定理</span></a></li><li class="outline-row"><span class="lesson-number">4.3</span><span class="outline-title">依概率收敛、依分布收敛与标准化 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 5 章 · 从极限定理到概率保证</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">5.1</span><span class="outline-title">特征函数与矩母函数 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.2</span><span class="outline-title">Borel–Cantelli 引理与几乎必然收敛 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.3</span><span class="outline-title">Lévy 连续性定理与中心极限定理证明 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.4</span><span class="outline-title">Chernoff 界、次高斯与 Hoeffding 不等式 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.5</span><span class="outline-title">尾概率保证与重尾反例 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.6</span><span class="outline-title">重复试验的尾概率与依赖 <small class="outline-status">待发布</small></span></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#joint">用一张表保存两个量的组合</a></li><li><a href="#covariance">允许两个波动一起变</a></li><li><a href="#example">例题 · 用同一张表计算两项延迟</a></li><li><a href="#exercise">检查零协方差能说明多少</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.1</span> 联合结构与条件化</p>
+        <h1>联合分布、条件期望与协方差</h1>
+        <p class="translation" lang="en">(joint distributions, conditional expectation, and covariance)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-5-2.html">《概率论》2.1 随机变量 (random variable)、期望 (expectation) 与方差 (variance)</a></li></ul></section><p>一次任务会不会延迟开机，会不会在打印中停顿，两件事可能一起出现。若分别估出两个比例就独立抽样，可能把两个风险同时出现的次数算错。联合分布保留了这种同一任务里的搭配。</p>
+<section class="topic" id="joint"><h2>用一张表保存两个量的组合</h2><div class="formal definition">
+<h3><span class="statement-label">定义 3.1.1</span> <button type="button" class="term" data-card="joint-card">联合分布 (joint distribution)</button></h3>
+<p>联合分布描述两个随机变量的取值组合落在各个区域内的概率。对于两个离散随机变量，可以用一张表列出每对取值的概率。对表的一行或一列求和，就得到相应变量取那个值的边缘概率 (marginal probability)。</p>
+</div>
+<p>例如，在单位正方形里均匀取一点，落在任意一个指定点的概率都是 0，落在左下角边长为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 的小正方形内的概率却是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span>。这时要按区域计算概率。下面用离散的联合概率表计算。<a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class07-prep-a.pdf">MIT 18.05，联合分布</a></p>
+<p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 表示是否延迟开机，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 表示是否中途停顿，遇到该情况记 1，否则记 0。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 的行总概率大于零，用该行各格除以行总概率，再用所得概率对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 加权平均。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="double-struck">E</mi></mrow></math></span> 表示求期望，竖线右侧给出条件。这个平均记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>Y</mi><mo>&#x02223;</mo><mi>X</mi><mo>&#x0003D;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span>，叫条件期望 (conditional expectation)。</p>
+</section><section class="topic" id="covariance"><h2>允许两个波动一起变</h2><p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mi>X</mi></msub></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mi>Y</mi></msub></mrow></math></span> 分别表示 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 的期望，下标指明是哪一个变量。协方差 (covariance) 衡量两种偏离的乘积平均有多大，记作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0002C;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0002C;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x02212;</mo><msub><mi>&#x003BC;</mi><mi>X</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x02212;</mo><msub><mi>&#x003BC;</mi><mi>Y</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math>
+</div>
+<p>若两者常同时高于或低于各自的均值，乘积容易为正。展开括号可得协方差等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>X</mi><mi>Y</mi><mo stretchy="false">]</mo><mo>&#x02212;</mo><msub><mi>&#x003BC;</mi><mi>X</mi></msub><msub><mi>&#x003BC;</mi><mi>Y</mi></msub></mrow></math></span>。独立时联合概率可拆成边缘概率的乘积，所以两种写法都给出零。</p>
+<div class="formal proposition">
+<h3><span class="statement-label">命题 3.1.2</span> 两项相加的方差</h3>
+<p>设方差均有限，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Var</mo></mrow></math></span> 表示方差。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0002B;</mo><mi>Y</mi></mrow></math></span> 的方差还要考虑两个量一起变动的贡献。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0002B;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>2</mn><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0002C;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo></mrow></math>
+</div>
+<p><strong>证明。</strong> 将 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0002B;</mo><mi>Y</mi></mrow></math></span> 减去它的均值后，得到两项各自的中心化偏差。将这个和展开平方再求期望，两个平方项给出各自的方差，交叉项给出两倍的协方差。</p>
+</div>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>用同一张表计算两项延迟</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>下面是两类延迟的联合概率。开机延迟和中途停顿分别用 0 与 1 表示有没有发生。</dd></div>
+  <div><dt>问题</dt><dd>求开机延迟时中途停顿的概率，并计算二者的协方差。</dd></div>
+</dl>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>开机延迟</th>
+<th style="text-align:right">无中途停顿</th>
+<th style="text-align:right">有中途停顿</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无</td>
+<td style="text-align:right">0.6</td>
+<td style="text-align:right">0.1</td>
+</tr>
+<tr>
+<td>有</td>
+<td style="text-align:right">0.1</td>
+<td style="text-align:right">0.2</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>开机延迟的行总概率是 0.3，已知有开机延迟时，中途停顿的概率是 0.2 除以 0.3，即 <strong>三分之二</strong>。两项各自为 1 的概率都为 0.3，而两项都为 1 的概率为 0.2。协方差为 0.2 减去 0.3 的平方，即 <strong>0.11</strong>。若计算两类延迟的总发生数，它的方差为 0.21 加 0.21 加 0.22，即 0.64。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>检查零协方差能说明多少</h2><section class="practice">
+<h3>练习 · 用一个变量的平方做新变量</h3>
+<p>令一个量等概率取 −1、0、1，另一个量等于它的平方。两者协方差是多少？知道第一个量后还能确定第二个吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>第一个量的均值为零，两个量的乘积依次是 −1、0、1，平均也为零，故协方差为零。第二个量由第一个确定，它们在这里仍然相依。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 联合分布、条件期望与协方差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-2.html">2.1 随机变量、期望与方差<span>概率论 · 先修</span></a><div class="graph-neighbor graph-pending">4.1 测度概率与条件期望<span>随机过程 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="joint-card">联合分布<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li>《概率论》3.2 全期望公式 (law of total expectation) 与全方差公式 (law of total variance) <small class="catalog-status">待发布</small></li><li>《概率论》3.3 联合密度 (joint density) 与独立随机变量之和 (sum of independent random variables) <small class="catalog-status">待发布</small></li><li><a href="../lessons/mathematics-5-5.html">《概率论》4.2 大数定律 (law of large numbers, LLN) 与中心极限定理 (central limit theorem, CLT)</a></li><li>《概率论》5.1 特征函数 (characteristic function) 与矩母函数 (moment-generating function) <small class="catalog-status">待发布</small></li><li>《数理统计》2.2 似然 (likelihood)、最大似然估计 (maximum likelihood estimation, MLE) 与贝叶斯估计 (Bayesian estimation) <small class="catalog-status">待发布</small></li><li>《数理统计》4.2 多元分布 (multivariate distribution)、协方差矩阵 (covariance matrix) 与收缩估计 (shrinkage estimation) <small class="catalog-status">待发布</small></li><li>《数理统计》5.1 伪随机数发生器 (pseudorandom number generator, PRNG) 与随机性检验 (randomness test) <small class="catalog-status">待发布</small></li><li>《最优化》4.2 随机优化 (stochastic optimization) 与收敛诊断 (convergence diagnostics) <small class="catalog-status">待发布</small></li><li>《随机过程》1.1 随机过程 (stochastic process)、马尔可夫链 (Markov chain) 与平稳分布 (stationary distribution) <small class="catalog-status">待发布</small></li><li>《随机过程》3.1 宽平稳 (weak stationarity)、自协方差 (autocovariance) 与单位根 (unit root) <small class="catalog-status">待发布</small></li><li>《随机过程》4.1 测度概率 (measure-theoretic probability) 与条件期望 (conditional expectation) <small class="catalog-status">待发布</small></li><li>《信息论》1.1 熵 (entropy)、互信息 (mutual information) 与相对熵 (relative entropy, KL divergence) <small class="catalog-status">待发布</small></li><li>《信息论》3.1 数据处理不等式 (data processing inequality) 与马尔可夫结构 (Markov structure) <small class="catalog-status">待发布</small></li><li><a href="../lessons/stochastic-modeling-variance-reduction.html">《随机建模与仿真》4.1 控制变量 (control variate) 与分层抽样 (stratified sampling)</a></li><li>《高级算法》3.2 概率尾界 (tail bound) 与成功概率放大 (probability amplification) <small class="catalog-status">待发布</small></li><li>《人工智能基础》4.1 贝叶斯网络 (Bayesian network) 与条件独立 (conditional independence) <small class="catalog-status">待发布</small></li><li>《数据科学》3.2 关联 (association)、分组比较 (group comparison) 与辛普森悖论 (Simpson&#x27;s paradox) <small class="catalog-status">待发布</small></li><li>《统计学习》1.4 线性判别分析 (linear discriminant analysis, LDA) <small class="catalog-status">待发布</small></li><li>《统计学习》5.2 主成分分析 (principal component analysis, PCA) <small class="catalog-status">待发布</small></li><li>《统计学习》6.1 无向图模型 (undirected graphical model) 与条件独立 (conditional independence) <small class="catalog-status">待发布</small></li><li>《统计学习》7.5 条件异方差 (conditional heteroskedasticity) 与 GARCH <small class="catalog-status">待发布</small></li><li>《深度学习》7.1 自回归生成 (autoregressive generation) 与解码策略 (decoding strategy) <small class="catalog-status">待发布</small></li><li>《可信机器学习》3.6 共形预测 (conformal prediction) 与边际覆盖率 (marginal coverage) <small class="catalog-status">待发布</small></li><li>《可信机器学习》4.1 分布偏移 (distribution shift) 与目标环境 (target environment) <small class="catalog-status">待发布</small></li><li>《可信机器学习》5.2 特征归因 (feature attribution) 与部分依赖 (partial dependence) <small class="catalog-status">待发布</small></li><li>《可信机器学习》7.2 差分隐私 (differential privacy, DP) 与隐私预算 (privacy budget) <small class="catalog-status">待发布</small></li><li>《物理人工智能》3.2 状态估计 (state estimation) 与部分可观测性 (partial observability) <small class="catalog-status">待发布</small></li><li>《金融学基础》5.3 随机折现因子 (stochastic discount factor)、Euler 方程 (Euler equation) 与风险溢价 (risk premium) <small class="catalog-status">待发布</small></li><li>《投资学与资产定价》1.2 投资组合 (portfolio)、协方差 (covariance) 与分散化 (diversification) <small class="catalog-status">待发布</small></li><li>《金融风险管理》5.5 概率质量点与共同极端损失 (atoms and joint extreme losses) <small class="catalog-status">待发布</small></li><li>《量化研究》3.6 实现波动率 (realized volatility) 与条件波动率 (conditional volatility) <small class="catalog-status">待发布</small></li><li>《量化研究》3.7 组合收益 (portfolio return)、协方差 (covariance) 与分散化 (diversification) <small class="catalog-status">待发布</small></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么仿真准备时间和打印速度时，可以把同一次任务里的两项记录一起抽取？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>成对抽取保留了同一工况下两项的关联。第二项随第一项变动时，分开抽会改变很多组合的概率，从而改变输出波动和超时风险。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="joint-card" aria-label="联合分布 (joint distribution)"><div class="term-inner"><h2>联合分布 (joint distribution)</h2><p>描述两项取值一起落在什么范围内。对两个离散变量，可以用联合概率表记录每对取值的概率。行列求和得到边缘概率，固定一条有正概率的行再归一化可求条件概率和条件期望。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

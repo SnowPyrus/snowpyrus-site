@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 大数定律与中心极限定理 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 大数定律与中心极限定理</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-3.html">2.2 常见分布与概率密度<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><button type="button" class="graph-neighbor" data-card="lln-card">大数定律与中心极限定理<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li>《概率论》4.3 依概率收敛 (convergence in probability)、依分布收敛 (convergence in distribution) 与标准化 (standardization) <small class="catalog-status">待发布</small></li><li>《概率论》5.3 Lévy 连续性定理 (Lévy continuity theorem) 与中心极限定理证明 (central limit theorem proof) <small class="catalog-status">待发布</small></li><li><a href="../lessons/mathematics-5-6.html">《数理统计》1.1 统计估计 (statistical estimation) 与抽样误差 (sampling error)</a></li><li>《信息论》2.2 典型集 (typical set) 与渐近等分性质 (asymptotic equipartition property, AEP) <small class="catalog-status">待发布</small></li><li><a href="../lessons/mathematical-modeling-2-2.html">《随机建模与仿真》1.2 蒙特卡罗模拟 (Monte Carlo simulation) 与模拟误差 (Monte Carlo error)</a></li><li>《人工智能基础》4.2 变量消元 (variable elimination) 与近似推断 (approximate inference) <small class="catalog-status">待发布</small></li><li>《人工智能基础》6.1 多臂老虎机 (multi-armed bandit) 与探索利用权衡 (exploration–exploitation trade-off) <small class="catalog-status">待发布</small></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/probability-theory.html">概率论</a></h2>
+      <details><summary>第 1 章 · 随机试验与条件概率</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">1.1</span><span class="outline-title">样本空间、事件与概率公理 <small class="outline-status">待发布</small></span></li><li><a href="../lessons/mathematics-5-1.html"><span class="lesson-number">1.2</span><span>条件概率与贝叶斯公式</span></a></li><li class="outline-row"><span class="lesson-number">1.3</span><span class="outline-title">独立性与全概率公式 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 2 章 · 随机变量、分布与尾部</summary><ol class="contents"><li><a href="../lessons/mathematics-5-2.html"><span class="lesson-number">2.1</span><span>随机变量、期望与方差</span></a></li><li><a href="../lessons/mathematics-5-3.html"><span class="lesson-number">2.2</span><span>常见分布与概率密度</span></a></li><li class="outline-row"><span class="lesson-number">2.3</span><span class="outline-title">累积分布函数与分布变换 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">2.4</span><span class="outline-title">分位数、尾部概率与分位数损失 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 3 章 · 联合结构与条件化</summary><ol class="contents"><li><a href="../lessons/mathematics-5-4.html"><span class="lesson-number">3.1</span><span>联合分布、条件期望与协方差</span></a></li><li class="outline-row"><span class="lesson-number">3.2</span><span class="outline-title">全期望公式与全方差公式 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">3.3</span><span class="outline-title">联合密度与独立随机变量之和 <small class="outline-status">待发布</small></span></li></ol></details><details open><summary>第 4 章 · 大样本规律</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">4.1</span><span class="outline-title">马尔可夫不等式与切比雪夫不等式 <small class="outline-status">待发布</small></span></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>大数定律与中心极限定理</span></a></li><li class="outline-row"><span class="lesson-number">4.3</span><span class="outline-title">依概率收敛、依分布收敛与标准化 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 5 章 · 从极限定理到概率保证</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">5.1</span><span class="outline-title">特征函数与矩母函数 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.2</span><span class="outline-title">Borel–Cantelli 引理与几乎必然收敛 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.3</span><span class="outline-title">Lévy 连续性定理与中心极限定理证明 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.4</span><span class="outline-title">Chernoff 界、次高斯与 Hoeffding 不等式 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.5</span><span class="outline-title">尾概率保证与重尾反例 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.6</span><span class="outline-title">重复试验的尾概率与依赖 <small class="outline-status">待发布</small></span></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#law-of-large-numbers">平均值怎样向目标靠近</a></li><li><a href="#central-limit">给缩小的波动换一个尺度</a></li><li><a href="#example">例题 · 比较概率上界与正态近似</a></li><li><a href="#exercise">用样本量改变误差尺度</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 大样本规律</p>
+        <h1>大数定律与中心极限定理</h1>
+        <p class="translation" lang="en">(law of large numbers and central limit theorem)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-5-3.html">《概率论》2.2 常见分布 (common distributions) 与概率密度 (probability density)</a></li><li><a href="../lessons/mathematics-5-4.html">《概率论》3.1 联合分布 (joint distribution)、条件期望 (conditional expectation) 与协方差 (covariance)</a></li></ul></section><p>拿十次还是一百次独立耗时记录来估计平均用时，得到的数字可能不同。大数定律描述平均会靠向哪里。中心极限定理描述平均仍有的波动大致是什么形状。</p>
+<section class="topic" id="law-of-large-numbers"><h2>平均值怎样向目标靠近</h2><p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>i</mi></msub></mrow></math></span> 表示第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 次观测，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 从 1 到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>。假定这些观测独立同分布，均值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi></mrow></math></span>，有限方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></math></span>。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>X</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>n</mi></msub></mrow></math></span> 表示 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 次的样本均值，横线表示取平均，下标标出样本量。</p>
+<div class="formal proposition">
+<h3><span class="statement-label">定理 4.2.1</span> <button type="button" class="term" data-card="lln-card">弱大数定律 (weak law of large numbers)</button></h3>
+<p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></span> 是任意固定的正误差容许量。平均值偏离 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi></mrow></math></span> 至少 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></span> 的概率，在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 越来越大时趋向零。有限方差下有如下上界。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo movablelimits="true">Pr</mo><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><msub><mover><mi>X</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>n</mi></msub><mo>&#x02212;</mo><mi>&#x003BC;</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02265;</mo><mi>&#x003B5;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mfrac><mrow><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow><mrow><mi>n</mi><msup><mi>&#x003B5;</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>
+</div>
+<p><strong>证明。</strong> 独立性的方差加法给出样本平均的方差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C3;</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span>。当误差绝对值至少为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></span> 时，其平方至少为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003B5;</mi><mn>2</mn></msup></mrow></math></span>，其他情况下平方仍非负。因此误差平方的平均至少是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003B5;</mi><mn>2</mn></msup></mrow></math></span> 乘以该事件的概率。整理得上界，也得到收敛结论。</p>
+</div>
+</section><section class="topic" id="central-limit"><h2>给缩小的波动换一个尺度</h2><div class="formal proposition">
+<h3><span class="statement-label">定理 4.2.2</span> 中心极限定理 (central limit theorem)</h3>
+<p>继续使用上面的独立同分布条件，并且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C3;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Z</mi><mi>n</mi></msub></mrow></math></span> 表示从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>X</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>n</mi></msub></mrow></math></span> 减去 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi></mrow></math></span> 后，再除以平均值标准差所得的量。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>Z</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mover><mi>X</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>n</mi></msub><mo>&#x02212;</mo><mi>&#x003BC;</mi></mrow><mrow><mi>&#x003C3;</mi><mo>&#x0002F;</mo><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow></math>
+</div>
+<p>当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 趋向无穷，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Z</mi><mi>n</mi></msub></mrow></math></span> 的分布趋向均值为 0、方差为 1 的标准正态分布 (standard normal distribution)。例如，对固定的两个端点，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Z</mi><mi>n</mi></msub></mrow></math></span> 落在区间内的概率趋向标准正态在该区间的概率。</p>
+</div>
+<p>用原始单位读这个结论，样本均值大样本下可以用均值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi></mrow></math></span>、标准差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C3;</mi><mo>&#x0002F;</mo><msqrt><mi>n</mi></msqrt></mrow></math></span> 的正态分布近似。近似精度随原分布的形状、极端值以及样本大小而变。独立重复模拟里的平均与比例可以用这个结论解释误差尺度。<a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_probability.pdf">MIT 18.05 第 6 讲</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>比较概率上界与正态近似</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>一批任务的单次用时均值为 92 秒、标准差为 6 秒。独立测量 100 次。</dd></div>
+  <div><dt>问题</dt><dd>样本平均的标准差是多少？平均偏离 92 秒至少 1.2 秒的概率有哪些估计？</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>平均的标准差为 6 除以 10，即 <strong>0.6 秒</strong>。弱大数定律证明中给出的有限样本上界是 0.6 的平方除以 1.2 的平方，即 <strong>0.25</strong>。1.2 秒等于两个平均值标准差，用标准正态近似得到双侧概率约 <strong>4.55%</strong>。前者是上界，后者是近似数值。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>用样本量改变误差尺度</h2><section class="practice">
+<h3>练习 · 从 100 次变成 400 次</h3>
+<p>保持单次的标准差和独立性不变。平均值的标准差会怎样变？固定误差门槛下，上面的概率上界会怎样变？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>样本量变成四倍，平均标准差减半，变为 0.3 秒。在固定门槛下，概率上界变为原来的四分之一。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 大数定律与中心极限定理</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-3.html">2.2 常见分布与概率密度<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><button type="button" class="graph-neighbor" data-card="lln-card">大数定律与中心极限定理<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li>《概率论》4.3 依概率收敛 (convergence in probability)、依分布收敛 (convergence in distribution) 与标准化 (standardization) <small class="catalog-status">待发布</small></li><li>《概率论》5.3 Lévy 连续性定理 (Lévy continuity theorem) 与中心极限定理证明 (central limit theorem proof) <small class="catalog-status">待发布</small></li><li><a href="../lessons/mathematics-5-6.html">《数理统计》1.1 统计估计 (statistical estimation) 与抽样误差 (sampling error)</a></li><li>《信息论》2.2 典型集 (typical set) 与渐近等分性质 (asymptotic equipartition property, AEP) <small class="catalog-status">待发布</small></li><li><a href="../lessons/mathematical-modeling-2-2.html">《随机建模与仿真》1.2 蒙特卡罗模拟 (Monte Carlo simulation) 与模拟误差 (Monte Carlo error)</a></li><li>《人工智能基础》4.2 变量消元 (variable elimination) 与近似推断 (approximate inference) <small class="catalog-status">待发布</small></li><li>《人工智能基础》6.1 多臂老虎机 (multi-armed bandit) 与探索利用权衡 (exploration–exploitation trade-off) <small class="catalog-status">待发布</small></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>大数定律和中心极限定理都谈平均值。哪一个回答平均会靠向哪里，哪一个能帮你估计某个误差区间内的概率？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>大数定律说明平均靠向总体均值。中心极限定理给缩放后的误差一个正态近似，可以用它估算区间概率。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="lln-card" aria-label="大数定律与中心极限定理 (LLN and CLT)"><div class="term-inner"><h2>大数定律与中心极限定理 (LLN and CLT)</h2><p>大数定律关心平均接近总体均值。中心极限定理关心把余下的波动按标准误放大后，概率分布趋向什么形状。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

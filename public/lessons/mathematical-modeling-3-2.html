@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 图建模与网络优化 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 图建模与网络优化</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-1.html">1.1 问题抽象与建模假设<span>建模方法与验证 · 先修</span></a><div class="graph-neighbor graph-pending">3.1 图与树<span>离散数学 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="network-card">图与网络<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li>《离散数学》3.2 二分图 (bipartite graph)、匹配 (matching) 与 Hall 条件 (Hall&#x27;s condition) <small class="catalog-status">待发布</small></li><li><a href="../lessons/discrete-modeling-flow.html">《离散与优化建模》2.2 费用流 (min-cost flow) 与守恒约束 (flow conservation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
+      <details><summary>第 1 章 · 把离散选择变成约束</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details open><summary>第 2 章 · 在网络上建模</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>图建模与网络优化</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 互动决策与多目标权衡</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details><summary>第 4 章 · 大规模离散优化的建模与证书</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#graph">选出节点、弧和它们的数据</a></li><li><a href="#path">路径和可输送数量回答不同问题</a></li><li><a href="#example">例题 · 比较三条可到达会场的路径</a></li><li><a href="#exercise">把容量放回网络</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 在网络上建模</p>
+        <h1>图建模与网络优化</h1>
+        <p class="translation" lang="en">(graph modeling and network optimization)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-1-1.html">《建模方法与验证》1.1 问题抽象 (problem abstraction) 与建模假设 (modeling assumption)</a></li><li>《离散数学》3.1 图 (graph) 与树 (tree) <small class="catalog-status">待发布</small></li></ul></section><p>从仓库到活动场地可以直达，也可以经过中转点。把位置写成点、每段允许行走的方向写成箭头，就能在一张图上比较路径。在任务超过一条路容量时，还可以问货物该怎样分流。</p>
+<section class="topic" id="graph"><h2>选出节点、弧和它们的数据</h2><div class="formal definition">
+<h3><span class="statement-label">定义 2.1.1</span> <button type="button" class="term" data-card="network-card">有向图 (directed graph)</button></h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>V</mi><mo>&#x0002C;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示一张图，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span> 是节点 (node) 集合，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math></span> 是允许通行的有向弧 (arc) 集合。一条弧 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 从节点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 指向节点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span>。</p>
+</div>
+<p>给每条弧写上代价和单位，例如走一段需要几分钟。在一批货物的模型中，也可以另给容量上限。建模时先列出允许的方向，逆向通行若也允许，需要另记一条反向弧。</p>
+</section><section class="topic" id="path"><h2>路径和可输送数量回答不同问题</h2><p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 为起点，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 为终点。路径 (path) 从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 开始沿允许的弧接到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span>。一条路径的代价按走过的弧相加。最短路径 (shortest path) 寻找这个和最小的一条路径。对于所有弧代价非负的例子，绕一圈不会降低代价，因此可以只比较无需反复经过节点的路径。</p>
+<p>如果问单位时间能送多少，要跟踪每条弧分到的流量和容量。此时一个方案可以同时用多条路。最短路径可以给出一条低成本的选择，容量与需求决定整批怎样走。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>比较三条可到达会场的路径</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>有起点 S、终点 T 与中转点 U、V。表列出允许的有向路段及用时，除此之外没有路。</dd></div>
+  <div><dt>问题</dt><dd>从 S 到 T 的最快路线是哪一条？</dd></div>
+</dl>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>路段</th>
+<th style="text-align:right">时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S 到 U</td>
+<td style="text-align:right">2 分钟</td>
+</tr>
+<tr>
+<td>U 到 T</td>
+<td style="text-align:right">3 分钟</td>
+</tr>
+<tr>
+<td>S 到 V</td>
+<td style="text-align:right">1 分钟</td>
+</tr>
+<tr>
+<td>V 到 T</td>
+<td style="text-align:right">6 分钟</td>
+</tr>
+<tr>
+<td>S 到 T</td>
+<td style="text-align:right">6 分钟</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>经 U 用 2 加 3，等于 5 分钟。经 V 用 7 分钟，直达用 6 分钟。最短的是 <strong>S 经 U 到 T，共 5 分钟</strong>。只看第一段时 V 最快，但要把整条路径的时间加完。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>把容量放回网络</h2><section class="practice">
+<h3>练习 · 最短路只能接一份</h3>
+<p>沿用上表。经 U 的路线最多能运一份，直达线至少能运一份。同一个出发时段要送两份，能让两份都走最短路吗？如果不能，给出一种可行安排。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>经 U 的最短路至多能运一份。可以让一份经 U，另一份走直达线，两条路线的容量都够。这时要同时比较路线代价和剩余容量。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 图建模与网络优化</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-1.html">1.1 问题抽象与建模假设<span>建模方法与验证 · 先修</span></a><div class="graph-neighbor graph-pending">3.1 图与树<span>离散数学 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="network-card">图与网络<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li>《离散数学》3.2 二分图 (bipartite graph)、匹配 (matching) 与 Hall 条件 (Hall&#x27;s condition) <small class="catalog-status">待发布</small></li><li><a href="../lessons/discrete-modeling-flow.html">《离散与优化建模》2.2 费用流 (min-cost flow) 与守恒约束 (flow conservation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>同样一张图，若题目从「一个人最早到」变成「一批货物怎样运」，你会增加哪些数据？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>保留节点和允许路线，再为每条弧加上可通过的数量，写明起点供应量、各终点需求，以及流量对应的成本。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="network-card" aria-label="图与网络 (graph and network)"><div class="term-inner"><h2>图与网络 (graph and network)</h2><p>节点代表地点或状态，弧代表允许的连接。路径、容量和代价分别记录，模型才能回答走哪条路或分多少流量。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

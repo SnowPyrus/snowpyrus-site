@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.3 支配关系与 ε-约束法 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 支配关系与 ε-约束法</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-4.html">3.2 多目标优化与帕累托前沿<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/discrete-modeling-scheduling.html">1.2 指派问题、容量约束与可行性<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-4.html">4.2 综合项目第一阶段与资源配置<span>建模方法与验证 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="epsilon-card">ε-约束法<span>概念卡</span></button></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
+      <details><summary>第 1 章 · 把离散选择变成约束</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details><summary>第 2 章 · 在网络上建模</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模与网络优化</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details open><summary>第 3 章 · 互动决策与多目标权衡</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details><summary>第 4 章 · 大规模离散优化的建模与证书</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#epsilon">把其他目标变成可调的要求</a></li><li><a href="#unsupported">检查加权和有没有遗漏取舍点</a></li><li><a href="#example">例题 · 找到加权和选不到的六分钟方案</a></li><li><a href="#exercise">用上限画出决策变化</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.3</span> 互动决策与多目标权衡</p>
+        <h1>支配关系与 ε-约束法</h1>
+        <p class="translation" lang="en">(dominance and the epsilon-constraint method)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-3-4.html">《离散与优化建模》3.2 多目标优化 (multi-objective optimization) 与帕累托前沿 (Pareto frontier)</a></li><li><a href="../lessons/discrete-modeling-scheduling.html">《离散与优化建模》1.2 指派问题 (assignment problem)、容量约束 (capacity constraint) 与可行性 (feasibility)</a></li></ul></section><p>负责人要求 6 分钟内到达，同时希望尽量便宜。这时可以把时间上限直接写成约束。它还能找到一些用任意正权重加总都选不到的离散方案。</p>
+<section class="topic" id="epsilon"><h2>把其他目标变成可调的要求</h2><div class="formal definition">
+<h3><span class="statement-label">定义 3.3.1</span> <button type="button" class="term" data-card="epsilon-card">ε-约束法 (epsilon-constraint method)</button></h3>
+<p>把一个目标留作要优化的指标，其他目标设上限或下限。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 表示满足原条件的方案，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是成本，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是时间。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></span>（读作 epsilon）表示允许的最大时间。现在选成本最低的方案，同时要求</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mi>&#x003B5;</mi></mrow></math>
+</div>
+</div>
+<p>逐步改变上限，会得到多个备选。在成本打平时再按时间择优，这样可以剔除同成本但更慢的解。</p>
+<div class="formal proposition">
+<h3><span class="statement-label">命题 3.3.2</span> 每个有效方案都可由自己的时间上限保留</h3>
+<p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mo>&#x0002A;</mo></msub></mrow></math></span> 是一项帕累托有效的方案，星号标记所考察的方案。将时间上限取为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mo>&#x0002A;</mo></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若有一项满足上限且成本严格更低，它就支配 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mo>&#x0002A;</mo></msub></mrow></math></span>，与有效性冲突。因此 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mo>&#x0002A;</mo></msub></mrow></math></span> 是这个限制下的一项成本最优解。</p>
+</div>
+</section><section class="topic" id="unsupported"><h2>检查加权和有没有遗漏取舍点</h2><p>在离散问题中，前沿上的点可能落在两种极端取舍的连线外侧。即便每项目标都得互相牺牲，也可能没有任何固定权重能让某一项的加总分数最小。可以用不等式检验权重区间是否有交集。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>找到加权和选不到的六分钟方案</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>三个可行方案依次是 甲 8 分钟、10 分，乙 6 分钟、15 分，丙 4 分钟、18 分。两指标都越小越好。</dd></div>
+  <div><dt>问题</dt><dd>若时间上限为 6 分钟，选哪个？乙能通过成本加时间权重的规则胜过或追平其余两项吗？</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>限时 6 分钟时，只有乙和丙满足。乙更省，选 <strong>乙</strong>。令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 为每分钟的成本权重。乙的加总分数若不超过甲，要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 至少为 2.5。若不超过丙，则要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 至多为 1.5。两项无法同时满足，所以任意正权重的这类加总规则都选不到乙。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>用上限画出决策变化</h2><section class="practice">
+<h3>练习 · 给三个不同的时间上限</h3>
+<p>把上题的时间上限分别设成 3、5、8 分钟。每种上限下最低成本方案是什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>3 分钟时无可行方案。5 分钟时选丙。8 分钟时三项都可行，选成本最低的甲。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 支配关系与 ε-约束法</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-4.html">3.2 多目标优化与帕累托前沿<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/discrete-modeling-scheduling.html">1.2 指派问题、容量约束与可行性<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-4.html">4.2 综合项目第一阶段与资源配置<span>建模方法与验证 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="epsilon-card">ε-约束法<span>概念卡</span></button></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>对方说「越快越好，但必须在 15 分预算内」。你会把哪个指标留下作目标，给另一个指标加什么要求？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>把时间留下最小化，给成本加一个 15 分的上限。成本正好等于预算也可以参加比较。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="epsilon-card" aria-label="ε-约束法 (epsilon-constraint method)"><div class="term-inner"><h2>ε-约束法 (epsilon-constraint method)</h2><p>把一项指标作为优化目标，对另一项设限。调节阈值来比较可达到的权衡，成本或时间打平时可再按另一项择优。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

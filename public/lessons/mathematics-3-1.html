@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 向量与表示 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 向量与表示</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/math-foundations-coordinates.html">1.3 平面坐标与直线斜率<span>数学语言与证明 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="vector-card">向量与坐标<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematics-3-2.html">《线性代数》1.2 点积 (dot product)、矩阵 (matrix) 与线性变换 (linear transformation)</a></li><li>《线性代数》1.3 加权求和 (weighted sum) 与软最大函数 (softmax) <small class="catalog-status">待发布</small></li><li><a href="../lessons/mathematics-4-2.html">《微积分》1.2 导数 (derivative) 与梯度 (gradient)</a></li><li>《机器学习》5.2 降维 (dimensionality reduction) 与主成分分析 (principal component analysis, PCA) <small class="catalog-status">待发布</small></li><li>《统计学习》2.2 核平滑 (kernel smoothing) 与带宽 (bandwidth) <small class="catalog-status">待发布</small></li><li>《统计学习》2.3 原型方法 (prototype method) 与最近邻 (nearest neighbors) <small class="catalog-status">待发布</small></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/linear-algebra.html">线性代数</a></h2>
+      <details open><summary>第 1 章 · 向量、矩阵与线性变换</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>向量与表示</span></a></li><li><a href="../lessons/mathematics-3-2.html"><span class="lesson-number">1.2</span><span>点积、矩阵与线性变换</span></a></li><li class="outline-row"><span class="lesson-number">1.3</span><span class="outline-title">加权求和与软最大函数 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 2 章 · 方程组、空间与维数</summary><ol class="contents"><li><a href="../lessons/mathematics-3-4.html"><span class="lesson-number">2.1</span><span>线性方程组、基与秩</span></a></li><li class="outline-row"><span class="lesson-number">2.2</span><span class="outline-title">子空间、秩–零化度定理与基变换 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">2.3</span><span class="outline-title">行列式、可逆性与体积缩放 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 3 章 · 正交与拟合</summary><ol class="contents"><li><a href="../lessons/mathematics-3-5.html"><span class="lesson-number">3.1</span><span>正交投影与最小二乘</span></a></li><li class="outline-row"><span class="lesson-number">3.2</span><span class="outline-title">标准正交基、Gram–Schmidt 正交化与 QR 分解 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 4 章 · 特征方向与曲率</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">4.1</span><span class="outline-title">特征值与特征向量 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">4.2</span><span class="outline-title">二次型与半正定性 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">4.3</span><span class="outline-title">相似变换、对角化与谱定理 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 5 章 · 分解、降维与数据表示</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">5.1</span><span class="outline-title">奇异值分解 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.2</span><span class="outline-title">低秩逼近与主成分分析 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 6 章 · 有限维线性算子与标准形</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">6.1</span><span class="outline-title">对偶空间、线性泛函与对偶基 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">6.2</span><span class="outline-title">伴随算子、自伴算子与正规算子 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">6.3</span><span class="outline-title">极小多项式与广义特征子空间 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">6.4</span><span class="outline-title">Jordan 标准形与 Jordan 链 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 7 章 · 谱理论如何支撑矩阵近似</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">7.1</span><span class="outline-title">瑞利商与 Courant–Fischer 极小极大原理 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">7.2</span><span class="outline-title">特征值扰动、Weyl 界与谱间隙 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">7.3</span><span class="outline-title">Eckart–Young–Mirsky 定理与截断奇异值分解 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">7.4</span><span class="outline-title">广义特征值问题与加权正交性 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">7.5</span><span class="outline-title">谱残差与低秩误差证书 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">7.6</span><span class="outline-title">残差与特征方向的误差 <small class="outline-status">待发布</small></span></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#definition">用坐标记录一个向量</a></li><li><a href="#operations">相加、缩放与线性组合</a></li><li><a href="#coordinate-directions">坐标怎样拼回原来的向量</a></li><li><a href="#example">例题 · 算出分段行走的总位移</a></li><li><a href="#exercise">用向量比较两组记录</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 向量、矩阵与线性变换</p>
+        <h1>向量与表示</h1>
+        <p class="translation" lang="en">(vectors and representations)</p>
+      </div></header>
+      <div class="lesson-body">
+        <p>从图书馆向东走 3 米、向北走 2 米，和从校门向东走 3 米、向北走 2 米，给出相同的位移 (displacement)。如果约定第一项记东西方向，第二项记南北方向，两段位移就能用同一列数字记录。选好记录方式之后，可以用加法把几段位移接起来。</p>
+<section class="topic" id="definition"><h2>用坐标记录一个向量</h2><div class="formal definition">
+<h3><span class="statement-label">定义 1.1.1</span> <button type="button" class="term" data-card="vector-card">向量的坐标表示 (coordinate representation of a vector)</button></h3>
+<p>本节讨论有限个实数组成的向量 (vector)。选定坐标约定后，一个向量用按固定顺序排列的实数表示。每个数叫一个分量 (component)，也叫该向量在这套约定下的坐标 (coordinate)。</p>
+<p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 表示向量，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 表示它的分量个数，本节取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 为正整数。下标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 表示分量的位置。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow></math></span> 是第一个分量，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>n</mi></msub></mrow></math></span> 是第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 个分量。把分量竖着排成列，就得到列向量 (column vector)。公式里的竖省略号表示中间的分量按顺序排下去。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>x</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><msub><mi>x</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd><mo>&#x022EE;</mo></mtd></mtr><mtr><mtd><msub><mi>x</mi><mi>n</mi></msub></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi mathvariant="double-struck">R</mi><mi>n</mi></msup></mrow></math></span> 为所有这样的向量组成的空间。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="double-struck">R</mi></mrow></math></span> 表示实数，上方的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 表示每个向量有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 个实数坐标。在同一套坐标约定下，两个向量相等，当且仅当对应的分量都相等。</p>
+</div>
+<p>位移的每个分量表示沿一个方向走了多少。向量也可以表示一组数据，例如按观测顺序记录三次打印任务的耗时。此时每个位置对应一次观测，单位可以都用秒。交换记录顺序后，数值仍然都在，位置和观测的对应关系已经变了。</p>
+</section><section class="topic" id="operations"><h2>相加、缩放与线性组合</h2><p>接着走两段路时，可以分别把两段的东西位移相加、南北位移相加。在同一套坐标约定下，这就是向量加法 (vector addition)。</p>
+<p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 表示两个二维向量。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mn>1</mn></msub></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mn>2</mn></msub></mrow></math></span> 是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 的两个坐标，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math></span> 是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 的两个坐标。求和时分别加第一个坐标和第二个坐标。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>u</mi><mo>&#x0002B;</mo><mi>v</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><msub><mi>u</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>v</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd><msub><mi>u</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>v</mi><mn>2</mn></msub></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>给向量乘上一个实数，叫作标量乘法 (scalar multiplication)。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 表示这个实数，也就是标量 (scalar)。每个坐标都乘以同一个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span>。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>c</mi><mi>u</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mi>c</mi><msub><mi>u</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd><mi>c</mi><msub><mi>u</mi><mn>2</mn></msub></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>对于位移，乘以 2 就是沿同一方向走两倍远，乘以 −1 就是反向走同样远。乘以 0 得到每个坐标都为零的零向量 (zero vector)。做向量减法时，可以先把要减的向量乘以 −1，再相加。</p>
+<p>把几个向量分别乘上实数，再将结果相加，叫作线性组合 (linear combination)。其中每个实数叫系数 (coefficient)。以后写矩阵乘向量时，输入的坐标就会充当这些系数。</p>
+</section><section class="topic" id="coordinate-directions"><h2>坐标怎样拼回原来的向量</h2><p>约定向东为第一方向、向北为第二方向，单位为米。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mn>1</mn></msub></mrow></math></span> 表示向东走 1 米的位移，用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mn>2</mn></msub></mrow></math></span> 表示向北走 1 米的位移。下标标出各自沿着哪个坐标方向。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>e</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>e</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
+</div>
+<div class="formal proposition">
+<h3><span class="statement-label">命题 1.1.2</span> 二维向量的坐标展开</h3>
+<p>设二维向量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 的两个坐标是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow></math></span>。把两个标准坐标向量 (standard coordinate vectors) 分别乘以对应的坐标，再相加，就能得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>。这两个系数由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 唯一确定。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>x</mi><mo>&#x0003D;</mo><msub><mi>x</mi><mn>1</mn></msub><msub><mi>e</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>x</mi><mn>2</mn></msub><msub><mi>e</mi><mn>2</mn></msub><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p><strong>证明。</strong> 第一项只在第一个坐标上贡献 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow></math></span>，第二项只在第二个坐标上贡献 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow></math></span>。相加后恰好得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 的两个坐标。若换一组系数，第一个系数会直接改变第一个坐标，第二个系数会直接改变第二个坐标。要得到同一个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>，两个系数就必须分别等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow></math></span>。</p>
+</div>
+<p>这个办法也适用于更多坐标。每个标准坐标向量只在自己的位置取 1，其他位置取 0。用对应的坐标作系数，就能一项项拼回原向量。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>算出分段行走的总位移</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>第一段路线向东走 2 米、向北走 1 米。第二段路线向西走 1 米、向北走 2 米。先走两次第一段，再走一次第二段。</dd></div>
+  <div><dt>问题</dt><dd>以向东、向北作为第一、第二个正方向，求总位移。如果把两个方向的记录顺序调换，同一段总位移的坐标怎样写？</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 表示第一段位移，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 表示第二段位移。向西 1 米在第一个坐标上记为 −1。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 表示总位移，第一段的系数是 2，第二段的系数是 1。各分量的单位都是米。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>d</mi><mo>&#x0003D;</mo><mn>2</mn><mi>u</mi><mo>&#x0002B;</mo><mi>v</mi><mo>&#x0003D;</mo><mn>2</mn><mo>&#x00028;</mo><mtable><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0002B;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>终点在起点以东 <strong>3 米</strong>、以北 <strong>4 米</strong>。若改成先记南北、再记东西，坐标就写成第一项 4、第二项 3。此时坐标变了，描述的还是同一段位移。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>用向量比较两组记录</h2><section class="practice">
+<h3>练习 · 哪一个任务用时变长了</h3>
+<p>三种固定任务按同一顺序各执行一次，原来分别用 4、6、5 分钟。换一套操作流程后，三种任务分别用 3、6、7 分钟。</p>
+<ol>
+<li>把两组记录各写成一个向量，用新记录逐项减去原记录，得到的变化向量是什么？</li>
+<li>哪一个任务用时变长了？变化向量的三个位置分别有什么含义？</li>
+</ol>
+<details class="answer">
+<summary>查看解答</summary>
+<p>按约定的任务顺序，原记录写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>6</mn><mo>&#x0002C;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，新记录写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>6</mn><mo>&#x0002C;</mo><mn>7</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，各分量都以分钟计。用新向量逐项减原向量，得到变化向量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。三个分量依次表示第一个任务少用 1 分钟、第二个用时相同、第三个多用 2 分钟。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 向量与表示</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/math-foundations-coordinates.html">1.3 平面坐标与直线斜率<span>数学语言与证明 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="vector-card">向量与坐标<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematics-3-2.html">《线性代数》1.2 点积 (dot product)、矩阵 (matrix) 与线性变换 (linear transformation)</a></li><li>《线性代数》1.3 加权求和 (weighted sum) 与软最大函数 (softmax) <small class="catalog-status">待发布</small></li><li><a href="../lessons/mathematics-4-2.html">《微积分》1.2 导数 (derivative) 与梯度 (gradient)</a></li><li>《机器学习》5.2 降维 (dimensionality reduction) 与主成分分析 (principal component analysis, PCA) <small class="catalog-status">待发布</small></li><li>《统计学习》2.2 核平滑 (kernel smoothing) 与带宽 (bandwidth) <small class="catalog-status">待发布</small></li><li>《统计学习》2.3 原型方法 (prototype method) 与最近邻 (nearest neighbors) <small class="catalog-status">待发布</small></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>同一段位移在一种坐标约定下记作「3、4」，换一种约定记作「4、3」。什么发生了变化？如果要把两段位移相加，计算前要先核对什么？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<ul>
+<li>改变的是每个位置对应的方向。位移本身仍然是向东 3 米、向北 4 米。</li>
+<li>先将两段位移用同样的方向顺序、正方向和单位表示，再把同位置的分量相加。</li>
+</ul>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="vector-card" aria-label="向量与坐标 (vector and coordinates)"><div class="term-inner"><h2>向量与坐标 (vector and coordinates)</h2><p>选定一个坐标约定，就可以用一列有顺序的数字表示向量。相加时对齐对应的分量，缩放时让所有分量乘上同一个数。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

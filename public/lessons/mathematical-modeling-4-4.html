@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1 数值实现核验与离散化误差 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 数值实现核验与离散化误差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-4-2.html">2.1 耦合方程组与参数估计<span>连续系统建模 · 先修</span></a><div class="graph-neighbor graph-pending">3.1 时间积分与欧拉法<span>微分方程与动力系统 · 先修 · 待发布</span></div><div class="graph-neighbor graph-pending">4.1 傅里叶级数与偏微分方程<span>微分方程与动力系统 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="verification-card">固定终点的绝对误差<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li>《微分方程与动力系统》4.3 有限差分 (finite difference) 与网格收敛 (grid convergence) <small class="catalog-status">待发布</small></li><li><a href="../lessons/mathematical-modeling-5-4.html">《建模方法与验证》4.2 综合项目第一阶段 (capstone project, first stage) 与资源配置 (resource allocation)</a></li><li><a href="../lessons/continuous-modeling-validation.html">《连续系统建模》3.2 模型有效性检验 (validation)、观测不确定性与求解器误差</a></li><li><a href="../lessons/continuous-modeling-manufactured.html">《连续系统建模》4.2 制造解法 (method of manufactured solutions) 与网格收敛 (grid convergence)</a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html">《连续系统建模》5.4 借助受控输入区分参数 (parameter identifiability under controlled input)</a></li><li>《物理人工智能》6.1 仿真 (simulation)、软件在环 (software-in-the-loop) 与硬件在环 (hardware-in-the-loop) <small class="catalog-status">待发布</small></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
+      <details><summary>第 1 章 · 从守恒关系写模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-1.html"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="../lessons/mathematical-modeling-4-3.html"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details open><summary>第 3 章 · 仿真怎样检验</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details><summary>第 4 章 · 从守恒方程到离散模型</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="../lessons/continuous-modeling-manufactured.html"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details><summary>第 5 章 · 带观测的逆问题与预测检验</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-inverse.html"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#verification">把程序结果和同一个方程的精确解比较</a></li><li><a href="#refinement">步长减半后误差应该怎样变</a></li><li><a href="#example">例题 · 用指数衰减核验显式欧拉法</a></li><li><a href="#exercise">比较结果之前先对齐时刻</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.1</span> 仿真怎样检验</p>
+        <h1>数值实现核验与离散化误差</h1>
+        <p class="translation" lang="en">(verification and discretization error)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-4-2.html">《连续系统建模》2.1 耦合方程组 (coupled system of equations) 与参数估计 (parameter estimation)</a></li><li>《微分方程与动力系统》3.1 时间积分 (time integration) 与欧拉法 (Euler method) <small class="catalog-status">待发布</small></li><li>《微分方程与动力系统》4.1 傅里叶级数 (Fourier series) 与偏微分方程 (partial differential equation, PDE) <small class="catalog-status">待发布</small></li></ul></section><p>程序算出了一个平滑的冷却曲线，曲线也在朝正确的方向下降。要检查计算是否可靠，可以选一个有精确解的方程，在同一终止时间下把步长逐次减半，观察误差怎样缩小。</p>
+<section class="topic" id="verification"><h2>把程序结果和同一个方程的精确解比较</h2><p>对常微分方程 (ordinary differential equation, ODE)，从连续时间模型到有限步计算会产生离散化误差 (discretization error)。数值实现核验 (verification) 要确认实现有没有按预定方法求解模型，以及结果在所用步长下有多准。先检查程序能否复现已知解，再估计实际工况下的数值误差。</p>
+<div class="formal definition">
+<h3><span class="statement-label">定义 3.1.1</span> <button type="button" class="term" data-card="verification-card">固定终点的绝对误差 (absolute error at a fixed endpoint)</button></h3>
+<p>记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span> 为终止时刻，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 为相邻计算时刻的时间差。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是模型在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span> 的精确值，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mi>h</mi></msub><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是步长为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 时的计算值。下标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 用来区分不同步长得到的结果。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 记该时刻的绝对误差。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>h</mi></msub><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>y</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math>
+</div>
+</div>
+</section><section class="topic" id="refinement"><h2>步长减半后误差应该怎样变</h2><p>当误差的主导项接近某个常数乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 次方时，称方法在这项测试里呈现 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 阶收敛。步长减半后，误差大约缩小为原来的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow></math></span> 倍。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></mrow></msub></mrow></math></span> 记通过两次计算得到的观测收敛阶，其中下标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></mrow></math></span> 表示从数据计算。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>log</mi><mn>2</mn></msub></mrow></math></span> 是以 2 为底的对数。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>p</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>log</mi><mn>2</mn></msub><mfrac><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math>
+</div>
+<p>固定方程、初值和终点，只改时间步长。粗步长、浮点舍入 (floating-point rounding) 或求解器容差都可能干扰这个比率，所以要看连续几次加密。这个测试核对当前算例与精度指标。涉及边界条件或刚性 (stiffness) 的程序还需要覆盖各自的测试情形。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>用指数衰减核验显式欧拉法</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>时间以秒计。一个无量纲状态从 1 开始，每秒的变化率等于当前值的相反数。精确解在第 1 秒为 exp(−1)。</dd></div>
+  <div><dt>问题</dt><dd>分别用 4、8、16 个等长时间步计算第 1 秒的状态，比较误差。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 为时间，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为状态，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 为时间步编号。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mi>n</mi></msub></mrow></math></span> 是在完成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 步后的近似值，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 是总步数。以秒为时间单位，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>N</mi></mrow></math></span>。显式欧拉法 (forward Euler method) 用当前时刻的变化率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></math></span> 来估计下一步的增量。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>y</mi><mrow><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>y</mi><mi>n</mi></msub><mo>&#x02212;</mo><mi>h</mi><msub><mi>y</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></math>
+</div>
+<p>从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 连续乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 次，终点的近似值是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>h</mi><msup><mo stretchy="false">&#x00029;</mo><mi>N</mi></msup></mrow></math></span>。下表保留六位小数。最后一列用前一行和本行的未舍入误差计算。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th style="text-align:right">总步数</th>
+<th style="text-align:right">终点近似值</th>
+<th style="text-align:right">绝对误差</th>
+<th style="text-align:right">观测阶</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0.316406</td>
+<td style="text-align:right">0.051473</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0.343609</td>
+<td style="text-align:right">0.024271</td>
+<td style="text-align:right">1.085</td>
+</tr>
+<tr>
+<td style="text-align:right">16</td>
+<td style="text-align:right">0.356074</td>
+<td style="text-align:right">0.011805</td>
+<td style="text-align:right">1.040</td>
+</tr>
+</tbody>
+</table></div>
+<p>观测阶朝 1 靠近，和显式欧拉法的一阶行为一致。这里每一步都能写成同一个乘数，因而也能用闭式结果核对程序的时间步循环。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>比较结果之前先对齐时刻</h2><section class="practice">
+<h3>练习 · 检查实际终止时刻</h3>
+<p>步长为 0.3 秒，从 0 开始做 3 步。能直接把结果和精确解在 1 秒的值相减来计算离散化误差吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>这三步只推进到 0.9 秒。比较时应把精确解也取在 0.9 秒。若目标固定为 1 秒，可以改用恰好到达终点的均匀步长，或明确用一个较短的末步推进到终点。研究收敛阶时，各次计算应使用一致的加密规则。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 数值实现核验与离散化误差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-4-2.html">2.1 耦合方程组与参数估计<span>连续系统建模 · 先修</span></a><div class="graph-neighbor graph-pending">3.1 时间积分与欧拉法<span>微分方程与动力系统 · 先修 · 待发布</span></div><div class="graph-neighbor graph-pending">4.1 傅里叶级数与偏微分方程<span>微分方程与动力系统 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="verification-card">固定终点的绝对误差<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li>《微分方程与动力系统》4.3 有限差分 (finite difference) 与网格收敛 (grid convergence) <small class="catalog-status">待发布</small></li><li><a href="../lessons/mathematical-modeling-5-4.html">《建模方法与验证》4.2 综合项目第一阶段 (capstone project, first stage) 与资源配置 (resource allocation)</a></li><li><a href="../lessons/continuous-modeling-validation.html">《连续系统建模》3.2 模型有效性检验 (validation)、观测不确定性与求解器误差</a></li><li><a href="../lessons/continuous-modeling-manufactured.html">《连续系统建模》4.2 制造解法 (method of manufactured solutions) 与网格收敛 (grid convergence)</a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html">《连续系统建模》5.4 借助受控输入区分参数 (parameter identifiability under controlled input)</a></li><li>《物理人工智能》6.1 仿真 (simulation)、软件在环 (software-in-the-loop) 与硬件在环 (hardware-in-the-loop) <small class="catalog-status">待发布</small></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么步长减半时，要同时记下实际终点、误差和观测阶？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>实际终点保证两次计算在求同一个量。误差给出各个步长下的精度，观测阶帮助检查误差缩小的速度是否符合离散方法的预期。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="verification-card" aria-label="固定终点的绝对误差 (absolute error at a fixed endpoint)"><div class="term-inner"><h2>固定终点的绝对误差 (absolute error at a fixed endpoint)</h2><p>在同一个终止时刻取数值近似和精确值，两者之差的绝对值就是终点绝对误差。保持方程、初值和终点一致，逐步加密可以检查误差怎样随步长缩小。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

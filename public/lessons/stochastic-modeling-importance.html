@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 重要性采样、似然比与罕见事件 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 重要性采样、似然比与罕见事件</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/stochastic-modeling-variance-reduction.html">4.1 控制变量与分层抽样<span>随机建模与仿真 · 先修</span></a><div class="graph-neighbor graph-pending">5.1 特征函数与矩母函数<span>概率论 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="importance-card">重要性采样<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-pro-study.html">《随机建模与仿真》4.5 仿真实验设计 (simulation experiment design) 与方案比较 (policy comparison)</a></li><li><a href="../lessons/stochastic-modeling-pro-study-mastery.html">《随机建模与仿真》4.6 罕见事件的加权抽样 (importance sampling for rare events)</a></li><li>《计算机图形学与可视化》7.1 路径追踪 (path tracing)、辐亮度 (radiance) 与路径估计量 (path estimator) <small class="catalog-status">待发布</small></li><li>《人工智能基础》7.4 行为策略覆盖 (behavior-policy coverage)、重要性权重 (importance weight) 与双重稳健估计 (doubly robust estimation) <small class="catalog-status">待发布</small></li><li>《可信机器学习》10.2 协变量偏移 (covariate shift)、密度比 (density ratio) 与加权共形预测 (weighted conformal prediction) <small class="catalog-status">待发布</small></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/stochastic-modeling.html">随机建模与仿真</a></h2>
+      <details><summary>第 1 章 · 随机输入与重复模拟</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-1.html"><span class="lesson-number">1.1</span><span>离散概率模型</span></a></li><li><a href="../lessons/mathematical-modeling-2-2.html"><span class="lesson-number">1.2</span><span>蒙特卡罗模拟与模拟误差</span></a></li><li><a href="../lessons/stochastic-modeling-mc-error.html"><span class="lesson-number">1.3</span><span>模拟重复、标准误与共同随机数</span></a></li></ol></details><details><summary>第 2 章 · 事件、队列与可靠性</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-4.html"><span class="lesson-number">2.1</span><span>随机过程与离散事件仿真</span></a></li><li><a href="../lessons/mathematical-modeling-2-5.html"><span class="lesson-number">2.2</span><span>状态转移、吸收状态与可靠性模型</span></a></li><li><a href="../lessons/stochastic-modeling-initialization.html"><span class="lesson-number">2.3</span><span>预热期与稳态输出分析</span></a></li></ol></details><details><summary>第 3 章 · 随机环境下选方案</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-3.html"><span class="lesson-number">3.1</span><span>决策论与期望损失</span></a></li><li><a href="../lessons/stochastic-modeling-scenarios.html"><span class="lesson-number">3.2</span><span>情景分析、尾部风险与方案比较</span></a></li></ol></details><details open><summary>第 4 章 · 高精度仿真与输出分析</summary><ol class="contents"><li><a href="../lessons/stochastic-modeling-variance-reduction.html"><span class="lesson-number">4.1</span><span>控制变量与分层抽样</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>重要性采样、似然比与罕见事件</span></a></li><li><a href="../lessons/stochastic-modeling-batch-means.html"><span class="lesson-number">4.3</span><span>批均值、初值偏差与自相关</span></a></li><li><a href="../lessons/stochastic-modeling-calibration.html"><span class="lesson-number">4.4</span><span>输入模型不确定性与仿真输出误差</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study.html"><span class="lesson-number">4.5</span><span>仿真实验设计与方案比较</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study-mastery.html"><span class="lesson-number">4.6</span><span>罕见事件的加权抽样</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#change-of-measure">改变抽样规则，把概率贡献换回原分布</a></li><li><a href="#quality">同时检查覆盖和加权输出的方差</a></li><li><a href="#example">例题 · 用更慢衰减的指数分布估计超长等待</a></li><li><a href="#exercise">先检查是否漏掉事件的一部分</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 高精度仿真与输出分析</p>
+        <h1>重要性采样、似然比与罕见事件</h1>
+        <p class="translation" lang="en">(importance sampling, likelihood ratios, and rare events)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/stochastic-modeling-variance-reduction.html">《随机建模与仿真》4.1 控制变量 (control variate) 与分层抽样 (stratified sampling)</a></li><li>《概率论》5.1 特征函数 (characteristic function) 与矩母函数 (moment-generating function) <small class="catalog-status">待发布</small></li></ul></section><p>一个严重延误可能一千次才出现一次。在模拟里，可以让这类情形出现得更频繁。为保持对真实频率的估计，需要按它在原来与新抽样规则下的相对可能性计入。</p>
+<section class="topic" id="change-of-measure"><h2>改变抽样规则，把概率贡献换回原分布</h2><p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span> 为关心的事件，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math></span> 为输入的原分布。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math></span> 表示实际用来抽样的新分布，称为提议分布 (proposal distribution)。设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是输入取值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 在两分布下的概率密度，离散情形用概率质量。只要原分布可能发生事件的位置都被提议分布覆盖，就能把原事件概率写成新分布下的期望。记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mrow><mn mathvariant="bold">1</mn></mrow><mi>A</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为事件指示量，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 属于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span> 时取 1，否则为 0。</p>
+<div class="formal definition">
+<h3><span class="statement-label">定义 4.2.1</span> <button type="button" class="term" data-card="importance-card">重要性采样与似然比 (importance sampling and likelihood ratio)</button></h3>
+<p>直接从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math></span> 抽样，对每次的事件指示量乘以似然比 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>q</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi mathvariant="double-struck">E</mi><mi>Q</mi></msub></mrow></math></span> 表示按提议分布取期望，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 表示从这一分布得到的输入。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi mathvariant="double-struck">E</mi><mi>Q</mi></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><msub><mrow><mn mathvariant="bold">1</mn></mrow><mi>A</mi></msub><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mi>w</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math>
+</div>
+<p>证明只需把右侧按密度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 积分。比值里的分母与积分密度相消，留下对事件区域积分 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math></span> 漏掉原分布下有正概率的事件区域，公式会漏计这部分概率。</p>
+</div>
+</section><section class="topic" id="quality"><h2>同时检查覆盖和加权输出的方差</h2><p>记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>i</mi></msub></mrow></math></span> 为第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 次提议抽样，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 为独立抽样数。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Z</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mrow><mn mathvariant="bold">1</mn></mrow><mi>A</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mi>w</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是一次加权贡献，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mi>p</mi><mo>&#x0005E;</mo></mover><mi>A</mi></msub></mrow></math></span> 是事件概率的估计，帽子表示估计。最后按所有抽样取平均，包括贡献为零的抽样。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover accent="true"><mi>p</mi><mo>&#x0005E;</mo></mover><mi>A</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>Z</mi><mi>i</mi></msub></mrow></math>
+</div>
+<p>若加权贡献的方差有限，独立抽样时可用它们的样本标准差除以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mi>n</mi></msqrt></mrow></math></span> 来估计标准误。选择提议分布时要考虑事件的不同发生方式。若其中一种很少在提议分布中出现，但一出现就带来极大权重，表面上的命中率会高估模拟精度。 <a href="https://artowen.su.domains/mc/Ch-var-is.pdf">Owen，基本重要性采样</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>用更慢衰减的指数分布估计超长等待</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>把无量纲等待时间建成速率为 1 的指数分布。事件是等待大于自然对数 1,000。提议分布改成速率为 0.5 的指数分布。计划独立抽样 10,000 次。</dd></div>
+  <div><dt>问题</dt><dd>求提议样本的权重，比较直接模拟与重要性采样的理论标准误。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003D;</mo><mi>ln</mi><mo stretchy="false">&#x00028;</mo><mn>1000</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示阈值，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ln</mi></mrow></math></span> 表示自然对数。对非负输入 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>，原密度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>x</mi></mrow></msup></mrow></math></span>，提议密度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>x</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></msup><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，所以权重是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>x</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></msup></mrow></math></span>。原事件概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>a</mi></mrow></msup><mo>&#x0003D;</mo><mn>0.001</mn></mrow></math></span>。提议下的命中概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>a</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></msup></mrow></math></span>，约 0.0316。</p>
+<p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi></mrow></math></span> 为单次加权贡献。为计算方差，先对超过阈值的区域积分密度乘权重平方，得到二阶矩 (second moment)。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi mathvariant="double-struck">E</mi><mi>Q</mi></msub><mo stretchy="false">[</mo><msup><mi>Z</mi><mn>2</mn></msup><mo stretchy="false">]</mo><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mi>a</mi><mo>&#x0221E;</mo></msubsup><mn>2</mn><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>3</mn><mi>x</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></msup><mspace width="0.167em" /><mi>d</mi><mi>x</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>3</mn><mi>a</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></msup></mrow></math>
+</div>
+<p>减去概率的平方，再除以抽样数开平方，重要性采样的标准误约为 <strong>0.0000642</strong>。直接模拟用单次指示量的方差除以抽样数，开平方得到约 <strong>0.000316</strong>。这个算例可解析核对估计目标与两种方法的精度。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>先检查是否漏掉事件的一部分</h2><section class="practice">
+<h3>练习 · 提议分布只能抽到阈值附近</h3>
+<p>关心所有大于 8 的值，提议分布却只在 8 到 9 之间抽样。原分布在 9 以上仍有正概率。能通过加权得到目标概率吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>现有样本只能估 8 到 9 内的概率质量，贡献里没有 9 以上。需要让提议分布覆盖整个事件区，或者单独计算遗漏区的概率再相加。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 重要性采样、似然比与罕见事件</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/stochastic-modeling-variance-reduction.html">4.1 控制变量与分层抽样<span>随机建模与仿真 · 先修</span></a><div class="graph-neighbor graph-pending">5.1 特征函数与矩母函数<span>概率论 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="importance-card">重要性采样<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-pro-study.html">《随机建模与仿真》4.5 仿真实验设计 (simulation experiment design) 与方案比较 (policy comparison)</a></li><li><a href="../lessons/stochastic-modeling-pro-study-mastery.html">《随机建模与仿真》4.6 罕见事件的加权抽样 (importance sampling for rare events)</a></li><li>《计算机图形学与可视化》7.1 路径追踪 (path tracing)、辐亮度 (radiance) 与路径估计量 (path estimator) <small class="catalog-status">待发布</small></li><li>《人工智能基础》7.4 行为策略覆盖 (behavior-policy coverage)、重要性权重 (importance weight) 与双重稳健估计 (doubly robust estimation) <small class="catalog-status">待发布</small></li><li>《可信机器学习》10.2 协变量偏移 (covariate shift)、密度比 (density ratio) 与加权共形预测 (weighted conformal prediction) <small class="catalog-status">待发布</small></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>把抽样规则改得更容易产生极端情况后，为什么不能直接拿命中比例当真实风险？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>命中比例描述的是提议分布。乘上原分布相对提议分布的似然比，才会还原各个情景在原输入中的概率贡献。标准误也要按这些加权贡献计算。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="importance-card" aria-label="重要性采样 (importance sampling)"><div class="term-inner"><h2>重要性采样 (importance sampling)</h2><p>从更能覆盖重要情景的提议分布抽样，把每次输出乘以原分布与提议分布的比值。覆盖保证估计目标完整，权重波动影响精度。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

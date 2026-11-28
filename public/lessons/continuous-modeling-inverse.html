@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 逆问题、观测算子与 Tikhonov 正则化 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 逆问题、观测算子与 Tikhonov 正则化</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/continuous-modeling-identifiability.html">2.3 灵敏度矩阵与参数可识别性<span>连续系统建模 · 先修</span></a><div class="graph-neighbor graph-pending">5.1 奇异值分解<span>线性代数 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="inverse-card">Tikhonov 正则化<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-inverse-error.html">《连续系统建模》5.2 正则化偏差 (regularization bias) 与噪声放大 (noise amplification)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
+      <details><summary>第 1 章 · 从守恒关系写模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-1.html"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="../lessons/mathematical-modeling-4-3.html"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 仿真怎样检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details><summary>第 4 章 · 从守恒方程到离散模型</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="../lessons/continuous-modeling-manufactured.html"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details open><summary>第 5 章 · 带观测的逆问题与预测检验</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#observation">从状态出发，用和传感器相同的方式取值</a></li><li><a href="#regularization">在拟合读数的同时约束解的幅度</a></li><li><a href="#example">例题 · 在强观测和弱观测方向上分别求解</a></li><li><a href="#exercise">明确哪些信息来自数据</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 带观测的逆问题与预测检验</p>
+        <h1>逆问题、观测算子与 Tikhonov 正则化</h1>
+        <p class="translation" lang="en">(inverse problems, observation operators, and Tikhonov regularization)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/continuous-modeling-identifiability.html">《连续系统建模》2.3 灵敏度矩阵 (sensitivity matrix) 与参数可识别性 (parameter identifiability)</a></li><li>《线性代数》5.1 奇异值分解 (singular value decomposition, SVD) <small class="catalog-status">待发布</small></li></ul></section><p>给定水箱初始状态，可以模拟传感器接下来会读到什么。反过来，只知道传感器读数时，可能有好几种初始状态都解释得通。要解这个问题，需要把观测如何产生写清楚。</p>
+<section class="topic" id="observation"><h2>从状态出发，用和传感器相同的方式取值</h2><p>给定模型输入求输出，叫正问题 (forward problem)。用输出反推未知状态或参数，叫逆问题 (inverse problem)。观测算子 (observation operator) 把内部状态变成仪器可以测的量，例如在某个位置采样，或在一段时间内求平均。在反推初值的线性问题中，可以把演化与取样合成一个线性映射。</p>
+<p>记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 为待估的状态向量，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 为整理到同一尺度的观测向量，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span> 为从状态到理想观测的线性映射矩阵，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math></span> 为观测扰动。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>x</mi></mrow></math></span> 表示把该映射作用于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>。观测可写成</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>b</mi><mo>&#x0003D;</mo><mi>A</mi><mi>x</mi><mo>&#x0002B;</mo><mi>&#x003B7;</mi></mrow></math>
+</div>
+<p>若一个方向几乎不改变 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>x</mi></mrow></math></span>，就很难从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 准确估计那个方向上的状态。矩阵列完全相关时，最小二乘解甚至可以有很多个。</p>
+</section><section class="topic" id="regularization"><h2>在拟合读数的同时约束解的幅度</h2><div class="formal definition">
+<h3><span class="statement-label">定义 5.1.1</span> <button type="button" class="term" data-card="inverse-card">Tikhonov 正则化 (Tikhonov regularization)</button></h3>
+<p>在平方残差外加一个幅度惩罚。这里先把状态各分量换到可比较的尺度，再用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02016;</mo><mo>&#x000B7;</mo><msub><mo>&#x02016;</mo><mn>2</mn></msub></mrow></math></span> 表示欧氏长度，即各分量平方和的平方根。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 是状态平方长度的权重，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mi>x</mi><mo>&#x0005E;</mo></mover><mi>&#x003BB;</mi></msub></mrow></math></span> 是使用该权重得到的估计值，帽子表示估计。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo movablelimits="true">argmin</mo></mrow></math></span> 表示使括号内目标最小的那个变量。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover accent="true"><mi>x</mi><mo>&#x0005E;</mo></mover><mi>&#x003BB;</mi></msub><mo>&#x0003D;</mo><msub><mo movablelimits="true">argmin</mo><mrow><mi>x</mi></mrow></msub><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><mo>&#x02016;</mo><mi>A</mi><mi>x</mi><mo>&#x02212;</mo><mi>b</mi><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup><mo>&#x0002B;</mo><mi>&#x003BB;</mi><mo>&#x02016;</mo><mi>x</mi><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></math>
+</div>
+</div>
+<p>记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>A</mi><mo>&#x022A4;</mo></msup></mrow></math></span> 为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span> 的转置，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span> 为与状态维数相同的单位矩阵。令目标的梯度为零，得到</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>A</mi><mo>&#x022A4;</mo></msup><mi>A</mi><mo>&#x0002B;</mo><mi>&#x003BB;</mi><mi>I</mi><mo stretchy="false">&#x00029;</mo><msub><mover accent="true"><mi>x</mi><mo>&#x0005E;</mo></mover><mi>&#x003BB;</mi></msub><mo>&#x0003D;</mo><msup><mi>A</mi><mo>&#x022A4;</mo></msup><mi>b</mi></mrow></math>
+</div>
+<p>这个方程有唯一解。对任一非零方向 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span>，矩阵在该方向的二次型是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02016;</mo><mi>A</mi><mi>v</mi><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup><mo>&#x0002B;</mo><mi>&#x003BB;</mi><mo>&#x02016;</mo><mi>v</mi><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup></mrow></math></span>，严格为正。所以矩阵正定 (positive definite)，目标也有唯一最小值。惩罚大小会改变解及拟合残差。若对状态有独立的非零参考值，也可惩罚它和参考值的差。 <a href="https://www.sintef.no/globalassets/project/evitameeting/2005/deconv.pdf">Hansen，反卷积与正则化</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>在强观测和弱观测方向上分别求解</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>两个无量纲状态分量各对应一个读数。第一项读数等于第一分量，第二项读数等于第二分量乘 0.1。记录的读数是 1 和 0.2。</dd></div>
+  <div><dt>问题</dt><dd>求直接反推的结果，再求正则权重为 0.01 时的结果。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>直接除以各自的观测系数，得到 <strong>(1, 2)</strong>。正则化目标在两个分量上可分开最小化。设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 为其中一个读数对状态的系数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>i</mi></msub></mrow></math></span> 为第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 个读数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow></math></span> 为对应的状态分量。对一元二次函数求导后令导数为零，可求得估计值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mi>x</mi><mo>&#x0005E;</mo></mover><mrow><mi>&#x003BB;</mi><mo>&#x0002C;</mo><mi>i</mi></mrow></msub></mrow></math></span>。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover accent="true"><mi>x</mi><mo>&#x0005E;</mo></mover><mrow><mi>&#x003BB;</mi><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>a</mi><msub><mi>b</mi><mi>i</mi></msub></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003BB;</mi></mrow></mfrac></mrow></math>
+</div>
+<p>第一项为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>1.01</mn></mrow></math></span>，约 <strong>0.990</strong>。第二项为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.02</mn><mo>&#x0002F;</mo><mn>0.02</mn></mrow></math></span>，等于 <strong>1</strong>。两项接受的惩罚权重相同，弱观测方向更容易被惩罚改变，因为移动这个分量对拟合残差的影响较小。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>明确哪些信息来自数据</h2><section class="practice">
+<h3>练习 · 第二个观测系数变为零</h3>
+<p>如果第二个传感器对第二个状态分量完全不响应，有正则项时这个分量会被估成多少？这个数能从读数中验证吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>最小平方长度的零中心惩罚会把它设成 0。该分量没有出现在读数模型里，观测无法验证这个值。要验证它，需要增加有灵敏度的观测或独立的状态信息。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 逆问题、观测算子与 Tikhonov 正则化</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/continuous-modeling-identifiability.html">2.3 灵敏度矩阵与参数可识别性<span>连续系统建模 · 先修</span></a><div class="graph-neighbor graph-pending">5.1 奇异值分解<span>线性代数 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="inverse-card">Tikhonov 正则化<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-inverse-error.html">《连续系统建模》5.2 正则化偏差 (regularization bias) 与噪声放大 (noise amplification)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么正则化后的逆问题可以有唯一解，但实验本身仍可能无法区分某个方向上的状态？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>唯一性来自数据残差和惩罚共同构成的目标。某个方向如果不影响观测，该方向的估计由惩罚决定。实验能区分什么，需要另查观测算子的灵敏度或可识别性。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="inverse-card" aria-label="Tikhonov 正则化 (Tikhonov regularization)"><div class="term-inner"><h2>Tikhonov 正则化 (Tikhonov regularization)</h2><p>给反推问题的拟合残差加上平方惩罚，以限制弱观测方向上的剧烈变化。权重控制拟合程度和解的幅度，影响偏差与噪声敏感度。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 守恒方程与源汇项 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 守恒方程与源汇项</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-4-1.html">1.1 常微分方程模型<span>连续系统建模 · 先修</span></a><div class="graph-neighbor graph-pending">4.2 边值问题与偏微分方程分类<span>微分方程与动力系统 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="balance-card">守恒方程<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-flux-balance.html">《连续系统建模》4.1 有限体积法 (finite volume method)、控制体 (control volume) 与数值通量 (numerical flux)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
+      <details open><summary>第 1 章 · 从守恒关系写模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-1.html"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="../lessons/mathematical-modeling-4-3.html"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 仿真怎样检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details><summary>第 4 章 · 从守恒方程到离散模型</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="../lessons/continuous-modeling-manufactured.html"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details><summary>第 5 章 · 带观测的逆问题与预测检验</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-inverse.html"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#balance">从流进、流出和额外加入记账</a></li><li><a href="#steady">找到净变化为零的状态</a></li><li><a href="#example">例题 · 先算初始变化率，再算平衡量</a></li><li><a href="#exercise">把额外加盐写成源项</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 从守恒关系写模型</p>
+        <h1>守恒方程与源汇项</h1>
+        <p class="translation" lang="en">(conservation equations and source and sink terms)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-4-1.html">《连续系统建模》1.1 常微分方程模型 (ordinary differential equation model)</a></li></ul></section><p>水箱一边进水一边排水，还可能有人直接加盐。想知道盐有多少，先划出水箱边界，把每分钟流进和流出的水量换成盐量，再把源和汇加进去。</p>
+<section class="topic" id="balance"><h2>从流进、流出和额外加入记账</h2><div class="formal definition">
+<h3><span class="statement-label">定义 1.2.1</span> <button type="button" class="term" data-card="balance-card">守恒方程 (conservation equation)</button></h3>
+<p>在选定的区域里，存量的变化率等于边界流入率减去流出率，再加上区域内的净产生率。源项 (source term) 记产生率，汇项 (sink term) 记消耗率。两者相减得到净产生率，各项都以单位时间内的存量变化来计。</p>
+</div>
+<p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 分钟水箱里的盐质量，单位是克。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span> 为固定水体积，单位是升，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>V</mi></mrow></math></span> 为均匀混合后的盐浓度。设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow></msub></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub></mrow></math></span> 分别是进、出水体积流率，单位是升/分钟。进水浓度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow></msub></mrow></math></span> 用克/升计。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是从其他途径加盐的净速率，单位为克/分钟。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>M</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>q</mi><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow></msub><msub><mi>c</mi><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow></msub><mo>&#x02212;</mo><msub><mi>q</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mfrac><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mi>V</mi></mfrac><mo>&#x0002B;</mo><mi>S</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math>
+</div>
+<p>体积固定要求进出水量补平。若体积也在变化，就给体积另写「流入减流出」的方程，并在浓度中使用当时的体积。</p>
+</section><section class="topic" id="steady"><h2>找到净变化为零的状态</h2><p>在输入、输出和体积都固定的情形，可以令右边为零，求平衡值。此时进来的盐仍可持续从出口排出，只是单位时间的流入和净加入恰好等于流出，箱内总量保持不变。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>先算初始变化率，再算平衡量</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>水箱 10 升，进出水都是每分钟 2 升。来水每升 3 克盐，箱内起初有 10 克，其他途径不加盐。</dd></div>
+  <div><dt>问题</dt><dd>开始时每分钟盐量变化多少？固定条件下，哪个存量使变化率为零？</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>流入为 6 克/分钟。起初浓度为 1 克/升，流出为 2 克/分钟，所以净增加 <strong>4 克/分钟</strong>。平衡时浓度也要达到 3 克/升，流出才是 6 克/分钟。对应盐量 <strong>30 克</strong>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>把额外加盐写成源项</h2><section class="practice">
+<h3>练习 · 再有每分钟两克盐直接加入</h3>
+<p>若其他条件相同，额外加入速度为每分钟 2 克，新的平衡盐量是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>总进入率为 8 克/分钟。流出也要为 8，所以箱内浓度需为每升 4 克，十升里有 40 克。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 守恒方程与源汇项</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-4-1.html">1.1 常微分方程模型<span>连续系统建模 · 先修</span></a><div class="graph-neighbor graph-pending">4.2 边值问题与偏微分方程分类<span>微分方程与动力系统 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="balance-card">守恒方程<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-flux-balance.html">《连续系统建模》4.1 有限体积法 (finite volume method)、控制体 (control volume) 与数值通量 (numerical flux)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么进水是每分钟几升，还不能直接在盐的守恒方程里相加？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>左边描述盐质量的变化率。要先用流入水量乘盐浓度，把升/分钟换成克盐/分钟，才能和其他贡献相加。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="balance-card" aria-label="守恒方程 (conservation equation)"><div class="term-inner"><h2>守恒方程 (conservation equation)</h2><p>先划边界再记流入、流出和区域内源汇。等式两边使用同一种存量在单位时间内的变化。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

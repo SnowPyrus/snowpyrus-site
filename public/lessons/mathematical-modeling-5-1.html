@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1 模型验证与灵敏度分析 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 模型验证与灵敏度分析</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-3.html">2.2 模型拟合与残差<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-4.html">2.3 实验设计与经验模型<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-2.html">1.2 蒙特卡罗模拟与模拟误差<span>随机建模与仿真 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="validation-card">验证与灵敏度<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-5-2.html">《建模方法与验证》3.2 模型比较 (model comparison) 与建模报告 (modeling report)</a></li><li><a href="../lessons/mathematical-modeling-5-3.html">《建模方法与验证》4.1 不确定性传播 (uncertainty propagation) 与稳健决策 (robust decision-making)</a></li><li><a href="../lessons/modeling-discrepancy.html">《建模方法与验证》5.2 模型偏差 (model discrepancy)、观测误差 (observation error) 与校准混淆 (calibration confounding)</a></li><li><a href="../lessons/continuous-modeling-validation.html">《连续系统建模》3.2 模型有效性检验 (validation)、观测不确定性与求解器误差</a></li><li>《数据科学》7.4 未测混杂 (unmeasured confounding)、敏感性分析 (sensitivity analysis) 与可迁移性 (transportability) <small class="catalog-status">待发布</small></li><li>《金融学基础》4.3 情景估值 (scenario valuation) 与敏感性分析 (sensitivity analysis) <small class="catalog-status">待发布</small></li><li>《公司金融》2.3 敏感性分析 (sensitivity analysis) 与盈亏平衡点 (break-even point) <small class="catalog-status">待发布</small></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematical-modeling.html">建模方法与验证</a></h2>
+      <details><summary>第 1 章 · 从现实问题到模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-1.html"><span class="lesson-number">1.1</span><span>问题抽象与建模假设</span></a></li><li><a href="../lessons/modeling-objectives-criteria.html"><span class="lesson-number">1.2</span><span>评价标准与适用范围</span></a></li><li><a href="../lessons/mathematical-modeling-1-5.html"><span class="lesson-number">1.3</span><span>量纲分析与无量纲化</span></a></li></ol></details><details><summary>第 2 章 · 从基线到经验模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-2.html"><span class="lesson-number">2.1</span><span>离散时间模型</span></a></li><li><a href="../lessons/mathematical-modeling-1-3.html"><span class="lesson-number">2.2</span><span>模型拟合与残差</span></a></li><li><a href="../lessons/mathematical-modeling-1-4.html"><span class="lesson-number">2.3</span><span>实验设计与经验模型</span></a></li><li><a href="../lessons/modeling-baseline-outliers.html"><span class="lesson-number">2.4</span><span>基线模型与异常观测</span></a></li></ol></details><details open><summary>第 3 章 · 怎样验证和比较</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">3.1</span><span>模型验证与灵敏度分析</span></a></li><li><a href="../lessons/mathematical-modeling-5-2.html"><span class="lesson-number">3.2</span><span>模型比较与建模报告</span></a></li><li><a href="../lessons/modeling-evidence-report.html"><span class="lesson-number">3.3</span><span>证据链与结果复核</span></a></li></ol></details><details><summary>第 4 章 · 从不确定性到综合项目</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-3.html"><span class="lesson-number">4.1</span><span>不确定性传播与稳健决策</span></a></li><li><a href="../lessons/mathematical-modeling-5-4.html"><span class="lesson-number">4.2</span><span>综合项目第一阶段与资源配置</span></a></li></ol></details><details><summary>第 5 章 · 校准、验证与模型外推</summary><ol class="contents"><li><a href="../lessons/modeling-calibration-design.html"><span class="lesson-number">5.1</span><span>结构可辨识性、实际可辨识性与试验设计</span></a></li><li><a href="../lessons/modeling-discrepancy.html"><span class="lesson-number">5.2</span><span>模型偏差、观测误差与校准混淆</span></a></li><li><a href="../lessons/modeling-independent-validation.html"><span class="lesson-number">5.3</span><span>外部验证、验证域与外推</span></a></li><li><a href="../lessons/modeling-decision-sensitivity.html"><span class="lesson-number">5.4</span><span>情景敏感性、决策阈值与稳健性边界</span></a></li><li><a href="../lessons/modeling-validation-dossier-mastery.html"><span class="lesson-number">5.5</span><span>服务成本与方案翻转</span></a></li><li><a href="../lessons/modeling-validation-dossier.html"><span class="lesson-number">5.6</span><span>验证论证与独立复核</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#validation">用新观测检验指定用途</a></li><li><a href="#sensitivity">一项参数变动会传到哪里</a></li><li><a href="#example">例题 · 90 秒的决定会不会改变</a></li><li><a href="#exercise">分辨要补测参数还是做验证</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.1</span> 怎样验证和比较</p>
+        <h1>模型验证与灵敏度分析</h1>
+        <p class="translation" lang="en">(model validation and sensitivity analysis)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-1-3.html">《建模方法与验证》2.2 模型拟合 (model fitting) 与残差 (residual)</a></li><li><a href="../lessons/mathematical-modeling-1-4.html">《建模方法与验证》2.3 实验设计 (experimental design) 与经验模型 (empirical model)</a></li></ul></section><p>在前面的实验里，我们用 10 页和 30 页的记录拟合出一条直线。固定参数后，两次 20 页任务偏离预测 1 秒和 4 秒。想知道模型能否帮我们安排时间，还要分开问两件事。新记录上的误差能不能接受？如果估出的参数有一点变化，安排结果会变多少？</p>
+<section class="topic" id="validation"><h2>用新观测检验指定用途</h2><div class="formal definition">
+<h3><span class="statement-label">定义 3.1.1</span> <button type="button" class="term" data-card="validation-card">模型验证 (model validation)</button></h3>
+<p>模型验证用适合当前用途的新观测评价已经确定的模型。做验证前，选定要检验的场景和评价标准。对打印任务，可以检验指定机器在一组页数上的预测误差是否超过允许范围。</p>
+</div>
+<p>记录每次的页数、设置与误差。若越到大页数越容易低估，可以进一步调查是否会出现停顿或单位速度的变化。若误差只在换机器后增大，应分机器报告。把所有误差只合成一个平均数，会丢掉这些方向和场景的信息。<a href="https://itl.nist.gov/div898/handbook/pmd/section4/pmd44.htm">NIST/SEMATECH 残差诊断</a></p>
+</section><section class="topic" id="sensitivity"><h2>一项参数变动会传到哪里</h2><div class="formal definition">
+<h3><span class="statement-label">定义 3.1.2</span> 灵敏度分析 (sensitivity analysis)</h3>
+<p>灵敏度分析考察模型输入、参数或假设变化时，预测或决策怎样随之改变。先说清允许哪些量改变，以及每个改变的范围。</p>
+</div>
+<p>固定页数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>。打印时间的预测 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 由准备时间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 加逐页用时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>n</mi></mrow></math></span> 得到，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 是每页用时。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>s</mi></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>a</mi></mrow></math></span> 表示两项参数的改变量，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi></mrow></math></span> 表示新值减原值。预测的改变量记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>T</mi></mrow></math></span>。</p>
+<div class="formal proposition">
+<h3><span class="statement-label">命题 3.1.3</span> 两项参数的影响可以直接相加</h3>
+<p>在固定页数的条件下，预测的改变量等于准备时间的改变量加上每页用时的改变量乘页数。这个关系对任意两组参数都成立。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>T</mi><mo>&#x0003D;</mo><mi>&#x00394;</mi><mi>s</mi><mo>&#x0002B;</mo><mi>n</mi><mspace width="0.167em" /><mi>&#x00394;</mi><mi>a</mi></mrow></math>
+</div>
+<p><strong>证明。</strong> 将新参数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0002B;</mo><mi>&#x00394;</mi><mi>s</mi></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002B;</mo><mi>&#x00394;</mi><mi>a</mi></mrow></math></span> 代入总用时。减去原来的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0002B;</mo><mi>a</mi><mi>n</mi></mrow></math></span> 后，准备时间留下 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>s</mi></mrow></math></span>，逐页用时留下 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mspace width="0.167em" /><mi>&#x00394;</mi><mi>a</mi></mrow></math></span>，两项相加即为所求。</p>
+</div>
+<p>准备时间多 1 秒，任何页数都多 1 秒。每页用时多 0.1 秒，20 页会多 2 秒，30 页会多 3 秒。页数越大，相同的速度误差对总用时的影响越大。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>90 秒的决定会不会改变</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>标称的准备时间为 30 秒，每页 2 秒。另考虑准备时间 28 到 32 秒、每页用时 1.9 到 2.1 秒，两个区间内的值可以任意组合。</dd></div>
+  <div><dt>问题</dt><dd>分别在 20 页和 30 页时求预测范围。若只有 90 秒，哪些决定在这些参数下都成立？</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>页数为正，两项参数越大，总用时越长。最短用时由两个下界给出，最长用时由两个上界给出。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th style="text-align:right">页数</th>
+<th style="text-align:right">标称用时</th>
+<th style="text-align:right">最短</th>
+<th style="text-align:right">最长</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">20</td>
+<td style="text-align:right">70 秒</td>
+<td style="text-align:right">66 秒</td>
+<td style="text-align:right">74 秒</td>
+</tr>
+<tr>
+<td style="text-align:right">30</td>
+<td style="text-align:right">90 秒</td>
+<td style="text-align:right">85 秒</td>
+<td style="text-align:right">95 秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>按给定范围，<strong>20 页总能在 90 秒内完成</strong>。30 页在标称条件下恰好够，换成较慢的参数组合就可能超时。这里的范围来自题目的参数假设，用来检查决策怎样变。要确定这些假设适不适合实际机器，可在接近期限的页数上另做测量。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>分辨要补测参数还是做验证</h2><section class="practice">
+<h3>练习 · 把测量用在更影响决定的一项上</h3>
+<p>计划打印 40 页。准备时间可能在原估计上下 2 秒，每页耗时可能在原估计上下 0.1 秒。只改变一项时，哪项会让总用时变化更大？要判断最终预测准不准，还要看什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>准备时间带来最多 2 秒变化，每页耗时带来最多 4 秒变化。在这些范围内可以优先测准每页耗时。固定更新后的模型，再在独立的 40 页任务上比较预测与实测，才知道预测误差是否符合用途。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 模型验证与灵敏度分析</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-3.html">2.2 模型拟合与残差<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-4.html">2.3 实验设计与经验模型<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-2.html">1.2 蒙特卡罗模拟与模拟误差<span>随机建模与仿真 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="validation-card">验证与灵敏度<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-5-2.html">《建模方法与验证》3.2 模型比较 (model comparison) 与建模报告 (modeling report)</a></li><li><a href="../lessons/mathematical-modeling-5-3.html">《建模方法与验证》4.1 不确定性传播 (uncertainty propagation) 与稳健决策 (robust decision-making)</a></li><li><a href="../lessons/modeling-discrepancy.html">《建模方法与验证》5.2 模型偏差 (model discrepancy)、观测误差 (observation error) 与校准混淆 (calibration confounding)</a></li><li><a href="../lessons/continuous-modeling-validation.html">《连续系统建模》3.2 模型有效性检验 (validation)、观测不确定性与求解器误差</a></li><li>《数据科学》7.4 未测混杂 (unmeasured confounding)、敏感性分析 (sensitivity analysis) 与可迁移性 (transportability) <small class="catalog-status">待发布</small></li><li>《金融学基础》4.3 情景估值 (scenario valuation) 与敏感性分析 (sensitivity analysis) <small class="catalog-status">待发布</small></li><li>《公司金融》2.3 敏感性分析 (sensitivity analysis) 与盈亏平衡点 (break-even point) <small class="catalog-status">待发布</small></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>一个参数在你设定的范围内怎样变化，都几乎不改变模型预测。这个结果说明了什么？要说模型能预测下一次任务，还缺哪类依据？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它说明在当前范围和任务中，预测对这个参数不敏感。还要用固定模型预测新的同类任务，记下实际结果并按事先的误差标准检验。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="validation-card" aria-label="验证与灵敏度 (validation and sensitivity)"><div class="term-inner"><h2>验证与灵敏度 (validation and sensitivity)</h2><p>验证看固定模型在新观测上表现如何。灵敏度看改变参数或假设会怎样改变预测。两者共同帮助判断模型能否支持预定用途。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

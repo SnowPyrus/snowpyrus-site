@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.4 基线模型与异常观测 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.4 基线模型与异常观测</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-2.html">2.1 离散时间模型<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-3.html">2.2 模型拟合与残差<span>建模方法与验证 · 先修</span></a><div class="graph-neighbor graph-pending">2.4 数据质量检查与可复现清洗<span>数据科学 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="baseline-card">基线模型<span>概念卡</span></button></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematical-modeling.html">建模方法与验证</a></h2>
+      <details><summary>第 1 章 · 从现实问题到模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-1.html"><span class="lesson-number">1.1</span><span>问题抽象与建模假设</span></a></li><li><a href="../lessons/modeling-objectives-criteria.html"><span class="lesson-number">1.2</span><span>评价标准与适用范围</span></a></li><li><a href="../lessons/mathematical-modeling-1-5.html"><span class="lesson-number">1.3</span><span>量纲分析与无量纲化</span></a></li></ol></details><details open><summary>第 2 章 · 从基线到经验模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-2.html"><span class="lesson-number">2.1</span><span>离散时间模型</span></a></li><li><a href="../lessons/mathematical-modeling-1-3.html"><span class="lesson-number">2.2</span><span>模型拟合与残差</span></a></li><li><a href="../lessons/mathematical-modeling-1-4.html"><span class="lesson-number">2.3</span><span>实验设计与经验模型</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.4</span><span>基线模型与异常观测</span></a></li></ol></details><details><summary>第 3 章 · 怎样验证和比较</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-1.html"><span class="lesson-number">3.1</span><span>模型验证与灵敏度分析</span></a></li><li><a href="../lessons/mathematical-modeling-5-2.html"><span class="lesson-number">3.2</span><span>模型比较与建模报告</span></a></li><li><a href="../lessons/modeling-evidence-report.html"><span class="lesson-number">3.3</span><span>证据链与结果复核</span></a></li></ol></details><details><summary>第 4 章 · 从不确定性到综合项目</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-3.html"><span class="lesson-number">4.1</span><span>不确定性传播与稳健决策</span></a></li><li><a href="../lessons/mathematical-modeling-5-4.html"><span class="lesson-number">4.2</span><span>综合项目第一阶段与资源配置</span></a></li></ol></details><details><summary>第 5 章 · 校准、验证与模型外推</summary><ol class="contents"><li><a href="../lessons/modeling-calibration-design.html"><span class="lesson-number">5.1</span><span>结构可辨识性、实际可辨识性与试验设计</span></a></li><li><a href="../lessons/modeling-discrepancy.html"><span class="lesson-number">5.2</span><span>模型偏差、观测误差与校准混淆</span></a></li><li><a href="../lessons/modeling-independent-validation.html"><span class="lesson-number">5.3</span><span>外部验证、验证域与外推</span></a></li><li><a href="../lessons/modeling-decision-sensitivity.html"><span class="lesson-number">5.4</span><span>情景敏感性、决策阈值与稳健性边界</span></a></li><li><a href="../lessons/modeling-validation-dossier-mastery.html"><span class="lesson-number">5.5</span><span>服务成本与方案翻转</span></a></li><li><a href="../lessons/modeling-validation-dossier.html"><span class="lesson-number">5.6</span><span>验证论证与独立复核</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#baseline">先给复杂模型一个比较对象</a></li><li><a href="#median">怎样给一个典型用时</a></li><li><a href="#example">例题 · 一次长停顿怎样影响固定估计</a></li><li><a href="#exercise">用原始记录判断怎样处理异常</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.4</span> 从基线到经验模型</p>
+        <h1>基线模型与异常观测</h1>
+        <p class="translation" lang="en">(baseline models and outliers)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-1-2.html">《建模方法与验证》2.1 离散时间模型 (discrete-time model)</a></li><li><a href="../lessons/mathematical-modeling-1-3.html">《建模方法与验证》2.2 模型拟合 (model fitting) 与残差 (residual)</a></li></ul></section><p>预测下一次同类任务要多久，可以先用一个固定值。这个办法很简单，却能给更复杂的模型一个实在的比较对象。如果记录里有一次异常长的任务，固定值应该选平均数还是中位数？答案取决于想预测什么，以及怎样给误差计分。</p>
+<section class="topic" id="baseline"><h2>先给复杂模型一个比较对象</h2><div class="formal definition">
+<h3><span class="statement-label">定义 2.4.1</span> <button type="button" class="term" data-card="baseline-card">基线模型 (baseline model)</button></h3>
+<p>基线模型是用来比较的简单方法。固定估计可以用历史平均数或中位数，按分钟预测队列也可以把当前值当作下一分钟的估计。比较时，要给基线和新模型相同的输入、预测时点和验证任务。</p>
+</div>
+<p>异常观测 (outlier) 是相对于其他观测或模型预期显得突出的记录。一次长停顿可能来自真实的卡纸，也可能来自计时起点记错。先核对原始记录和当时条件，再决定是否需要修正、分组或把这种任务纳入模型。</p>
+</section><section class="topic" id="median"><h2>怎样给一个典型用时</h2><p>若用残差平方和比较固定估计，最优值是平均数。平方会让大误差的贡献增长得更快。也可以把各条误差的绝对值相加，这叫绝对误差和 (sum of absolute errors)。</p>
+<p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 表示观测条数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 至少为 1。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></msub></mrow></math></span> 表示从小到大排列后的第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 条观测，括号里的下标表示排序位置。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 表示固定估计值，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 时的绝对误差和。求和从第一条加到第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 条。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></munderover><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mo>&#x02212;</mo><mi>c</mi><mo stretchy="false">&#x0007C;</mo></mrow></math>
+</div>
+<div class="formal proposition">
+<h3><span class="statement-label">命题 2.4.2</span> 中位数使绝对误差和最小</h3>
+<p>若观测条数是奇数，取中间那条观测就能使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 最小。若条数是偶数，两个中间值之间的任意数都能达到同一个最小值。</p>
+<p><strong>证明。</strong> 只有一条观测时，取这条观测即可使误差为零。有两条或更多观测时，将最大的值和最小的值配成一对，再把第二大和第二小配成一对，依次向中间配。对每一对，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 到两个端点的距离之和至少等于两端点的距离。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 落在两端点之间时恰好取等号。</p>
+<p>对所有配对，最里面的一对给出了最窄的区间。取这个区间内的值，就同时让每一对的误差最小。如果条数为奇数，还剩正中间的一点，取它可以令那一项的误差为零，同时仍在每一对的区间内。</p>
+</div>
+<p>中位数 (median) 在奇数条记录时就是中间值，偶数条时通常取两个中间值的平均。若样本至少有三条，只增大其中一条最大记录，排序后的中间位置不受影响，中位数保持原值。只有两条时，最大值也是两个中间值之一。例如把 1、3 改为 1、5，中位数就从 2 变为 3。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>一次长停顿怎样影响固定估计</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>同一页数的五次任务分别用 48、50、52、50、100 秒。最后一次的日志记有一次停顿。再留出一项新任务，实测用时 51 秒。</dd></div>
+  <div><dt>问题</dt><dd>算出前五条记录的平均数和中位数，分别用作固定估计，再比较在新任务上的绝对误差。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>前五条总计 300 秒，平均值是 <strong>60 秒</strong>。排序后为 48、50、50、52、100，中位数是 <strong>50 秒</strong>。在 51 秒的新任务上，两个固定估计的绝对误差分别是 9 秒和 1 秒。</p>
+<p>若用途是给一般任务一个典型耗时，中位数可以作为这个例子的简单基线。若用途是估计一组任务的总资源占用，真实出现的长停顿也会消耗时间。可以另按是否停顿分组记录，再检验哪个模型更能估计一整批任务的耗时。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>用原始记录判断怎样处理异常</h2><section class="practice">
+<h3>练习 · 看到一条特别长的记录之后</h3>
+<p>两条记录都比平时长一倍。一条的日志显示机器中途停过，另一条的计时程序重复计了一段等待。你会分别怎样记录和处理这两条数据？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>第一条是可能会再次发生的真实场景，保留记录和停顿标签。若模型限定正常运行，可以按这个条件筛选并说明范围。第二条属于计时错误，应根据原始时间戳重算。若原始时间戳缺失，标记这条记录无法用于计算，并留存原因。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.4 基线模型与异常观测</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-2.html">2.1 离散时间模型<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-3.html">2.2 模型拟合与残差<span>建模方法与验证 · 先修</span></a><div class="graph-neighbor graph-pending">2.4 数据质量检查与可复现清洗<span>数据科学 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="baseline-card">基线模型<span>概念卡</span></button></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>一个复杂模型在训练记录上误差比固定估计小。要判断它值不值得用，你会让两种方法预测什么，按什么来比较？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>先固定两种方法，再让它们预测同一批没用于拟合的新任务。用符合用途的同一误差标准比较。也要看异常长的任务会不会在这个使用场景中出现，这决定要不要单独报告它们的表现。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="baseline-card" aria-label="基线模型 (baseline model)"><div class="term-inner"><h2>基线模型 (baseline model)</h2><p>先选一个可复算的简单方法作对照。给它和新模型同样的信息，再按同样的未见数据和评价标准比较。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

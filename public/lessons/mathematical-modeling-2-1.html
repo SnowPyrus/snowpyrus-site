@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 离散概率模型 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 离散概率模型</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-1.html">1.1 问题抽象与建模假设<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-2.html">2.1 随机变量、期望与方差<span>概率论 · 先修</span></a><button type="button" class="graph-neighbor" data-card="states-card">离散概率模型<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-2-2.html">《随机建模与仿真》1.2 蒙特卡罗模拟 (Monte Carlo simulation) 与模拟误差 (Monte Carlo error)</a></li><li><a href="../lessons/mathematical-modeling-2-5.html">《随机建模与仿真》2.2 状态转移 (state transition)、吸收状态 (absorbing state) 与可靠性模型 (reliability model)</a></li><li><a href="../lessons/mathematical-modeling-2-3.html">《随机建模与仿真》3.1 决策论 (decision theory) 与期望损失 (expected loss)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/stochastic-modeling.html">随机建模与仿真</a></h2>
+      <details open><summary>第 1 章 · 随机输入与重复模拟</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>离散概率模型</span></a></li><li><a href="../lessons/mathematical-modeling-2-2.html"><span class="lesson-number">1.2</span><span>蒙特卡罗模拟与模拟误差</span></a></li><li><a href="../lessons/stochastic-modeling-mc-error.html"><span class="lesson-number">1.3</span><span>模拟重复、标准误与共同随机数</span></a></li></ol></details><details><summary>第 2 章 · 事件、队列与可靠性</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-4.html"><span class="lesson-number">2.1</span><span>随机过程与离散事件仿真</span></a></li><li><a href="../lessons/mathematical-modeling-2-5.html"><span class="lesson-number">2.2</span><span>状态转移、吸收状态与可靠性模型</span></a></li><li><a href="../lessons/stochastic-modeling-initialization.html"><span class="lesson-number">2.3</span><span>预热期与稳态输出分析</span></a></li></ol></details><details><summary>第 3 章 · 随机环境下选方案</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-3.html"><span class="lesson-number">3.1</span><span>决策论与期望损失</span></a></li><li><a href="../lessons/stochastic-modeling-scenarios.html"><span class="lesson-number">3.2</span><span>情景分析、尾部风险与方案比较</span></a></li></ol></details><details><summary>第 4 章 · 高精度仿真与输出分析</summary><ol class="contents"><li><a href="../lessons/stochastic-modeling-variance-reduction.html"><span class="lesson-number">4.1</span><span>控制变量与分层抽样</span></a></li><li><a href="../lessons/stochastic-modeling-importance.html"><span class="lesson-number">4.2</span><span>重要性采样、似然比与罕见事件</span></a></li><li><a href="../lessons/stochastic-modeling-batch-means.html"><span class="lesson-number">4.3</span><span>批均值、初值偏差与自相关</span></a></li><li><a href="../lessons/stochastic-modeling-calibration.html"><span class="lesson-number">4.4</span><span>输入模型不确定性与仿真输出误差</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study.html"><span class="lesson-number">4.5</span><span>仿真实验设计与方案比较</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study-mastery.html"><span class="lesson-number">4.6</span><span>罕见事件的加权抽样</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#states">从工况到概率表</a></li><li><a href="#expectation">把随机输出按发生概率加权</a></li><li><a href="#sampling">把概率表变成抽样规则</a></li><li><a href="#example">例题 · 求 30 页的平均用时和超时概率</a></li><li><a href="#exercise">按条件重建一个概率表</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 随机输入与重复模拟</p>
+        <h1>离散概率模型</h1>
+        <p class="translation" lang="en">(discrete probability models)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-1-1.html">《建模方法与验证》1.1 问题抽象 (problem abstraction) 与建模假设 (modeling assumption)</a></li><li><a href="../lessons/mathematics-5-2.html">《概率论》2.1 随机变量 (random variable)、期望 (expectation) 与方差 (variance)</a></li></ul></section><p>同样打印 30 页，有时机器连续出纸，有时会停顿。我们可以把这两类工况各写成一个有概率的结果，再问平均用时是多少、预留 95 秒有多大机会超时。</p>
+<section class="topic" id="states"><h2>从工况到概率表</h2><div class="formal definition">
+<h3><span class="statement-label">定义 1.1.1</span> <button type="button" class="term" data-card="states-card">离散概率模型 (discrete probability model)</button></h3>
+<p>列出有限个或可数个相互排斥的结果，并为每个结果分配非负概率。结果要覆盖考虑的全部情况，概率总和为 1。一组结果构成事件 (event)，事件的概率等于其中各结果概率之和。</p>
+</div>
+<p>工况是输入，经过耗时模型后得到输出。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 表示随机工况，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span> 表示模型给出的总用时。若多个工况给出同一个用时，求这个用时的概率时要把这些工况的概率相加。</p>
+</section><section class="topic" id="expectation"><h2>把随机输出按发生概率加权</h2><p>设有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 种工况。第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 种工况的概率记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>i</mi></msub></mrow></math></span>，对应耗时为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mi>i</mi></msub></mrow></math></span> 秒。下标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 从 1 到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span>。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>T</mi><mo stretchy="false">]</mo></mrow></math></span> 表示 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span> 的期望 (expectation)，求和号将各工况的「概率乘耗时」加起来。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>T</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></munderover><msub><mi>p</mi><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub></mrow></math>
+</div>
+<p>每个概率像一个权重。由于权重非负且加起来是 1，期望落在最短和最长用时之间。要算超时概率，则逐项检查用时有没有大于期限，只加满足条件的工况权重。</p>
+</section><section class="topic" id="sampling"><h2>把概率表变成抽样规则</h2><p>假设正常、慢两种工况的概率分别为 0.9、0.1。抽一个在 0 到 1 之间均匀分布 (uniform distribution) 的随机数，把前 0.1 的区间分配给慢工况，其余分配给正常工况。区间长度就是抽到对应工况的概率。每次重新抽取，就可以按概率表重复模拟任务。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>求 30 页的平均用时和超时概率</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>正常工况占 90%，用 90 秒。慢工况占 10%，用 110 秒。预留 95 秒。</dd></div>
+  <div><dt>问题</dt><dd>求模型的平均用时。若实际按 95 秒安排，超时概率是多少？</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>平均用时是九成乘 90 秒加一成乘 110 秒，等于 <strong>92 秒</strong>。只有慢工况的 110 秒会超出 95 秒，故超时概率为 <strong>10%</strong>。安排时间时，可以把平均用时与超时风险一起报告。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>按条件重建一个概率表</h2><section class="practice">
+<h3>练习 · 换设备后慢工况变多</h3>
+<p>保持两种耗时不变，慢工况从 10% 升到 20%。求新的平均用时与预留 95 秒的超时概率。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>正常工况概率为 80%，平均用时为 0.8 乘 90 加 0.2 乘 110，即 94 秒。超时仍对应慢工况，概率变为 20%。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 离散概率模型</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-1.html">1.1 问题抽象与建模假设<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-2.html">2.1 随机变量、期望与方差<span>概率论 · 先修</span></a><button type="button" class="graph-neighbor" data-card="states-card">离散概率模型<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-2-2.html">《随机建模与仿真》1.2 蒙特卡罗模拟 (Monte Carlo simulation) 与模拟误差 (Monte Carlo error)</a></li><li><a href="../lessons/mathematical-modeling-2-5.html">《随机建模与仿真》2.2 状态转移 (state transition)、吸收状态 (absorbing state) 与可靠性模型 (reliability model)</a></li><li><a href="../lessons/mathematical-modeling-2-3.html">《随机建模与仿真》3.1 决策论 (decision theory) 与期望损失 (expected loss)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么加权平均用时是 92 秒，就仍可能有部分任务超过 95 秒？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>期望是不同工况的加权平均。每次任务取得其中一类实际用时。只要慢工况有正概率，它就可能超过期限。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="states-card" aria-label="离散概率模型 (discrete probability model)"><div class="term-inner"><h2>离散概率模型 (discrete probability model)</h2><p>列清互不重叠且覆盖全部的工况，为各工况赋予总和为 1 的概率，再用模型算出每个工况的结果。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

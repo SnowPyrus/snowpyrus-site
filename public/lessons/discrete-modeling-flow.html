@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 费用流与守恒约束 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 费用流与守恒约束</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-2.html">2.1 图建模与网络优化<span>离散与优化建模 · 先修</span></a><div class="graph-neighbor graph-pending">2.3 最大流与最小割<span>高级算法 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="flow-card">费用流<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-network-integrality.html">《离散与优化建模》2.3 网络矩阵的全幺模性 (total unimodularity) 与整数流</a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html">《离散与优化建模》4.6 运输网络的最优性证书 (optimality certificates for network flow)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
+      <details><summary>第 1 章 · 把离散选择变成约束</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details open><summary>第 2 章 · 在网络上建模</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模与网络优化</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 互动决策与多目标权衡</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details><summary>第 4 章 · 大规模离散优化的建模与证书</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#flow">给每条弧写一个流量</a></li><li><a href="#conservation">中转节点流入多少，就送出多少</a></li><li><a href="#example">例题 · 四箱物资在两条路线之间怎么分</a></li><li><a href="#exercise">检查上下游的容量</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 在网络上建模</p>
+        <h1>费用流与守恒约束</h1>
+        <p class="translation" lang="en">(minimum-cost flow and flow conservation)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-3-2.html">《离散与优化建模》2.1 图建模 (graph modeling) 与网络优化 (network optimization)</a></li></ul></section><p>从仓库运四箱纸到会场，中转点可以换路线。每条路能运的箱数不同，收费也不同。费用流把这些限制写到每条弧上，再用守恒关系防止中转点凭空多出或少掉货物。</p>
+<section class="topic" id="flow"><h2>给每条弧写一个流量</h2><div class="formal definition">
+<h3><span class="statement-label">定义 2.2.1</span> <button type="button" class="term" data-card="flow-card">最小费用流 (minimum-cost flow)</button></h3>
+<p>给定各节点净供应量、各弧容量和单位成本，选择一组同时满足容量与守恒的流量，使运输成本之和最小。</p>
+</div>
+<p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math></span> 表示从节点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 运到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 的箱数。弧容量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math></span> 给出上限，单位成本 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math></span> 以每箱费用计。记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math></span> 为弧集合，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi></mrow></math></span> 为总成本。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Z</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02208;</mo><mi>E</mi></mrow></munder><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math>
+</div>
+</section><section class="topic" id="conservation"><h2>中转节点流入多少，就送出多少</h2><p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>i</mi></msub></mrow></math></span> 表示节点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 的净供应量。仓库供货时为正，会场需要货物时为负，中转点为零。对节点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span>，第一项加总从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 出发的弧，第二项加总进入 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 的弧。流出减流入必须等于该点的净供应，这叫流量守恒 (flow conservation)。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><munder><mo>&#x02211;</mo><mrow><mi>j</mi><mi>:</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02208;</mo><mi>E</mi></mrow></munder><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><munder><mo>&#x02211;</mo><mrow><mi>j</mi><mi>:</mi><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo>&#x0002C;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02208;</mo><mi>E</mi></mrow></munder><msub><mi>x</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>b</mi><mi>i</mi></msub></mrow></math>
+</div>
+<p>把各节点的方程相加，每条弧正负各出现一次。因此净供应量的总和必须为零。容量约束另外要求每条弧的流量在零和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math></span> 之间。这里成本与流量成正比，装一箱和两箱分别计一次和两次单位成本。<a href="https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/313d12c426c44380ccd838dff3151690_MIT15_093J_F09_lec10.pdf">MIT 15.093J 网络优化讲义</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>四箱物资在两条路线之间怎么分</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>从仓库经甲中转到会场，每箱 2 分，整条路线至多走 2 箱。经乙中转每箱 4 分，至多走 3 箱。仓库供四箱，会场收四箱。</dd></div>
+  <div><dt>问题</dt><dd>求费用最小的分流，并核对中转点守恒。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>每把一箱从乙转到甲就少 2 分，直到甲的容量用完。因此甲 <strong>2 箱</strong>，乙 <strong>2 箱</strong>，最低费用 <strong>12 分</strong>。各中转点收到几箱就发出几箱。仓库流出四箱，会场流入四箱，净供应总和为零。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>检查上下游的容量</h2><section class="practice">
+<h3>练习 · 甲的第二段减到一箱</h3>
+<p>若经甲的第一段仍可运 2 箱，第二段只能运 1 箱，而且中转点不能留货，新的可行分配是什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>甲两段通过的量必须相等，故甲最多 1 箱。乙最多 3 箱，四箱总需求要求甲 1、乙 3，成本为 2 加 12，即 14 分。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 费用流与守恒约束</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-2.html">2.1 图建模与网络优化<span>离散与优化建模 · 先修</span></a><div class="graph-neighbor graph-pending">2.3 最大流与最小割<span>高级算法 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="flow-card">费用流<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-network-integrality.html">《离散与优化建模》2.3 网络矩阵的全幺模性 (total unimodularity) 与整数流</a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html">《离散与优化建模》4.6 运输网络的最优性证书 (optimality certificates for network flow)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>一条路线两段之间出现 2 箱流入、1 箱流出，可能是哪条模型假设变了？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>若中转点可存货或在当地消耗一箱，需要给它加入存量变化或净需求。按照最初的纯中转假设，两段流量应相等。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="flow-card" aria-label="费用流 (minimum-cost flow)"><div class="term-inner"><h2>费用流 (minimum-cost flow)</h2><p>边上检查容量，节点上检查流出减流入，最后把每条弧的流量乘单位费用求和。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

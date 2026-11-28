@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.5 服务成本与方案翻转 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 服务成本与方案翻转</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/modeling-decision-sensitivity.html">5.4 情景敏感性、决策阈值与稳健性边界<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistics-sampling-distributions.html">1.2 抽样分布、标准误与枢轴量<span>数理统计 · 先修</span></a><button type="button" class="graph-neighbor" data-card="paired-card">配对成本差<span>概念卡</span></button></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematical-modeling.html">建模方法与验证</a></h2>
+      <details><summary>第 1 章 · 从现实问题到模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-1.html"><span class="lesson-number">1.1</span><span>问题抽象与建模假设</span></a></li><li><a href="../lessons/modeling-objectives-criteria.html"><span class="lesson-number">1.2</span><span>评价标准与适用范围</span></a></li><li><a href="../lessons/mathematical-modeling-1-5.html"><span class="lesson-number">1.3</span><span>量纲分析与无量纲化</span></a></li></ol></details><details><summary>第 2 章 · 从基线到经验模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-2.html"><span class="lesson-number">2.1</span><span>离散时间模型</span></a></li><li><a href="../lessons/mathematical-modeling-1-3.html"><span class="lesson-number">2.2</span><span>模型拟合与残差</span></a></li><li><a href="../lessons/mathematical-modeling-1-4.html"><span class="lesson-number">2.3</span><span>实验设计与经验模型</span></a></li><li><a href="../lessons/modeling-baseline-outliers.html"><span class="lesson-number">2.4</span><span>基线模型与异常观测</span></a></li></ol></details><details><summary>第 3 章 · 怎样验证和比较</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-1.html"><span class="lesson-number">3.1</span><span>模型验证与灵敏度分析</span></a></li><li><a href="../lessons/mathematical-modeling-5-2.html"><span class="lesson-number">3.2</span><span>模型比较与建模报告</span></a></li><li><a href="../lessons/modeling-evidence-report.html"><span class="lesson-number">3.3</span><span>证据链与结果复核</span></a></li></ol></details><details><summary>第 4 章 · 从不确定性到综合项目</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-3.html"><span class="lesson-number">4.1</span><span>不确定性传播与稳健决策</span></a></li><li><a href="../lessons/mathematical-modeling-5-4.html"><span class="lesson-number">4.2</span><span>综合项目第一阶段与资源配置</span></a></li></ol></details><details open><summary>第 5 章 · 校准、验证与模型外推</summary><ol class="contents"><li><a href="../lessons/modeling-calibration-design.html"><span class="lesson-number">5.1</span><span>结构可辨识性、实际可辨识性与试验设计</span></a></li><li><a href="../lessons/modeling-discrepancy.html"><span class="lesson-number">5.2</span><span>模型偏差、观测误差与校准混淆</span></a></li><li><a href="../lessons/modeling-independent-validation.html"><span class="lesson-number">5.3</span><span>外部验证、验证域与外推</span></a></li><li><a href="../lessons/modeling-decision-sensitivity.html"><span class="lesson-number">5.4</span><span>情景敏感性、决策阈值与稳健性边界</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.5</span><span>服务成本与方案翻转</span></a></li><li><a href="../lessons/modeling-validation-dossier.html"><span class="lesson-number">5.6</span><span>验证论证与独立复核</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#paired-comparison">把比较放在同一批条件里</a></li><li><a href="#interval">用差值估计平均成本有没有跨过零</a></li><li><a href="#example">例题 · 改方案的额外费用会不会改变结论</a></li><li><a href="#exercise">复查独立观测的单位</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.5</span> 校准、验证与模型外推</p>
+        <h1>服务成本与方案翻转</h1>
+        <p class="translation" lang="en">(service costs and decision thresholds)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/modeling-decision-sensitivity.html">《建模方法与验证》5.4 情景敏感性 (scenario sensitivity)、决策阈值 (decision threshold) 与稳健性边界 (robustness boundary)</a></li><li><a href="../lessons/statistics-sampling-distributions.html">《数理统计》1.2 抽样分布 (sampling distribution)、标准误 (standard error) 与枢轴量 (pivotal quantity)</a></li></ul></section><p>两个方案在标称成本下打平。几批试验里，乙方案看起来更便宜，但机器状态也在随批次变化。为了判断这是否足以改变选择，我们给每个试验批次安排可以配对的两套任务，并计算每一对的成本差。</p>
+<section class="topic" id="paired-comparison"><h2>把比较放在同一批条件里</h2><div class="formal definition">
+<h3><span class="statement-label">定义 5.5.1</span> <button type="button" class="term" data-card="paired-card">配对比较 (paired comparison)</button></h3>
+<p>配对比较在可对应的任务条件下各观察两种方案，再对每对结果取差。对打印服务，可以在同一个批次环境下，为甲乙各准备一份等量的工作负载，再在不同批次重复。</p>
+</div>
+<p>每对任务要有相同的页数与打印定义。若连续运行会升温，可以在不同批次改变两种方案的先后顺序。计算差值时，以批次为单位，一个批次贡献一个差值。一个批次里的多页纸共享设置与环境，都应归到这个批次。</p>
+</section><section class="topic" id="interval"><h2>用差值估计平均成本有没有跨过零</h2><p>设共有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 个配对批次，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 至少为 2。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 表示批次编号。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mrow><mi>A</mi><mo>&#x0002C;</mo><mi>i</mi></mrow></msub></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mrow><mi>B</mi><mo>&#x0002C;</mo><mi>i</mi></mrow></msub></mrow></math></span> 分别表示第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 批用甲、乙方案的成本，下标里的字母区分方案，数字区分批次。单批差值记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mi>i</mi></msub></mrow></math></span>，规定乙减甲。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>C</mi><mrow><mi>B</mi><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>C</mi><mrow><mi>A</mi><mo>&#x0002C;</mo><mi>i</mi></mrow></msub></mrow></math>
+</div>
+<p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>d</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span> 表示这些差值的平均数，上方横线表示取平均。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>d</mi></msub></mrow></math></span> 表示差值的样本标准差 (sample standard deviation)，下标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 表明它是由这一列差值计算的。求和号 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo></mrow></math></span> 将第 1 批到第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 批的平方偏差加起来。求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>d</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span> 的标准误 (standard error) 时，将 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>d</mi></msub></mrow></math></span> 除以批次数的平方根。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>s</mi><mi>d</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>m</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>d</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>d</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math>
+</div>
+<p>如果批次差值可以看作来自同一正态分布、彼此独立，且总体方差大于零，可以用配对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 区间 (paired t confidence interval) 来估计总体平均差值。记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mi>s</mi><mi>d</mi></msub><mo>&#x0002F;</mo><msqrt><mi>m</mi></msqrt></mrow></math></span>。取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mo>&#x0002A;</mo></msub></mrow></math></span> 为自由度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 分布中累计概率 0.975 的分位数，星号标记用于构造区间的临界值。下面的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x000B1;</mi></mrow></math></span> 表示分别减去和加上误差边界，得到名义置信水平为 95% 的区间。<a href="https://www.itl.nist.gov/div898/handbook/prc/section3/prc312.htm">NIST/SEMATECH 配对比较的置信区间</a></p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mi>d</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>&#x000B1;</mi><msub><mi>t</mi><mo>&#x0002A;</mo></msub><mspace width="0.167em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow></mrow></math>
+</div>
+<p>在这里，区间完全低于零表示结果支持乙的平均运行成本更低。当区间跨过零时，这批观测仍允许两种成本排序。若要求平均每批至少节省 5 分，将同一个区间与 <strong>−5 分的成本决策门槛</strong>比较。区间上端不高于该门槛时，数据支持乙达到平均节省要求。单个批次的节省仍可能低于 5 分。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>改方案的额外费用会不会改变结论</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>每个批次都让两种方案分别处理 50 项同类任务。表中为教学用模拟成本。按题设假定各批差值独立且服从同一正态分布。5 对记录对应的 95% 区间使用的 t 临界值约为 2.776。</dd></div>
+  <div><dt>问题</dt><dd>估计乙比甲平均便宜多少分，写出平均差值的区间。如果每批使用乙还要多付 5 分的切换费用，结论怎么变化？</dd></div>
+</dl>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th style="text-align:right">批次</th>
+<th style="text-align:right">甲成本</th>
+<th style="text-align:right">乙成本</th>
+<th style="text-align:right">乙减甲</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">125</td>
+<td style="text-align:right">117</td>
+<td style="text-align:right">−8</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">126</td>
+<td style="text-align:right">120</td>
+<td style="text-align:right">−6</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">119</td>
+<td style="text-align:right">115</td>
+<td style="text-align:right">−4</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">124</td>
+<td style="text-align:right">118</td>
+<td style="text-align:right">−6</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">128</td>
+<td style="text-align:right">122</td>
+<td style="text-align:right">−6</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>平均差值为 <strong>−6 分</strong>，也就是估计乙平均每批少花 6 分。各差值相对平均数的平方偏差合计 8，除以 4 后得到样本方差 2。标准误约为 0.632 分，乘临界值后区间半宽约 1.76 分。区间是 <strong>−7.76 到 −4.24 分</strong>，支持乙的平均运行成本更低。</p>
+<p>计入每批固定的 5 分切换费用，所有差值向右移 5 分，区间也移到 <strong>−2.76 到 0.76 分</strong>。平均差值的估计仍是负的，但区间跨过零。按平均总成本比较，这批数据还无法有把握地区分两种方案。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>复查独立观测的单位</h2><section class="practice">
+<h3>练习 · 把一批任务拆成五组就有五批吗</h3>
+<p>有人把一次 50 项任务的日志按页数拆成五组，再把组数 5 当作独立批次数计算标准误。怎样重新安排观测和计分，才能用上面的配对分析？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>要为独立安排的多个批次收集可比较记录。每个批次内甲乙面对同样的工作负载和测量定义，先算一个总成本差。然后以批次差值作分析。单次任务里的多组页数可以帮助定位耗时或资源消耗，不能代替这项设计里的独立重复。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 服务成本与方案翻转</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/modeling-decision-sensitivity.html">5.4 情景敏感性、决策阈值与稳健性边界<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistics-sampling-distributions.html">1.2 抽样分布、标准误与枢轴量<span>数理统计 · 先修</span></a><button type="button" class="graph-neighbor" data-card="paired-card">配对成本差<span>概念卡</span></button></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>平均差值已经算出是 −6，为什么加上每批 5 分后还要看整个区间？如果差值区间较宽，怎样获取更直接的证据？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>平均差值是这批样本的估计。实际选择比较平均运行差加上每批切换费。整个区间移动后跨过零，说明仍允许两种排序。可以继续收集按同样标准独立安排的配对批次，或测清楚哪些工况主导了成本波动。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="paired-card" aria-label="配对成本差 (paired cost difference)"><div class="term-inner"><h2>配对成本差 (paired cost difference)</h2><p>先对齐两种方案的任务条件，用每个独立批次的乙减甲做分析。将差值区间与包含切换费用的门槛比较，再判断依据是否足以改变方案。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

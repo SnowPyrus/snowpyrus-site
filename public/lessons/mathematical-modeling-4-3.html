@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 连续优化与约束校验 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 连续优化与约束校验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-1.html">1.1 离散优化与整数规划<span>离散与优化建模 · 先修</span></a><div class="graph-neighbor graph-pending">3.2 凸优化与拉格朗日函数<span>最优化 · 先修 · 待发布</span></div><div class="graph-neighbor graph-pending">3.4 投影梯度、二次规划与约束求解<span>最优化 · 延伸 · 待发布</span></div><div class="graph-neighbor graph-pending">4.4 线性规划算法与数值校验<span>高级算法 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="continuous-opt-card">连续最优与约束<span>概念卡</span></button></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
+      <details><summary>第 1 章 · 从守恒关系写模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-1.html"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details open><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 仿真怎样检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details><summary>第 4 章 · 从守恒方程到离散模型</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="../lessons/continuous-modeling-manufactured.html"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details><summary>第 5 章 · 带观测的逆问题与预测检验</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-inverse.html"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#constraints">先把多项变量缩到一个可行区间</a></li><li><a href="#candidates">同时检查内部点和区间端点</a></li><li><a href="#example">例题 · 设备容量把最优点推到哪里</a></li><li><a href="#exercise">上限改变后再检查一阶点</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 参数辨识与受约束求解</p>
+        <h1>连续优化与约束校验</h1>
+        <p class="translation" lang="en">(continuous optimization and constraint checking)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-3-1.html">《离散与优化建模》1.1 离散优化 (discrete optimization) 与整数规划 (integer programming)</a></li><li>《最优化》3.2 凸优化 (convex optimization) 与拉格朗日函数 (Lagrangian) <small class="catalog-status">待发布</small></li></ul></section><p>两台设备的负荷可以在正的范围内平滑调节。成本最低的数学点可能要求让一台设备超过上限。连续优化既要算出代价的变化方向，也要把候选值带回约束里检查。</p>
+<section class="topic" id="constraints"><h2>先把多项变量缩到一个可行区间</h2><div class="formal definition">
+<h3><span class="statement-label">定义 2.2.1</span> <button type="button" class="term" data-card="continuous-opt-card">连续优化 (continuous optimization)</button></h3>
+<p>决策变量可在某些实数范围内取值，对满足所有约束的选择优化目标。约束可能把无约束的最佳点排除，最优点也可能在边界。</p>
+</div>
+<p>总负荷为 6 单位，用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 表示第一台分到的负荷，第二台就分到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>6</mn><mo>&#x02212;</mo><mi>x</mi></mrow></math></span>。若第一台只能提供 0 到 3 单位、第二台可以接剩下的量，实际可比较的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 只在 0 到 3 的区间里。</p>
+</section><section class="topic" id="candidates"><h2>同时检查内部点和区间端点</h2><p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示总成本。例子里两台设备的耗费随负荷平方增加，第二台的系数是 2，所以</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>2</mn><mo stretchy="false">&#x00028;</mo><mn>6</mn><mo>&#x02212;</mo><mi>x</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math>
+</div>
+<p>在区间内部达到最小时，若函数可微，导数必须为零。在闭区间上比较时，还要算两个端点。对于这里的二次函数，也可以平方配项，找最靠近无约束最佳点的可行负荷。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>设备容量把最优点推到哪里</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>采用上式的成本，第一台负荷限制在 0 到 3，第二台负担剩下的量。</dd></div>
+  <div><dt>问题</dt><dd>求无约束下一阶导数为零的点，再求满足限制的最低成本。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>导数为六倍的 x 减 24，零点在 4，超出第一台容量。0 到 3 内导数一直为负，故越往右成本越小，选 <strong>x=3</strong>。两台各分 3，成本为 9 加 18，共 <strong>27 分</strong>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>上限改变后再检查一阶点</h2><section class="practice">
+<h3>练习 · 把第一台容量增到五</h3>
+<p>沿用成本，第一台现在可取 0 到 5。最佳负荷是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>零点 4 已经可行。导数在 4 左边为负、右边为正，所以选 4 和 2，成本为 16 加 8，共 24。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 连续优化与约束校验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-1.html">1.1 离散优化与整数规划<span>离散与优化建模 · 先修</span></a><div class="graph-neighbor graph-pending">3.2 凸优化与拉格朗日函数<span>最优化 · 先修 · 待发布</span></div><div class="graph-neighbor graph-pending">3.4 投影梯度、二次规划与约束求解<span>最优化 · 延伸 · 待发布</span></div><div class="graph-neighbor graph-pending">4.4 线性规划算法与数值校验<span>高级算法 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="continuous-opt-card">连续最优与约束<span>概念卡</span></button></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>用求导得到一个代价最低的点后，你会带回哪些条件核对？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>检查它是否满足各设备容量、总需求及任何单位或符号限制。如果超界，要在实际可行区间内重算并检查边界。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="continuous-opt-card" aria-label="连续最优与约束 (continuous optimization and constraints)"><div class="term-inner"><h2>连续最优与约束 (continuous optimization and constraints)</h2><p>先化出可行域。对于光滑的区间问题，比较允许的内部驻点和边界，再用原约束核对所选方案。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

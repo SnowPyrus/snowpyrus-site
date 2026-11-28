@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.6 验证论证与独立复核 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.6 验证论证与独立复核</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-4.html">4.2 综合项目第一阶段与资源配置<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/modeling-decision-sensitivity.html">5.4 情景敏感性、决策阈值与稳健性边界<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/modeling-evidence-report.html">3.3 证据链与结果复核<span>建模方法与验证 · 先修</span></a><button type="button" class="graph-neighbor" data-card="review-card">验证论证<span>概念卡</span></button></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematical-modeling.html">建模方法与验证</a></h2>
+      <details><summary>第 1 章 · 从现实问题到模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-1.html"><span class="lesson-number">1.1</span><span>问题抽象与建模假设</span></a></li><li><a href="../lessons/modeling-objectives-criteria.html"><span class="lesson-number">1.2</span><span>评价标准与适用范围</span></a></li><li><a href="../lessons/mathematical-modeling-1-5.html"><span class="lesson-number">1.3</span><span>量纲分析与无量纲化</span></a></li></ol></details><details><summary>第 2 章 · 从基线到经验模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-2.html"><span class="lesson-number">2.1</span><span>离散时间模型</span></a></li><li><a href="../lessons/mathematical-modeling-1-3.html"><span class="lesson-number">2.2</span><span>模型拟合与残差</span></a></li><li><a href="../lessons/mathematical-modeling-1-4.html"><span class="lesson-number">2.3</span><span>实验设计与经验模型</span></a></li><li><a href="../lessons/modeling-baseline-outliers.html"><span class="lesson-number">2.4</span><span>基线模型与异常观测</span></a></li></ol></details><details><summary>第 3 章 · 怎样验证和比较</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-1.html"><span class="lesson-number">3.1</span><span>模型验证与灵敏度分析</span></a></li><li><a href="../lessons/mathematical-modeling-5-2.html"><span class="lesson-number">3.2</span><span>模型比较与建模报告</span></a></li><li><a href="../lessons/modeling-evidence-report.html"><span class="lesson-number">3.3</span><span>证据链与结果复核</span></a></li></ol></details><details><summary>第 4 章 · 从不确定性到综合项目</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-3.html"><span class="lesson-number">4.1</span><span>不确定性传播与稳健决策</span></a></li><li><a href="../lessons/mathematical-modeling-5-4.html"><span class="lesson-number">4.2</span><span>综合项目第一阶段与资源配置</span></a></li></ol></details><details open><summary>第 5 章 · 校准、验证与模型外推</summary><ol class="contents"><li><a href="../lessons/modeling-calibration-design.html"><span class="lesson-number">5.1</span><span>结构可辨识性、实际可辨识性与试验设计</span></a></li><li><a href="../lessons/modeling-discrepancy.html"><span class="lesson-number">5.2</span><span>模型偏差、观测误差与校准混淆</span></a></li><li><a href="../lessons/modeling-independent-validation.html"><span class="lesson-number">5.3</span><span>外部验证、验证域与外推</span></a></li><li><a href="../lessons/modeling-decision-sensitivity.html"><span class="lesson-number">5.4</span><span>情景敏感性、决策阈值与稳健性边界</span></a></li><li><a href="../lessons/modeling-validation-dossier-mastery.html"><span class="lesson-number">5.5</span><span>服务成本与方案翻转</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.6</span><span>验证论证与独立复核</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#argument">让每项结论都能找到对应证据</a></li><li><a href="#review">把建模和最后的复核分给不同的人</a></li><li><a href="#example">例题 · 写出两台机器分配方案的验证结论</a></li><li><a href="#exercise">做一次完整的独立复核</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.6</span> 校准、验证与模型外推</p>
+        <h1>验证论证与独立复核</h1>
+        <p class="translation" lang="en">(validation arguments and independent review)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-5-4.html">《建模方法与验证》4.2 综合项目第一阶段 (capstone project, first stage) 与资源配置 (resource allocation)</a></li><li><a href="../lessons/modeling-decision-sensitivity.html">《建模方法与验证》5.4 情景敏感性 (scenario sensitivity)、决策阈值 (decision threshold) 与稳健性边界 (robustness boundary)</a></li><li><a href="../lessons/modeling-evidence-report.html">《建模方法与验证》3.3 证据链 (traceable evidence) 与结果复核 (result verification)</a></li></ul></section><p>两台打印机的分配模型已经能算出 7 份与 5 份的计划。现在要回答另一件事。这个计划能否作为某类活动的时间安排依据？最后一节把前面学过的模型、误差、验证和决策边界用到同一个结论上。</p>
+<section class="topic" id="argument"><h2>让每项结论都能找到对应证据</h2><div class="formal definition">
+<h3><span class="statement-label">定义 5.6.1</span> <button type="button" class="term" data-card="review-card">验证论证 (validation argument)</button></h3>
+<p>验证论证从明确的使用目的出发，说明哪项主张由哪些数据和计算支持，以及结论适用于哪些条件。若有未通过的检验，应能看出它影响哪项主张、需要补测哪种条件。</p>
+</div>
+<p>把「算法算得对」和「模型在实际任务中预测得够准」写成两项可检查的主张。前者可以用已知答案的算例复算，后者需要用冻结的模型预测独立观测，再按预定标准计分。若最后以是否按时作决定，还要检查哪类误差会让安排改变。<a href="https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf">NASA 模型与仿真标准的核验和验证说明</a></p>
+</section><section class="topic" id="review"><h2>把建模和最后的复核分给不同的人</h2><p>独立复核 (independent review) 让没有参加拟合或制定本次模型方案的人，从原始记录与事先约定的规则出发核对结论。在这个项目里，复核者可以先重算两台设备的预计用时，再用每批的独立记录计算完工时间和误差。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>要核对的主张</th>
+<th>可以给复核者的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分配规则算出了正确的预计时间</td>
+<td>模型版本、起止时刻的定义，以及一组可手算的示例。</td>
+</tr>
+<tr>
+<td>在指定工况预测得够准</td>
+<td>冻结模型时的参数、未参与拟合的任务、逐条预测与实测。</td>
+</tr>
+<tr>
+<td>方案可以按时完成</td>
+<td>截止时间、是否超时的判定，以及对启动等待的敏感性计算。</td>
+</tr>
+<tr>
+<td>结论能转到其他任务</td>
+<td>那些场景的独立观察，或明确哪些证据仍需收集。</td>
+</tr>
+</tbody>
+</table></div>
+<p>独立复核还要给出所用的任务编号和重算结果。若数字有差异，可以沿证据链找到究竟是时钟、纳入规则还是模型不同。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>写出两台机器分配方案的验证结论</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>把 12 份材料分给甲 7 份、乙 5 份，模型预计两台均用时 4.5 分钟。冻结该方案后，在两种工况下各做一批新任务。事先约定两批都要在 6 分钟内完成，且完工时间的绝对预测误差每批至多 1 分钟。</dd></div>
+  <div><dt>问题</dt><dd>复核整批完工时间、误差和通过结果。给出这两条记录支持的使用结论。</dd></div>
+</dl>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>批次</th>
+<th>工况</th>
+<th style="text-align:right">甲实际结束</th>
+<th style="text-align:right">乙实际结束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01</td>
+<td>两机同时可用</td>
+<td style="text-align:right">4.6 分钟</td>
+<td style="text-align:right">4.9 分钟</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>乙机启用前有额外等待</td>
+<td style="text-align:right">4.8 分钟</td>
+<td style="text-align:right">6.2 分钟</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>复核预测时，甲机是准备 1 分钟再处理 7 份，每份 0.5 分钟，合计 4.5 分钟。乙机是准备 2 分钟再处理 5 份，合计也为 4.5 分钟。并行时整批由较晚的结束时刻决定。</p>
+<p>T01 在 4.9 分钟完成，预测误差是 0.4 分钟，两项要求都达到。T02 在 6.2 分钟完成，误差是 1.7 分钟，两项都没有达到。</p>
+<p>结论可以写为「T01 对两机同时可用的工况提供了一次通过记录。包含额外启动等待的 T02 超时，且预测误差超过门槛。现有记录未满足两批都通过的要求。」后续可以把启动等待作为独立输入记录，调整分配后再用新批次验证，保留原结果供复核。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>做一次完整的独立复核</h2><section class="practice">
+<h3>练习 · 复核者拿到一条额外的计时信息</h3>
+<p>T02 的记录显示乙机在共同起点后 1.5 分钟才开始准备。保留固定的 7 份与 5 份分配，并假定单机加工模型不变。把这一等待加到乙机的预测后，整批预测是多少？如何把重算与重新验证写进报告？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>乙的预测完成时刻是 1.5 加 4.5，得到 6.0 分钟，整批预测也为 6.0 分钟。对 T02 重算后的误差是 0.2 分钟，但记录中实际完工仍晚于期限。报告将前后两个模型及计算都保留下来，用 T02 说明为何加入等待。再用事先未参与修正的新批次检验修正后的模型，并报告实际是否按时。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.6 验证论证与独立复核</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-4.html">4.2 综合项目第一阶段与资源配置<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/modeling-decision-sensitivity.html">5.4 情景敏感性、决策阈值与稳健性边界<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/modeling-evidence-report.html">3.3 证据链与结果复核<span>建模方法与验证 · 先修</span></a><button type="button" class="graph-neighbor" data-card="review-card">验证论证<span>概念卡</span></button></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>另一位读者用同一批记录完全复算出了你的结果。现在要把模型用到不同设备和不同场地，复算结果支持了什么？怎样为新的使用场景补充证据？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>复算支持原记录、方法和报告之间的一致性。转到新设备和场地时，应事先确定任务和接受标准，用原先冻结的模型预测新观测，再复核误差和是否满足期限。报告分别写清每个场景得到的证据。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="review-card" aria-label="验证论证 (validation argument)"><div class="term-inner"><h2>验证论证 (validation argument)</h2><p>把用途和主张各写清楚，为每项主张配上可独立复算的依据。新工况、未通过记录和结论改变的边界也应能追到原始结果。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

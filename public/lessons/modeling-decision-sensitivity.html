@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.4 情景敏感性、决策阈值与稳健性边界 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 情景敏感性、决策阈值与稳健性边界</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/modeling-independent-validation.html">5.3 外部验证、验证域与外推<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-3.html">4.1 不确定性传播与稳健决策<span>建模方法与验证 · 先修</span></a><button type="button" class="graph-neighbor" data-card="threshold-card">决策阈值<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/modeling-validation-dossier-mastery.html">《建模方法与验证》5.5 服务成本与方案翻转 (decision thresholds for service capacity)</a></li><li><a href="../lessons/modeling-validation-dossier.html">《建模方法与验证》5.6 验证论证 (validation argument) 与独立复核 (independent review)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematical-modeling.html">建模方法与验证</a></h2>
+      <details><summary>第 1 章 · 从现实问题到模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-1.html"><span class="lesson-number">1.1</span><span>问题抽象与建模假设</span></a></li><li><a href="../lessons/modeling-objectives-criteria.html"><span class="lesson-number">1.2</span><span>评价标准与适用范围</span></a></li><li><a href="../lessons/mathematical-modeling-1-5.html"><span class="lesson-number">1.3</span><span>量纲分析与无量纲化</span></a></li></ol></details><details><summary>第 2 章 · 从基线到经验模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-2.html"><span class="lesson-number">2.1</span><span>离散时间模型</span></a></li><li><a href="../lessons/mathematical-modeling-1-3.html"><span class="lesson-number">2.2</span><span>模型拟合与残差</span></a></li><li><a href="../lessons/mathematical-modeling-1-4.html"><span class="lesson-number">2.3</span><span>实验设计与经验模型</span></a></li><li><a href="../lessons/modeling-baseline-outliers.html"><span class="lesson-number">2.4</span><span>基线模型与异常观测</span></a></li></ol></details><details><summary>第 3 章 · 怎样验证和比较</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-1.html"><span class="lesson-number">3.1</span><span>模型验证与灵敏度分析</span></a></li><li><a href="../lessons/mathematical-modeling-5-2.html"><span class="lesson-number">3.2</span><span>模型比较与建模报告</span></a></li><li><a href="../lessons/modeling-evidence-report.html"><span class="lesson-number">3.3</span><span>证据链与结果复核</span></a></li></ol></details><details><summary>第 4 章 · 从不确定性到综合项目</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-3.html"><span class="lesson-number">4.1</span><span>不确定性传播与稳健决策</span></a></li><li><a href="../lessons/mathematical-modeling-5-4.html"><span class="lesson-number">4.2</span><span>综合项目第一阶段与资源配置</span></a></li></ol></details><details open><summary>第 5 章 · 校准、验证与模型外推</summary><ol class="contents"><li><a href="../lessons/modeling-calibration-design.html"><span class="lesson-number">5.1</span><span>结构可辨识性、实际可辨识性与试验设计</span></a></li><li><a href="../lessons/modeling-discrepancy.html"><span class="lesson-number">5.2</span><span>模型偏差、观测误差与校准混淆</span></a></li><li><a href="../lessons/modeling-independent-validation.html"><span class="lesson-number">5.3</span><span>外部验证、验证域与外推</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>情景敏感性、决策阈值与稳健性边界</span></a></li><li><a href="../lessons/modeling-validation-dossier-mastery.html"><span class="lesson-number">5.5</span><span>服务成本与方案翻转</span></a></li><li><a href="../lessons/modeling-validation-dossier.html"><span class="lesson-number">5.6</span><span>验证论证与独立复核</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#threshold">找到两种方案的分界</a></li><li><a href="#robustness">当参数变化时，边界也会移动</a></li><li><a href="#example">例题 · 工作量在 40、50、70 项时怎么选</a></li><li><a href="#exercise">看看哪些假设直接改变边界</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.4</span> 校准、验证与模型外推</p>
+        <h1>情景敏感性、决策阈值与稳健性边界</h1>
+        <p class="translation" lang="en">(scenario sensitivity, decision thresholds, and robustness boundaries)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/modeling-independent-validation.html">《建模方法与验证》5.3 外部验证 (external validation)、验证域 (validation domain) 与外推 (extrapolation)</a></li><li><a href="../lessons/mathematical-modeling-5-3.html">《建模方法与验证》4.1 不确定性传播 (uncertainty propagation) 与稳健决策 (robust decision-making)</a></li></ul></section><p>为打印服务加开一台设备，需要多付启动成本，却可以降低每份材料的平均处理成本。工作量小时可能适合维持原设备，工作量大时另一种方案可能更便宜。接下来求出哪一项条件跨过去以后，方案的排序就会变。</p>
+<section class="topic" id="threshold"><h2>找到两种方案的分界</h2><div class="formal definition">
+<h3><span class="statement-label">定义 5.4.1</span> <button type="button" class="term" data-card="threshold-card">决策阈值 (decision threshold)</button></h3>
+<p>决策阈值是让选择发生改变的临界条件。若两种方案都满足约束，且按成本选，成本差由正变负的位置就是一条选择边界。</p>
+</div>
+<p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 表示一批任务的数量，取非负整数。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>A</mi></msub><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>B</mi></msub><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示两种方案的总成本，下标区分方案，单位为成本分。甲方案的启动成本是 20 分，每项任务 2 分。乙方案的启动成本是 70 分，每项任务 1 分。令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>C</mi></mrow></math></span> 表示乙减甲的差值。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>C</mi><mo>&#x0003D;</mo><msub><mi>C</mi><mi>B</mi></msub><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>C</mi><mi>A</mi></msub><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>50</mn><mo>&#x02212;</mo><mi>n</mi></mrow></math>
+</div>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>C</mi></mrow></math></span> 为正时甲的成本小，为负时乙的成本小。在 50 项时两边相等。先假设两种方案在这些工作量下都满足期限等约束。如果某种方案做不完，就要先按约束检查可行性。</p>
+</section><section class="topic" id="robustness"><h2>当参数变化时，边界也会移动</h2><p>情景敏感性 (scenario sensitivity) 检查在不同工况下，决定会不会变化。现在让甲方案每项的成本 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 在 1.8 到 2.2 分之间变动，其他成本保持不变。在每种想定下，乙减甲等于乙多出的启动成本 50 分，减去乙在逐项处理上的节省。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>C</mi><mo>&#x0003D;</mo><mn>50</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mi>n</mi></mrow></math>
+</div>
+<div class="formal proposition">
+<h3><span class="statement-label">命题 5.4.2</span> 用差值范围判断选择是否稳健</h3>
+<p>固定工作量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>，因为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 非负，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>C</mi></mrow></math></span> 最小发生在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003D;</mo><mn>2.2</mn></mrow></math></span> 时，最大在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003D;</mo><mn>1.8</mn></mrow></math></span> 时。若最小值仍大于零，甲始终更便宜。若最大值仍小于零，乙始终更便宜。</p>
+<p><strong>推导。</strong> 代入两个端点，得到最小差值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>50</mn><mo>&#x02212;</mo><mn>1.2</mn><mi>n</mi></mrow></math></span>，最大差值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>50</mn><mo>&#x02212;</mo><mn>0.8</mn><mi>n</mi></mrow></math></span>。在区间内部改变 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>，差值沿直线在这两个结果之间变化。因此，比较整个差值范围与 0 的位置，就能判断排序是否完全一致。</p>
+</div>
+<p>以整数工作量计，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 至多 41 时，甲在给定情景里都更便宜。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 至少 63 时，乙在给定情景里都更便宜。42 到 62 这一段需要知道甲的实际逐项成本才能选。把这些区间分开的条件是这个例子里的稳健性边界 (robustness boundary)。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>工作量在 40、50、70 项时怎么选</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>沿用上述成本模型，甲每项的成本可在 1.8 到 2.2 分之间变化。两种方案均能处理给定工作量。</dd></div>
+  <div><dt>问题</dt><dd>分别在 40、50、70 项时算出乙减甲的范围，说明选择何时会随情景翻转。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>把各工作量代入差值的两个端点。差值大于零表示甲便宜，小于零表示乙便宜。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th style="text-align:right">工作量</th>
+<th style="text-align:right">差值最小</th>
+<th style="text-align:right">差值最大</th>
+<th>按成本选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">40 项</td>
+<td style="text-align:right">2 分</td>
+<td style="text-align:right">18 分</td>
+<td>甲</td>
+</tr>
+<tr>
+<td style="text-align:right">50 项</td>
+<td style="text-align:right">−10 分</td>
+<td style="text-align:right">10 分</td>
+<td>随甲的成本改变</td>
+</tr>
+<tr>
+<td style="text-align:right">70 项</td>
+<td style="text-align:right">−34 分</td>
+<td style="text-align:right">−6 分</td>
+<td>乙</td>
+</tr>
+</tbody>
+</table></div>
+<p>50 项时差值范围穿过零。若甲每项成本比 2 分高，选乙。若比 2 分低，选甲。这里继续测甲的成本，会比在 40 项时反复确认同一排序更有助于决策。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>看看哪些假设直接改变边界</h2><section class="practice">
+<h3>练习 · 加开设备的固定成本再涨 10 分</h3>
+<p>用标称的逐项成本，甲每项 2 分、乙每项 1 分。乙的启动成本从 70 分涨到 80 分。新的分界工作量是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>乙比甲多付的启动成本变成 60 分，每追加一项可少付 1 分的逐项成本，所以需要 60 项才抵消固定成本差。低于 60 项时甲便宜，高于 60 项时乙便宜。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 情景敏感性、决策阈值与稳健性边界</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/modeling-independent-validation.html">5.3 外部验证、验证域与外推<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-3.html">4.1 不确定性传播与稳健决策<span>建模方法与验证 · 先修</span></a><button type="button" class="graph-neighbor" data-card="threshold-card">决策阈值<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/modeling-validation-dossier-mastery.html">《建模方法与验证》5.5 服务成本与方案翻转 (decision thresholds for service capacity)</a></li><li><a href="../lessons/modeling-validation-dossier.html">《建模方法与验证》5.6 验证论证 (validation argument) 与独立复核 (independent review)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>报告只说「工作量 50 项时应该加开设备」。你会查哪一项成本区间，怎样判断结论会不会换一个工况就翻转？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>固定 50 项，用有依据的成本范围重算乙减甲。整个范围若在零的一侧，排序一致。若范围跨过零，就要报告在哪些成本下选甲、哪些条件下选乙。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="threshold-card" aria-label="决策阈值 (decision threshold)"><div class="term-inner"><h2>决策阈值 (decision threshold)</h2><p>把两种方案的差值写成工作量和情景的函数。差值等于零给出平局的位置。把参数范围带进去，就能看出哪里一定选同一方案，哪里还缺信息。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

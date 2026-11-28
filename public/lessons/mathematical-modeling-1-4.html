@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 实验设计与经验模型 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 实验设计与经验模型</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-1.html">1.1 问题抽象与建模假设<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-3.html">2.2 模型拟合与残差<span>建模方法与验证 · 先修</span></a><button type="button" class="graph-neighbor" data-card="design-card">实验设计<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-5-1.html">《建模方法与验证》3.1 模型验证 (model validation) 与灵敏度分析 (sensitivity analysis)</a></li><li><a href="../lessons/modeling-calibration-design.html">《建模方法与验证》5.1 结构可辨识性 (structural identifiability)、实际可辨识性 (practical identifiability) 与试验设计 (experimental design)</a></li><li>《计算机图形学与可视化》8.2 对照评估 (comparative evaluation)、顺序效应 (order effect) 与可用性 (usability) <small class="catalog-status">待发布</small></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematical-modeling.html">建模方法与验证</a></h2>
+      <details><summary>第 1 章 · 从现实问题到模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-1.html"><span class="lesson-number">1.1</span><span>问题抽象与建模假设</span></a></li><li><a href="../lessons/modeling-objectives-criteria.html"><span class="lesson-number">1.2</span><span>评价标准与适用范围</span></a></li><li><a href="../lessons/mathematical-modeling-1-5.html"><span class="lesson-number">1.3</span><span>量纲分析与无量纲化</span></a></li></ol></details><details open><summary>第 2 章 · 从基线到经验模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-2.html"><span class="lesson-number">2.1</span><span>离散时间模型</span></a></li><li><a href="../lessons/mathematical-modeling-1-3.html"><span class="lesson-number">2.2</span><span>模型拟合与残差</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>实验设计与经验模型</span></a></li><li><a href="../lessons/modeling-baseline-outliers.html"><span class="lesson-number">2.4</span><span>基线模型与异常观测</span></a></li></ol></details><details><summary>第 3 章 · 怎样验证和比较</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-1.html"><span class="lesson-number">3.1</span><span>模型验证与灵敏度分析</span></a></li><li><a href="../lessons/mathematical-modeling-5-2.html"><span class="lesson-number">3.2</span><span>模型比较与建模报告</span></a></li><li><a href="../lessons/modeling-evidence-report.html"><span class="lesson-number">3.3</span><span>证据链与结果复核</span></a></li></ol></details><details><summary>第 4 章 · 从不确定性到综合项目</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-3.html"><span class="lesson-number">4.1</span><span>不确定性传播与稳健决策</span></a></li><li><a href="../lessons/mathematical-modeling-5-4.html"><span class="lesson-number">4.2</span><span>综合项目第一阶段与资源配置</span></a></li></ol></details><details><summary>第 5 章 · 校准、验证与模型外推</summary><ol class="contents"><li><a href="../lessons/modeling-calibration-design.html"><span class="lesson-number">5.1</span><span>结构可辨识性、实际可辨识性与试验设计</span></a></li><li><a href="../lessons/modeling-discrepancy.html"><span class="lesson-number">5.2</span><span>模型偏差、观测误差与校准混淆</span></a></li><li><a href="../lessons/modeling-independent-validation.html"><span class="lesson-number">5.3</span><span>外部验证、验证域与外推</span></a></li><li><a href="../lessons/modeling-decision-sensitivity.html"><span class="lesson-number">5.4</span><span>情景敏感性、决策阈值与稳健性边界</span></a></li><li><a href="../lessons/modeling-validation-dossier-mastery.html"><span class="lesson-number">5.5</span><span>服务成本与方案翻转</span></a></li><li><a href="../lessons/modeling-validation-dossier.html"><span class="lesson-number">5.6</span><span>验证论证与独立复核</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#design">先决定测什么和怎么测</a></li><li><a href="#empirical-model">从观测估计准备时间和每页用时</a></li><li><a href="#example">例题 · 用四次任务拟合，再用两次任务验证</a></li><li><a href="#validation-plan">在看到结果前留出验证记录</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.3</span> 从基线到经验模型</p>
+        <h1>实验设计与经验模型</h1>
+        <p class="translation" lang="en">(experimental design and empirical models)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-1-1.html">《建模方法与验证》1.1 问题抽象 (problem abstraction) 与建模假设 (modeling assumption)</a></li><li><a href="../lessons/mathematical-modeling-1-3.html">《建模方法与验证》2.2 模型拟合 (model fitting) 与残差 (residual)</a></li></ul></section><p>我们想用页数预测打印耗时，把总用时分成一段固定准备时间和一段逐页用时。如果十次任务都打印 20 页，可以看出这类任务通常有多快，也能看到同页数的用时会波动。想把准备时间和每页用时分别估出来，还要知道页数改变时总用时怎样变。这个问题要在记录数据之前解决。</p>
+<section class="topic" id="design"><h2>先决定测什么和怎么测</h2><div class="formal definition">
+<h3><span class="statement-label">定义 2.3.1</span> <button type="button" class="term" data-card="design-card">实验设计 (experimental design)</button></h3>
+<p>实验设计是在收集数据之前，安排要改变的条件、要记录的结果，以及每种条件下如何分配和重复测量，使记录能够回答预先提出的问题。</p>
+</div>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>概念</th>
+<th>打印实验里的做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验单位 (experimental unit)</td>
+<td>一次单独发起的打印任务。每次都等上一项结束后再开始。</td>
+</tr>
+<tr>
+<td>因素 (factor) 与水平 (level)</td>
+<td>我们主动改变页数。可以选 10、20、30 页三个水平。</td>
+</tr>
+<tr>
+<td>响应 (response)</td>
+<td>记录从发出指令到最后一页出纸的秒数。</td>
+</tr>
+<tr>
+<td>固定条件</td>
+<td>使用同一台空闲的机器，纸张、打印设置和计时起止点一致。</td>
+</tr>
+<tr>
+<td>重复 (replication)</td>
+<td>同一页数下重新发起多次任务，观察同样条件下的用时波动。</td>
+</tr>
+</tbody>
+</table></div>
+<p>给同一次任务用两只表计时，可以检查计时误差。要了解同一页数的任务之间能相差多少，需要重新发起任务。</p>
+<p>机器可能在连续使用中逐渐变热。若总是先打少页数、再打多页数，页数与先后顺序一起改变。可以打乱拟合任务的运行顺序，这叫随机化 (randomization)。同时记下运行时间和出现的停顿，方便事后检查是否有明显的时段变化。<a href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm">NIST/SEMATECH 实验设计手册</a></p>
+</section><section class="topic" id="empirical-model"><h2>从观测估计准备时间和每页用时</h2><div class="formal definition">
+<h3><span class="statement-label">定义 2.3.2</span> 经验模型 (empirical model)</h3>
+<p>经验模型用观测来估计输入与响应之间的关系。模型的形式可以来自对过程的理解，参数则由数据估计。它的预测表现要在预定用途和条件下用新观测检验。</p>
+</div>
+<p>沿用前面的打印模型。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 是任务页数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 是固定准备时间，单位为秒，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 是每增加一页所需的时间，单位为秒/页。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示模型给出的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 页总用时，单位为秒。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>s</mi><mo>&#x0002B;</mo><mi>a</mi><mi>n</mi></mrow></math>
+</div>
+<p>在拟合中，我们从实测时间估计 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>。同样页数的任务通常会有不同的实测耗时，但这个模型对相同页数给出同一个预测值。</p>
+<div class="formal proposition">
+<h3><span class="statement-label">命题 2.3.3</span> 两种页数能区分两个参数</h3>
+<p>假设采用上面的模型，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 是待定实数。给定同一个页数的预测值，只能确定准备时间与逐页用时的和。给定两个不同页数的预测值，就能唯一确定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>。</p>
+<p><strong>证明。</strong> 只给一个页数时，先选任意一个每页用时，再用给定的总用时减去逐页用时，都能得到与这个总用时相符的准备时间。</p>
+<p>现在用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>n</mi><mn>1</mn></msub></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>n</mi><mn>2</mn></msub></mrow></math></span> 表示两个不同的页数，下标区分两种设置。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mn>1</mn></msub></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mn>2</mn></msub></mrow></math></span> 表示它们对应的总用时预测。两式相减，固定准备时间抵消。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>t</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>t</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mi>a</mi><mo stretchy="false">&#x00028;</mo><msub><mi>n</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>n</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math>
+</div>
+<p>因为页数不同，右侧的页数之差非零，所以每页用时唯一等于总用时之差除以页数之差。再把它代回任意一条预测等式，就能唯一算出固定准备时间。</p>
+</div>
+<p>现实中用时会波动。同一页数多测几次，有助于把该组的平均用时量得更稳。改变页数则让观测提供另一类信息，也就是每多打印一页，用时怎样变。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>用四次任务拟合，再用两次任务验证</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>在同一台空闲打印机上统一设置。事先安排用 10 页和 30 页的任务拟合，另留出 20 页的任务用于检验。要求两次检验任务的预测与实测相差都不超过 3 秒。表中为教学用的模拟记录。</dd></div>
+  <div><dt>问题</dt><dd>用拟合记录估计准备时间和每页用时。验证记录是否达到了事先规定的要求？</dd></div>
+</dl>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>用途</th>
+<th style="text-align:right">页数</th>
+<th>两次实测用时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拟合</td>
+<td style="text-align:right">10</td>
+<td>49 秒、51 秒</td>
+</tr>
+<tr>
+<td>拟合</td>
+<td style="text-align:right">30</td>
+<td>89 秒、91 秒</td>
+</tr>
+<tr>
+<td>验证</td>
+<td style="text-align:right">20</td>
+<td>71 秒、74 秒</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>同一页数给出同一个拟合值。按最小二乘 (least squares)，一组记录的残差平方和在拟合值取该组平均数时最小。因为模型可以同时通过两个不同页数上的指定值，我们可以分别取两组的平均数。10 页这一组是 50 秒，30 页这一组是 90 秒。</p>
+<p>多打印 20 页时，用时增加 40 秒，所以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 是每页 <strong>2 秒</strong>。用 10 页的 50 秒减去逐页用时 20 秒，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 是 <strong>30 秒</strong>。</p>
+<p>现在固定两个参数。20 页的预测用时是 30 秒加上 40 秒，共 <strong>70 秒</strong>。两次实测都比预测更慢，分别慢了 1 秒和 4 秒。第二次超出了 3 秒的容差，所以这两次验证结果<strong>未达到</strong>题目设定的要求。</p>
+<p>这一步检验的是 20 页、当前机器和设置下的预测表现。若要按这个模型安排一系列不同页数的任务，还要在将要使用的页数范围内做验证。</p>
+</section>
+</div>
+</section><section class="topic" id="validation-plan"><h2>在看到结果前留出验证记录</h2><p>拟合记录用于决定参数。验证记录模拟模型确定后遇到的新任务。实验开始前就分好用途，定好允许的误差和要检查的条件。若看到验证结果后调整了模型，再用新的任务检查调整后的预测。<a href="https://itl.nist.gov/div898/handbook/pri/section4/pri46.htm">NIST/SEMATECH 确认性试验</a></p>
+<section class="practice">
+<h3>练习 · 把页数和机器的影响分开</h3>
+<p>一位同学拿了两台不同的打印机做实验。10 页任务都用甲机器，30 页任务都用乙机器。30 页任务平均更慢。怎样改动实验，才能在每台机器上分别观察页数与用时的关系？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>在甲、乙两台机器上都安排多次 10 页和 30 页任务，并在各台机器内打乱任务顺序。分别比较同一台机器上的两种页数，就能把机器型号固定住。若要比较两台机器的预测表现，可以在各自保留的新任务上，用相同的误差标准评估。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 实验设计与经验模型</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-1.html">1.1 问题抽象与建模假设<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-3.html">2.2 模型拟合与残差<span>建模方法与验证 · 先修</span></a><button type="button" class="graph-neighbor" data-card="design-card">实验设计<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-5-1.html">《建模方法与验证》3.1 模型验证 (model validation) 与灵敏度分析 (sensitivity analysis)</a></li><li><a href="../lessons/modeling-calibration-design.html">《建模方法与验证》5.1 结构可辨识性 (structural identifiability)、实际可辨识性 (practical identifiability) 与试验设计 (experimental design)</a></li><li>《计算机图形学与可视化》8.2 对照评估 (comparative evaluation)、顺序效应 (order effect) 与可用性 (usability) <small class="catalog-status">待发布</small></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>已经测了十次 20 页的耗时。有人建议再测十次 20 页，你则建议改测另一种页数。两种做法各能回答什么问题？你会怎样留出记录来检验最终的预测？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<ul>
+<li>再测相同页数可以更好地了解 20 页任务的平均用时和波动。</li>
+<li>测另一种页数可以观察用时随页数的变化，帮助分别估计准备时间和每页用时。</li>
+<li>先确定哪些新任务只用于验证，固定参数之后，再把这些任务的实测用时与预测比较。</li>
+</ul>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="design-card" aria-label="实验设计 (experimental design)"><div class="term-inner"><h2>实验设计 (experimental design)</h2><p>先问想从数据里区分什么，再决定改变哪些因素、固定哪些条件，以及怎样重复、分配和记录测量。同样条件下的重复用来观察波动，改变因素的水平用来观察响应如何变化。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

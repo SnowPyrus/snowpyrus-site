@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.3 Benders 分解、主问题与子问题 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 Benders 分解、主问题与子问题</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-modeling-cuts.html">4.2 有效不等式、分支定界与最优性差距<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-duality.html">3.3 拉格朗日对偶、强对偶与互补松弛<span>最优化 · 先修</span></a><button type="button" class="graph-neighbor" data-card="benders-card">Benders 分解<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-modeling-capstone-pro.html">《离散与优化建模》4.5 方案报告 (solution report) 与可复核求解证书 (reproducible solver certificate)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
+      <details><summary>第 1 章 · 把离散选择变成约束</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details><summary>第 2 章 · 在网络上建模</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模与网络优化</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 互动决策与多目标权衡</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details open><summary>第 4 章 · 大规模离散优化的建模与证书</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#partition">固定开关以后再优化运输</a></li><li><a href="#cuts">把子问题的下界变成主问题的约束</a></li><li><a href="#example">例题 · 一条运输切割怎样改变开站决策</a></li><li><a href="#exercise">从运输不足推导可行性限制</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.3</span> 大规模离散优化的建模与证书</p>
+        <h1>Benders 分解、主问题与子问题</h1>
+        <p class="translation" lang="en">(Benders decomposition, master problems, and subproblems)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/discrete-modeling-cuts.html">《离散与优化建模》4.2 有效不等式 (valid inequality)、分支定界 (branch and bound) 与最优性差距 (optimality gap)</a></li><li><a href="../lessons/optimization-duality.html">《最优化》3.3 拉格朗日对偶 (Lagrange duality)、强对偶 (strong duality) 与互补松弛 (complementary slackness)</a></li></ul></section><p>先选开哪些站点，再安排货物怎么走。站点开关是整数选择，给定站点后的运输却可用线性规划。Benders 分解利用这两部分的结构，让运输问题把可证明的费用或可行性条件逐步反馈给选站问题。</p>
+<section class="topic" id="partition"><h2>固定开关以后再优化运输</h2><div class="formal definition">
+<h3><span class="statement-label">定义 4.3.1</span> <button type="button" class="term" data-card="benders-card">Benders 分解 (Benders decomposition)</button></h3>
+<p>把变量分成上层决策和给定上层决策后才能求出的变量。主问题 (master problem) 选上层决策并保留对后续费用的下界。子问题 (subproblem) 在这个选择下检查可行性并求最优后续费用。</p>
+</div>
+<p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 表示是否开一个便宜站点，取 0 或 1。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 是经该站点运送的量，至多为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mi>y</mi></mrow></math></span>。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 是从高价路线运的量。两条路一共要运 4 单位，费用分别为每单位 1 分和 4 分。记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为给定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 后能达到的最小运输费用。</p>
+</section><section class="topic" id="cuts"><h2>把子问题的下界变成主问题的约束</h2><p>由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0002B;</mo><mi>v</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math></span>，运输费用为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>16</mn><mo>&#x02212;</mo><mn>3</mn><mi>u</mi></mrow></math></span>。由于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 至多为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mi>y</mi></mrow></math></span>，这个费用至少为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>16</mn><mo>&#x02212;</mo><mn>9</mn><mi>y</mi></mrow></math></span>。两种开关下都能取到这个下界，因此它正是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。</p>
+<p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi></mrow></math></span> 表示主问题里计入的运输费用。先给它一个粗下界，例如 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>。将子问题刚推得的下界写成最优性切割 (optimality cut)，可以约束主问题的低估。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003B8;</mi><mo>&#x02265;</mo><mn>16</mn><mo>&#x02212;</mo><mn>9</mn><mi>y</mi></mrow></math>
+</div>
+<p>这条下界也可以用对偶乘子复核。把等式 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0002B;</mo><mi>v</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math></span> 乘以 4，再把容量不等式改写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>u</mi><mo>&#x02265;</mo><mo>&#x02212;</mo><mn>3</mn><mi>y</mi></mrow></math></span> 并乘以 3。两式相加给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0002B;</mo><mn>4</mn><mi>v</mi><mo>&#x02265;</mo><mn>16</mn><mo>&#x02212;</mo><mn>9</mn><mi>y</mi></mrow></math></span>。同一组权重适用于两种开关，因此这条下界可以用在主问题中。</p>
+<p>若某个开关方案下送不到需求，可以从矛盾约束推导可行性切割 (feasibility cut)，让主问题排除整类无效选择。<a href="https://doi.org/10.1007/BF01386316">Benders，1962</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>一条运输切割怎样改变开站决策</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>沿用上面的运输需求。开站费用为 5 分。第一轮主问题只知道运输费用非负。</dd></div>
+  <div><dt>问题</dt><dd>比较加切割前后的选择，给出最终的可行方案与上下界。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>第一轮令站点关闭、预估运输为零，主问题值为 0。实际运输需走高价路线，费用 16，给出可行上界。加入切割后，关闭的总费用为 16。开启时走便宜路三单位，高价路一单位，运输费 7，加开站 5 共 <strong>12</strong>。修正的主问题下界同样为 12，因此可证开启方案最优。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>从运输不足推导可行性限制</h2><section class="practice">
+<h3>练习 · 高价路线暂不可用</h3>
+<p>若总需求改成 2 单位，高价路线不可用，站点容量仍是 3 倍开关，子问题会向主问题反馈什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>关闭时最大运输量为零，达不到 2。任何可行开关都必须满足三倍开关至少为 2，也就是只可开启。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 Benders 分解、主问题与子问题</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-modeling-cuts.html">4.2 有效不等式、分支定界与最优性差距<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-duality.html">3.3 拉格朗日对偶、强对偶与互补松弛<span>最优化 · 先修</span></a><button type="button" class="graph-neighbor" data-card="benders-card">Benders 分解<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-modeling-capstone-pro.html">《离散与优化建模》4.5 方案报告 (solution report) 与可复核求解证书 (reproducible solver certificate)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能只把当前开关对应的实际运输费用当成所有开关的下界？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>换开关会改变可用的运输选择。切割需要对每个允许的开关都成立，例如从同一条容量不等式推出带开关变量的费用下界。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="benders-card" aria-label="Benders 分解 (Benders decomposition)"><div class="term-inner"><h2>Benders 分解 (Benders decomposition)</h2><p>主问题选开关并估后续费用。子问题给实际可行费用，或推导适用于多个主问题决策的可行性和费用条件。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

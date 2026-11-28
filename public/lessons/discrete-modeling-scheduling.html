@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 指派问题、容量约束与可行性 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 指派问题、容量约束与可行性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-1.html">1.1 离散优化与整数规划<span>离散与优化建模 · 先修</span></a><div class="graph-neighbor graph-pending">4.3 整数规划与松弛<span>高级算法 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="assignment-card">指派与容量<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-modeling-tradeoffs.html">《离散与优化建模》3.3 支配关系 (dominance) 与 ε-约束法 (epsilon-constraint method)</a></li><li><a href="../lessons/discrete-modeling-stress.html">《离散与优化建模》4.4 实例族 (instance family)、可行性诊断 (feasibility diagnosis) 与求解性能 (solver performance)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
+      <details open><summary>第 1 章 · 把离散选择变成约束</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details><summary>第 2 章 · 在网络上建模</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模与网络优化</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 互动决策与多目标权衡</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details><summary>第 4 章 · 大规模离散优化的建模与证书</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#assignment">每项工作只能选一个位置</a></li><li><a href="#feasibility">总容量够用只是第一重检查</a></li><li><a href="#example">例题 · 找出满足两台设备容量的指派</a></li><li><a href="#exercise">找不可行的最小原因</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 把离散选择变成约束</p>
+        <h1>指派问题、容量约束与可行性</h1>
+        <p class="translation" lang="en">(assignment problems, capacity constraints, and feasibility)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-3-1.html">《离散与优化建模》1.1 离散优化 (discrete optimization) 与整数规划 (integer programming)</a></li></ul></section><p>三项工作都要交给一台设备。两台设备的总可用时间足够，仍可能有一项工作放不下。原因要从每项工作能分给谁、能否拆开，以及单台的容量去找。</p>
+<section class="topic" id="assignment"><h2>每项工作只能选一个位置</h2><div class="formal definition">
+<h3><span class="statement-label">定义 1.2.1</span> <button type="button" class="term" data-card="assignment-card">指派问题 (assignment problem)</button></h3>
+<p>给定若干任务和可接任务的资源，决定每项任务交给哪一个允许的资源。经典的一对一指派也限制每个资源至多接一项。每个资源可接多项并受总负荷限制时，可以用容量指派建模。</p>
+</div>
+<p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math></span> 表示是否把任务 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 交给资源 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span>。两个下标分别标记任务和资源。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math></span> 取 0 或 1。对每项任务，把该行的二元变量相加等于 1。不能执行这个任务的资源，将对应变量固定为 0。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><munder><mo>&#x02211;</mo><mi>j</mi></munder><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math>
+</div>
+<p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mi>i</mi></msub></mrow></math></span> 表示同一任务所需的工时，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>j</mi></msub></mrow></math></span> 表示资源 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 可用的工时。用任务工时乘上是否分到这台资源，对任务求和就得到负荷。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>d</mi><mi>i</mi></msub><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02264;</mo><msub><mi>C</mi><mi>j</mi></msub></mrow></math>
+</div>
+</section><section class="topic" id="feasibility"><h2>总容量够用只是第一重检查</h2><p>可行性 (feasibility) 要求所有约束同时满足。把设备容量相加，再和总工时比较，可以快速找到显然不足的情况。更细的检查是选出一组只能由某些资源完成的任务，比较该组所需工时和这些资源的容量。即使这些必要条件满足，任务的不可拆分性也可能限制实际分配。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>找出满足两台设备容量的指派</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>三项工作分别需 3、2、2 小时，每项都可交给任一设备，但不能拆开。甲能工作 4 小时，乙能工作 3 小时。</dd></div>
+  <div><dt>问题</dt><dd>找出可行分配并说明 3 小时任务要交给谁。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>总工时恰好为 7，两台都必须用满。乙若接一项 2 小时，再也放不下余下任一项，会空出 1 小时。因此乙接 <strong>3 小时任务</strong>，甲接两项 2 小时任务。两台负荷分别为 4 和 3，逐项都只分配一次。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>找不可行的最小原因</h2><section class="practice">
+<h3>练习 · 两件工作只能交给同一台</h3>
+<p>保留上题容量，若两项 2 小时任务都只能由乙做，还能分配吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>这两项必须占用乙的 4 小时，但乙只有 3 小时。仅这一组任务就给出了不可行的证据。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 指派问题、容量约束与可行性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-1.html">1.1 离散优化与整数规划<span>离散与优化建模 · 先修</span></a><div class="graph-neighbor graph-pending">4.3 整数规划与松弛<span>高级算法 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="assignment-card">指派与容量<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-modeling-tradeoffs.html">《离散与优化建模》3.3 支配关系 (dominance) 与 ε-约束法 (epsilon-constraint method)</a></li><li><a href="../lessons/discrete-modeling-stress.html">《离散与优化建模》4.4 实例族 (instance family)、可行性诊断 (feasibility diagnosis) 与求解性能 (solver performance)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么把三项任务当成可任意拆分的工时，会改变原来的指派问题？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>工作作为整体分配时，变量只有 0 或 1。允许拆分会增加新的可行分配，计算出的负荷可能在原问题中做不到。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="assignment-card" aria-label="指派与容量 (assignment and capacity)"><div class="term-inner"><h2>指派与容量 (assignment and capacity)</h2><p>一行决定一项任务交给谁，一列算一个资源的负荷。核对兼容性、分配完整性和容量三项，才能说方案可行。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

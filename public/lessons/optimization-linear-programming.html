@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 线性规划与极点 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 线性规划与极点</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-6-1.html">1.1 目标函数与可行域<span>最优化 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-3-4.html">2.1 线性方程组、基与秩<span>线性代数 · 先修</span></a><div class="graph-neighbor graph-pending">4.1 线性规划与多面体<span>高级算法 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="linear-program-card">线性规划<span>概念卡</span></button><button type="button" class="graph-neighbor" data-card="extreme-point-card">极点<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/optimization-duality.html">《最优化》3.3 拉格朗日对偶 (Lagrange duality)、强对偶 (strong duality) 与互补松弛 (complementary slackness)</a></li><li><a href="../lessons/discrete-network-integrality.html">《离散与优化建模》2.3 网络矩阵的全幺模性 (total unimodularity) 与整数流</a></li><li><a href="../lessons/discrete-modeling-strong-formulations.html">《离散与优化建模》4.1 混合整数规划 (mixed-integer programming, MIP)、线性松弛 (linear relaxation) 与紧形式 (tight formulation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/optimization.html">最优化</a></h2>
+      <details open><summary>第 1 章 · 怎样写成优化问题</summary><ol class="contents"><li><a href="../lessons/mathematics-6-1.html"><span class="lesson-number">1.1</span><span>目标函数与可行域</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>线性规划与极点</span></a></li></ol></details><details><summary>第 2 章 · 无约束优化</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">2.1</span><span class="outline-title">梯度下降与学习率 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">2.2</span><span class="outline-title">线搜索、牛顿法与下降方向 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 3 章 · 凸性、约束与对偶</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">3.1</span><span class="outline-title">凸集、凸函数与 Jensen 不等式 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">3.2</span><span class="outline-title">凸优化与拉格朗日函数 <small class="outline-status">待发布</small></span></li><li><a href="../lessons/optimization-duality.html"><span class="lesson-number">3.3</span><span>拉格朗日对偶、强对偶与互补松弛</span></a></li><li class="outline-row"><span class="lesson-number">3.4</span><span class="outline-title">投影梯度、二次规划与约束求解 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 4 章 · 非线性、随机与不可微目标</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">4.1</span><span class="outline-title">非线性最小二乘与可识别性 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">4.2</span><span class="outline-title">随机优化与收敛诊断 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">4.3</span><span class="outline-title">次梯度、近端算子与稀疏优化 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 5 章 · 最优性与收敛性分析</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">5.1</span><span class="outline-title">光滑性、强凸性与收敛率 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.2</span><span class="outline-title">对偶证书、对偶间隙与残差 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.3</span><span class="outline-title">信赖域、模型充分下降与停机条件 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 6 章 · 大规模凸优化与分裂方法</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">6.1</span><span class="outline-title">近端梯度、复合目标与软阈值 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">6.2</span><span class="outline-title">交替方向乘子法与分裂残差 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">6.3</span><span class="outline-title">求解器对照与最优性校验 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">6.4</span><span class="outline-title">稀疏回归的可核对最优值 <small class="outline-status">待发布</small></span></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#linear-program">用线性关系写出目标和限制</a></li><li><a href="#extreme-points">可行区域的角点怎样帮助求解</a></li><li><a href="#example">例题 · 在产能约束下找到收益最大的组合</a></li><li><a href="#exercise">判断最优解会不会是一整段</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 怎样写成优化问题</p>
+        <h1>线性规划与极点</h1>
+        <p class="translation" lang="en">(linear programming and extreme points)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-6-1.html">《最优化》1.1 目标函数 (objective function) 与可行域 (feasible region)</a></li><li><a href="../lessons/mathematics-3-4.html">《线性代数》2.1 线性方程组 (linear system)、基 (basis) 与秩 (rank)</a></li></ul></section><p>有两种产品可生产，每种产品有固定的单位收益，并占用有限的工时。若生产量可以按连续的量计，收益和资源占用都可以用每种产量乘相应的单位系数再相加。这类模型可用线性规划求解。</p>
+<section class="topic" id="linear-program"><h2>用线性关系写出目标和限制</h2><div class="formal definition">
+<h3><span class="statement-label">定义 1.2.1</span> <button type="button" class="term" data-card="linear-program-card">线性规划 (linear programming, LP)</button></h3>
+<p>目标是最小化或最大化一个线性表达式，约束由线性等式与线性不等式组成，决策变量取实数。非负、容量上限和资源平衡都可以写成这类约束。</p>
+</div>
+<p>记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 为决策向量，分量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>j</mi></msub></mrow></math></span> 是第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 个决策量。向量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 存各决策量的单位成本。上标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x022A4;</mo></mrow></math></span> 表示转置，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>c</mi><mo>&#x022A4;</mo></msup><mi>x</mi></mrow></math></span> 是把对应的成本和决策量相乘再求和。矩阵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span> 的一行记录一项约束里各决策量的系数，向量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 存各行的上限。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>x</mi><mo>&#x02264;</mo><mi>b</mi></mrow></math></span> 表示按行逐项比较。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>min</mo></mrow></math></span> 表示求最小值。一种常见写法是</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>min</mo><mrow><mi>x</mi><mi>:</mi><mspace width="0.167em" /><mi>A</mi><mi>x</mi><mo>&#x02264;</mo><mi>b</mi></mrow></msub><msup><mi>c</mi><mo>&#x022A4;</mo></msup><mi>x</mi></mrow></math>
+</div>
+<p>例如两台机器的总处理量不能超过某个限额，可以把两者的产量相加，再给这个和设上限。资源平衡若要求恰好相等，可以保留等式。若模型要求某些变量取整数，应把这些限制写进整数规划 (integer programming) 或混合整数规划 (mixed-integer programming)。</p>
+</section><section class="topic" id="extreme-points"><h2>可行区域的角点怎样帮助求解</h2><p>两个变量时，一条线性不等式在平面上划出直线一侧的区域，并包含边界。所有约束允许的区域重叠后，就是可行集。若两个点都可行，连线上的点仍可行，因为每条约束都在线性地组合对应的值。</p>
+<div class="formal definition">
+<h3><span class="statement-label">定义 1.2.2</span> <button type="button" class="term" data-card="extreme-point-card">极点 (extreme point)</button></h3>
+<p>若一个可行点无法写成两个不同可行点连线内部的点，它就是可行集的极点。对于平面上的有界多边形，可用角点来识别。候选边界的交点还要逐条核对是否满足全部约束。</p>
+</div>
+<div class="formal proposition">
+<h3><span class="statement-label">命题 1.2.3</span> 非空有界可行集上有极点达到最优值</h3>
+<p>若可行集由有限条非严格线性约束给出，并且非空、有界，至少有一个极点达到线性目标的最优值。</p>
+<p><strong>证明。</strong> 可行集有界且包含它的边界，连续的线性目标能取到最优值。在所有最优点中，先保留第一坐标最大的点，再从这批点中保留第二坐标最大的点，依次处理全部坐标。每一步都在非空紧集 (compact set) 上取最大值，最后留下一个坐标完全确定的点。</p>
+<p>假设该点在两个可行点的连线内部。目标是线性的，且连线内部的点已经达到最优值，所以两端也必须最优。两端的第一坐标都不超过挑出的最大值，组合后能达到这个值，说明两端都取到了它。逐坐标重复这个推理，两端的所有坐标都相同。因此留下的点是极点。</p>
+</div>
+<p>多个极点可以同为最优，它们之间的一整段也可能最优。在变量很多时，极点数量可能很大，实际求解可以用单纯形法 (simplex method) 或内点法 (interior-point method)。<a href="https://ocw.mit.edu/courses/18-310-principles-of-discrete-applied-mathematics-fall-2013/11d00f8f0f460a5e59b5e97322a218a9_MIT18_310F13_Ch8.pdf">MIT，线性规划讲义</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>在产能约束下找到收益最大的组合</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>甲、乙两种产品按连续产量计，产量均非负。甲最多生产 4 单位，乙最多生产 3 单位，总产量最多 6 单位。每单位收益分别为 3 分和 2 分。</dd></div>
+  <div><dt>问题</dt><dd>列出可行区域的极点，求最高收益和对应产量。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 分别表示甲、乙的产量。两条产量上限和非负要求给出一个矩形。总量上限 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo>&#x02264;</mo><mn>6</mn></mrow></math></span> 切掉右上角。它与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math></span> 相交时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math></span>，与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span> 相交时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span>。再加上保留的三个矩形顶点，得到五个极点。</p>
+<p>每个点的收益用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mi>x</mi><mo>&#x0002B;</mo><mn>2</mn><mi>y</mi></mrow></math></span> 计算。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th style="text-align:right">甲产量</th>
+<th style="text-align:right">乙产量</th>
+<th style="text-align:right">收益（分）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">16</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+</tr>
+</tbody>
+</table></div>
+<p>可行区域有界，因此至少一个极点取得最优值。选择甲 <strong>4 单位</strong>、乙 <strong>2 单位</strong>，收益最高，为 <strong>16 分</strong>。总量和甲产量都达到上限，乙的产量还有余量。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>判断最优解会不会是一整段</h2><section class="practice">
+<h3>练习 · 两种产品的每单位收益相同</h3>
+<p>沿用例题的容量限制。若两种产品每单位都赚 1 分，哪些产量组合达到最优？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>目标等于总产量，最高为 6。点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 以及两点间的所有组合都满足约束并达到这个值。两个端点是极点。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 线性规划与极点</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-6-1.html">1.1 目标函数与可行域<span>最优化 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-3-4.html">2.1 线性方程组、基与秩<span>线性代数 · 先修</span></a><div class="graph-neighbor graph-pending">4.1 线性规划与多面体<span>高级算法 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="linear-program-card">线性规划<span>概念卡</span></button><button type="button" class="graph-neighbor" data-card="extreme-point-card">极点<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/optimization-duality.html">《最优化》3.3 拉格朗日对偶 (Lagrange duality)、强对偶 (strong duality) 与互补松弛 (complementary slackness)</a></li><li><a href="../lessons/discrete-network-integrality.html">《离散与优化建模》2.3 网络矩阵的全幺模性 (total unimodularity) 与整数流</a></li><li><a href="../lessons/discrete-modeling-strong-formulations.html">《离散与优化建模》4.1 混合整数规划 (mixed-integer programming, MIP)、线性松弛 (linear relaxation) 与紧形式 (tight formulation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>线性规划里，一个最优点恰好位于两个不同可行点之间。只看线性目标，能推断两端的值是多少吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>中间点的目标值是两端目标的加权平均，两项权重都为正。因为中间点已经最优，两端也必须取同样的最优值。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="linear-program-card" aria-label="线性规划 (linear programming, LP)"><div class="term-inner"><h2>线性规划 (linear programming, LP)</h2><p>在线性等式与线性不等式规定的可行集中，找使线性目标最小或最大的实数决策量。可行性由约束决定，方案排序由目标系数决定。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog><dialog class="term-dialog" id="extreme-point-card" aria-label="极点 (extreme point)"><div class="term-inner"><h2>极点 (extreme point)</h2><p>无法放在两个不同可行点之间的可行点。对非空有界的线性规划，至少有一个极点达到最优，最优点也可能沿边界连成一段。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

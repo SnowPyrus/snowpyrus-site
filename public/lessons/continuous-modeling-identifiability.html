@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 灵敏度矩阵与参数可识别性 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 灵敏度矩阵与参数可识别性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-4-2.html">2.1 耦合方程组与参数估计<span>连续系统建模 · 先修</span></a><div class="graph-neighbor graph-pending">4.1 非线性最小二乘与可识别性<span>最优化 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="sensitivity-card">参数的局部识别<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/modeling-calibration-design.html">《建模方法与验证》5.1 结构可辨识性 (structural identifiability)、实际可辨识性 (practical identifiability) 与试验设计 (experimental design)</a></li><li><a href="../lessons/continuous-modeling-inverse.html">《连续系统建模》5.1 逆问题 (inverse problem)、观测算子 (observation operator) 与 Tikhonov 正则化 (Tikhonov regularization)</a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html">《连续系统建模》5.4 借助受控输入区分参数 (parameter identifiability under controlled input)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
+      <details><summary>第 1 章 · 从守恒关系写模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-1.html"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details open><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="../lessons/mathematical-modeling-4-3.html"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 仿真怎样检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details><summary>第 4 章 · 从守恒方程到离散模型</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="../lessons/continuous-modeling-manufactured.html"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details><summary>第 5 章 · 带观测的逆问题与预测检验</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-inverse.html"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#sensitivity">每一行记录一项可测量的输出</a></li><li><a href="#experiment">检查能否分开参数的影响方向</a></li><li><a href="#example">例题 · 选两个功率分开估计环境温度与热阻</a></li><li><a href="#exercise">看出两行过于接近的后果</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.3</span> 参数辨识与受约束求解</p>
+        <h1>灵敏度矩阵与参数可识别性</h1>
+        <p class="translation" lang="en">(sensitivity matrices and parameter identifiability)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-4-2.html">《连续系统建模》2.1 耦合方程组 (coupled system of equations) 与参数估计 (parameter estimation)</a></li><li>《最优化》4.1 非线性最小二乘 (nonlinear least squares) 与可识别性 (identifiability) <small class="catalog-status">待发布</small></li></ul></section><p>只测加热器在一种功率下的稳定温度，可能无法同时估出环境温度和发热参数。改变输入后再测，能让不同参数在数据里留下不同的变化方向。</p>
+<section class="topic" id="sensitivity"><h2>每一行记录一项可测量的输出</h2><p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B8;</mi><mi>j</mi></msub></mrow></math></span> 是第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 个参数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mi>i</mi></msub></mrow></math></span> 是在第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 个测量条件下预测的输出。下标分别标记参数和观测。灵敏度矩阵 (sensitivity matrix) 用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi></mrow></math></span> 表示。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>J</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math></span> 记录保持其他参数时，改变 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B8;</mi><mi>j</mi></msub></mrow></math></span> 对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mi>i</mi></msub></mrow></math></span> 的局部影响。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>J</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mo>&#x02202;</mo><msub><mi>g</mi><mi>i</mi></msub></mrow><mrow><mo>&#x02202;</mo><msub><mi>&#x003B8;</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>
+</div>
+<div class="formal definition">
+<h3><span class="statement-label">定义 2.3.1</span> <button type="button" class="term" data-card="sensitivity-card">参数的局部识别 (local parameter identifiability)</button></h3>
+<p>若在考虑的参数附近，不同参数给出的理想观测不同，这些参数在该测量方案下可局部识别。线性观测模型中，这等价于参数对应的列线性无关。光滑非线性模型中，一阶灵敏度列满秩给出局部识别的充分条件。</p>
+</div>
+</section><section class="topic" id="experiment"><h2>检查能否分开参数的影响方向</h2><p>线性模型可直接比较列。若两个参数的变化总让所有观测按同一比例改变，观测只能确定它们的某种组合。对非线性模型，满列秩可选出同样多的独立观测分量，由反函数定理 (inverse function theorem) 得到邻域内可反解。还可检查这些列是否接近相关。接近相关时，观测误差可能造成较大的估计变化。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>选两个功率分开估计环境温度与热阻</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>稳定温度等于环境温度加热阻乘功率。功率 10 瓦时测得 25 摄氏度，功率 20 瓦时测得 30 摄氏度。</dd></div>
+  <div><dt>问题</dt><dd>计算两项参数，并说明始终只用 10 瓦会损失哪一项信息。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两种设置对应的灵敏度行分别是 (1, 10) 和 (1, 20)，两行不同且线性无关。温度差 5 除以功率差 10，得到热阻 <strong>0.5 摄氏度/瓦</strong>。回代得到环境温度 <strong>20 摄氏度</strong>。若始终是 10 瓦，矩阵只会重复第一行，同一个输出仍由许多参数组合得到。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>看出两行过于接近的后果</h2><section class="practice">
+<h3>练习 · 把第二个功率改成十一瓦</h3>
+<p>两个功率仍不同，能否从理想观测反推参数？对实际估计有什么变化？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>理想观测仍足以区分两项参数。但估计热阻要用温差除以只有 1 瓦的功率差，同样的测温误差会更强地传到热阻估计。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 灵敏度矩阵与参数可识别性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-4-2.html">2.1 耦合方程组与参数估计<span>连续系统建模 · 先修</span></a><div class="graph-neighbor graph-pending">4.1 非线性最小二乘与可识别性<span>最优化 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="sensitivity-card">参数的局部识别<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/modeling-calibration-design.html">《建模方法与验证》5.1 结构可辨识性 (structural identifiability)、实际可辨识性 (practical identifiability) 与试验设计 (experimental design)</a></li><li><a href="../lessons/continuous-modeling-inverse.html">《连续系统建模》5.1 逆问题 (inverse problem)、观测算子 (observation operator) 与 Tikhonov 正则化 (Tikhonov regularization)</a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html">《连续系统建模》5.4 借助受控输入区分参数 (parameter identifiability under controlled input)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>如果不同参数总是让预测往同一个方向变，重复原试验和增加一种新工况，分别能提供什么？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>重复原设置有助于了解测量波动。新工况有机会增加不同的灵敏度方向，让两项参数在观测里可以区分。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="sensitivity-card" aria-label="参数的局部识别 (local parameter identifiability)"><div class="term-inner"><h2>参数的局部识别 (local parameter identifiability)</h2><p>在给定测量方案下，参数附近不同的取值若总会产生不同的理想观测，这些参数就能在邻域内区分。对光滑模型，灵敏度矩阵满列秩是局部可识别的充分条件。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

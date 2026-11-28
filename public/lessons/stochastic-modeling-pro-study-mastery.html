@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.6 罕见事件的加权抽样 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.6 罕见事件的加权抽样</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/stochastic-modeling-importance.html">4.2 重要性采样、似然比与罕见事件<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-3.html">2.2 常见分布与概率密度<span>概率论 · 先修</span></a><button type="button" class="graph-neighbor" data-card="weighted-event-card">加权命中在原分布下的贡献<span>概念卡</span></button><button type="button" class="graph-neighbor" data-card="weighted-sampling-card">路径似然比<span>概念卡</span></button></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/stochastic-modeling.html">随机建模与仿真</a></h2>
+      <details><summary>第 1 章 · 随机输入与重复模拟</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-1.html"><span class="lesson-number">1.1</span><span>离散概率模型</span></a></li><li><a href="../lessons/mathematical-modeling-2-2.html"><span class="lesson-number">1.2</span><span>蒙特卡罗模拟与模拟误差</span></a></li><li><a href="../lessons/stochastic-modeling-mc-error.html"><span class="lesson-number">1.3</span><span>模拟重复、标准误与共同随机数</span></a></li></ol></details><details><summary>第 2 章 · 事件、队列与可靠性</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-4.html"><span class="lesson-number">2.1</span><span>随机过程与离散事件仿真</span></a></li><li><a href="../lessons/mathematical-modeling-2-5.html"><span class="lesson-number">2.2</span><span>状态转移、吸收状态与可靠性模型</span></a></li><li><a href="../lessons/stochastic-modeling-initialization.html"><span class="lesson-number">2.3</span><span>预热期与稳态输出分析</span></a></li></ol></details><details><summary>第 3 章 · 随机环境下选方案</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-3.html"><span class="lesson-number">3.1</span><span>决策论与期望损失</span></a></li><li><a href="../lessons/stochastic-modeling-scenarios.html"><span class="lesson-number">3.2</span><span>情景分析、尾部风险与方案比较</span></a></li></ol></details><details open><summary>第 4 章 · 高精度仿真与输出分析</summary><ol class="contents"><li><a href="../lessons/stochastic-modeling-variance-reduction.html"><span class="lesson-number">4.1</span><span>控制变量与分层抽样</span></a></li><li><a href="../lessons/stochastic-modeling-importance.html"><span class="lesson-number">4.2</span><span>重要性采样、似然比与罕见事件</span></a></li><li><a href="../lessons/stochastic-modeling-batch-means.html"><span class="lesson-number">4.3</span><span>批均值、初值偏差与自相关</span></a></li><li><a href="../lessons/stochastic-modeling-calibration.html"><span class="lesson-number">4.4</span><span>输入模型不确定性与仿真输出误差</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study.html"><span class="lesson-number">4.5</span><span>仿真实验设计与方案比较</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.6</span><span>罕见事件的加权抽样</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#path-weight">修改每次失效的抽样率，为整个组合计权</a></li><li><a href="#benchmark">用可精确求和的小例子校验加权结果</a></li><li><a href="#example">例题 · 估计十台设备里至少三台失效的概率</a></li><li><a href="#exercise">让改过的抽样规则能被复算</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.6</span> 高精度仿真与输出分析</p>
+        <h1>罕见事件的加权抽样</h1>
+        <p class="translation" lang="en">(importance sampling for rare events)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/stochastic-modeling-importance.html">《随机建模与仿真》4.2 重要性采样 (importance sampling)、似然比 (likelihood ratio) 与罕见事件 (rare event)</a></li><li><a href="../lessons/mathematics-5-3.html">《概率论》2.2 常见分布 (common distributions) 与概率密度 (probability density)</a></li></ul></section><p>单次失效概率很小，但一批设备同时出现多次失效才会触发应急处理。直接模拟可能只观察到几次超限。可以提高每个设备在仿真中的失效概率，再按整条试验的似然比恢复真实风险。</p>
+<section class="topic" id="path-weight"><h2>修改每次失效的抽样率，为整个组合计权</h2><p>设一批有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 台设备，原模型中每台独立地以概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 失效。提议分布把每台的失效概率改为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>，仍保持设备之间独立。两概率都严格介于 0 和 1。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 表示一批的失效台数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 表示一次抽样得到的台数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 表示触发应急的最小台数。原分布和提议分布对同一条结果各自连乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 次概率。记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为这条结果在两分布下的概率比。它只取决于失效台数。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mi>p</mi><mi>q</mi></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>k</mi></msup><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>q</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mi>m</mi><mo>&#x02212;</mo><mi>k</mi></mrow></msup></mrow></math>
+</div>
+<p>把同一失效台数的所有组合加起来，两边都有相同的组合数，似然比不变。组合数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mrow><mi>m</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo></mrow></math></span> 表示从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 台里选 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 台的组合个数。式子使用了两种模型下设备独立且同分布的假设。如果失效共享环境，应先建立共同工况和条件失效模型，再使用整批结果的联合概率比。</p>
+</section><section class="topic" id="benchmark"><h2>用可精确求和的小例子校验加权结果</h2><div class="formal proposition">
+<h3><span class="statement-label">命题 4.6.1</span> <button type="button" class="term" data-card="weighted-event-card">加权命中在原分布下的贡献 (weighted event contribution)</button></h3>
+<p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mi>K</mi><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示原二项分布下恰有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 台失效的概率，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>q</mi></msub><mo stretchy="false">&#x00028;</mo><mi>K</mi><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示提议分布下的对应概率，两者都是组合数乘单个组合的概率。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi></mrow></math></span> 是一次提议抽样的加权贡献。若达到阈值则记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo stretchy="false">&#x00028;</mo><mi>K</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，其余记 0。记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi mathvariant="double-struck">E</mi><mi>q</mi></msub></mrow></math></span> 为按提议分布取期望，下标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 标明抽样规则。将 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi></mrow></math></span> 的可能值逐项加权可得</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi mathvariant="double-struck">E</mi><mi>q</mi></msub><mo stretchy="false">[</mo><mi>Z</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mi>a</mi></mrow><mrow><mi>m</mi></mrow></munderover><msub><mi>P</mi><mi>q</mi></msub><mo stretchy="false">&#x00028;</mo><mi>K</mi><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mi>w</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mi>a</mi></mrow><mrow><mi>m</mi></mrow></munderover><msub><mi>P</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mi>K</mi><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math>
+</div>
+<p>所以多次独立贡献的平均无偏估计原风险。按同样方法求二阶矩，将平方贡献乘其提议概率相加，再减去概率平方即可得单次方差。</p>
+</div>
+<p>提议概率可先通过解析基准或独立试运行挑选，让关键结果产生足够样本，同时检查权重是否集中在少数结果上。对组合更多的问题，可在对数域累加权重的各项，再按需要还原。 <a href="https://artowen.su.domains/mc/Ch-var-is.pdf">Owen，重要性采样</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>估计十台设备里至少三台失效的概率</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>各设备独立，原失效概率为 0.02。提议抽样把失效概率提高为 0.35。需要比较两种方法在各 10,000 批下的结果。</dd></div>
+  <div><dt>问题</dt><dd>用二项概率给出基准，复算直接模拟与加权抽样的风险和标准误。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>从 3 台到 10 台逐项累加原二项概率，精确风险约 <strong>0.00086391</strong>。提议分布下发生至少三台失效的概率约 0.73839。恰好失效三台时，使用上述似然比约 0.0033043。失效四台及以上时要按各自台数重新计算权重。</p>
+<p>以下代码用同样的批数分别运行两种抽样，记录每一批的实际贡献。直接模拟时，抽样率等于原失效率，命中的权重就是 1。</p>
+<pre><code class="language-python">from math import comb, sqrt
+from random import Random
+from statistics import mean, stdev
+
+devices = 10
+minimum_failures = 3
+original_rate = 0.02
+trials = 10_000
+
+def rare_event_probability(rate):
+    return sum(
+        comb(devices, count) * rate**count * (1 - rate)**(devices - count)
+        for count in range(minimum_failures, devices + 1)
+    )
+
+def simulate(sample_rate, seed):
+    rng = Random(seed)
+    hits = 0
+    contributions = []
+    for _ in range(trials):
+        count = sum(rng.random() &lt; sample_rate for _ in range(devices))
+        weight = 0.0
+        if count &gt;= minimum_failures:
+            hits += 1
+            weight = (original_rate / sample_rate)**count
+            weight *= ((1 - original_rate) / (1 - sample_rate))**(devices - count)
+        contributions.append(weight)
+    return hits, mean(contributions), stdev(contributions) / sqrt(trials)
+
+print(&quot;Exact:&quot;, rare_event_probability(original_rate))
+for rate in (original_rate, 0.35):
+    print(rate, simulate(rate, seed=2026))
+</code></pre>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>方法</th>
+<th style="text-align:right">命中批数</th>
+<th style="text-align:right">原风险估计</th>
+<th style="text-align:right">估计标准误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接模拟</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">0.00090000</td>
+<td style="text-align:right">0.00029988</td>
+</tr>
+<tr>
+<td>加权抽样</td>
+<td style="text-align:right">7,393</td>
+<td style="text-align:right">0.00085118</td>
+<td style="text-align:right">0.00001412</td>
+</tr>
+</tbody>
+</table></div>
+<p>用精确概率和二阶矩计算，两者的理论标准误约为 0.00029380 和 0.00001418。这个例子中加权结果的抽样波动明显较小。表中的命中数描述实际抽样过程，风险估计用的是所有批次的加权平均。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>让改过的抽样规则能被复算</h2><section class="practice">
+<h3>练习 · 只提高其中五台的失效概率</h3>
+<p>前五台按 0.35 抽样，后五台仍按原概率 0.02 抽样。两组都保持独立。一批总共失效三台，要算权重还须保存什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>还须知道前五台中失效几台，因为只有它们的概率改变。可按前五台的失效数和未失效数计算比值，后五台的分子和分母相同，贡献因子为 1。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.6 罕见事件的加权抽样</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/stochastic-modeling-importance.html">4.2 重要性采样、似然比与罕见事件<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-3.html">2.2 常见分布与概率密度<span>概率论 · 先修</span></a><button type="button" class="graph-neighbor" data-card="weighted-event-card">加权命中在原分布下的贡献<span>概念卡</span></button><button type="button" class="graph-neighbor" data-card="weighted-sampling-card">路径似然比<span>概念卡</span></button></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>提议抽样有七成多的批次触发超限，为什么估计的原风险只有千分之一左右？你会怎样判断这次改抽样是否划算？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>每次超限都乘原分布和提议分布的比值，提议中容易发生的结果只带回它在原分布下应有的贡献。在相同计算预算下比较加权贡献与直接指示量的方差，检查提议是否覆盖目标事件，并用可精确计算的小例子校验。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="weighted-event-card" aria-label="加权命中在原分布下的贡献 (weighted event contribution)"><div class="term-inner"><h2>加权命中在原分布下的贡献 (weighted event contribution)</h2><p>每次抽样达到事件阈值，就记下该结果在原分布与提议分布下的概率比。未达到阈值的抽样记零。对全部贡献取平均，可以估计原分布中的事件概率。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog><dialog class="term-dialog" id="weighted-sampling-card" aria-label="路径似然比 (path likelihood ratio)"><div class="term-inner"><h2>路径似然比 (path likelihood ratio)</h2><p>多步或多组件模型改变抽样规则时，用同一完整结果在原分布和提议分布下的联合概率比给输出计权。独立时可以把各项的概率比相乘。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

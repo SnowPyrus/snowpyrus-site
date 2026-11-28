@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 常见分布与概率密度 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 常见分布与概率密度</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-2.html">2.1 随机变量、期望与方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-3.html">2.1 积分与微积分基本定理<span>微积分 · 先修</span></a><button type="button" class="graph-neighbor" data-card="density-card">分布与密度<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li>《概率论》2.3 累积分布函数 (cumulative distribution function, CDF) 与分布变换 (transformation of random variables) <small class="catalog-status">待发布</small></li><li>《概率论》2.4 分位数 (quantile)、尾部概率 (tail probability) 与分位数损失 (quantile loss) <small class="catalog-status">待发布</small></li><li><a href="../lessons/mathematics-5-5.html">《概率论》4.2 大数定律 (law of large numbers, LLN) 与中心极限定理 (central limit theorem, CLT)</a></li><li><a href="../lessons/statistics-sampling-distributions.html">《数理统计》1.2 抽样分布 (sampling distribution)、标准误 (standard error) 与枢轴量 (pivotal quantity)</a></li><li>《随机过程》2.1 泊松过程 (Poisson process) 与排队模型 (queueing model) <small class="catalog-status">待发布</small></li><li>《信息论》5.5 重复码与相关信道 (repetition codes on correlated channels) <small class="catalog-status">待发布</small></li><li><a href="../lessons/stochastic-modeling-pro-study-mastery.html">《随机建模与仿真》4.6 罕见事件的加权抽样 (importance sampling for rare events)</a></li><li>《统计学习》1.4 线性判别分析 (linear discriminant analysis, LDA) <small class="catalog-status">待发布</small></li><li>《统计学习》1.5 广义线性模型 (generalized linear model, GLM) 与连接函数 (link function) <small class="catalog-status">待发布</small></li><li>《深度学习》7.4 扩散模型 (diffusion model) 与条件生成 (conditional generation) <small class="catalog-status">待发布</small></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/probability-theory.html">概率论</a></h2>
+      <details><summary>第 1 章 · 随机试验与条件概率</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">1.1</span><span class="outline-title">样本空间、事件与概率公理 <small class="outline-status">待发布</small></span></li><li><a href="../lessons/mathematics-5-1.html"><span class="lesson-number">1.2</span><span>条件概率与贝叶斯公式</span></a></li><li class="outline-row"><span class="lesson-number">1.3</span><span class="outline-title">独立性与全概率公式 <small class="outline-status">待发布</small></span></li></ol></details><details open><summary>第 2 章 · 随机变量、分布与尾部</summary><ol class="contents"><li><a href="../lessons/mathematics-5-2.html"><span class="lesson-number">2.1</span><span>随机变量、期望与方差</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>常见分布与概率密度</span></a></li><li class="outline-row"><span class="lesson-number">2.3</span><span class="outline-title">累积分布函数与分布变换 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">2.4</span><span class="outline-title">分位数、尾部概率与分位数损失 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 3 章 · 联合结构与条件化</summary><ol class="contents"><li><a href="../lessons/mathematics-5-4.html"><span class="lesson-number">3.1</span><span>联合分布、条件期望与协方差</span></a></li><li class="outline-row"><span class="lesson-number">3.2</span><span class="outline-title">全期望公式与全方差公式 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">3.3</span><span class="outline-title">联合密度与独立随机变量之和 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 4 章 · 大样本规律</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">4.1</span><span class="outline-title">马尔可夫不等式与切比雪夫不等式 <small class="outline-status">待发布</small></span></li><li><a href="../lessons/mathematics-5-5.html"><span class="lesson-number">4.2</span><span>大数定律与中心极限定理</span></a></li><li class="outline-row"><span class="lesson-number">4.3</span><span class="outline-title">依概率收敛、依分布收敛与标准化 <small class="outline-status">待发布</small></span></li></ol></details><details><summary>第 5 章 · 从极限定理到概率保证</summary><ol class="contents"><li class="outline-row"><span class="lesson-number">5.1</span><span class="outline-title">特征函数与矩母函数 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.2</span><span class="outline-title">Borel–Cantelli 引理与几乎必然收敛 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.3</span><span class="outline-title">Lévy 连续性定理与中心极限定理证明 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.4</span><span class="outline-title">Chernoff 界、次高斯与 Hoeffding 不等式 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.5</span><span class="outline-title">尾概率保证与重尾反例 <small class="outline-status">待发布</small></span></li><li class="outline-row"><span class="lesson-number">5.6</span><span class="outline-title">重复试验的尾概率与依赖 <small class="outline-status">待发布</small></span></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#discrete">给整数次数分配概率</a></li><li><a href="#density">连续变量在区间上积累概率</a></li><li><a href="#example">例题 · 算连续等待和离散超时的概率</a></li><li><a href="#exercise">用面积检验密度</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 随机变量、分布与尾部</p>
+        <h1>常见分布与概率密度</h1>
+        <p class="translation" lang="en">(common distributions and probability densities)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-5-2.html">《概率论》2.1 随机变量 (random variable)、期望 (expectation) 与方差 (variance)</a></li><li><a href="../lessons/mathematics-4-3.html">《微积分》2.1 积分 (integral) 与微积分基本定理 (fundamental theorem of calculus)</a></li></ul></section><p>「十次任务中有几次超时」取整数，「一次任务等了多少分钟」可以落在连续区间里。前者通常能逐个值写概率，后者常用曲线下面积来表示区间概率。</p>
+<section class="topic" id="discrete"><h2>给整数次数分配概率</h2><p>伯努利分布 (Bernoulli distribution) 只取 0 或 1。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 表示结果为 1 的概率。把 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 个相互独立、成功概率都为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 的伯努利结果加起来，得到二项分布 (binomial distribution)。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 表示恰好得到的成功次数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 表示这个总次数。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo></mrow></math></span> 表示从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 个位置里选 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 个位置的方法数。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo movablelimits="true">Pr</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo><msup><mi>p</mi><mi>k</mi></msup><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mi>n</mi><mo>&#x02212;</mo><mi>k</mi></mrow></msup></mrow></math>
+</div>
+<p>一个固定排列需要有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 次成功、剩下的失败，所以概率为两个乘方的乘积。各排列互不重叠，把同样概率的排列加起来就得到该次数的概率。</p>
+<p>若事件稀少而机会很多，常用泊松分布 (Poisson distribution) 描述一定范围内的计数。泊松模型可用一个正的平均计数参数描述方差和均值相等的情形，选用时要结合计数过程。</p>
+</section><section class="topic" id="density"><h2>连续变量在区间上积累概率</h2><div class="formal definition">
+<h3><span class="statement-label">定义 2.2.1</span> <button type="button" class="term" data-card="density-card">概率密度 (probability density)</button></h3>
+<p>若随机变量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 的分布可以用密度描述，用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示它在数值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 处的概率密度。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math></span> 非负，总积分为 1。设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 是区间的两个端点，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003C;</mo><mi>b</mi></mrow></math></span>。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00064;</mi><mi>x</mi></mrow></math></span> 表示沿 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 方向把窄条面积累加。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo movablelimits="true">Pr</mo><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02264;</mo><mi>X</mi><mo>&#x02264;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>&#x00064;</mi><mi>x</mi></mrow></math>
+</div>
+</div>
+<p>如果密度在一段窄区间里变化很小，可以取有代表性的高度乘宽度，近似计算这段的概率。若区间跨过密度突然跳变的位置，就分别算各段的面积再相加。对有密度的分布，单点宽度为零，因此单点概率为零。密度单位是被测量单位的倒数，区间概率没有单位。密度曲线的高度可以超过 1。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>常见连续分布</th>
+<th>描述的形状和用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>均匀分布 (uniform distribution)</td>
+<td>在给定区间内密度平坦。位于这一区间内的等长小段概率相同。</td>
+</tr>
+<tr>
+<td>正态分布 (normal distribution)</td>
+<td>关于均值对称，标准差控制曲线的宽窄。在适当条件下，多个独立观测的平均可以用它近似。</td>
+</tr>
+<tr>
+<td>指数分布 (exponential distribution)</td>
+<td>只取非负值，密度向右递减。在恒定事件发生率的模型下可表示等待时间。</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>算连续等待和离散超时的概率</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>一种等待模型把等待时间看成 0 到 0.5 分钟内均匀分布。另一类记录中，每次任务独立地以 10% 的概率超时。</dd></div>
+  <div><dt>问题</dt><dd>等候 0.1 分钟以内的概率是多少？四次任务里至少有一次超时的概率又是多少？</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>0 到 0.1 占整个等待区间的五分之一，概率为 <strong>0.2</strong>。四次全都不超时的概率是 0.9 的四次方，即 0.6561。至少一次超时用总概率 1 减去它，得到 <strong>0.3439</strong>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>用面积检验密度</h2><section class="practice">
+<h3>练习 · 密度能达到每分钟 2 吗</h3>
+<p>在 0 到 0.5 分钟之间取常数密度 2，其他位置是 0。这是有效密度吗？求 0.2 到 0.4 分钟的概率。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>面积等于高 2 乘总宽度 0.5，得到 1，所以是有效密度。目标区间宽度为 0.2，概率为 0.4。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 常见分布与概率密度</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-2.html">2.1 随机变量、期望与方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-3.html">2.1 积分与微积分基本定理<span>微积分 · 先修</span></a><button type="button" class="graph-neighbor" data-card="density-card">分布与密度<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li>《概率论》2.3 累积分布函数 (cumulative distribution function, CDF) 与分布变换 (transformation of random variables) <small class="catalog-status">待发布</small></li><li>《概率论》2.4 分位数 (quantile)、尾部概率 (tail probability) 与分位数损失 (quantile loss) <small class="catalog-status">待发布</small></li><li><a href="../lessons/mathematics-5-5.html">《概率论》4.2 大数定律 (law of large numbers, LLN) 与中心极限定理 (central limit theorem, CLT)</a></li><li><a href="../lessons/statistics-sampling-distributions.html">《数理统计》1.2 抽样分布 (sampling distribution)、标准误 (standard error) 与枢轴量 (pivotal quantity)</a></li><li>《随机过程》2.1 泊松过程 (Poisson process) 与排队模型 (queueing model) <small class="catalog-status">待发布</small></li><li>《信息论》5.5 重复码与相关信道 (repetition codes on correlated channels) <small class="catalog-status">待发布</small></li><li><a href="../lessons/stochastic-modeling-pro-study-mastery.html">《随机建模与仿真》4.6 罕见事件的加权抽样 (importance sampling for rare events)</a></li><li>《统计学习》1.4 线性判别分析 (linear discriminant analysis, LDA) <small class="catalog-status">待发布</small></li><li>《统计学习》1.5 广义线性模型 (generalized linear model, GLM) 与连接函数 (link function) <small class="catalog-status">待发布</small></li><li>《深度学习》7.4 扩散模型 (diffusion model) 与条件生成 (conditional generation) <small class="catalog-status">待发布</small></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么把一个连续变量的密度高度 2 写成「概率 2」，会让人弄错？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>密度需要乘上宽度并累加才是概率。曲线在某处可以很高，整个非负曲线下的总面积仍是 1。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="density-card" aria-label="分布与密度 (distribution and density)"><div class="term-inner"><h2>分布与密度 (distribution and density)</h2><p>离散分布给每个取值一个概率。连续变量的密度形成曲线，区间概率由曲线下面积给出。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

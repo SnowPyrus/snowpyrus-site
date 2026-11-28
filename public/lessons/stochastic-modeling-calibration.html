@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.4 输入模型不确定性与仿真输出误差 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.4 输入模型不确定性与仿真输出误差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/stochastic-modeling-batch-means.html">4.3 批均值、初值偏差与自相关<span>随机建模与仿真 · 先修</span></a><div class="graph-neighbor graph-pending">3.3 自助法与重抽样区间<span>数理统计 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="input-uncertainty-card">输入模型不确定性<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-pro-study.html">《随机建模与仿真》4.5 仿真实验设计 (simulation experiment design) 与方案比较 (policy comparison)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/stochastic-modeling.html">随机建模与仿真</a></h2>
+      <details><summary>第 1 章 · 随机输入与重复模拟</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-1.html"><span class="lesson-number">1.1</span><span>离散概率模型</span></a></li><li><a href="../lessons/mathematical-modeling-2-2.html"><span class="lesson-number">1.2</span><span>蒙特卡罗模拟与模拟误差</span></a></li><li><a href="../lessons/stochastic-modeling-mc-error.html"><span class="lesson-number">1.3</span><span>模拟重复、标准误与共同随机数</span></a></li></ol></details><details><summary>第 2 章 · 事件、队列与可靠性</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-4.html"><span class="lesson-number">2.1</span><span>随机过程与离散事件仿真</span></a></li><li><a href="../lessons/mathematical-modeling-2-5.html"><span class="lesson-number">2.2</span><span>状态转移、吸收状态与可靠性模型</span></a></li><li><a href="../lessons/stochastic-modeling-initialization.html"><span class="lesson-number">2.3</span><span>预热期与稳态输出分析</span></a></li></ol></details><details><summary>第 3 章 · 随机环境下选方案</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-3.html"><span class="lesson-number">3.1</span><span>决策论与期望损失</span></a></li><li><a href="../lessons/stochastic-modeling-scenarios.html"><span class="lesson-number">3.2</span><span>情景分析、尾部风险与方案比较</span></a></li></ol></details><details open><summary>第 4 章 · 高精度仿真与输出分析</summary><ol class="contents"><li><a href="../lessons/stochastic-modeling-variance-reduction.html"><span class="lesson-number">4.1</span><span>控制变量与分层抽样</span></a></li><li><a href="../lessons/stochastic-modeling-importance.html"><span class="lesson-number">4.2</span><span>重要性采样、似然比与罕见事件</span></a></li><li><a href="../lessons/stochastic-modeling-batch-means.html"><span class="lesson-number">4.3</span><span>批均值、初值偏差与自相关</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.4</span><span>输入模型不确定性与仿真输出误差</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study.html"><span class="lesson-number">4.5</span><span>仿真实验设计与方案比较</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study-mastery.html"><span class="lesson-number">4.6</span><span>罕见事件的加权抽样</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#two-sources">分开估计输入模型和运行仿真的波动</a></li><li><a href="#nested-simulation">外层重拟合输入，内层重复运行</a></li><li><a href="#example">例题 · 由组间差距扣除内层抽样噪声</a></li><li><a href="#exercise">把计算预算用到对应的误差上</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.4</span> 高精度仿真与输出分析</p>
+        <h1>输入模型不确定性与仿真输出误差</h1>
+        <p class="translation" lang="en">(input-model uncertainty and simulation output error)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/stochastic-modeling-batch-means.html">《随机建模与仿真》4.3 批均值 (batch means)、初值偏差 (initialization bias) 与自相关 (autocorrelation)</a></li><li>《数理统计》3.3 自助法 (bootstrap) 与重抽样区间 (resampling interval) <small class="catalog-status">待发布</small></li></ul></section><p>仿真把到达率当作已知，可以把估得的平均等待算到很精确。但到达率本身若只从几天记录估出来，换几天数据，整条预测也许会变。</p>
+<section class="topic" id="two-sources"><h2>分开估计输入模型和运行仿真的波动</h2><p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi></mrow></math></span> 表示由有限观测拟合出的输入参数。例如每次重抽工作日并重新拟合，会得到不同的到达率。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 表示给定一组参数后的一次模拟输出。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x00398;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示给定该输入参数时的输出期望，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo stretchy="false">&#x00028;</mo><mi>&#x00398;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示给定它时的单次模拟方差。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Var</mo></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="double-struck">E</mi></mrow></math></span> 分别表示方差和期望。总方差公式 (law of total variance) 将波动分成两部分。</p>
+<div class="formal proposition">
+<h3><span class="statement-label">命题 4.4.1</span> <button type="button" class="term" data-card="input-uncertainty-card">输入不确定性与模拟噪声的分解 (input uncertainty and simulation noise)</button></h3>
+<p>若每组输入参数下独立重复 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 次，并以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>Y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>R</mi></msub></mrow></math></span> 表示这些输出的平均，则</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><msub><mover><mi>Y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>R</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>Var</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>&#x003BC;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x00398;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo><mo>&#x0002B;</mo><mfrac><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>v</mi><mo stretchy="false">&#x00028;</mo><mi>&#x00398;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow><mrow><mi>R</mi></mrow></mfrac></mrow></math>
+</div>
+<p>把平均输出写成条件均值加上条件均值为零的模拟波动。两者的协方差为零。条件波动的方差是单次方差除以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span>，再对输入参数取平均即可。</p>
+<p>右侧第一项反映在不同输入拟合下，模型平均值会变多少。右侧第二项来自每个拟合只运行有限次模拟。增加内层次数会压低第二项。</p>
+</div>
+</section><section class="topic" id="nested-simulation"><h2>外层重拟合输入，内层重复运行</h2><p>可用自助法 (bootstrap) 近似输入拟合的抽样变化。先选合适的重抽单位，再在每份重抽数据上用同一规则拟合。若相邻记录共享同一天的工作节奏，可以按完整的日块重抽，并保留日内的时间结构。输入分布族是否合适，要靠单独的模型检查。</p>
+<p>每组拟合用独立模拟估出条件均值与条件方差。组均值的样本方差同时含输入不确定性与内层抽样噪声。用后者的估计进行扣除，可以得到对输入方差的估计。若扣除后数值略为负，表示当前实验的方差估计还不足以分辨这两项的大小。可增加运行或重抽次数，再检查计算。 <a href="https://pubsonline.informs.org/doi/10.1287/ijoc.2013.0548">Barton、Nelson 与 Xie，仿真输出的输入不确定性</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>由组间差距扣除内层抽样噪声</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>四份自助样本各拟合一组到达模型。每组独立模拟 16 次，平均等待分别为 10、11、13、14 分钟。每组模拟输出的样本方差都为 4 平方分钟。不同组的模拟噪声独立。</dd></div>
+  <div><dt>问题</dt><dd>估算组均值的方差、平均内层贡献和输入不确定性贡献。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>四个组均值的平均是 12。偏差平方和为 10，组均值样本方差是 <strong>10/3 平方分钟</strong>。单组均值由 16 次独立输出平均得到，噪声方差估计为 <strong>4/16 = 0.25 平方分钟</strong>。</p>
+<p>扣除这部分，输入拟合使平均等待发生的方差约为 <strong>3.08 平方分钟</strong>。这道题只用四组展示分解。实际输出区间还需要足够的外层拟合，并核对重抽单位、输入拟合假设与内层误差。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>把计算预算用到对应的误差上</h2><section class="practice">
+<h3>练习 · 把每组模拟数从 16 增到 64</h3>
+<p>沿用例题的条件方差。每组均值的模拟噪声方差变成多少？输入不确定性项会改变吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>平均内层方差变为 4/64，即 0.0625 平方分钟。输入拟合方式与原始观测没有变化，因此所估计的输入不确定性项的目标不变。若要从数据上更精确地拟合到达模型，需要更多或质量更好的现场记录。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.4 输入模型不确定性与仿真输出误差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/stochastic-modeling-batch-means.html">4.3 批均值、初值偏差与自相关<span>随机建模与仿真 · 先修</span></a><div class="graph-neighbor graph-pending">3.3 自助法与重抽样区间<span>数理统计 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="input-uncertainty-card">输入模型不确定性<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-pro-study.html">《随机建模与仿真》4.5 仿真实验设计 (simulation experiment design) 与方案比较 (policy comparison)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>报告说平均等待的模拟标准误只有 0.01 分钟。怎样检查到达率估计的不确定性有没有主导总误差？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>先按合理的观测单位重抽现场数据并重拟合输入。每份拟合单独重复模拟，再比较不同拟合的条件平均值有多分散。把这项波动与固定输入下的模拟标准误分开报告。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="input-uncertainty-card" aria-label="输入模型不确定性 (input-model uncertainty)"><div class="term-inner"><h2>输入模型不确定性 (input-model uncertainty)</h2><p>有限现场数据会使拟合的输入分布有抽样波动。用外层重拟合、内层重复可以分析输入波动怎样传到仿真输出，以及固定输入下还剩多少模拟误差。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

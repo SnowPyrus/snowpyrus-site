@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 离散优化与整数规划 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 离散优化与整数规划</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-1.html">1.1 问题抽象与建模假设<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-1.html">1.1 目标函数与可行域<span>最优化 · 先修</span></a><button type="button" class="graph-neighbor" data-card="integer-card">整数规划<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-modeling-scheduling.html">《离散与优化建模》1.2 指派问题 (assignment problem)、容量约束 (capacity constraint) 与可行性 (feasibility)</a></li><li><a href="../lessons/mathematical-modeling-3-4.html">《离散与优化建模》3.2 多目标优化 (multi-objective optimization) 与帕累托前沿 (Pareto frontier)</a></li><li><a href="../lessons/discrete-modeling-strong-formulations.html">《离散与优化建模》4.1 混合整数规划 (mixed-integer programming, MIP)、线性松弛 (linear relaxation) 与紧形式 (tight formulation)</a></li><li><a href="../lessons/mathematical-modeling-4-3.html">《连续系统建模》2.2 连续优化 (continuous optimization) 与约束校验 (constraint checking)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
+      <details open><summary>第 1 章 · 把离散选择变成约束</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details><summary>第 2 章 · 在网络上建模</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模与网络优化</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 互动决策与多目标权衡</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details><summary>第 4 章 · 大规模离散优化的建模与证书</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#variables">用不同的变量表达数量和开关</a></li><li><a href="#tradeoff">把固定成本和逐项成本加到一起</a></li><li><a href="#example">例题 · 给七份订单选最省的分配</a></li><li><a href="#exercise">需求改变会改变开机决策</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 把离散选择变成约束</p>
+        <h1>离散优化与整数规划</h1>
+        <p class="translation" lang="en">(discrete optimization and integer programming)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-1-1.html">《建模方法与验证》1.1 问题抽象 (problem abstraction) 与建模假设 (modeling assumption)</a></li><li><a href="../lessons/mathematics-6-1.html">《最优化》1.1 目标函数 (objective function) 与可行域 (feasible region)</a></li></ul></section><p>两台设备都能处理订单，启动设备要付固定费用。订单必须整份分配，设备也只有开和关。这些离散选择可以用整数和 0–1 变量表示，再和成本、容量一起写成模型。</p>
+<section class="topic" id="variables"><h2>用不同的变量表达数量和开关</h2><div class="formal definition">
+<h3><span class="statement-label">定义 1.1.1</span> <button type="button" class="term" data-card="integer-card">整数规划 (integer programming)</button></h3>
+<p>在约束下优化一个目标，其中决策变量要求取整数。若只有部分变量要求整数，称为混合整数规划 (mixed-integer programming)。变量只可取 0 和 1 时，称为二元变量 (binary variable)。</p>
+</div>
+<p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>j</mi></msub></mrow></math></span> 表示分给设备 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 的订单数，下标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 标记设备。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mi>j</mi></msub></mrow></math></span> 表示是否启用，1 表示开，0 表示关。令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>j</mi></msub></mrow></math></span> 为设备开机后的容量。启用与容量可以用同一个不等式写清。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>0</mn><mo>&#x02264;</mo><msub><mi>x</mi><mi>j</mi></msub><mo>&#x02264;</mo><msub><mi>C</mi><mi>j</mi></msub><msub><mi>y</mi><mi>j</mi></msub></mrow></math>
+</div>
+<p>关机时右边是零，订单数只能是零。开机时右侧变成容量。若还有总需求，就把所有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>j</mi></msub></mrow></math></span> 加起来等于需求。先写清这种可行条件，再给可执行的方案计算成本。</p>
+</section><section class="topic" id="tradeoff"><h2>把固定成本和逐项成本加到一起</h2><p>记设备 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 的启动成本为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mi>j</mi></msub></mrow></math></span>，每份费用为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>j</mi></msub></mrow></math></span>。启动成本只有在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 时计入，逐项成本与订单数相乘。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi></mrow></math></span> 表示总费用，求和号遍历设备。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Z</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>F</mi><mi>j</mi></msub><msub><mi>y</mi><mi>j</mi></msub><mo>&#x0002B;</mo><msub><mi>c</mi><mi>j</mi></msub><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math>
+</div>
+<p>如果必须启用两台设备，固定成本对各分配相同。此时可以先尽量把任务交给逐项成本较低的设备，再检查剩余和容量。如果某一台能单独做完，就要比较启几台才最省。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>给七份订单选最省的分配</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>甲能处理 5 份，启动费用 6 分，每份 2 分。乙能处理 4 份，启动费用 4 分，每份 3 分。共需处理 7 份。</dd></div>
+  <div><dt>问题</dt><dd>写出必须启用的设备，并求最低费用与分配。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>任一台都不足以单独处理 7 份，两台都开，固定部分共 10 分。把一份从乙转到甲会省 1 分，所以甲尽量装满。分 <strong>甲 5 份、乙 2 份</strong>，总费用是 10 加 10 加 6，即 <strong>26 分</strong>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>需求改变会改变开机决策</h2><section class="practice">
+<h3>练习 · 订单只剩四份</h3>
+<p>保留原容量和成本，总共处理四份。比较只开甲、只开乙以及两台都开。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>只开甲用 6 加 8，共 14 分。只开乙用 4 加 12，共 16 分。两台都开的固定费用为 10 分，逐项费用至少 8 分，所以更贵。最省的是只开甲。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 离散优化与整数规划</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-1.html">1.1 问题抽象与建模假设<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-1.html">1.1 目标函数与可行域<span>最优化 · 先修</span></a><button type="button" class="graph-neighbor" data-card="integer-card">整数规划<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-modeling-scheduling.html">《离散与优化建模》1.2 指派问题 (assignment problem)、容量约束 (capacity constraint) 与可行性 (feasibility)</a></li><li><a href="../lessons/mathematical-modeling-3-4.html">《离散与优化建模》3.2 多目标优化 (multi-objective optimization) 与帕累托前沿 (Pareto frontier)</a></li><li><a href="../lessons/discrete-modeling-strong-formulations.html">《离散与优化建模》4.1 混合整数规划 (mixed-integer programming, MIP)、线性松弛 (linear relaxation) 与紧形式 (tight formulation)</a></li><li><a href="../lessons/mathematical-modeling-4-3.html">《连续系统建模》2.2 连续优化 (continuous optimization) 与约束校验 (constraint checking)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>若去掉启用约束，只保留 x 不超过设备容量，模型可能给出哪类方案？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>可能把订单分到关机设备上，同时省去启动费用。启用约束规定只有开机才有容量，把两类决策连在一起。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="integer-card" aria-label="整数规划 (integer programming)"><div class="term-inner"><h2>整数规划 (integer programming)</h2><p>先明确哪些量必须是整数、哪些量是开关。用约束连起开关、容量和数量，再在可行方案中比较目标。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

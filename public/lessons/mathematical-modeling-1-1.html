@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 问题抽象与建模假设 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 问题抽象与建模假设</p><div class="graph-neighbors"><button type="button" class="graph-neighbor" data-card="abstraction-card">问题抽象<span>概念卡</span></button><button type="button" class="graph-neighbor" data-card="assumption-card">建模假设<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/modeling-objectives-criteria.html">《建模方法与验证》1.2 评价标准 (evaluation criterion) 与适用范围 (scope of applicability)</a></li><li><a href="../lessons/mathematical-modeling-1-5.html">《建模方法与验证》1.3 量纲分析 (dimensional analysis) 与无量纲化 (nondimensionalization)</a></li><li><a href="../lessons/mathematical-modeling-1-2.html">《建模方法与验证》2.1 离散时间模型 (discrete-time model)</a></li><li><a href="../lessons/mathematical-modeling-1-3.html">《建模方法与验证》2.2 模型拟合 (model fitting) 与残差 (residual)</a></li><li><a href="../lessons/mathematical-modeling-1-4.html">《建模方法与验证》2.3 实验设计 (experimental design) 与经验模型 (empirical model)</a></li><li><a href="../lessons/mathematical-modeling-3-1.html">《离散与优化建模》1.1 离散优化 (discrete optimization) 与整数规划 (integer programming)</a></li><li><a href="../lessons/mathematical-modeling-3-2.html">《离散与优化建模》2.1 图建模 (graph modeling) 与网络优化 (network optimization)</a></li><li><a href="../lessons/mathematical-modeling-2-1.html">《随机建模与仿真》1.1 离散概率模型 (discrete probability model)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematical-modeling.html">建模方法与验证</a></h2>
+      <details open><summary>第 1 章 · 从现实问题到模型</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>问题抽象与建模假设</span></a></li><li><a href="../lessons/modeling-objectives-criteria.html"><span class="lesson-number">1.2</span><span>评价标准与适用范围</span></a></li><li><a href="../lessons/mathematical-modeling-1-5.html"><span class="lesson-number">1.3</span><span>量纲分析与无量纲化</span></a></li></ol></details><details><summary>第 2 章 · 从基线到经验模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-2.html"><span class="lesson-number">2.1</span><span>离散时间模型</span></a></li><li><a href="../lessons/mathematical-modeling-1-3.html"><span class="lesson-number">2.2</span><span>模型拟合与残差</span></a></li><li><a href="../lessons/mathematical-modeling-1-4.html"><span class="lesson-number">2.3</span><span>实验设计与经验模型</span></a></li><li><a href="../lessons/modeling-baseline-outliers.html"><span class="lesson-number">2.4</span><span>基线模型与异常观测</span></a></li></ol></details><details><summary>第 3 章 · 怎样验证和比较</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-1.html"><span class="lesson-number">3.1</span><span>模型验证与灵敏度分析</span></a></li><li><a href="../lessons/mathematical-modeling-5-2.html"><span class="lesson-number">3.2</span><span>模型比较与建模报告</span></a></li><li><a href="../lessons/modeling-evidence-report.html"><span class="lesson-number">3.3</span><span>证据链与结果复核</span></a></li></ol></details><details><summary>第 4 章 · 从不确定性到综合项目</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-3.html"><span class="lesson-number">4.1</span><span>不确定性传播与稳健决策</span></a></li><li><a href="../lessons/mathematical-modeling-5-4.html"><span class="lesson-number">4.2</span><span>综合项目第一阶段与资源配置</span></a></li></ol></details><details><summary>第 5 章 · 校准、验证与模型外推</summary><ol class="contents"><li><a href="../lessons/modeling-calibration-design.html"><span class="lesson-number">5.1</span><span>结构可辨识性、实际可辨识性与试验设计</span></a></li><li><a href="../lessons/modeling-discrepancy.html"><span class="lesson-number">5.2</span><span>模型偏差、观测误差与校准混淆</span></a></li><li><a href="../lessons/modeling-independent-validation.html"><span class="lesson-number">5.3</span><span>外部验证、验证域与外推</span></a></li><li><a href="../lessons/modeling-decision-sensitivity.html"><span class="lesson-number">5.4</span><span>情景敏感性、决策阈值与稳健性边界</span></a></li><li><a href="../lessons/modeling-validation-dossier-mastery.html"><span class="lesson-number">5.5</span><span>服务成本与方案翻转</span></a></li><li><a href="../lessons/modeling-validation-dossier.html"><span class="lesson-number">5.6</span><span>验证论证与独立复核</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#abstraction">把现实问题写成可以回答的问题</a></li><li><a href="#assumptions">用假设写出变量之间的关系</a></li><li><a href="#example">例题 · 90 秒内最多能打印多少页</a></li><li><a href="#check-assumptions">用新的观测检查假设</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 从现实问题到模型</p>
+        <h1>问题抽象与建模假设</h1>
+        <p class="translation" lang="en">(problem abstraction and modeling assumptions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <p>你要在活动开始前打印一份材料。知道页数之后，怎样估计该预留多长时间？从点下「打印」到最后一页出纸，耗时会受机器速度、排队、纸张和打印设置影响。我们先把问题缩到一个可测量的场景，再用少数几个量给出估计。</p>
+<section class="topic" id="abstraction"><h2>把现实问题写成可以回答的问题</h2><div class="formal definition">
+<h3><span class="statement-label">定义 1.1.1</span> <button type="button" class="term" data-card="abstraction-card">问题抽象 (problem abstraction)</button></h3>
+<p>问题抽象是根据任务目的，确定要研究的对象、要回答的问题，以及描述它所需的量和关系。抽象时选留下来的信息，要能帮助我们作出判断或检验结果。</p>
+</div>
+<p>「打印要多久」可以有不同的起止点。若你关心何时能拿到一份完整的材料，就从发出打印指令开始计时，到最后一页出纸为止。再限定同一台打印机、同一种单面打印设置，得到下面的问题。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>要确定的内容</th>
+<th>在这个问题里的选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研究对象</td>
+<td>一次打印任务</td>
+</tr>
+<tr>
+<td>输入 (input)</td>
+<td>要打印的页数，单位为页</td>
+</tr>
+<tr>
+<td>输出 (output)</td>
+<td>从发出指令到最后一页出纸的用时，单位为秒</td>
+</tr>
+<tr>
+<td>决策目标</td>
+<td>判断给定页数能否在预留时间内打印完</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一台机器也可以服务于别的问题。要估算每天消耗多少纸，页数还值得保留，输出则会改成一天用掉的纸张数。先把目标写清楚，才知道应该记录哪些量。</p>
+</section><section class="topic" id="assumptions"><h2>用假设写出变量之间的关系</h2><div class="formal definition">
+<h3><span class="statement-label">定义 1.1.2</span> <button type="button" class="term" data-card="assumption-card">建模假设 (modeling assumption)</button></h3>
+<p>建模假设是为建立模型而采用的条件或简化，说明我们在什么场景下、怎样近似描述现实。对这个场景作更多观测，可以检查这些近似是否足以支持当前的决策。</p>
+</div>
+<p>我们先研究机器空闲时的一次打印任务。假设正式打印前有一个固定时长的准备过程，且在所研究的页数范围内，每多打一页所需的时间近似相同。这样，总用时可以写成一段准备时间加上逐页打印时间。</p>
+<ul>
+<li><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 表示页数，取正整数，单位为页。</li>
+<li><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 表示固定准备时间，单位为秒。</li>
+<li><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 表示每页所需的时间，单位为秒/页。</li>
+<li><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示打印 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 页时模型给出的总用时，单位为秒。括号里的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 表示这个估计随页数改变。</li>
+</ul>
+<p>页数是每次任务带入的输入。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 是参数 (parameter)，在这个模型中用它们描述同一台机器在指定条件下的表现。将每页时间乘以页数，得到的量与准备时间都以秒计，可以相加。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>s</mi><mo>&#x0002B;</mo><mi>a</mi><mi>n</mi></mrow></math>
+</div>
+<p>公式也给出了一项可检查的预测。在条件相同的情况下，打 20 页和打 10 页的用时之差，应接近额外 10 页所需的时间。如果在较长的任务里机器会暂停降温，新增每页的平均耗时就可能在某个页数之后上升。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>90 秒内最多能打印多少页</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>机器空闲，打印设置固定。估计准备时间为 30 秒，每页用时为 2 秒。现在有 90 秒可用于打印。假设这些条件适用于所考虑的页数。</dd></div>
+  <div><dt>问题</dt><dd>按这个模型，最多能安排打印多少页？</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>让模型给出的总用时小于或等于 90 秒。把准备时间和每页用时代入，总用时的单位为秒，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 仍以页计。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>30</mn><mo>&#x0002B;</mo><mn>2</mn><mi>n</mi><mo>&#x02264;</mo><mn>90</mn></mrow></math>
+</div>
+<p>先扣除 30 秒准备时间，剩下 60 秒。每页占用 2 秒，因此最多安排 <strong>30 页</strong>。代回模型检查，30 页恰好用 90 秒，31 页则需要 92 秒。</p>
+<p>30 页这个结论依赖题目里的条件。如果错过截止时间的代价较高，可以额外预留时间，并用接近 30 页的实际任务检查预留得是否充分。</p>
+</section>
+</div>
+</section><section class="topic" id="check-assumptions"><h2>用新的观测检查假设</h2><p>假设我们又测了两次 20 页的打印任务，记录下发出指令时机器是否空闲。若仍用上面的参数计算，两次的模型估计都是 70 秒。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>发出指令时的情况</th>
+<th style="text-align:right">模型估计</th>
+<th style="text-align:right">实测用时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>机器空闲</td>
+<td style="text-align:right">70 秒</td>
+<td style="text-align:right">72 秒</td>
+</tr>
+<tr>
+<td>前面还有打印任务</td>
+<td style="text-align:right">70 秒</td>
+<td style="text-align:right">104 秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一条观测符合我们设定的使用场景，估计比实测少 2 秒。若这 2 秒会影响决策，就需要在相同条件下多测几次，尤其要测接近截止时间的任务。第二条观测落在不同的场景，模型少估了 34 秒。要估计有排队时的总用时，可以先把等待时间单独记录，再研究它怎样随队列变化。</p>
+<p>这样就区分了两件事。固定准备时间和每页耗时描述的是模型的关系结构。30 秒和 2 秒是代入这个结构的参数值。如果手头只有若干组页数和实测耗时，可以从这些观测估计参数，这就是后面要学的模型拟合 (model fitting)。</p>
+<section class="practice">
+<h3>练习 · 估计文件上传时间</h3>
+<p>一台电脑上传视频前需要 10 秒准备，之后以每秒 10 MB 的速度上传。你要估计从发出上传指令到文件上传完毕的总时间。</p>
+<ol>
+<li>这个问题的输入和输出分别是什么？请写出单位。</li>
+<li>在给定速度下，上传一个 500 MB 的文件要多久？如果网络中途变慢，应检查哪项假设？</li>
+</ol>
+<details class="answer">
+<summary>查看解答</summary>
+<p>输入是文件大小，单位是 MB。输出是从发出指令到上传完毕的总时间，单位是秒。用 500 MB 除以每秒传送的 10 MB，得到 50 秒，再加 10 秒准备时间，一共 60 秒。</p>
+<p>这个计算采用了传输速度保持为每秒 10 MB 的假设。若速度在传输过程中下降，可以记录各段传输量和各段耗时，再判断用一个固定速度是否足以估计总时间。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 问题抽象与建模假设</p><div class="graph-neighbors"><button type="button" class="graph-neighbor" data-card="abstraction-card">问题抽象<span>概念卡</span></button><button type="button" class="graph-neighbor" data-card="assumption-card">建模假设<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/modeling-objectives-criteria.html">《建模方法与验证》1.2 评价标准 (evaluation criterion) 与适用范围 (scope of applicability)</a></li><li><a href="../lessons/mathematical-modeling-1-5.html">《建模方法与验证》1.3 量纲分析 (dimensional analysis) 与无量纲化 (nondimensionalization)</a></li><li><a href="../lessons/mathematical-modeling-1-2.html">《建模方法与验证》2.1 离散时间模型 (discrete-time model)</a></li><li><a href="../lessons/mathematical-modeling-1-3.html">《建模方法与验证》2.2 模型拟合 (model fitting) 与残差 (residual)</a></li><li><a href="../lessons/mathematical-modeling-1-4.html">《建模方法与验证》2.3 实验设计 (experimental design) 与经验模型 (empirical model)</a></li><li><a href="../lessons/mathematical-modeling-3-1.html">《离散与优化建模》1.1 离散优化 (discrete optimization) 与整数规划 (integer programming)</a></li><li><a href="../lessons/mathematical-modeling-3-2.html">《离散与优化建模》2.1 图建模 (graph modeling) 与网络优化 (network optimization)</a></li><li><a href="../lessons/mathematical-modeling-2-1.html">《随机建模与仿真》1.1 离散概率模型 (discrete probability model)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>同样是打印 20 页，两次实测时长却相差很多。先用一句话说清你定义的「打印时间」，再说出一条可能影响这个差距的假设，以及下一次要记录的数据。</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<ul>
+<li>起点是发出打印指令，终点是最后一页出纸。</li>
+<li>可以先检查「机器空闲」这个条件。记录发出指令、实际开始处理和最后一页出纸的时刻，再比较两次任务在开始处理前各等了多久。</li>
+<li>如果多次出现等待时间明显不同的情况，可以限定空闲时才使用原模型，或把等待时间加进新的模型。</li>
+</ul>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="abstraction-card" aria-label="问题抽象 (problem abstraction)"><div class="term-inner"><h2>问题抽象 (problem abstraction)</h2><p>先明确要作什么判断，再界定研究对象、输入、输出和单位。选择哪些信息取决于研究目的。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog><dialog class="term-dialog" id="assumption-card" aria-label="建模假设 (modeling assumption)"><div class="term-inner"><h2>建模假设 (modeling assumption)</h2><p>在特定场景下，用可计算的条件或关系近似描述现实。用新观测检查模型在这些条件下是否够用。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

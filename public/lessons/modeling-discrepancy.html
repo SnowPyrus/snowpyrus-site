@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.2 模型偏差、观测误差与校准混淆 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 模型偏差、观测误差与校准混淆</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/modeling-calibration-design.html">5.1 结构可辨识性、实际可辨识性与试验设计<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-1.html">3.1 模型验证与灵敏度分析<span>建模方法与验证 · 先修</span></a><button type="button" class="graph-neighbor" data-card="discrepancy-card">模型偏差<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/modeling-independent-validation.html">《建模方法与验证》5.3 外部验证 (external validation)、验证域 (validation domain) 与外推 (extrapolation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematical-modeling.html">建模方法与验证</a></h2>
+      <details><summary>第 1 章 · 从现实问题到模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-1.html"><span class="lesson-number">1.1</span><span>问题抽象与建模假设</span></a></li><li><a href="../lessons/modeling-objectives-criteria.html"><span class="lesson-number">1.2</span><span>评价标准与适用范围</span></a></li><li><a href="../lessons/mathematical-modeling-1-5.html"><span class="lesson-number">1.3</span><span>量纲分析与无量纲化</span></a></li></ol></details><details><summary>第 2 章 · 从基线到经验模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-2.html"><span class="lesson-number">2.1</span><span>离散时间模型</span></a></li><li><a href="../lessons/mathematical-modeling-1-3.html"><span class="lesson-number">2.2</span><span>模型拟合与残差</span></a></li><li><a href="../lessons/mathematical-modeling-1-4.html"><span class="lesson-number">2.3</span><span>实验设计与经验模型</span></a></li><li><a href="../lessons/modeling-baseline-outliers.html"><span class="lesson-number">2.4</span><span>基线模型与异常观测</span></a></li></ol></details><details><summary>第 3 章 · 怎样验证和比较</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-1.html"><span class="lesson-number">3.1</span><span>模型验证与灵敏度分析</span></a></li><li><a href="../lessons/mathematical-modeling-5-2.html"><span class="lesson-number">3.2</span><span>模型比较与建模报告</span></a></li><li><a href="../lessons/modeling-evidence-report.html"><span class="lesson-number">3.3</span><span>证据链与结果复核</span></a></li></ol></details><details><summary>第 4 章 · 从不确定性到综合项目</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-3.html"><span class="lesson-number">4.1</span><span>不确定性传播与稳健决策</span></a></li><li><a href="../lessons/mathematical-modeling-5-4.html"><span class="lesson-number">4.2</span><span>综合项目第一阶段与资源配置</span></a></li></ol></details><details open><summary>第 5 章 · 校准、验证与模型外推</summary><ol class="contents"><li><a href="../lessons/modeling-calibration-design.html"><span class="lesson-number">5.1</span><span>结构可辨识性、实际可辨识性与试验设计</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.2</span><span>模型偏差、观测误差与校准混淆</span></a></li><li><a href="../lessons/modeling-independent-validation.html"><span class="lesson-number">5.3</span><span>外部验证、验证域与外推</span></a></li><li><a href="../lessons/modeling-decision-sensitivity.html"><span class="lesson-number">5.4</span><span>情景敏感性、决策阈值与稳健性边界</span></a></li><li><a href="../lessons/modeling-validation-dossier-mastery.html"><span class="lesson-number">5.5</span><span>服务成本与方案翻转</span></a></li><li><a href="../lessons/modeling-validation-dossier.html"><span class="lesson-number">5.6</span><span>验证论证与独立复核</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#discrepancy">把预测与实测之间的差分开看</a></li><li><a href="#confounding">参数校准可以吸收模型偏差</a></li><li><a href="#example">例题 · 同一条拟合直线背后的两个解释</a></li><li><a href="#exercise">看看误差出现在测量还是模型里</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.2</span> 校准、验证与模型外推</p>
+        <h1>模型偏差、观测误差与校准混淆</h1>
+        <p class="translation" lang="en">(model discrepancy, observation error, and calibration confounding)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/modeling-calibration-design.html">《建模方法与验证》5.1 结构可辨识性 (structural identifiability)、实际可辨识性 (practical identifiability) 与试验设计 (experimental design)</a></li><li><a href="../lessons/mathematical-modeling-5-1.html">《建模方法与验证》3.1 模型验证 (model validation) 与灵敏度分析 (sensitivity analysis)</a></li></ul></section><p>模型在每个页数上都少报 6 秒。把准备时间调高 6 秒就能拟合原记录。可这 6 秒究竟是在开始前多等了，还是机器在最后一页出纸前多停了一次？如果只记录总耗时，两种解释会产生一样的数字。</p>
+<section class="topic" id="discrepancy"><h2>把预测与实测之间的差分开看</h2><div class="formal definition">
+<h3><span class="statement-label">定义 5.2.1</span> <button type="button" class="term" data-card="discrepancy-card">模型偏差 (model discrepancy)</button></h3>
+<p>模型偏差是在同一条件下，模型描述与真实过程之间的系统差异。观测误差 (observation error) 来自测量过程。比如漏掉一个实际步骤属于模型偏差，秒表比统一计时基准少计一段属于观测误差。</p>
+</div>
+<p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 表示页数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 表示一次任务的观测用时。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi></mrow></math></span>（读作 theta）表示模型参数这一组数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>&#x003B8;</mi></msub><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是用这些参数给出的预测。令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示模型在该页数下遗漏的系统贡献，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></span> 表示这次的观测误差和模型暂未描述的单次波动。所有时间项都用秒计。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>y</mi><mo>&#x0003D;</mo><msub><mi>f</mi><mi>&#x003B8;</mi></msub><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>&#x003B4;</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>&#x003B5;</mi></mrow></math>
+</div>
+<p>这是一种分解假设。只知道左边的总时间时，每一项都有可能解释一部分差值。在同一工况重复测量，若各次的随机波动彼此独立、均值为零，并且有共同的有限方差，取平均可以减弱这部分波动。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 表示重复次数，则平均值中随机部分的方差是单次方差的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>m</mi></mrow></math></span>。系统偏差要用额外的测量或可检验的假设来区分。<a href="https://www.tonyohagan.co.uk/academic/pdf/simmach.pdf">Brynjarsdóttir 与 O’Hagan，2014</a></p>
+</section><section class="topic" id="confounding"><h2>参数校准可以吸收模型偏差</h2><p>把总用时写作准备时间加每页用时乘页数。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 表示准备时间，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 表示每页耗时。若真实过程还有一项固定收尾停顿，记其时长为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span>，在没有单次测量误差时，观测用时就是</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>y</mi><mo>&#x0003D;</mo><mi>s</mi><mo>&#x0002B;</mo><mi>a</mi><mi>n</mi><mo>&#x0002B;</mo><mi>d</mi></mrow></math>
+</div>
+<div class="formal proposition">
+<h3><span class="statement-label">命题 5.2.2</span> 只测总用时能区分哪些量</h3>
+<p>在这个模型下，只测不同页数的总用时，能够确定每页耗时和两个固定阶段的时间之和。准备时间与收尾时间无法各自从这些观测唯一确定。</p>
+<p><strong>证明。</strong> 任取同一场景的两种页数，时间差里两个固定阶段都抵消，因此能从页数变化确定每页耗时。将逐页用时从每个总用时扣掉，只剩准备时间与收尾时间之和。只要保持这个和不变，怎样在两阶段间分配时间都给出同一套总用时。</p>
+</div>
+<p>根据观测调整模型参数叫校准 (calibration)。当一项偏差与某个参数在所有观测里的作用相同，偏差可以被校准吸收，这就是这里的校准混淆 (calibration confounding)。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>同一条拟合直线背后的两个解释</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>10 页平均用时 56 秒，30 页平均用时 96 秒。模型认为每次用时由固定阶段和逐页用时组成。你还没有直接观测两个固定阶段。</dd></div>
+  <div><dt>问题</dt><dd>估出每页耗时和固定耗时总和，给出两种能解释同一批数据的分解。安排一次额外测量来区分它们。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>20 页的差对应 40 秒，所以每页耗时为 <strong>2 秒</strong>。从 56 秒扣除 10 页的 20 秒，固定阶段合计 <strong>36 秒</strong>。</p>
+<p>「准备 36 秒、没有收尾停顿」与「准备 30 秒、收尾停顿 6 秒」都符合这两个总用时。可以在同一任务里额外记录机器开始逐页打印的时刻，以及最后一页的出纸时刻。如果实际准备阶段约 30 秒，而停顿主要出现在结束时，就能把这 6 秒放回正确的阶段。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>看看误差出现在测量还是模型里</h2><section class="practice">
+<h3>练习 · 换一个计时程序就少了 6 秒</h3>
+<p>机器没有改动，两套计时程序同时记录同一次任务。旧程序总是比新程序少记录从发指令到进纸的一段。要分辨测量定义差异与真实的收尾停顿，应该核对什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>先用相同的任务编号核对两套程序的起止时间戳。按统一的定义重算总用时。若统一定义后仍有预测偏差，再用分阶段记录检查机器是否存在模型没有包含的停顿。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 模型偏差、观测误差与校准混淆</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/modeling-calibration-design.html">5.1 结构可辨识性、实际可辨识性与试验设计<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-1.html">3.1 模型验证与灵敏度分析<span>建模方法与验证 · 先修</span></a><button type="button" class="graph-neighbor" data-card="discrepancy-card">模型偏差<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/modeling-independent-validation.html">《建模方法与验证》5.3 外部验证 (external validation)、验证域 (validation domain) 与外推 (extrapolation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>调高准备时间后，模型在所有已测页数上都预测得很好。这些结果足以确定准备阶段真的更长吗？你会补测什么？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>同样的总用时可以来自准备阶段、收尾阶段或测量起止点的差异。应直接记录各阶段时刻，并核对计时定义，才能分清固定差值落在哪个环节。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="discrepancy-card" aria-label="模型偏差 (model discrepancy)"><div class="term-inner"><h2>模型偏差 (model discrepancy)</h2><p>模型偏差是给定同一输入时，模型和真实过程之间的系统差异。比如模型漏掉收尾停顿，就可能系统性低估总耗时。一项遗漏的效应有时会被校准参数吸收，需要额外观测才能区分。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

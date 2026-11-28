@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.3 参数不确定性与独立场景验证 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 参数不确定性与独立场景验证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/continuous-modeling-errors.html">4.3 误差分解、边界失配与模型验证<span>连续系统建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/continuous-modeling-inverse-error.html">5.2 正则化偏差与噪声放大<span>连续系统建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/modeling-independent-validation.html">5.3 外部验证、验证域与外推<span>建模方法与验证 · 先修</span></a><button type="button" class="graph-neighbor" data-card="scenario-validation-card">独立场景验证<span>概念卡</span></button><button type="button" class="graph-neighbor" data-card="forward-validation-card">参数不确定性传递<span>概念卡</span></button></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
+      <details><summary>第 1 章 · 从守恒关系写模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-1.html"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="../lessons/mathematical-modeling-4-3.html"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 仿真怎样检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details><summary>第 4 章 · 从守恒方程到离散模型</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="../lessons/continuous-modeling-manufactured.html"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details open><summary>第 5 章 · 带观测的逆问题与预测检验</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-inverse.html"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#propagation">把校准得到的参数范围传给正模型</a></li><li><a href="#independent-validation">用另一个工况判断预测是否够用</a></li><li><a href="#example">例题 · 把热阻区间传到额外功率的稳态预测</a></li><li><a href="#exercise">检查换了工况后区间还说明什么</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.3</span> 带观测的逆问题与预测检验</p>
+        <h1>参数不确定性与独立场景验证</h1>
+        <p class="translation" lang="en">(parameter uncertainty and independent scenario validation)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/continuous-modeling-errors.html">《连续系统建模》4.3 误差分解 (error decomposition)、边界失配 (boundary-condition mismatch) 与模型验证 (model validation)</a></li><li><a href="../lessons/continuous-modeling-inverse-error.html">《连续系统建模》5.2 正则化偏差 (regularization bias) 与噪声放大 (noise amplification)</a></li><li><a href="../lessons/modeling-independent-validation.html">《建模方法与验证》5.3 外部验证 (external validation)、验证域 (validation domain) 与外推 (extrapolation)</a></li></ul></section><p>在一组功率下估出的热阻有一个合理范围。要预测另一组功率下的温度，需要把整组参数的不确定性传到预测，再和独立观测比较。</p>
+<section class="topic" id="propagation"><h2>把校准得到的参数范围传给正模型</h2><p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi></mrow></math></span> 为一组参数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi></mrow></math></span> 为用校准证据得到的联合参数集合。大写 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi></mrow></math></span> 表示可能的整组取值。记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 为已给定的新场景输入，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo>&#x0002C;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为模型对待测量的预测。把 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi></mrow></math></span> 在联合集合内变化，可得到参数不确定性 (parameter uncertainty) 产生的输出范围，记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="script">Y</mi><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="script">Y</mi><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo>&#x0002C;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mi>:</mi><mi>&#x003B8;</mi><mo>&#x02208;</mo><mi>&#x00398;</mi><mo stretchy="false">&#x0007D;</mo></mrow></math>
+</div>
+<p>如果参数彼此关联，例如两项换热参数只能按特定比例变化，直接组合各自区间的端点会引入未经校准支持的方案。非线性输出也可能在集合内部取到极值。传递概率分布时可以对联合参数抽样并记录输出分位数。使用区间时，须交代它是硬边界还是带某个置信水平的区间。</p>
+</section><section class="topic" id="independent-validation"><h2>用另一个工况判断预测是否够用</h2><div class="formal definition">
+<h3><span class="statement-label">定义 5.3.1</span> <button type="button" class="term" data-card="scenario-validation-card">独立场景验证 (independent scenario validation)</button></h3>
+<p>在确定模型、参数估计流程和比较标准后，使用未参与这些选择的试验场景检验预测。对齐测量量和时间，分别记录参数传递、数值误差和仪器误差，并用预先约定的准则判断。</p>
+</div>
+<p>预测区间与观测区间分开时，可以算两者间最小的偏差。区间重叠只说明这一次比较仍存在相容的值。对一组预先留出的场景，还可以同时记录覆盖率与区间宽度。区间太宽会降低预测对实际决策的分辨力。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>把热阻区间传到额外功率的稳态预测</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>环境为 20 摄氏度。校准得到的热阻允许范围为每瓦 0.45 至 0.55 摄氏度。新工况的功率为 30 瓦。温升等于热阻乘功率。计算输出另有绝对上界为 0.10 摄氏度的数值偏差。新工况实测 37.2 摄氏度，仪器绝对误差上界为 0.20 摄氏度。</dd></div>
+  <div><dt>问题</dt><dd>求两类温度区间，并说明它们是否相交。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>把热阻两端分别乘 30，温升范围是 13.5 至 16.5 摄氏度。加环境温度，得到模型范围 33.5 至 36.5 摄氏度。计入数值偏差后取保守区间 <strong>[33.4, 36.6]</strong>。独立观测给出的实际温度区间为 <strong>[37.0, 37.4]</strong>。</p>
+<p>两个区间相隔至少 <strong>0.4 摄氏度</strong>。在所列边界与误差预算下，参数的允许变化不足以解释该工况的差距。可以进一步检查这一功率下热阻是否仍保持常数。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>检查换了工况后区间还说明什么</h2><section class="practice">
+<h3>练习 · 新观测换成 36.5 摄氏度</h3>
+<p>沿用例题其余条件，观测值变成 36.5 摄氏度。区间相交吗？这对模型的更高功率预测说明了什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>观测区间变为 [36.3, 36.7]，与预测区间相交。这提供该工况与模型相容的证据。更高功率下可能出现不同的散热机制，需要该功率或相应范围的观测支持。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 参数不确定性与独立场景验证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/continuous-modeling-errors.html">4.3 误差分解、边界失配与模型验证<span>连续系统建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/continuous-modeling-inverse-error.html">5.2 正则化偏差与噪声放大<span>连续系统建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/modeling-independent-validation.html">5.3 外部验证、验证域与外推<span>建模方法与验证 · 先修</span></a><button type="button" class="graph-neighbor" data-card="scenario-validation-card">独立场景验证<span>概念卡</span></button><button type="button" class="graph-neighbor" data-card="forward-validation-card">参数不确定性传递<span>概念卡</span></button></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>如果用独立场景调了正则权重，为什么还要另外留一批场景？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>这批场景的表现已经参与参数设定，重复报告会掺入选择带来的乐观偏差。另留独立场景，才能再次检验完成选择后的预测流程。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="scenario-validation-card" aria-label="独立场景验证 (independent scenario validation)"><div class="term-inner"><h2>独立场景验证 (independent scenario validation)</h2><p>固定模型、参数选择流程和比较准则后，用预先留出的工况检验预测。记录预测和实测各自的不确定性，再判断该模型是否达到用途要求。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog><dialog class="term-dialog" id="forward-validation-card" aria-label="参数不确定性传递 (parameter uncertainty propagation)"><div class="term-inner"><h2>参数不确定性传递 (parameter uncertainty propagation)</h2><p>把联合参数集合或分布带入固定输入下的正模型，汇总输出范围或分位数。预测比较还要计入观测和数值误差，并标明它们各自的解释。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

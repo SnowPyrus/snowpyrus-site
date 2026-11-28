@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 预热期与稳态输出分析 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 预热期与稳态输出分析</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-4.html">2.1 随机过程与离散事件仿真<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/stochastic-modeling-mc-error.html">1.3 模拟重复、标准误与共同随机数<span>随机建模与仿真 · 先修</span></a><button type="button" class="graph-neighbor" data-card="warmup-card">预热期<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-batch-means.html">《随机建模与仿真》4.3 批均值 (batch means)、初值偏差 (initialization bias) 与自相关 (autocorrelation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/stochastic-modeling.html">随机建模与仿真</a></h2>
+      <details><summary>第 1 章 · 随机输入与重复模拟</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-1.html"><span class="lesson-number">1.1</span><span>离散概率模型</span></a></li><li><a href="../lessons/mathematical-modeling-2-2.html"><span class="lesson-number">1.2</span><span>蒙特卡罗模拟与模拟误差</span></a></li><li><a href="../lessons/stochastic-modeling-mc-error.html"><span class="lesson-number">1.3</span><span>模拟重复、标准误与共同随机数</span></a></li></ol></details><details open><summary>第 2 章 · 事件、队列与可靠性</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-4.html"><span class="lesson-number">2.1</span><span>随机过程与离散事件仿真</span></a></li><li><a href="../lessons/mathematical-modeling-2-5.html"><span class="lesson-number">2.2</span><span>状态转移、吸收状态与可靠性模型</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>预热期与稳态输出分析</span></a></li></ol></details><details><summary>第 3 章 · 随机环境下选方案</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-3.html"><span class="lesson-number">3.1</span><span>决策论与期望损失</span></a></li><li><a href="../lessons/stochastic-modeling-scenarios.html"><span class="lesson-number">3.2</span><span>情景分析、尾部风险与方案比较</span></a></li></ol></details><details><summary>第 4 章 · 高精度仿真与输出分析</summary><ol class="contents"><li><a href="../lessons/stochastic-modeling-variance-reduction.html"><span class="lesson-number">4.1</span><span>控制变量与分层抽样</span></a></li><li><a href="../lessons/stochastic-modeling-importance.html"><span class="lesson-number">4.2</span><span>重要性采样、似然比与罕见事件</span></a></li><li><a href="../lessons/stochastic-modeling-batch-means.html"><span class="lesson-number">4.3</span><span>批均值、初值偏差与自相关</span></a></li><li><a href="../lessons/stochastic-modeling-calibration.html"><span class="lesson-number">4.4</span><span>输入模型不确定性与仿真输出误差</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study.html"><span class="lesson-number">4.5</span><span>仿真实验设计与方案比较</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study-mastery.html"><span class="lesson-number">4.6</span><span>罕见事件的加权抽样</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#target">根据问题区分短期过程和长期状态</a></li><li><a href="#queue-benchmark">用可计算的队列给稳态测试做基准</a></li><li><a href="#example">例题 · 确定长期队列的核对目标</a></li><li><a href="#exercise">先检查长期目标有没有定义</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.3</span> 事件、队列与可靠性</p>
+        <h1>预热期与稳态输出分析</h1>
+        <p class="translation" lang="en">(warm-up periods and steady-state output analysis)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-2-4.html">《随机建模与仿真》2.1 随机过程 (stochastic process) 与离散事件仿真 (discrete-event simulation)</a></li><li><a href="../lessons/stochastic-modeling-mc-error.html">《随机建模与仿真》1.3 模拟重复 (simulation replication)、标准误 (standard error) 与共同随机数 (common random numbers)</a></li></ul></section><p>如果仿真从空队列开始，最先到达的顾客往往很少等待。要估计一台长期运行的设备会累积多少任务，就要看初始设定会对统计量产生多长的影响。</p>
+<section class="topic" id="target"><h2>根据问题区分短期过程和长期状态</h2><p>如果研究店铺刚开门的两个小时，开门时空队列是模型的一部分，早期数据应计入。若目标是一个持续运行系统的长期平均，可以先确定它的平稳分布 (stationary distribution)。在这个分布下开始运行，按同一规则继续演化，状态的分布保持不变。</p>
+<p>用一条长轨迹估计稳态均值，还要有时间平均收敛的保证。在相应的遍历性 (ergodicity) 条件下，若所关心指标的绝对值在平稳分布下有有限期望，它的长期时间平均就收敛到平稳期望。<a href="https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/f7bbbb40126e2e9e505cbbf64dc36ff1_MIT6_436JF18_lec22.pdf">MIT，马尔可夫链的遍历定理</a></p>
+<p>例如，设系统在第一步以各半的概率进入状态 0 或 1，此后停留在进入的状态。它从第一步起的状态分布保持不变，均值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>。每条轨迹从第一步起只待在一个状态，状态值的时间平均趋于 0 或 1。</p>
+<div class="formal definition">
+<h3><span class="statement-label">定义 2.3.1</span> <button type="button" class="term" data-card="warmup-card">预热期 (warm-up period)</button></h3>
+<p>从仿真开始到正式累计稳态统计量之间的区间。系统按正常规则演化，截止点只重置统计量，保留当时的队列、事件表及其他状态。初态与长期分布不一致时，排除早期统计可以减小初值偏差 (initialization bias)。</p>
+</div>
+<p>可先用多条独立的试运行轨迹，比较不同预热长度和观测窗口的输出，记录选择对结果的影响。若能从平稳分布正确初始化整个状态，可避免这类初值偏差。留在预热之后的数据仍可能相互相关。稳态精度可以通过独立长重复或批均值评估。 <a href="https://www.informs-sim.org/wsc20papers/134.pdf">Law，仿真输出的统计分析</a></p>
+</section><section class="topic" id="queue-benchmark"><h2>用可计算的队列给稳态测试做基准</h2><p>考虑 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0002F;</mo><mi>M</mi><mo>&#x0002F;</mo><mn>1</mn></mrow></math></span> 队列 (M/M/1 queue)。第一个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 表示到达间隔独立且服从指数分布，第二个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 表示服务时间也如此，并与到达独立，1 表示单台服务设备。假设容量无限。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 表示每单位时间的到达率，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi></mrow></math></span> 表示设备忙碌时每单位时间的服务率，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mo>&#x0002F;</mo><mi>&#x003BC;</mi></mrow></math></span> 表示负载率。令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 为系统内人数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mi>j</mi></msub></mrow></math></span> 为平稳状态下恰有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 人的概率。</p>
+<p>平稳时，从人数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 跨到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span> 的平均速率与反向速率要相等，因此有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi><msub><mi>&#x003C0;</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mi>&#x003BC;</mi><msub><mi>&#x003C0;</mi><mrow><mi>j</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub></mrow></math></span>。当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math></span>，将这一递推与概率和为 1 结合，得到平稳分布。令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span> 为平稳状态下包括正在服务者在内的平均人数。对几何级数求和可得</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C0;</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003C1;</mi><mo stretchy="false">&#x00029;</mo><msup><mi>&#x003C1;</mi><mi>j</mi></msup><mo>&#x0002C;</mo><mspace width="2em" /><mi>L</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003C1;</mi></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>&#x003C1;</mi></mrow></mfrac></mrow></math>
+</div>
+<p>这是一个可以直接核验的长期基准。若有完整事件轨迹，把系统人数按每个状态的停留时长加权，可以精确算出该观测窗口内的时间平均。也可以每隔固定时长观察一次系统人数。系统处于平稳分布时，各次等间隔观测的期望都是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span>。对这个稳定的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0002F;</mo><mi>M</mi><mo>&#x0002F;</mo><mn>1</mn></mrow></math></span> 队列，随观测时长增长，两种平均都趋近 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span>。<a href="https://ocw.mit.edu/courses/esd-86-models-data-and-inference-for-socio-technical-systems-spring-2007/6f188063c7051ea94c5db10683665f21_lec9.pdf">MIT，M/M/1 队列稳态分析</a></p>
+<p>相邻读数可能相关。本册 4.3 的批均值例题用每分钟的记录演示怎样估计这类均值的标准误。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>确定长期队列的核对目标</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>单台设备持续运行，到达率为每小时 8 份任务，服务率为每小时 10 份任务，符合上面的模型。仿真从空队列开始。</dd></div>
+  <div><dt>问题</dt><dd>算稳态下平均系统人数，并说明预热后怎样统计。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>负载率为 0.8，因此稳态下系统平均有 <strong>4 份任务</strong>。在试运行中可多次从空队列开始，汇总不同时段的平均人数，评估早期趋势与可能的预热长度。</p>
+<p>正式运行时，预热结束后可以记录每个状态与统计窗口重叠的时长。期末把人数乘时长的总和除以窗口长度。若采用每分钟的一次读数，就对窗口内所有读数取平均。都可通过独立重复估计波动，并用 4 作核对基准。若偏差超出抽样波动，应检查预热、样本长度及队列更新。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>先检查长期目标有没有定义</h2><section class="practice">
+<h3>练习 · 到达率升到每小时十份</h3>
+<p>服务率保持每小时 10 份，到达率也为 10。延长预热能按这套模型得到有限的稳态平均人数吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>负载率升到 1。平衡递推会让每项平稳概率相同，无法在无限多个状态上归一化。此模型没有这样的有限稳态均值。可改问有限时段的等待，或重新考虑容量与服务能力。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 预热期与稳态输出分析</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-4.html">2.1 随机过程与离散事件仿真<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/stochastic-modeling-mc-error.html">1.3 模拟重复、标准误与共同随机数<span>随机建模与仿真 · 先修</span></a><button type="button" class="graph-neighbor" data-card="warmup-card">预热期<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-batch-means.html">《随机建模与仿真》4.3 批均值 (batch means)、初值偏差 (initialization bias) 与自相关 (autocorrelation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么预热结束时应清空等待累加器，同时保留队列里还没服务完的任务？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>统计窗口从现在开始，先前的累计量需要重置。还在队列里的任务是系统已经演化出的状态。清空它们会再次把系统放回人为初态。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="warmup-card" aria-label="预热期 (warm-up period)"><div class="term-inner"><h2>预热期 (warm-up period)</h2><p>让仿真状态先按模型演化，再开始测量长期指标。预热改变统计窗口，系统状态与事件时钟继续运行。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

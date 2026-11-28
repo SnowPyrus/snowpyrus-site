@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 耦合方程组与参数估计 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 耦合方程组与参数估计</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-4-1.html">1.1 常微分方程模型<span>连续系统建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-3.html">2.2 模型拟合与残差<span>建模方法与验证 · 先修</span></a><div class="graph-neighbor graph-pending">2.1 方程组与平衡点<span>微分方程与动力系统 · 先修 · 待发布</span></div><div class="graph-neighbor graph-pending">4.1 非线性最小二乘与可识别性<span>最优化 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="coupled-card">耦合方程组<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-identifiability.html">《连续系统建模》2.3 灵敏度矩阵 (sensitivity matrix) 与参数可识别性 (parameter identifiability)</a></li><li><a href="../lessons/mathematical-modeling-4-4.html">《连续系统建模》3.1 数值实现核验 (verification) 与离散化误差 (discretization error)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
+      <details><summary>第 1 章 · 从守恒关系写模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-1.html"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details open><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="../lessons/mathematical-modeling-4-3.html"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 仿真怎样检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details><summary>第 4 章 · 从守恒方程到离散模型</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="../lessons/continuous-modeling-manufactured.html"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details><summary>第 5 章 · 带观测的逆问题与预测检验</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-inverse.html"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#coupling">两个状态通过同一个流量相连</a></li><li><a href="#estimation">用总量检查模型，用差值估参数</a></li><li><a href="#example">例题 · 从两箱差值减半反推交换速度</a></li><li><a href="#exercise">给拟合增加一个直接的守恒核对</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 参数辨识与受约束求解</p>
+        <h1>耦合方程组与参数估计</h1>
+        <p class="translation" lang="en">(coupled systems of equations and parameter estimation)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-4-1.html">《连续系统建模》1.1 常微分方程模型 (ordinary differential equation model)</a></li><li><a href="../lessons/mathematical-modeling-1-3.html">《建模方法与验证》2.2 模型拟合 (model fitting) 与残差 (residual)</a></li><li>《微分方程与动力系统》2.1 方程组 (system of differential equations) 与平衡点 (equilibrium point) <small class="catalog-status">待发布</small></li></ul></section><p>两个等体积的水箱互相交换盐。先写出两边的收支，再用总盐量守恒把两个方程化简。观测两箱盐量的差怎样变化，可以估计交换有多快。</p>
+<section class="topic" id="coupling"><h2>两个状态通过同一个流量相连</h2><div class="formal definition">
+<h3><span class="statement-label">定义 2.1.1</span> <button type="button" class="term" data-card="coupled-card">耦合方程组 (coupled system of equations)</button></h3>
+<p>一个状态的变化率会用到其他状态时，把它们的方程一起写出，称为耦合方程组。要同时给各状态初始值。</p>
+</div>
+<p>记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 为经过的时间，以分钟计。两个等体积水箱内的盐量分别是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，用克计。两箱对外没有盐的流入或流出，所以一箱失去多少，另一箱就得到多少。模型另外假设盐的净交换率与两箱盐量之差成正比。以从第一箱到第二箱为正，令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 为交换系数，单位是每分钟，净交换率就是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。用撇号表示对时间求导，得到</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>x</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>k</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><msup><mi>y</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math>
+</div>
+</section><section class="topic" id="estimation"><h2>用总量检查模型，用差值估参数</h2><p>两个方程相加，变化率为零，所以盐总量保持不变。记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 为两箱初始的盐总量。任一时刻都有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>M</mi><mo>&#x02212;</mo><mi>x</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。代回第一个方程，就可以先求第一箱的盐量，再恢复第二箱。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>x</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>k</mi><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>x</mi><mo>&#x02212;</mo><mi>M</mi><mo stretchy="false">&#x00029;</mo></mrow></math>
+</div>
+<p>也可以直接跟踪盐量差。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>x</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>y</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示这个差。第一式减第二式，得到</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>d</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>2</mn><mi>k</mi><mi>d</mi></mrow></math>
+</div>
+<p>它和冷却方程的温差一样按指数缩小，差值在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 分钟后变成初始值的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>2</mn><mi>k</mi><mi>t</mi></mrow></msup></mrow></math></span> 倍。若初始差值已知且非零，在已知的正时刻测一次符合模型的无噪声差值，就可以反推 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span>。多次计量有误差时，可以为每个候选系数预测各时点，再用残差平方和估计系数。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>从两箱差值减半反推交换速度</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>开始时甲 8 克盐、乙 2 克盐。五分钟后，二者的盐量差变成 3 克。</dd></div>
+  <div><dt>问题</dt><dd>在模型下估计交换系数，并算第五分钟两箱各有多少盐。</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>差值从 6 变成 3，所以指数因子减半，10 倍的交换系数等于自然对数 2。故系数约为 <strong>每分钟 0.0693</strong>。总量仍为 10，差值为 3，两式相加再除以 2 可得甲 <strong>6.5 克</strong>，乙 <strong>3.5 克</strong>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>给拟合增加一个直接的守恒核对</h2><section class="practice">
+<h3>练习 · 新记录的总质量发生变化</h3>
+<p>另一次记录写甲 6.5 克、乙 4 克。仅仅调整交换系数能使模型拟合这两个数吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>这两个数合计 10.5 克，原初值为 10 克。模型对任何交换系数都保持总量，要先检查是否有对外流量、计量误差或初始输入不同。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 耦合方程组与参数估计</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-4-1.html">1.1 常微分方程模型<span>连续系统建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-3.html">2.2 模型拟合与残差<span>建模方法与验证 · 先修</span></a><div class="graph-neighbor graph-pending">2.1 方程组与平衡点<span>微分方程与动力系统 · 先修 · 待发布</span></div><div class="graph-neighbor graph-pending">4.1 非线性最小二乘与可识别性<span>最优化 · 延伸 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="coupled-card">耦合方程组<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-identifiability.html">《连续系统建模》2.3 灵敏度矩阵 (sensitivity matrix) 与参数可识别性 (parameter identifiability)</a></li><li><a href="../lessons/mathematical-modeling-4-4.html">《连续系统建模》3.1 数值实现核验 (verification) 与离散化误差 (discretization error)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>知道两个箱子的总盐量，能估计交换速度吗？还要观测哪一项变化？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>总量恒定，任何交换速度都给同一个总量。观察两箱差值随时间缩小的过程，才能提供速度信息。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="coupled-card" aria-label="耦合方程组 (coupled system of equations)"><div class="term-inner"><h2>耦合方程组 (coupled system of equations)</h2><p>当一个状态的变化率取决于其他状态时，要联立这些状态的方程，并给每个状态初始值。对两个互相交换盐分的水箱，方程相加可以核对总盐量，相减就得到盐量差怎样随时间变化。再用实测差值反推交换速度。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>
