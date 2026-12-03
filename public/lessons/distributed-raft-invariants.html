@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.2 日志匹配、领导者完备性与提交条件 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.2 日志匹配、领导者完备性与提交条件</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-consensus.html">3.3 Raft 共识、任期与提交索引<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-spec-safety.html">7.1 状态机规约、安全性与活性<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-model-replay.html">《分布式系统》7.4 模型检查 (model checking)、公平性条件 (fairness condition) 与失败回放 (failure replay)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details open><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">日志匹配、领导者完备性与提交条件</a></li><li><a href="#method">日志匹配与选举限制</a></li><li><a href="#mechanism">当前任期条目的提交依据</a></li><li><a href="#example">例题 · 候选日志的新旧比较</a></li><li><a href="#exercise">练习 · 任期一致与前缀证明</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.2</span> 分布式协议的正确性与故障验证</p>
+        <h1>日志匹配、领导者完备性与提交条件</h1>
+        <p class="translation" lang="en">(Raft Log and Election Invariants)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/distributed-consensus.html">《分布式系统》3.3 Raft 共识 (Raft consensus)、任期 (term) 与提交索引 (commit index)</a></li><li><a href="../lessons/distributed-spec-safety.html">《分布式系统》7.1 状态机规约 (state-machine specification)、安全性 (safety) 与活性 (liveness)</a></li></ul></section><p><strong>日志安全不变量</strong>　Raft 的日志匹配性质（log matching）要求两份日志若在同一索引具有相同任期条目，则该位置和之前的前缀相同。领导者完备性（leader completeness）要求每个已提交条目都出现在后续任期的领导者日志中。前者限制复制，后者把限制延伸到换届。</p>
+<section class="topic" id="concept"><h2>日志匹配、领导者完备性与提交条件</h2><div class="formal definition">
+<h3>定义 7.2.1</h3>
+<p>日志匹配性质指两日志在同一索引有同一任期条目时，先前前缀一致。领导者完备性要求某任期提交的条目存在于更高任期领导者日志中。两者依赖前缀核对、投票限制与直接提交本任期项的规则。</p>
+</div>
+<p>同一索引上出现不同任期的未提交项并不反常；Raft 要保护的是已经提交的前缀。</p>
+</section><section class="topic" id="method"><h2>日志匹配与选举限制</h2><p>比较候选日志先比末任期，再比末索引。固定配置下选举多数与提交多数相交，但证明仍需说明相交节点的持久投票及“日志足够新”的检查。<a href="https://raft.github.io/raft.pdf">Raft 安全性推导</a></p>
+<p><strong>区分两个多数</strong>　在固定配置中，一个提交多数与后来某一次选举多数必相交。但交点节点不能单靠“我当年见过某个条目”拒绝候选者，因为它按最后任期和最后索引判定新旧。Raft 依靠当前任期提交规则和各任期领导者的选举限制共同维持前缀。仅数一个旧任期条目此刻有几份，不足以判断该条目能否被未来领导者覆盖。<a href="https://raft.github.io/raft.pdf">Raft 原论文，第 5.4 节</a></p>
+<p>可构造归纳目标：若某当前任期条目已经被提交，寻找第一位缺少它的后续领导者。其选举多数中存在保存过已提交前缀的投票者，再结合候选日志新旧与中间任期前缀，导出矛盾。若成员配置动态变化，普通固定多数的相交论证还需由配置切换协议接续。</p>
+</section><section class="topic" id="mechanism"><h2>当前任期条目的提交依据</h2><p>多数副本含某条旧任期记录，未必意味着以后所有领导者都含它；选举比较的是日志末任期与末索引。Raft 因而要求领导者通过多数计数推进的那个索引属于自己本任期。若本任期索引 9 达此条件，则由日志前缀性质，索引 8 的旧条目也随它间接提交。检查多数集合和核对具体任期，两步缺一不可。<a href="https://raft.github.io/raft.pdf">Raft 原论文第 5.4 节</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>候选日志的新旧比较</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>节点的末条目为任期 3、索引 8；候选甲末项任期 2、索引 12，候选乙为任期 3、索引 9。两位候选分别能否通过日志新旧检查？解释该结果与最终获票还有什么区别。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>甲虽然更长但末任期较老，不能通过新旧检查。乙同末任期且更长，通过此项检查；实际能否得票还要看投票任期及是否已投。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 任期一致与前缀证明</h2><section class="practice">
+<p>两日志都含任期 4 的一项，但位于不同索引，能据此说两者前缀相同吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。日志匹配需要“同一索引且同一任期”，只共享任期号不足。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.2 日志匹配、领导者完备性与提交条件</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-consensus.html">3.3 Raft 共识、任期与提交索引<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-spec-safety.html">7.1 状态机规约、安全性与活性<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-model-replay.html">《分布式系统》7.4 模型检查 (model checking)、公平性条件 (fairness condition) 与失败回放 (failure replay)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能只用“任意两个多数相交”一句话证明旧项安全？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>交集节点是否能投给缺失该项的后续候选取决于日志比较与任期演化，直接提交旧项会破坏标准论证。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 拓扑空间、开集与度量拓扑 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 拓扑空间、开集与度量拓扑</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-8-2.html">2.1 度量空间与紧致性<span>实分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/math-proof-set-operations.html">1.6 集合运算、像与原像<span>数学语言与证明 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematics-8-2.html">《实分析》2.1 度量空间 (metric space) 与紧致性 (compactness)</a></li><li><a href="../lessons/topology-bases.html">《几何与拓扑》1.2 拓扑基 (basis for a topology)、子空间拓扑 (subspace topology) 与积拓扑 (product topology)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/geometry-and-topology.html">几何与拓扑</a></h2>
+      <details open><summary>第 1 章 · 怎样描述一个空间</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>拓扑空间、开集与度量拓扑</span></a></li><li><a href="../lessons/topology-bases.html"><span class="lesson-number">1.2</span><span>拓扑基、子空间拓扑与积拓扑</span></a></li></ol></details><details><summary>第 2 章 · 连续、粘接与整体性质</summary><ol class="contents"><li><a href="../lessons/topology-maps.html"><span class="lesson-number">2.1</span><span>连续映射、同胚与商拓扑</span></a></li><li><a href="../lessons/topology-connected-compact.html"><span class="lesson-number">2.2</span><span>连通性、紧致性与 Hausdorff 性</span></a></li></ol></details><details><summary>第 3 章 · 曲线、曲面与坐标</summary><ol class="contents"><li><a href="../lessons/geometry-parametrization.html"><span class="lesson-number">3.1</span><span>参数曲线、曲面与坐标图</span></a></li><li><a href="../lessons/geometry-tangent-metric.html"><span class="lesson-number">3.2</span><span>切空间、诱导度量与弧长</span></a></li></ol></details><details><summary>第 4 章 · 曲率与最短路径</summary><ol class="contents"><li><a href="../lessons/geometry-curvature.html"><span class="lesson-number">4.1</span><span>曲率、主曲率与高斯曲率</span></a></li><li><a href="../lessons/geometry-geodesics.html"><span class="lesson-number">4.2</span><span>测地线与测地距离</span></a></li></ol></details><details><summary>第 5 章 · 从变形到拓扑不变量</summary><ol class="contents"><li><a href="../lessons/topology-fundamental-group.html"><span class="lesson-number">5.1</span><span>同伦、闭路与基本群</span></a></li><li><a href="../lessons/topology-euler-characteristic.html"><span class="lesson-number">5.2</span><span>三角剖分与欧拉示性数</span></a></li><li><a href="../lessons/topology-polygon-cells.html"><span class="lesson-number">5.3</span><span>多边形粘合与胞腔分解</span></a></li></ol></details><details><summary>第 6 章 · 从局部曲率到整体不变量</summary><ol class="contents"><li><a href="../lessons/topology-chain-complex.html"><span class="lesson-number">6.1</span><span>定向单形、边界算子与链复形</span></a></li><li><a href="../lessons/topology-homology.html"><span class="lesson-number">6.2</span><span>单纯同调、循环与边界</span></a></li><li><a href="../lessons/geometry-curvature-forms.html"><span class="lesson-number">6.3</span><span>曲面定向、曲率形式与测地曲率</span></a></li><li><a href="../lessons/geometry-gauss-bonnet.html"><span class="lesson-number">6.4</span><span>Gauss–Bonnet 定理与 Euler 示性数</span></a></li><li><a href="../lessons/geometry-topology-check.html"><span class="lesson-number">6.5</span><span>不变量对照与曲面验证</span></a></li><li><a href="../lessons/geometry-topology-check-mastery.html"><span class="lesson-number">6.6</span><span>同调中的定向与挠元</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">开集公理与度量诱导拓扑</a></li><li><a href="#example">例题 · 三点空间的开集族</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 怎样描述一个空间</p>
+        <h1>拓扑空间、开集与度量拓扑</h1>
+        <p class="translation" lang="en">(topological space, open set, and metric topology)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-8-2.html">《实分析》2.1 度量空间 (metric space) 与紧致性 (compactness)</a></li><li><a href="../lessons/math-proof-set-operations.html">《数学语言与证明》1.6 集合运算 (set operations)、像 (image) 与原像 (preimage)</a></li></ul></section><p><strong>拓扑结构</strong>　拓扑（topology）是集合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 上指定的一族开集，含空集与全空间，并对任意并和有限交封闭。集合与所选的这族开集一起组成拓扑空间（topological space）。闭集定义为开集的补。拓扑只记录哪些邻近关系可由开集表达，不必事先给出具体的长度。</p>
+<section class="topic" id="method"><h2>开集公理与度量诱导拓扑</h2><p>度量空间中，若集合每个点都含一个完全落在集合内的正半径开球，就称它开，由此得到度量拓扑。拓扑保留“靠近”与连续性，不必保留确切距离。</p>
+<p>本例的有限拓扑可以检验哪些现象不能来自距离。任何度量空间中的单点集都是闭的：对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x02260;</mo><mi>x</mi></mrow></math></span>，以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 为心、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 为半径的球避开 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>，这些球的并即为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mi>x</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 的补集。在下面的开集表中，若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mi>a</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 的补集 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mi>b</mi><mo>&#x0002C;</mo><mi>c</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 没有列为开集，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mi>a</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 不闭，这个拓扑便不可能由某个度量诱导。</p>
+<p><strong>度量产生开集</strong>　在度量空间中，集合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span> 开意味着每个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x02208;</mo><mi>U</mi></mrow></math></span> 都有半径 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02286;</mo><mi>U</mi></mrow></math></span>。任意并中的点至少属于一个开放成员，沿用其小球即可。有限多个开集的交，可取各自半径的最小值。无限交时这个最小正半径可能不存在，例如实线中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 的交只有零点。另一个极端，离散拓扑中任何集合都开，点之间无需借助额外邻点即可被分辨。这两例说明公理里「任意」与「有限」不可互换。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>三点空间的开集族</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo>&#x0002C;</mo><mi>c</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span>，开集族为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02205;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x0007B;</mo><mi>a</mi><mo stretchy="false">&#x0007D;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x0007B;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x0007D;</mo><mo>&#x0002C;</mo><mi>X</mi></mrow></math></span>。验证拓扑并判断 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mi>c</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 是否闭。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>各集合按包含排成链，两个的交是较小者，任意非空子族的并为最大者，空并为空，故满足公理。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mi>c</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 的补集 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 开，故它闭；它自身不在开集清单中。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>通常实数拓扑中，所有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 的交开吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>交为单点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span>，不含任何正半径区间，所以不开。公理只要求有限交。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 拓扑空间、开集与度量拓扑</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-8-2.html">2.1 度量空间与紧致性<span>实分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/math-proof-set-operations.html">1.6 集合运算、像与原像<span>数学语言与证明 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematics-8-2.html">《实分析》2.1 度量空间 (metric space) 与紧致性 (compactness)</a></li><li><a href="../lessons/topology-bases.html">《几何与拓扑》1.2 拓扑基 (basis for a topology)、子空间拓扑 (subspace topology) 与积拓扑 (product topology)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>同一集合可否同时使用两种不同拓扑？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>可以。例如实数取离散拓扑则每个单点都开，与通常拓扑给出不同的连续映射集合。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

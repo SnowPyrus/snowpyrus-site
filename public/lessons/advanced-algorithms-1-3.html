@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.3 线段树与树状数组 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 线段树与树状数组</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-3.html">1.3 递归与分治<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-1.html">2.1 数组与链表<span>数据结构与算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/dsa-implementation-study-mastery.html">《数据结构与算法》7.6 回滚并查集 (rollback union–find) 与离线动态连通性</a></li><li><a href="../lessons/advanced-algorithms-1-4.html">《高级算法》1.4 可持久化结构 (persistent data structure) 与路径复制 (path copying)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/advanced-algorithms.html">高级算法</a></h2>
+      <details open><summary>第 1 章 · 进阶分析与数据结构</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>摊还分析与势能法</span></a></li><li><a href="../lessons/advanced-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>平衡搜索树与旋转</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.3</span><span>线段树与树状数组</span></a></li><li><a href="../lessons/advanced-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>可持久化结构与路径复制</span></a></li></ol></details><details><summary>第 2 章 · 图上的结构与优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>强连通分量与缩点</span></a></li><li><a href="../lessons/advanced-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>负边权最短路与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>最大流与最小割</span></a></li><li><a href="../lessons/advanced-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>二分图匹配与最小费用流</span></a></li><li><a href="../lessons/advanced-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>拟阵与贪心最优性</span></a></li></ol></details><details><summary>第 3 章 · 随机算法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>随机选择与期望运行时间</span></a></li><li><a href="../lessons/advanced-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>概率尾界与成功概率放大</span></a></li><li><a href="../lessons/advanced-algorithms-3-3.html"><span class="lesson-number">3.3</span><span>拉斯维加斯算法与蒙特卡罗算法</span></a></li><li><a href="../lessons/advanced-algorithms-3-4.html"><span class="lesson-number">3.4</span><span>随机散列与随机采样</span></a></li><li><a href="../lessons/advanced-algorithms-3-5.html"><span class="lesson-number">3.5</span><span>伪随机输入与随机化保证</span></a></li></ol></details><details><summary>第 4 章 · 线性与整数优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>线性规划与多面体</span></a></li><li><a href="../lessons/advanced-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>有限维线性规划的弱对偶界与最优性证书</span></a></li><li><a href="../lessons/advanced-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>整数规划与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>线性规划算法与数值校验</span></a></li></ol></details><details><summary>第 5 章 · 怎样处理难问题</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>精确指数时间算法与分支定界</span></a></li><li><a href="../lessons/advanced-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>参数化算法与固定参数可解性</span></a></li><li><a href="../lessons/advanced-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>近似算法与近似比</span></a></li><li><a href="../lessons/advanced-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>线性规划舍入与整数性差距</span></a></li><li><a href="../lessons/advanced-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>原始–对偶近似与近似证书</span></a></li></ol></details><details><summary>第 6 章 · 数据规模和机器资源受限时怎么办</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>流式算法与摘要结构</span></a></li><li><a href="../lessons/advanced-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>外存算法与块传输</span></a></li><li><a href="../lessons/advanced-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>并行算法的工作量与关键路径</span></a></li><li><a href="../lessons/advanced-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>分布式算法与通信代价</span></a></li></ol></details><details><summary>第 7 章 · 在线、几何与谱方法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-7-1.html"><span class="lesson-number">7.1</span><span>在线算法与竞争比</span></a></li><li><a href="../lessons/advanced-algorithms-7-2.html"><span class="lesson-number">7.2</span><span>计算几何与凸包</span></a></li><li><a href="../lessons/advanced-algorithms-7-3.html"><span class="lesson-number">7.3</span><span>图拉普拉斯矩阵与谱划分</span></a></li><li><a href="../lessons/advanced-algorithms-7-4.html"><span class="lesson-number">7.4</span><span>元启发式、模拟退火、遗传算法与禁忌搜索</span></a></li><li><a href="../lessons/advanced-algorithms-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与算法选型</span></a></li></ol></details><details><summary>第 8 章 · 受限资源算法的上界和下界</summary><ol class="contents"><li><a href="../lessons/advanced-stream-sketch.html"><span class="lesson-number">8.1</span><span>频率矩、AMS 草图与相对误差</span></a></li><li><a href="../lessons/advanced-stream-lower-bounds.html"><span class="lesson-number">8.2</span><span>单向通信、Index 问题与流式空间下界</span></a></li><li><a href="../lessons/advanced-approx-certificate.html"><span class="lesson-number">8.3</span><span>可行解证书、松弛下界与近似差距</span></a></li><li><a href="../lessons/advanced-resource-evaluation-mastery.html"><span class="lesson-number">8.4</span><span>流式草图合并与随机种子</span></a></li><li><a href="../lessons/advanced-resource-evaluation.html"><span class="lesson-number">8.5</span><span>资源边界、误差分布与基线</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">线段树与树状数组</a></li><li><a href="#method">区间分解与摘要运算</a></li><li><a href="#mechanism">最低非零位与前缀恢复</a></li><li><a href="#example">例题 · 动态前缀和与单点更新</a></li><li><a href="#exercise">练习 · 区间最小值的代数条件</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.3</span> 进阶分析与数据结构</p>
+        <h1>线段树与树状数组</h1>
+        <p class="translation" lang="en">(Segment Trees and Fenwick Trees)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-1-3.html">《数据结构与算法》1.3 递归 (recursion) 与分治 (divide and conquer)</a></li><li><a href="../lessons/data-structures-and-algorithms-2-1.html">《数据结构与算法》2.1 数组 (array) 与链表 (linked list)</a></li></ul></section><p><strong>动态区间查询</strong>　线段树（segment tree）以一棵层次树保存区间摘要；树状数组（Fenwick tree）用下标的最低非零位编码一组二进制区间。两者可在对数时间内处理常见前缀或区间问题，但所需代数条件及可支持的更新并不完全相同。</p>
+<section class="topic" id="concept"><h2>线段树与树状数组</h2><div class="formal definition">
+<h3>定义 1.3.1</h3>
+<p>线段树为递归二分区间保存结合运算的汇总。树状数组在一开始下标下用 lowbit(i) 指定以 i 结束的块长，擅长单点增量和前缀和；区间和用两个前缀相减。</p>
+</div>
+<p>对不断修改的数组反复求区间和，可以相加预先保存的若干块，而不必重新扫完整区间。</p>
+</section><section class="topic" id="method"><h2>区间分解与摘要运算</h2><p>树状数组前缀查询不断令 i 减 lowbit(i)，更新则不断令 i 加 lowbit(i)。线段树区间查询取不重叠的完整覆盖块，适用于最小值等没有减法逆元的结合运算。</p>
+<p>线段树将查询区间分解为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>log</mi><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 个不相交节点，其摘要按原有左右次序合并。结合性使分组方式无关，但若运算是字符串拼接，仍不得交换左右。对范围增量的延迟标记，还要能从旧摘要、更新参数和区间长度直接计算新摘要。</p>
+<p>对一基下标的树状数组，位置 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 保存末端为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span>、长度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>lowbit</mo><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 的区间和。用补码表示整数时，可用按位与 <code>i &amp; (-i)</code> 求出这个长度。查询前缀时减去这个长度，每一步删除一个二进制 1。若以两前缀相减得到任意区间和，用到了加法的逆；最小值没有对应的“减去前缀最小值”，不能照搬这个办法。</p>
+</section><section class="topic" id="mechanism"><h2>最低非零位与前缀恢复</h2><p>一基下标 6 的二进制为 110，最低一位 1 的权重为 2，所以第 6 格负责 [5,6]。查前缀 6 后减去 2 到下标 4，再取 [1,4]，两段互不重叠且恰覆盖目标。点更新则反向走向含该位置的更大维护块。区间和能由两个前缀相减，最小值却不能从两个前缀最小值相减还原，故数据结构须按目标运算选。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>动态前缀和与单点更新</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>A=[2,1,3,4,5]，求前五项和；第 3 项加 2 后再求。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>树状节点 5 覆盖 [5,5] 值 5，节点 4 覆盖 [1,4] 值 10，合为 15。改位置 3 会更新节点 3、4，节点 4 变 12，新前缀和 17。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 区间最小值的代数条件</h2><section class="practice">
+<p>能像区间和一样，用两个前缀最小值相减求任意区间最小吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能，最小值无此逆运算。可用线段树合并覆盖区间的子块最小值。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 线段树与树状数组</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-3.html">1.3 递归与分治<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-1.html">2.1 数组与链表<span>数据结构与算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/dsa-implementation-study-mastery.html">《数据结构与算法》7.6 回滚并查集 (rollback union–find) 与离线动态连通性</a></li><li><a href="../lessons/advanced-algorithms-1-4.html">《高级算法》1.4 可持久化结构 (persistent data structure) 与路径复制 (path copying)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么两种结构一次查询能只访问对数量级的块？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>树状数组每步清掉下标的一位有效位；线段树每层只需继续处理边界两侧的部分覆盖，其余取整块汇总。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

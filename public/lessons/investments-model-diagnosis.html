@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.3 特征与风险暴露、联合检验与模型比较 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 特征与风险暴露、联合检验与模型比较</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-cross-sectional-prices.html">5.2 Fama–MacBeth 两步回归与风险价格<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/investments-efficiency.html">3.2 有效市场假说与行为金融<span>投资学与资产定价 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/investments-empirical-study.html">《投资学与资产定价》5.4 资产定价报告 (asset-pricing report)、误差归因 (error attribution) 与样本外复核 (out-of-sample review)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/investments-and-asset-pricing.html">投资学与资产定价</a></h2>
+      <details><summary>第 1 章 · 收益、风险与基准</summary><ol class="contents"><li><a href="../lessons/investments-returns.html"><span class="lesson-number">1.1</span><span>持有期收益、复合收益与基准</span></a></li><li><a href="../lessons/investments-portfolio-variance.html"><span class="lesson-number">1.2</span><span>投资组合、协方差与分散化</span></a></li></ol></details><details><summary>第 2 章 · 有效前沿与市场风险</summary><ol class="contents"><li><a href="../lessons/investments-efficient-frontier.html"><span class="lesson-number">2.1</span><span>两项风险资产的均值–方差优化与有效前沿</span></a></li><li><a href="../lessons/investments-equilibrium.html"><span class="lesson-number">2.2</span><span>无风险资产、资本配置线与切点组合</span></a></li><li><a href="../lessons/investments-capm.html"><span class="lesson-number">2.3</span><span>市场出清、市场组合与资本资产定价模型中的贝塔和系统性风险</span></a></li></ol></details><details><summary>第 3 章 · 多因子与市场证据</summary><ol class="contents"><li><a href="../lessons/investments-factors.html"><span class="lesson-number">3.1</span><span>套利定价理论、多因子模型与因子暴露</span></a></li><li><a href="../lessons/investments-efficiency.html"><span class="lesson-number">3.2</span><span>有效市场假说与行为金融</span></a></li></ol></details><details><summary>第 4 章 · 组合管理与绩效</summary><ol class="contents"><li><a href="../lessons/investments-active-passive.html"><span class="lesson-number">4.1</span><span>指数跟踪、主动权重与再平衡</span></a></li><li><a href="../lessons/investments-performance.html"><span class="lesson-number">4.2</span><span>风险调整绩效、跟踪误差与归因</span></a></li></ol></details><details open><summary>第 5 章 · 实证资产定价的模型与检验</summary><ol class="contents"><li><a href="../lessons/investments-factor-regression.html"><span class="lesson-number">5.1</span><span>时间序列回归、因子暴露与定价误差</span></a></li><li><a href="../lessons/investments-cross-sectional-prices.html"><span class="lesson-number">5.2</span><span>Fama–MacBeth 两步回归与风险价格</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>特征与风险暴露、联合检验与模型比较</span></a></li><li><a href="../lessons/investments-empirical-study.html"><span class="lesson-number">5.4</span><span>资产定价报告、误差归因与样本外复核</span></a></li><li><a href="../lessons/investments-empirical-study-mastery.html"><span class="lesson-number">5.5</span><span>风险价格的横截面识别</span></a></li><li><a href="../lessons/investments-sdf-moments.html"><span class="lesson-number">5.6</span><span>选读 · 定价矩条件与广义矩估计</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">条件分组与定价误差</a></li><li><a href="#derivation">共同误差下的截距比较</a></li><li><a href="#example">特征与暴露的交叉分组</a></li><li><a href="#exercise">共同支持的缺失</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.3</span> 实证资产定价的模型与检验</p>
+        <h1>特征与风险暴露、联合检验与模型比较</h1>
+        <p class="translation" lang="en">(Characteristics, Exposures and Joint Tests)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/investments-cross-sectional-prices.html">《投资学与资产定价》5.2 Fama–MacBeth 两步回归 (Fama–MacBeth two-pass regression) 与风险价格 (price of risk)</a></li><li><a href="../lessons/investments-efficiency.html">《投资学与资产定价》3.2 有效市场假说 (efficient market hypothesis) 与行为金融 (behavioral finance)</a></li></ul></section><p><strong>模型诊断</strong>　观测到资产的平均收益与某项特征有关，至少有两种可能。该特征可能代理模型已包含的风险暴露，也可能包含模型遗漏的信息。利用条件分组，可先在相近暴露范围内比较高低特征资产，再看差异是否持续。</p>
+<section class="topic" id="method"><h2>条件分组与定价误差</h2><p>固定特征比较不同暴露，再固定暴露比较不同特征。若特征收益差在相近暴露下仍存在，指定暴露模型留下了预测差异。正式检验可将多组合时间序列截距构成向量，结合截距估计的协方差作联合检验。共享因子和同时期冲击使截距估计通常相关。</p>
+<p><strong>可比性</strong>　记各组平均收益为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mrow><mi>b</mi><mo>&#x0002C;</mo><mi>c</mi></mrow></msub></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 表示低或高暴露，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 表示特征低或高。在固定暴露 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 下可比较 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mrow><mi>b</mi><mo>&#x0002C;</mo><mi>H</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>&#x003BC;</mi><mrow><mi>b</mi><mo>&#x0002C;</mo><mi>L</mi></mrow></msub></mrow></math></span>。若高暴露资产全是高特征、低暴露资产全是低特征，两项对照差各缺一组，无法由数据直接计算。把模型回归中的两个近似相同的变量同时纳入并不能制造缺少的观察。应报告交叉组的样本数、资产来源和残差之间的相关性，再判断能否区分解释。</p>
+</section><section class="topic" id="derivation"><h2>共同误差下的截距比较</h2><p>设两个预先指定组合的估计截距均为 1 个百分点，估计协方差矩阵的对角均为 1、非对角为 0.8，单位是百分点平方。共同方向 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 的特征值是 1.8，故联合二次型 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mover accent="true"><mi>a</mi><mo>&#x0005E;</mo></mover><mo>&#x022A4;</mo></msup><msup><mi>V</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mover accent="true"><mi>a</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>1.8</mn><mo>&#x02248;</mo><mn>1.11</mn></mrow></math></span>。若第二个截距为 −1，方向 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 的特征值仅 0.2，同式得到 10。每个截距的单独误差尺度相同，但后者沿着估得更精确的方向偏离模型。在协方差估计一致、秩足够等条件下，才宜结合适当参考分布做正式检验。</p>
+</section><section class="topic" id="example"><h2>特征与暴露的交叉分组</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>低暴露下低、高特征组合平均超额收益为 2%、4%，高暴露下分别为 5%、7%。两条条件差各是多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两种暴露层内高减低特征都是 2 个百分点；两种特征层内高减低暴露都是 3 个百分点。特征仍有边际区分力，尚不能断言其因果机制。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>共同支持的缺失</h2><section class="practice">
+<h3>练习</h3>
+<p>如果样本里只有「低暴露、低特征」与「高暴露、高特征」两组，能否区分收益差来自暴露还是特征？原来的哪两组比较现在做不了？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>剩下的两组同时改变了特征和暴露。既不能固定暴露比较高、低特征，也不能固定特征比较高、低暴露，因而无法把总收益差分给这两个因素。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 特征与风险暴露、联合检验与模型比较</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-cross-sectional-prices.html">5.2 Fama–MacBeth 两步回归与风险价格<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/investments-efficiency.html">3.2 有效市场假说与行为金融<span>投资学与资产定价 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/investments-empirical-study.html">《投资学与资产定价》5.4 资产定价报告 (asset-pricing report)、误差归因 (error attribution) 与样本外复核 (out-of-sample review)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么列出十个单独显著性结论还不够？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>多次选择抬高偶然发现概率，组合的估计误差还会相关；同一预设模型的全体截距可以联合评估。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

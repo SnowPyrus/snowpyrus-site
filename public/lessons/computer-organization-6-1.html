@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.1 内存映射 I/O、轮询与中断 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.1 内存映射 I/O、轮询与中断</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-organization-3-2.html">3.2 指令编码、寻址与访存<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-4-1.html">4.1 数据通路与控制单元<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-6-2.html">《计算机组成原理》6.2 直接内存访问 (direct memory access, DMA) 与总线 (bus)</a></li><li><a href="../lessons/operating-systems-1-2.html">《操作系统》1.2 用户态 (user mode)、内核态 (kernel mode) 与陷入 (trap)</a></li><li><a href="../lessons/computer-systems-3-7.html">《操作系统》2.3 抢占 (preemption)、中断 (interrupt) 与实时调度 (real-time scheduling)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-organization.html">计算机组成原理</a></h2>
+      <details><summary>第 1 章 · 位、机器数与性能</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-1.html"><span class="lesson-number">1.1</span><span>二进制表示、补码与溢出</span></a></li><li><a href="../lessons/computer-organization-1-2.html"><span class="lesson-number">1.2</span><span>定点数、浮点数与舍入</span></a></li><li><a href="../lessons/computer-systems-2-5.html"><span class="lesson-number">1.3</span><span>执行时间、吞吐量与加速比</span></a></li></ol></details><details><summary>第 2 章 · 逻辑与时序电路</summary><ol class="contents"><li><a href="../lessons/computer-organization-2-1.html"><span class="lesson-number">2.1</span><span>逻辑门、布尔运算与组合电路</span></a></li><li><a href="../lessons/computer-systems-2-2.html"><span class="lesson-number">2.2</span><span>时序电路、寄存器与时钟</span></a></li><li><a href="../lessons/computer-organization-2-3.html"><span class="lesson-number">2.3</span><span>有限状态机与时序约束</span></a></li></ol></details><details><summary>第 3 章 · 指令集与汇编</summary><ol class="contents"><li><a href="../lessons/computer-organization-3-1.html"><span class="lesson-number">3.1</span><span>指令集架构与机器状态</span></a></li><li><a href="../lessons/computer-organization-3-2.html"><span class="lesson-number">3.2</span><span>指令编码、寻址与访存</span></a></li><li><a href="../lessons/computer-systems-2-6.html"><span class="lesson-number">3.3</span><span>汇编、栈帧与调用约定</span></a></li></ol></details><details><summary>第 4 章 · 处理器如何执行指令</summary><ol class="contents"><li><a href="../lessons/computer-organization-4-1.html"><span class="lesson-number">4.1</span><span>数据通路与控制单元</span></a></li><li><a href="../lessons/computer-systems-2-3.html"><span class="lesson-number">4.2</span><span>处理器流水线与指令吞吐</span></a></li><li><a href="../lessons/computer-organization-4-3.html"><span class="lesson-number">4.3</span><span>流水线冒险、转发与分支预测</span></a></li></ol></details><details><summary>第 5 章 · 存储层次与地址转换</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-4.html"><span class="lesson-number">5.1</span><span>内存层次结构、局部性与缓存</span></a></li><li><a href="../lessons/computer-organization-5-2.html"><span class="lesson-number">5.2</span><span>缓存映射、替换与写策略</span></a></li><li><a href="../lessons/computer-organization-5-3.html"><span class="lesson-number">5.3</span><span>主存、存储带宽与内存控制器</span></a></li><li><a href="../lessons/computer-organization-5-4.html"><span class="lesson-number">5.4</span><span>内存管理单元与地址转换缓存</span></a></li></ol></details><details open><summary>第 6 章 · 设备、输入输出与互连</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">6.1</span><span>内存映射 I/O、轮询与中断</span></a></li><li><a href="../lessons/computer-organization-6-2.html"><span class="lesson-number">6.2</span><span>直接内存访问与总线</span></a></li><li><a href="../lessons/computer-organization-6-3.html"><span class="lesson-number">6.3</span><span>设备延迟、存储设备与互连</span></a></li></ol></details><details><summary>第 7 章 · 多核与并行处理器</summary><ol class="contents"><li><a href="../lessons/computer-organization-7-1.html"><span class="lesson-number">7.1</span><span>多核处理器、共享内存与缓存一致性</span></a></li><li><a href="../lessons/computer-organization-7-2.html"><span class="lesson-number">7.2</span><span>单指令多数据与图形处理器</span></a></li><li><a href="../lessons/computer-organization-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与性能证据</span></a></li></ol></details><details><summary>第 8 章 · 现代处理器设计与性能验证</summary><ol class="contents"><li><a href="../lessons/architecture-out-of-order.html"><span class="lesson-number">8.1</span><span>乱序执行、寄存器重命名与重排序缓冲区</span></a></li><li><a href="../lessons/architecture-cache-coherence.html"><span class="lesson-number">8.2</span><span>缓存一致性、MESI 协议与伪共享</span></a></li><li><a href="../lessons/architecture-memory-ordering.html"><span class="lesson-number">8.3</span><span>内存一致性模型、顺序一致性与内存屏障</span></a></li><li><a href="../lessons/architecture-performance-model.html"><span class="lesson-number">8.4</span><span>硬件性能计数、运算强度与 Roofline 模型</span></a></li><li><a href="../lessons/architecture-multicore-study.html"><span class="lesson-number">8.5</span><span>基准实验与归因</span></a></li><li><a href="../lessons/architecture-multicore-study-mastery.html"><span class="lesson-number">8.6</span><span>缓存行所有权与共享写入</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">内存映射 I/O、轮询与中断</a></li><li><a href="#method">设备寄存器语义与通知机制</a></li><li><a href="#mechanism">轮询周期、检测延迟与中断开销</a></li><li><a href="#example">例题 · 周期轮询的等待上界</a></li><li><a href="#exercise">练习 · 高频完成事件的通知成本</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.1</span> 设备、输入输出与互连</p>
+        <h1>内存映射 I/O、轮询与中断</h1>
+        <p class="translation" lang="en">(Memory-mapped I/O, polling and interrupts)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-organization-3-2.html">《计算机组成原理》3.2 指令编码 (instruction encoding)、寻址 (addressing) 与访存 (memory access)</a></li><li><a href="../lessons/computer-organization-4-1.html">《计算机组成原理》4.1 数据通路 (datapath) 与控制单元 (control unit)</a></li></ul></section><p><strong>设备状态</strong>　内存映射输入输出（memory-mapped I/O，MMIO）把设备寄存器放入可通过地址访问的空间。读写这些地址可能读取状态、提交命令或确认事件。理解驱动程序时，应先知道一次访问的设备语义，再决定能否重复、合并或改变次序。</p>
+<section class="topic" id="concept"><h2>内存映射 I/O、轮询与中断</h2><div class="formal definition">
+<h3>定义 6.1.1</h3>
+<p>内存映射 I/O 将设备寄存器放在处理器地址空间。轮询反复主动查看就绪状态，中断则由设备在事件到来时通知处理器。</p>
+</div>
+<p>读取设备状态寄存器与读取普通数组都可能使用加载指令，但设备读写可能触发可见动作。</p>
+</section><section class="topic" id="method"><h2>设备寄存器语义与通知机制</h2><p>按设备语义区分可重复读的状态位、读后清除的标志和写入启动的命令。比较轮询间隔、检测延迟、中断处理代价及事件频率。</p>
+<p><strong>轮询模型</strong>　设处理器每隔 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span> 秒检查一次状态，事件发生时刻在相邻检查之间均匀分布，且尚未处理的状态会保持到下一次读取。检测延迟在零与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span> 之间，均值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>。若每次检查消耗 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 秒 CPU 时间，空闲时持续轮询的 CPU 时间占比约为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0002F;</mo><mi>T</mi></mrow></math></span>。缩短轮询周期以减少等待，会相应提高检查成本。</p>
+<p><strong>通知的边界</strong>　中断允许设备在有事件时发出通知，但仍有送达、调度和处理延迟。多个事件也可能合并成一次通知，因此处理器通常还要读取状态或队列确认完成了哪些工作。若某状态只出现一个瞬间且没有锁存，低频轮询甚至可能完全错过它。前面计算的平均延迟依赖状态可被下一次检查观察到这个前提。</p>
+</section><section class="topic" id="mechanism"><h2>轮询周期、检测延迟与中断开销</h2><p>若每隔 10 毫秒轮询一次，事件在第 0.1 毫秒到达要等近 9.9 毫秒，在第 9.9 毫秒到达只等约 0.1 毫秒。均匀到达时对整个区间取平均，得到半个轮询周期。若事件总出现在轮询之后，平均值便接近整个周期。</p>
+<p>中断让设备在事件就绪时通知处理器，但仍有进入处理程序和排队开销。高频设备常一次处理多个完成项，比较时应分别计数每秒通知次数、每次处理项数及业务所需的尾部延迟。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>周期轮询的等待上界</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>设备完成时刻相对于每 10 毫秒一次的检查近似均匀。假设检查瞬时，平均多久发现？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>检测等待介于 0 与近 10 毫秒，均匀假设下平均约 5 毫秒。如果每毫秒轮询，均值约 0.5 毫秒，但检查次数扩大十倍。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 高频完成事件的通知成本</h2><section class="practice">
+<p>每次中断处理占 5 微秒，每秒 10 万次且不能重叠，仅中断处理占一个核心几成？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>共 0.5 秒/秒，约占 50%。可以研究批量通知，但须核对延迟代价。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.1 内存映射 I/O、轮询与中断</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-organization-3-2.html">3.2 指令编码、寻址与访存<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-4-1.html">4.1 数据通路与控制单元<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-6-2.html">《计算机组成原理》6.2 直接内存访问 (direct memory access, DMA) 与总线 (bus)</a></li><li><a href="../lessons/operating-systems-1-2.html">《操作系统》1.2 用户态 (user mode)、内核态 (kernel mode) 与陷入 (trap)</a></li><li><a href="../lessons/computer-systems-3-7.html">《操作系统》2.3 抢占 (preemption)、中断 (interrupt) 与实时调度 (real-time scheduling)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何不能默认缓存设备寄存器的旧读数？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>硬件会独立更新状态，某些读取本身有副作用。应遵守设备与平台规定的 I/O 访问语义。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

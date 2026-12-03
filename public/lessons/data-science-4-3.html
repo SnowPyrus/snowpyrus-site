@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.3 混杂、因果图与观察性研究 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 混杂、因果图与观察性研究</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-3-2.html">3.2 关联、分组比较与辛普森悖论<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-4-2.html">4.2 随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-3.html">3.1 图的路径、连通分量与树<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-decision-study-mastery.html">7.6 策略价值的可识别性与覆盖缺口<span>人工智能基础 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-4-4.html">《数据科学》4.4 双重差分 (difference-in-differences, DiD)、面板数据 (panel data) 与固定效应 (fixed effects)</a></li><li><a href="../lessons/data-science-4-5.html">《数据科学》4.5 工具变量 (instrumental variable, IV) 与识别假设 (identification assumption)</a></li><li><a href="../lessons/data-science-5-3.html">《数据科学》5.3 变更评估 (impact evaluation) 与持续分析 (continuous analysis)</a></li><li><a href="../lessons/data-science-6-2.html">《数据科学》6.2 沟通不确定性 (uncertainty communication) 与数据伦理 (data ethics)</a></li><li><a href="../lessons/data-science-identification.html">《数据科学》7.2 后门调整 (back-door adjustment)、可交换性 (exchangeability) 与正值性 (positivity)</a></li><li><a href="../lessons/trustworthy-ml-5-1.html">《可信机器学习》5.1 全局解释 (global explanation) 与局部解释 (local explanation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-science.html">数据科学</a></h2>
+      <details><summary>第 1 章 · 从问题到可用的记录</summary><ol class="contents"><li><a href="../lessons/data-science-1-1.html"><span class="lesson-number">1.1</span><span>分析问题、观测单位与总体</span></a></li><li><a href="../lessons/data-science-1-2.html"><span class="lesson-number">1.2</span><span>抽样、覆盖偏差与非响应</span></a></li><li><a href="../lessons/data-science-1-3.html"><span class="lesson-number">1.3</span><span>数据来源、数据字典与使用许可</span></a></li><li><a href="../lessons/data-science-1-4.html"><span class="lesson-number">1.4</span><span>数据生成过程、测量有效性与观测误差</span></a></li></ol></details><details><summary>第 2 章 · 怎样整理并核对数据</summary><ol class="contents"><li><a href="../lessons/data-science-2-1.html"><span class="lesson-number">2.1</span><span>整洁数据、类型与缺失值</span></a></li><li><a href="../lessons/data-science-2-2.html"><span class="lesson-number">2.2</span><span>连接、主键与基数</span></a></li><li><a href="../lessons/data-science-2-3.html"><span class="lesson-number">2.3</span><span>分组聚合与指标口径</span></a></li><li><a href="../lessons/data-science-2-4.html"><span class="lesson-number">2.4</span><span>数据质量检查与可复现清洗</span></a></li><li><a href="../lessons/data-science-2-5.html"><span class="lesson-number">2.5</span><span>缺失机制与插补</span></a></li></ol></details><details><summary>第 3 章 · 用图和统计量读懂数据</summary><ol class="contents"><li><a href="../lessons/data-science-3-1.html"><span class="lesson-number">3.1</span><span>探索性数据分析与分布</span></a></li><li><a href="../lessons/data-science-3-2.html"><span class="lesson-number">3.2</span><span>关联、分组比较与辛普森悖论</span></a></li><li><a href="../lessons/data-science-3-3.html"><span class="lesson-number">3.3</span><span>分析图表与不确定性区间</span></a></li></ol></details><details open><summary>第 4 章 · 怎样用数据支持结论</summary><ol class="contents"><li><a href="../lessons/data-science-4-1.html"><span class="lesson-number">4.1</span><span>重抽样与置换检验</span></a></li><li><a href="../lessons/data-science-4-2.html"><span class="lesson-number">4.2</span><span>随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>混杂、因果图与观察性研究</span></a></li><li><a href="../lessons/data-science-4-4.html"><span class="lesson-number">4.4</span><span>双重差分、面板数据与固定效应</span></a></li><li><a href="../lessons/data-science-4-5.html"><span class="lesson-number">4.5</span><span>工具变量与识别假设</span></a></li><li><a href="../lessons/data-science-4-6.html"><span class="lesson-number">4.6</span><span>生存分析、右删失与 Kaplan–Meier 估计</span></a></li></ol></details><details><summary>第 5 章 · 会变化的数据怎样比较</summary><ol class="contents"><li><a href="../lessons/data-science-5-1.html"><span class="lesson-number">5.1</span><span>时间戳、时间窗口与同期比较</span></a></li><li><a href="../lessons/data-science-5-2.html"><span class="lesson-number">5.2</span><span>队列分析、留存与分组构成</span></a></li><li><a href="../lessons/data-science-5-3.html"><span class="lesson-number">5.3</span><span>变更评估与持续分析</span></a></li><li><a href="../lessons/data-science-5-4.html"><span class="lesson-number">5.4</span><span>时点数据与信息可得时间</span></a></li><li><a href="../lessons/data-science-5-5.html"><span class="lesson-number">5.5</span><span>特征准备与预测基线</span></a></li></ol></details><details><summary>第 6 章 · 怎样交付可复查的数据分析</summary><ol class="contents"><li><a href="../lessons/data-science-6-1.html"><span class="lesson-number">6.1</span><span>可复现分析与数据版本</span></a></li><li><a href="../lessons/data-science-6-2.html"><span class="lesson-number">6.2</span><span>沟通不确定性与数据伦理</span></a></li><li><a href="../lessons/data-science-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与分析报告</span></a></li></ol></details><details><summary>第 7 章 · 从研究设计到可复核的因果结论</summary><ol class="contents"><li><a href="../lessons/data-science-estimand.html"><span class="lesson-number">7.1</span><span>潜在结果、估计目标与目标人群的界定</span></a></li><li><a href="../lessons/data-science-identification.html"><span class="lesson-number">7.2</span><span>后门调整、可交换性与正值性</span></a></li><li><a href="../lessons/data-science-doubly-robust.html"><span class="lesson-number">7.3</span><span>逆概率加权、双重稳健估计与交叉拟合</span></a></li><li><a href="../lessons/data-science-robustness-audit.html"><span class="lesson-number">7.4</span><span>未测混杂、敏感性分析与可迁移性</span></a></li><li><a href="../lessons/data-science-study-package.html"><span class="lesson-number">7.5</span><span>研究复现与独立复核</span></a></li><li><a href="../lessons/data-science-study-package-mastery.html"><span class="lesson-number">7.6</span><span>失访下的部分识别与敏感性分析</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">混杂机制与因果图的路径</a></li><li><a href="#understanding">中介、碰撞点与调整变量的选择</a></li><li><a href="#example">例题 · 柜台排班中客流与人手的不同作用</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.3</span> 怎样用数据支持结论</p>
+        <h1>混杂、因果图与观察性研究</h1>
+        <p class="translation" lang="en">(Confounding and causal graphs)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-science-3-2.html">《数据科学》3.2 关联 (association)、分组比较 (group comparison) 与辛普森悖论 (Simpson&#x27;s paradox)</a></li><li><a href="../lessons/data-science-4-2.html">《数据科学》4.2 随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应 (ATE)</a></li><li><a href="../lessons/mathematics-2-3.html">《离散数学》3.1 图的路径 (path)、连通分量 (connected component) 与树 (tree)</a></li></ul></section><p><strong>混杂</strong>　混杂（confounding）发生在处理选择和潜在结果因共同原因等机制而不可直接比较时。观察性研究中的变量未按研究者控制的规则随机分配。若繁忙时段才增开柜台，处理组本来就更容易有长队，即使增开有效，日志也可能显示柜台越多队伍越长。</p>
+<section class="topic" id="method"><h2>混杂机制与因果图的路径</h2><p>因果图用箭头编码对数据生成机制的假设。要估计加开柜台对队列的总效应，需关心非因果路径，如「加开←事前客流→排队」。分层、加权或回归可以按客流调整，但需要在各层都能观察到不同处理。调整中介会阻断部分实际效应；调整碰撞点还可能打开原先阻断的路径。画图应依据行动时序和机制，单靠相关矩阵不能定箭头方向。</p>
+<p>把开柜记作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span>，排队时间为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span>，事前客流为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span>。若图中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x02190;</mo><mi>L</mi><mo>&#x02192;</mo><mi>Y</mi></mrow></math></span> 是唯一开放的后门路径，且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span> 足以实现条件可交换性，便可在每个客流层内分别比较，再按共同目标权重汇总。倘若夜间从不开柜，夜间的处理均值没有观察支持，回归给出的估计还依赖模型外推。绘制有向无环图（causal DAG）时，应把事前预估客流和增开后实际到访数分开，二者在时间和机制上不同。</p>
+</section><section class="topic" id="understanding"><h2>中介、碰撞点与调整变量的选择</h2><p>设进贵宾室的条件是有会员卡或当日获奖，且两件事原本独立。在已经进室的人中，若得知某人没有会员卡，就能推出他当日获奖。于是限制在「已进室」的人中比较，会人为造成会员卡与获奖的关联。因果图中的共同结果称为碰撞点；控制一个变量是否合理，要看它在生成数据的路径上扮演什么角色。</p>
+<p>若目标是开柜的总效应，而增开之后的调派人手 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 位于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x02192;</mo><mi>M</mi><mo>&#x02192;</mo><mi>Y</mi></mrow></math></span> 上，则按相同 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 比较会挡掉通过调派实现的改善。更危险的情况是同时存在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x02192;</mo><mi>M</mi><mo>&#x02190;</mo><mi>U</mi><mo>&#x02192;</mo><mi>Y</mi></mrow></math></span>，其中临时故障 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span> 也触发调派。固定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 还可能打开开柜与故障之间的关联。这解释了为什么「记录越多就全部放进回归」缺少依据。决定是否调整要从目标效应和数据生成时序出发，相关强度只能提供线索。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>柜台排班中客流与人手的不同作用</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>情形一：排班经理先看预估客流，再选择是否加开柜台，预估客流也影响实际排队。情形二：加开后经理才调来更多员工，员工加快服务。两种情况下应该调整哪个量来估总效应？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>第一种中，预估客流是处理前的共同原因，若它足以封闭全部后门路径，可对它调整。第二种中，新增员工数在「加开→调人→排队」的路径上；固定它会去掉通过增员产生的效果。两个量都可预测排队，但预测力并不回答调整问题。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>如果只有预估客流极高时才会加开，低客流层从未加开，会遇到哪个障碍？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>低客流层缺乏处理组，无法从观察到的数据比较该层两种状态。即使共同原因都测到了，缺乏正值性仍限制目标人群。<a href="ai-decision-study-mastery.html">策略覆盖缺口的两个世界</a></p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 混杂、因果图与观察性研究</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-3-2.html">3.2 关联、分组比较与辛普森悖论<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-4-2.html">4.2 随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-3.html">3.1 图的路径、连通分量与树<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-decision-study-mastery.html">7.6 策略价值的可识别性与覆盖缺口<span>人工智能基础 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-4-4.html">《数据科学》4.4 双重差分 (difference-in-differences, DiD)、面板数据 (panel data) 与固定效应 (fixed effects)</a></li><li><a href="../lessons/data-science-4-5.html">《数据科学》4.5 工具变量 (instrumental variable, IV) 与识别假设 (identification assumption)</a></li><li><a href="../lessons/data-science-5-3.html">《数据科学》5.3 变更评估 (impact evaluation) 与持续分析 (continuous analysis)</a></li><li><a href="../lessons/data-science-6-2.html">《数据科学》6.2 沟通不确定性 (uncertainty communication) 与数据伦理 (data ethics)</a></li><li><a href="../lessons/data-science-identification.html">《数据科学》7.2 后门调整 (back-door adjustment)、可交换性 (exchangeability) 与正值性 (positivity)</a></li><li><a href="../lessons/trustworthy-ml-5-1.html">《可信机器学习》5.1 全局解释 (global explanation) 与局部解释 (local explanation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>同学说「能测到的变量全塞进去最稳健」。请用记录投诉解释可能的反例。</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>假设是否投诉同时受等待时间和会员维权积极性影响，后者还影响接受某项服务的机会。只保留投诉者可能诱导额外关联。应看变量在图中连接了哪些路径，再决定是否条件化。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

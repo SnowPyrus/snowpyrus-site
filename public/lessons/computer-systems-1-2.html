@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 数据结构与序列化 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 数据结构与序列化</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-1-1.html">1.1 变量、控制流与函数<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-1-3.html">《计算机基础与系统》1.3 文件 (file)、输入输出 (input/output, I/O) 与异常 (exception)</a></li><li><a href="../lessons/data-structures-and-algorithms-2-1.html">《数据结构与算法》2.1 数组 (array) 与链表 (linked list)</a></li><li><a href="../lessons/computer-systems-4-1.html">《计算机网络》1.1 请求 (request)、响应 (response) 与协议 (protocol)</a></li><li><a href="../lessons/computer-systems-6-1.html">《数据库系统》1.1 关系模型 (relational model) 与结构化查询语言 (Structured Query Language, SQL)</a></li><li><a href="../lessons/data-science-2-1.html">《数据科学》2.1 整洁数据 (tidy data)、类型 (data type) 与缺失值 (missing value)</a></li><li><a href="../lessons/agent-systems-2-2.html">《智能体与安全》2.2 工具调用 (tool calling) 与参数模式 (parameter schema)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+      <details open><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">数据结构与序列化</a></li><li><a href="#method">记录模式与往返正确性</a></li><li><a href="#mechanism">序列顺序、重复记录与信息损失</a></li><li><a href="#example">例题 · 同一设备多次观测的表示</a></li><li><a href="#exercise">练习 · 按设备标识查询观测历史</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 编程入门与工具</p>
+        <h1>数据结构与序列化</h1>
+        <p class="translation" lang="en">(Data structures and serialization)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-1-1.html">《计算机基础与系统》1.1 变量 (variable)、控制流 (control flow) 与函数 (function)</a></li></ul></section><p><strong>表示与恢复</strong>　内存中的两份数据可以有相同的打印结果，却支持不同的操作。例如，有序序列保留了读数的先后关系，按设备建立的字典则可以快速找到某一项。序列化要把这些结构中属于业务含义的部分保存到字节表示中。能否准确读回，取决于事前约定了什么算作同一份数据。</p>
+<section class="topic" id="concept"><h2>数据结构与序列化</h2><div class="formal definition">
+<h3>定义 1.2.1</h3>
+<p>数据结构 (data structure) 规定值怎样组织、怎样访问。序列按位置保存，可以重复；映射按键找值，一个键对应一个当前值。序列化 (serialization) 把内存中的记录转成可以保存或传送的表示。反序列化按约定恢复数据。</p>
+</div>
+<p>一张表记录两次测量，两次的传感器编号可能相同。选择容器和保存方式之前，先判断哪些重复、顺序和类型需要在读回时保留。</p>
+</section><section class="topic" id="method"><h2>记录模式与往返正确性</h2><p>先说明字段和类型，例如设备编号用字符串，以保留前导零，读数用数值以便相加。需要保留到达次序时使用记录数组。编码后读回，逐项检查数量、字段值、字段类型与顺序。文本中的空格变化一般不影响记录含义。</p>
+<p><strong>可逆性的条件</strong>　把允许存储的值组成集合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span>，编码记作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math></span>，解码记作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span>。若要求完全恢复原值，就必须对每个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x02208;</mo><mi>V</mi></mrow></math></span> 都有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>v</mi></mrow></math></span>。由此立即可知，两个不同的允许值不能被编码成同一串字节。否则解码器面对同一串字节就需要给出两个结果。如果任务允许忽略空格或映射中各键的排列，等号应按解码后约定的等价关系解释，不必逐字节还原原文本。</p>
+<p><strong>结构选择</strong>　当同一设备在一天内上报多次，映射可以把编号对应到一个读数序列。若各设备记录还需按全局到达次序回放，就要一并保存顺序号，或者直接采用全局记录数组。JSON 的数组有顺序，对象成员的呈现顺序不能作为跨实现的业务约定。若要兼容旧记录，还需明确缺少字段与字段取空值各代表什么。<a href="https://www.rfc-editor.org/rfc/rfc8259#section-4">RFC 8259 的对象与数组定义</a></p>
+</section><section class="topic" id="mechanism"><h2>序列顺序、重复记录与信息损失</h2><p>先约定一条记录有两个字段，一个字符串编号、一个整数读数。写出时，字符串 <code>&quot;007&quot;</code> 的引号属于 JSON 语法；解析器读回的是三个字符。整数 <code>7</code> 的值只有数值大小，已经无法区分原输入是“007”还是“7”。因此将字符串先转为整数再编码的那一步已经丢掉了信息。</p>
+<p>检验序列化可用往返等式：解析编码结果应得到原记录序列。用相同编号、不同读数的两条记录试一次，再将两条记录交换后试一次。第一个测试检查重复项，第二个检查顺序；单条记录无法区分这两种缺陷。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>同一设备多次观测的表示</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>设备编号均为字符串 007，读数依次为 18 和 21。若保存成“设备编号到最后读数”的映射，会丢掉什么？如何用 JSON 保留这两项？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>第一次写入键 007 后它的值是 18，第二次给同一个键赋值会替换为 21。可以用 JSON 记录数组 <code>[{&quot;id&quot;:&quot;007&quot;,&quot;value&quot;:18},{&quot;id&quot;:&quot;007&quot;,&quot;value&quot;:21}]</code>。解析后数组长为 2，第一项的编号仍有两个前导零。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 按设备标识查询观测历史</h2><section class="practice">
+<p>若常常按设备编号取其全部读数，需要保留该设备内的先后次序，但不用保留不同设备间的交错，怎样组织？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>将每个编号映射到一个读数列表。此例得到 <code>{&quot;007&quot;:[18,21]}</code>。这个表示保留同一设备的历史，但不能据此恢复多台设备之间的原始到达顺序。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 数据结构与序列化</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-1-1.html">1.1 变量、控制流与函数<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-1-3.html">《计算机基础与系统》1.3 文件 (file)、输入输出 (input/output, I/O) 与异常 (exception)</a></li><li><a href="../lessons/data-structures-and-algorithms-2-1.html">《数据结构与算法》2.1 数组 (array) 与链表 (linked list)</a></li><li><a href="../lessons/computer-systems-4-1.html">《计算机网络》1.1 请求 (request)、响应 (response) 与协议 (protocol)</a></li><li><a href="../lessons/computer-systems-6-1.html">《数据库系统》1.1 关系模型 (relational model) 与结构化查询语言 (Structured Query Language, SQL)</a></li><li><a href="../lessons/data-science-2-1.html">《数据科学》2.1 整洁数据 (tidy data)、类型 (data type) 与缺失值 (missing value)</a></li><li><a href="../lessons/agent-systems-2-2.html">《智能体与安全》2.2 工具调用 (tool calling) 与参数模式 (parameter schema)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么只比较序列化前后读数的总和，会漏掉严重的数据问题？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>交换两条记录的顺序或设备编号不会改变总和，却改变时间轨迹或设备归属。回读检查应直接对应任务依赖的字段与顺序。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

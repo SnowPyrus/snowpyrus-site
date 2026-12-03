@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.2 直接内存访问与总线 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.2 直接内存访问与总线</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-organization-6-1.html">6.1 内存映射 I/O、轮询与中断<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-5-3.html">5.3 主存、存储带宽与内存控制器<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-6-3.html">《计算机组成原理》6.3 设备延迟 (device latency)、存储设备 (storage device) 与互连 (interconnect)</a></li><li><a href="../lessons/operating-systems-5-2.html">《操作系统》5.2 阻塞 (blocking)、缓冲 (buffering) 与设备完成 (device completion)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-organization.html">计算机组成原理</a></h2>
+      <details><summary>第 1 章 · 位、机器数与性能</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-1.html"><span class="lesson-number">1.1</span><span>二进制表示、补码与溢出</span></a></li><li><a href="../lessons/computer-organization-1-2.html"><span class="lesson-number">1.2</span><span>定点数、浮点数与舍入</span></a></li><li><a href="../lessons/computer-systems-2-5.html"><span class="lesson-number">1.3</span><span>执行时间、吞吐量与加速比</span></a></li></ol></details><details><summary>第 2 章 · 逻辑与时序电路</summary><ol class="contents"><li><a href="../lessons/computer-organization-2-1.html"><span class="lesson-number">2.1</span><span>逻辑门、布尔运算与组合电路</span></a></li><li><a href="../lessons/computer-systems-2-2.html"><span class="lesson-number">2.2</span><span>时序电路、寄存器与时钟</span></a></li><li><a href="../lessons/computer-organization-2-3.html"><span class="lesson-number">2.3</span><span>有限状态机与时序约束</span></a></li></ol></details><details><summary>第 3 章 · 指令集与汇编</summary><ol class="contents"><li><a href="../lessons/computer-organization-3-1.html"><span class="lesson-number">3.1</span><span>指令集架构与机器状态</span></a></li><li><a href="../lessons/computer-organization-3-2.html"><span class="lesson-number">3.2</span><span>指令编码、寻址与访存</span></a></li><li><a href="../lessons/computer-systems-2-6.html"><span class="lesson-number">3.3</span><span>汇编、栈帧与调用约定</span></a></li></ol></details><details><summary>第 4 章 · 处理器如何执行指令</summary><ol class="contents"><li><a href="../lessons/computer-organization-4-1.html"><span class="lesson-number">4.1</span><span>数据通路与控制单元</span></a></li><li><a href="../lessons/computer-systems-2-3.html"><span class="lesson-number">4.2</span><span>处理器流水线与指令吞吐</span></a></li><li><a href="../lessons/computer-organization-4-3.html"><span class="lesson-number">4.3</span><span>流水线冒险、转发与分支预测</span></a></li></ol></details><details><summary>第 5 章 · 存储层次与地址转换</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-4.html"><span class="lesson-number">5.1</span><span>内存层次结构、局部性与缓存</span></a></li><li><a href="../lessons/computer-organization-5-2.html"><span class="lesson-number">5.2</span><span>缓存映射、替换与写策略</span></a></li><li><a href="../lessons/computer-organization-5-3.html"><span class="lesson-number">5.3</span><span>主存、存储带宽与内存控制器</span></a></li><li><a href="../lessons/computer-organization-5-4.html"><span class="lesson-number">5.4</span><span>内存管理单元与地址转换缓存</span></a></li></ol></details><details open><summary>第 6 章 · 设备、输入输出与互连</summary><ol class="contents"><li><a href="../lessons/computer-organization-6-1.html"><span class="lesson-number">6.1</span><span>内存映射 I/O、轮询与中断</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.2</span><span>直接内存访问与总线</span></a></li><li><a href="../lessons/computer-organization-6-3.html"><span class="lesson-number">6.3</span><span>设备延迟、存储设备与互连</span></a></li></ol></details><details><summary>第 7 章 · 多核与并行处理器</summary><ol class="contents"><li><a href="../lessons/computer-organization-7-1.html"><span class="lesson-number">7.1</span><span>多核处理器、共享内存与缓存一致性</span></a></li><li><a href="../lessons/computer-organization-7-2.html"><span class="lesson-number">7.2</span><span>单指令多数据与图形处理器</span></a></li><li><a href="../lessons/computer-organization-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与性能证据</span></a></li></ol></details><details><summary>第 8 章 · 现代处理器设计与性能验证</summary><ol class="contents"><li><a href="../lessons/architecture-out-of-order.html"><span class="lesson-number">8.1</span><span>乱序执行、寄存器重命名与重排序缓冲区</span></a></li><li><a href="../lessons/architecture-cache-coherence.html"><span class="lesson-number">8.2</span><span>缓存一致性、MESI 协议与伪共享</span></a></li><li><a href="../lessons/architecture-memory-ordering.html"><span class="lesson-number">8.3</span><span>内存一致性模型、顺序一致性与内存屏障</span></a></li><li><a href="../lessons/architecture-performance-model.html"><span class="lesson-number">8.4</span><span>硬件性能计数、运算强度与 Roofline 模型</span></a></li><li><a href="../lessons/architecture-multicore-study.html"><span class="lesson-number">8.5</span><span>基准实验与归因</span></a></li><li><a href="../lessons/architecture-multicore-study-mastery.html"><span class="lesson-number">8.6</span><span>缓存行所有权与共享写入</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">直接内存访问与总线</a></li><li><a href="#method">设备地址、传输方向与缓冲区所有权</a></li><li><a href="#mechanism">DMA 映射的生存期与完成通知</a></li><li><a href="#example">例题 · DMA 缓冲区的所有权转移</a></li><li><a href="#exercise">练习 · 数据搬运的时间下界</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.2</span> 设备、输入输出与互连</p>
+        <h1>直接内存访问与总线</h1>
+        <p class="translation" lang="en">(Direct memory access and buses)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-organization-6-1.html">《计算机组成原理》6.1 内存映射 I/O (memory-mapped I/O)、轮询 (polling) 与中断 (interrupt)</a></li><li><a href="../lessons/computer-organization-5-3.html">《计算机组成原理》5.3 主存 (main memory)、存储带宽 (memory bandwidth) 与内存控制器 (memory controller)</a></li></ul></section><p><strong>直接传输</strong>　直接内存访问（direct memory access，DMA）让设备在处理器配置传输后直接读写一段内存。CPU 仍负责准备描述符、交代缓冲区范围和方向，并在完成后接管结果。免去逐字节搬运并没有消除双方对同一内存的并发协调问题。</p>
+<section class="topic" id="concept"><h2>直接内存访问与总线</h2><div class="formal definition">
+<h3>定义 6.2.1</h3>
+<p>直接内存访问 (DMA) 允许设备按控制描述符经互连读写内存。CPU 负责映射、提交与完成处理。缓冲区所有权规定何时由设备或程序安全使用。</p>
+</div>
+<p>把网络帧放入缓冲区时，处理器可以布置传输任务，让设备直接搬运大块数据。</p>
+</section><section class="topic" id="method"><h2>设备地址、传输方向与缓冲区所有权</h2><p>提交前准备描述符并按平台规则同步数据；完成通知后再读取或复用缓冲区。未确认完成前不得把同一空间交给无关任务；非一致平台可能还需缓存维护。</p>
+<p><strong>地址空间</strong>　内核代码持有的虚拟地址不一定能作为设备可用地址。平台可能通过 IOMMU 把设备发出的地址翻译到一组允许访问的物理页，也可能对可达地址范围施加限制。因此驱动须通过平台提供的映射接口获得 DMA 地址，并在整个约定生存期内保持缓冲区有效。把普通指针数值直接交给设备，跳过了这些假设。<a href="https://docs.kernel.org/core-api/dma-api-howto.html">Linux 内核的动态 DMA 映射指南</a></p>
+<p><strong>完成与可见性</strong>　对于设备写入的接收缓冲区，CPU 要在确知传输完成并完成平台要求的同步后读取内容。不能仅因一段固定时间已经过去就复用该缓冲区。若描述符已交给设备，用户程序又把同一内存当作下一帧暂存，两方可能同时改写同一内容。缓冲区所有权的交接点、完成记录的含义和缓存一致性条件共同决定何时可以复用。</p>
+</section><section class="topic" id="mechanism"><h2>DMA 映射的生存期与完成通知</h2><p>可把缓冲区状态记成“CPU 可写 → 已交设备 → 完成待收回 → CPU 可用”。描述符给出设备可寻址的缓冲区和长度；提交前按平台要求让设备看到 CPU 准备好的内容。收到匹配的完成通知后，再按约定同步让 CPU 看到设备写入的内容。</p>
+<p>若同时有 B0、B1 两块，先完成 B1 只授权回收 B1，不授权回收较早提交的 B0。用描述符标识对应缓冲区，比假设完成顺序必与提交顺序一致更能解释并发传输。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>DMA 缓冲区的所有权转移</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>设备正在把 4 KiB 写入缓冲区 A，程序提交后立即把 A 用作另一接收任务。会造成何种混淆？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两个活动传输可能交错写入 A，最终数据不再对应单个描述符。应为未完成任务保留独立缓冲，收到相应完成通知再归还。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 数据搬运的时间下界</h2><section class="practice">
+<p>总数据 1 MB、总线可持续 100 MB/s，忽略其他开销，传输下界是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>十进制单位下为 1/100 秒，即 10 毫秒。实际还包含仲裁、描述符和通知成本。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.2 直接内存访问与总线</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-organization-6-1.html">6.1 内存映射 I/O、轮询与中断<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-5-3.html">5.3 主存、存储带宽与内存控制器<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-6-3.html">《计算机组成原理》6.3 设备延迟 (device latency)、存储设备 (storage device) 与互连 (interconnect)</a></li><li><a href="../lessons/operating-systems-5-2.html">《操作系统》5.2 阻塞 (blocking)、缓冲 (buffering) 与设备完成 (device completion)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>DMA 是否意味着一次传输完全不需处理器参与？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>数据搬运通常由设备完成，配置映射、管理缓冲与处理错误或完成仍需软件参与。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

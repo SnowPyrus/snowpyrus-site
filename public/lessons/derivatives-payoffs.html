@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 标的资产、多头与空头及到期支付 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 标的资产、多头与空头及到期支付</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-cash-flows.html">1.2 现金流与现金流时间线<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-claims.html">3.1 债权与股权的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/derivatives-option-parity.html">2.2 看涨期权、看跌期权与看跌–看涨平价<span>金融衍生品 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-forward-pricing.html">《金融衍生品》1.2 远期 (forward)、交割价 (delivery price) 与持有成本 (cost of carry)</a></li><li><a href="../lessons/derivatives-option-parity.html">《金融衍生品》2.2 看涨期权 (call option)、看跌期权 (put option) 与看跌–看涨平价 (put–call parity)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/financial-derivatives.html">金融衍生品</a></h2>
+      <details open><summary>第 1 章 · 从合约读出到期支付</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>标的资产、多头与空头及到期支付</span></a></li><li><a href="../lessons/derivatives-forward-pricing.html"><span class="lesson-number">1.2</span><span>远期、交割价与持有成本</span></a></li><li><a href="../lessons/derivatives-futures-margin.html"><span class="lesson-number">1.3</span><span>期货、每日盯市与保证金</span></a></li><li><a href="../lessons/derivatives-futures-hedging.html"><span class="lesson-number">1.4</span><span>现货敞口的期货套保、基差风险与最小方差套保比率</span></a></li></ol></details><details><summary>第 2 章 · 互换、期权与价格关系</summary><ol class="contents"><li><a href="../lessons/derivatives-swap-pricing.html"><span class="lesson-number">2.1</span><span>利率互换与固定端和浮动端</span></a></li><li><a href="../lessons/derivatives-option-parity.html"><span class="lesson-number">2.2</span><span>看涨期权、看跌期权与看跌–看涨平价</span></a></li><li><a href="../lessons/derivatives-binomial.html"><span class="lesson-number">2.3</span><span>二叉树定价、风险中性概率与提前行权</span></a></li></ol></details><details><summary>第 3 章 · 连续时间定价</summary><ol class="contents"><li><a href="../lessons/derivatives-continuous-hedge.html"><span class="lesson-number">3.1</span><span>几何布朗运动与动态复制</span></a></li><li><a href="../lessons/derivatives-bsm.html"><span class="lesson-number">3.2</span><span>Black–Scholes–Merton 定价与隐含波动率</span></a></li></ol></details><details><summary>第 4 章 · 敏感度、对冲与模型边界</summary><ol class="contents"><li><a href="../lessons/derivatives-greeks.html"><span class="lesson-number">4.1</span><span>希腊字母、Delta 对冲与 Gamma 风险</span></a></li><li><a href="../lessons/derivatives-vol-surface.html"><span class="lesson-number">4.2</span><span>波动率微笑、波动率曲面与模型风险</span></a></li></ol></details><details><summary>第 5 章 · 定价模型、校准与误差检验</summary><ol class="contents"><li><a href="../lessons/derivatives-static-arbitrage-check.html"><span class="lesson-number">5.1</span><span>静态无套利、行权价凸性与价差边界</span></a></li><li><a href="../lessons/derivatives-numerical-pricing.html"><span class="lesson-number">5.2</span><span>定价偏微分方程、有限差分与终端支付</span></a></li><li><a href="../lessons/derivatives-calibration-validation.html"><span class="lesson-number">5.3</span><span>波动率拟合、校准目标与留出报价</span></a></li><li><a href="../lessons/derivatives-model-comparison.html"><span class="lesson-number">5.4</span><span>模型风险、离散对冲误差与价差检验</span></a></li><li><a href="../lessons/derivatives-model-comparison-mastery.html"><span class="lesson-number">5.5</span><span>可成交报价下的蝶式价差</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">远期与期权的状态支付</a></li><li><a href="#example">同一终价下的合约盈亏</a></li><li><a href="#exercise">终价上升后的多空收益</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 从合约读出到期支付</p>
+        <h1>标的资产、多头与空头及到期支付</h1>
+        <p class="translation" lang="en">(Underlying Assets, Positions and Payoffs)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/finance-foundations-cash-flows.html">《金融学基础》1.2 现金流 (cash flow) 与现金流时间线 (cash-flow timeline)</a></li><li><a href="../lessons/finance-foundations-claims.html">《金融学基础》3.1 债权 (debt claim) 与股权 (equity) 的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）</a></li></ul></section><p><strong>衍生合约</strong>　衍生品（derivative）依据标的价格或其他约定变量确定付款。远期要求双方到期履约，期权则让持有人决定是否行权。状态支付（payoff）描述合同到期会交付什么，整段持有利润还须计入建仓价、权利金及其融资成本。</p>
+<section class="topic" id="method"><h2>远期与期权的状态支付</h2><p>现金结算远期多头支付 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>&#x02212;</mo><mi>K</mi></mrow></math></span>，空头取相反数。看涨期权买方支付 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mi>S</mi><mi>T</mi></msub><mo>&#x02212;</mo><mi>K</mi><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，看跌为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><mi>K</mi><mo>&#x02212;</mo><msub><mi>S</mi><mi>T</mi></msub><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，卖方承担相反给付。净利润还要扣期初权利金、资金成本及费用；名义本金、合约单位和价格单位必须对应。</p>
+<p><strong>支付恒等式</strong>　记标的终价为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>T</mi></msub></mrow></math></span>，执行价或交割价均为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span>。看涨支付为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>S</mi><mi>T</mi></msub><mo>&#x02212;</mo><mi>K</mi><msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo></msup></mrow></math></span>，看跌支付为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>K</mi><mo>&#x02212;</mo><msub><mi>S</mi><mi>T</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo></msup></mrow></math></span>。逐个检查 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>&#x0003E;</mo><mi>K</mi></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>&#x02264;</mo><mi>K</mi></mrow></math></span> 可见，两者相减恒等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>&#x02212;</mo><mi>K</mi></mrow></math></span>，恰是远期多头支付。若两份期权权利金不同，初始持仓成本不能省掉。报告到期利润时可把初始成本复利至 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span>；若比较现值则将未来支付折回，两种计算需要采用相同的计价日。<a href="derivatives-option-parity.html">看涨看跌平价</a></p>
+<p><strong>支付恒等式</strong>　设执行价为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span>，同一标的的到期价格为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>T</mi></msub></mrow></math></span>。欧式看涨和看跌的到期支付之差满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>S</mi><mi>T</mi></msub><mo>&#x02212;</mo><mi>K</mi><msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo></msub><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mi>K</mi><mo>&#x02212;</mo><msub><mi>S</mi><mi>T</mi></msub><msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo></msub><mo>&#x0003D;</mo><msub><mi>S</mi><mi>T</mi></msub><mo>&#x02212;</mo><mi>K</mi></mrow></math></span>。当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>&#x02265;</mo><mi>K</mi></mrow></math></span> 时只有第一项可能为正；当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>&#x0003C;</mo><mi>K</mi></mrow></math></span> 时只有第二项为正，逐段都得到右式。因此一份看涨多头加一份看跌空头的到期支付与交割价为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 的远期多头一致。比较净利润还须计入两份期权的期初权利金及资金时间价值。</p>
+</section><section class="topic" id="example"><h2>同一终价下的合约盈亏</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>一单位标的、交割或行权价 100，终价 85。比较零初始价值远期多头、付 6 的看涨买方、收 4 的看跌卖方，忽略利息。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>远期亏 15；看涨到期支付零，净亏 6；看跌卖方到期付 15，净亏 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>15</mn><mo>&#x02212;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>11</mn></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>终价上升后的多空收益</h2><section class="practice">
+<h3>练习</h3>
+<p>改成终价 115，三者利润各多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>远期赚 15；看涨赚 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>15</mn><mo>&#x02212;</mo><mn>6</mn><mo>&#x0003D;</mo><mn>9</mn></mrow></math></span>；看跌卖方保留权利金，赚 4。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 标的资产、多头与空头及到期支付</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-cash-flows.html">1.2 现金流与现金流时间线<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-claims.html">3.1 债权与股权的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/derivatives-option-parity.html">2.2 看涨期权、看跌期权与看跌–看涨平价<span>金融衍生品 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-forward-pricing.html">《金融衍生品》1.2 远期 (forward)、交割价 (delivery price) 与持有成本 (cost of carry)</a></li><li><a href="../lessons/derivatives-option-parity.html">《金融衍生品》2.2 看涨期权 (call option)、看跌期权 (put option) 与看跌–看涨平价 (put–call parity)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么「买入合约」不一定代表同方向的标的敞口？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>看涨和看跌的条件给付相反，远期和期权又分别体现义务与选择权，需画出具体支付。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

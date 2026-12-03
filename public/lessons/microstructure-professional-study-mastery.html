@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.5 成交价差的时间分解 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 成交价差的时间分解</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-execution-cost.html">4.1 有效价差、执行缺口与成交基准<span>金融市场微观结构 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/market-microstructure.html">金融市场微观结构</a></h2>
+      <details><summary>第 1 章 · 一笔交易怎样发生</summary><ol class="contents"><li><a href="../lessons/microstructure-participants.html"><span class="lesson-number">1.1</span><span>经纪商、做市商与交易场所</span></a></li><li><a href="../lessons/microstructure-orders.html"><span class="lesson-number">1.2</span><span>市价单、限价单与有效期</span></a></li></ol></details><details><summary>第 2 章 · 订单簿与市场设计</summary><ol class="contents"><li><a href="../lessons/microstructure-order-book.html"><span class="lesson-number">2.1</span><span>限价订单簿、价格–时间优先与部分成交</span></a></li><li><a href="../lessons/microstructure-venue-design.html"><span class="lesson-number">2.2</span><span>连续竞价、集合竞价与报价驱动市场</span></a></li></ol></details><details><summary>第 3 章 · 流动性与价格发现</summary><ol class="contents"><li><a href="../lessons/microstructure-liquidity.html"><span class="lesson-number">3.1</span><span>买卖价差、深度与价格冲击</span></a></li><li><a href="../lessons/microstructure-price-discovery.html"><span class="lesson-number">3.2</span><span>价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险</span></a></li></ol></details><details><summary>第 4 章 · 执行评估、清算与控制</summary><ol class="contents"><li><a href="../lessons/microstructure-execution-cost.html"><span class="lesson-number">4.1</span><span>有效价差、执行缺口与成交基准</span></a></li><li><a href="../lessons/microstructure-posttrade.html"><span class="lesson-number">4.2</span><span>清算、交收与交收风险</span></a></li><li><a href="../lessons/microstructure-venue-case.html"><span class="lesson-number">4.3</span><span>市场设计与交易质量</span></a></li></ol></details><details open><summary>第 5 章 · 订单数据与执行研究</summary><ol class="contents"><li><a href="../lessons/microstructure-event-reconstruction.html"><span class="lesson-number">5.1</span><span>订单事件、时间对齐与盘口重建</span></a></li><li><a href="../lessons/microstructure-impact-identification.html"><span class="lesson-number">5.2</span><span>暂时冲击、持久冲击与选择偏差</span></a></li><li><a href="../lessons/microstructure-cost-risk.html"><span class="lesson-number">5.3</span><span>执行成本模型、不确定性与基准敏感性</span></a></li><li><a href="../lessons/microstructure-professional-study.html"><span class="lesson-number">5.4</span><span>成交研究底稿与测量偏差复核</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.5</span><span>成交价差的时间分解</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">有效价差、实现价差与价格影响</a></li><li><a href="#derivation">主动方符号与被动方收益</a></li><li><a href="#example">主动卖单的逐笔成本分解</a></li><li><a href="#exercise">未来中价的时间窗口</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.5</span> 订单数据与执行研究</p>
+        <h1>成交价差的时间分解</h1>
+        <p class="translation" lang="en">(Effective and Realized Spread Decomposition)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/microstructure-execution-cost.html">《金融市场微观结构》4.1 有效价差 (effective spread)、执行缺口 (implementation shortfall) 与成交基准 (execution benchmark)</a></li></ul></section><p><strong>价差分解</strong>　有效价差（effective spread）相对于成交前中价衡量实际支付的交易成本。实现价差（realized spread）将成交价与指定未来时点的中价比较。两者之差反映这一窗口内中价向成交方向移动了多少。</p>
+<section class="topic" id="method"><h2>有效价差、实现价差与价格影响</h2><p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math></span> 表示这笔交易的成交价，用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mn>0</mn></msub></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mi>h</mi></msub></mrow></math></span> 分别表示成交前和成交后指定时点的买卖报价中点。方向从主动成交方看。取主动买方向 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span>、主动卖 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>。有效价差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow><mo>&#x0003D;</mo><mn>2</mn><mi>s</mi><mo stretchy="false">&#x00028;</mo><mi>P</mi><mo>&#x02212;</mo><msub><mi>M</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，已实现价差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi></mrow><mi>h</mi></msub><mo>&#x0003D;</mo><mn>2</mn><mi>s</mi><mo stretchy="false">&#x00028;</mo><mi>P</mi><mo>&#x02212;</mo><msub><mi>M</mi><mi>h</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，价格影响项 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">I</mi></mrow><mi>h</mi></msub><mo>&#x0003D;</mo><mn>2</mn><mi>s</mi><mo stretchy="false">&#x00028;</mo><msub><mi>M</mi><mi>h</mi></msub><mo>&#x02212;</mo><msub><mi>M</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow><mo>&#x0003D;</mo><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi></mrow><mi>h</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">I</mi></mrow><mi>h</mi></msub></mrow></math></span>。持久性和做市利润需要进一步假设，已实现价差尚未扣成本或库存风险。</p>
+<p><strong>同一口径的恒等式</strong>　记主动买方 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>、主动卖方 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>，成交价 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>，之前和之后中价为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mn>0</mn></msub><mo>&#x0002C;</mo><msub><mi>m</mi><mi>h</mi></msub></mrow></math></span>。以半价差口径，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02212;</mo><msub><mi>m</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02212;</mo><msub><mi>m</mi><mi>h</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mi>h</mi></msub><mo>&#x02212;</mo><msub><mi>m</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若报告完整价差，应当把等式三项同时乘二。对于主动卖单，卖价低于原中价仍得到正的有向成本，不能将正号再翻一次。延长未来窗口会改变右侧两项，即使等式仍严格成立，也不能单凭恒等式把中价变动都归因于该笔交易。</p>
+</section><section class="topic" id="derivation"><h2>主动方符号与被动方收益</h2><p>按例题价格，被动买方付 49.98，比到达时中价 50 少付 0.02。五分钟后按中价 49.97 标记，买方每股账面损益为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>49.97</mn><mo>&#x02212;</mo><mn>49.98</mn><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>0.01</mn></mrow></math></span>，即已实现价差的一半；入场时看似取得的 0.02 被随后的中价下移 0.03 抵销。公式乘 2 是为了按双边价差习惯报告，一笔成交按股数计算账面金额时应使用单边数值。若买方后来实际以别的价格平仓，还需用真实平仓价和费用另算利润。</p>
+</section><section class="topic" id="example"><h2>主动卖单的逐笔成本分解</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>一笔主动卖单，成交前中价 50，成交 49.98，五分钟后中价 49.97。按完整价差口径，求这笔交易的有效价差、五分钟已实现价差与价格影响，并核对三者的关系。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow><mo>&#x0003D;</mo><mn>0.04</mn></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi></mrow><mo>&#x0003D;</mo><mn>2</mn><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>49.98</mn><mo>&#x02212;</mo><mn>49.97</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>0.02</mn></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">I</mi></mrow><mo>&#x0003D;</mo><mn>2</mn><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>49.97</mn><mo>&#x02212;</mo><mn>50</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.06</mn></mrow></math></span>，合计 0.04。对手虽买在原中价下方，随后标记价更低。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>未来中价的时间窗口</h2><section class="practice">
+<h3>练习</h3>
+<p>若五分钟后中价变为 50.01，重新分解这笔卖单的已实现价差与价格冲击。两项相加能否还原成交时的有效价差？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi></mrow><mo>&#x0003D;</mo><mn>0.06</mn></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">I</mi></mrow><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>0.02</mn></mrow></math></span>，和仍为 0.04。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 成交价差的时间分解</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-execution-cost.html">4.1 有效价差、执行缺口与成交基准<span>金融市场微观结构 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>想把多笔交易汇成基点时要固定什么？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>统一方向、初始中价或其他分母、未来窗口与成交量权重；同一分母和权重可保留分解恒等式。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

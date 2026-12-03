@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.6 小残差能保证多大精度 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.6 小残差能保证多大精度</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/numerical-backward-certificate.html">5.1 后向稳定性、条件估计与误差证书<span>数值分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/linear-orthogonal-qr.html">3.2 标准正交基、Gram–Schmidt 正交化与 QR 分解<span>线性代数 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/numerical-analysis.html">数值分析</a></h2>
+      <details><summary>第 1 章 · 误差是从哪里来的</summary><ol class="contents"><li><a href="../lessons/mathematics-6-4.html"><span class="lesson-number">1.1</span><span>浮点误差与数值稳定性</span></a></li><li><a href="../lessons/numerical-error-bounds.html"><span class="lesson-number">1.2</span><span>前向误差、后向误差与条件性</span></a></li></ol></details><details><summary>第 2 章 · 数值线性代数</summary><ol class="contents"><li><a href="../lessons/mathematics-6-5.html"><span class="lesson-number">2.1</span><span>数值线性代数与条件数</span></a></li><li><a href="../lessons/numerical-factorization.html"><span class="lesson-number">2.2</span><span>带主元的 LU 分解与 Cholesky 分解</span></a></li><li><a href="../lessons/numerical-iterative-solvers.html"><span class="lesson-number">2.3</span><span>稀疏矩阵、迭代法与共轭梯度法</span></a></li></ol></details><details><summary>第 3 章 · 插值与函数近似</summary><ol class="contents"><li><a href="../lessons/numerical-interpolation.html"><span class="lesson-number">3.1</span><span>多项式插值与样条</span></a></li><li><a href="../lessons/numerical-approximation.html"><span class="lesson-number">3.2</span><span>最小二乘逼近与逼近误差</span></a></li><li><a href="../lessons/numerical-interpolation-stability.html"><span class="lesson-number">3.3</span><span>节点选择、Runge 现象与插值稳定性</span></a></li></ol></details><details><summary>第 4 章 · 求根、积分与收敛检查</summary><ol class="contents"><li><a href="../lessons/mathematics-6-6.html"><span class="lesson-number">4.1</span><span>非线性求根、二分法、牛顿法与停止判据</span></a></li><li><a href="../lessons/numerical-composite-quadrature.html"><span class="lesson-number">4.2</span><span>复合梯形公式、Simpson 公式与求积误差</span></a></li><li><a href="../lessons/numerical-quadrature-control.html"><span class="lesson-number">4.3</span><span>误差估计、收敛阶与自适应积分</span></a></li></ol></details><details open><summary>第 5 章 · 大型数值问题的求解与校验</summary><ol class="contents"><li><a href="../lessons/numerical-backward-certificate.html"><span class="lesson-number">5.1</span><span>后向稳定性、条件估计与误差证书</span></a></li><li><a href="../lessons/numerical-krylov-precondition.html"><span class="lesson-number">5.2</span><span>Krylov 子空间、预条件与共轭梯度收敛</span></a></li><li><a href="../lessons/numerical-lanczos.html"><span class="lesson-number">5.3</span><span>Lanczos 方法、Ritz 值与特征对残差</span></a></li><li><a href="../lessons/numerical-adaptive-verification.html"><span class="lesson-number">5.4</span><span>收敛阶检验、Richardson 外推与舍入平台</span></a></li><li><a href="../lessons/numerical-method-report.html"><span class="lesson-number">5.5</span><span>稀疏求解基准与误差预算</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.6</span><span>小残差能保证多大精度</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">最小奇异方向与残差放大</a></li><li><a href="#example">例题 · 相对残差与解的精度</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.6</span> 大型数值问题的求解与校验</p>
+        <h1>小残差能保证多大精度</h1>
+        <p class="translation" lang="en">(forward error from residuals)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/numerical-backward-certificate.html">《数值分析》5.1 后向稳定性 (backward stability)、条件估计 (condition estimation) 与误差证书 (error certificate)</a></li><li><a href="../lessons/linear-orthogonal-qr.html">《线性代数》3.2 标准正交基 (orthonormal basis)、Gram–Schmidt 正交化 (Gram–Schmidt orthogonalization) 与 QR 分解 (QR factorization)</a></li></ul></section><p><strong>残差与解误差</strong>　残差在输出空间中测量偏差，而解误差在输入空间中测量偏差。可逆系统满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x02212;</mo><mover accent="true"><mi>x</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo>&#x02212;</mo><mi>A</mi><mover accent="true"><mi>x</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow></math></span>，若误差主要沿受压缩最强的奇异方向，残差可以远小于对应的解误差。</p>
+<section class="topic" id="method"><h2>最小奇异方向与残差放大</h2><p>奇异值特别小的方向可把很大的解偏差压缩成几乎看不见的残差。应检查矩阵可逆性、条件信息以及残差方向，不能从一项无量纲阈值直接承诺相同解精度。</p>
+<p><strong>达到最坏放大的构造</strong>　令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>diag</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>&#x003F5;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0003C;</mo><mi>&#x003F5;</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math></span>，真解为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy="false">&#x00029;</mo><mi>T</mi></msup></mrow></math></span>。若报告 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mi>x</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>t</mi><msup><mo stretchy="false">&#x00029;</mo><mi>T</mi></msup></mrow></math></span>，其误差二范数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>t</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>，而残差范数只有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi><mo stretchy="false">&#x0007C;</mo><mi>t</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>。此处 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>x</mi><mo fence="false" stretchy="false">&#x02016;</mo><mo>&#x0003D;</mo><mo fence="false" stretchy="false">&#x02016;</mo><mi>b</mi><mo fence="false" stretchy="false">&#x02016;</mo><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，两种相对量的比恰为条件数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>&#x003F5;</mi></mrow></math></span>。若系统只需第一坐标，则该输出恰好完全正确，即使整体向量误差很大。由此可见，用于验收的量应与实际要恢复的方向相匹配，单个残差阈值并不能表达所有用途。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>相对残差与解的精度</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>diag</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup><msup><mo stretchy="false">&#x00029;</mo><mi>T</mi></msup></mrow></math></span>，候选解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy="false">&#x00029;</mo><mi>T</mi></msup></mrow></math></span>。求真实误差。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>真解为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mi>T</mi></msup></mrow></math></span>，候选漏了整个第二分量。残差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup><msup><mo stretchy="false">&#x00029;</mo><mi>T</mi></msup></mrow></math></span>，相对残差约 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math></span>。绝对解误差为 1，相对为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><msqrt><mn>2</mn></msqrt></mrow></math></span>，远大于残差。条件数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mn>6</mn></msup></mrow></math></span> 正好解释了数量级。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若同样残差全沿第一轴，解的绝对误差是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>逆矩阵在第一轴不放大，范数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math></span> 的残差只给同样大小的解误差。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.6 小残差能保证多大精度</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/numerical-backward-certificate.html">5.1 后向稳定性、条件估计与误差证书<span>数值分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/linear-orthogonal-qr.html">3.2 标准正交基、Gram–Schmidt 正交化与 QR 分解<span>线性代数 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>若只关心第一分量，是否一定要用全向量最坏界？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>未必。线性输出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>c</mi><mi>T</mi></msup><mi>x</mi></mrow></math></span> 的误差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mi>T</mi></mrow></msup><mi>c</mi><msup><mo stretchy="false">&#x00029;</mo><mi>T</mi></msup><mi>r</mi></mrow></math></span>，结合具体输出方向可得更适用的保证。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

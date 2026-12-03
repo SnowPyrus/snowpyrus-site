@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 可串行化、冲突图与隔离异常 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 可串行化、冲突图与隔离异常</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-6-3.html">4.1 事务与隔离级别<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-3.html">3.1 图的路径、连通分量与树<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-2.html">5.2 拓扑排序与有向无环图<span>数据结构与算法 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-locking.html">《数据库系统》4.3 两阶段加锁 (two-phase locking, 2PL) 与死锁 (deadlock)</a></li><li><a href="../lessons/computer-systems-6-5.html">《数据库系统》4.4 多版本并发控制 (multiversion concurrency control, MVCC) 与读写冲突 (read/write conflict)</a></li><li><a href="../lessons/database-snapshot-isolation.html">《数据库系统》7.2 快照隔离 (snapshot isolation)、写偏差 (write skew) 与序列化图 (serialization graph)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
+      <details><summary>第 1 章 · 从业务记录到关系查询</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-1.html"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="../lessons/database-relational-algebra.html"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="../lessons/computer-systems-6-7.html"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="../lessons/database-pages.html"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="../lessons/database-buffer-pool.html"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details><summary>第 3 章 · 查询怎样执行并选计划</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="../lessons/database-operators.html"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details open><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-3.html"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="../lessons/database-locking.html"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="../lessons/computer-systems-6-5.html"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-4.html"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="../lessons/database-write-ahead-logging.html"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="../lessons/database-capstone.html"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="../lessons/database-snapshot-isolation.html"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="../lessons/database-aries.html"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="../lessons/database-engine-evidence.html"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="../lessons/database-engine-evidence-mastery.html"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">可串行化、冲突图与隔离异常</a></li><li><a href="#method">冲突操作、优先图与拓扑次序</a></li><li><a href="#mechanism">同一数据项上的读写依赖</a></li><li><a href="#example">例题 · 冲突优先图中的环</a></li><li><a href="#exercise">练习 · 单向依赖的串行次序</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 事务与并发控制</p>
+        <h1>可串行化、冲突图与隔离异常</h1>
+        <p class="translation" lang="en">(Serializability and Conflict Graphs)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-6-3.html">《数据库系统》4.1 事务 (transaction) 与隔离级别 (isolation level)</a></li><li><a href="../lessons/mathematics-2-3.html">《离散数学》3.1 图的路径 (path)、连通分量 (connected component) 与树 (tree)</a></li></ul></section><p><strong>串行解释</strong>　可串行化要求一段并发执行对事务所见读值与最终效果的解释能与某种串行执行相容。冲突可串行化采用更容易检查的充分框架，关注交换不同事务中不冲突的相邻操作后，能否得到某个串行历史。</p>
+<section class="topic" id="concept"><h2>可串行化、冲突图与隔离异常</h2><div class="formal definition">
+<h3>定义 4.2.1</h3>
+<p>在单版本读写历史中，不同事务对同一对象且至少一次写的操作冲突。较早冲突指向较晚冲突，构成优先图；图无环当且仅当该历史冲突可串行化。</p>
+</div>
+<p>两个事务分别保持正确规则，交错后是否还能解释为先后执行？读写依赖的方向能给出检验。</p>
+</section><section class="topic" id="method"><h2>冲突操作、优先图与拓扑次序</h2><p>按对象列跨事务冲突并去重，随后拓扑排序。环表明不能通过交换无冲突操作变为串行；多版本或谓词条件还需适用的版本及范围依赖模型。</p>
+<p>优先图的合法串行顺序正是一个<a href="data-structures-and-algorithms-5-2.html">拓扑序</a>，其零入度算法可直接用来寻找见证。</p>
+<p>在单版本、读写操作针对确定数据项的模型中，若不同事务访问同一项且至少一个写，交换这两个操作可能改变可见结果。按原历史中冲突操作的先后，从先方事务向后方画边。若图无环，其拓扑序保留了每一对冲突的顺序，非冲突操作可以交换整序。若图有环，则这些必须保留的先后无法同时放入一个串行次序。</p>
+<p>两次读取同一项且都无写，不会由此产生冲突边。对范围谓词、新插入的记录或多版本读取，单纯把每条现有物理记录当作数据项可能漏掉依赖。应说明采用的是哪种序列化图和可见性模型，不能把单版本冲突图的有环结论机械套到不同定义上。</p>
+</section><section class="topic" id="mechanism"><h2>同一数据项上的读写依赖</h2><p>不同事务操作同一对象，且至少一个写时，先后顺序可能改变读到的值或最终值，应从先者画向后者。两个纯读无需边。若只有 T1→T2、T2→T3，可按 1、2、3 串行解释；若再有 T3→T1，则任何线性顺序都无法同时满足三条限制。这一判据针对单版本冲突等价，不能略去版本及范围语义直接套到所有隔离实现。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>冲突优先图中的环</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>历史为 r1(X), r2(Y), w1(Y), w2(X)，两事务均提交。画出各对象产生的有向冲突边，判断这段历史能否冲突串行化。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>Y 上 r2 先于 w1，给 T2→T1；X 上 r1 先于 w2，给 T1→T2。构成环，冲突不可串行化。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 单向依赖的串行次序</h2><section class="practice">
+<p>若 r1(X),w1(X),r2(X),w2(X)，图和串行次序是什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>所有跨事务冲突均由 T1 指向 T2，拓扑次序 T1、T2。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 可串行化、冲突图与隔离异常</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-6-3.html">4.1 事务与隔离级别<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-3.html">3.1 图的路径、连通分量与树<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-2.html">5.2 拓扑排序与有向无环图<span>数据结构与算法 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-locking.html">《数据库系统》4.3 两阶段加锁 (two-phase locking, 2PL) 与死锁 (deadlock)</a></li><li><a href="../lessons/computer-systems-6-5.html">《数据库系统》4.4 多版本并发控制 (multiversion concurrency control, MVCC) 与读写冲突 (read/write conflict)</a></li><li><a href="../lessons/database-snapshot-isolation.html">《数据库系统》7.2 快照隔离 (snapshot isolation)、写偏差 (write skew) 与序列化图 (serialization graph)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>只看最后写出的值足以证明可串行化吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不足。事务读到的值会影响返回结果和业务判断，等价性需包含这些观察与适当的依赖。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

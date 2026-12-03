@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.2 快照隔离、写偏差与序列化图 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.2 快照隔离、写偏差与序列化图</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-serializability.html">4.2 可串行化、冲突图与隔离异常<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-5.html">4.4 多版本并发控制与读写冲突<span>数据库系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-benchmark-design.html">《数据库系统》7.4 工作负载建模 (workload modeling)、并发基准 (concurrency benchmark) 与尾部延迟 (tail latency)</a></li><li><a href="../lessons/database-engine-evidence-mastery.html">《数据库系统》7.6 写偏差 (write skew) 的串行化证明与事务重试</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
+      <details><summary>第 1 章 · 从业务记录到关系查询</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-1.html"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="../lessons/database-relational-algebra.html"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="../lessons/computer-systems-6-7.html"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="../lessons/database-pages.html"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="../lessons/database-buffer-pool.html"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details><summary>第 3 章 · 查询怎样执行并选计划</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="../lessons/database-operators.html"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-3.html"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="../lessons/database-serializability.html"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="../lessons/database-locking.html"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="../lessons/computer-systems-6-5.html"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-4.html"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="../lessons/database-write-ahead-logging.html"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="../lessons/database-capstone.html"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details open><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="../lessons/database-aries.html"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="../lessons/database-engine-evidence.html"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="../lessons/database-engine-evidence-mastery.html"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">快照隔离、写偏差与序列化图</a></li><li><a href="#method">读写反依赖与写偏差</a></li><li><a href="#mechanism">跨行不变式的串行化图</a></li><li><a href="#example">例题 · 值班约束的写偏斜</a></li><li><a href="#exercise">练习 · 共享守卫行的冲突检测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.2</span> 查询、事务与恢复的验证</p>
+        <h1>快照隔离、写偏差与序列化图</h1>
+        <p class="translation" lang="en">(Snapshot Isolation and Write Skew)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/database-serializability.html">《数据库系统》4.2 可串行化 (serializability)、冲突图 (conflict graph) 与隔离异常 (isolation anomaly)</a></li><li><a href="../lessons/computer-systems-6-5.html">《数据库系统》4.4 多版本并发控制 (multiversion concurrency control, MVCC) 与读写冲突 (read/write conflict)</a></li></ul></section><p><strong>快照隔离</strong>　在典型快照隔离（snapshot isolation）模型中，事务读取从其快照可见的已提交版本及自己的写入，并对并发更新相同对象施加冲突规则。两个事务若读取同一组旧事实，却分别修改不同记录，就可能都通过写写冲突检查而共同破坏跨行约束。</p>
+<section class="topic" id="concept"><h2>快照隔离、写偏差与序列化图</h2><div class="formal definition">
+<h3>定义 7.2.1</h3>
+<p>在这里采用的快照隔离模型中，一个事务可以读到它开始时已经提交的版本以及它自己的写入。若两个执行期重叠的事务都要改写同一行，先提交者胜出，另一方不能用旧快照继续提交。写偏差发生在事务各自依据相关的旧数据作决定、修改不同的行，合起来破坏跨行约束时。多版本序列化图用有向边记录次序要求，其中读写反依赖从读旧版的一方指向写新版的一方。</p>
+</div>
+<p>每名值班员都检查还有别人值班，才允许自己下班。若两人读同一快照，再分别改自己的一行，最终可能无人值守。</p>
+</section><section class="topic" id="method"><h2>读写反依赖与写偏差</h2><p>列出两事务读集、写集与版本。逐条画出“我读取了你覆盖的旧状态”形成的边，再用具体的串行次序检查是否可解释。</p>
+<p>假设 A、B 两位值班员都在岗，规则要求至少留一人。T1 读到 B 在岗后令 A 离岗，T2 读到 A 在岗后令 B 离岗。二者写集合不相交。若要按串行次序解释 T1 读到 B 旧值，就要求 T1 排在修改 B 的 T2 之前。反向读值又要求 T2 在 T1 之前，于是形成环。这说明两个观察共同不能由任一串行顺序产生。</p>
+<p>若收紧规约，可使两事务就共享的代表行产生冲突、在恰当范围加锁，或使用相应数据库的可串行化实现并处理重试。应验证约束可能跨越的所有对象，尤其是新插入或删除的行。只把查询写成一个 SQL 语句，未必使决定和随后更新共享一个合法串行位置。</p>
+</section><section class="topic" id="mechanism"><h2>跨行不变式的串行化图</h2><p>甲离岗事务见乙仍值班，故在任何能解释该读值的串行顺序里，甲须在乙离岗之前。对称地乙见甲值班，乙又须排在甲前面。两者写的各自值班行不同，按单行写写冲突检测并无冲突，却无法满足这两条顺序。把值班人数约束投射在一个共同可保护对象上或采用可串行化执行，才能保护跨行关系。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>值班约束的写偏斜</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>甲、乙最初都在岗，规则要求始终至少留一人。两人各自发起下班事务，读取两行值班状态，只有看到对方仍在岗才将自己改为下班。两个事务使用同一份初始快照。它们能否在这里的快照隔离模型中都提交？画出读写反依赖，并检验是否存在能产生同样读值和更新结果的串行顺序。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>写集不重叠，典型快照隔离可让两者都提交。T甲 读旧乙得到甲→乙，T乙 读旧甲得到乙→甲，图成环；任一串行次序的后者都会看到仅余自己。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 共享守卫行的冲突检测</h2><section class="practice">
+<p>若两笔事务都需更新同一个“本班值守计数”并在重试时复核，会怎样？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>重叠写可触发冲突；一方成功后，另一方在新快照重新判断，若已只余一人应拒绝下班。须保证所有相关代码遵守此约定。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.2 快照隔离、写偏差与序列化图</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-serializability.html">4.2 可串行化、冲突图与隔离异常<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-5.html">4.4 多版本并发控制与读写冲突<span>数据库系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-benchmark-design.html">《数据库系统》7.4 工作负载建模 (workload modeling)、并发基准 (concurrency benchmark) 与尾部延迟 (tail latency)</a></li><li><a href="../lessons/database-engine-evidence-mastery.html">《数据库系统》7.6 写偏差 (write skew) 的串行化证明与事务重试</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何重复读取同一行一直相同仍不足以避免写偏差？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>写偏差来自多个稳定旧读与分散写的组合，单事务内部快照一致性不能保证事务间结果等价于串行。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

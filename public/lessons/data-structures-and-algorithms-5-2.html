@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.2 拓扑排序与有向无环图 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 拓扑排序与有向无环图</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-1.html">5.1 广度优先搜索与深度优先搜索<span>数据结构与算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-poset-topological.html">《离散数学》4.2 哈斯图 (Hasse diagram)、线性扩张 (linear extension) 与有向无环图的拓扑序 (topological order)</a></li><li><a href="../lessons/data-structures-and-algorithms-6-4.html">《数据结构与算法》6.4 综合项目 (capstone project) 与算法验证 (algorithm validation)</a></li><li><a href="../lessons/database-serializability.html">《数据库系统》4.2 可串行化 (serializability)、冲突图 (conflict graph) 与隔离异常 (isolation anomaly)</a></li><li><a href="../lessons/advanced-algorithms-2-1.html">《高级算法》2.1 强连通分量 (strongly connected component, SCC) 与缩点 (graph condensation)</a></li><li><a href="../lessons/advanced-algorithms-6-3.html">《高级算法》6.3 并行算法 (parallel algorithm) 的工作量 (work) 与关键路径 (span)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-structures-and-algorithms.html">数据结构与算法</a></h2>
+      <details><summary>第 1 章 · 怎样分析一个算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>输入规模与渐近复杂度</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>循环不变式与终止性</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>递归与分治</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>递归树与主定理</span></a></li></ol></details><details><summary>第 2 章 · 线性结构与查找</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>数组与链表</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>栈与队列</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>散列表与冲突</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>双端队列与滑动窗口</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>位运算、位图与位集</span></a></li></ol></details><details><summary>第 3 章 · 树、优先级与有序数据</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>有序数组的二分查找、二叉搜索树与树遍历</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>堆与优先队列</span></a></li><li><a href="../lessons/dsa-comparison-sorts.html"><span class="lesson-number">3.3</span><span>归并排序与快速排序的稳定性、额外空间和最坏时间</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-3.html"><span class="lesson-number">3.4</span><span>比较排序的决策树与最坏情形下界</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-4.html"><span class="lesson-number">3.5</span><span>计数排序与基数排序</span></a></li></ol></details><details><summary>第 4 章 · 经典算法设计方法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>贪心算法与交换论证</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>动态规划与状态转移</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>回溯与剪枝</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>编辑距离与解的重建</span></a></li></ol></details><details open><summary>第 5 章 · 图算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>广度优先搜索与深度优先搜索</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.2</span><span>拓扑排序与有向无环图</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>最短路径与 Dijkstra 算法</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>并查集与最小生成树</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>二分图、割点与图结构校验</span></a></li></ol></details><details><summary>第 6 章 · 字符串、索引与综合练习</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>模式匹配与前缀函数</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>字典树与前缀索引</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>区间处理与扫描线</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与算法验证</span></a></li></ol></details><details><summary>第 7 章 · 数据结构设计与复杂度证据</summary><ol class="contents"><li><a href="../lessons/dsa-amortized-certificate.html"><span class="lesson-number">7.1</span><span>势能法、摊还复杂度与扩容策略</span></a></li><li><a href="../lessons/dsa-union-find-bounds.html"><span class="lesson-number">7.2</span><span>路径压缩、按秩合并与并查集复杂度</span></a></li><li><a href="../lessons/dsa-hash-analysis.html"><span class="lesson-number">7.3</span><span>装载因子、期望查找成本与哈希假设</span></a></li><li><a href="../lessons/dsa-order-statistics.html"><span class="lesson-number">7.4</span><span>子树大小、秩查询与选择查询</span></a></li><li><a href="../lessons/dsa-implementation-study.html"><span class="lesson-number">7.5</span><span>差分检验、最坏情形负载与性能基准</span></a></li><li><a href="../lessons/dsa-implementation-study-mastery.html"><span class="lesson-number">7.6</span><span>回滚并查集与离线动态连通性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">拓扑排序与有向无环图</a></li><li><a href="#method">入度消除与有向无环判据</a></li><li><a href="#mechanism">剩余子图中的环证据</a></li><li><a href="#example">例题 · 课程依赖与拓扑次序</a></li><li><a href="#exercise">练习 · 新增回边与有向环</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.2</span> 图算法</p>
+        <h1>拓扑排序与有向无环图</h1>
+        <p class="translation" lang="en">(Topological Sorting)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-5-1.html">《数据结构与算法》5.1 广度优先搜索 (breadth-first search, BFS) 与深度优先搜索 (depth-first search, DFS)</a></li></ul></section><p><strong>依赖次序</strong>　拓扑序是有向图顶点的线性排列，要求每条边的起点都在终点之前。可行序列可能有多个。存在拓扑序与图无有向环等价，因而拓扑排序也能用来验证一组任务的先修关系是否自洽。</p>
+<section class="topic" id="concept"><h2>拓扑排序与有向无环图</h2><div class="formal definition">
+<h3>定义 5.2.1</h3>
+<p>有向无环图存在使每条边由先到后的顶点排列，称拓扑序。反之，有向环中的结点不可能在严格先后关系中依次排开。</p>
+</div>
+<p>课程须在先修课之后出现，日程在满足约束的前提下通常有多种有效次序。</p>
+</section><section class="topic" id="method"><h2>入度消除与有向无环判据</h2><p>Kahn 算法计算入度，把零入度点放入队列；每取一点删去其所有出边，邻点入度降为零时加入。若输出数小于顶点数，剩余子图中有环。</p>
+<p>若图含环，沿环必须有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math></span> 在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math></span> 前、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math></span> 又在后续各顶点前，最终还要求末点在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math></span> 前，无法形成线性序。反向论证可从有限无环图必有入度为零的顶点开始。若每个顶点都有前驱，沿前驱不断回走，有限性保证重复某个顶点，从而形成有向环。移除任一零入度顶点及其出边仍保持无环，递归地就能生成完整序列。</p>
+<p><strong>算法证据</strong>　每次只输出当前剩余入度为零的顶点，并在删除其出边时更新计数。当再无候选而仍有余点时，可确定剩余图至少含一个环。但某个残留顶点也可能只是被环上的先修任务阻塞，自身并不在环上。若报告要求列出真正的循环依赖，需要再提供一条闭合路径或计算强连通分量。</p>
+</section><section class="topic" id="mechanism"><h2>剩余子图中的环证据</h2><p>零入度队列为空且仍有未输出点时，每个剩余点在剩余子图中至少有一个前驱。任选一点不断逆向跟随前驱，有限个点内必定重遇一点，从而得到有向环。被阻塞的点却未必全在环上：A→B→A，且 B→C 时，C 也无法输出，但 C 没有环内返回路径。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>课程依赖与拓扑次序</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>边 A→C、B→C、C→D。先取字母较早的零入度点。按 Kahn 算法逐步更新 C 的入度，列出所得拓扑序及另一条合法序列。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>初始 A、B 可选，先输出 A 后 C 的入度为 1，再输出 B，C 入度为 0。后续 C、D。交换 A、B 仍合法。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 新增回边与有向环</h2><section class="practice">
+<p>在例题的有向图中再加入 D→C。按原规则移去所有入度为零的点，算法在哪一步停止？还能给出包含全部顶点的拓扑序吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>处理完 A、B 后，C 仍有来自 D 的入边，D 有来自 C 的入边。队列为空且仅输出两点，可报告环。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 拓扑排序与有向无环图</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-1.html">5.1 广度优先搜索与深度优先搜索<span>数据结构与算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-poset-topological.html">《离散数学》4.2 哈斯图 (Hasse diagram)、线性扩张 (linear extension) 与有向无环图的拓扑序 (topological order)</a></li><li><a href="../lessons/data-structures-and-algorithms-6-4.html">《数据结构与算法》6.4 综合项目 (capstone project) 与算法验证 (algorithm validation)</a></li><li><a href="../lessons/database-serializability.html">《数据库系统》4.2 可串行化 (serializability)、冲突图 (conflict graph) 与隔离异常 (isolation anomaly)</a></li><li><a href="../lessons/advanced-algorithms-2-1.html">《高级算法》2.1 强连通分量 (strongly connected component, SCC) 与缩点 (graph condensation)</a></li><li><a href="../lessons/advanced-algorithms-6-3.html">《高级算法》6.3 并行算法 (parallel algorithm) 的工作量 (work) 与关键路径 (span)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>未被输出的每个顶点都一定在环上吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不一定。环后的下游点也可能因其前驱一直未删除而滞留；要定位具体环需再寻找回边或强连通分量。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

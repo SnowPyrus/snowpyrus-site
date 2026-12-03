@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.2 缓存一致性、MESI 协议与伪共享 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.2 缓存一致性、MESI 协议与伪共享</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-organization-5-2.html">5.2 缓存映射、替换与写策略<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-7-1.html">7.1 多核处理器、共享内存与缓存一致性<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/architecture-memory-ordering.html">《计算机组成原理》8.3 内存一致性模型 (memory consistency model)、顺序一致性 (sequential consistency) 与内存屏障 (memory fence)</a></li><li><a href="../lessons/architecture-multicore-study-mastery.html">《计算机组成原理》8.6 缓存行所有权 (cache-line ownership) 与共享写入</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-organization.html">计算机组成原理</a></h2>
+      <details><summary>第 1 章 · 位、机器数与性能</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-1.html"><span class="lesson-number">1.1</span><span>二进制表示、补码与溢出</span></a></li><li><a href="../lessons/computer-organization-1-2.html"><span class="lesson-number">1.2</span><span>定点数、浮点数与舍入</span></a></li><li><a href="../lessons/computer-systems-2-5.html"><span class="lesson-number">1.3</span><span>执行时间、吞吐量与加速比</span></a></li></ol></details><details><summary>第 2 章 · 逻辑与时序电路</summary><ol class="contents"><li><a href="../lessons/computer-organization-2-1.html"><span class="lesson-number">2.1</span><span>逻辑门、布尔运算与组合电路</span></a></li><li><a href="../lessons/computer-systems-2-2.html"><span class="lesson-number">2.2</span><span>时序电路、寄存器与时钟</span></a></li><li><a href="../lessons/computer-organization-2-3.html"><span class="lesson-number">2.3</span><span>有限状态机与时序约束</span></a></li></ol></details><details><summary>第 3 章 · 指令集与汇编</summary><ol class="contents"><li><a href="../lessons/computer-organization-3-1.html"><span class="lesson-number">3.1</span><span>指令集架构与机器状态</span></a></li><li><a href="../lessons/computer-organization-3-2.html"><span class="lesson-number">3.2</span><span>指令编码、寻址与访存</span></a></li><li><a href="../lessons/computer-systems-2-6.html"><span class="lesson-number">3.3</span><span>汇编、栈帧与调用约定</span></a></li></ol></details><details><summary>第 4 章 · 处理器如何执行指令</summary><ol class="contents"><li><a href="../lessons/computer-organization-4-1.html"><span class="lesson-number">4.1</span><span>数据通路与控制单元</span></a></li><li><a href="../lessons/computer-systems-2-3.html"><span class="lesson-number">4.2</span><span>处理器流水线与指令吞吐</span></a></li><li><a href="../lessons/computer-organization-4-3.html"><span class="lesson-number">4.3</span><span>流水线冒险、转发与分支预测</span></a></li></ol></details><details><summary>第 5 章 · 存储层次与地址转换</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-4.html"><span class="lesson-number">5.1</span><span>内存层次结构、局部性与缓存</span></a></li><li><a href="../lessons/computer-organization-5-2.html"><span class="lesson-number">5.2</span><span>缓存映射、替换与写策略</span></a></li><li><a href="../lessons/computer-organization-5-3.html"><span class="lesson-number">5.3</span><span>主存、存储带宽与内存控制器</span></a></li><li><a href="../lessons/computer-organization-5-4.html"><span class="lesson-number">5.4</span><span>内存管理单元与地址转换缓存</span></a></li></ol></details><details><summary>第 6 章 · 设备、输入输出与互连</summary><ol class="contents"><li><a href="../lessons/computer-organization-6-1.html"><span class="lesson-number">6.1</span><span>内存映射 I/O、轮询与中断</span></a></li><li><a href="../lessons/computer-organization-6-2.html"><span class="lesson-number">6.2</span><span>直接内存访问与总线</span></a></li><li><a href="../lessons/computer-organization-6-3.html"><span class="lesson-number">6.3</span><span>设备延迟、存储设备与互连</span></a></li></ol></details><details><summary>第 7 章 · 多核与并行处理器</summary><ol class="contents"><li><a href="../lessons/computer-organization-7-1.html"><span class="lesson-number">7.1</span><span>多核处理器、共享内存与缓存一致性</span></a></li><li><a href="../lessons/computer-organization-7-2.html"><span class="lesson-number">7.2</span><span>单指令多数据与图形处理器</span></a></li><li><a href="../lessons/computer-organization-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与性能证据</span></a></li></ol></details><details open><summary>第 8 章 · 现代处理器设计与性能验证</summary><ol class="contents"><li><a href="../lessons/architecture-out-of-order.html"><span class="lesson-number">8.1</span><span>乱序执行、寄存器重命名与重排序缓冲区</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">8.2</span><span>缓存一致性、MESI 协议与伪共享</span></a></li><li><a href="../lessons/architecture-memory-ordering.html"><span class="lesson-number">8.3</span><span>内存一致性模型、顺序一致性与内存屏障</span></a></li><li><a href="../lessons/architecture-performance-model.html"><span class="lesson-number">8.4</span><span>硬件性能计数、运算强度与 Roofline 模型</span></a></li><li><a href="../lessons/architecture-multicore-study.html"><span class="lesson-number">8.5</span><span>基准实验与归因</span></a></li><li><a href="../lessons/architecture-multicore-study-mastery.html"><span class="lesson-number">8.6</span><span>缓存行所有权与共享写入</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">缓存一致性、MESI 协议与伪共享</a></li><li><a href="#method">单写者多读者约束与 MESI 状态</a></li><li><a href="#mechanism">共享副本失效与伪共享流量</a></li><li><a href="#example">例题 · 共享缓存行的交替写入</a></li><li><a href="#exercise">练习 · 数据布局对一致性流量的影响</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>8.2</span> 现代处理器设计与性能验证</p>
+        <h1>缓存一致性、MESI 协议与伪共享</h1>
+        <p class="translation" lang="en">(MESI coherence and false sharing)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-organization-5-2.html">《计算机组成原理》5.2 缓存映射 (cache mapping)、替换 (replacement) 与写策略 (write policy)</a></li><li><a href="../lessons/computer-organization-7-1.html">《计算机组成原理》7.1 多核处理器 (multicore processor)、共享内存 (shared memory) 与缓存一致性 (cache coherence)</a></li></ul></section><p><strong>权限状态</strong>　MESI 用修改、独占、共享和无效四种稳定状态描述某个缓存对一条缓存行的读写权限。协议必须协调多个缓存对同一行的副本，使获得写权的一方不会与仍可读旧副本的一方同时造成不相容的观察。跟踪对象是缓存行，因此同一行内不同字也会参与同一套权限交接。</p>
+<section class="topic" id="concept"><h2>缓存一致性、MESI 协议与伪共享</h2><div class="formal definition">
+<h3>定义 8.2.1</h3>
+<p>MESI 为缓存行区分已修改、独占、共享、无效四类状态。写一个共享行通常需取得所有权并使其他副本失效。伪共享 (false sharing) 指独立数据因位于同一行而引发这种流量。</p>
+</div>
+<p>一行数据即使包含两个完全独立的计数器，仍可能因各自在不同核写入而频繁失效。</p>
+</section><section class="topic" id="method"><h2>单写者多读者约束与 MESI 状态</h2><p>先确定缓存行大小、变量位置和每次写者。分别计数实际数据依赖与行所有权变化。具体总线消息和状态优化以实现为准。</p>
+<p><strong>状态含义</strong>　M 表示独占持有且数据已修改，下层副本可能过时。E 表示独占且干净，拥有者可在本地把它转成 M。S 允许多个干净的共享副本同时存在。I 表示本缓存不能用该副本满足普通命中。处在 S 的核心要写，必须先按协议取得排他权限，使其他共享副本失效。具体实现还会有等待响应的瞬态，不能把发出请求的时刻直接当作写权已经取得。</p>
+<p><strong>伪共享的辨认</strong>　若两个线程各自写相邻但互不重叠的计数器，程序的变量层面没有读写同一个对象。只要两计数器映到同一行，交替写仍会反复引起权限迁移。将数据按实际行边界分开后，重新用同样的工作量和交错方式测量，若行间迁移明显下降，才更支持伪共享解释。只观察总运行时间无法区分容量、调度和权限通信。</p>
+</section><section class="topic" id="mechanism"><h2>共享副本失效与伪共享流量</h2><p>设 A 和 B 都只读取同一干净缓存行，它们可处于共享 S。A 要写时先获得独占的写权限、使 B 的副本无效 I，写后 A 留有已修改的 M。若只有一个干净副本，持有者可能处于 E，随后可在本地转 M。具体消息数取决于实现。</p>
+<p>把两个独立计数器放入这同一条行，A 更改左边一个也会使 B 持有的整条行无效。将两个计数器放入不同且正确对齐的行后，在其他条件相同的情形下再测一次，即可检验额外往返是否来自伪共享。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>共享缓存行的交替写入</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>64 字节缓存行，两个四字节计数器分别在偏移 0 和 8。两个核各自反复更新一个计数器。为什么可能很慢？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两个偏移同属一行。核 A 获得写权限后，核 B 要写另一个计数器仍需同一行所有权。反复交替造成行来回转移，虽无共享计数器。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 数据布局对一致性流量的影响</h2><section class="practice">
+<p>将第二个计数器移到下一条独立对齐缓存行，结果和值得观察的指标怎样？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>逻辑结果应相同；失效或所有权相关流量可能下降。布局也会增加内存占用，需在同一负载下实测。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.2 缓存一致性、MESI 协议与伪共享</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-organization-5-2.html">5.2 缓存映射、替换与写策略<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-7-1.html">7.1 多核处理器、共享内存与缓存一致性<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/architecture-memory-ordering.html">《计算机组成原理》8.3 内存一致性模型 (memory consistency model)、顺序一致性 (sequential consistency) 与内存屏障 (memory fence)</a></li><li><a href="../lessons/architecture-multicore-study-mastery.html">《计算机组成原理》8.6 缓存行所有权 (cache-line ownership) 与共享写入</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>读共享也一定产生同样的抖动吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>只读时多个核可持共享副本，常不需要反复取得独占写权限。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

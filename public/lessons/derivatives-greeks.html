@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.1 希腊字母、Delta 对冲与 Gamma 风险 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 希腊字母、Delta 对冲与 Gamma 风险</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-bsm.html">3.2 Black–Scholes–Merton 定价与隐含波动率<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-6.html">4.2 海森矩阵与多元泰勒展开<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/financial-risk-market-measures.html">2.1 在险价值与预期尾部损失<span>金融风险管理 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-vol-surface.html">《金融衍生品》4.2 波动率微笑 (volatility smile)、波动率曲面 (volatility surface) 与模型风险 (model risk)</a></li><li><a href="../lessons/derivatives-model-comparison.html">《金融衍生品》5.4 模型风险 (model risk)、离散对冲误差 (discrete hedging error) 与价差检验 (pricing comparison)</a></li><li><a href="../lessons/quantitative-research-2-6.html">《量化研究》8.7 选读 · 期权对冲回测 (option hedging backtest) 与对冲误差 (hedging error)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/financial-derivatives.html">金融衍生品</a></h2>
+      <details><summary>第 1 章 · 从合约读出到期支付</summary><ol class="contents"><li><a href="../lessons/derivatives-payoffs.html"><span class="lesson-number">1.1</span><span>标的资产、多头与空头及到期支付</span></a></li><li><a href="../lessons/derivatives-forward-pricing.html"><span class="lesson-number">1.2</span><span>远期、交割价与持有成本</span></a></li><li><a href="../lessons/derivatives-futures-margin.html"><span class="lesson-number">1.3</span><span>期货、每日盯市与保证金</span></a></li><li><a href="../lessons/derivatives-futures-hedging.html"><span class="lesson-number">1.4</span><span>现货敞口的期货套保、基差风险与最小方差套保比率</span></a></li></ol></details><details><summary>第 2 章 · 互换、期权与价格关系</summary><ol class="contents"><li><a href="../lessons/derivatives-swap-pricing.html"><span class="lesson-number">2.1</span><span>利率互换与固定端和浮动端</span></a></li><li><a href="../lessons/derivatives-option-parity.html"><span class="lesson-number">2.2</span><span>看涨期权、看跌期权与看跌–看涨平价</span></a></li><li><a href="../lessons/derivatives-binomial.html"><span class="lesson-number">2.3</span><span>二叉树定价、风险中性概率与提前行权</span></a></li></ol></details><details><summary>第 3 章 · 连续时间定价</summary><ol class="contents"><li><a href="../lessons/derivatives-continuous-hedge.html"><span class="lesson-number">3.1</span><span>几何布朗运动与动态复制</span></a></li><li><a href="../lessons/derivatives-bsm.html"><span class="lesson-number">3.2</span><span>Black–Scholes–Merton 定价与隐含波动率</span></a></li></ol></details><details open><summary>第 4 章 · 敏感度、对冲与模型边界</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>希腊字母、Delta 对冲与 Gamma 风险</span></a></li><li><a href="../lessons/derivatives-vol-surface.html"><span class="lesson-number">4.2</span><span>波动率微笑、波动率曲面与模型风险</span></a></li></ol></details><details><summary>第 5 章 · 定价模型、校准与误差检验</summary><ol class="contents"><li><a href="../lessons/derivatives-static-arbitrage-check.html"><span class="lesson-number">5.1</span><span>静态无套利、行权价凸性与价差边界</span></a></li><li><a href="../lessons/derivatives-numerical-pricing.html"><span class="lesson-number">5.2</span><span>定价偏微分方程、有限差分与终端支付</span></a></li><li><a href="../lessons/derivatives-calibration-validation.html"><span class="lesson-number">5.3</span><span>波动率拟合、校准目标与留出报价</span></a></li><li><a href="../lessons/derivatives-model-comparison.html"><span class="lesson-number">5.4</span><span>模型风险、离散对冲误差与价差检验</span></a></li><li><a href="../lessons/derivatives-model-comparison-mastery.html"><span class="lesson-number">5.5</span><span>可成交报价下的蝶式价差</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">Delta、Gamma 与 Vega 的计量单位</a></li><li><a href="#derivation">敏感度与头寸规模</a></li><li><a href="#example">卖出期权的 Delta 对冲</a></li><li><a href="#exercise">负 Gamma 与双向价格变化</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.1</span> 敏感度、对冲与模型边界</p>
+        <h1>希腊字母、Delta 对冲与 Gamma 风险</h1>
+        <p class="translation" lang="en">(Delta, Gamma and Discrete Hedging)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/derivatives-bsm.html">《金融衍生品》3.2 Black–Scholes–Merton 定价 (Black–Scholes–Merton pricing) 与隐含波动率 (implied volatility)</a></li><li><a href="../lessons/mathematics-4-6.html">《微积分》4.2 海森矩阵 (Hessian) 与多元泰勒展开 (multivariate Taylor expansion)</a></li></ul></section><p><strong>价格敏感度</strong>　希腊字母（Greeks）是给定定价模型下价格对输入的局部导数。Delta 描述标的一单位变动的一阶影响，Gamma 描述 Delta 怎样随标的改变，Vega 描述价格对波动率的反应。报价、合约乘数和多空符号决定了每项导数怎样转为头寸损益。</p>
+<section class="topic" id="method"><h2>Delta、Gamma 与 Vega 的计量单位</h2><p>对单份期权，Delta 为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02202;</mo><mi>V</mi><mo>&#x0002F;</mo><mo>&#x02202;</mo><mi>S</mi></mrow></math></span>，Gamma 为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mo>&#x02202;</mo><mn>2</mn></msup><mi>V</mi><mo>&#x0002F;</mo><mo>&#x02202;</mo><msup><mi>S</mi><mn>2</mn></msup></mrow></math></span>。小变动时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>V</mi><mo>&#x02248;</mo><mi>&#x00394;</mi><mspace width="0.167em" /><mi>&#x00394;</mi><mi>S</mi><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>&#x00393;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><mi>S</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x00398;</mi><mi>&#x00394;</mi><mi>t</mi><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">a</mi></mrow><mspace width="0.167em" /><mi>&#x00394;</mi><mi>&#x003C3;</mi></mrow></math></span>。写出净头寸的敏感度后用现货抵消 Delta；现货 Gamma 为零，不能消掉期权曲率。</p>
+<p><strong>Delta 中性后的余项</strong>　若持有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 份期权并以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>n</mi><mi>&#x00394;</mi></mrow></math></span> 单位标的对冲，忽略时间流逝、利息及波动率变化，对一次小价格变化的剩余损益近似为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>n</mi><mi>&#x00393;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><mi>S</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>。当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003C;</mo><mn>0</mn></mrow></math></span> 且期权 Gamma 为正，标的向上或向下跳动都可能导致负的局部对冲残差。若题目报告 Vega 是波动率移动 1.00 的导数，则一个波动率百分点要乘 0.01。错误的单位能把估算放大一百倍。</p>
+</section><section class="topic" id="derivation"><h2>敏感度与头寸规模</h2><p>Vega 是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02202;</mo><mi>V</mi><mo>&#x0002F;</mo><mo>&#x02202;</mo><mi>&#x003C3;</mi></mrow></math></span>，Theta 可定义为保持到期日不变时对日历时间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 的偏导数。若定价器输入的波动率为小数，Vega 为 12 表示波动率从 0.20 提到 0.21，每股约增值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>12</mn><mo stretchy="false">&#x00028;</mo><mn>0.01</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.12</mn></mrow></math></span>；若界面已报「每一个波动率百分点的 Vega」，就不能再乘 0.01。假定每股日历 Theta 为每天 −0.03 元，持有 100 股单位的期权多头，在标的价格不变、同时经过一天且隐波从 20% 到 21% 时，局部近似损益为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mo stretchy="false">&#x00028;</mo><mn>0.12</mn><mo>&#x02212;</mo><mn>0.03</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>9</mn></mrow></math></span> 元。这里固定了其余定价输入，并忽略交叉项。对于大冲击，应另用完整定价重估。</p>
+</section><section class="topic" id="example"><h2>卖出期权的 Delta 对冲</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>卖出代表 100 股标的的看涨，每股 Delta 0.6、Gamma 0.04。立即买入 60 股。若标的瞬间涨 2，其他输入固定，近似损益多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>期权空头一阶亏 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mo stretchy="false">&#x00028;</mo><mn>0.6</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>120</mn></mrow></math></span>，股票赚 120。净 Gamma 为 −4，二阶损益约 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.5</mn><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mn>2</mn><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>8</mn></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>负 Gamma 与双向价格变化</h2><section class="practice">
+<h3>练习</h3>
+<p>若标的价格瞬间下跌 2，其他输入固定，股票及期权的一阶损益是否抵消？组合的二阶损益与上涨 2 时有什么关系？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>一阶仍抵消，二阶仍约亏 8。保持 Delta 中性还需按新 Delta 调整现货。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 希腊字母、Delta 对冲与 Gamma 风险</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-bsm.html">3.2 Black–Scholes–Merton 定价与隐含波动率<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-6.html">4.2 海森矩阵与多元泰勒展开<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/financial-risk-market-measures.html">2.1 在险价值与预期尾部损失<span>金融风险管理 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-vol-surface.html">《金融衍生品》4.2 波动率微笑 (volatility smile)、波动率曲面 (volatility surface) 与模型风险 (model risk)</a></li><li><a href="../lessons/derivatives-model-comparison.html">《金融衍生品》5.4 模型风险 (model risk)、离散对冲误差 (discrete hedging error) 与价差检验 (pricing comparison)</a></li><li><a href="../lessons/quantitative-research-2-6.html">《量化研究》8.7 选读 · 期权对冲回测 (option hedging backtest) 与对冲误差 (hedging error)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>Delta 中性是否等于一定亏 Gamma 的钱？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>这里固定了时间与其他输入。持有期间还包含时间价值、融资和波动率变化，净收益须合计全部项。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

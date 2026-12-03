@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 利率互换与固定端和浮动端 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 利率互换与固定端和浮动端</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-forward-pricing.html">1.2 远期、交割价与持有成本<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/fixed-income-forward-rates.html">2.2 远期利率与期限溢价<span>固定收益与利率 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/fixed-income-forward-rates.html">《固定收益与利率》2.2 远期利率 (forward rate) 与期限溢价 (term premium)</a></li><li><a href="../lessons/fixed-income-multicurve.html">《固定收益与利率》5.1 多曲线估值 (multi-curve valuation)、折现曲线 (discount curve) 与远期曲线 (forward curve)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/financial-derivatives.html">金融衍生品</a></h2>
+      <details><summary>第 1 章 · 从合约读出到期支付</summary><ol class="contents"><li><a href="../lessons/derivatives-payoffs.html"><span class="lesson-number">1.1</span><span>标的资产、多头与空头及到期支付</span></a></li><li><a href="../lessons/derivatives-forward-pricing.html"><span class="lesson-number">1.2</span><span>远期、交割价与持有成本</span></a></li><li><a href="../lessons/derivatives-futures-margin.html"><span class="lesson-number">1.3</span><span>期货、每日盯市与保证金</span></a></li><li><a href="../lessons/derivatives-futures-hedging.html"><span class="lesson-number">1.4</span><span>现货敞口的期货套保、基差风险与最小方差套保比率</span></a></li></ol></details><details open><summary>第 2 章 · 互换、期权与价格关系</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>利率互换与固定端和浮动端</span></a></li><li><a href="../lessons/derivatives-option-parity.html"><span class="lesson-number">2.2</span><span>看涨期权、看跌期权与看跌–看涨平价</span></a></li><li><a href="../lessons/derivatives-binomial.html"><span class="lesson-number">2.3</span><span>二叉树定价、风险中性概率与提前行权</span></a></li></ol></details><details><summary>第 3 章 · 连续时间定价</summary><ol class="contents"><li><a href="../lessons/derivatives-continuous-hedge.html"><span class="lesson-number">3.1</span><span>几何布朗运动与动态复制</span></a></li><li><a href="../lessons/derivatives-bsm.html"><span class="lesson-number">3.2</span><span>Black–Scholes–Merton 定价与隐含波动率</span></a></li></ol></details><details><summary>第 4 章 · 敏感度、对冲与模型边界</summary><ol class="contents"><li><a href="../lessons/derivatives-greeks.html"><span class="lesson-number">4.1</span><span>希腊字母、Delta 对冲与 Gamma 风险</span></a></li><li><a href="../lessons/derivatives-vol-surface.html"><span class="lesson-number">4.2</span><span>波动率微笑、波动率曲面与模型风险</span></a></li></ol></details><details><summary>第 5 章 · 定价模型、校准与误差检验</summary><ol class="contents"><li><a href="../lessons/derivatives-static-arbitrage-check.html"><span class="lesson-number">5.1</span><span>静态无套利、行权价凸性与价差边界</span></a></li><li><a href="../lessons/derivatives-numerical-pricing.html"><span class="lesson-number">5.2</span><span>定价偏微分方程、有限差分与终端支付</span></a></li><li><a href="../lessons/derivatives-calibration-validation.html"><span class="lesson-number">5.3</span><span>波动率拟合、校准目标与留出报价</span></a></li><li><a href="../lessons/derivatives-model-comparison.html"><span class="lesson-number">5.4</span><span>模型风险、离散对冲误差与价差检验</span></a></li><li><a href="../lessons/derivatives-model-comparison-mastery.html"><span class="lesson-number">5.5</span><span>可成交报价下的蝶式价差</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">固定腿、浮动腿与平价互换利率</a></li><li><a href="#derivation">年金权重与平价利率</a></li><li><a href="#example">利率互换的现金流比较</a></li><li><a href="#exercise">已定盘浮息的估值</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 互换、期权与价格关系</p>
+        <h1>利率互换与固定端和浮动端</h1>
+        <p class="translation" lang="en">(Interest Rate Swap Valuation)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/derivatives-forward-pricing.html">《金融衍生品》1.2 远期 (forward)、交割价 (delivery price) 与持有成本 (cost of carry)</a></li><li><a href="../lessons/fixed-income-forward-rates.html">《固定收益与利率》2.2 远期利率 (forward rate) 与期限溢价 (term premium)</a></li></ul></section><p><strong>利率互换</strong>　利率互换（interest-rate swap）约定双方依同一名义本金交换不同规则计算的利息。一方支付固定利率，另一方支付浮动指数。名义本金通常只用于计算利息，普通同币种合约无须在到期日交换本金。</p>
+<section class="topic" id="method"><h2>固定腿、浮动腿与平价互换利率</h2><p>各期名义本金 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span>、计息因子 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B4;</mi><mi>i</mi></msub></mrow></math></span>、贴现因子 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub></mrow></math></span>、浮息远期或已定盘值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mi>i</mi></msub></mrow></math></span>。收浮付固现值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>D</mi><mi>i</mi></msub><msub><mi>&#x003B4;</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>F</mi><mi>i</mi></msub><mo>&#x02212;</mo><mi>K</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。平价 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 使现值为零。若两端频率不同，应分别按实际日期求浮动现值与固定年金。</p>
+<p><strong>旧合约市值</strong>　在两腿同日支付、固定腿年数因子 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B4;</mi><mi>j</mi></msub></mrow></math></span>、名义本金 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 的简化条件下，令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>D</mi><mi>j</mi></msub><msub><mi>&#x003B4;</mi><mi>j</mi></msub></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>K</mi><mo>&#x0002A;</mo></msup></mrow></math></span> 为使剩余两腿现值相等的固定利率。继续收取旧合约的固定利率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 比新合约多收 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>K</mi><mo>&#x02212;</mo><msup><mi>K</mi><mo>&#x0002A;</mo></msup><mo stretchy="false">&#x00029;</mo><msub><mi>&#x003B4;</mi><mi>j</mi></msub></mrow></math></span>，所以收固定、付浮动一侧的价值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>K</mi><mo>&#x02212;</mo><msup><mi>K</mi><mo>&#x0002A;</mo></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>。平价利率应按相同剩余日程计算；若本期浮息已经定盘，这笔应使用已知金额。误用当日新远期会把已经锁定的付款变成未定支付。</p>
+</section><section class="topic" id="derivation"><h2>年金权重与平价利率</h2><p>设第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 期远期浮息为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mi>j</mi></msub></mrow></math></span>，计息年数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B4;</mi><mi>j</mi></msub></mrow></math></span>，支付日贴现因子为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>j</mi></msub></mrow></math></span>，名义本金为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span>。收浮付固的净现金估值按期相加为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>D</mi><mi>j</mi></msub><msub><mi>&#x003B4;</mi><mi>j</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>F</mi><mi>j</mi></msub><mo>&#x02212;</mo><mi>K</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。把它设为零，得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>D</mi><mi>j</mi></msub><msub><mi>&#x003B4;</mi><mi>j</mi></msub><msub><mi>F</mi><mi>j</mi></msub><mo>&#x0002F;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>D</mi><mi>j</mi></msub><msub><mi>&#x003B4;</mi><mi>j</mi></msub></mrow></math></span>。较早收到的一元通常折现较少，较长的计息期累积较多利息，这两种差异都改变权重。若第一期已定盘，须把它换成已锁定的票面利率。</p>
+</section><section class="topic" id="example"><h2>利率互换的现金流比较</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>本金 100，两次半年付款，折现因子 0.98、0.96，浮息为 4%、6%。现有互换付固定 4.5%。将浮息视为相应期间的预测年率。分别估算两腿现值、付固定方的净值，以及使初始净值为零的固定率。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>浮动端现值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>50</mn><mo stretchy="false">&#x00028;</mo><mn>0.98</mn><mo>&#x000D7;</mo><mn>0.04</mn><mo>&#x0002B;</mo><mn>0.96</mn><mo>&#x000D7;</mo><mn>0.06</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>4.84</mn></mrow></math></span>；固定端 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>50</mn><mo stretchy="false">&#x00028;</mo><mn>1.94</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>0.045</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>4.365</mn></mrow></math></span>，互换价值 +0.475。平价固定率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4.84</mn><mo>&#x0002F;</mo><mn>97</mn><mo>&#x02248;</mo><mn>4.99</mn><mi>&#x00025;</mi></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>已定盘浮息的估值</h2><section class="practice">
+<h3>练习</h3>
+<p>若第一期浮息已定盘为 3%，第二期仍按 6% 预测，浮动腿现值变化多少？付固定利率一方的互换净值是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>浮动现值减少 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>50</mn><mo stretchy="false">&#x00028;</mo><mn>0.98</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>0.01</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.49</mn></mrow></math></span>，互换价值变成 −0.015。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 利率互换与固定端和浮动端</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-forward-pricing.html">1.2 远期、交割价与持有成本<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/fixed-income-forward-rates.html">2.2 远期利率与期限溢价<span>固定收益与利率 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/fixed-income-forward-rates.html">《固定收益与利率》2.2 远期利率 (forward rate) 与期限溢价 (term premium)</a></li><li><a href="../lessons/fixed-income-multicurve.html">《固定收益与利率》5.1 多曲线估值 (multi-curve valuation)、折现曲线 (discount curve) 与远期曲线 (forward curve)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能看到市场利率上升就重算全部浮息？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>已重置且支付尚未到期的浮息合同额已确定，只有尚未定盘的未来现金会改用新预测。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

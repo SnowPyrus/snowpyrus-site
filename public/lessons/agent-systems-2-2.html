@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 工具调用与参数模式 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 工具调用与参数模式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-2-1.html">2.1 智能体的观察、行动与反馈<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-2.html">1.2 数据结构与序列化<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/agent-systems-minimal-tool.html">《智能体与安全》2.3 最小工具调用 (minimal tool call) 与验收用例 (acceptance test case)</a></li><li><a href="../lessons/agent-systems-2-4.html">《智能体与安全》2.5 任务分解 (task decomposition) 与重新规划 (replanning)</a></li><li><a href="../lessons/agent-systems-2-5.html">《智能体与安全》2.6 工具调用失败 (tool failure)、重试 (retry) 与状态核对 (state reconciliation)</a></li><li><a href="../lessons/agent-systems-2-8.html">《智能体与安全》2.9 模型上下文协议 (Model Context Protocol, MCP) 与能力声明 (capability declaration)</a></li><li><a href="../lessons/agent-systems-4-1.html">《智能体与安全》4.1 外部内容的信任边界 (trust boundary) 与提示注入防护 (prompt injection defense)</a></li><li><a href="../lessons/agent-systems-4-3.html">《智能体与安全》4.3 最小权限 (least privilege) 与工具隔离 (tool isolation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/agent-systems-and-security.html">智能体与安全</a></h2>
+      <details><summary>第 1 章 · 读懂语言模型的输入与输出</summary><ol class="contents"><li><a href="../lessons/agent-systems-1-1.html"><span class="lesson-number">1.1</span><span>词元、分词与嵌入</span></a></li><li><a href="../lessons/agent-systems-1-2.html"><span class="lesson-number">1.2</span><span>位置编码与上下文窗口</span></a></li><li><a href="../lessons/agent-systems-1-3.html"><span class="lesson-number">1.3</span><span>注意力与多头注意力</span></a></li><li><a href="../lessons/agent-systems-1-4.html"><span class="lesson-number">1.4</span><span>仅解码器 Transformer与自回归生成</span></a></li><li><a href="../lessons/agent-systems-1-5.html"><span class="lesson-number">1.5</span><span>预训练、指令微调与偏好信号</span></a></li><li><a href="../lessons/agent-systems-1-6.html"><span class="lesson-number">1.6</span><span>上下文学习与参数更新</span></a></li></ol></details><details open><summary>第 2 章 · 智能体怎样行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-2-1.html"><span class="lesson-number">2.1</span><span>智能体的观察、行动与反馈</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>工具调用与参数模式</span></a></li><li><a href="../lessons/agent-systems-minimal-tool.html"><span class="lesson-number">2.3</span><span>最小工具调用与验收用例</span></a></li><li><a href="../lessons/agent-systems-2-3.html"><span class="lesson-number">2.4</span><span>任务状态与持久化</span></a></li><li><a href="../lessons/agent-systems-2-4.html"><span class="lesson-number">2.5</span><span>任务分解与重新规划</span></a></li><li><a href="../lessons/agent-systems-2-5.html"><span class="lesson-number">2.6</span><span>工具调用失败、重试与状态核对</span></a></li><li><a href="../lessons/agent-systems-2-7.html"><span class="lesson-number">2.7</span><span>工作流、自治程度与执行预算</span></a></li><li><a href="../lessons/agent-systems-2-6.html"><span class="lesson-number">2.8</span><span>多智能体协作与结果合并</span></a></li><li><a href="../lessons/agent-systems-2-8.html"><span class="lesson-number">2.9</span><span>模型上下文协议与能力声明</span></a></li></ol></details><details><summary>第 3 章 · 从检索到有证据的回答</summary><ol class="contents"><li><a href="../lessons/agent-systems-3-1.html"><span class="lesson-number">3.1</span><span>检索、实体消歧与来源定位</span></a></li><li><a href="../lessons/agent-systems-3-2.html"><span class="lesson-number">3.2</span><span>检索增强生成</span></a></li><li><a href="../lessons/agent-systems-3-3.html"><span class="lesson-number">3.3</span><span>分块与上下文范围</span></a></li><li><a href="../lessons/agent-systems-3-4.html"><span class="lesson-number">3.4</span><span>幻觉与证据核查</span></a></li><li><a href="../lessons/agent-systems-3-5.html"><span class="lesson-number">3.5</span><span>倒排索引、稠密检索与重排序</span></a></li><li><a href="../lessons/agent-systems-3-6.html"><span class="lesson-number">3.6</span><span>会话记忆与记忆保留</span></a></li><li><a href="../lessons/agent-systems-3-7.html"><span class="lesson-number">3.7</span><span>BM25 相关性、混合检索与排序指标</span></a></li></ol></details><details><summary>第 4 章 · 怎样约束权限和行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-4-1.html"><span class="lesson-number">4.1</span><span>外部内容的信任边界与提示注入防护</span></a></li><li><a href="../lessons/agent-systems-4-2.html"><span class="lesson-number">4.2</span><span>身份验证与授权</span></a></li><li><a href="../lessons/agent-systems-4-3.html"><span class="lesson-number">4.3</span><span>最小权限与工具隔离</span></a></li><li><a href="../lessons/agent-systems-4-4.html"><span class="lesson-number">4.4</span><span>人工确认与审计日志</span></a></li><li><a href="../lessons/agent-systems-4-5.html"><span class="lesson-number">4.5</span><span>秘密管理与数据访问控制</span></a></li></ol></details><details><summary>第 5 章 · 怎样验收与改进系统</summary><ol class="contents"><li><a href="../lessons/agent-systems-5-1.html"><span class="lesson-number">5.1</span><span>端到端验收与证据核对（是否检到证据、回答是否正确使用证据）</span></a></li><li><a href="../lessons/agent-systems-5-2.html"><span class="lesson-number">5.2</span><span>提示敏感性与结果稳定性</span></a></li><li><a href="../lessons/agent-systems-5-3.html"><span class="lesson-number">5.3</span><span>语言模型评审与评分一致性</span></a></li><li><a href="../lessons/agent-systems-5-4.html"><span class="lesson-number">5.4</span><span>执行记录与事件复盘</span></a></li><li><a href="../lessons/agent-systems-5-5.html"><span class="lesson-number">5.5</span><span>检索评估与端到端归因</span></a></li><li><a href="../lessons/agent-systems-5-6.html"><span class="lesson-number">5.6</span><span>评测基准、标注一致性与基准污染</span></a></li></ol></details><details><summary>第 6 章 · 从实验到受控发布</summary><ol class="contents"><li><a href="../lessons/agent-systems-6-1.html"><span class="lesson-number">6.1</span><span>隔离试验与回归评估</span></a></li><li><a href="../lessons/agent-systems-6-2.html"><span class="lesson-number">6.2</span><span>发布门槛与降级路径</span></a></li><li><a href="../lessons/agent-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与安全验收</span></a></li></ol></details><details><summary>第 7 章 · 可验证的执行边界与评估</summary><ol class="contents"><li><a href="../lessons/agent-contract-state-machine.html"><span class="lesson-number">7.1</span><span>动作契约、允许的状态转移与权限不变式</span></a></li><li><a href="../lessons/agent-state-replay.html"><span class="lesson-number">7.2</span><span>轨迹回放、重复调用与状态一致性</span></a></li><li><a href="../lessons/agent-repeated-evaluation.html"><span class="lesson-number">7.3</span><span>重复评估、全通过率与配对区间</span></a></li><li><a href="../lessons/agent-budgeted-evaluation.html"><span class="lesson-number">7.4</span><span>成本–可靠性权衡、预算上限与终止验证</span></a></li><li><a href="../lessons/agent-independent-review-mastery.html"><span class="lesson-number">7.5</span><span>按任务分组估计重复试验的单次成功率、连续全成功率与至少一次成功率</span></a></li><li><a href="../lessons/agent-independent-review.html"><span class="lesson-number">7.6</span><span>验收协议、回归集与发布证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">工具契约、结构模式与业务前置条件</a></li><li><a href="#understanding">值域、对象身份与调用时授权</a></li><li><a href="#example">例题 · 余位查询参数的分层校验</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 智能体怎样行动</p>
+        <h1>工具调用与参数模式</h1>
+        <p class="translation" lang="en">(Tool calls and argument schemas)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/agent-systems-2-1.html">《智能体与安全》2.1 智能体 (agent) 的观察 (observation)、行动 (action) 与反馈 (feedback)</a></li><li><a href="../lessons/computer-systems-1-2.html">《计算机基础与系统》1.2 数据结构 (data structure) 与序列化 (serialization)</a></li></ul></section><p><strong>工具调用（tool calling）</strong>把模型提出的一项操作交给能够访问外部状态的执行器。参数模式（parameter schema）规定输入的字段、类型和一部分值域。服务还需检验对象是否存在、动作当前是否可行，以及调用者是否有权执行。</p>
+<section class="topic" id="method"><h2>工具契约、结构模式与业务前置条件</h2><p>工具描述声明名称、用途、输入输出结构和错误语义。参数模式可以限制类型、必填项、取值范围和额外字段。通过模式后仍需根据当前库存、对象所有权与权限判断动作是否合法。在服务端核对这些约束，才能抵御过期状态和并发更改。结果也应按约定结构解释。</p>
+<p>把结构允许的请求记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span>、业务状态允许的请求记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi>t</mi></msub></mrow></math></span>、当前身份获准的请求记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>t</mi></msub></mrow></math></span>，真正可以执行的请求集合是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x02229;</mo><msub><mi>B</mi><mi>t</mi></msub><mo>&#x02229;</mo><msub><mi>A</mi><mi>t</mi></msub></mrow></math></span>。同一个格式正确的活动编号可能已经停用；即使活动存在，也可能只允许本部门查询。校验层次决定失败应反馈给谁、能否通过修改参数解决。</p>
+</section><section class="topic" id="understanding"><h2>值域、对象身份与调用时授权</h2><p>假设查询器接收馆号、日期与正整数数量。字符串「2025-02-30」形式上像日期，日历上却不存在；数量 3 虽合法，也不表示该馆当日仍有三个席位。先解析字段和范围，再检查业务对象、时区、权限与当前状态。若接口允许缺省日期，要写清它是馆方当地「今天」还是服务接收时的日期，否则同一请求在午夜前后可能被解释为两天。</p>
+<p>若在查询时还剩三个座位，随后预订已被另一个合法请求占用，先前的只读观察仍可能是真实的。需要保证容量的写操作必须在执行时重新检查并提交，不能把先前查询当作永久保留名额。对仅需查询的任务，返回数据的观察时刻即可说明结论时效。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>余位查询参数的分层校验</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>只读接口要求 event_id 为非空字符串，party_size 为 1 至 6 的整数。输入分别为 (E7,2)、(E7,0)、(E7,2.5)、(空串,1)。哪些进入业务查询？若 E7 已结束呢？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>仅第一组通过结构与范围。第二越下界，第三非整数，第四空 ID。第一组还要检查活动是否存在、是否可查询，以及所问时点；已结束时应返回定义好的结束状态，而不能把它伪装成「剩余 0」。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若使用者把 party_size 写成字符串「2」，接口该自动转换吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>由明确的契约决定。严格整数模式下应返回参数错误。若产品支持转换，要规定可接受的表示并记录规范化结果，保证所有客户端行为一致。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 工具调用与参数模式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-2-1.html">2.1 智能体的观察、行动与反馈<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-2.html">1.2 数据结构与序列化<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/agent-systems-minimal-tool.html">《智能体与安全》2.3 最小工具调用 (minimal tool call) 与验收用例 (acceptance test case)</a></li><li><a href="../lessons/agent-systems-2-4.html">《智能体与安全》2.5 任务分解 (task decomposition) 与重新规划 (replanning)</a></li><li><a href="../lessons/agent-systems-2-5.html">《智能体与安全》2.6 工具调用失败 (tool failure)、重试 (retry) 与状态核对 (state reconciliation)</a></li><li><a href="../lessons/agent-systems-2-8.html">《智能体与安全》2.9 模型上下文协议 (Model Context Protocol, MCP) 与能力声明 (capability declaration)</a></li><li><a href="../lessons/agent-systems-4-1.html">《智能体与安全》4.1 外部内容的信任边界 (trust boundary) 与提示注入防护 (prompt injection defense)</a></li><li><a href="../lessons/agent-systems-4-3.html">《智能体与安全》4.3 最小权限 (least privilege) 与工具隔离 (tool isolation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么在模型提示里写「不要传负数」不能替代接口校验？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>提示只能影响生成，其他调用者和旧版本也能提交参数。服务边界掌握状态和权限，必须独立拒绝无效请求。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

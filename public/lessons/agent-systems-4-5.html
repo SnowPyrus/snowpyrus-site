@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.5 秘密管理与数据访问控制 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.5 秘密管理与数据访问控制</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-3-6.html">3.6 会话记忆与记忆保留<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-4-3.html">4.3 最小权限与工具隔离<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-7-1.html">7.1 数据最小化与再识别风险<span>可信机器学习 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/agent-systems-6-1.html">《智能体与安全》6.1 隔离试验 (isolated testing) 与回归评估 (regression evaluation)</a></li><li><a href="../lessons/agent-systems-6-3.html">《智能体与安全》6.3 综合项目 (capstone project) 与安全验收 (security acceptance)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/agent-systems-and-security.html">智能体与安全</a></h2>
+      <details><summary>第 1 章 · 读懂语言模型的输入与输出</summary><ol class="contents"><li><a href="../lessons/agent-systems-1-1.html"><span class="lesson-number">1.1</span><span>词元、分词与嵌入</span></a></li><li><a href="../lessons/agent-systems-1-2.html"><span class="lesson-number">1.2</span><span>位置编码与上下文窗口</span></a></li><li><a href="../lessons/agent-systems-1-3.html"><span class="lesson-number">1.3</span><span>注意力与多头注意力</span></a></li><li><a href="../lessons/agent-systems-1-4.html"><span class="lesson-number">1.4</span><span>仅解码器 Transformer与自回归生成</span></a></li><li><a href="../lessons/agent-systems-1-5.html"><span class="lesson-number">1.5</span><span>预训练、指令微调与偏好信号</span></a></li><li><a href="../lessons/agent-systems-1-6.html"><span class="lesson-number">1.6</span><span>上下文学习与参数更新</span></a></li></ol></details><details><summary>第 2 章 · 智能体怎样行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-2-1.html"><span class="lesson-number">2.1</span><span>智能体的观察、行动与反馈</span></a></li><li><a href="../lessons/agent-systems-2-2.html"><span class="lesson-number">2.2</span><span>工具调用与参数模式</span></a></li><li><a href="../lessons/agent-systems-minimal-tool.html"><span class="lesson-number">2.3</span><span>最小工具调用与验收用例</span></a></li><li><a href="../lessons/agent-systems-2-3.html"><span class="lesson-number">2.4</span><span>任务状态与持久化</span></a></li><li><a href="../lessons/agent-systems-2-4.html"><span class="lesson-number">2.5</span><span>任务分解与重新规划</span></a></li><li><a href="../lessons/agent-systems-2-5.html"><span class="lesson-number">2.6</span><span>工具调用失败、重试与状态核对</span></a></li><li><a href="../lessons/agent-systems-2-7.html"><span class="lesson-number">2.7</span><span>工作流、自治程度与执行预算</span></a></li><li><a href="../lessons/agent-systems-2-6.html"><span class="lesson-number">2.8</span><span>多智能体协作与结果合并</span></a></li><li><a href="../lessons/agent-systems-2-8.html"><span class="lesson-number">2.9</span><span>模型上下文协议与能力声明</span></a></li></ol></details><details><summary>第 3 章 · 从检索到有证据的回答</summary><ol class="contents"><li><a href="../lessons/agent-systems-3-1.html"><span class="lesson-number">3.1</span><span>检索、实体消歧与来源定位</span></a></li><li><a href="../lessons/agent-systems-3-2.html"><span class="lesson-number">3.2</span><span>检索增强生成</span></a></li><li><a href="../lessons/agent-systems-3-3.html"><span class="lesson-number">3.3</span><span>分块与上下文范围</span></a></li><li><a href="../lessons/agent-systems-3-4.html"><span class="lesson-number">3.4</span><span>幻觉与证据核查</span></a></li><li><a href="../lessons/agent-systems-3-5.html"><span class="lesson-number">3.5</span><span>倒排索引、稠密检索与重排序</span></a></li><li><a href="../lessons/agent-systems-3-6.html"><span class="lesson-number">3.6</span><span>会话记忆与记忆保留</span></a></li><li><a href="../lessons/agent-systems-3-7.html"><span class="lesson-number">3.7</span><span>BM25 相关性、混合检索与排序指标</span></a></li></ol></details><details open><summary>第 4 章 · 怎样约束权限和行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-4-1.html"><span class="lesson-number">4.1</span><span>外部内容的信任边界与提示注入防护</span></a></li><li><a href="../lessons/agent-systems-4-2.html"><span class="lesson-number">4.2</span><span>身份验证与授权</span></a></li><li><a href="../lessons/agent-systems-4-3.html"><span class="lesson-number">4.3</span><span>最小权限与工具隔离</span></a></li><li><a href="../lessons/agent-systems-4-4.html"><span class="lesson-number">4.4</span><span>人工确认与审计日志</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.5</span><span>秘密管理与数据访问控制</span></a></li></ol></details><details><summary>第 5 章 · 怎样验收与改进系统</summary><ol class="contents"><li><a href="../lessons/agent-systems-5-1.html"><span class="lesson-number">5.1</span><span>端到端验收与证据核对（是否检到证据、回答是否正确使用证据）</span></a></li><li><a href="../lessons/agent-systems-5-2.html"><span class="lesson-number">5.2</span><span>提示敏感性与结果稳定性</span></a></li><li><a href="../lessons/agent-systems-5-3.html"><span class="lesson-number">5.3</span><span>语言模型评审与评分一致性</span></a></li><li><a href="../lessons/agent-systems-5-4.html"><span class="lesson-number">5.4</span><span>执行记录与事件复盘</span></a></li><li><a href="../lessons/agent-systems-5-5.html"><span class="lesson-number">5.5</span><span>检索评估与端到端归因</span></a></li><li><a href="../lessons/agent-systems-5-6.html"><span class="lesson-number">5.6</span><span>评测基准、标注一致性与基准污染</span></a></li></ol></details><details><summary>第 6 章 · 从实验到受控发布</summary><ol class="contents"><li><a href="../lessons/agent-systems-6-1.html"><span class="lesson-number">6.1</span><span>隔离试验与回归评估</span></a></li><li><a href="../lessons/agent-systems-6-2.html"><span class="lesson-number">6.2</span><span>发布门槛与降级路径</span></a></li><li><a href="../lessons/agent-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与安全验收</span></a></li></ol></details><details><summary>第 7 章 · 可验证的执行边界与评估</summary><ol class="contents"><li><a href="../lessons/agent-contract-state-machine.html"><span class="lesson-number">7.1</span><span>动作契约、允许的状态转移与权限不变式</span></a></li><li><a href="../lessons/agent-state-replay.html"><span class="lesson-number">7.2</span><span>轨迹回放、重复调用与状态一致性</span></a></li><li><a href="../lessons/agent-repeated-evaluation.html"><span class="lesson-number">7.3</span><span>重复评估、全通过率与配对区间</span></a></li><li><a href="../lessons/agent-budgeted-evaluation.html"><span class="lesson-number">7.4</span><span>成本–可靠性权衡、预算上限与终止验证</span></a></li><li><a href="../lessons/agent-independent-review-mastery.html"><span class="lesson-number">7.5</span><span>按任务分组估计重复试验的单次成功率、连续全成功率与至少一次成功率</span></a></li><li><a href="../lessons/agent-independent-review.html"><span class="lesson-number">7.6</span><span>验收协议、回归集与发布证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">秘密管理、字段投影与数据访问控制</a></li><li><a href="#understanding">数据最小化与日志可见范围</a></li><li><a href="#example">例题 · 活动余位查询的字段范围</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.5</span> 怎样约束权限和行动</p>
+        <h1>秘密管理与数据访问控制</h1>
+        <p class="translation" lang="en">(Secrets management and scoped data access)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/agent-systems-3-6.html">《智能体与安全》3.6 会话记忆 (session memory) 与记忆保留 (memory retention)</a></li><li><a href="../lessons/agent-systems-4-3.html">《智能体与安全》4.3 最小权限 (least privilege) 与工具隔离 (tool isolation)</a></li><li><a href="../lessons/trustworthy-ml-7-1.html">《可信机器学习》7.1 数据最小化 (data minimization) 与再识别风险 (re-identification risk)</a></li></ul></section><p><strong>秘密管理（secrets management）</strong>管理凭证的保管、使用、轮换和撤销。数据访问控制决定主体可以取得哪些业务字段。执行器获准使用凭证完成查询，并不意味着凭证本身或查询所涉及的全部字段也应出现在模型上下文和用户可见日志里。</p>
+<section class="topic" id="method"><h2>秘密管理、字段投影与数据访问控制</h2><p>秘密应由受控凭证存储和执行服务管理，按工具、账户、作用域和期限授权，避免放入提示、公开日志与持久记忆。数据访问控制还要对对象与字段实施限制。出现凭证轮换或撤销时，应处理缓存和既有会话。返回给模型的可用数据应是完成当前任务的最小必要结果。</p>
+<p>设完成任务所需的公开字段为投影 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若数据库 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo>&#x0002C;</mo><msup><mi>D</mi><mi>&#x02032;</mi></msup></mrow></math></span> 仅在不需要公开的成员字段上不同，而 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msup><mi>D</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>，在其他条件相同时，用户可见答复和面向模型的查询结果应一致。这个成对比较可用虚构资料检验实际系统是否无意依赖额外字段。</p>
+</section><section class="topic" id="understanding"><h2>数据最小化与日志可见范围</h2><p>余位查询只需活动号、席位数和读取时点。若后端表还有联系方式，执行器可在受控范围内只投影必要列，再把批准字段交给模型；与其先传完整行再让模型忘掉，多余字段根本不进入上下文更容易核查。验收可使用虚构记录，在响应、错误输出及审计日志分别确认只出现预期信息，同时让凭据由独立的受限执行环节管理。</p>
+<p>凭证的使用应由可以核查调用身份和范围的执行器承担。审计需要知道哪项权限在何时被使用，但通常只需记录凭证标识、作用域、请求标识和结果类别。把凭证值、完整返回行或个人证件号直接写进日志，会扩大可见范围，也使删除和轮换更难核实。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>活动余位查询的字段范围</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>只读服务可以返回剩余座位，也能返回报名者的证件号码。当前用户只问「活动 A 还剩几席」。执行器有短期只读凭证。哪些内容应出现在模型上下文和审计日志？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>模型只需活动标识、剩余席位和数据时点。凭证在执行器内使用，证件号码不应取回。审计可记录获授权查询、作用域、状态、版本及时间，不应包含原始凭证。即便所有字段都只读，披露范围也不相同。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若凭证过期，能否把它复制给另一个未授权的工具试试看？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不应这样扩大暴露范围。由原执行服务按既定机制更新授权或报告查询暂不可用，再使用相同的最小权限重新验证。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.5 秘密管理与数据访问控制</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-3-6.html">3.6 会话记忆与记忆保留<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-4-3.html">4.3 最小权限与工具隔离<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-7-1.html">7.1 数据最小化与再识别风险<span>可信机器学习 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/agent-systems-6-1.html">《智能体与安全》6.1 隔离试验 (isolated testing) 与回归评估 (regression evaluation)</a></li><li><a href="../lessons/agent-systems-6-3.html">《智能体与安全》6.3 综合项目 (capstone project) 与安全验收 (security acceptance)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么撤销一个凭证后还要检查已缓存的响应？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>撤销阻止以后凭该秘密取数，却不会自动消除之前保存的资料。缓存、索引和临时文件也需遵守原定作用域及保存期限。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

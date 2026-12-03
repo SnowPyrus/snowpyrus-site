@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 市价单、限价单与有效期 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 市价单、限价单与有效期</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-participants.html">1.1 经纪商、做市商与交易场所<span>金融市场微观结构 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/microstructure-order-book.html">《金融市场微观结构》2.1 限价订单簿 (limit order book)、价格–时间优先 (price–time priority) 与部分成交 (partial fill)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/market-microstructure.html">金融市场微观结构</a></h2>
+      <details open><summary>第 1 章 · 一笔交易怎样发生</summary><ol class="contents"><li><a href="../lessons/microstructure-participants.html"><span class="lesson-number">1.1</span><span>经纪商、做市商与交易场所</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>市价单、限价单与有效期</span></a></li></ol></details><details><summary>第 2 章 · 订单簿与市场设计</summary><ol class="contents"><li><a href="../lessons/microstructure-order-book.html"><span class="lesson-number">2.1</span><span>限价订单簿、价格–时间优先与部分成交</span></a></li><li><a href="../lessons/microstructure-venue-design.html"><span class="lesson-number">2.2</span><span>连续竞价、集合竞价与报价驱动市场</span></a></li></ol></details><details><summary>第 3 章 · 流动性与价格发现</summary><ol class="contents"><li><a href="../lessons/microstructure-liquidity.html"><span class="lesson-number">3.1</span><span>买卖价差、深度与价格冲击</span></a></li><li><a href="../lessons/microstructure-price-discovery.html"><span class="lesson-number">3.2</span><span>价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险</span></a></li></ol></details><details><summary>第 4 章 · 执行评估、清算与控制</summary><ol class="contents"><li><a href="../lessons/microstructure-execution-cost.html"><span class="lesson-number">4.1</span><span>有效价差、执行缺口与成交基准</span></a></li><li><a href="../lessons/microstructure-posttrade.html"><span class="lesson-number">4.2</span><span>清算、交收与交收风险</span></a></li><li><a href="../lessons/microstructure-venue-case.html"><span class="lesson-number">4.3</span><span>市场设计与交易质量</span></a></li></ol></details><details><summary>第 5 章 · 订单数据与执行研究</summary><ol class="contents"><li><a href="../lessons/microstructure-event-reconstruction.html"><span class="lesson-number">5.1</span><span>订单事件、时间对齐与盘口重建</span></a></li><li><a href="../lessons/microstructure-impact-identification.html"><span class="lesson-number">5.2</span><span>暂时冲击、持久冲击与选择偏差</span></a></li><li><a href="../lessons/microstructure-cost-risk.html"><span class="lesson-number">5.3</span><span>执行成本模型、不确定性与基准敏感性</span></a></li><li><a href="../lessons/microstructure-professional-study.html"><span class="lesson-number">5.4</span><span>成交研究底稿与测量偏差复核</span></a></li><li><a href="../lessons/microstructure-professional-study-mastery.html"><span class="lesson-number">5.5</span><span>成交价差的时间分解</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">限价、成交数量与委托有效期</a></li><li><a href="#example">相同限价下的执行差异</a></li><li><a href="#exercise">全部立即成交的数量约束</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 一笔交易怎样发生</p>
+        <h1>市价单、限价单与有效期</h1>
+        <p class="translation" lang="en">(Market, Limit and Time-in-Force Orders)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/microstructure-participants.html">《金融市场微观结构》1.1 经纪商 (broker)、做市商 (market maker) 与交易场所 (trading venue)</a></li></ul></section><p><strong>订单条件</strong>　市价单（market order）强调及时寻找可成交数量，限价单（limit order）规定买方愿付的最高价或卖方愿收的最低价。价格限制、允许的部分成交、未成交部分能等待多久，是同一订单上三个可以独立设定的条件。</p>
+<section class="topic" id="method"><h2>限价、成交数量与委托有效期</h2><p>市价单优先立即成交，价格取决于当时可用深度。买入限价单只按不高于限价的价格成交，剩余量依有效期处理。IOC 立即成交可得部分、撤余量；FOK 需当即全部成交，否则全部取消。规则细节依场所约定。</p>
+<p><strong>成交约束</strong>　设买单最多支付 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span>，数量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math></span>，可用卖盘中价格不超过 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span> 的总量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。在快照与执行之间订单簿不变的简化条件下，立即或取消（IOC）至多成交 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>Q</mi><mo>&#x0002C;</mo><mi>D</mi><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span>。全部成交或取消（FOK）只有在足量及其他执行条件满足时才成交。一个限价很高的订单仍可能因深度不足而部分成交；一个挂得很久的低限价单则可能从未与可成交卖盘相遇。</p>
+<p><strong>排队位置与撤单</strong>　限价买单通常还要与同价委托竞争时间优先权。设在采用价格、时间优先的订单簿上，自己的买单前面已有 200 股，同价位随后受到 150 股可成交卖单，且无人撤单。虽然该价位确实出现 150 股成交，自己的成交量仍为零。若先有排在前面的 100 股撤单，则同一批卖盘可轮到自己的前 50 股。只观察某一价格后来有成交，无法从成交打印反推出当时自己的限价买单已全数成交。</p>
+</section><section class="topic" id="example"><h2>相同限价下的执行差异</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>卖盘 10.00 有 30 股、10.05 有 50 股、10.10 有 100 股。送入买 100 股、限价 10.05 的 IOC。写出每档成交股数、成交均价和未执行数量，说明剩余委托的状态。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>前两档共得 80 股，花 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>30</mn><mo stretchy="false">&#x00028;</mo><mn>10</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>50</mn><mo stretchy="false">&#x00028;</mo><mn>10.05</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>802.50</mn></mrow></math></span>，均价 10.03125，剩余 20 股撤销。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>全部立即成交的数量约束</h2><section class="practice">
+<h3>练习</h3>
+<p>若把 IOC 改为必须立即全数成交的 FOK，仍按照 10.05 的限价买 100 股，结果会成交多少？如允许余单挂在簿上，结果又有什么不同？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>当即可用且不超限价的只有 80 股，全单取消。若改为可挂剩余的日内单，20 股可按 10.05 留在订单簿。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 市价单、限价单与有效期</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-participants.html">1.1 经纪商、做市商与交易场所<span>金融市场微观结构 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/microstructure-order-book.html">《金融市场微观结构》2.1 限价订单簿 (limit order book)、价格–时间优先 (price–time priority) 与部分成交 (partial fill)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么买入限价保护单价却不保证实现计划敞口？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>未成交数量仍未获得资产，后续价格上涨可能产生机会成本。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

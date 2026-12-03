@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.4 静态站点、动态服务与发布测试 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.4 静态站点、动态服务与发布测试</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-5-6.html">2.6 持续集成与构建<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-8-3.html">3.3 应用接口与会话<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-10-5.html">《计算机基础与系统》4.5 综合项目 (capstone project) 与服务验收 (service acceptance)</a></li><li><a href="../lessons/systems-compatible-release.html">《计算机基础与系统》5.3 渐进发布 (progressive delivery)、版本共存 (version coexistence) 与回滚 (rollback)</a></li><li><a href="../lessons/graphics-and-visualization-6-1.html">《计算机图形学与可视化》6.1 图形性能 (graphics performance) 与可访问性 (accessibility)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+      <details><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details open><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">静态站点、动态服务与发布测试</a></li><li><a href="#method">基准地址、相对引用与发布单元</a></li><li><a href="#mechanism">子目录部署中的资源定位</a></li><li><a href="#example">例题 · 部署路径与相对资源引用</a></li><li><a href="#exercise">练习 · 子目录部署中的链接解析</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.4</span> Web 开发</p>
+        <h1>静态站点、动态服务与发布测试</h1>
+        <p class="translation" lang="en">(Static sites, dynamic services and release tests)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-5-6.html">《计算机基础与系统》2.6 持续集成 (continuous integration, CI) 与构建 (build)</a></li><li><a href="../lessons/computer-systems-8-3.html">《计算机基础与系统》3.3 应用接口 (application programming interface, API) 与会话 (session)</a></li></ul></section><p><strong>页面生成与交付</strong>　静态站点在发布前生成可直接返回的文档和资源。动态服务在收到请求后结合参数、用户身份或当前数据计算响应。两种形式都可能依赖脚本、样式和其他页面。因此，发布的对象应包括响应所引用的资源以及浏览器用来解释其地址的上下文。</p>
+<section class="topic" id="concept"><h2>静态站点、动态服务与发布测试</h2><div class="formal definition">
+<h3>定义 3.4.1</h3>
+<p>静态站点 (static site) 直接提供预先生成的文件；动态服务 (dynamic service) 在请求时依输入或状态产生响应。两者都需要核对实际发布路径、权限和缓存。</p>
+</div>
+<p>文件顺利上传不代表用户点击第二层目录中的链接也能成功。发布测试应从用户进入页面的路径起步。</p>
+</section><section class="topic" id="method"><h2>基准地址、相对引用与发布单元</h2><p>选代表入口按真实层次访问，检查页面、图片、导航与表单。静态站验证生成文件和相对路径，动态服务还需验证预期输入、失败输入和依赖不可用时的行为。</p>
+<p><strong>引用解析</strong>　浏览器解析相对引用时，先确定文档的基准地址，再合并参考路径并消去点段。若基准为 <code>/course/unit/</code>，追加 <code>a.html</code> 进入该目录。若基准为 <code>/course/unit</code> 且没有额外的基准声明或重定向，最后一段按路径合并规则被替换，结果为 <code>/course/a.html</code>。目录样式的地址末尾是否有斜杠，会切实改变解析结果。<a href="https://www.rfc-editor.org/rfc/rfc3986#section-5.2">RFC 3986 的相对引用解析</a></p>
+<p><strong>产物一致性</strong>　一份新版 HTML 若引用新版样式，却在样式上传前被读到，会出现短暂的资源缺失。可以先提供带有内容版本标识的资源，再切换引用它们的页面，并保留旧页面仍可能引用的资源。验收时既从首页点击进入深层页面，也把深层地址直接作为新请求打开。前者覆盖导航，后者才能说明服务器会如何处理用户收藏的入口。</p>
+</section><section class="topic" id="mechanism"><h2>子目录部署中的资源定位</h2><p>把站点想成部署在 <code>/course/</code> 下。当前文档为 <code>/course/books/A.html</code> 时，浏览器先取最后一级斜杠前的路径 <code>/course/books/</code>，再拼资源相对路径。若资源写成 <code>../assets/cover.png</code>，消去 <code>books/..</code> 才得到 <code>/course/assets/cover.png</code>。</p>
+<p>直接写 <code>/assets/cover.png</code> 会从域名根目录开始，站点改挂到子路径后可能失败。可分别从首页导航进入 A 页以及直接打开 A 页测试；开发服务器自动返回首页还可能掩盖资源缺失，所以应核对实际返回内容与类型。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>部署路径与相对资源引用</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>首页在根目录，A 页位于 books/a.html，图片实际在 assets/cover.png。A 页引用 assets/cover.png 会请求哪个路径？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>浏览器相对当前文件目录解析，因此请求 books/assets/cover.png。若采用本例目录结构，应在 A 页使用 ../assets/cover.png，并从真实部署的 A 页检查资源状态。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 子目录部署中的链接解析</h2><section class="practice">
+<p>把站点移到 /course/，原有指向 /assets/cover.png 的链接会正确指向 /course/assets/ 吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不会。起始斜杠指向站点根，需按实际部署前缀生成或用正确的相对路径。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.4 静态站点、动态服务与发布测试</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-5-6.html">2.6 持续集成与构建<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-8-3.html">3.3 应用接口与会话<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-10-5.html">《计算机基础与系统》4.5 综合项目 (capstone project) 与服务验收 (service acceptance)</a></li><li><a href="../lessons/systems-compatible-release.html">《计算机基础与系统》5.3 渐进发布 (progressive delivery)、版本共存 (version coexistence) 与回滚 (rollback)</a></li><li><a href="../lessons/graphics-and-visualization-6-1.html">《计算机图形学与可视化》6.1 图形性能 (graphics performance) 与可访问性 (accessibility)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么构建程序退出成功仍要点击发布后的页面？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>构建成功只表明生成步骤完成；部署可能缺文件或改变路径前缀，浏览器最终解析的地址仍需验证。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 存储引擎与故障恢复 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 存储引擎与故障恢复</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-buffer-pool.html">2.2 缓冲池、脏页与页替换<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-3.html">4.1 事务与隔离级别<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-5-4.html">5.4 日志、持久性与崩溃恢复<span>操作系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-5-4.html">《操作系统》5.4 日志 (journaling)、持久性 (durability) 与崩溃恢复 (crash recovery)</a></li><li><a href="../lessons/computer-systems-6-5.html">《数据库系统》4.4 多版本并发控制 (multiversion concurrency control, MVCC) 与读写冲突 (read/write conflict)</a></li><li><a href="../lessons/database-write-ahead-logging.html">《数据库系统》5.2 预写日志 (write-ahead logging, WAL)、重做 (redo) 与撤销 (undo)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
+      <details><summary>第 1 章 · 从业务记录到关系查询</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-1.html"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="../lessons/database-relational-algebra.html"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="../lessons/computer-systems-6-7.html"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="../lessons/database-pages.html"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="../lessons/database-buffer-pool.html"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details><summary>第 3 章 · 查询怎样执行并选计划</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="../lessons/database-operators.html"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-3.html"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="../lessons/database-serializability.html"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="../lessons/database-locking.html"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="../lessons/computer-systems-6-5.html"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details open><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="../lessons/database-write-ahead-logging.html"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="../lessons/database-capstone.html"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="../lessons/database-snapshot-isolation.html"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="../lessons/database-aries.html"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="../lessons/database-engine-evidence.html"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="../lessons/database-engine-evidence-mastery.html"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">存储引擎与故障恢复</a></li><li><a href="#method">缓冲写回策略与恢复义务</a></li><li><a href="#mechanism">STEAL、NO-FORCE 与撤销重做</a></li><li><a href="#example">例题 · 日志与数据页的落盘次序</a></li><li><a href="#exercise">练习 · 强制刷页策略的恢复代价</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 持久化与故障恢复</p>
+        <h1>存储引擎与故障恢复</h1>
+        <p class="translation" lang="en">(Storage Engines and Recovery)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/database-buffer-pool.html">《数据库系统》2.2 缓冲池 (buffer pool)、脏页 (dirty page) 与页替换 (page replacement)</a></li><li><a href="../lessons/computer-systems-6-3.html">《数据库系统》4.1 事务 (transaction) 与隔离级别 (isolation level)</a></li></ul></section><p><strong>存储与恢复</strong>　存储引擎负责把逻辑读写映成页、索引和持久日志的操作。事务结束与数据页写回并不要求同时发生。引擎若允许缓冲池灵活刷页，就需要在崩溃后仍能区分已提交但尚未落页的效果，以及已落页却属于未提交事务的效果。</p>
+<section class="topic" id="concept"><h2>存储引擎与故障恢复</h2><div class="formal definition">
+<h3>定义 5.1.1</h3>
+<p>存储引擎协调页、索引、缓冲、并发与日志。恢复目标包括保留按约定持久提交的效果并排除未提交效果，要依据数据页可以何时写盘以及日志何时持久来设计。</p>
+</div>
+<p>一项提交已向客户确认，新的数据页却还在内存。断电后系统依靠什么恢复已承诺的结果？</p>
+</section><section class="topic" id="method"><h2>缓冲写回策略与恢复义务</h2><p>若允许提交前写出未提交页（steal），通常需撤销能力；若提交时不强制刷出所有数据页（no-force），通常需重做能力。检查点缩短恢复搜索范围但不能单独替代日志。</p>
+<p>在教学用原地更新模型中，STEAL 允许未提交数据页被写回，故恢复时可能需要撤销失败事务已落盘的修改。NO-FORCE 允许事务提交时不强制写回全部修改页，故恢复时可能需要重做已提交变化。前者由「提交前发生了什么」推得，后者由「提交后仍缺什么」推得。两种情形可以同时出现在同一崩溃映像中。</p>
+<p>例如 A 修改页 P 后未提交，P 却已刷盘；B 修改页 Q 后提交，但 Q 仍只有内存副本。仅把日志中所有修改盲目再执行一次，会保留 A 的效果；只撤销最后一个未完成事务，则会遗漏 B。恢复程序需要可靠的事务状态、写入顺序和能辨认已安装效果的记录。采用影子页等其他策略时，应按其机制重新分析。</p>
+</section><section class="topic" id="mechanism"><h2>STEAL、NO-FORCE 与撤销重做</h2><p>若未提交事务可把脏页写进数据文件，断电后磁盘可能比合法状态“走得太远”，要有撤销或其他等价机制。若已提交事务无需立即刷所有脏页，磁盘又可能“落后”，需要重做或别的恢复依据。看似相反的两种状态可在不同页面同时存在，不能用“以磁盘为准”统一处理。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>日志与数据页的落盘次序</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>A 已提交改页 P 但 P 仍是磁盘旧值；B 未提交改页 Q 却已刷盘。恢复时应对 A 和 B 分别做什么？为什么不能仅按磁盘现有值作为最终状态？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>恢复要从日志重做 A 对 P 的有效更新，撤销 B 对 Q 的未提交更新。判断依据是提交记录与页状态，而非“页面存在磁盘就有效”。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 强制刷页策略的恢复代价</h2><section class="practice">
+<p>若规定提交前相关新页全部持久，为什么仍要处理未提交写出？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>force 移除一类已提交缺页的重做需求；只要仍允许 steal，未提交效果仍可能在盘上，需要撤销或等价机制。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 存储引擎与故障恢复</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-buffer-pool.html">2.2 缓冲池、脏页与页替换<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-3.html">4.1 事务与隔离级别<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-5-4.html">5.4 日志、持久性与崩溃恢复<span>操作系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-5-4.html">《操作系统》5.4 日志 (journaling)、持久性 (durability) 与崩溃恢复 (crash recovery)</a></li><li><a href="../lessons/computer-systems-6-5.html">《数据库系统》4.4 多版本并发控制 (multiversion concurrency control, MVCC) 与读写冲突 (read/write conflict)</a></li><li><a href="../lessons/database-write-ahead-logging.html">《数据库系统》5.2 预写日志 (write-ahead logging, WAL)、重做 (redo) 与撤销 (undo)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>备份和崩溃恢复是否回答同一个问题？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>崩溃恢复常假设可靠持久介质保留必要日志。介质毁损或历史数据误删可能需独立备份与归档日志。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

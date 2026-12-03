@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.3 ARIES 恢复算法、日志序列号与补偿日志记录 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.3 ARIES 恢复算法、日志序列号与补偿日志记录</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-write-ahead-logging.html">5.2 预写日志、重做与撤销<span>数据库系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-engine-evidence.html">《数据库系统》7.5 数据库验证报告 (database validation report) 与故障复核 (failure review)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
+      <details><summary>第 1 章 · 从业务记录到关系查询</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-1.html"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="../lessons/database-relational-algebra.html"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="../lessons/computer-systems-6-7.html"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="../lessons/database-pages.html"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="../lessons/database-buffer-pool.html"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details><summary>第 3 章 · 查询怎样执行并选计划</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="../lessons/database-operators.html"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-3.html"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="../lessons/database-serializability.html"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="../lessons/database-locking.html"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="../lessons/computer-systems-6-5.html"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-4.html"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="../lessons/database-write-ahead-logging.html"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="../lessons/database-capstone.html"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details open><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="../lessons/database-snapshot-isolation.html"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="../lessons/database-engine-evidence.html"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="../lessons/database-engine-evidence-mastery.html"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">ARIES 恢复算法、日志序列号与补偿日志记录</a></li><li><a href="#method">分析、重复历史与撤销链</a></li><li><a href="#mechanism">页日志序列号与补偿日志的重做</a></li><li><a href="#example">例题 · 恢复期间再次崩溃</a></li><li><a href="#exercise">练习 · 页 LSN 的重做判定</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.3</span> 查询、事务与恢复的验证</p>
+        <h1>ARIES 恢复算法、日志序列号与补偿日志记录</h1>
+        <p class="translation" lang="en">(ARIES Recovery and Compensation Records)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/database-write-ahead-logging.html">《数据库系统》5.2 预写日志 (write-ahead logging, WAL)、重做 (redo) 与撤销 (undo)</a></li></ul></section><p><strong>恢复结构</strong>　ARIES 是以预写日志为基础的事务恢复方法。它用日志序列号（log sequence number，LSN）标识日志位置，使用页上的日志序列号表示该页已经安装到哪一步，并用补偿日志记录（compensation log record，CLR）描述已经执行的撤销。这样可以在恢复途中再次崩溃后继续工作。<a href="https://doi.org/10.1145/128765.128770">Mohan 等人的 ARIES 原论文</a></p>
+<section class="topic" id="concept"><h2>ARIES 恢复算法、日志序列号与补偿日志记录</h2><div class="formal definition">
+<h3>定义 7.3.1</h3>
+<p>ARIES 以日志序号定位更新，用页上的 pageLSN 判断已反映到页的操作；分析重建事务表、脏页表，重做重复历史，撤销未完成事务。补偿日志记录 CLR 描述已完成的撤销，并给出继续撤销的位置。<a href="https://research.ibm.com/publications/aries-a-transaction-recovery-method-supporting-fine-granularity-locking-and-partial-rollbacks-using-write-ahead-logging">ARIES 原论文</a></p>
+</div>
+<p>恢复执行到撤销一半又断电，需要知道哪些动作已撤销，以及从哪项继续，不能把恢复当成永远不会中断的过程。</p>
+</section><section class="topic" id="method"><h2>分析、重复历史与撤销链</h2><p>缓冲区中的一个数据页经过修改、版本可能尚未写回磁盘时，称为脏页。脏页表为每页记录一个 recLSN，指向自该页最近一次成为脏页以来可能尚未写回的最早更新。它给出重做扫描的保守起点。具体到磁盘上的一页，其 pageLSN 表示该页已经反映到哪个日志位置。撤销则沿事务自己的日志链反向进行，每完成一个撤销动作就记入 CLR；其中的 undoNextLSN 指明下次仍应考察哪个位置。</p>
+<p>分析阶段由检查点及之后日志重建事务状态和可能尚未刷盘的脏页信息。重做从相关的较早位置起扫描，通过页号、日志位置和页上 LSN 判断某些更新是否必须重新安装。这里会重复必要的历史，包括后来仍待撤销的事务效果。最后沿未完成事务的日志链逆向撤销，避免只看「是否提交」便丢掉恢复所需的中间页状态。</p>
+<p>撤销一个更新本身也写入 CLR，并记录后续撤销应从何处继续。若再次崩溃，CLR 的效果可以重做，系统不会把它作为需要再次反向撤销的普通更新。页 LSN 与事务的撤销进度因而解决两个不同的重复问题。实际是否可跳过某记录要满足相应的页和扫描起点条件，不能拿其他页的较大 LSN 代替。</p>
+</section><section class="topic" id="mechanism"><h2>页日志序列号与补偿日志的重做</h2><p>若记录 20 将页 P 改为新值，磁盘 pageLSN 已为 20 或更新，则这一更新已反映在该页，不应盲目再改。若后来生成 CLR 30 补偿了 20，CLR 自身描述可重做的补偿动作；恢复期间再次断电时，重做可补齐 CLR 的效果，再沿 undoNextLSN 跳向尚未撤销的旧操作。事务日志链决定撤哪里，页上的标记决定某次重做是否还需要。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>恢复期间再次崩溃</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>未提交事务的两次更新依次记在 LSN 10、20。首次恢复撤销了 20，记录补偿动作的 CLR 30 已写入持久日志，其中 undoNextLSN=10，随后再次断电。补偿后的数据页是否已写回未知。下一轮恢复如何对待 CLR 30，又应从哪个日志号继续撤销？解释为何不会再次撤销 20。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>新一轮分析定位未完成事务；重做可在需要时重演 20 及其补偿 30。撤销遇 CLR 30 跳到 10，继续撤销 10，不把已补偿的 20 再当作未撤销工作。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 页 LSN 的重做判定</h2><section class="practice">
+<p>重做考察 LSN 20 时，该页 pageLSN=30 且页完整，须再应用 20 吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>对同页有效顺序来说，20 已被页历史覆盖，可跳过。页完整与可靠 LSN 是这种判断的前提。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.3 ARIES 恢复算法、日志序列号与补偿日志记录</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-write-ahead-logging.html">5.2 预写日志、重做与撤销<span>数据库系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-engine-evidence.html">《数据库系统》7.5 数据库验证报告 (database validation report) 与故障复核 (failure review)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么重做时可能先重演败者事务？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>重复历史先恢复崩溃瞬间的物理状态，包括已发生的未提交更新及 CLR；随后撤销阶段才按事务链清除败者效果。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

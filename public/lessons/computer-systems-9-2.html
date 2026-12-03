@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 消息传递、超时与幂等性 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 消息传递、超时与幂等性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-rpc.html">1.3 远程过程调用与失败语义<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-3.html">4.1 事务与隔离级别<span>数据库系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-8-5.html">《计算机基础与系统》3.5 异步请求处理 (asynchronous request handling)、取消 (cancellation) 与背压 (backpressure)</a></li><li><a href="../lessons/computer-systems-10-5.html">《计算机基础与系统》4.5 综合项目 (capstone project) 与服务验收 (service acceptance)</a></li><li><a href="../lessons/distributed-deduplication.html">《分布式系统》2.3 请求标识 (request identifier)、去重记录 (deduplication record) 与重试语义 (retry semantics)</a></li><li><a href="../lessons/computer-systems-9-3.html">《分布式系统》3.1 复制 (replication)、仲裁 (quorum) 与共识 (consensus)</a></li><li><a href="../lessons/distributed-sharding.html">《分布式系统》5.1 分片 (sharding)、路由与再分配 (routing and rebalancing)</a></li><li><a href="../lessons/computer-systems-9-5.html">《分布式系统》6.1 分布式作业 (distributed job) 与背压 (backpressure)</a></li><li><a href="../lessons/advanced-algorithms-6-4.html">《高级算法》6.4 分布式算法 (distributed algorithm) 与通信代价 (communication cost)</a></li><li><a href="../lessons/agent-systems-2-5.html">《智能体与安全》2.6 工具调用失败 (tool failure)、重试 (retry) 与状态核对 (state reconciliation)</a></li><li><a href="../lessons/ai-infrastructure-7-3.html">《AI 工程基础设施》7.3 索引重建 (index rebuild)、并行写入 (dual write) 与一致切换 (atomic cutover)</a></li><li><a href="../lessons/physical-ai-5-4.html">《物理人工智能》5.5 多机器人协作 (multi-robot coordination) 与资源竞争 (resource contention)</a></li><li><a href="../lessons/physical-ai-7-3.html">《物理人工智能》7.3 重复命令 (duplicate command) 与物理副作用 (physical side effect)</a></li><li><a href="../lessons/quantitative-research-9-6.html">《量化研究》9.6 订单生命周期 (order lifecycle)、状态对账 (state reconciliation) 与幂等提交 (idempotent submission)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details open><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">消息传递、超时与幂等性</a></li><li><a href="#method">重复投递下的状态转移</a></li><li><a href="#mechanism">幂等性与异序消息的区别</a></li><li><a href="#example">例题 · 重复投递的状态效果</a></li><li><a href="#exercise">练习 · 延迟确认与重试</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 事件顺序、超时与重试</p>
+        <h1>消息传递、超时与幂等性</h1>
+        <p class="translation" lang="en">(Messages Timeouts and Idempotence)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/distributed-rpc.html">《分布式系统》1.3 远程过程调用 (remote procedure call, RPC) 与失败语义 (failure semantics)</a></li></ul></section><p><strong>消息语义</strong>　幂等性（idempotence）刻画同一操作被重复应用时的状态效果。若消息 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 对状态的转移为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mi>m</mi></msub></mrow></math></span>，则对全部允许起始状态 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span>，幂等要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mi>m</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>F</mi><mi>m</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>F</mi><mi>m</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。讨论重试前须决定状态范围是否包括通知、计费和审计等对外可见的副作用。</p>
+<section class="topic" id="concept"><h2>消息传递、超时与幂等性</h2><div class="formal definition">
+<h3>定义 2.1.1</h3>
+<p>幂等操作 f 满足 f(f(s))=f(s)。超时是本地计时事件，不能证明对方未收到消息。重试协议要考虑重复、乱序和延迟到达。</p>
+</div>
+<p>邮件重复到达时，“将状态设为已阅”和“把未读数减一”有不同的重复效果。</p>
+</section><section class="topic" id="method"><h2>重复投递下的状态转移</h2><p>先把消息语义写成状态变换，检验重复以及与其他更新交错时的效果。设置状态虽可幂等，过期设置仍可能盖掉更新状态，需版本或条件检查。</p>
+<p><strong>顺序反例</strong>　“设定温度为 18 度”和“设定温度为 22 度”各自都幂等。若旧的 18 度消息在新的 22 度消息之后重到，最后状态仍会改变。幂等处理的是同一消息的重复；要使乱序处理也得到正确结果，可用单调版本记录最后接受的更新。这个规则需由业务定义什么叫“更新”。</p>
+<p>对消息确认（acknowledgment）的含义也要具体。放入内存队列、写入可恢复日志、完成领域操作是三个不同的确认点。在前一点就回复成功会缩短延迟，同时把之后的恢复责任留在服务端。</p>
+</section><section class="topic" id="mechanism"><h2>幂等性与异序消息的区别</h2><p>把操作写成状态变换 f，若对适用状态有 f(f(s))=f(s)，才称该操作幂等。“设为 4”满足，而“减 1”二次执行会比一次多减 1。然而 f 与另一更新 g 的顺序可能影响结果：先设 4 再设 7，最后重放迟到的 4 又变为 4。为此须有版本条件或全序，幂等只处理同一效果的重复。</p>
+<p><strong>消息的可交换性</strong>　若两条消息可按任意顺序作用于同一对象，还需考察 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mi>a</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>F</mi><mi>b</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>F</mi><mi>b</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>F</mi><mi>a</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span>。在一个只增的标签集合中，“加入关键字 A”和“加入关键字 B”既幂等又交换；在整数计数器上，“加一”和“加二”交换却都不幂等；在状态寄存器上，“设为草稿”和“设为已发布”各自幂等却不交换。三种对照说明，协议允许重排、允许重试和负责合并冲突分别需要哪种性质。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>重复投递的状态效果</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>计数起始 5，收到同一条“减 1”两次与“改为 4”两次，最终分别是多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>前者得到 3，后者得到 4。若中间另有合法更新把值改成 7，迟到的“改为 4”仍会覆盖它，需要版本前置条件。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 延迟确认与重试</h2><section class="practice">
+<p>收到超时后发起重试，接着旧确认抵达，怎样配对？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>以请求标识及版本核对逻辑操作，识别同一操作的不同传输尝试，避免把旧确认当成下一项业务成功。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 消息传递、超时与幂等性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-rpc.html">1.3 远程过程调用与失败语义<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-3.html">4.1 事务与隔离级别<span>数据库系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-8-5.html">《计算机基础与系统》3.5 异步请求处理 (asynchronous request handling)、取消 (cancellation) 与背压 (backpressure)</a></li><li><a href="../lessons/computer-systems-10-5.html">《计算机基础与系统》4.5 综合项目 (capstone project) 与服务验收 (service acceptance)</a></li><li><a href="../lessons/distributed-deduplication.html">《分布式系统》2.3 请求标识 (request identifier)、去重记录 (deduplication record) 与重试语义 (retry semantics)</a></li><li><a href="../lessons/computer-systems-9-3.html">《分布式系统》3.1 复制 (replication)、仲裁 (quorum) 与共识 (consensus)</a></li><li><a href="../lessons/distributed-sharding.html">《分布式系统》5.1 分片 (sharding)、路由与再分配 (routing and rebalancing)</a></li><li><a href="../lessons/computer-systems-9-5.html">《分布式系统》6.1 分布式作业 (distributed job) 与背压 (backpressure)</a></li><li><a href="../lessons/advanced-algorithms-6-4.html">《高级算法》6.4 分布式算法 (distributed algorithm) 与通信代价 (communication cost)</a></li><li><a href="../lessons/agent-systems-2-5.html">《智能体与安全》2.6 工具调用失败 (tool failure)、重试 (retry) 与状态核对 (state reconciliation)</a></li><li><a href="../lessons/ai-infrastructure-7-3.html">《AI 工程基础设施》7.3 索引重建 (index rebuild)、并行写入 (dual write) 与一致切换 (atomic cutover)</a></li><li><a href="../lessons/physical-ai-5-4.html">《物理人工智能》5.5 多机器人协作 (multi-robot coordination) 与资源竞争 (resource contention)</a></li><li><a href="../lessons/physical-ai-7-3.html">《物理人工智能》7.3 重复命令 (duplicate command) 与物理副作用 (physical side effect)</a></li><li><a href="../lessons/quantitative-research-9-6.html">《量化研究》9.6 订单生命周期 (order lifecycle)、状态对账 (state reconciliation) 与幂等提交 (idempotent submission)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>指数退避是不是幂等性的替代？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不是。退避控制重试流量与时间，无法改变同一动作被执行两次的状态后果。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

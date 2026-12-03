@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.3 并行算法的工作量与关键路径 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.3 并行算法的工作量与关键路径</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-2.html">5.2 拓扑排序与有向无环图<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-9-1.html">1.1 并行计算、任务依赖与加速上限<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/advanced-algorithms-6-4.html">《高级算法》6.4 分布式算法 (distributed algorithm) 与通信代价 (communication cost)</a></li><li><a href="../lessons/advanced-algorithms-7-5.html">《高级算法》7.5 综合项目 (capstone project) 与算法选型 (algorithm selection)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/advanced-algorithms.html">高级算法</a></h2>
+      <details><summary>第 1 章 · 进阶分析与数据结构</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>摊还分析与势能法</span></a></li><li><a href="../lessons/advanced-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>平衡搜索树与旋转</span></a></li><li><a href="../lessons/advanced-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>线段树与树状数组</span></a></li><li><a href="../lessons/advanced-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>可持久化结构与路径复制</span></a></li></ol></details><details><summary>第 2 章 · 图上的结构与优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>强连通分量与缩点</span></a></li><li><a href="../lessons/advanced-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>负边权最短路与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>最大流与最小割</span></a></li><li><a href="../lessons/advanced-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>二分图匹配与最小费用流</span></a></li><li><a href="../lessons/advanced-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>拟阵与贪心最优性</span></a></li></ol></details><details><summary>第 3 章 · 随机算法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>随机选择与期望运行时间</span></a></li><li><a href="../lessons/advanced-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>概率尾界与成功概率放大</span></a></li><li><a href="../lessons/advanced-algorithms-3-3.html"><span class="lesson-number">3.3</span><span>拉斯维加斯算法与蒙特卡罗算法</span></a></li><li><a href="../lessons/advanced-algorithms-3-4.html"><span class="lesson-number">3.4</span><span>随机散列与随机采样</span></a></li><li><a href="../lessons/advanced-algorithms-3-5.html"><span class="lesson-number">3.5</span><span>伪随机输入与随机化保证</span></a></li></ol></details><details><summary>第 4 章 · 线性与整数优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>线性规划与多面体</span></a></li><li><a href="../lessons/advanced-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>有限维线性规划的弱对偶界与最优性证书</span></a></li><li><a href="../lessons/advanced-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>整数规划与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>线性规划算法与数值校验</span></a></li></ol></details><details><summary>第 5 章 · 怎样处理难问题</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>精确指数时间算法与分支定界</span></a></li><li><a href="../lessons/advanced-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>参数化算法与固定参数可解性</span></a></li><li><a href="../lessons/advanced-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>近似算法与近似比</span></a></li><li><a href="../lessons/advanced-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>线性规划舍入与整数性差距</span></a></li><li><a href="../lessons/advanced-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>原始–对偶近似与近似证书</span></a></li></ol></details><details open><summary>第 6 章 · 数据规模和机器资源受限时怎么办</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>流式算法与摘要结构</span></a></li><li><a href="../lessons/advanced-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>外存算法与块传输</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.3</span><span>并行算法的工作量与关键路径</span></a></li><li><a href="../lessons/advanced-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>分布式算法与通信代价</span></a></li></ol></details><details><summary>第 7 章 · 在线、几何与谱方法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-7-1.html"><span class="lesson-number">7.1</span><span>在线算法与竞争比</span></a></li><li><a href="../lessons/advanced-algorithms-7-2.html"><span class="lesson-number">7.2</span><span>计算几何与凸包</span></a></li><li><a href="../lessons/advanced-algorithms-7-3.html"><span class="lesson-number">7.3</span><span>图拉普拉斯矩阵与谱划分</span></a></li><li><a href="../lessons/advanced-algorithms-7-4.html"><span class="lesson-number">7.4</span><span>元启发式、模拟退火、遗传算法与禁忌搜索</span></a></li><li><a href="../lessons/advanced-algorithms-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与算法选型</span></a></li></ol></details><details><summary>第 8 章 · 受限资源算法的上界和下界</summary><ol class="contents"><li><a href="../lessons/advanced-stream-sketch.html"><span class="lesson-number">8.1</span><span>频率矩、AMS 草图与相对误差</span></a></li><li><a href="../lessons/advanced-stream-lower-bounds.html"><span class="lesson-number">8.2</span><span>单向通信、Index 问题与流式空间下界</span></a></li><li><a href="../lessons/advanced-approx-certificate.html"><span class="lesson-number">8.3</span><span>可行解证书、松弛下界与近似差距</span></a></li><li><a href="../lessons/advanced-resource-evaluation-mastery.html"><span class="lesson-number">8.4</span><span>流式草图合并与随机种子</span></a></li><li><a href="../lessons/advanced-resource-evaluation.html"><span class="lesson-number">8.5</span><span>资源边界、误差分布与基线</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">并行算法的工作量与关键路径</a></li><li><a href="#method">工作量下界与依赖跨度</a></li><li><a href="#mechanism">归约树的深度与结合条件</a></li><li><a href="#example">例题 · 十六项归约的工作量与跨度</a></li><li><a href="#exercise">练习 · 顺序前缀的依赖深度</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.3</span> 数据规模和机器资源受限时怎么办</p>
+        <h1>并行算法的工作量与关键路径</h1>
+        <p class="translation" lang="en">(Work and Span in Parallel Algorithms)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-5-2.html">《数据结构与算法》5.2 拓扑排序 (topological sort) 与有向无环图 (directed acyclic graph, DAG)</a></li><li><a href="../lessons/computer-systems-9-1.html">《分布式系统》1.1 并行计算 (parallel computing)、任务依赖 (task dependency) 与加速上限 (speedup limit)</a></li></ul></section><p><strong>并行资源</strong>　工作量（work）统计全部基本操作，跨度（span）统计依赖图中最长路径上的操作。算法的并行时间还依赖处理器数和调度。降低跨度可增加并行机会，若代价是极大增加工作量，少量处理器上的总时间反而可能增长。</p>
+<section class="topic" id="concept"><h2>并行算法的工作量与关键路径</h2><div class="formal definition">
+<h3>定义 6.3.1</h3>
+<p>工作量 W 为全部操作数，跨度 S 为依赖图最长路径工作。p 处理器下 T≥max(W/p,S)；理想贪心调度在单位操作与适当模型下有 O(W/p+S) 上界。</p>
+</div>
+<p>并行求和能把依赖深度压到对数，同时总加法次数并没有下降。速度取决于两项资源而非只看线程数。</p>
+</section><section class="topic" id="method"><h2>工作量下界与依赖跨度</h2><p>画归约树并逐层统计工作和依赖。跨线程操作需结合律；若使用浮点加法，重排可能改变低位结果，需明确业务允许的误差。</p>
+<p>对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><msup><mn>2</mn><mi>h</mi></msup></mrow></math></span> 个输入，在相同成本的加法器上两两归约。第一层有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 次加法，其后每层减半，总共 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 次，依赖深度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span>。保留顺序累加同样做 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 次加法，跨度却接近 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math></span> 个处理器时，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>&#x02265;</mo><mo>max</mo><mo stretchy="false">&#x00028;</mo><mi>W</mi><mo>&#x0002F;</mo><mi>P</mi><mo>&#x0002C;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，不会因处理器数超过可利用的并行度而继续线性加速。</p>
+<p>平衡归约要求目标运算容许重组结合次序。整数精确加法满足，浮点加法的舍入则可能使同一串数按不同树得不同尾数。若实验要求逐位可复现，应固定归约树或另给数值误差界。<a href="computer-systems-9-1.html">并行调度上的跨度推导</a></p>
+</section><section class="topic" id="mechanism"><h2>归约树的深度与结合条件</h2><p>16 项的平衡归约首层八个互不依赖的加法，随后四、二、一，共 15 个操作；选任一叶到根都需经过四个依赖操作。若有两个处理器，首层至少占四拍，第二层两拍、第三层一拍、末层一拍，可安排在八拍完成。即使再添处理器也无法快过四拍。结合律使改变括号仍给同一数学结果，浮点加法需另核对舍入。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>十六项归约的工作量与跨度</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>两两并行相加，十六个输入需几次加法、几层？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>各层为 8、4、2、1 次，共 15 次，跨度 4。两处理器下仅工作量给至少 8 个时间单位，四层跨度只是另一项下界。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 顺序前缀的依赖深度</h2><section class="practice">
+<p>若每一步必须输出此前结果并依赖不可结合的更新，照搬归约树有什么问题？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不同括号次序可能改变值，也未自然给出所有前缀。并行前缀算法还需特定结合结构。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.3 并行算法的工作量与关键路径</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-2.html">5.2 拓扑排序与有向无环图<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-9-1.html">1.1 并行计算、任务依赖与加速上限<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/advanced-algorithms-6-4.html">《高级算法》6.4 分布式算法 (distributed algorithm) 与通信代价 (communication cost)</a></li><li><a href="../lessons/advanced-algorithms-7-5.html">《高级算法》7.5 综合项目 (capstone project) 与算法选型 (algorithm selection)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>若计算图的总工作量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math></span>、最长依赖链上的工作量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span>，为什么处理器数远大于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi><mo>&#x0002F;</mo><mi>S</mi></mrow></math></span> 后，加速效果会受到限制？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它表示依赖图可用的平均并行度量级；处理器远多于 W/S 时，关键路径很难再被更多处理器缩短。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

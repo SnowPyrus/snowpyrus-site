@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.3 存在唯一性与 Lipschitz 条件 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 存在唯一性与 Lipschitz 条件</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-7-1.html">1.1 常微分方程与初值问题<span>微分方程与动力系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-2.html">1.2 导数与梯度<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/analysis-contraction-mapping.html">2.3 压缩映射原理与误差界<span>实分析 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ode-linearization-proof.html">《微分方程与动力系统》5.1 双曲平衡点 (hyperbolic equilibrium) 与线性化 (linearization)</a></li><li><a href="../lessons/stochastic-sde-convergence.html">《随机过程》5.4 随机微分方程 (stochastic differential equation)、强收敛 (strong convergence) 与弱收敛 (weak convergence)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/differential-equations.html">微分方程与动力系统</a></h2>
+      <details open><summary>第 1 章 · 从变化率到常微分方程</summary><ol class="contents"><li><a href="../lessons/mathematics-7-1.html"><span class="lesson-number">1.1</span><span>常微分方程与初值问题</span></a></li><li><a href="../lessons/ode-linear-equations.html"><span class="lesson-number">1.2</span><span>线性常微分方程、积分因子与初值条件</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.3</span><span>存在唯一性与 Lipschitz 条件</span></a></li></ol></details><details><summary>第 2 章 · 方程组、相图与稳定性</summary><ol class="contents"><li><a href="../lessons/mathematics-7-2.html"><span class="lesson-number">2.1</span><span>方程组与平衡点</span></a></li><li><a href="../lessons/ode-linear-system-response.html"><span class="lesson-number">2.2</span><span>线性系统、矩阵指数与受迫振子的变参数公式</span></a></li><li><a href="../lessons/ode-stability.html"><span class="lesson-number">2.3</span><span>稳定性、相轨线与李雅普诺夫函数</span></a></li></ol></details><details><summary>第 3 章 · 时间离散与数值稳定性</summary><ol class="contents"><li><a href="../lessons/mathematics-7-3.html"><span class="lesson-number">3.1</span><span>时间积分与欧拉法</span></a></li><li><a href="../lessons/ode-stiffness.html"><span class="lesson-number">3.2</span><span>刚性、显式方法与隐式方法</span></a></li></ol></details><details><summary>第 4 章 · 傅里叶方法与边界条件</summary><ol class="contents"><li><a href="../lessons/mathematics-7-4.html"><span class="lesson-number">4.1</span><span>傅里叶级数与偏微分方程</span></a></li><li><a href="../lessons/mathematics-7-5.html"><span class="lesson-number">4.2</span><span>边值问题与偏微分方程分类</span></a></li><li><a href="../lessons/ode-pde-discretization.html"><span class="lesson-number">4.3</span><span>有限差分与网格收敛</span></a></li></ol></details><details><summary>第 5 章 · 非线性动力系统与分岔</summary><ol class="contents"><li><a href="../lessons/ode-linearization-proof.html"><span class="lesson-number">5.1</span><span>双曲平衡点与线性化</span></a></li><li><a href="../lessons/ode-bifurcations.html"><span class="lesson-number">5.2</span><span>分岔、鞍结分岔与稳定分支</span></a></li><li><a href="../lessons/ode-lyapunov-analysis.html"><span class="lesson-number">5.3</span><span>Lyapunov 直接法与吸引域</span></a></li></ol></details><details><summary>第 6 章 · 弱形式与离散误差</summary><ol class="contents"><li><a href="../lessons/ode-sobolev-weak.html"><span class="lesson-number">6.1</span><span>弱导数、Sobolev 空间与边界条件</span></a></li><li><a href="../lessons/ode-elliptic-existence.html"><span class="lesson-number">6.2</span><span>弱形式、强制性与 Lax–Milgram 定理</span></a></li><li><a href="../lessons/ode-galerkin-error.html"><span class="lesson-number">6.3</span><span>Galerkin 逼近、能量范数与 Céa 引理</span></a></li><li><a href="../lessons/ode-solution-verification.html"><span class="lesson-number">6.4</span><span>弱解验证与离散收敛</span></a></li><li><a href="../lessons/ode-solution-verification-mastery.html"><span class="lesson-number">6.5</span><span>弱解的能量误差</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">Picard 迭代与局部唯一性</a></li><li><a href="#example">例题 · 非 Lipschitz 场的延迟起动解</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.3</span> 从变化率到常微分方程</p>
+        <h1>存在唯一性与 Lipschitz 条件</h1>
+        <p class="translation" lang="en">(existence and uniqueness and Lipschitz condition)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-7-1.html">《微分方程与动力系统》1.1 常微分方程 (ordinary differential equation, ODE) 与初值问题 (initial value problem)</a></li><li><a href="../lessons/mathematics-4-2.html">《微积分》1.2 导数 (derivative) 与梯度 (gradient)</a></li></ul></section><p><strong>初值的决定性</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 在初值附近连续，并在该邻域内对状态变量满足统一的局部 Lipschitz 界，则初值问题在一段足够短的时间上存在唯一解。该结论是局部的。连续性本身可带来存在性，但通常不足以排除同一起点的不同轨道。</p>
+<section class="topic" id="method"><h2>Picard 迭代与局部唯一性</h2><p>若对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 的偏导在邻域连续，局部 Lipschitz 常能由有界偏导证明。连续性本身通常足以局部存在，却不足以保证唯一；局部唯一也不等于永远存在。</p>
+<p><strong>短时间的压缩因子</strong>　对连续曲线定义 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>y</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msubsup><mo>&#x0222B;</mo><mrow><msub><mi>t</mi><mn>0</mn></msub></mrow><mi>t</mi></msubsup><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mi>d</mi><mi>s</mi></mrow></math></span>。取长为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 的区间，在一致范数下有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>T</mi><mi>g</mi><mo>&#x02212;</mo><mi>T</mi><mi>k</mi><msub><mo fence="false" stretchy="false">&#x02016;</mo><mo>&#x0221E;</mo></msub><mo>&#x02264;</mo><mi>h</mi><mi>L</mi><mo fence="false" stretchy="false">&#x02016;</mo><mi>g</mi><mo>&#x02212;</mo><mi>k</mi><msub><mo fence="false" stretchy="false">&#x02016;</mo><mo>&#x0221E;</mo></msub></mrow></math></span>。取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mi>L</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math></span>，并利用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math></span> 在小矩形上的有界性让算子不把曲线带出矩形，就得到可用压缩定理的完备闭集。对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>y</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><msup><mi>y</mi><mn>2</mn></msup><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，局部解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 发散。这说明局部唯一解的存在不承诺对任意长时间都保持有界。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>非 Lipschitz 场的延迟起动解</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math></span> 考察 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>y</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mn>2</mn><msqrt><mrow><mo stretchy="false">&#x0007C;</mo><mi>y</mi><mo stretchy="false">&#x0007C;</mo></mrow></msqrt><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，构造多个解并找出唯一性条件的缺口。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>对任意 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>，令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x02264;</mo><mi>a</mi></mrow></math></span> 时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>、之后 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>a</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>。接合处两侧导数同为 0，其余时刻逐段代入均成立。右端在零连续，但与零的差商 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002F;</mo><msqrt><mi>y</mi></msqrt></mrow></math></span> 对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 无界，不能给局部 Lipschitz 常数。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>右边换成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow></math></span>、初值改为 1，局部唯一能否保证全局？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>右边光滑，解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 发散，说明仍可能有限时爆破。</p>
+</details>
+</section>
+<p>相关应用见<a href="analysis-contraction-mapping.html">实分析 2.3</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 存在唯一性与 Lipschitz 条件</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-7-1.html">1.1 常微分方程与初值问题<span>微分方程与动力系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-2.html">1.2 导数与梯度<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/analysis-contraction-mapping.html">2.3 压缩映射原理与误差界<span>实分析 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ode-linearization-proof.html">《微分方程与动力系统》5.1 双曲平衡点 (hyperbolic equilibrium) 与线性化 (linearization)</a></li><li><a href="../lessons/stochastic-sde-convergence.html">《随机过程》5.4 随机微分方程 (stochastic differential equation)、强收敛 (strong convergence) 与弱收敛 (weak convergence)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>Lipschitz 条件不成立是否一定出现多解？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不一定。这是保证唯一性的充分条件；判断特定例子仍需证明或构造实际分叉解。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

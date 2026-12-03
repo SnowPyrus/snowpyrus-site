@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 常微分方程与初值问题 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 常微分方程与初值问题</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-4-2.html">1.2 导数与梯度<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-3.html">2.1 积分与微积分基本定理<span>微积分 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ode-linear-equations.html">《微分方程与动力系统》1.2 线性常微分方程 (linear ordinary differential equation)、积分因子 (integrating factor) 与初值条件 (initial condition)</a></li><li><a href="../lessons/ode-existence-uniqueness.html">《微分方程与动力系统》1.3 存在唯一性 (existence and uniqueness) 与 Lipschitz 条件 (Lipschitz condition)</a></li><li><a href="../lessons/mathematics-7-2.html">《微分方程与动力系统》2.1 方程组 (system of differential equations) 与平衡点 (equilibrium point)</a></li><li><a href="../lessons/mathematics-7-3.html">《微分方程与动力系统》3.1 时间积分 (time integration) 与欧拉法 (Euler method)</a></li><li><a href="../lessons/mathematics-7-4.html">《微分方程与动力系统》4.1 傅里叶级数 (Fourier series) 与偏微分方程 (partial differential equation, PDE)</a></li><li><a href="../lessons/geometry-geodesics.html">《几何与拓扑》4.2 测地线 (geodesic) 与测地距离 (geodesic distance)</a></li><li><a href="../lessons/mathematical-modeling-4-1.html">《连续系统建模》1.1 常微分方程模型 (ordinary differential equation model)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/differential-equations.html">微分方程与动力系统</a></h2>
+      <details open><summary>第 1 章 · 从变化率到常微分方程</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>常微分方程与初值问题</span></a></li><li><a href="../lessons/ode-linear-equations.html"><span class="lesson-number">1.2</span><span>线性常微分方程、积分因子与初值条件</span></a></li><li><a href="../lessons/ode-existence-uniqueness.html"><span class="lesson-number">1.3</span><span>存在唯一性与 Lipschitz 条件</span></a></li></ol></details><details><summary>第 2 章 · 方程组、相图与稳定性</summary><ol class="contents"><li><a href="../lessons/mathematics-7-2.html"><span class="lesson-number">2.1</span><span>方程组与平衡点</span></a></li><li><a href="../lessons/ode-linear-system-response.html"><span class="lesson-number">2.2</span><span>线性系统、矩阵指数与受迫振子的变参数公式</span></a></li><li><a href="../lessons/ode-stability.html"><span class="lesson-number">2.3</span><span>稳定性、相轨线与李雅普诺夫函数</span></a></li></ol></details><details><summary>第 3 章 · 时间离散与数值稳定性</summary><ol class="contents"><li><a href="../lessons/mathematics-7-3.html"><span class="lesson-number">3.1</span><span>时间积分与欧拉法</span></a></li><li><a href="../lessons/ode-stiffness.html"><span class="lesson-number">3.2</span><span>刚性、显式方法与隐式方法</span></a></li></ol></details><details><summary>第 4 章 · 傅里叶方法与边界条件</summary><ol class="contents"><li><a href="../lessons/mathematics-7-4.html"><span class="lesson-number">4.1</span><span>傅里叶级数与偏微分方程</span></a></li><li><a href="../lessons/mathematics-7-5.html"><span class="lesson-number">4.2</span><span>边值问题与偏微分方程分类</span></a></li><li><a href="../lessons/ode-pde-discretization.html"><span class="lesson-number">4.3</span><span>有限差分与网格收敛</span></a></li></ol></details><details><summary>第 5 章 · 非线性动力系统与分岔</summary><ol class="contents"><li><a href="../lessons/ode-linearization-proof.html"><span class="lesson-number">5.1</span><span>双曲平衡点与线性化</span></a></li><li><a href="../lessons/ode-bifurcations.html"><span class="lesson-number">5.2</span><span>分岔、鞍结分岔与稳定分支</span></a></li><li><a href="../lessons/ode-lyapunov-analysis.html"><span class="lesson-number">5.3</span><span>Lyapunov 直接法与吸引域</span></a></li></ol></details><details><summary>第 6 章 · 弱形式与离散误差</summary><ol class="contents"><li><a href="../lessons/ode-sobolev-weak.html"><span class="lesson-number">6.1</span><span>弱导数、Sobolev 空间与边界条件</span></a></li><li><a href="../lessons/ode-elliptic-existence.html"><span class="lesson-number">6.2</span><span>弱形式、强制性与 Lax–Milgram 定理</span></a></li><li><a href="../lessons/ode-galerkin-error.html"><span class="lesson-number">6.3</span><span>Galerkin 逼近、能量范数与 Céa 引理</span></a></li><li><a href="../lessons/ode-solution-verification.html"><span class="lesson-number">6.4</span><span>弱解验证与离散收敛</span></a></li><li><a href="../lessons/ode-solution-verification-mastery.html"><span class="lesson-number">6.5</span><span>弱解的能量误差</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">初值问题与积分方程</a></li><li><a href="#example">例题 · 按比例衰减的存量</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 从变化率到常微分方程</p>
+        <h1>常微分方程与初值问题</h1>
+        <p class="translation" lang="en">(ordinary differential equation, ODE and initial value problem)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-4-2.html">《微积分》1.2 导数 (derivative) 与梯度 (gradient)</a></li><li><a href="../lessons/mathematics-4-3.html">《微积分》2.1 积分 (integral) 与微积分基本定理 (fundamental theorem of calculus)</a></li></ul></section><p><strong>常微分方程</strong>　常微分方程（ordinary differential equation）规定未知函数与其导数之间的关系。一阶初值问题 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>y</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>y</mi><mn>0</mn></msub></mrow></math></span> 把瞬时变化规则与初始状态结合起来。解必须在指定时间区间内满足方程，并取得给定初值。</p>
+<section class="topic" id="method"><h2>初值问题与积分方程</h2><p>分离变量前应先检查使右边为零的常数解，以免除以它时漏解。有解析表达式时还要查定义区间，有限时刻发散会限制可延伸范围。</p>
+<p><strong>从局部变化到整条轨道</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math></span> 连续且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 可微满足原式，对时间积分得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>y</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msubsup><mo>&#x0222B;</mo><mrow><msub><mi>t</mi><mn>0</mn></msub></mrow><mi>t</mi></msubsup><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mi>d</mi><mi>s</mi></mrow></math></span>。反之，连续函数若满足这个积分方程，由微积分基本定理即可求导返回原式。对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>y</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>k</mi><mi>y</mi></mrow></math></span>，候选 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>y</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>k</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></msup></mrow></math></span> 同时符合速度和起点，并覆盖 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。若一开始直接除以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span>，零解就会被排除。初值解释和量纲也很重要：若时间按分钟计，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 的单位必须是每分钟。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>按比例衰减的存量</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>库存初始 80 克，每小时变化率为当前库存的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>0.2</mn></mrow></math></span> 倍，求 5 小时后剩余量。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>方程 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>y</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>0.2</mn><mi>y</mi></mrow></math></span>，正库存可分离成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mi>y</mi><mo>&#x0002F;</mo><mi>y</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>0.2</mn><mi>d</mi><mi>t</mi></mrow></math></span>，积分并用初值得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>80</mn><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>0.2</mn><mi>t</mi></mrow></msup></mrow></math></span>。五小时后 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>80</mn><mo>&#x0002F;</mo><mi>e</mi><mo>&#x02248;</mo><mn>29.43</mn></mrow></math></span> 克。直接求导并查 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 验证两项条件。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>初始为 0 时，分离中除以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 是否仍合法？解是什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能除以零，但直接代入 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02261;</mo><mn>0</mn></mrow></math></span> 满足方程和初值；线性方程的唯一性给这是唯一解。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 常微分方程与初值问题</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-4-2.html">1.2 导数与梯度<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-3.html">2.1 积分与微积分基本定理<span>微积分 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ode-linear-equations.html">《微分方程与动力系统》1.2 线性常微分方程 (linear ordinary differential equation)、积分因子 (integrating factor) 与初值条件 (initial condition)</a></li><li><a href="../lessons/ode-existence-uniqueness.html">《微分方程与动力系统》1.3 存在唯一性 (existence and uniqueness) 与 Lipschitz 条件 (Lipschitz condition)</a></li><li><a href="../lessons/mathematics-7-2.html">《微分方程与动力系统》2.1 方程组 (system of differential equations) 与平衡点 (equilibrium point)</a></li><li><a href="../lessons/mathematics-7-3.html">《微分方程与动力系统》3.1 时间积分 (time integration) 与欧拉法 (Euler method)</a></li><li><a href="../lessons/mathematics-7-4.html">《微分方程与动力系统》4.1 傅里叶级数 (Fourier series) 与偏微分方程 (partial differential equation, PDE)</a></li><li><a href="../lessons/geometry-geodesics.html">《几何与拓扑》4.2 测地线 (geodesic) 与测地距离 (geodesic distance)</a></li><li><a href="../lessons/mathematical-modeling-4-1.html">《连续系统建模》1.1 常微分方程模型 (ordinary differential equation model)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>给出满足微分方程却不满足初值的例子。</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>20</mn><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>0.2</mn><mi>t</mi></mrow></msup></mrow></math></span> 有相同瞬时变化规律，起点却是 20，描述另一条轨迹。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

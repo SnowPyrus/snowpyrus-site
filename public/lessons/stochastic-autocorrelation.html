@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 自相关函数与白噪声 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 自相关函数与白噪声</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-10-6.html">3.1 宽平稳、自协方差与单位根<span>随机过程 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-7-2.html">7.2 自回归与滚动评估<span>统计学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-batch-means.html">《随机建模与仿真》4.3 批均值 (batch means)、初值偏差 (initialization bias) 与自相关 (autocorrelation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/stochastic-processes.html">随机过程</a></h2>
+      <details><summary>第 1 章 · 状态转移与长期分布</summary><ol class="contents"><li><a href="../lessons/mathematics-10-1.html"><span class="lesson-number">1.1</span><span>随机过程、马尔可夫链与平稳分布</span></a></li><li><a href="../lessons/stochastic-chain-classes.html"><span class="lesson-number">1.2</span><span>互通类、首次到达时间与周期性对有限链分布收敛的影响</span></a></li></ol></details><details><summary>第 2 章 · 随机到达与排队</summary><ol class="contents"><li><a href="../lessons/mathematics-10-2.html"><span class="lesson-number">2.1</span><span>泊松过程与排队模型</span></a></li><li><a href="../lessons/stochastic-birth-death.html"><span class="lesson-number">2.2</span><span>连续时间马尔可夫链、生成矩阵与生灭过程</span></a></li></ol></details><details open><summary>第 3 章 · 时间序列里的依赖</summary><ol class="contents"><li><a href="../lessons/mathematics-10-6.html"><span class="lesson-number">3.1</span><span>宽平稳、自协方差与单位根</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>自相关函数与白噪声</span></a></li></ol></details><details><summary>第 4 章 · 信息、鞅与连续时间</summary><ol class="contents"><li><a href="../lessons/mathematics-10-4.html"><span class="lesson-number">4.1</span><span>测度概率与条件期望</span></a></li><li><a href="../lessons/stochastic-martingale.html"><span class="lesson-number">4.2</span><span>滤过、适应过程与鞅</span></a></li><li><a href="../lessons/mathematics-10-5.html"><span class="lesson-number">4.3</span><span>布朗运动、简单过程的随机积分与扩散模型</span></a></li><li><a href="../lessons/stochastic-ito.html"><span class="lesson-number">4.4</span><span>Itô 公式、二次变差与 Euler–Maruyama 方法</span></a></li></ol></details><details><summary>第 5 章 · 鞅、停时与连续时间模型</summary><ol class="contents"><li><a href="../lessons/stochastic-stopping.html"><span class="lesson-number">5.1</span><span>停时、可选停止定理与一致可积</span></a></li><li><a href="../lessons/stochastic-generator.html"><span class="lesson-number">5.2</span><span>无穷小生成元与转移半群</span></a></li><li><a href="../lessons/stochastic-ito-isometry.html"><span class="lesson-number">5.3</span><span>Itô 积分、Itô 等距与二次变差</span></a></li><li><a href="../lessons/stochastic-sde-convergence.html"><span class="lesson-number">5.4</span><span>随机微分方程、强收敛与弱收敛</span></a></li><li><a href="../lessons/stochastic-model-check.html"><span class="lesson-number">5.5</span><span>扩散验证与蒙特卡罗误差</span></a></li><li><a href="../lessons/stochastic-model-check-mastery.html"><span class="lesson-number">5.6</span><span>吸收边界的首次到达</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">自相关函数与线性依赖</a></li><li><a href="#example">例题 · 一阶移动平均的自相关</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.2</span> 时间序列里的依赖</p>
+        <h1>自相关函数与白噪声</h1>
+        <p class="translation" lang="en">(autocorrelation function, ACF and white noise)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-10-6.html">《随机过程》3.1 宽平稳 (weak stationarity)、自协方差 (autocovariance) 与单位根 (unit root)</a></li></ul></section><p><strong>滞后相关</strong>　对宽平稳且方差为正的序列，理论自相关 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003B3;</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>&#x003B3;</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 衡量相隔 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 期的线性共同波动。白噪声的不同时间值不相关。独立同分布的有限方差噪声是一种白噪声，零自相关本身不排除非线性依赖。</p>
+<section class="topic" id="method"><h2>自相关函数与线性依赖</h2><p><strong>不相关却依赖的构造</strong>　令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Z</mi><mi>t</mi></msub></mrow></math></span> 独立标准正态，取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>Z</mi><mi>t</mi></msub><msub><mi>Z</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></span>。相邻乘积中有单次出现的中心化因子，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><msub><mi>X</mi><mi>t</mi></msub><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。但平方的乘积期望为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><msubsup><mi>Z</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow><mn>2</mn></msubsup><msubsup><mi>Z</mi><mi>t</mi><mn>4</mn></msubsup><msubsup><mi>Z</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow><mn>2</mn></msubsup><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span>，大于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><msubsup><mi>X</mi><mi>t</mi><mn>2</mn></msubsup><mo stretchy="false">]</mo><mi>E</mi><mo stretchy="false">[</mo><msubsup><mi>X</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow><mn>2</mn></msubsup><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>。因此零滞后外自相关无法排除波动幅度的时间依赖。</p>
+<p><strong>移动平均的共享创新</strong>　取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003F5;</mi><mi>t</mi></msub><mo>&#x0002B;</mo><mi>&#x003B8;</mi><msub><mi>&#x003F5;</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></span>，创新独立同分布、均值零、方差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></math></span>。相邻两项只共享 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003F5;</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></span>，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003B8;</mi><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></math></span>，方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B8;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></math></span>，更高滞后协方差为零。理论 ACF 的截尾源于共享随机因子的范围。有限样本中，去均值后的滞后乘积和随实现波动，理论为零的滞后也会出现非零估计。筛选许多滞后再突出最大的一个，还会改变单个置信带的解释。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>一阶移动平均的自相关</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003B5;</mi><mi>t</mi></msub><mo>&#x0002B;</mo><mn>0.5</mn><msub><mi>&#x003B5;</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></span>，独立零均值创新方差为 1。求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 与更高滞后。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>0.25</mn><mo>&#x0003D;</mo><mn>1.25</mn></mrow></math></span>。相邻两项仅共享 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B5;</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></span>，交叉系数乘积为 0.5，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.4</mn></mrow></math></span>。相隔两步或以上不共享创新，协方差为零。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>将系数从 0.5 改为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>0.5</mn></mrow></math></span>，哪些结果变号？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>方差仍为 1.25，滞后一期协方差与相关分别变为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>0.5</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>0.4</mn></mrow></math></span>，其他滞后仍零。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 自相关函数与白噪声</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-10-6.html">3.1 宽平稳、自协方差与单位根<span>随机过程 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-7-2.html">7.2 自回归与滚动评估<span>统计学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-batch-means.html">《随机建模与仿真》4.3 批均值 (batch means)、初值偏差 (initialization bias) 与自相关 (autocorrelation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>有限数据的样本 ACF 在某滞后非零，能立即否定白噪声吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不能。零是总体相关的陈述，有限样本会随机波动，需结合样本量、检验方法与多滞后比较。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

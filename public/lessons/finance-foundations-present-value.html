@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 现值、折现因子与年金 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 现值、折现因子与年金</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-interest.html">2.1 单利、复利与有效利率<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/fixed-income-bond-price.html">1.1 票息、本金与债券定价<span>固定收益与利率 · 延伸</span></a><a class="graph-neighbor" href="../lessons/corporate-finance-npv.html">2.2 净现值与内部收益率<span>公司金融 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-claims.html">《金融学基础》3.1 债权 (debt claim) 与股权 (equity) 的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）</a></li><li><a href="../lessons/finance-foundations-no-arbitrage.html">《金融学基础》4.2 一价定律 (law of one price)、套利 (arbitrage) 与复制 (replication)</a></li><li><a href="../lessons/corporate-finance-npv.html">《公司金融》2.2 净现值 (net present value, NPV) 与内部收益率 (internal rate of return, IRR)</a></li><li><a href="../lessons/fixed-income-bond-price.html">《固定收益与利率》1.1 票息 (coupon)、本金 (principal) 与债券定价 (bond pricing)</a></li><li><a href="../lessons/quantitative-research-2-1.html">《量化研究》2.1 现金流 (cash flow)、复利 (compounding) 与现值 (present value)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/finance-foundations.html">金融学基础</a></h2>
+      <details><summary>第 1 章 · 金融问题怎样描述</summary><ol class="contents"><li><a href="../lessons/finance-foundations-decisions.html"><span class="lesson-number">1.1</span><span>金融决策、机会成本与资金约束</span></a></li><li><a href="../lessons/finance-foundations-cash-flows.html"><span class="lesson-number">1.2</span><span>现金流与现金流时间线</span></a></li></ol></details><details open><summary>第 2 章 · 复利、现值与购买力</summary><ol class="contents"><li><a href="../lessons/finance-foundations-interest.html"><span class="lesson-number">2.1</span><span>单利、复利与有效利率</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>现值、折现因子与年金</span></a></li><li><a href="../lessons/finance-foundations-real-rate.html"><span class="lesson-number">2.3</span><span>名义利率、实际利率与通货膨胀</span></a></li></ol></details><details><summary>第 3 章 · 金融工具与机构</summary><ol class="contents"><li><a href="../lessons/finance-foundations-claims.html"><span class="lesson-number">3.1</span><span>债权与股权的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）</span></a></li><li><a href="../lessons/finance-foundations-markets.html"><span class="lesson-number">3.2</span><span>一级市场、二级市场与金融中介</span></a></li></ol></details><details><summary>第 4 章 · 风险、定价与合同选择</summary><ol class="contents"><li><a href="../lessons/finance-foundations-risk-premium.html"><span class="lesson-number">4.1</span><span>风险溢价与风险分担</span></a></li><li><a href="../lessons/finance-foundations-no-arbitrage.html"><span class="lesson-number">4.2</span><span>一价定律、套利与复制</span></a></li><li><a href="../lessons/finance-foundations-case.html"><span class="lesson-number">4.3</span><span>情景估值与敏感性分析</span></a></li></ol></details><details><summary>第 5 章 · 从无套利推导一般定价关系</summary><ol class="contents"><li><a href="../lessons/finance-foundations-state-prices.html"><span class="lesson-number">5.1</span><span>状态价格、支付矩阵与可复制支付</span></a></li><li><a href="../lessons/finance-foundations-market-completeness.html"><span class="lesson-number">5.2</span><span>市场完备性、套利分离与价格区间</span></a></li><li><a href="../lessons/finance-foundations-stochastic-discount.html"><span class="lesson-number">5.3</span><span>随机折现因子、Euler 方程与风险溢价</span></a></li><li><a href="../lessons/finance-foundations-pricing-case.html"><span class="lesson-number">5.4</span><span>统一估值与假设比较</span></a></li><li><a href="../lessons/finance-foundations-pricing-case-mastery.html"><span class="lesson-number">5.5</span><span>三个状态中的无套利价格界</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">折现因子与现金流现值</a></li><li><a href="#derivation">普通年金现值公式</a></li><li><a href="#example">两次年末付款的等值金额</a></li><li><a href="#exercise">先付年金</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 复利、现值与购买力</p>
+        <h1>现值、折现因子与年金</h1>
+        <p class="translation" lang="en">(Present value, discount factors, and annuities)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/finance-foundations-interest.html">《金融学基础》2.1 单利 (simple interest)、复利 (compound interest) 与有效利率 (effective interest rate)</a></li></ul></section><p><strong>现值</strong>　现值（present value）是今天需要准备多少资金，才能按照指定的投资机会在未来各付款日兑现给定现金流。折现因子是未来一元确定付款的今日等值。要比较两个方案，必须选同一个估值日、币种和支付风险口径。</p>
+<section class="topic" id="method"><h2>折现因子与现金流现值</h2><p>确定性现金流在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 期后支付 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>t</mi></msub></mrow></math></span>，若相同期限每期有效利率皆为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span>，今天只需投入 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>t</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>i</mi><msup><mo stretchy="false">&#x00029;</mo><mi>t</mi></msup></mrow></math></span> 就能在该日取得相同金额。分母的倒数是折现因子 (discount factor)。多次收款分别折现后相加；期末等额支付的有限序列称普通年金 (ordinary annuity)。若第一笔今天支付，应从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 开始。</p>
+<p><strong>期限结构</strong>　若今天能分别买到面额为一元、期限为一至 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 期的无违约零息合约，记第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 期一元的价格为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mi>t</mi></msub></mrow></math></span>。为第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 期买入 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>t</mi></msub></mrow></math></span> 份，对应日就能收到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>t</mi></msub></mrow></math></span>。无交易费用且相同支付可按同价买卖时，复制整份现金流所需的现值为</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>d</mi><mi>t</mi></msub><msub><mi>C</mi><mi>t</mi></msub><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>只有同一个有效利率适用于每一期时，所有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mi>t</mi></msub></mrow></math></span> 才能写成同一底数的幂。例如一年期折现因子 0.96、两年期为 0.90 时，两笔各 100 元共值 186 元。将第二笔按一年期因子平方会给出 92.16 元，隐含了额外的利率假设。<a href="finance-foundations-interest.html">两种期限的折现</a></p>
+</section><section class="topic" id="derivation"><h2>普通年金现值公式</h2><p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。每期末收 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span>，共 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 次，则现值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0003D;</mo><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>v</mi><mo>&#x0002B;</mo><msup><mi>v</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msup><mi>v</mi><mi>n</mi></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>。把原式减去乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 后的同式，中间项逐个抵消，余下 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo><mi>P</mi><mo>&#x0003D;</mo><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>v</mi><mo>&#x02212;</mo><msup><mi>v</mi><mrow><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>，即 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0003D;</mo><mi>C</mi><mo stretchy="false">[</mo><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>i</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mi>n</mi></mrow></msup><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mi>i</mi></mrow></math></span>。若利率为零，直接相加得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mi>C</mi></mrow></math></span>。若每笔都提前一期，包括第一笔移至今天，则原来每项都少折现一次，现值乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>i</mi></mrow></math></span>。</p>
+</section><section class="topic" id="example"><h2>两次年末付款的等值金额</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>约定一年后和两年后各付 110 元。市场每年利率 10%，付款确定，无税费。今天一次付多少和这项安排等价？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>第一笔现值 110/1.1=100 元，第二笔为 110/1.1²≈90.91 元，合计 190.91 元。把现值存到第一年末约有 210 元，取走 110 元，余 100 元再存一年正好支付第二笔。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>先付年金</h2><section class="practice">
+<h3>练习</h3>
+<p>两笔 110 元提前到今天和一年后，现值变成多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>今天一笔不用折现，一年后一笔现值 100 元，合计 210 元。所有收款都提前一年，所以现值也恰好比原来高出 10%。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 现值、折现因子与年金</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-interest.html">2.1 单利、复利与有效利率<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/fixed-income-bond-price.html">1.1 票息、本金与债券定价<span>固定收益与利率 · 延伸</span></a><a class="graph-neighbor" href="../lessons/corporate-finance-npv.html">2.2 净现值与内部收益率<span>公司金融 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-claims.html">《金融学基础》3.1 债权 (debt claim) 与股权 (equity) 的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）</a></li><li><a href="../lessons/finance-foundations-no-arbitrage.html">《金融学基础》4.2 一价定律 (law of one price)、套利 (arbitrage) 与复制 (replication)</a></li><li><a href="../lessons/corporate-finance-npv.html">《公司金融》2.2 净现值 (net present value, NPV) 与内部收益率 (internal rate of return, IRR)</a></li><li><a href="../lessons/fixed-income-bond-price.html">《固定收益与利率》1.1 票息 (coupon)、本金 (principal) 与债券定价 (bond pricing)</a></li><li><a href="../lessons/quantitative-research-2-1.html">《量化研究》2.1 现金流 (cash flow)、复利 (compounding) 与现值 (present value)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>两个方案都写「总计支付 220 元」，为什么这个总数不足以比较价值？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>要知道付款日期、币种和可靠程度，再用与这些条件一致的折现因子。今天即可支配和需要等待的现金流，给持有人的选择不同。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

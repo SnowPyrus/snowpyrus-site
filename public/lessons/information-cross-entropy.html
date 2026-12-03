@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.1 交叉熵、对数损失与分布拟合 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 交叉熵、对数损失与分布拟合</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-10-3.html">1.1 熵、互信息与相对熵<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-7.html">2.2 似然、最大似然估计与贝叶斯估计<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-10-8.html">5.4 变分推断与证据下界<span>数理统计 · 延伸</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-3-3.html">3.3 选择性分类与拒答<span>可信机器学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/deep-learning-1-3.html">《深度学习》1.3 训练循环 (training loop)、交叉熵 (cross-entropy) 与基线 (baseline)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/information-theory.html">信息论</a></h2>
+      <details><summary>第 1 章 · 几种信息量怎样计算</summary><ol class="contents"><li><a href="../lessons/mathematics-10-3.html"><span class="lesson-number">1.1</span><span>熵、互信息与相对熵</span></a></li><li><a href="../lessons/information-chain-rules.html"><span class="lesson-number">1.2</span><span>条件熵、链式法则与 Gibbs 不等式</span></a></li></ol></details><details><summary>第 2 章 · 无损压缩与信源编码</summary><ol class="contents"><li><a href="../lessons/information-prefix-codes.html"><span class="lesson-number">2.1</span><span>前缀码、Kraft 不等式与 Huffman 编码</span></a></li><li><a href="../lessons/information-typical-sets.html"><span class="lesson-number">2.2</span><span>典型集、渐近等分性质与无记忆信源的近无损定长压缩定理</span></a></li></ol></details><details><summary>第 3 章 · 噪声信道与信息边界</summary><ol class="contents"><li><a href="../lessons/information-data-processing.html"><span class="lesson-number">3.1</span><span>数据处理不等式与马尔可夫结构</span></a></li><li><a href="../lessons/information-channel-capacity.html"><span class="lesson-number">3.2</span><span>信道容量与二元对称信道</span></a></li><li><a href="../lessons/information-gaussian-channel.html"><span class="lesson-number">3.3</span><span>微分熵与高斯信道</span></a></li></ol></details><details open><summary>第 4 章 · 信息论在统计中的应用</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>交叉熵、对数损失与分布拟合</span></a></li><li><a href="../lessons/information-dependent-sources.html"><span class="lesson-number">4.2</span><span>熵率与有记忆信源</span></a></li></ol></details><details><summary>第 5 章 · 通信与有损压缩的可达界</summary><ol class="contents"><li><a href="../lessons/information-fano.html"><span class="lesson-number">5.1</span><span>Fano 不等式与信道编码反定理</span></a></li><li><a href="../lessons/information-coding-achievability.html"><span class="lesson-number">5.2</span><span>随机编码、联合典型性与可达性</span></a></li><li><a href="../lessons/information-rate-distortion.html"><span class="lesson-number">5.3</span><span>率失真函数与有损压缩</span></a></li><li><a href="../lessons/information-finite-blocklength.html"><span class="lesson-number">5.4</span><span>有限码长、误码率与传输速率</span></a></li><li><a href="../lessons/information-finite-blocklength-mastery.html"><span class="lesson-number">5.5</span><span>重复码与相关信道</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">交叉熵、概率校准与额外对数损失</a></li><li><a href="#example">例题 · 保守概率预测的交叉熵</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.1</span> 信息论在统计中的应用</p>
+        <h1>交叉熵、对数损失与分布拟合</h1>
+        <p class="translation" lang="en">(cross-entropy, log loss, and distribution fitting)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-10-3.html">《信息论》1.1 熵 (entropy)、互信息 (mutual information) 与相对熵 (relative entropy, KL divergence)</a></li><li><a href="../lessons/mathematics-5-7.html">《数理统计》2.2 似然 (likelihood)、最大似然估计 (maximum likelihood estimation, MLE) 与贝叶斯估计 (Bayesian estimation)</a></li></ul></section><p><strong>交叉熵</strong>　真实分布是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 而预测采用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 时，观察到结果 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 所付的对数损失为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><msub><mi>log</mi><mn>2</mn></msub><mi>q</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。按真实分布求平均得到交叉熵（cross entropy）<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x0002C;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。它与真实熵的差恰为相对熵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo fence="false" stretchy="false">&#x02016;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。</p>
+<section class="topic" id="method"><h2>交叉熵、概率校准与额外对数损失</h2><p>经验平均将 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 换成样本频数，是分类训练负对数似然的每条记录版本。比较不同模型时要使用同一评估集合、同一对数底数，并避免将可能出现的标签赋零概率。</p>
+<p><strong>最优预测与有限样本</strong>　对 Bernoulli 成功率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>，期望自然对数损失为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>p</mi><mi>log</mi><mi>q</mi><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0003C;</mo><mi>p</mi><mo>&#x0002C;</mo><mi>q</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math></span> 内对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 求导得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span>，唯一最优点是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo>&#x0003D;</mo><mi>p</mi></mrow></math></span>。这项严格适当性依赖按真实结果的分布求平均。小测试集中某些罕见结果可能一次都没出现，给它们分配零概率未必立即增加样本损失，却可能造成无限总体损失。报告交叉熵时需说明对数底、评价样本与预测概率是否曾由同一批标签拟合。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>保守概率预测的交叉熵</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>长期真实成功率为 0.75，模型甲报 0.5，模型乙报 0.75。比较平均比特损失。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>甲无论结果均损失 1 比特。乙的平均损失为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>0.75</mn><msub><mi>log</mi><mn>2</mn></msub><mn>0.75</mn><mo>&#x02212;</mo><mn>0.25</mn><msub><mi>log</mi><mn>2</mn></msub><mn>0.25</mn><mo>&#x02248;</mo><mn>0.811</mn></mrow></math></span>，即真实熵。甲多出的约 0.189 比特等于从真实分布到甲的 KL。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若模型始终报成功率 1，真实分布不变，平均损失如何？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>失败有正概率却分到零，负对数损失为无穷，因此期望损失无穷。</p>
+</details>
+</section>
+<p>相关应用见<a href="mathematics-10-8.html">数理统计 5.4</a>、<a href="trustworthy-ml-3-3.html">可信机器学习 3.3</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 交叉熵、对数损失与分布拟合</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-10-3.html">1.1 熵、互信息与相对熵<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-7.html">2.2 似然、最大似然估计与贝叶斯估计<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-10-8.html">5.4 变分推断与证据下界<span>数理统计 · 延伸</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-3-3.html">3.3 选择性分类与拒答<span>可信机器学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/deep-learning-1-3.html">《深度学习》1.3 训练循环 (training loop)、交叉熵 (cross-entropy) 与基线 (baseline)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>两个模型每次都把多数类列第一，为什么对数损失仍可不同？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它考核整个概率赋值。相同的最高类别可以伴随很不同的校准程度和对罕见结果的支持。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

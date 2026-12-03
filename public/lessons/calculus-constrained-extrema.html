@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.3 条件极值与拉格朗日乘子 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 条件极值与拉格朗日乘子</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-4-6.html">4.2 海森矩阵与多元泰勒展开<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-3.html">3.2 凸优化与拉格朗日函数<span>最优化 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/calculus-inverse-implicit.html">《微积分》6.1 逆函数定理 (inverse function theorem)、隐函数定理 (implicit function theorem) 与正则约束 (regular constraint)</a></li><li><a href="../lessons/mathematics-6-3.html">《最优化》3.2 凸优化 (convex optimization) 与拉格朗日函数 (Lagrangian)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/calculus.html">微积分</a></h2>
+      <details><summary>第 1 章 · 极限、连续与变化率</summary><ol class="contents"><li><a href="../lessons/mathematics-4-1.html"><span class="lesson-number">1.1</span><span>极限与连续性</span></a></li><li><a href="../lessons/mathematics-4-2.html"><span class="lesson-number">1.2</span><span>导数与梯度</span></a></li><li><a href="../lessons/calculus-derivative-rules.html"><span class="lesson-number">1.3</span><span>乘积法则、链式法则与隐函数求导</span></a></li><li><a href="../lessons/calculus-mean-value.html"><span class="lesson-number">1.4</span><span>罗尔定理、中值定理与单调性</span></a></li></ol></details><details><summary>第 2 章 · 一元积分与局部近似</summary><ol class="contents"><li><a href="../lessons/mathematics-4-3.html"><span class="lesson-number">2.1</span><span>积分与微积分基本定理</span></a></li><li><a href="../lessons/calculus-integration-methods.html"><span class="lesson-number">2.2</span><span>换元积分与分部积分</span></a></li><li><a href="../lessons/mathematics-4-4.html"><span class="lesson-number">2.3</span><span>泰勒近似</span></a></li><li><a href="../lessons/calculus-improper-integrals.html"><span class="lesson-number">2.4</span><span>反常积分与绝对收敛</span></a></li></ol></details><details><summary>第 3 章 · 数列、级数与函数近似</summary><ol class="contents"><li><a href="../lessons/mathematics-4-9.html"><span class="lesson-number">3.1</span><span>数项级数、幂级数与收敛半径</span></a></li><li><a href="../lessons/calculus-series-approximation.html"><span class="lesson-number">3.2</span><span>泰勒级数与截断误差</span></a></li></ol></details><details open><summary>第 4 章 · 多元微分与曲率</summary><ol class="contents"><li><a href="../lessons/mathematics-4-5.html"><span class="lesson-number">4.1</span><span>偏导数、雅可比矩阵与链式法则</span></a></li><li><a href="../lessons/mathematics-4-6.html"><span class="lesson-number">4.2</span><span>海森矩阵与多元泰勒展开</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>条件极值与拉格朗日乘子</span></a></li></ol></details><details><summary>第 5 章 · 多元积分与向量微积分</summary><ol class="contents"><li><a href="../lessons/mathematics-4-7.html"><span class="lesson-number">5.1</span><span>多重积分与变量代换</span></a></li><li><a href="../lessons/calculus-line-surface.html"><span class="lesson-number">5.2</span><span>曲线积分与曲面积分</span></a></li><li><a href="../lessons/mathematics-4-8.html"><span class="lesson-number">5.3</span><span>向量微积分与通量</span></a></li><li><a href="../lessons/calculus-integral-theorems.html"><span class="lesson-number">5.4</span><span>格林公式、斯托克斯公式与散度定理</span></a></li></ol></details><details><summary>第 6 章 · 局部坐标、微分形式与积分定理</summary><ol class="contents"><li><a href="../lessons/calculus-inverse-implicit.html"><span class="lesson-number">6.1</span><span>逆函数定理、隐函数定理与正则约束</span></a></li><li><a href="../lessons/calculus-coordinates-transform.html"><span class="lesson-number">6.2</span><span>局部坐标、坐标变换与定向</span></a></li><li><a href="../lessons/calculus-forms.html"><span class="lesson-number">6.3</span><span>微分形式、外微分与拉回</span></a></li><li><a href="../lessons/calculus-general-stokes.html"><span class="lesson-number">6.4</span><span>一般 Stokes 定理与边界定向</span></a></li><li><a href="../lessons/calculus-geometry-proof.html"><span class="lesson-number">6.5</span><span>正则曲面与坐标无关积分</span></a></li><li><a href="../lessons/calculus-geometry-proof-mastery.html"><span class="lesson-number">6.6</span><span>有孔区域的定向与环量</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">正则约束、切空间与拉格朗日乘子</a></li><li><a href="#example">例题 · 固定周长下的面积极值</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.3</span> 多元微分与曲率</p>
+        <h1>条件极值与拉格朗日乘子</h1>
+        <p class="translation" lang="en">(constrained extremum and Lagrange multiplier)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-4-6.html">《微积分》4.2 海森矩阵 (Hessian) 与多元泰勒展开 (multivariate Taylor expansion)</a></li></ul></section><p><strong>可行方向</strong>　等式约束 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>c</mi></mrow></math></span> 把可行点限制在一个水平集上。在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math></span> 一阶连续可微且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02207;</mo><mi>g</mi><mo>&#x02260;</mo><mn>0</mn></mrow></math></span> 的点，它局部是一张正则曲面。寻找约束极值时，只有沿该曲面的变化才是可行方向。</p>
+<section class="topic" id="method"><h2>正则约束、切空间与拉格朗日乘子</h2><p>列乘子方程后还要保留原约束、检查奇异点及边界，并比较候选值。乘子方程仅给必要条件；紧集上连续函数必有极值可帮助确认没有漏掉全局值。</p>
+<p><strong>乘子条件的推导</strong>　设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是曲面上经过候选点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 的光滑曲线。求导 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B3;</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>c</mi></mrow></math></span> 得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02207;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x000B7;</mo><msup><mi>&#x003B3;</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math></span> 在该点沿曲面取极值，则也有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02207;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x000B7;</mo><msup><mi>&#x003B3;</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。正则性保证所有与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02207;</mo><mi>g</mi></mrow></math></span> 垂直的切向量都能如此获得，因此 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02207;</mo><mi>f</mi><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mo>&#x02207;</mo><mi>g</mi></mrow></math></span>。这是候选点的必要条件，最后仍要比较目标值及边界。约束 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 只有可行点 0，目标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>x</mi></mrow></math></span> 在那里同时取最大最小，却因约束梯度为零而没有可用乘子。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>固定周长下的面积极值</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>正边长 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi></mrow></math></span> 满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo>&#x0003D;</mo><mn>10</mn></mrow></math></span>，求面积 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mi>y</mi></mrow></math></span> 的最大值。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>梯度条件为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mi>y</mi><mo>&#x0003D;</mo><mn>5</mn></mrow></math></span>，面积 25。代回可写 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo stretchy="false">&#x00028;</mo><mn>10</mn><mo>&#x02212;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>25</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mn>5</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>，独立证明它是整个可行集上的最大值。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若限制 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x02265;</mo><mn>7</mn></mrow></math></span> 且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，最大值在哪？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>内部驻点 5 不可行。面积在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>7</mn><mo>&#x02264;</mo><mi>x</mi><mo>&#x0003C;</mo><mn>10</mn></mrow></math></span> 递减，故边界 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>7</mn><mo>&#x0002C;</mo><mi>y</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span> 取 21。</p>
+</details>
+</section>
+<p>相关应用见<a href="mathematics-6-3.html">最优化 3.2</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 条件极值与拉格朗日乘子</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-4-6.html">4.2 海森矩阵与多元泰勒展开<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-3.html">3.2 凸优化与拉格朗日函数<span>最优化 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/calculus-inverse-implicit.html">《微积分》6.1 逆函数定理 (inverse function theorem)、隐函数定理 (implicit function theorem) 与正则约束 (regular constraint)</a></li><li><a href="../lessons/mathematics-6-3.html">《最优化》3.2 凸优化 (convex optimization) 与拉格朗日函数 (Lagrangian)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何把约束写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo>&#x02212;</mo><mn>10</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 会使乘子法失去作用？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>可行点上的新约束梯度恒为零，不能提供法向方向，虽然可行集合未变，正则性已丢失。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

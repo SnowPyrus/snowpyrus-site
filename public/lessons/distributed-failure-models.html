@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 消息延迟、进程崩溃与网络分区 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 消息延迟、进程崩溃与网络分区</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-9-1.html">1.1 并行计算、任务依赖与加速上限<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-4-4.html">6.4 网络诊断、抓包与时延分解<span>计算机网络 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-rpc.html">《分布式系统》1.3 远程过程调用 (remote procedure call, RPC) 与失败语义 (failure semantics)</a></li><li><a href="../lessons/distributed-spec-safety.html">《分布式系统》7.1 状态机规约 (state-machine specification)、安全性 (safety) 与活性 (liveness)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details open><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">消息延迟、进程崩溃与网络分区</a></li><li><a href="#method">局部观察与不可区分的执行</a></li><li><a href="#mechanism">超时检测的证据边界</a></li><li><a href="#example">例题 · 心跳中断的可辨识性</a></li><li><a href="#exercise">练习 · 重启后的投票持久性</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 多进程怎样合作</p>
+        <h1>消息延迟、进程崩溃与网络分区</h1>
+        <p class="translation" lang="en">(Distributed Failure Models)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-9-1.html">《分布式系统》1.1 并行计算 (parallel computing)、任务依赖 (task dependency) 与加速上限 (speedup limit)</a></li><li><a href="../lessons/computer-systems-4-4.html">《计算机网络》6.4 网络诊断 (network diagnostics)、抓包 (packet capture) 与时延分解 (latency breakdown)</a></li></ul></section><p><strong>分布式故障模型</strong>　故障模型（failure model）规定系统容许哪些进程或信道偏离正常行为。崩溃停止意味着进程停下后永不恢复，崩溃恢复允许它重新启动，网络分区则使某些仍在运行的节点之间长期无法通信。另须规定消息延迟、时钟误差和持久存储的假设。</p>
+<section class="topic" id="concept"><h2>消息延迟、进程崩溃与网络分区</h2><div class="formal definition">
+<h3>定义 1.2.1</h3>
+<p>崩溃停止模型假定故障进程之后不再执行；崩溃恢复允许重启，需说明哪些状态持久。网络分区使部分仍运行的节点间不能交换消息。异步模型不提供统一消息延迟上界。</p>
+</div>
+<p>两台机器久久没有交谈，可能一台已崩溃，也可能只是消息非常迟。观察相同，容错义务却不同。</p>
+</section><section class="topic" id="method"><h2>局部观察与不可区分的执行</h2><p>把可观察事件和真实故障分开记录。为安全性说明任意长延迟下不得发生的坏结果，为活性说明在何种最终连通、调度与多数节点可用的条件下能完成。</p>
+<p>选取截止时刻 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span>，让执行 A 的对端在发送前崩溃，执行 B 的对端正常但回复延迟到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 以后。观察者在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 前收到的消息完全相同，任何只依据这些消息的确定性决策都会相同。因此纯异步模型中的一次超时无法同时保证从不误报和按时识别真崩溃。</p>
+<p><strong>恢复义务</strong>　若用超时触发新领导者选举，还须确保迟到的旧领导者不能继续提交互相冲突的决定。故障检测可以驱动协议进入下一阶段，安全性应由任期、持久化与相交集合等独立条件支撑。</p>
+</section><section class="topic" id="mechanism"><h2>超时检测的证据边界</h2><p>把 A 已收到的最后心跳定在 t=0。直到 t=100，它只知道没有新消息。世界一中 B 在 t=1 崩溃，世界二中 B 在 t=50 正常发送而消息尚在途中；A 的本地事件序列相同。它可以触发重新选举，却需要投票和任期规则防止在第二种世界中产生两个同时能提交冲突更新的领导者。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>心跳中断的可辨识性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>A 等 B 100 ms 未得心跳，给出两个与该观测一致的执行。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>执行一为 B 已崩溃；执行二为 B 正常发心跳但消息在 120 ms 才到。到第 100 ms 两者对 A 不可区分，只能触发怀疑和协议规定的处理。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 重启后的投票持久性</h2><section class="practice">
+<p>若协议限制每任期一票，重启节点忘了上次给谁投票，有何隐患？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>同一任期可能投两票，破坏多数交集的唯一性推理。模型应要求在答复前持久化相关投票状态。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 消息延迟、进程崩溃与网络分区</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-9-1.html">1.1 并行计算、任务依赖与加速上限<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-4-4.html">6.4 网络诊断、抓包与时延分解<span>计算机网络 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-rpc.html">《分布式系统》1.3 远程过程调用 (remote procedure call, RPC) 与失败语义 (failure semantics)</a></li><li><a href="../lessons/distributed-spec-safety.html">《分布式系统》7.1 状态机规约 (state-machine specification)、安全性 (safety) 与活性 (liveness)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么分区不应等价建模为两边全部崩溃？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>分区两侧各自仍可接收客户操作，并在恢复后传播历史，正是这些同时进展引出一致性约束。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

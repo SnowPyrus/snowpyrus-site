@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.6 位向量语义与带前提的优化 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.6 位向量语义与带前提的优化</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-transform-safety.html">8.3 变换前提、副作用与已定义行为<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/compiler-principles-4-3.html">4.3 数据流分析、活跃变量与不动点<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-2-1.html">1.1 二进制表示、补码与溢出<span>计算机组成原理 · 正文引用</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/compiler-principles.html">编译原理</a></h2>
+      <details><summary>第 1 章 · 从程序文本到执行</summary><ol class="contents"><li><a href="../lessons/compiler-principles-1-1.html"><span class="lesson-number">1.1</span><span>编译器、解释器与程序输入输出</span></a></li><li><a href="../lessons/compiler-principles-1-2.html"><span class="lesson-number">1.2</span><span>前端、中端与后端</span></a></li><li><a href="../lessons/compiler-principles-1-3.html"><span class="lesson-number">1.3</span><span>语义保持与可观察行为</span></a></li></ol></details><details><summary>第 2 章 · 词法与语法分析</summary><ol class="contents"><li><a href="../lessons/compiler-principles-2-1.html"><span class="lesson-number">2.1</span><span>词法分析、词法单元与正则表达式</span></a></li><li><a href="../lessons/computer-systems-7-1.html"><span class="lesson-number">2.2</span><span>语法分析、上下文无关文法与抽象语法树</span></a></li><li><a href="../lessons/compiler-principles-2-3.html"><span class="lesson-number">2.3</span><span>递归下降、预测分析与移进归约</span></a></li></ol></details><details><summary>第 3 章 · 名字、类型与语义</summary><ol class="contents"><li><a href="../lessons/compiler-principles-3-1.html"><span class="lesson-number">3.1</span><span>作用域、名字绑定与符号表</span></a></li><li><a href="../lessons/computer-systems-7-5.html"><span class="lesson-number">3.2</span><span>类型系统、静态检查与语言范式</span></a></li><li><a href="../lessons/computer-systems-7-2.html"><span class="lesson-number">3.3</span><span>解释执行、求值与运行时状态</span></a></li></ol></details><details><summary>第 4 章 · 中间表示与程序分析</summary><ol class="contents"><li><a href="../lessons/computer-systems-7-3.html"><span class="lesson-number">4.1</span><span>中间表示、基本块与控制流图</span></a></li><li><a href="../lessons/compiler-principles-4-2.html"><span class="lesson-number">4.2</span><span>支配关系与静态单赋值</span></a></li><li><a href="../lessons/compiler-principles-4-3.html"><span class="lesson-number">4.3</span><span>数据流分析、活跃变量与不动点</span></a></li></ol></details><details><summary>第 5 章 · 优化与正确性</summary><ol class="contents"><li><a href="../lessons/compiler-principles-5-1.html"><span class="lesson-number">5.1</span><span>常量传播、死代码消除与优化验证</span></a></li><li><a href="../lessons/compiler-principles-5-2.html"><span class="lesson-number">5.2</span><span>别名分析与副作用</span></a></li><li><a href="../lessons/compiler-principles-5-3.html"><span class="lesson-number">5.3</span><span>循环不变代码外提与性能测量</span></a></li></ol></details><details><summary>第 6 章 · 目标代码与运行时</summary><ol class="contents"><li><a href="../lessons/compiler-principles-6-1.html"><span class="lesson-number">6.1</span><span>指令选择与目标指令集</span></a></li><li><a href="../lessons/compiler-principles-6-2.html"><span class="lesson-number">6.2</span><span>寄存器分配、溢出到栈与调用约定</span></a></li><li><a href="../lessons/computer-systems-7-4.html"><span class="lesson-number">6.3</span><span>目标代码、链接、装载与运行时</span></a></li><li><a href="../lessons/compiler-principles-6-4.html"><span class="lesson-number">6.4</span><span>堆管理与垃圾回收</span></a></li></ol></details><details><summary>第 7 章 · 综合实验</summary><ol class="contents"><li><a href="../lessons/compiler-principles-7-1.html"><span class="lesson-number">7.1</span><span>编译测试、差分测试与可复现诊断</span></a></li><li><a href="../lessons/compiler-principles-7-2.html"><span class="lesson-number">7.2</span><span>综合项目与可运行的小语言</span></a></li></ol></details><details open><summary>第 8 章 · 中间表示的优化正确性</summary><ol class="contents"><li><a href="../lessons/compiler-ssa-invariants.html"><span class="lesson-number">8.1</span><span>支配边界、φ 节点与 SSA 不变式</span></a></li><li><a href="../lessons/compiler-dataflow-fixedpoint.html"><span class="lesson-number">8.2</span><span>格、单调框架与迭代不动点</span></a></li><li><a href="../lessons/compiler-transform-safety.html"><span class="lesson-number">8.3</span><span>变换前提、副作用与已定义行为</span></a></li><li><a href="../lessons/compiler-translation-validation.html"><span class="lesson-number">8.4</span><span>翻译验证与有界等价检查</span></a></li><li><a href="../lessons/compiler-pass-study.html"><span class="lesson-number">8.5</span><span>优化验证报告与性能回归</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">8.6</span><span>位向量语义与带前提的优化</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">位向量语义与带前提的优化</a></li><li><a href="#method">模算术、序关系与优化条件</a></li><li><a href="#mechanism">位宽边界与最小反例</a></li><li><a href="#example">例题 · 定宽移位组合的合法性</a></li><li><a href="#exercise">练习 · 带前提变换的充分条件</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>8.6</span> 中间表示的优化正确性</p>
+        <h1>位向量语义与带前提的优化</h1>
+        <p class="translation" lang="en">(Bit Vectors and Conditional Optimizations)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/compiler-transform-safety.html">《编译原理》8.3 变换前提 (transformation precondition)、副作用 (side effect) 与已定义行为 (defined behavior)</a></li><li><a href="../lessons/compiler-principles-4-3.html">《编译原理》4.3 数据流分析 (data-flow analysis)、活跃变量 (live variable) 与不动点 (fixed point)</a></li></ul></section><p><strong>位向量优化</strong>　定长位向量（bit vector）由位宽和位模式决定，普通加乘可按模 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mi>w</mi></msup></mrow></math></span> 建模。要把数学整数的恒等式用作编译改写，还须检查被解释为有符号还是无符号、移位及除法如何定义，以及溢出在源与目标语义中起何作用。</p>
+<section class="topic" id="concept"><h2>位向量语义与带前提的优化</h2><div class="formal definition">
+<h3>定义 8.6.1</h3>
+<p>宽度 w 的无符号位向量加乘按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mi>w</mi></msup></mrow></math></span> 取模。逻辑右移补零，算术右移的高位规则不同。优化可在明确前提下成立，涉及未定义、毒值等 IR 特性时须使用实际指令语义。</p>
+</div>
+<p>数学整数乘二再除二等于原值；固定位宽先截断乘积，再解释除法，答案可能不同。</p>
+</section><section class="topic" id="method"><h2>模算术、序关系与优化条件</h2><p>写出位宽、操作的有无符号解释与溢出承诺。找让被截高位为一的输入作为反例，再推出可检查条件，或以完整位向量公式验证。</p>
+<p>边界反例也可用<a href="computer-systems-2-1.html">补码与无符号表示</a>逐位核算，先区分位图相同和数值解释相同。</p>
+<p>例如对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></span> 位无符号整数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0003E;</mo><mi>x</mi></mrow></math></span> 在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><msup><mn>2</mn><mi>w</mi></msup><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 时为假，因为加一回绕为 0。若能证明 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>x</mi><mo>&#x0003C;</mo><msup><mn>2</mn><mi>w</mi></msup><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>，则该比较可以折成真。等号与次序在模算术下行为不同，整环中常见的“同时加一个数不改大小”不能直接借用。</p>
+<p>可将合法性查询写成“存在满足前提、令原式与新式结果不同的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></span> 位模式吗”。用小位宽穷举有助于找到与回绕有关的最小反例，若要对任意位宽下结论，还需逐宽证明或符号推导；一个 8 位检查并不自动覆盖 64 位。</p>
+</section><section class="topic" id="mechanism"><h2>位宽边界与最小反例</h2><p>写 x 的八个位为 b₇b₆…b₀。八位左移一位变 b₆…b₀0，再逻辑右移一位成 0b₆…b₀，故结果总等于 x 与二进制 01111111 做按位与。它等于 x 当且仅当 b₇=0。若后半改为算术右移，填入的位由新符号位决定，便是另一条待证命题，不能沿用这个结论。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>定宽移位组合的合法性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>8 位无符号，试将 (x 左移 1) 再逻辑右移 1 变为 x。测试 x=200。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>200 为 11001000，左移并截断得 10010000，逻辑右移得 01001000=72。一般结果等于 x 的低七位，只有高位本来为零时等于 x。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 带前提变换的充分条件</h2><section class="practice">
+<p>若范围分析可靠给 0≤x≤100，原替换可采用吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>可，因为全部取值小于 128，左移前最高位为零。范围推断若失真会恢复前例错误。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.6 位向量语义与带前提的优化</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-transform-safety.html">8.3 变换前提、副作用与已定义行为<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/compiler-principles-4-3.html">4.3 数据流分析、活跃变量与不动点<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-2-1.html">1.1 二进制表示、补码与溢出<span>计算机组成原理 · 正文引用</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>把字节先扩为十六位再运算会怎样？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>零扩展后左移不丢原八位信息，再以十六位逻辑右移可还原。中间位宽改变了变换的合法前提。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

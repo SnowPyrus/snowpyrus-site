@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.4 学习曲线、效应量与模型诊断 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.4 学习曲线、效应量与模型诊断</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/statistical-learning-3-1.html">3.1 交叉验证、超参数与模型选择<span>统计学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-2.html">3.2 重抽样比较、成对重抽样与分组重抽样<span>统计学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-3.html">3.3 岭回归与 Lasso 的惩罚目标、相关特征的系数收缩与变量选择、偏差–方差权衡<span>统计学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/machine-learning-6-2.html">6.2 误差分析与学习曲线<span>机器学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-5-2.html">《建模方法与验证》3.2 模型比较 (model comparison) 与建模报告 (modeling report)</a></li><li><a href="../lessons/machine-learning-6-2.html">《机器学习》6.2 误差分析 (error analysis) 与学习曲线 (learning curve)</a></li><li><a href="../lessons/statistical-learning-7-7.html">《统计学习》7.7 综合项目 (capstone project) 与模型比较</a></li><li><a href="../lessons/statistical-model-identifiability.html">《统计学习》8.4 模型选择一致性 (model selection consistency)、支持集 (support set) 与共线性 (collinearity)</a></li><li><a href="../lessons/deep-learning-3-5.html">《深度学习》3.5 训练诊断 (training diagnostics)、基线 (baseline) 与学习曲线 (learning curves)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/statistical-learning.html">统计学习</a></h2>
+      <details><summary>第 1 章 · 用数据学习预测规则</summary><ol class="contents"><li><a href="../lessons/statistical-learning-1-1.html"><span class="lesson-number">1.1</span><span>统计学习与监督学习</span></a></li><li><a href="../lessons/statistical-learning-1-2.html"><span class="lesson-number">1.2</span><span>线性回归与最小二乘</span></a></li><li><a href="../lessons/statistical-learning-1-3.html"><span class="lesson-number">1.3</span><span>逻辑回归与线性分类</span></a></li><li><a href="../lessons/statistical-learning-1-4.html"><span class="lesson-number">1.4</span><span>线性判别分析</span></a></li><li><a href="../lessons/statistical-learning-1-5.html"><span class="lesson-number">1.5</span><span>广义线性模型与连接函数</span></a></li></ol></details><details><summary>第 2 章 · 从直线到灵活拟合</summary><ol class="contents"><li><a href="../lessons/statistical-learning-2-1.html"><span class="lesson-number">2.1</span><span>基函数与样条</span></a></li><li><a href="../lessons/statistical-learning-2-2.html"><span class="lesson-number">2.2</span><span>核平滑与带宽</span></a></li><li><a href="../lessons/statistical-learning-2-3.html"><span class="lesson-number">2.3</span><span>原型方法与最近邻</span></a></li><li><a href="../lessons/statistical-learning-2-4.html"><span class="lesson-number">2.4</span><span>支持向量机与核技巧</span></a></li><li><a href="../lessons/statistical-learning-2-5.html"><span class="lesson-number">2.5</span><span>稳健回归与分位数回归</span></a></li><li><a href="../lessons/statistical-learning-2-6.html"><span class="lesson-number">2.6</span><span>广义加性模型与平滑项</span></a></li></ol></details><details open><summary>第 3 章 · 如何比较和解释模型结果</summary><ol class="contents"><li><a href="../lessons/statistical-learning-3-1.html"><span class="lesson-number">3.1</span><span>交叉验证、超参数与模型选择</span></a></li><li><a href="../lessons/statistical-learning-3-2.html"><span class="lesson-number">3.2</span><span>重抽样比较、成对重抽样与分组重抽样</span></a></li><li><a href="../lessons/statistical-learning-3-3.html"><span class="lesson-number">3.3</span><span>岭回归与 Lasso 的惩罚目标、相关特征的系数收缩与变量选择、偏差–方差权衡</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.4</span><span>学习曲线、效应量与模型诊断</span></a></li><li><a href="../lessons/statistical-learning-3-5.html"><span class="lesson-number">3.5</span><span>区块自助法与依赖样本</span></a></li></ol></details><details><summary>第 4 章 · 组合和扩展预测模型</summary><ol class="contents"><li><a href="../lessons/statistical-learning-4-1.html"><span class="lesson-number">4.1</span><span>决策树、节点分裂与剪枝</span></a></li><li><a href="../lessons/statistical-learning-4-2.html"><span class="lesson-number">4.2</span><span>装袋与随机森林</span></a></li><li><a href="../lessons/statistical-learning-4-3.html"><span class="lesson-number">4.3</span><span>提升方法与梯度提升</span></a></li><li><a href="../lessons/statistical-learning-4-4.html"><span class="lesson-number">4.4</span><span>模型平均与堆叠</span></a></li><li><a href="../lessons/statistical-learning-4-5.html"><span class="lesson-number">4.5</span><span>神经网络与非线性预测</span></a></li></ol></details><details><summary>第 5 章 · 没有标签怎样发现结构</summary><ol class="contents"><li><a href="../lessons/statistical-learning-5-1.html"><span class="lesson-number">5.1</span><span>聚类与簇验证</span></a></li><li><a href="../lessons/statistical-learning-5-2.html"><span class="lesson-number">5.2</span><span>主成分分析</span></a></li><li><a href="../lessons/statistical-learning-5-3.html"><span class="lesson-number">5.3</span><span>混合模型与期望最大化</span></a></li><li><a href="../lessons/statistical-learning-5-4.html"><span class="lesson-number">5.4</span><span>流形学习与低维表示</span></a></li><li><a href="../lessons/statistical-learning-5-5.html"><span class="lesson-number">5.5</span><span>半监督学习与主动学习</span></a></li></ol></details><details><summary>第 6 章 · 图结构、高维数据与学习保证</summary><ol class="contents"><li><a href="../lessons/statistical-learning-6-1.html"><span class="lesson-number">6.1</span><span>无向图模型与条件独立</span></a></li><li><a href="../lessons/statistical-learning-6-2.html"><span class="lesson-number">6.2</span><span>高维统计与稀疏性</span></a></li><li><a href="../lessons/statistical-learning-6-3.html"><span class="lesson-number">6.3</span><span>经验风险与泛化界</span></a></li><li><a href="../lessons/statistical-learning-6-4.html"><span class="lesson-number">6.4</span><span>贝叶斯模型与后验预测</span></a></li><li><a href="../lessons/statistical-learning-6-5.html"><span class="lesson-number">6.5</span><span>信息准则、AIC 与 BIC</span></a></li></ol></details><details><summary>第 7 章 · 含时间依赖的数据与综合比较</summary><ol class="contents"><li><a href="../lessons/statistical-learning-7-1.html"><span class="lesson-number">7.1</span><span>时间序列、趋势与自相关</span></a></li><li><a href="../lessons/statistical-learning-7-2.html"><span class="lesson-number">7.2</span><span>自回归与滚动评估</span></a></li><li><a href="../lessons/statistical-learning-7-3.html"><span class="lesson-number">7.3</span><span>自回归移动平均、差分与 ARIMA</span></a></li><li><a href="../lessons/statistical-learning-7-4.html"><span class="lesson-number">7.4</span><span>协整与误差修正模型</span></a></li><li><a href="../lessons/statistical-learning-7-5.html"><span class="lesson-number">7.5</span><span>条件异方差与 GARCH</span></a></li><li><a href="../lessons/statistical-learning-7-6.html"><span class="lesson-number">7.6</span><span>统计状态空间模型与滤波</span></a></li><li><a href="../lessons/statistical-learning-7-7.html"><span class="lesson-number">7.7</span><span>综合项目与模型比较</span></a></li></ol></details><details><summary>第 8 章 · 高维模型的可证明条件</summary><ol class="contents"><li><a href="../lessons/statistical-highdimensional-noise.html"><span class="lesson-number">8.1</span><span>高维得分、统一尾界与正则化尺度</span></a></li><li><a href="../lessons/statistical-lasso-basic.html"><span class="lesson-number">8.2</span><span>相关特征下的 Lasso 基本不等式与受限特征值</span></a></li><li><a href="../lessons/statistical-highdimensional-covariance.html"><span class="lesson-number">8.3</span><span>样本协方差、谱误差与结构化收缩</span></a></li><li><a href="../lessons/statistical-model-identifiability.html"><span class="lesson-number">8.4</span><span>模型选择一致性、支持集与共线性</span></a></li><li><a href="../lessons/statistical-theory-experiment.html"><span class="lesson-number">8.5</span><span>理论假设诊断与有限样本对照</span></a></li><li><a href="../lessons/statistical-theory-experiment-mastery.html"><span class="lesson-number">8.6</span><span>可识别性与变量选择的误差下界</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">训练规模与学习曲线</a></li><li><a href="#derivation">配对验证损失的样本差值</a></li><li><a href="#example">同一验证集上的模型曲线</a></li><li><a href="#exercise">重复训练的不确定性</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.4</span> 如何比较和解释模型结果</p>
+        <h1>学习曲线、效应量与模型诊断</h1>
+        <p class="translation" lang="en">(Learning Curves and Effect Sizes)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/statistical-learning-3-1.html">《统计学习》3.1 交叉验证 (cross-validation)、超参数 (hyperparameter) 与模型选择 (model selection)</a></li><li><a href="../lessons/statistical-learning-3-2.html">《统计学习》3.2 重抽样比较 (resampling-based comparison)、成对重抽样 (paired resampling) 与分组重抽样 (grouped resampling)</a></li><li><a href="../lessons/statistical-learning-3-3.html">《统计学习》3.3 岭回归与 Lasso 的惩罚目标、相关特征的系数收缩与变量选择、偏差–方差权衡</a></li></ul></section><p><strong>学习曲线</strong>　学习曲线（learning curve）描述训练样本量改变时，同一学习程序的训练和验证误差怎样变化。数据划分、模型选择预算及评价人群若同时改变，图上差异就难以解释为增加样本的作用。</p>
+<section class="topic" id="method"><h2>训练规模与学习曲线</h2><p>取一组递增训练量，使用相同独立评估对象和处理流程，报告训练误差、验证误差及配对不确定性。明确效应的业务单位，例如绝对百分点或时间节省量，并检查残差随预测值、分组和数据来源的模式。单个训练–验证间隙不能单独识别所有原因。</p>
+<p><strong>两层波动</strong>　固定验证集可以让不同训练规模共享同一批测试难度，却仍留下训练抽样与算法随机性的波动。若每个规模只画一次训练结果，偶然抽到容易的训练集就可能制造虚假的下降。可在同一独立验证目标上重复抽取训练子集，对每次配对记录 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x02113;</mi><mo stretchy="false">&#x00028;</mo><msub><mi>f</mi><mrow><msub><mi>n</mi><mn>2</mn></msub></mrow></msub><mo>&#x0002C;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>&#x02113;</mi><mo stretchy="false">&#x00028;</mo><msub><mi>f</mi><mrow><msub><mi>n</mi><mn>1</mn></msub></mrow></msub><mo>&#x0002C;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若经过反复查看曲线决定在哪个规模停止，再报告同一验证误差，应另留独立样本检验该选择。</p>
+</section><section class="topic" id="derivation"><h2>配对验证损失的样本差值</h2><p>在 100 个相同评估对象上，若 5 例只有基准错、3 例只有候选错、7 例两者都错，则基准错误 12 次、候选错误 10 次。差的 2 个百分点来自 5 与 3 的不一致对。两个错误率相同的对照试验若不一致对数量不同，配对差的抽样误差也会不同。制作学习曲线时各训练规模可重复使用这批验证对象；用它选了规模后，再用独立测试集估最终效果。</p>
+</section><section class="topic" id="example"><h2>同一验证集上的模型曲线</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>样本量 100 时训练误差率 2%、验证 18%，样本量 1,000 时分别 6%、10%。各次均用同一验证集，基准在这批样本上的错误率为 12%。比较两种训练规模的泛化间隙，并按百分点和相对降幅两种口径比较较大模型与基准。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>训练–验证差从 16 降至 4 个百分点，较大样本的验证误差比基准低 2 个百分点，相对降幅约 16.7%。这些是点估计，应按同一验证案例的配对差处理不确定性。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>重复训练的不确定性</h2><section class="practice">
+<h3>练习</h3>
+<p>在新设备子群上，模型错误率为 25%，基准错误率为 15%。模型在该子群上相对基准改善还是退化，差多少个百分点？还需报告哪些信息？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>该子群模型损失高 10 个百分点，应报告覆盖与样本数，检查测量差异和训练代表性。总体平均不能替代子群诊断。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.4 学习曲线、效应量与模型诊断</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/statistical-learning-3-1.html">3.1 交叉验证、超参数与模型选择<span>统计学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-2.html">3.2 重抽样比较、成对重抽样与分组重抽样<span>统计学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-3.html">3.3 岭回归与 Lasso 的惩罚目标、相关特征的系数收缩与变量选择、偏差–方差权衡<span>统计学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/machine-learning-6-2.html">6.2 误差分析与学习曲线<span>机器学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-5-2.html">《建模方法与验证》3.2 模型比较 (model comparison) 与建模报告 (modeling report)</a></li><li><a href="../lessons/machine-learning-6-2.html">《机器学习》6.2 误差分析 (error analysis) 与学习曲线 (learning curve)</a></li><li><a href="../lessons/statistical-learning-7-7.html">《统计学习》7.7 综合项目 (capstone project) 与模型比较</a></li><li><a href="../lessons/statistical-model-identifiability.html">《统计学习》8.4 模型选择一致性 (model selection consistency)、支持集 (support set) 与共线性 (collinearity)</a></li><li><a href="../lessons/deep-learning-3-5.html">《深度学习》3.5 训练诊断 (training diagnostics)、基线 (baseline) 与学习曲线 (learning curves)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>两条误差曲线都高且继续加数据变化很小，怎样区分原因？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>比较更合适的特征或较丰富模型、复核标签噪声及测量范围；观察到的平台并不能唯一证明不可约误差。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

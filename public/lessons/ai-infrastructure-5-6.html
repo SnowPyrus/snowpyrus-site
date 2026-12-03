@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.7 多租户、容量规划与资源配额 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.7 多租户、容量规划与资源配额</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-5-3.html">5.3 服务容量、限流与尾延迟<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-5-5.html">5.6 错误预算与燃尽率<span>AI 工程基础设施 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ai-infrastructure-7-4.html">《AI 工程基础设施》7.4 检索服务验收 (retrieval service acceptance) 与可观测性 (observability)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/ai-infrastructure.html">AI 工程基础设施</a></h2>
+      <details><summary>第 1 章 · 数据、实验与复现</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-1-1.html"><span class="lesson-number">1.1</span><span>数据流水线与数据血缘</span></a></li><li><a href="../lessons/ai-infrastructure-1-2.html"><span class="lesson-number">1.2</span><span>随机种子与可复现性</span></a></li><li><a href="../lessons/ai-infrastructure-1-3.html"><span class="lesson-number">1.3</span><span>实验追踪、版本控制与产物</span></a></li><li><a href="../lessons/ai-infrastructure-1-4.html"><span class="lesson-number">1.4</span><span>数据契约与特征一致性</span></a></li></ol></details><details><summary>第 2 章 · 计算资源、运行环境与调度</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-2-1.html"><span class="lesson-number">2.1</span><span>中央处理器、图形处理器与显存</span></a></li><li><a href="../lessons/ai-infrastructure-2-2.html"><span class="lesson-number">2.2</span><span>容器、依赖锁定与环境隔离</span></a></li><li><a href="../lessons/ai-infrastructure-2-3.html"><span class="lesson-number">2.3</span><span>作业调度、排队与超时</span></a></li><li><a href="../lessons/ai-infrastructure-2-4.html"><span class="lesson-number">2.4</span><span>性能剖析与资源预算</span></a></li></ol></details><details><summary>第 3 章 · 规模化训练与产物管理</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-3-1.html"><span class="lesson-number">3.1</span><span>数据并行与梯度聚合</span></a></li><li><a href="../lessons/ai-infrastructure-3-2.html"><span class="lesson-number">3.2</span><span>模型并行与混合精度</span></a></li><li><a href="../lessons/ai-infrastructure-state-sharding.html"><span class="lesson-number">3.3</span><span>训练状态分片与峰值显存</span></a></li><li><a href="../lessons/ai-infrastructure-3-3.html"><span class="lesson-number">3.4</span><span>检查点与训练恢复</span></a></li><li><a href="../lessons/ai-infrastructure-3-4.html"><span class="lesson-number">3.5</span><span>流水线编排与产物验证</span></a></li></ol></details><details><summary>第 4 章 · 模型怎样上线</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-4-1.html"><span class="lesson-number">4.1</span><span>模型注册表、版本与别名</span></a></li><li><a href="../lessons/ai-infrastructure-4-2.html"><span class="lesson-number">4.2</span><span>在线推理与批量推理</span></a></li><li><a href="../lessons/ai-infrastructure-4-3.html"><span class="lesson-number">4.3</span><span>影子模式与在线评估</span></a></li><li><a href="../lessons/ai-infrastructure-4-4.html"><span class="lesson-number">4.4</span><span>灰度发布与回滚</span></a></li><li><a href="../lessons/ai-infrastructure-4-5.html"><span class="lesson-number">4.5</span><span>部署配置与模型压缩</span></a></li><li><a href="../lessons/ai-infrastructure-4-6.html"><span class="lesson-number">4.6</span><span>键值缓存、前缀缓存与失效</span></a></li><li><a href="../lessons/ai-infrastructure-4-7.html"><span class="lesson-number">4.7</span><span>在线对照实验、分配单位与效果评估</span></a></li></ol></details><details open><summary>第 5 章 · 怎样看出线上有问题</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-5-1.html"><span class="lesson-number">5.1</span><span>可观测性、监控与告警</span></a></li><li><a href="../lessons/ai-infrastructure-5-2.html"><span class="lesson-number">5.2</span><span>配置管理与配置漂移</span></a></li><li><a href="../lessons/ai-infrastructure-5-3.html"><span class="lesson-number">5.3</span><span>服务容量、限流与尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-5-4.html"><span class="lesson-number">5.4</span><span>服务等级目标与线上漂移</span></a></li><li><a href="../lessons/infra-delayed-label-retraining.html"><span class="lesson-number">5.5</span><span>标签延迟下的重训触发、影子评估与回滚条件</span></a></li><li><a href="../lessons/ai-infrastructure-5-5.html"><span class="lesson-number">5.6</span><span>错误预算与燃尽率</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.7</span><span>多租户、容量规划与资源配额</span></a></li><li><a href="../lessons/ai-infrastructure-5-7.html"><span class="lesson-number">5.8</span><span>分布式追踪与单位请求成本</span></a></li></ol></details><details><summary>第 6 章 · 故障恢复与发布验收</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-6-1.html"><span class="lesson-number">6.1</span><span>备份、恢复点目标与恢复时间目标</span></a></li><li><a href="../lessons/ai-infrastructure-6-2.html"><span class="lesson-number">6.2</span><span>事件响应与证据保全</span></a></li><li><a href="../lessons/ai-infrastructure-6-3.html"><span class="lesson-number">6.3</span><span>访问控制与供应链验证</span></a></li><li><a href="../lessons/ai-infrastructure-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与发布验收</span></a></li></ol></details><details><summary>第 7 章 · 检索基础设施与索引演进</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-7-1.html"><span class="lesson-number">7.1</span><span>向量索引、近似近邻搜索与召回–延迟权衡</span></a></li><li><a href="../lessons/ai-infrastructure-7-2.html"><span class="lesson-number">7.2</span><span>索引版本、数据新鲜度与删除可见性</span></a></li><li><a href="../lessons/ai-infrastructure-7-3.html"><span class="lesson-number">7.3</span><span>索引重建、并行写入与一致切换</span></a></li><li><a href="../lessons/ai-infrastructure-7-4.html"><span class="lesson-number">7.4</span><span>检索服务验收与可观测性</span></a></li></ol></details><details><summary>第 8 章 · 训练扩展与推理服务容量</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-training-scaling.html"><span class="lesson-number">8.1</span><span>扩展效率、通信重叠与瓶颈</span></a></li><li><a href="../lessons/ai-infrastructure-inference-budget.html"><span class="lesson-number">8.2</span><span>预填充、解码、连续批处理与分页缓存</span></a></li><li><a href="../lessons/ai-infrastructure-latency-reliability.html"><span class="lesson-number">8.3</span><span>尾部延迟、排队效应与过载控制</span></a></li><li><a href="../lessons/ai-infrastructure-version-protocol.html"><span class="lesson-number">8.4</span><span>跨版本兼容性与回滚验证</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report-mastery.html"><span class="lesson-number">8.5</span><span>并行扇出与相关尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report.html"><span class="lesson-number">8.6</span><span>容量验收与运行证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">多租户隔离、保障与配额</a></li><li><a href="#example">设备故障后的容量余量</a></li><li><a href="#exercise">异质请求的资源单位</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.7</span> 怎样看出线上有问题</p>
+        <h1>多租户、容量规划与资源配额</h1>
+        <p class="translation" lang="en">(multi-tenancy, capacity planning, and resource quota)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/ai-infrastructure-5-3.html">《AI 工程基础设施》5.3 服务容量 (service capacity)、限流 (rate limiting) 与尾延迟 (tail latency)</a></li><li><a href="../lessons/ai-infrastructure-5-5.html">《AI 工程基础设施》5.6 错误预算 (error budget) 与燃尽率 (burn rate)</a></li></ul></section><p><strong>共享资源</strong>　多租户服务（multi-tenancy）让不同业务共享设备和调度器。容量规划须分别建模可用总资源、各租户最低保障、日常上限与可借的闲置容量。按请求数平均分配，只有各请求资源耗用相近时才代表相似的服务成本。</p>
+<section class="topic" id="method"><h2>多租户隔离、保障与配额</h2><p>多租户系统共享设备、缓存、并发槽与带宽。配额限制单一租户占用，保证额度则承诺资源紧张时至少可分得多少，两者语义不同。突发借用需规定何时归还、如何公平排队。</p>
+<p>容量规划应按请求实际成本计量，例如输入长度、输出词元与峰值缓存，而非只数请求。先界定故障时仍可承载的容量，再在该容量内分配保证。</p>
+<p><strong>故障预算</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 台同型设备每台可稳定供给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> 个工作单位/秒，承诺在一台不可用时仍满足最低保障 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mi>i</mi></msub></mrow></math></span>，必要条件为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>g</mi><mi>i</mi></msub><mo>&#x02264;</mo><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mi>C</mi></mrow></math></span>。这仍未考虑供应碎片、模型副本放置和长短任务对延迟的不同影响。若租户 A 的平均输入为 B 的四倍，最好用词元或经测量的设备时间补充请求率。验收应在故障容量和混合请求下同时检查每租户的实际服务质量。</p>
+<p><strong>副本放置约束</strong>　假设两台余下的设备各有 10 GiB 可用显存，甲、乙两个模型的副本各需 6 GiB。同机放不下两个副本，因此至多各保留一个。若甲的最低吞吐要求必须有两个不可分割的副本，乙又至少须有一个，单看总吞吐还可能误判为可行，按设备逐一放置却无解。验收时应把模型大小、设备可用内存、可部署的副本数和每副本在混合负载下实测的吞吐一起核对，才能判断故障后具体由哪台机器履约。</p>
+</section><section class="topic" id="example"><h2>设备故障后的容量余量</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>三台同型设备在既定尾延迟下每台可服务 100 单位负载/秒。要求失去一台后仍服务，租户 A、B 保证分别为 120 与 60。求可承诺的剩余保证。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>故障情形容量为 200，扣去保证 180，余 20。正常总容量 300，其中超出故障容量的部分可做可撤销突发，但不能再次作为同等级故障保证出售。还要验证负载可均匀迁移。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>异质请求的资源单位</h2><section class="practice">
+<h3>练习</h3>
+<p>若 A 的请求每个平均消耗 4 单位、B 为 1，给二者同样 20 请求/秒是否等成本？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不等。A 约占 80 单位，B 占 20；按工作量配额或按类别拆分更接近真实资源。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.7 多租户、容量规划与资源配额</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-5-3.html">5.3 服务容量、限流与尾延迟<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-5-5.html">5.6 错误预算与燃尽率<span>AI 工程基础设施 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ai-infrastructure-7-4.html">《AI 工程基础设施》7.4 检索服务验收 (retrieval service acceptance) 与可观测性 (observability)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何全系统平均 SLO 达标还可能违背租户保证？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>大租户表现可掩盖小租户排队或被驱逐，需按租户与优先级分别核验。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

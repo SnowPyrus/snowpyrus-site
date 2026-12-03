@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.4 监督学习、无监督学习与强化学习 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 监督学习、无监督学习与强化学习</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/machine-learning-1-2.html">1.2 分类、回归与任务定义<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/artificial-intelligence-6-2.html">6.2 强化学习、时序差分与 Q 学习<span>人工智能基础 · 延伸</span></a><a class="graph-neighbor" href="../lessons/artificial-intelligence-6-6.html">6.6 离线强化学习与分布约束<span>人工智能基础 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/machine-learning-5-1.html">《机器学习》5.1 聚类 (clustering)、距离度量 (distance metric) 与簇验证 (cluster validation)</a></li><li><a href="../lessons/machine-learning-5-4.html">《机器学习》5.4 半监督学习 (semi-supervised learning) 与主动学习 (active learning)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/machine-learning.html">机器学习</a></h2>
+      <details open><summary>第 1 章 · 从数据到学习任务</summary><ol class="contents"><li><a href="../lessons/machine-learning-1-1.html"><span class="lesson-number">1.1</span><span>样本、特征与标签</span></a></li><li><a href="../lessons/machine-learning-1-2.html"><span class="lesson-number">1.2</span><span>分类、回归与任务定义</span></a></li><li><a href="../lessons/machine-learning-1-3.html"><span class="lesson-number">1.3</span><span>模型、参数与预测分数</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.4</span><span>监督学习、无监督学习与强化学习</span></a></li></ol></details><details><summary>第 2 章 · 模型怎样学习</summary><ol class="contents"><li><a href="../lessons/machine-learning-2-1.html"><span class="lesson-number">2.1</span><span>损失函数、训练目标与经验风险</span></a></li><li><a href="../lessons/machine-learning-2-2.html"><span class="lesson-number">2.2</span><span>参数更新、梯度下降与学习率</span></a></li><li><a href="../lessons/machine-learning-2-3.html"><span class="lesson-number">2.3</span><span>非线性、特征变换与表示能力</span></a></li><li><a href="../lessons/machine-learning-2-4.html"><span class="lesson-number">2.4</span><span>训练、推理与批量预测</span></a></li></ol></details><details><summary>第 3 章 · 从数据准备到独立评估</summary><ol class="contents"><li><a href="../lessons/machine-learning-3-1.html"><span class="lesson-number">3.1</span><span>训练集、验证集与测试集</span></a></li><li><a href="../lessons/machine-learning-3-2.html"><span class="lesson-number">3.2</span><span>特征预处理与流水线</span></a></li><li><a href="../lessons/machine-learning-3-3.html"><span class="lesson-number">3.3</span><span>基线、评估指标与误差代价</span></a></li><li><a href="../lessons/machine-learning-3-4.html"><span class="lesson-number">3.4</span><span>过拟合、泛化与数据泄漏</span></a></li></ol></details><details><summary>第 4 章 · 常用监督模型怎样选</summary><ol class="contents"><li><a href="../lessons/machine-learning-4-1.html"><span class="lesson-number">4.1</span><span>线性回归与逻辑回归，及同一回归样本上的最小二乘、岭回归和 Lasso</span></a></li><li><a href="../lessons/machine-learning-4-2.html"><span class="lesson-number">4.2</span><span>近邻方法、距离与尺度</span></a></li><li><a href="../lessons/machine-learning-4-3.html"><span class="lesson-number">4.3</span><span>决策树、随机森林与提升</span></a></li><li><a href="../lessons/machine-learning-4-4.html"><span class="lesson-number">4.4</span><span>支持向量机、间隔与特征映射</span></a></li></ol></details><details><summary>第 5 章 · 从无标签和少标签数据学习</summary><ol class="contents"><li><a href="../lessons/machine-learning-5-1.html"><span class="lesson-number">5.1</span><span>聚类、距离度量与簇验证</span></a></li><li><a href="../lessons/machine-learning-5-2.html"><span class="lesson-number">5.2</span><span>降维与主成分分析</span></a></li><li><a href="../lessons/machine-learning-5-3.html"><span class="lesson-number">5.3</span><span>异常检测与异常分数</span></a></li><li><a href="../lessons/machine-learning-5-4.html"><span class="lesson-number">5.4</span><span>半监督学习与主动学习</span></a></li></ol></details><details><summary>第 6 章 · 选模型并完成一次可复现实验</summary><ol class="contents"><li><a href="../lessons/machine-learning-6-1.html"><span class="lesson-number">6.1</span><span>交叉验证与超参数选择，以正则化强度为例</span></a></li><li><a href="../lessons/machine-learning-6-2.html"><span class="lesson-number">6.2</span><span>误差分析与学习曲线</span></a></li><li><a href="../lessons/machine-learning-6-3.html"><span class="lesson-number">6.3</span><span>实验复现与对照试验</span></a></li><li><a href="../lessons/machine-learning-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与模型交付</span></a></li></ol></details><details><summary>第 7 章 · 从经验风险到泛化保证</summary><ol class="contents"><li><a href="../lessons/machine-learning-pac.html"><span class="lesson-number">7.1</span><span>概率近似正确学习与样本复杂度</span></a></li><li><a href="../lessons/machine-learning-uniform-convergence.html"><span class="lesson-number">7.2</span><span>一致收敛与超额风险</span></a></li><li><a href="../lessons/machine-learning-vc-dimension.html"><span class="lesson-number">7.3</span><span>打散、VC 维与增长函数</span></a></li><li><a href="../lessons/machine-learning-rademacher.html"><span class="lesson-number">7.4</span><span>Rademacher 复杂度与对称化</span></a></li><li><a href="../lessons/machine-learning-risk-evidence.html"><span class="lesson-number">7.5</span><span>泛化界检验与独立测试误差</span></a></li></ol></details><details><summary>第 8 章 · 复杂数据条件下的建模证据</summary><ol class="contents"><li><a href="../lessons/ml-grouped-temporal-validation.html"><span class="lesson-number">8.1</span><span>分组验证、时序验证与嵌套评估</span></a></li><li><a href="../lessons/ml-metric-selection.html"><span class="lesson-number">8.2</span><span>成本敏感学习、类别权重与阈值选择</span></a></li><li><a href="../lessons/ml-controlled-ablations.html"><span class="lesson-number">8.3</span><span>消融实验、交互效应与资源约束</span></a></li><li><a href="../lessons/ml-uncertain-comparison.html"><span class="lesson-number">8.4</span><span>配对误差、模型选择偏差与失败分析</span></a></li><li><a href="../lessons/ml-professional-handoff.html"><span class="lesson-number">8.5</span><span>模型交付、可复跑流水线与验收指标</span></a></li><li><a href="../lessons/ml-professional-handoff-mastery.html"><span class="lesson-number">8.6</span><span>独立抽样单位与部署风险</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">监督、无监督与序贯反馈</a></li><li><a href="#understanding">可观测反馈与学习目标</a></li><li><a href="#example">三类记录的学习条件</a></li><li><a href="#exercise">行为克隆的监督标签</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.4</span> 从数据到学习任务</p>
+        <h1>监督学习、无监督学习与强化学习</h1>
+        <p class="translation" lang="en">(Supervised, unsupervised, and reinforcement learning)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/machine-learning-1-2.html">《机器学习》1.2 分类 (classification)、回归 (regression) 与任务定义 (task formulation)</a></li></ul></section><p><strong>反馈形式</strong>　监督学习从输入和已观察结果的配对中学习，非监督学习刻画输入自身的结构，强化学习（reinforcement learning）考虑行动如何改变后续状态、奖励和可见资料。领域相同并不保证学习问题相同，要看观察到哪一类反馈。</p>
+<section class="topic" id="method"><h2>监督、无监督与序贯反馈</h2><p>监督学习观察输入与目标输出的配对，学习在新输入上预测标签。无监督学习主要依靠输入本身的结构，例如把天气曲线分群。强化学习中的策略采取行动、改变后续状态并获得回报，需要考虑多步后果和未选行动的反馈缺失。一个系统可组合这些方法，例如用监督学习得到温度预测，再供规划器选择控制动作。</p>
+<p><strong>行为记录的可识别范围</strong>　若日志只记录馆员在某种光照下选择开帘或闭帘，监督学习可预测馆员当时的动作。如果还想比较另一动作的长期照明成本，则需要知道采取不同动作后的反馈，并处理旧策略选择动作的倾向。在某种状态下旧策略从未采取另一动作时，仅靠这一日志便缺少直接比较证据。把历史动作当作「最优标签」额外假设了旧策略总是最优，这与模仿其行为是不同主张。</p>
+</section><section class="topic" id="understanding"><h2>可观测反馈与学习目标</h2><p>假设窗帘只在晴天打开，日志里「晴、打开」的平均舒适度为 8，「阴、关闭」为 6。若把舒适度当监督标签，可拟合这两种已见组合；若隐藏标签，可按光照与温度对观测聚类。要改为选择窗帘动作，还得知道晴天关闭会怎样，以及本次温度会怎样影响下一时段。晴天关闭的收益是 9 或 4 都与现有两组记录相容，却会给出相反选择。</p>
+</section><section class="topic" id="example"><h2>三类记录的学习条件</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>甲表有每日温湿度与次日日照；乙表只有一年逐日温湿度曲线；丙表另记开帘动作、室温变化、能耗与后续舒适度。分别举出可学习的对象，并指出丙表的一个限制。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>甲可学日照预测。乙可按曲线相似性找天气型态，仍须检验其解释或稳定性。丙可描述控制策略与长期舒适度的关系；若旧规则从未在雨天开帘，无法凭记录无条件评估该行动。<a href="artificial-intelligence-6-6.html">离线决策的覆盖问题</a></p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>行为克隆的监督标签</h2><section class="practice">
+<p>若只用丙表模仿旧馆员的开帘动作，训练信号是什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>历史动作成为监督标签，学习目标为预测或模仿旧馆员的选择。即使模仿误差很低，也尚未证明长期能耗和舒适度更好。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 监督学习、无监督学习与强化学习</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/machine-learning-1-2.html">1.2 分类、回归与任务定义<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/artificial-intelligence-6-2.html">6.2 强化学习、时序差分与 Q 学习<span>人工智能基础 · 延伸</span></a><a class="graph-neighbor" href="../lessons/artificial-intelligence-6-6.html">6.6 离线强化学习与分布约束<span>人工智能基础 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/machine-learning-5-1.html">《机器学习》5.1 聚类 (clustering)、距离度量 (distance metric) 与簇验证 (cluster validation)</a></li><li><a href="../lessons/machine-learning-5-4.html">《机器学习》5.4 半监督学习 (semi-supervised learning) 与主动学习 (active learning)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何「没有人工标签」不足以把一个任务归为无监督聚类？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>监督目标也能由数据内部构造，如预测被遮住的测量值；交互系统还可能用自动生成的回报。应检查优化的目标、训练输入和实际反馈机制。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

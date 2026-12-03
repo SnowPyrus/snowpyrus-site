@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.3 两阶段加锁与死锁 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 两阶段加锁与死锁</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-serializability.html">4.2 可串行化、冲突图与隔离异常<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-3-2.html">3.2 互斥锁、条件变量与信号量<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-3-3.html">《操作系统》3.3 死锁 (deadlock)、饥饿 (starvation) 与活性 (liveness)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
+      <details><summary>第 1 章 · 从业务记录到关系查询</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-1.html"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="../lessons/database-relational-algebra.html"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="../lessons/computer-systems-6-7.html"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="../lessons/database-pages.html"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="../lessons/database-buffer-pool.html"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details><summary>第 3 章 · 查询怎样执行并选计划</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="../lessons/database-operators.html"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details open><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-3.html"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="../lessons/database-serializability.html"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="../lessons/computer-systems-6-5.html"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-4.html"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="../lessons/database-write-ahead-logging.html"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="../lessons/database-capstone.html"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="../lessons/database-snapshot-isolation.html"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="../lessons/database-aries.html"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="../lessons/database-engine-evidence.html"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="../lessons/database-engine-evidence-mastery.html"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">两阶段加锁与死锁</a></li><li><a href="#method">锁兼容、锁点与严格两阶段协议</a></li><li><a href="#mechanism">等待环与事务中止</a></li><li><a href="#example">例题 · 锁获取次序与死锁</a></li><li><a href="#exercise">练习 · 统一锁顺序的效果</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.3</span> 事务与并发控制</p>
+        <h1>两阶段加锁与死锁</h1>
+        <p class="translation" lang="en">(Two Phase Locking and Deadlocks)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/database-serializability.html">《数据库系统》4.2 可串行化 (serializability)、冲突图 (conflict graph) 与隔离异常 (isolation anomaly)</a></li><li><a href="../lessons/operating-systems-3-2.html">《操作系统》3.2 互斥锁 (mutex)、条件变量 (condition variable) 与信号量 (semaphore)</a></li></ul></section><p><strong>并发协议</strong>　两阶段加锁（two-phase locking，2PL）要求事务先处于可申请锁的增长阶段，一旦释放任一锁，就进入只能释放、不能再申请新锁的收缩阶段。若所有冲突读写都由相应的兼容性规则保护，这会约束并发历史的先后关系。</p>
+<section class="topic" id="concept"><h2>两阶段加锁与死锁</h2><div class="formal definition">
+<h3>定义 4.3.1</h3>
+<p>二阶段加锁把事务分为只获取或升级锁的增长期和只释放或降级的收缩期，在相应模型下保证冲突可串行化。严格 2PL 将排他锁持有至事务结束。</p>
+</div>
+<p>先锁某个余额，改过以后立即解锁，再去锁其他对象，看似节省等待，却破坏一种常用的串行化保证。</p>
+</section><section class="topic" id="method"><h2>锁兼容、锁点与严格两阶段协议</h2><p>对对象读用共享锁、写用排他锁；要保护查询范围还需覆盖谓词或范围。等待关系可能成环，系统可检测并撤销一个事务或按策略预防。</p>
+<p><strong>锁点证明</strong>　令每个事务最后一次成功取得锁的时刻为锁点。若事务 A 对一项的冲突访问先于 B，B 取得不相容锁必须等 A 释放相应锁。A 的锁点不晚于其首次释放，B 的锁点又不早于此次取得，于是相应冲突边与锁点次序一致。按锁点排序可得到一个串行解释。严格两阶段协议进一步把排他锁至少持有至提交或回滚，有助于避免其他事务观察未提交写。</p>
+<p>按协议可串行化并不意味着不会死锁。A 持 X 等 Y，B 持 Y 等 X，两者都可仍在增长阶段。系统可按全局顺序限制获取，或检测等待环并中止某个事务。若还要求对谓词查询提供可串行化保证，需要让新增或移除匹配行的操作同样受适当范围或谓词保护。</p>
+</section><section class="topic" id="mechanism"><h2>等待环与事务中止</h2><p>一般两阶段加锁要求获取阶段结束后才进入释放阶段，一旦释放就不能再获取新锁。严格两阶段还至少把排他锁保留到提交或中止，避免其他事务读取尚未确定的写入。两者约束的是锁的生命周期，仍可能发生两个事务各持有一把锁再等待对方的环。死锁检测图中的顶点是当前事务，边表示正在等谁放锁。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>锁获取次序与死锁</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>T1 已持 X 的排他锁，请求 Y；T2 已持 Y 的排他锁，请求 X。写出等待图并判断是否死锁，说明怎样恢复进展以及哪一方需重读业务条件。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>等待图有 T1→T2 和 T2→T1，发生死锁。撤回一方并回滚其修改、释放锁后，另一方可推进；重试须重新读取业务条件。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 统一锁顺序的效果</h2><section class="practice">
+<p>若两者都先锁 X 再锁 Y，此例的等待环还能出现吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。未取得 X 的事务不会先持 Y 阻塞持 X 者，但可能仍有普通排队与饥饿。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 两阶段加锁与死锁</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-serializability.html">4.2 可串行化、冲突图与隔离异常<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-3-2.html">3.2 互斥锁、条件变量与信号量<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-3-3.html">《操作系统》3.3 死锁 (deadlock)、饥饿 (starvation) 与活性 (liveness)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>严格 2PL 与把全部锁一直持到结束有何关系？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>严格版本至少保留排他锁到结束；读锁也全部保留到结束是更强的常见变体。表述时应明确释放规则。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

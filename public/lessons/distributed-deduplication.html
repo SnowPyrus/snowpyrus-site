@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 请求标识、去重记录与重试语义 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 请求标识、去重记录与重试语义</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-9-2.html">2.1 消息传递、超时与幂等性<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-3.html">4.1 事务与隔离级别<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-service-proof-mastery.html">7.5 部分操作历史与线性化见证<span>分布式系统 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/systems-service-acceptance-mastery.html">《计算机基础与系统》5.5 提交超时后的幂等重试 (idempotent retry)</a></li><li><a href="../lessons/distributed-service-lab.html">《分布式系统》6.3 故障恢复实验 (failure recovery experiment) 与读写历史 (read/write history)</a></li><li><a href="../lessons/distributed-history-checks.html">《分布式系统》7.3 历史检查 (history checking)、线性化点 (linearization point) 与可见状态 (visible state)</a></li><li><a href="../lessons/agent-state-replay.html">《智能体与安全》7.2 轨迹回放 (trace replay)、重复调用 (duplicate call) 与状态一致性 (state consistency)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details open><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">请求标识、去重记录与重试语义</a></li><li><a href="#method">幂等键、事务边界与结果重放</a></li><li><a href="#mechanism">崩溃窗口与去重期限</a></li><li><a href="#example">例题 · 去重记录的部分持久化</a></li><li><a href="#exercise">练习 · 同一请求号的参数绑定</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.3</span> 事件顺序、超时与重试</p>
+        <h1>请求标识、去重记录与重试语义</h1>
+        <p class="translation" lang="en">(Deduplication and Retry Semantics)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-9-2.html">《分布式系统》2.1 消息传递 (message passing)、超时 (timeout) 与幂等性 (idempotency)</a></li><li><a href="../lessons/computer-systems-6-3.html">《数据库系统》4.1 事务 (transaction) 与隔离级别 (isolation level)</a></li></ul></section><p><strong>请求去重</strong>　请求去重（request deduplication）在持久状态中把逻辑请求标识映射到已承诺的结果。多个网络包可以承载同一次业务意图，两个内容相同的业务意图也可以是两笔合法交易。因此标识分配、参数绑定和保存期限都属于接口语义。</p>
+<section class="topic" id="concept"><h2>请求标识、去重记录与重试语义</h2><div class="formal definition">
+<h3>定义 2.3.1</h3>
+<p>去重表把客户标识与请求号映射到处理状态、已提交结果及必要的参数摘要。请求号的唯一性、有效期、参数一致性和回收规则共同界定可保证的重复窗口。</p>
+</div>
+<p>同一笔请求重试时，返回原结果比重新执行更符合用户直觉。为做到这一点，效果与去重记录必须经受同一次崩溃。</p>
+</section><section class="topic" id="method"><h2>幂等键、事务边界与结果重放</h2><p>在同一事务中检查唯一键、执行业务变更并保存结果。并发重复依唯一约束或串行化处理；在缓存删除后可能还能重放旧请求，回收前需确认协议已不允许它出现。</p>
+<p>当外部响应迟到，可用<a href="distributed-service-proof-mastery.html">部分历史与线性化见证</a>检查“未回复但已经生效”的解释是否与后来读取吻合。</p>
+<p><strong>并发重试</strong>　若两个工作线程都先读到“该键不存在”，再各自执行转账，最后才写去重表，一次意图仍会执行两次。以唯一键或串行化事务把认领、领域效果及最终结果放入同一原子边界，才能使两个同号尝试共享一次决定。先写标识再崩溃时，还要能辨认操作处于准备状态或已提交状态。</p>
+<p>若客户端可在三十天内恢复并重放旧队列，而服务器只保留一天去重表，第二天起旧标识就可能再次被当成新请求。要证明一次效果，应让保留期限覆盖允许的重试时间，或以单调客户序号和确认水位明确拒绝过期请求。</p>
+</section><section class="topic" id="mechanism"><h2>崩溃窗口与去重期限</h2><p>若先扣余额再单独写编号，崩溃后缺号会使重试再次扣款；若先单独记编号再扣款，崩溃后重试看见已有编号又可能跳过从未发生的扣款。把编号、请求参数指纹、业务效果与结果放在同一事务中，可排除两种不完整持久状态。并发两个副本的同号请求还需要唯一性或等价串行保证。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>去重记录的部分持久化</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>余额 20，扣 3 后落盘，但去重标记尚未保存即崩溃。重试后有什么危险？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>重启余额 17，搜索记录未见旧号，于是再扣成 14。把余额更新与对应结果放进同一原子提交后，重启只会见到二者均在或均不在。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 同一请求号的参数绑定</h2><section class="practice">
+<p>编号 41 原请求扣 3，后来同编号声称扣 8，能直接复用旧结果吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>应查已记录的参数身份并报告冲突；否则客户可能误以为扣 8 已成功。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 请求标识、去重记录与重试语义</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-9-2.html">2.1 消息传递、超时与幂等性<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-3.html">4.1 事务与隔离级别<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-service-proof-mastery.html">7.5 部分操作历史与线性化见证<span>分布式系统 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/systems-service-acceptance-mastery.html">《计算机基础与系统》5.5 提交超时后的幂等重试 (idempotent retry)</a></li><li><a href="../lessons/distributed-service-lab.html">《分布式系统》6.3 故障恢复实验 (failure recovery experiment) 与读写历史 (read/write history)</a></li><li><a href="../lessons/distributed-history-checks.html">《分布式系统》7.3 历史检查 (history checking)、线性化点 (linearization point) 与可见状态 (visible state)</a></li><li><a href="../lessons/agent-state-replay.html">《智能体与安全》7.2 轨迹回放 (trace replay)、重复调用 (duplicate call) 与状态一致性 (state consistency)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么只存在内存里的最近请求集合无法给重启后的至多一次保证？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>重启会丢掉集合而业务效果可能已持久，旧请求便会被当成新请求。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

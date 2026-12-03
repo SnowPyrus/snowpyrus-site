@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 整洁数据、类型与缺失值 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 整洁数据、类型与缺失值</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-1-3.html">1.3 数据来源、数据字典与使用许可<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-2.html">1.2 数据结构与序列化<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-2-2.html">《数据科学》2.2 连接 (join)、主键 (primary key) 与基数 (cardinality)</a></li><li><a href="../lessons/data-science-2-5.html">《数据科学》2.5 缺失机制 (missing-data mechanism) 与插补 (imputation)</a></li><li><a href="../lessons/data-science-3-1.html">《数据科学》3.1 探索性数据分析 (exploratory data analysis, EDA) 与分布 (distribution)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-science.html">数据科学</a></h2>
+      <details><summary>第 1 章 · 从问题到可用的记录</summary><ol class="contents"><li><a href="../lessons/data-science-1-1.html"><span class="lesson-number">1.1</span><span>分析问题、观测单位与总体</span></a></li><li><a href="../lessons/data-science-1-2.html"><span class="lesson-number">1.2</span><span>抽样、覆盖偏差与非响应</span></a></li><li><a href="../lessons/data-science-1-3.html"><span class="lesson-number">1.3</span><span>数据来源、数据字典与使用许可</span></a></li><li><a href="../lessons/data-science-1-4.html"><span class="lesson-number">1.4</span><span>数据生成过程、测量有效性与观测误差</span></a></li></ol></details><details open><summary>第 2 章 · 怎样整理并核对数据</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>整洁数据、类型与缺失值</span></a></li><li><a href="../lessons/data-science-2-2.html"><span class="lesson-number">2.2</span><span>连接、主键与基数</span></a></li><li><a href="../lessons/data-science-2-3.html"><span class="lesson-number">2.3</span><span>分组聚合与指标口径</span></a></li><li><a href="../lessons/data-science-2-4.html"><span class="lesson-number">2.4</span><span>数据质量检查与可复现清洗</span></a></li><li><a href="../lessons/data-science-2-5.html"><span class="lesson-number">2.5</span><span>缺失机制与插补</span></a></li></ol></details><details><summary>第 3 章 · 用图和统计量读懂数据</summary><ol class="contents"><li><a href="../lessons/data-science-3-1.html"><span class="lesson-number">3.1</span><span>探索性数据分析与分布</span></a></li><li><a href="../lessons/data-science-3-2.html"><span class="lesson-number">3.2</span><span>关联、分组比较与辛普森悖论</span></a></li><li><a href="../lessons/data-science-3-3.html"><span class="lesson-number">3.3</span><span>分析图表与不确定性区间</span></a></li></ol></details><details><summary>第 4 章 · 怎样用数据支持结论</summary><ol class="contents"><li><a href="../lessons/data-science-4-1.html"><span class="lesson-number">4.1</span><span>重抽样与置换检验</span></a></li><li><a href="../lessons/data-science-4-2.html"><span class="lesson-number">4.2</span><span>随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应</span></a></li><li><a href="../lessons/data-science-4-3.html"><span class="lesson-number">4.3</span><span>混杂、因果图与观察性研究</span></a></li><li><a href="../lessons/data-science-4-4.html"><span class="lesson-number">4.4</span><span>双重差分、面板数据与固定效应</span></a></li><li><a href="../lessons/data-science-4-5.html"><span class="lesson-number">4.5</span><span>工具变量与识别假设</span></a></li><li><a href="../lessons/data-science-4-6.html"><span class="lesson-number">4.6</span><span>生存分析、右删失与 Kaplan–Meier 估计</span></a></li></ol></details><details><summary>第 5 章 · 会变化的数据怎样比较</summary><ol class="contents"><li><a href="../lessons/data-science-5-1.html"><span class="lesson-number">5.1</span><span>时间戳、时间窗口与同期比较</span></a></li><li><a href="../lessons/data-science-5-2.html"><span class="lesson-number">5.2</span><span>队列分析、留存与分组构成</span></a></li><li><a href="../lessons/data-science-5-3.html"><span class="lesson-number">5.3</span><span>变更评估与持续分析</span></a></li><li><a href="../lessons/data-science-5-4.html"><span class="lesson-number">5.4</span><span>时点数据与信息可得时间</span></a></li><li><a href="../lessons/data-science-5-5.html"><span class="lesson-number">5.5</span><span>特征准备与预测基线</span></a></li></ol></details><details><summary>第 6 章 · 怎样交付可复查的数据分析</summary><ol class="contents"><li><a href="../lessons/data-science-6-1.html"><span class="lesson-number">6.1</span><span>可复现分析与数据版本</span></a></li><li><a href="../lessons/data-science-6-2.html"><span class="lesson-number">6.2</span><span>沟通不确定性与数据伦理</span></a></li><li><a href="../lessons/data-science-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与分析报告</span></a></li></ol></details><details><summary>第 7 章 · 从研究设计到可复核的因果结论</summary><ol class="contents"><li><a href="../lessons/data-science-estimand.html"><span class="lesson-number">7.1</span><span>潜在结果、估计目标与目标人群的界定</span></a></li><li><a href="../lessons/data-science-identification.html"><span class="lesson-number">7.2</span><span>后门调整、可交换性与正值性</span></a></li><li><a href="../lessons/data-science-doubly-robust.html"><span class="lesson-number">7.3</span><span>逆概率加权、双重稳健估计与交叉拟合</span></a></li><li><a href="../lessons/data-science-robustness-audit.html"><span class="lesson-number">7.4</span><span>未测混杂、敏感性分析与可迁移性</span></a></li><li><a href="../lessons/data-science-study-package.html"><span class="lesson-number">7.5</span><span>研究复现与独立复核</span></a></li><li><a href="../lessons/data-science-study-package-mastery.html"><span class="lesson-number">7.6</span><span>失访下的部分识别与敏感性分析</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">观测单位、变量类型与数据整形</a></li><li><a href="#understanding">结构性缺失、未观测值与零计数</a></li><li><a href="#example">例题 · 分馆日盘点表的宽长转换</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 怎样整理并核对数据</p>
+        <h1>整洁数据、类型与缺失值</h1>
+        <p class="translation" lang="en">(Tidy data, types, and missing observations)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-science-1-3.html">《数据科学》1.3 数据来源 (data provenance)、数据字典 (data dictionary) 与使用许可 (data license)</a></li><li><a href="../lessons/computer-systems-1-2.html">《计算机基础与系统》1.2 数据结构 (data structure) 与序列化 (serialization)</a></li></ul></section><p><strong>整洁数据</strong>　整洁数据（tidy data）把同类观测放在同一张表，每行对应一个观测单位，每列对应一个变量。这样的结构便于按单位连接和计算。例如「周一借出数」和「周二借出数」两列共享同一个测量含义，列名还编码了日期。若要按日期关联开馆时长，可以把日期从列名中提取出来。</p>
+<section class="topic" id="method"><h2>观测单位、变量类型与数据整形</h2><p>整洁数据将变量放在列、观察放在行，同一张表采用一致的观察单位。宽表转长表时，先辨认列名中编码的变量，再保留能唯一确定记录的键。缺失可以是没测、没有资格或尚未到期，零则是观测到数量为零，二者对均值的贡献不同。<a href="https://r4ds.hadley.nz/data-tidy.html">《R for Data Science》中的数据整理</a></p>
+<p>区分变量的存储类型与分析含义也很重要。分馆代码即使由数字组成，仍是标识符，求其平均没有业务解释。日期字符串看似可以排序，但跨多种输入格式时不一定保持时间顺序。宽表展开成长表后，可用「分馆、日期」作组合键，检查是否每个键对应至多一条盘点。若允许同日多次盘点，则还须引入盘点时间或批次，才能从长表无歧义地恢复原表。<a href="https://www.jstatsoft.org/article/view/v059i10">Wickham 关于整洁数据的原始论文</a></p>
+</section><section class="topic" id="understanding"><h2>结构性缺失、未观测值与零计数</h2><p>将值与状态分开存放，正常营业且设备在线、全天无人借书可记「有效、0」。相同一格若设备断线，应记「缺报、空」。若某馆尚未开业，这又是「不适用」。计算开业日的借阅强度时，不适用日退出目标总体，缺报日则属于总体但值未知。这两种空格在估计中承担不同角色。</p>
+<p>字段类型也关系到能否把这些记录再接回馆藏系统。编号「007」与「7」若指两个不同分馆，把二者转成整数就会错误合并。日期「12/03」若未约定月日顺序，也无法稳定匹配开馆日历。保留标识符原文，日期按书面约定解析，借出数用非负整数并容许缺失；三者在数据字典各占一行，不能仅凭单元格看起来像数字决定类型。</p>
+<p><strong>重排的守恒关系</strong>　设有两家分馆和两个预计开馆日，理论上共有四个分馆日。完整展开可以得到四行，即使其中一个借出数未知，也要保留其键。若直接删去含缺失值的行，只剩三行，之后求均值就在回答「有记录的分馆日」上的问题。若那天按计划闭馆，则它甚至不属于「开馆日均借出量」的分母。区分闭馆、开馆且零借出、开馆但计数器停机，依赖独立的开馆与设备记录。一个空单元格本身不足以完成这项分类。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>分馆日盘点表的宽长转换</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>甲分馆周一借出 4 本、周二填 0；乙分馆周一填 2、周二为空，备注为设备离线。转成长表后，已观测的分馆日均借出数是多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>长表可用「分馆、日期、借出数、观测状态」，四行中三行为有效观察。对应均值是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>4</mn><mo>&#x0002B;</mo><mn>0</mn><mo>&#x0002B;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>3</mn><mo>&#x0003D;</mo><mn>2</mn></mrow></math></span>。若把空值当零，就会报 1.5，并假定乙分馆周二一本都没借。若只报告周二已知总数，还应注明乙馆缺报。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>乙馆周二其实按计划闭馆。若问题改为「每个开馆日借出多少」，该怎样记录？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>保留该行及闭馆状态，将它排除出开馆日分母。若改问跨全部日历日的借出量，则业务规则可能将闭馆日定义成零，需跟随问题说明。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 整洁数据、类型与缺失值</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-1-3.html">1.3 数据来源、数据字典与使用许可<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-2.html">1.2 数据结构与序列化<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-2-2.html">《数据科学》2.2 连接 (join)、主键 (primary key) 与基数 (cardinality)</a></li><li><a href="../lessons/data-science-2-5.html">《数据科学》2.5 缺失机制 (missing-data mechanism) 与插补 (imputation)</a></li><li><a href="../lessons/data-science-3-1.html">《数据科学》3.1 探索性数据分析 (exploratory data analysis, EDA) 与分布 (distribution)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何不能把编号 0012 转成整数后就忘掉原值？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>编号是标识符，前导零可能区分编码体系或决定能否与另一系统匹配。类型应由字段语义决定，能解析成数字不等于适合算术。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.3 率失真函数与有损压缩 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 率失真函数与有损压缩</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/information-fano.html">5.1 Fano 不等式与信道编码反定理<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/information-chain-rules.html">1.2 条件熵、链式法则与 Gibbs 不等式<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-convexity.html">3.1 凸集、凸函数与 Jensen 不等式<span>最优化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/information-finite-blocklength.html">《信息论》5.4 有限码长 (finite blocklength)、误码率 (error probability) 与传输速率 (coding rate)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/information-theory.html">信息论</a></h2>
+      <details><summary>第 1 章 · 几种信息量怎样计算</summary><ol class="contents"><li><a href="../lessons/mathematics-10-3.html"><span class="lesson-number">1.1</span><span>熵、互信息与相对熵</span></a></li><li><a href="../lessons/information-chain-rules.html"><span class="lesson-number">1.2</span><span>条件熵、链式法则与 Gibbs 不等式</span></a></li></ol></details><details><summary>第 2 章 · 无损压缩与信源编码</summary><ol class="contents"><li><a href="../lessons/information-prefix-codes.html"><span class="lesson-number">2.1</span><span>前缀码、Kraft 不等式与 Huffman 编码</span></a></li><li><a href="../lessons/information-typical-sets.html"><span class="lesson-number">2.2</span><span>典型集、渐近等分性质与无记忆信源的近无损定长压缩定理</span></a></li></ol></details><details><summary>第 3 章 · 噪声信道与信息边界</summary><ol class="contents"><li><a href="../lessons/information-data-processing.html"><span class="lesson-number">3.1</span><span>数据处理不等式与马尔可夫结构</span></a></li><li><a href="../lessons/information-channel-capacity.html"><span class="lesson-number">3.2</span><span>信道容量与二元对称信道</span></a></li><li><a href="../lessons/information-gaussian-channel.html"><span class="lesson-number">3.3</span><span>微分熵与高斯信道</span></a></li></ol></details><details><summary>第 4 章 · 信息论在统计中的应用</summary><ol class="contents"><li><a href="../lessons/information-cross-entropy.html"><span class="lesson-number">4.1</span><span>交叉熵、对数损失与分布拟合</span></a></li><li><a href="../lessons/information-dependent-sources.html"><span class="lesson-number">4.2</span><span>熵率与有记忆信源</span></a></li></ol></details><details open><summary>第 5 章 · 通信与有损压缩的可达界</summary><ol class="contents"><li><a href="../lessons/information-fano.html"><span class="lesson-number">5.1</span><span>Fano 不等式与信道编码反定理</span></a></li><li><a href="../lessons/information-coding-achievability.html"><span class="lesson-number">5.2</span><span>随机编码、联合典型性与可达性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>率失真函数与有损压缩</span></a></li><li><a href="../lessons/information-finite-blocklength.html"><span class="lesson-number">5.4</span><span>有限码长、误码率与传输速率</span></a></li><li><a href="../lessons/information-finite-blocklength-mastery.html"><span class="lesson-number">5.5</span><span>重复码与相关信道</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">平均失真约束与率失真函数</a></li><li><a href="#example">例题 · 二元信源的汉明失真预算</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.3</span> 通信与有损压缩的可达界</p>
+        <h1>率失真函数与有损压缩</h1>
+        <p class="translation" lang="en">(rate–distortion function and lossy compression)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/information-fano.html">《信息论》5.1 Fano 不等式 (Fano&#x27;s inequality) 与信道编码反定理 (channel coding converse)</a></li><li><a href="../lessons/information-chain-rules.html">《信息论》1.2 条件熵 (conditional entropy)、链式法则 (chain rule) 与 Gibbs 不等式 (Gibbs&#x27; inequality)</a></li><li><a href="../lessons/optimization-convexity.html">《最优化》3.1 凸集 (convex set)、凸函数 (convex function) 与 Jensen 不等式 (Jensen&#x27;s inequality)</a></li></ul></section><p><strong>有损编码</strong>　先规定源符号与重构符号之间的失真 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mover accent="true"><mi>x</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow></math></span>，再约束长块中每符号的平均失真。对有限字母无记忆信源，率失真函数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是所有满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0002C;</mo><mover accent="true"><mi>X</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mi>D</mi></mrow></math></span> 的条件重构分布所能取得的最小 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mi>;</mi><mover accent="true"><mi>X</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow></math></span>。</p>
+<section class="topic" id="method"><h2>平均失真约束与率失真函数</h2><p>对公平比特和 Hamming 损失，若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>D</mi><mo>&#x02264;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。因为知重构值和错误指示即可还原原位，条件熵至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>；用独立翻转概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span> 的测试信道能取等。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo>&#x02265;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 时固定重构即可。</p>
+<p><strong>失真的两端</strong>　对公平二元信源和汉明失真，若要求每位必然正确，重构串必须区分全部可能源串，渐近每位需要一比特。若容许平均失真至少 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，固定输出全零无需传信息就达标。在两端之间，发端可利用分组编码让平均重构误差落在预算内。该指标约束的是预定的平均逐位失真，与要求整个块完全正确的概率是两种不同准则。</p>
+<p><strong>公平二进制源的推导</strong>　取 Hamming 失真，让 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math></span> 表示重构是否出错。给定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mi>X</mi><mo>&#x0005E;</mo></mover></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math></span> 可还原二元 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span>，所以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x02223;</mo><mover accent="true"><mi>X</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>（<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>D</mi><mo>&#x02264;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>）。因源熵为一，有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mi>;</mi><mover accent="true"><mi>X</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。构造均匀重构位，并经独立翻转概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span> 生成源位，就使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math></span> 与重构位独立，取等。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo>&#x02265;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，固定重构已满足容忍度，所需渐近码率为零。该结论衡量平均失真，不能用于保证每条块的失真都小于门槛。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>二元信源的汉明失真预算</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>公平独立比特，允许平均 0.1 的位失真。比较无损与有损所需的渐近码率。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>无损编码的理论极限是每符号 1 比特。有损率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mn>0.1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02248;</mo><mn>0.531</mn></mrow></math></span>，减少约 0.469。含义是长期平均失真约束，不保证每个长度有限的块中错误比例都至多 0.1。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若信源以概率 0.9 出 0，允许失真 0.1，不发信息是否可行？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>总重构为 0 即给错误率 0.1，所以零码率可达。公平源公式不能直接搬用。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 率失真函数与有损压缩</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/information-fano.html">5.1 Fano 不等式与信道编码反定理<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/information-chain-rules.html">1.2 条件熵、链式法则与 Gibbs 不等式<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-convexity.html">3.1 凸集、凸函数与 Jensen 不等式<span>最优化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/information-finite-blocklength.html">《信息论》5.4 有限码长 (finite blocklength)、误码率 (error probability) 与传输速率 (coding rate)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么失真函数须在计算前指定？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>把所有错位等价和给稀有严重错位更高代价是不同约束，它们可能导致不同最优重构与码率。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

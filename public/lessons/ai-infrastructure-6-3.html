@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.3 访问控制与供应链验证 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.3 访问控制与供应链验证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-4-1.html">4.1 模型注册表、版本与别名<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-6-2.html">6.2 事件响应与证据保全<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-4.html">4.4 密码散列、数字签名与依赖完整性<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ai-infrastructure-6-4.html">《AI 工程基础设施》6.4 综合项目 (capstone project) 与发布验收 (release acceptance)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/ai-infrastructure.html">AI 工程基础设施</a></h2>
+      <details><summary>第 1 章 · 数据、实验与复现</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-1-1.html"><span class="lesson-number">1.1</span><span>数据流水线与数据血缘</span></a></li><li><a href="../lessons/ai-infrastructure-1-2.html"><span class="lesson-number">1.2</span><span>随机种子与可复现性</span></a></li><li><a href="../lessons/ai-infrastructure-1-3.html"><span class="lesson-number">1.3</span><span>实验追踪、版本控制与产物</span></a></li><li><a href="../lessons/ai-infrastructure-1-4.html"><span class="lesson-number">1.4</span><span>数据契约与特征一致性</span></a></li></ol></details><details><summary>第 2 章 · 计算资源、运行环境与调度</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-2-1.html"><span class="lesson-number">2.1</span><span>中央处理器、图形处理器与显存</span></a></li><li><a href="../lessons/ai-infrastructure-2-2.html"><span class="lesson-number">2.2</span><span>容器、依赖锁定与环境隔离</span></a></li><li><a href="../lessons/ai-infrastructure-2-3.html"><span class="lesson-number">2.3</span><span>作业调度、排队与超时</span></a></li><li><a href="../lessons/ai-infrastructure-2-4.html"><span class="lesson-number">2.4</span><span>性能剖析与资源预算</span></a></li></ol></details><details><summary>第 3 章 · 规模化训练与产物管理</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-3-1.html"><span class="lesson-number">3.1</span><span>数据并行与梯度聚合</span></a></li><li><a href="../lessons/ai-infrastructure-3-2.html"><span class="lesson-number">3.2</span><span>模型并行与混合精度</span></a></li><li><a href="../lessons/ai-infrastructure-state-sharding.html"><span class="lesson-number">3.3</span><span>训练状态分片与峰值显存</span></a></li><li><a href="../lessons/ai-infrastructure-3-3.html"><span class="lesson-number">3.4</span><span>检查点与训练恢复</span></a></li><li><a href="../lessons/ai-infrastructure-3-4.html"><span class="lesson-number">3.5</span><span>流水线编排与产物验证</span></a></li></ol></details><details><summary>第 4 章 · 模型怎样上线</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-4-1.html"><span class="lesson-number">4.1</span><span>模型注册表、版本与别名</span></a></li><li><a href="../lessons/ai-infrastructure-4-2.html"><span class="lesson-number">4.2</span><span>在线推理与批量推理</span></a></li><li><a href="../lessons/ai-infrastructure-4-3.html"><span class="lesson-number">4.3</span><span>影子模式与在线评估</span></a></li><li><a href="../lessons/ai-infrastructure-4-4.html"><span class="lesson-number">4.4</span><span>灰度发布与回滚</span></a></li><li><a href="../lessons/ai-infrastructure-4-5.html"><span class="lesson-number">4.5</span><span>部署配置与模型压缩</span></a></li><li><a href="../lessons/ai-infrastructure-4-6.html"><span class="lesson-number">4.6</span><span>键值缓存、前缀缓存与失效</span></a></li><li><a href="../lessons/ai-infrastructure-4-7.html"><span class="lesson-number">4.7</span><span>在线对照实验、分配单位与效果评估</span></a></li></ol></details><details><summary>第 5 章 · 怎样看出线上有问题</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-5-1.html"><span class="lesson-number">5.1</span><span>可观测性、监控与告警</span></a></li><li><a href="../lessons/ai-infrastructure-5-2.html"><span class="lesson-number">5.2</span><span>配置管理与配置漂移</span></a></li><li><a href="../lessons/ai-infrastructure-5-3.html"><span class="lesson-number">5.3</span><span>服务容量、限流与尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-5-4.html"><span class="lesson-number">5.4</span><span>服务等级目标与线上漂移</span></a></li><li><a href="../lessons/infra-delayed-label-retraining.html"><span class="lesson-number">5.5</span><span>标签延迟下的重训触发、影子评估与回滚条件</span></a></li><li><a href="../lessons/ai-infrastructure-5-5.html"><span class="lesson-number">5.6</span><span>错误预算与燃尽率</span></a></li><li><a href="../lessons/ai-infrastructure-5-6.html"><span class="lesson-number">5.7</span><span>多租户、容量规划与资源配额</span></a></li><li><a href="../lessons/ai-infrastructure-5-7.html"><span class="lesson-number">5.8</span><span>分布式追踪与单位请求成本</span></a></li></ol></details><details open><summary>第 6 章 · 故障恢复与发布验收</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-6-1.html"><span class="lesson-number">6.1</span><span>备份、恢复点目标与恢复时间目标</span></a></li><li><a href="../lessons/ai-infrastructure-6-2.html"><span class="lesson-number">6.2</span><span>事件响应与证据保全</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.3</span><span>访问控制与供应链验证</span></a></li><li><a href="../lessons/ai-infrastructure-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与发布验收</span></a></li></ol></details><details><summary>第 7 章 · 检索基础设施与索引演进</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-7-1.html"><span class="lesson-number">7.1</span><span>向量索引、近似近邻搜索与召回–延迟权衡</span></a></li><li><a href="../lessons/ai-infrastructure-7-2.html"><span class="lesson-number">7.2</span><span>索引版本、数据新鲜度与删除可见性</span></a></li><li><a href="../lessons/ai-infrastructure-7-3.html"><span class="lesson-number">7.3</span><span>索引重建、并行写入与一致切换</span></a></li><li><a href="../lessons/ai-infrastructure-7-4.html"><span class="lesson-number">7.4</span><span>检索服务验收与可观测性</span></a></li></ol></details><details><summary>第 8 章 · 训练扩展与推理服务容量</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-training-scaling.html"><span class="lesson-number">8.1</span><span>扩展效率、通信重叠与瓶颈</span></a></li><li><a href="../lessons/ai-infrastructure-inference-budget.html"><span class="lesson-number">8.2</span><span>预填充、解码、连续批处理与分页缓存</span></a></li><li><a href="../lessons/ai-infrastructure-latency-reliability.html"><span class="lesson-number">8.3</span><span>尾部延迟、排队效应与过载控制</span></a></li><li><a href="../lessons/ai-infrastructure-version-protocol.html"><span class="lesson-number">8.4</span><span>跨版本兼容性与回滚验证</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report-mastery.html"><span class="lesson-number">8.5</span><span>并行扇出与相关尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report.html"><span class="lesson-number">8.6</span><span>容量验收与运行证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">发布权限、制品身份与来源证明</a></li><li><a href="#example">签名验证和构建来源</a></li><li><a href="#exercise">推理身份的最小权限</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.3</span> 故障恢复与发布验收</p>
+        <h1>访问控制与供应链验证</h1>
+        <p class="translation" lang="en">(access control and supply-chain verification)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/ai-infrastructure-4-1.html">《AI 工程基础设施》4.1 模型注册表 (model registry)、版本 (version) 与别名 (alias)</a></li><li><a href="../lessons/ai-infrastructure-6-2.html">《AI 工程基础设施》6.2 事件响应 (incident response) 与证据保全 (evidence preservation)</a></li><li><a href="../lessons/computer-systems-10-4.html">《计算机基础与系统》4.4 密码散列 (cryptographic hash)、数字签名 (digital signature) 与依赖完整性 (dependency integrity)</a></li></ul></section><p><strong>可信发布</strong>　模型供应链验证（supply-chain verification）要回答具体发布者是否获授权、实际加载的字节是否与审查版本一致，以及构建记录指向哪些源代码、训练输入和步骤。这些问题需要彼此配合的证据。</p>
+<section class="topic" id="method"><h2>发布权限、制品身份与来源证明</h2><p>访问控制以主体、资源、操作和环境为要素；推理服务通常只需读取获准模型和配置，构建与发布身份可分开。短期凭证与审计日志减少长期授权暴露并帮助追责。</p>
+<p>供应链验证把候选文件的摘要与可信声明的产物主体比对，再验证声明的签名、构建者、源提交及所需策略。摘要相同证明内容一致，若摘要也来自不受信的同一处，则无法证明发布者身份。<a href="https://slsa.dev/spec/v1.2/provenance">SLSA，Provenance</a></p>
+<p><strong>验证的对象</strong>　若签名覆盖权重摘要，只能在认可验证密钥与签名机制的条件下确认相应签署者签过这份字节标识。要证明它来自获准训练作业，还需绑定构建身份、输入版本和产物摘要的来源记录；证明符合质量阈值还要独立的评价记录。发布服务可有切换获准版本的权限，推理服务仅需读取指定制品。验收时用授权矩阵与审计事件复核各主体实际能执行的动作，并检验正常推理仍可完成。</p>
+</section><section class="topic" id="example"><h2>签名验证和构建来源</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>产物摘要与声明一致，签名来自认可的构建身份，但声明记录的源提交是未批准的实验版本。部署策略要求获准主线提交。摘要、签名和源提交的检查分别能证明什么？该产物能否晋级，若不能，该回到哪一步？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>签名核验表明声明是谁签的，摘要绑定对应字节。再比较源提交和构建策略时发现来源不满足发布要求，故本次不能按该策略晋级。应回到获准提交重新构建并产生匹配的声明，保留核验记录。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>推理身份的最小权限</h2><section class="practice">
+<h3>练习</h3>
+<p>若只给推理服务增加读取权重权限，它是否也应自动获得替换线上别名的能力？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不应。读产物与变更发布路由是不同操作，可用不同角色与授权边界控制。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.3 访问控制与供应链验证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-4-1.html">4.1 模型注册表、版本与别名<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-6-2.html">6.2 事件响应与证据保全<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-4.html">4.4 密码散列、数字签名与依赖完整性<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ai-infrastructure-6-4.html">《AI 工程基础设施》6.4 综合项目 (capstone project) 与发布验收 (release acceptance)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何“文件摘要一致”和“模型质量达标”需要两项证据？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>前者保证拿到所指字节，不能证明内容适合业务；后者需要与该摘要绑定的评估结果。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

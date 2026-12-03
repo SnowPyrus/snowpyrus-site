@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 辐亮度与双向反射分布函数 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 辐亮度与双向反射分布函数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/graphics-and-visualization-3-1.html">3.1 光照、材质与颜色空间<span>计算机图形学与可视化 · 先修</span></a><a class="graph-neighbor" href="../lessons/graphics-and-visualization-3-4.html">3.4 渲染方程中的发射、直接光照与间接光照<span>计算机图形学与可视化 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/graphics-and-visualization-3-4.html">《计算机图形学与可视化》3.4 渲染方程 (rendering equation) 中的发射、直接光照与间接光照</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/graphics-and-visualization.html">计算机图形学与可视化</a></h2>
+      <details><summary>第 1 章 · 几何怎样变成屏幕上的图</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-1-1.html"><span class="lesson-number">1.1</span><span>像素、矢量图形与坐标</span></a></li><li><a href="../lessons/graphics-and-visualization-1-2.html"><span class="lesson-number">1.2</span><span>仿射变换与齐次坐标</span></a></li><li><a href="../lessons/graphics-and-visualization-1-3.html"><span class="lesson-number">1.3</span><span>曲线、三角网格与插值</span></a></li></ol></details><details><summary>第 2 章 · 从三维场景到像素</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-2-1.html"><span class="lesson-number">2.1</span><span>观察变换与投影</span></a></li><li><a href="../lessons/graphics-and-visualization-2-2.html"><span class="lesson-number">2.2</span><span>裁剪、光栅化与深度测试</span></a></li><li><a href="../lessons/graphics-and-visualization-2-3.html"><span class="lesson-number">2.3</span><span>纹理映射与反走样</span></a></li><li><a href="../lessons/graphics-and-visualization-2-4.html"><span class="lesson-number">2.4</span><span>图形流水线与着色器</span></a></li></ol></details><details open><summary>第 3 章 · 光、材质与运动</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-3-1.html"><span class="lesson-number">3.1</span><span>光照、材质与颜色空间</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>辐亮度与双向反射分布函数</span></a></li><li><a href="../lessons/graphics-and-visualization-3-2.html"><span class="lesson-number">3.3</span><span>光线追踪中的求交、可见性与阴影</span></a></li><li><a href="../lessons/graphics-and-visualization-3-4.html"><span class="lesson-number">3.4</span><span>渲染方程中的发射、直接光照与间接光照</span></a></li><li><a href="../lessons/graphics-path-sampling.html"><span class="lesson-number">3.5</span><span>蒙特卡罗路径追踪与光照积分的采样估计</span></a></li><li><a href="../lessons/graphics-and-visualization-3-5.html"><span class="lesson-number">3.6</span><span>光线追踪加速与包围体层次</span></a></li><li><a href="../lessons/graphics-and-visualization-3-3.html"><span class="lesson-number">3.7</span><span>关键帧与动画插值</span></a></li></ol></details><details><summary>第 4 章 · 用图回答关于数据的问题</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-4-1.html"><span class="lesson-number">4.1</span><span>数据类型、分析任务与视觉编码</span></a></li><li><a href="../lessons/graphics-and-visualization-4-2.html"><span class="lesson-number">4.2</span><span>多维数据、小多图与颜色标度</span></a></li><li><a href="../lessons/graphics-and-visualization-4-3.html"><span class="lesson-number">4.3</span><span>空间数据与地图投影</span></a></li><li><a href="../lessons/graphics-and-visualization-4-4.html"><span class="lesson-number">4.4</span><span>不确定性可视化与误差条</span></a></li><li><a href="../lessons/graphics-and-visualization-4-5.html"><span class="lesson-number">4.5</span><span>比例尺度、误导性图表与误读校验</span></a></li></ol></details><details><summary>第 5 章 · 可交互视图与知识图</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-5-1.html"><span class="lesson-number">5.1</span><span>筛选、缩放与联动视图</span></a></li><li><a href="../lessons/graphics-and-visualization-5-2.html"><span class="lesson-number">5.2</span><span>树布局、网络布局与边类型</span></a></li><li><a href="../lessons/graphics-and-visualization-5-3.html"><span class="lesson-number">5.3</span><span>焦点与上下文与渐进展开</span></a></li><li><a href="../lessons/graphics-and-visualization-5-4.html"><span class="lesson-number">5.4</span><span>人机交互、可用性测试与无障碍设计</span></a></li></ol></details><details><summary>第 6 章 · 交付可读的可视化</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-6-1.html"><span class="lesson-number">6.1</span><span>图形性能与可访问性</span></a></li><li><a href="../lessons/graphics-and-visualization-6-2.html"><span class="lesson-number">6.2</span><span>可视化验证与综合项目</span></a></li></ol></details><details><summary>第 7 章 · 物理渲染的采样与误差</summary><ol class="contents"><li><a href="../lessons/graphics-path-estimator.html"><span class="lesson-number">7.1</span><span>路径估计量的期望、偏差与方差</span></a></li><li><a href="../lessons/graphics-mis.html"><span class="lesson-number">7.2</span><span>多重重要性采样与方差比较</span></a></li><li><a href="../lessons/graphics-render-evidence.html"><span class="lesson-number">7.3</span><span>渲染基准、均方误差与计算预算</span></a></li></ol></details><details><summary>第 8 章 · 可视分析的任务设计与证据</summary><ol class="contents"><li><a href="../lessons/visualization-task-abstraction.html"><span class="lesson-number">8.1</span><span>任务抽象、视觉编码与任务适配</span></a></li><li><a href="../lessons/visualization-evaluation-design.html"><span class="lesson-number">8.2</span><span>对照评估、顺序效应与可用性</span></a></li><li><a href="../lessons/visualization-evidence-review.html"><span class="lesson-number">8.3</span><span>分层验证与适用范围</span></a></li><li><a href="../lessons/visualization-evidence-review-mastery.html"><span class="lesson-number">8.4</span><span>任务分层与视觉编码评估</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">辐亮度与双向反射分布函数</a></li><li><a href="#method">辐射通量、辐照度与反射分布</a></li><li><a href="#mechanism">投影面积、半球积分与能量守恒</a></li><li><a href="#example">例题 · 理想漫反射表面的出射辐亮度</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.2</span> 光、材质与运动</p>
+        <h1>辐亮度与双向反射分布函数</h1>
+        <p class="translation" lang="en">(Radiance and Reflectance Distributions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/graphics-and-visualization-3-1.html">《计算机图形学与可视化》3.1 光照 (lighting)、材质 (material) 与颜色空间 (color space)</a></li></ul></section><p><strong>辐亮度（radiance）</strong>描述穿过单位投影面积、沿单位立体角传播的辐射通量。双向反射分布函数（bidirectional reflectance distribution function，BRDF）描述从某方向增加入射辐照度时，在所选出射方向上增加多少辐亮度。分别说明面积、方向和单位，才能正确解释公式中的余弦项。</p>
+<section class="topic" id="concept"><h2>辐亮度与双向反射分布函数</h2><div class="formal definition">
+<h3>定义 3.2.1</h3>
+<p>辐亮度 L 按投影面积和立体角计量功率，单位 W·m⁻²·sr⁻¹。BRDF <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>r</mi></msub></mrow></math></span> 描述给定入射微元辐照度引起的出射辐亮度增量，单位 sr⁻¹；漫反射体 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>r</mi></msub><mo>&#x0003D;</mo><mi>&#x003C1;</mi><mo>&#x0002F;</mo><mi>&#x003C0;</mi></mrow></math></span>。<a href="https://www.pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Radiometry">辐射度量定义</a></p>
+</div>
+</section><section class="topic" id="method"><h2>辐射通量、辐照度与反射分布</h2><p>入射辐亮度乘入射余弦与立体角再积分得到辐照度 E。朗伯面反射的出射辐亮度为 ρE/π；由于半球余弦积分为 π，总反射通量比例恰为 ρ。</p>
+<p>把这里的出射辐亮度代入下一次表面反射，就得到<a href="graphics-and-visualization-3-4.html">渲染方程</a>对间接光照的递归解释。</p>
+<p>若入射方向与法线夹角为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B8;</mi><mi>i</mi></msub></mrow></math></span>，入射立体角为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><msub><mi>&#x003C9;</mi><mi>i</mi></msub></mrow></math></span>，辐照度增量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><msub><mi>E</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>L</mi><mi>i</mi></msub><mi>cos</mi><msub><mi>&#x003B8;</mi><mi>i</mi></msub><mspace width="0.167em" /><mi>d</mi><msub><mi>&#x003C9;</mi><mi>i</mi></msub></mrow></math></span>。定义 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>r</mi></msub><mo>&#x0003D;</mo><mi>d</mi><msub><mi>L</mi><mi>o</mi></msub><mo>&#x0002F;</mo><mi>d</mi><msub><mi>E</mi><mi>i</mi></msub></mrow></math></span>，其单位为逆球面度。理想漫反射材料取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>r</mi></msub><mo>&#x0003D;</mo><mi>&#x003C1;</mi><mo>&#x0002F;</mo><mi>&#x003C0;</mi></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi></mrow></math></span> 为反射率。<a href="https://pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Radiometry">《Physically Based Rendering》第四版的辐射度量定义</a></p>
+</section><section class="topic" id="mechanism"><h2>投影面积、半球积分与能量守恒</h2><p>同一束光斜射表面，单位面元朝光方向的投影只有原面积乘 cosθ，所以按方向汇总入射辐照度要乘这个余弦。球坐标中的立体角元为 sinθ dθ dφ。对出射半球的 cosθ 积分，方位角给 2π，极角上 cosθ sinθ 从 0 到 π/2 的积分为 1/2，乘积为 π。朗伯模型的 1/π 正是为使总反射比例等于反射率。</p>
+<p>对各向同性的常量入射辐亮度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span>，半球上 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mo>&#x0222B;</mo><mn>0</mn><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></msubsup><msubsup><mo>&#x0222B;</mo><mn>0</mn><mrow><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></msubsup><mi>cos</mi><mi>&#x003B8;</mi><mi>sin</mi><mi>&#x003B8;</mi><mspace width="0.167em" /><mi>d</mi><mi>&#x003B8;</mi><mspace width="0.167em" /><mi>d</mi><mi>&#x003D5;</mi><mo>&#x0003D;</mo><mi>&#x003C0;</mi></mrow></math></span>，所以漫反射出射辐亮度是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mi>L</mi></mrow></math></span>。能量守恒约束的是固定入射方向时，向所有出射方向积分的反射份额不超过一。BRDF 在单个方向上可以大于一，其数值并非某个方向的无量纲概率。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>理想漫反射表面的出射辐亮度</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>设表面是理想朗伯漫反射体，反照率为 0.6，接收到的总辐照度为 10 W/m²，忽略自身发射。求各方向的出射辐亮度和总反射出射度。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>出射辐亮度恒为 6/π≈1.91 W/(m²·sr)。对出射半球积掉余弦与立体角，乘 π 得 6 W/m²，正好为入射的六成。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习 · 反照率为一</h3>
+<p>同样漫反射表面 ρ=1，BRDF 数值是 1 还是 1/π？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>为 1/π sr⁻¹。积分后反射总能量等于入射，数值 1 本身并不表示归一化完成。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 辐亮度与双向反射分布函数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/graphics-and-visualization-3-1.html">3.1 光照、材质与颜色空间<span>计算机图形学与可视化 · 先修</span></a><a class="graph-neighbor" href="../lessons/graphics-and-visualization-3-4.html">3.4 渲染方程中的发射、直接光照与间接光照<span>计算机图形学与可视化 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/graphics-and-visualization-3-4.html">《计算机图形学与可视化》3.4 渲染方程 (rendering equation) 中的发射、直接光照与间接光照</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>反射分布峰值大于一必定违背能量守恒吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不必然。BRDF 是带单位的方向密度，守恒约束对应余弦加权半球积分不超过一，尖峰可很高而覆盖立体角很小。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

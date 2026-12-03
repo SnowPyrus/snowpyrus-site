@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.4 多版本并发控制与读写冲突 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.4 多版本并发控制与读写冲突</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-serializability.html">4.2 可串行化、冲突图与隔离异常<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/database-pages.html">2.1 数据页、记录布局与堆文件<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-4.html">5.1 存储引擎与故障恢复<span>数据库系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-capstone.html">《数据库系统》6.3 性能实验 (performance experiment) 与正确性校验 (correctness check)</a></li><li><a href="../lessons/database-snapshot-isolation.html">《数据库系统》7.2 快照隔离 (snapshot isolation)、写偏差 (write skew) 与序列化图 (serialization graph)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
+      <details><summary>第 1 章 · 从业务记录到关系查询</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-1.html"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="../lessons/database-relational-algebra.html"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="../lessons/computer-systems-6-7.html"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="../lessons/database-pages.html"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="../lessons/database-buffer-pool.html"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details><summary>第 3 章 · 查询怎样执行并选计划</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="../lessons/database-operators.html"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details open><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-3.html"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="../lessons/database-serializability.html"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="../lessons/database-locking.html"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-4.html"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="../lessons/database-write-ahead-logging.html"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="../lessons/database-capstone.html"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="../lessons/database-snapshot-isolation.html"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="../lessons/database-aries.html"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="../lessons/database-engine-evidence.html"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="../lessons/database-engine-evidence-mastery.html"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">多版本并发控制与读写冲突</a></li><li><a href="#method">快照选择、写冲突与版本回收</a></li><li><a href="#mechanism">最早活跃快照与旧版本保留</a></li><li><a href="#example">例题 · 快照中的历史版本读取</a></li><li><a href="#exercise">练习 · 并发写入的版本冲突</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.4</span> 事务与并发控制</p>
+        <h1>多版本并发控制与读写冲突</h1>
+        <p class="translation" lang="en">(MVCC and Write Conflicts)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/database-serializability.html">《数据库系统》4.2 可串行化 (serializability)、冲突图 (conflict graph) 与隔离异常 (isolation anomaly)</a></li><li><a href="../lessons/database-pages.html">《数据库系统》2.1 数据页 (data page)、记录布局 (record layout) 与堆文件 (heap file)</a></li></ul></section><p><strong>版本可见性</strong>　多版本并发控制（MVCC）为同一逻辑对象保留多个版本，让读者依据自己的读视图选取可见值。写者生成新版本后，旧读者通常仍可读取旧状态。版本管理减少某些读写相互等待，却不能单独决定事务隔离级别或如何处理并发写。</p>
+<section class="topic" id="concept"><h2>多版本并发控制与读写冲突</h2><div class="formal definition">
+<h3>定义 4.4.1</h3>
+<p>多版本并发控制保留同一逻辑行的多个版本，并依据快照和事务状态决定可见性。版本机制本身不决定隔离级别；写写冲突与跨行约束还需单独处理。</p>
+</div>
+<p>报告读者可以读取某行的旧版本，同时写者产生新版本。并发读写因而不必总是彼此阻塞。</p>
+</section><section class="topic" id="method"><h2>快照选择、写冲突与版本回收</h2><p>沿版本链标出创建事务、提交顺序与快照时刻。固定快照选择在该时刻可见的版本，并依系统规则处理本事务写入；回收旧版本前须确认没有仍需它的读者。</p>
+<p>设一行先后产生 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>&#x0002C;</mo><msub><mi>v</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>v</mi><mn>2</mn></msub></mrow></math></span>，读事务 R 的快照形成于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math></span> 提交之后、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math></span> 提交之前。若其快照固定且不考虑自身写入，之后即使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math></span> 提交，R 仍应找到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math></span>。只保存最新版本会破坏这个承诺。能否回收 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math></span> 取决于是否还有可能需要它的可见读视图，也可能受复制或历史查询要求约束。</p>
+<p>若两写者同时基于旧版本计算新余额，系统可能按具体隔离语义阻塞、重新检查条件或使其中之一失败。若两人修改不同记录，单行写冲突检测却可能放行跨行写偏差。因此讨论 MVCC 时，应同时写清读视图的形成时点、可见规则、写冲突策略与逻辑不变式。</p>
+</section><section class="topic" id="mechanism"><h2>最早活跃快照与旧版本保留</h2><p>设版本链为 23（提交时刻 7）→20（时刻 3），一个在时刻 5 固定的快照需要跳过 23 才能读到 20。若后台仅保留最新版本，活跃读者的可见性承诺就被破坏。等所有仍可能看到旧版本的读者退出后，才有机会回收；分区、复制或事务元数据还可能施加额外保留条件。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>快照中的历史版本读取</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>余额旧版 20 已提交。读者在时刻 5 取得快照，写者于时刻 7 提交新版 23，读者在 8 再查。这个旧读者和时刻 8 新启动的读者各看到哪版？旧版本能否立即回收？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>固定快照仍看到 20，时刻 8 才新开的快照可看到 23。旧读者存活意味着存储引擎不能立即安全删除旧版。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 并发写入的版本冲突</h2><section class="practice">
+<p>两个固定快照事务都修改同一行，是否必然最后写覆盖前写？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>取决于隔离与冲突策略；典型快照隔离检测并发同项写冲突，让至少一个中止或重新执行。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.4 多版本并发控制与读写冲突</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-serializability.html">4.2 可串行化、冲突图与隔离异常<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/database-pages.html">2.1 数据页、记录布局与堆文件<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-4.html">5.1 存储引擎与故障恢复<span>数据库系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-capstone.html">《数据库系统》6.3 性能实验 (performance experiment) 与正确性校验 (correctness check)</a></li><li><a href="../lessons/database-snapshot-isolation.html">《数据库系统》7.2 快照隔离 (snapshot isolation)、写偏差 (write skew) 与序列化图 (serialization graph)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么长只读事务也会增加存储占用？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它可能仍需要旧版本，延迟版本清理，使同时保留的新旧版本数增加。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

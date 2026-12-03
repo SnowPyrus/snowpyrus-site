@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 信道容量与二元对称信道 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 信道容量与二元对称信道</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/information-data-processing.html">3.1 数据处理不等式与马尔可夫结构<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/information-typical-sets.html">2.2 典型集、渐近等分性质与无记忆信源的近无损定长压缩定理<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-9-4.html">4.1 代数编码与纠错<span>抽象代数 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/information-gaussian-channel.html">《信息论》3.3 微分熵 (differential entropy) 与高斯信道 (Gaussian channel)</a></li><li><a href="../lessons/information-fano.html">《信息论》5.1 Fano 不等式 (Fano&#x27;s inequality) 与信道编码反定理 (channel coding converse)</a></li><li><a href="../lessons/information-finite-blocklength-mastery.html">《信息论》5.5 重复码与相关信道 (repetition codes on correlated channels)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/information-theory.html">信息论</a></h2>
+      <details><summary>第 1 章 · 几种信息量怎样计算</summary><ol class="contents"><li><a href="../lessons/mathematics-10-3.html"><span class="lesson-number">1.1</span><span>熵、互信息与相对熵</span></a></li><li><a href="../lessons/information-chain-rules.html"><span class="lesson-number">1.2</span><span>条件熵、链式法则与 Gibbs 不等式</span></a></li></ol></details><details><summary>第 2 章 · 无损压缩与信源编码</summary><ol class="contents"><li><a href="../lessons/information-prefix-codes.html"><span class="lesson-number">2.1</span><span>前缀码、Kraft 不等式与 Huffman 编码</span></a></li><li><a href="../lessons/information-typical-sets.html"><span class="lesson-number">2.2</span><span>典型集、渐近等分性质与无记忆信源的近无损定长压缩定理</span></a></li></ol></details><details open><summary>第 3 章 · 噪声信道与信息边界</summary><ol class="contents"><li><a href="../lessons/information-data-processing.html"><span class="lesson-number">3.1</span><span>数据处理不等式与马尔可夫结构</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>信道容量与二元对称信道</span></a></li><li><a href="../lessons/information-gaussian-channel.html"><span class="lesson-number">3.3</span><span>微分熵与高斯信道</span></a></li></ol></details><details><summary>第 4 章 · 信息论在统计中的应用</summary><ol class="contents"><li><a href="../lessons/information-cross-entropy.html"><span class="lesson-number">4.1</span><span>交叉熵、对数损失与分布拟合</span></a></li><li><a href="../lessons/information-dependent-sources.html"><span class="lesson-number">4.2</span><span>熵率与有记忆信源</span></a></li></ol></details><details><summary>第 5 章 · 通信与有损压缩的可达界</summary><ol class="contents"><li><a href="../lessons/information-fano.html"><span class="lesson-number">5.1</span><span>Fano 不等式与信道编码反定理</span></a></li><li><a href="../lessons/information-coding-achievability.html"><span class="lesson-number">5.2</span><span>随机编码、联合典型性与可达性</span></a></li><li><a href="../lessons/information-rate-distortion.html"><span class="lesson-number">5.3</span><span>率失真函数与有损压缩</span></a></li><li><a href="../lessons/information-finite-blocklength.html"><span class="lesson-number">5.4</span><span>有限码长、误码率与传输速率</span></a></li><li><a href="../lessons/information-finite-blocklength-mastery.html"><span class="lesson-number">5.5</span><span>重复码与相关信道</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">无记忆信道与容量的互信息表征</a></li><li><a href="#example">例题 · 二元对称信道的翻转率与容量</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.2</span> 噪声信道与信息边界</p>
+        <h1>信道容量与二元对称信道</h1>
+        <p class="translation" lang="en">(channel capacity and binary symmetric channel, BSC)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/information-data-processing.html">《信息论》3.1 数据处理不等式 (data processing inequality) 与马尔可夫结构 (Markov structure)</a></li><li><a href="../lessons/information-typical-sets.html">《信息论》2.2 典型集 (typical set)、渐近等分性质 (AEP) 与无记忆信源的近无损定长压缩定理</a></li></ul></section><p><strong>信道容量</strong>　离散无记忆信道由转移概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x02223;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 描述。容量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><msub><mo>max</mo><mrow><msub><mi>p</mi><mi>X</mi></msub></mrow></msub><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mi>;</mi><mi>Y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是长码下可使译码错误趋零的码率上确界，单位为比特每次使用。最大化的是输入分布，信道给定的条件分布保持固定。</p>
+<section class="topic" id="method"><h2>无记忆信道与容量的互信息表征</h2><p>二元对称信道每位以概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 独立翻转，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x02223;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 与输入分布无关。输出熵至多 1，公平输入可使输出公平，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mn>2</mn></msub></mrow></math></span> 是二元熵。</p>
+<p><strong>二元对称信道</strong>　设每次独立以概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 翻转输入比特。已知输入时输出的不确定性为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mi>;</mi><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。取输入均匀则输出均匀，可达这个互信息上界。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 时输出与输入独立，容量为零。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 时每次必翻转，却可在接收端确定性地还原，所以容量为一。可预测的翻转与不确定的噪声对通信的影响不同，容量度量的是可区分消息的能力。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>二元对称信道的翻转率与容量</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>无记忆二元对称信道每次独立地以概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>0.1</mn></mrow></math></span> 翻转输入位。求容量，并判断速率 0.5 和 0.7 比特/次能否在长码极限可靠传输。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mn>0.1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>0.1</mn><msub><mi>log</mi><mn>2</mn></msub><mn>0.1</mn><mo>&#x02212;</mo><mn>0.9</mn><msub><mi>log</mi><mn>2</mn></msub><mn>0.9</mn><mo>&#x02248;</mo><mn>0.469</mn></mrow></math></span>，容量约 0.531。0.5 在容量内，有长码使错误趋零；0.7 超出容量，无法实现此可靠性。容量本身未给具体短码的误码值。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 时通道总翻转，容量为何仍为 1？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>接收者把输出确定地翻回即可恢复输入。此时条件熵为零，不确定翻转才损失信息。</p>
+</details>
+</section>
+<p>相关应用见<a href="mathematics-9-4.html">抽象代数 4.1</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 信道容量与二元对称信道</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/information-data-processing.html">3.1 数据处理不等式与马尔可夫结构<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/information-typical-sets.html">2.2 典型集、渐近等分性质与无记忆信源的近无损定长压缩定理<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-9-4.html">4.1 代数编码与纠错<span>抽象代数 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/information-gaussian-channel.html">《信息论》3.3 微分熵 (differential entropy) 与高斯信道 (Gaussian channel)</a></li><li><a href="../lessons/information-fano.html">《信息论》5.1 Fano 不等式 (Fano&#x27;s inequality) 与信道编码反定理 (channel coding converse)</a></li><li><a href="../lessons/information-finite-blocklength-mastery.html">《信息论》5.5 重复码与相关信道 (repetition codes on correlated channels)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>同样的边际翻转率若错误高度相关，能否直接套这条容量公式？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不能，该式使用逐次无记忆条件。相关噪声的块联合分布不同，需重新分析。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

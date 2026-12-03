@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 拓扑基、子空间拓扑与积拓扑 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 拓扑基、子空间拓扑与积拓扑</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/topology-spaces.html">1.1 拓扑空间、开集与度量拓扑<span>几何与拓扑 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/topology-maps.html">《几何与拓扑》2.1 连续映射 (continuous map)、同胚 (homeomorphism) 与商拓扑 (quotient topology)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/geometry-and-topology.html">几何与拓扑</a></h2>
+      <details open><summary>第 1 章 · 怎样描述一个空间</summary><ol class="contents"><li><a href="../lessons/topology-spaces.html"><span class="lesson-number">1.1</span><span>拓扑空间、开集与度量拓扑</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>拓扑基、子空间拓扑与积拓扑</span></a></li></ol></details><details><summary>第 2 章 · 连续、粘接与整体性质</summary><ol class="contents"><li><a href="../lessons/topology-maps.html"><span class="lesson-number">2.1</span><span>连续映射、同胚与商拓扑</span></a></li><li><a href="../lessons/topology-connected-compact.html"><span class="lesson-number">2.2</span><span>连通性、紧致性与 Hausdorff 性</span></a></li></ol></details><details><summary>第 3 章 · 曲线、曲面与坐标</summary><ol class="contents"><li><a href="../lessons/geometry-parametrization.html"><span class="lesson-number">3.1</span><span>参数曲线、曲面与坐标图</span></a></li><li><a href="../lessons/geometry-tangent-metric.html"><span class="lesson-number">3.2</span><span>切空间、诱导度量与弧长</span></a></li></ol></details><details><summary>第 4 章 · 曲率与最短路径</summary><ol class="contents"><li><a href="../lessons/geometry-curvature.html"><span class="lesson-number">4.1</span><span>曲率、主曲率与高斯曲率</span></a></li><li><a href="../lessons/geometry-geodesics.html"><span class="lesson-number">4.2</span><span>测地线与测地距离</span></a></li></ol></details><details><summary>第 5 章 · 从变形到拓扑不变量</summary><ol class="contents"><li><a href="../lessons/topology-fundamental-group.html"><span class="lesson-number">5.1</span><span>同伦、闭路与基本群</span></a></li><li><a href="../lessons/topology-euler-characteristic.html"><span class="lesson-number">5.2</span><span>三角剖分与欧拉示性数</span></a></li><li><a href="../lessons/topology-polygon-cells.html"><span class="lesson-number">5.3</span><span>多边形粘合与胞腔分解</span></a></li></ol></details><details><summary>第 6 章 · 从局部曲率到整体不变量</summary><ol class="contents"><li><a href="../lessons/topology-chain-complex.html"><span class="lesson-number">6.1</span><span>定向单形、边界算子与链复形</span></a></li><li><a href="../lessons/topology-homology.html"><span class="lesson-number">6.2</span><span>单纯同调、循环与边界</span></a></li><li><a href="../lessons/geometry-curvature-forms.html"><span class="lesson-number">6.3</span><span>曲面定向、曲率形式与测地曲率</span></a></li><li><a href="../lessons/geometry-gauss-bonnet.html"><span class="lesson-number">6.4</span><span>Gauss–Bonnet 定理与 Euler 示性数</span></a></li><li><a href="../lessons/geometry-topology-check.html"><span class="lesson-number">6.5</span><span>不变量对照与曲面验证</span></a></li><li><a href="../lessons/geometry-topology-check-mastery.html"><span class="lesson-number">6.6</span><span>同调中的定向与挠元</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">基元相交、子空间与乘积开集</a></li><li><a href="#example">例题 · 方形角点的相对开邻域</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 怎样描述一个空间</p>
+        <h1>拓扑基、子空间拓扑与积拓扑</h1>
+        <p class="translation" lang="en">(basis for a topology, subspace topology, and product topology)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/topology-spaces.html">《几何与拓扑》1.1 拓扑空间 (topological space)、开集 (open set) 与度量拓扑 (metric topology)</a></li></ul></section><p><strong>拓扑基</strong>　一族集合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℬ</mi></mrow></math></span> 若覆盖全体，且任意两个基元的交中每一点都落在一个包含于该交的更小基元内，则所有基元的并构成一个拓扑。实线上开区间便是一个基。这样可以利用少数局部构件描述远多于基元本身的开集。</p>
+<section class="topic" id="method"><h2>基元相交、子空间与乘积开集</h2><p><strong>基元交的条件</strong>　若基元来自实线开区间，两个区间有共同点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 时，可以选取以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 为心的小区间完全落在交中。于是任意两个由基元并成的开集的交，也可在其每一点用一个基元覆盖。这个局部条件保证候选基真正生成拓扑。若只给一个覆盖而没有交条件，其任意并未必对有限交封闭。</p>
+<p><strong>子空间与乘积的局部检验</strong>　对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi><mo>&#x02286;</mo><mi>X</mi></mrow></math></span>，子空间中的开集恰是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x02229;</mo><mi>Y</mi></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span> 在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 中开。因此 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span> 的子空间里是开集，可以取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。对两个空间的积，以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x000D7;</mo><mi>V</mi></mrow></math></span> 为基，坐标投影自动连续，因为单坐标开集的原像就是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x000D7;</mo><mi>Y</mi></mrow></math></span>。在无限多个因子的积拓扑中，基本邻域只限制有限多个坐标。若要求每个坐标同时落在任意指定的小开集，会得到另一种一般更细的箱拓扑。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>方形角点的相对开邻域</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow></math></span> 取从实平面继承的拓扑。判断 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 在其中是否开。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>它等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi><mo>&#x02229;</mo><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span>，括号中为平面开矩形，故在子空间开。角点也被这一相对开邻域包住。它在整个平面中不开，因为角点邻域会伸出方形。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span> 中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 是开集吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不是，每个含零的相对开邻域都包含一段正数。含零和在零附近可开并非同一条件。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 拓扑基、子空间拓扑与积拓扑</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/topology-spaces.html">1.1 拓扑空间、开集与度量拓扑<span>几何与拓扑 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/topology-maps.html">《几何与拓扑》2.1 连续映射 (continuous map)、同胚 (homeomorphism) 与商拓扑 (quotient topology)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>使用有理端点的开区间能生成所有通常实数开区间吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>能。任一内点两边都可选夹在原区间内的有理端点，小区间覆盖整个开集。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1.3 量纲分析与无量纲化 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../styles.css?v=16">
   <link rel="stylesheet" href="../catalog.css?v=4">
   <script defer src="../catalog-navigation.js?v=3"></script>
   <script defer src="../lesson-navigation.js?v=1"></script>
@@ -24,7 +24,7 @@
       <details open><summary>第 1 章 · 从现实问题到模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-1.html"><span class="lesson-number">1.1</span><span>问题抽象与建模假设</span></a></li><li><a href="../lessons/modeling-objectives-criteria.html"><span class="lesson-number">1.2</span><span>评价标准与适用范围</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.3</span><span>量纲分析与无量纲化</span></a></li></ol></details><details><summary>第 2 章 · 从基线到经验模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-2.html"><span class="lesson-number">2.1</span><span>离散时间模型</span></a></li><li><a href="../lessons/mathematical-modeling-1-3.html"><span class="lesson-number">2.2</span><span>模型拟合与残差</span></a></li><li><a href="../lessons/mathematical-modeling-1-4.html"><span class="lesson-number">2.3</span><span>实验设计与经验模型</span></a></li><li><a href="../lessons/modeling-baseline-outliers.html"><span class="lesson-number">2.4</span><span>基线模型与异常观测</span></a></li></ol></details><details><summary>第 3 章 · 怎样验证和比较</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-1.html"><span class="lesson-number">3.1</span><span>模型验证与灵敏度分析</span></a></li><li><a href="../lessons/mathematical-modeling-5-2.html"><span class="lesson-number">3.2</span><span>模型比较与建模报告</span></a></li><li><a href="../lessons/modeling-evidence-report.html"><span class="lesson-number">3.3</span><span>证据链与结果复核</span></a></li></ol></details><details><summary>第 4 章 · 从不确定性到综合项目</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-3.html"><span class="lesson-number">4.1</span><span>不确定性传播与稳健决策</span></a></li><li><a href="../lessons/mathematical-modeling-5-4.html"><span class="lesson-number">4.2</span><span>综合项目第一阶段与资源配置</span></a></li></ol></details><details><summary>第 5 章 · 校准、验证与模型外推</summary><ol class="contents"><li><a href="../lessons/modeling-calibration-design.html"><span class="lesson-number">5.1</span><span>结构可辨识性、实际可辨识性与试验设计</span></a></li><li><a href="../lessons/modeling-discrepancy.html"><span class="lesson-number">5.2</span><span>模型偏差、观测误差与校准混淆</span></a></li><li><a href="../lessons/modeling-independent-validation.html"><span class="lesson-number">5.3</span><span>外部验证、验证域与外推</span></a></li><li><a href="../lessons/modeling-decision-sensitivity.html"><span class="lesson-number">5.4</span><span>情景敏感性、决策阈值与稳健性边界</span></a></li><li><a href="../lessons/modeling-validation-dossier-mastery.html"><span class="lesson-number">5.5</span><span>服务成本与方案翻转</span></a></li><li><a href="../lessons/modeling-validation-dossier.html"><span class="lesson-number">5.6</span><span>验证论证与独立复核</span></a></li></ol></details>
       <div class="section-index" id="lesson-index">
         <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#dimensions">量纲告诉我们可以怎样运算</a></li><li><a href="#scaling">用参考量比较不同规模</a></li><li><a href="#example">例题 · 从秒换成分钟，再核对比例</a></li><li><a href="#exercise">用单位排查计算错误</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#dimensions">量纲齐次与单位换算</a></li><li><a href="#scaling">无量纲化与参考尺度</a></li><li><a href="#example">打印用时的单位和比例</a></li><li><a href="#exercise">单位误用的诊断</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
@@ -34,8 +34,9 @@
         <p class="translation" lang="en">(dimensional analysis and nondimensionalization)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-1-1.html">《建模方法与验证》1.1 问题抽象 (problem abstraction) 与建模假设 (modeling assumption)</a></li></ul></section><p>一台机器每秒打印半页，打印 30 页要怎样算用时？如果把「页数乘速度」写进式子，结果会带着多余的页数单位。先把单位写出来，可以在代数计算前看出应该用乘法还是除法。</p>
-<section class="topic" id="dimensions"><h2>量纲告诉我们可以怎样运算</h2><div class="formal definition">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-1-1.html">《建模方法与验证》1.1 问题抽象 (problem abstraction) 与建模假设 (modeling assumption)</a></li></ul></section><p><strong>量纲分析</strong>　量纲（dimension）描述一个量所代表的物理性质，单位给出衡量它的尺度。可用秒或分钟表示同一段时间，模型若描述真实关系，应在一致换算后给出同一物理结论。</p>
+<p>一台机器每秒打印半页，打印 30 页要怎样算用时？如果把「页数乘速度」写进式子，结果会带着多余的页数单位。先把单位写出来，可以在代数计算前看出应该用乘法还是除法。</p>
+<section class="topic" id="dimensions"><h2>量纲齐次与单位换算</h2><div class="formal definition">
 <h3><span class="statement-label">定义 1.3.1</span> <button type="button" class="term" data-card="dimension-card">量纲 (dimension)</button></h3>
 <p>量纲描述一个物理量属于哪种量，例如时间、长度，或长度除以时间。秒和分钟是同一个时间量纲的不同单位。计数本身没有物理量纲，写上「页」可以追踪这个数在数什么。</p>
 </div>
@@ -45,7 +46,8 @@
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>s</mi><mo>&#x0002B;</mo><mfrac><mrow><mi>n</mi></mrow><mrow><mi>v</mi></mrow></mfrac></mrow></math>
 </div>
 <p>如果改用每页耗时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>，单位变成秒/页。此时逐页用时可写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>n</mi></mrow></math></span>。在速度恒定且大于零时，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 互为倒数，两种写法给出同一时间。量纲检查能排除单位不相容的算式。固定准备时间和恒定速度是否贴近真实情况，则要用观测判断。</p>
-</section><section class="topic" id="scaling"><h2>用参考量比较不同规模</h2><div class="formal definition">
+<p><strong>无量纲结构</strong>　在固定准备时间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>、逐页用时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 的模型 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x0003D;</mo><mi>s</mi><mo>&#x0002B;</mo><mi>a</mi><mi>n</mi></mrow></math></span> 中，取时间尺度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 和页数尺度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0002F;</mo><mi>a</mi></mrow></math></span>，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x0002F;</mo><mi>s</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>n</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002F;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。比值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>n</mi><mo>&#x0002F;</mo><mi>s</mi></mrow></math></span> 衡量逐页阶段相对准备用时的重要性。它等于 1 时两个阶段一样长，不受使用秒或分钟的影响。量纲检验能排除把秒直接加到页数上的公式，却不能判定与输入同量纲的系数究竟是 2 还是 3；这个数值仍需测量。</p>
+</section><section class="topic" id="scaling"><h2>无量纲化与参考尺度</h2><div class="formal definition">
 <h3><span class="statement-label">定义 1.3.2</span> 无量纲化 (nondimensionalization)</h3>
 <p>无量纲化把量除以具有相同量纲的参考量，使结果成为没有单位的数。比如把总用时除以准备时间，可以比较总用时相当于几段准备时间。</p>
 </div>
@@ -54,7 +56,7 @@
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>s</mi></mrow></mfrac><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>u</mi></mrow></math>
 </div>
 <p>右边的 1 是固定准备时间除以它本身，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 则是逐页用时除以准备时间。如果 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 大于 1，逐页用时占去的时间更多。只要两次任务的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 相同，预测总用时相对于各自准备时间的倍数就相同。</p>
-</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>从秒换成分钟，再核对比例</span></h2><div class="worked-example">
+</section><section class="topic" id="example"><h2>打印用时的单位和比例</h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -69,7 +71,7 @@
 <p>90 秒和 1.5 分钟描述同一时长。换单位时，分子和分母要一起换，所以两个无量纲比值保持相同。</p>
 </section>
 </div>
-</section><section class="topic" id="exercise"><h2>用单位排查计算错误</h2><section class="practice">
+</section><section class="topic" id="exercise"><h2>单位误用的诊断</h2><section class="practice">
 <h3>练习 · 页数乘上哪一种量才是时间</h3>
 <p>某台设备的速度是每分钟 15 页。有人用 30 乘 15 算 30 页的用时。写出这个乘积会得到的单位，再算正确的逐页用时。</p>
 <details class="answer">

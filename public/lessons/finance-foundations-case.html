@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.3 情景估值与敏感性分析 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 情景估值与敏感性分析</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-no-arbitrage.html">4.2 一价定律、套利与复制<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-1.html">3.1 模型验证与灵敏度分析<span>建模方法与验证 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/finance-foundations.html">金融学基础</a></h2>
+      <details><summary>第 1 章 · 金融问题怎样描述</summary><ol class="contents"><li><a href="../lessons/finance-foundations-decisions.html"><span class="lesson-number">1.1</span><span>金融决策、机会成本与资金约束</span></a></li><li><a href="../lessons/finance-foundations-cash-flows.html"><span class="lesson-number">1.2</span><span>现金流与现金流时间线</span></a></li></ol></details><details><summary>第 2 章 · 复利、现值与购买力</summary><ol class="contents"><li><a href="../lessons/finance-foundations-interest.html"><span class="lesson-number">2.1</span><span>单利、复利与有效利率</span></a></li><li><a href="../lessons/finance-foundations-present-value.html"><span class="lesson-number">2.2</span><span>现值、折现因子与年金</span></a></li><li><a href="../lessons/finance-foundations-real-rate.html"><span class="lesson-number">2.3</span><span>名义利率、实际利率与通货膨胀</span></a></li></ol></details><details><summary>第 3 章 · 金融工具与机构</summary><ol class="contents"><li><a href="../lessons/finance-foundations-claims.html"><span class="lesson-number">3.1</span><span>债权与股权的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）</span></a></li><li><a href="../lessons/finance-foundations-markets.html"><span class="lesson-number">3.2</span><span>一级市场、二级市场与金融中介</span></a></li></ol></details><details open><summary>第 4 章 · 风险、定价与合同选择</summary><ol class="contents"><li><a href="../lessons/finance-foundations-risk-premium.html"><span class="lesson-number">4.1</span><span>风险溢价与风险分担</span></a></li><li><a href="../lessons/finance-foundations-no-arbitrage.html"><span class="lesson-number">4.2</span><span>一价定律、套利与复制</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>情景估值与敏感性分析</span></a></li></ol></details><details><summary>第 5 章 · 从无套利推导一般定价关系</summary><ol class="contents"><li><a href="../lessons/finance-foundations-state-prices.html"><span class="lesson-number">5.1</span><span>状态价格、支付矩阵与可复制支付</span></a></li><li><a href="../lessons/finance-foundations-market-completeness.html"><span class="lesson-number">5.2</span><span>市场完备性、套利分离与价格区间</span></a></li><li><a href="../lessons/finance-foundations-stochastic-discount.html"><span class="lesson-number">5.3</span><span>随机折现因子、Euler 方程与风险溢价</span></a></li><li><a href="../lessons/finance-foundations-pricing-case.html"><span class="lesson-number">5.4</span><span>统一估值与假设比较</span></a></li><li><a href="../lessons/finance-foundations-pricing-case-mastery.html"><span class="lesson-number">5.5</span><span>三个状态中的无套利价格界</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">情景估值与单因素敏感性</a></li><li><a href="#example">现金回收与贴现率的联合变化</a></li><li><a href="#exercise">盈亏平衡的现金流</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.3</span> 风险、定价与合同选择</p>
+        <h1>情景估值与敏感性分析</h1>
+        <p class="translation" lang="en">(Scenario valuation and sensitivity analysis)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/finance-foundations-no-arbitrage.html">《金融学基础》4.2 一价定律 (law of one price)、套利 (arbitrage) 与复制 (replication)</a></li></ul></section><p><strong>估值假设</strong>　情景分析（scenario analysis）把相互关联的经营和融资条件组合起来，估计每组条件下的价值。敏感性分析（sensitivity analysis）则明确哪些输入固定，再量出某一输入变化带来的影响。两种方法都以一张能逐笔复算的基准现金流表为起点。</p>
+<section class="topic" id="method"><h2>情景估值与单因素敏感性</h2><p>先按基准方案逐期列净现金流，再按风险与期限匹配的利率折现。灵敏度分析可保持其他条件固定，让一个输入在给定范围变化；情景分析要成组指定在同一经济状态下可能同时发生的变化。给了情景范围，并不等于给了每个情景的发生概率。</p>
+<p><strong>盈亏边界</strong>　设今天一次付款 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span>，一年后确定收回 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span>，适用的折现率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003E;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>。净现值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>I</mi><mo>&#x0002B;</mo><mi>C</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若项目在边界上恰好能弥补投入，则应有</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">k</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mi>I</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>给定利率，这条式子回答至少要收多少钱。给定收款额且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，同一条式子可解出能承受的最高利率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><mi>C</mi><mo>&#x0002F;</mo><mi>I</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>。若经营困难会同时减少 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span>、提高 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span>，两个方向都压低价值。分别记录两项单变量试算仍不足以给出这种联合情景的估值。若还要算未来平均价值，需要为各联合状态指定概率，并解释估值日和风险调整口径。</p>
+</section><section class="topic" id="example"><h2>现金回收与贴现率的联合变化</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>项目今天支出 100 元，一年后收款。基准假定收款 110 元、折现率 5%；压力情景收款 102 元、折现率 8%。求两种情景净现值，并单独检查利率的作用。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>基准净现值为 110/1.05−100≈4.76 元。只改折现率，110/1.08−100≈1.85 元，仍为正。两项同时改变，102/1.08−100≈−5.56 元。因此接受与否会在这一组假设间翻转，单独改变利率的试验没有覆盖现金回收也下降的情形。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>盈亏平衡的现金流</h2><section class="practice">
+<h3>练习</h3>
+<p>保持 8% 折现率，一年后至少收多少才能使净现值非负？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>解收款/1.08≥100，得到临界收款 108 元。压力情景的 102 元低于这条边界 6 元。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 情景估值与敏感性分析</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-no-arbitrage.html">4.2 一价定律、套利与复制<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-1.html">3.1 模型验证与灵敏度分析<span>建模方法与验证 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>只给出最好和最坏两组估值，为什么通常不能把两者简单平均当成期望值？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>需要知道这两种情景是否穷尽全部可能，以及各自概率。敏感性区间能说明结论在哪些条件下翻转，本身未规定各条件的权重。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

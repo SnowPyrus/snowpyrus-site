@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.5 提交超时后的幂等重试 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 提交超时后的幂等重试</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-deduplication.html">2.3 请求标识、去重记录与重试语义<span>分布式系统 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+      <details><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details open><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">提交超时后的幂等重试</a></li><li><a href="#method">逻辑操作标识与原子提交</a></li><li><a href="#mechanism">并发重试的线性化与结果重放</a></li><li><a href="#example">例题 · 重复提交与订单唯一性</a></li><li><a href="#exercise">练习 · 重复标识下的参数冲突</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.5</span> 服务如何可靠地演进</p>
+        <h1>提交超时后的幂等重试</h1>
+        <p class="translation" lang="en">(Idempotent retries after a timeout)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/distributed-deduplication.html">《分布式系统》2.3 请求标识 (request identifier)、去重记录 (deduplication record) 与重试语义 (retry semantics)</a></li></ul></section><p><strong>超时的含义</strong>　超时表明调用者在期限内没有收到确定结果。同一个观察既符合请求未到达，也符合服务端已经提交、回复尚未送达。幂等重试（idempotent retry）把多次传输同一次业务意图绑定，使调用者能在这两种情形尚未区分时重试，同时约束系统只产生约定的业务效果。</p>
+<section class="topic" id="concept"><h2>提交超时后的幂等重试</h2><div class="formal definition">
+<h3>定义 5.5.1</h3>
+<p>幂等重试 (idempotent retry) 让同一逻辑操作的重复提交产生与一次提交一致的预期业务效果。超时只报告客户端未及时收到结果，不能决定服务器是否已提交。</p>
+</div>
+<p>订单提交没有收到回复，可能是服务尚未收到请求，也可能是订单已经成功创建。</p>
+</section><section class="topic" id="method"><h2>逻辑操作标识与原子提交</h2><p>为同一操作复用稳定请求标识，服务器把该标识、请求内容指纹和最终结果与业务变更一致地保存。收到相同标识先核对内容，再返回既有结果。</p>
+<p>要在重启后仍认出同一请求，去重结果应与业务效果一起提交。<a href="distributed-deduplication.html">请求标识与持久去重</a>推演了只写入其中一项的崩溃窗口。</p>
+<p><strong>两段历史</strong>　先考虑请求在到达前丢失。重试是服务端首次看见该业务意图，因而应允许它执行。再考虑业务已经提交、服务端在回包前中断。重试如果看不出已经处理过，就可能再生成订单。客户端在两段历史中看到的完全相同，因此单靠本地计时和增加等待无法保证处理正确。服务端需要将可持久识别的操作标识与业务结果建立可查询的联系。</p>
+<p><strong>效果边界</strong>　若创建订单和发送通知使用不同的持久化系统，只把去重表与订单放入同一个事务，能够约束订单数，却不能自动保证通知仅被投递一次。可把待发送通知作为订单事务的一部分持久保存，再由消费者按业务消息标识处理重复投递。最终承诺需说明哪些效果允许重复、哪些必须在业务观察中去重，以及重试记录保留多久。HTTP 的幂等语义本身也针对预期效果，重复请求仍可能留下不同日志。<a href="https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2">RFC 9110 对幂等方法的定义</a></p>
+</section><section class="topic" id="mechanism"><h2>并发重试的线性化与结果重放</h2><p>请求 A、B 都使用键 K 和相同参数。若服务先查 K 再普通写入，两个处理者可能同时读到“无记录”。以唯一键和事务把占用 K、产生业务效果、保存最终结果组成一个可判定的提交，才能让其中一个执行，另一个读取同一结果。并发冲突时还需等到结果确定后再回复。</p>
+<p>若第一次已提交而响应在途中丢失，重试读取已有的订单编号；若两次同键但金额不同，就无法解释成同一操作，应返回冲突。删除去重记录的时间也属于契约：合法重试若晚于保留时间，服务将失去判断依据。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>重复提交与订单唯一性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>第一次请求 K 已把订单 O 写入并提交，回复丢失。客户端用同一 K、同一订单参数重试，服务发现已保存 K→O。这次重试应返回哪个订单？若订单与去重结果分别提交，崩溃会留下什么歧义？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>服务验证参数一致，返回原订单 O，不再创建第二条。若记录 K 与写订单分别提交，崩溃可能把它们拆开，导致漏处理或重复。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 重复标识下的参数冲突</h2><section class="practice">
+<p>客户端重用 K，却把购买数量从 1 改为 3，是否应直接返回第一次成功？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>应报告请求标识与内容冲突。新业务意图需新标识，否则调用者会误以为 3 件已成功下单。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 提交超时后的幂等重试</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-deduplication.html">2.3 请求标识、去重记录与重试语义<span>分布式系统 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>如果只在客户端禁用提交按钮，为什么超时重试仍可能重复？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>网络层、进程重启或其他客户端仍可能再次发送；保证一次业务效果需要服务端持久识别同一意图。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 缺页、按需分配与页面置换 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 缺页、按需分配与页面置换</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-3.html">4.1 虚拟内存、地址空间与分页<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-4-3.html">《操作系统》4.3 写时复制 (copy-on-write)、内存映射 (memory mapping) 与共享页 (shared page)</a></li><li><a href="../lessons/operating-systems-6-3.html">《操作系统》6.3 综合练习 (capstone exercise) 与系统观测 (system observation)</a></li><li><a href="../lessons/os-memory-faults.html">《操作系统》7.3 转换后备缓冲区 (translation lookaside buffer, TLB)、缺页开销 (page fault overhead) 与工作集 (working set)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/operating-systems.html">操作系统</a></h2>
+      <details><summary>第 1 章 · 程序如何向内核请求服务</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-1.html"><span class="lesson-number">1.1</span><span>进程、系统调用与运行环境</span></a></li><li><a href="../lessons/operating-systems-1-2.html"><span class="lesson-number">1.2</span><span>用户态、内核态与陷入</span></a></li><li><a href="../lessons/operating-systems-1-3.html"><span class="lesson-number">1.3</span><span>内核、保护边界与内核结构</span></a></li></ol></details><details><summary>第 2 章 · 进程、调度与实时性</summary><ol class="contents"><li><a href="../lessons/operating-systems-2-1.html"><span class="lesson-number">2.1</span><span>进程状态、创建与等待</span></a></li><li><a href="../lessons/computer-systems-3-5.html"><span class="lesson-number">2.2</span><span>调度、响应时间与资源限制</span></a></li><li><a href="../lessons/computer-systems-3-7.html"><span class="lesson-number">2.3</span><span>抢占、中断与实时调度</span></a></li></ol></details><details><summary>第 3 章 · 线程与同步</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-2.html"><span class="lesson-number">3.1</span><span>线程、并发与共享状态</span></a></li><li><a href="../lessons/operating-systems-3-2.html"><span class="lesson-number">3.2</span><span>互斥锁、条件变量与信号量</span></a></li><li><a href="../lessons/operating-systems-3-3.html"><span class="lesson-number">3.3</span><span>死锁、饥饿与活性</span></a></li><li><a href="../lessons/computer-systems-3-6.html"><span class="lesson-number">3.4</span><span>内存模型、先行发生与原子操作</span></a></li></ol></details><details open><summary>第 4 章 · 虚拟内存与地址空间</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-3.html"><span class="lesson-number">4.1</span><span>虚拟内存、地址空间与分页</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>缺页、按需分配与页面置换</span></a></li><li><a href="../lessons/operating-systems-4-3.html"><span class="lesson-number">4.3</span><span>写时复制、内存映射与共享页</span></a></li></ol></details><details><summary>第 5 章 · 输入输出、文件与持久化</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-4.html"><span class="lesson-number">5.1</span><span>文件系统、文件描述符与持久化</span></a></li><li><a href="../lessons/operating-systems-5-2.html"><span class="lesson-number">5.2</span><span>阻塞、缓冲与设备完成</span></a></li><li><a href="../lessons/operating-systems-5-3.html"><span class="lesson-number">5.3</span><span>磁盘布局、页缓存与读写策略</span></a></li><li><a href="../lessons/operating-systems-5-4.html"><span class="lesson-number">5.4</span><span>日志、持久性与崩溃恢复</span></a></li></ol></details><details><summary>第 6 章 · 权限、隔离与虚拟化</summary><ol class="contents"><li><a href="../lessons/operating-systems-6-1.html"><span class="lesson-number">6.1</span><span>用户身份、访问权限与进程隔离</span></a></li><li><a href="../lessons/operating-systems-6-2.html"><span class="lesson-number">6.2</span><span>虚拟机、容器与资源配额</span></a></li><li><a href="../lessons/operating-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合练习与系统观测</span></a></li></ol></details><details><summary>第 7 章 · 内核机制的测量和验证</summary><ol class="contents"><li><a href="../lessons/os-concurrency-invariants.html"><span class="lesson-number">7.1</span><span>临界区不变式、锁顺序与内存可见性</span></a></li><li><a href="../lessons/os-scheduler-accounting.html"><span class="lesson-number">7.2</span><span>调度延迟、响应时间与公平性</span></a></li><li><a href="../lessons/os-memory-faults.html"><span class="lesson-number">7.3</span><span>转换后备缓冲区、缺页开销与工作集</span></a></li><li><a href="../lessons/os-crash-consistency.html"><span class="lesson-number">7.4</span><span>崩溃一致性、持久化顺序与日志回放</span></a></li><li><a href="../lessons/os-kernel-lab-report.html"><span class="lesson-number">7.5</span><span>内核机制实验与事件归因</span></a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html"><span class="lesson-number">7.6</span><span>持久化顺序与可重复恢复</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">缺页、按需分配与页面置换</a></li><li><a href="#method">缺页分类、驻留集与页面置换</a></li><li><a href="#mechanism">FIFO 与 LRU 的状态演化</a></li><li><a href="#example">例题 · 双页框的 LRU 置换</a></li><li><a href="#exercise">练习 · 页框增加后的缺页次数</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 虚拟内存与地址空间</p>
+        <h1>缺页、按需分配与页面置换</h1>
+        <p class="translation" lang="en">(Page Faults and Replacement)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-3-3.html">《操作系统》4.1 虚拟内存 (virtual memory)、地址空间 (address space) 与分页 (paging)</a></li></ul></section><p><strong>访问与缺页</strong>　缺页异常（page fault）表示当前映射或权限条件不能直接完成这次内存操作。某些故障可通过分配新页、建立映射或从后备存储调入后继续执行，另一些则代表访问不合法。页面置换只有在需要腾出物理页框等条件下才参与处理。</p>
+<section class="topic" id="concept"><h2>缺页、按需分配与页面置换</h2><div class="formal definition">
+<h3>定义 4.2.1</h3>
+<p>缺页是访问无法由当前页表状态正常完成所触发的异常。合法按需页可分配零页或从后备介质装入；无效映射或越权访问走错误处理路径。</p>
+</div>
+<p>程序第一次触碰刚申请的空间时，内核可能才分配页框；这个缺页不一定发生磁盘读取。</p>
+</section><section class="topic" id="method"><h2>缺页分类、驻留集与页面置换</h2><p>缺少空框时选择牺牲页。干净且有后备副本的页可直接丢弃，脏页可能先要写回。模拟置换要指定初始页框、引用序列和策略。</p>
+<p><strong>引用串</strong>　给定页引用序列和初始空页框，按每次访问列出驻留集合、命中与否、实际被淘汰页及策略需要保存的顺序。FIFO 按装入先后淘汰，一次命中不改变装入次序；LRU 按最近使用时刻淘汰，一次命中也会更新次序。两者在只有互异新页的短轨迹上可能完全一致，要分辨策略，需要在淘汰前重新访问一个旧页。</p>
+<p><strong>代价口径</strong>　缺页次数相同，时间仍可能不同。一个干净的文件映射页有时可直接丢弃并在未来从文件读回，脏页淘汰却可能需要先写回。匿名页首次写入可能仅需分配并清零，无需磁盘读取。若用「每次 fault 都等一次磁盘」估算时延，既混淆异常类别，也忽略了实际 I/O 是否发生。</p>
+</section><section class="topic" id="mechanism"><h2>FIFO 与 LRU 的状态演化</h2><p>两框从空开始读 A、B、A、C。A 的第二次访问会更新 LRU 的最近访问顺序，所以 C 来时淘汰 B；FIFO 只看装入顺序，会淘汰先到的 A。下一次访问 B 时，LRU 未命中而 FIFO 命中。选定策略、初态与完整序列之后，缺页次数才可重算，不能只看这一批出现几个不同页。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>双页框的 LRU 置换</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>空的两页框，访问 A,B,A,C,B，按最近最少使用置换。逐次注明命中、缺页和被换出的页，合计多少次缺页？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>A、B 首次各缺页；再次 A 命中。C 到来时 B 更久未用，换出 B；最后访问 B 换出 A。合计四次缺页。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 页框增加后的缺页次数</h2><section class="practice">
+<p>同样轨迹三个空框会缺几次？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>仅 A、B、C 首次访问缺页，共三次。此计算依赖固定引用序列与相同初态。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 缺页、按需分配与页面置换</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-3.html">4.1 虚拟内存、地址空间与分页<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-4-3.html">《操作系统》4.3 写时复制 (copy-on-write)、内存映射 (memory mapping) 与共享页 (shared page)</a></li><li><a href="../lessons/operating-systems-6-3.html">《操作系统》6.3 综合练习 (capstone exercise) 与系统观测 (system observation)</a></li><li><a href="../lessons/os-memory-faults.html">《操作系统》7.3 转换后备缓冲区 (translation lookaside buffer, TLB)、缺页开销 (page fault overhead) 与工作集 (working set)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何不能从缺页总数直接推导磁盘读次数？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>首次零填充、写时复制等可在内存中解决；有后备文件的缺页也可能命中页缓存。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

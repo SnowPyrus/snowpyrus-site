@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.2 单纯同调、循环与边界 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.2 单纯同调、循环与边界</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/topology-chain-complex.html">6.1 定向单形、边界算子与链复形<span>几何与拓扑 · 先修</span></a><a class="graph-neighbor" href="../lessons/proof-equivalence-construction.html">4.2 等价类、良定义与商集<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/topology-polygon-cells.html">5.3 多边形粘合与胞腔分解<span>几何与拓扑 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/geometry-gauss-bonnet.html">《几何与拓扑》6.4 Gauss–Bonnet 定理 (Gauss–Bonnet theorem) 与 Euler 示性数 (Euler characteristic)</a></li><li><a href="../lessons/geometry-topology-check-mastery.html">《几何与拓扑》6.6 同调中的定向与挠元 (orientation and torsion in homology)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/geometry-and-topology.html">几何与拓扑</a></h2>
+      <details><summary>第 1 章 · 怎样描述一个空间</summary><ol class="contents"><li><a href="../lessons/topology-spaces.html"><span class="lesson-number">1.1</span><span>拓扑空间、开集与度量拓扑</span></a></li><li><a href="../lessons/topology-bases.html"><span class="lesson-number">1.2</span><span>拓扑基、子空间拓扑与积拓扑</span></a></li></ol></details><details><summary>第 2 章 · 连续、粘接与整体性质</summary><ol class="contents"><li><a href="../lessons/topology-maps.html"><span class="lesson-number">2.1</span><span>连续映射、同胚与商拓扑</span></a></li><li><a href="../lessons/topology-connected-compact.html"><span class="lesson-number">2.2</span><span>连通性、紧致性与 Hausdorff 性</span></a></li></ol></details><details><summary>第 3 章 · 曲线、曲面与坐标</summary><ol class="contents"><li><a href="../lessons/geometry-parametrization.html"><span class="lesson-number">3.1</span><span>参数曲线、曲面与坐标图</span></a></li><li><a href="../lessons/geometry-tangent-metric.html"><span class="lesson-number">3.2</span><span>切空间、诱导度量与弧长</span></a></li></ol></details><details><summary>第 4 章 · 曲率与最短路径</summary><ol class="contents"><li><a href="../lessons/geometry-curvature.html"><span class="lesson-number">4.1</span><span>曲率、主曲率与高斯曲率</span></a></li><li><a href="../lessons/geometry-geodesics.html"><span class="lesson-number">4.2</span><span>测地线与测地距离</span></a></li></ol></details><details><summary>第 5 章 · 从变形到拓扑不变量</summary><ol class="contents"><li><a href="../lessons/topology-fundamental-group.html"><span class="lesson-number">5.1</span><span>同伦、闭路与基本群</span></a></li><li><a href="../lessons/topology-euler-characteristic.html"><span class="lesson-number">5.2</span><span>三角剖分与欧拉示性数</span></a></li><li><a href="../lessons/topology-polygon-cells.html"><span class="lesson-number">5.3</span><span>多边形粘合与胞腔分解</span></a></li></ol></details><details open><summary>第 6 章 · 从局部曲率到整体不变量</summary><ol class="contents"><li><a href="../lessons/topology-chain-complex.html"><span class="lesson-number">6.1</span><span>定向单形、边界算子与链复形</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.2</span><span>单纯同调、循环与边界</span></a></li><li><a href="../lessons/geometry-curvature-forms.html"><span class="lesson-number">6.3</span><span>曲面定向、曲率形式与测地曲率</span></a></li><li><a href="../lessons/geometry-gauss-bonnet.html"><span class="lesson-number">6.4</span><span>Gauss–Bonnet 定理与 Euler 示性数</span></a></li><li><a href="../lessons/geometry-topology-check.html"><span class="lesson-number">6.5</span><span>不变量对照与曲面验证</span></a></li><li><a href="../lessons/geometry-topology-check-mastery.html"><span class="lesson-number">6.6</span><span>同调中的定向与挠元</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">循环、边界与同调商群</a></li><li><a href="#example">例题 · 填充三角形前后的一维同调</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.2</span> 从局部曲率到整体不变量</p>
+        <h1>单纯同调、循环与边界</h1>
+        <p class="translation" lang="en">(simplicial homology, cycle, and boundary)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/topology-chain-complex.html">《几何与拓扑》6.1 定向单形 (oriented simplex)、边界算子 (boundary operator) 与链复形 (chain complex)</a></li><li><a href="../lessons/proof-equivalence-construction.html">《数学语言与证明》4.2 等价类 (equivalence class)、良定义 (well-definedness) 与商集 (quotient set)</a></li><li><a href="../lessons/topology-polygon-cells.html">《几何与拓扑》5.3 多边形粘合与胞腔分解 (cell decomposition)</a></li></ul></section><p><strong>同调类</strong>　<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 循环是边界为零的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 链，组成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Z</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>ker</mi><msub><mo>&#x02202;</mo><mi>k</mi></msub></mrow></math></span>。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 边界是高一维链的边界，组成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mo>im</mo><msub><mo>&#x02202;</mo><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub></mrow></math></span>。因为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mo>&#x02202;</mo><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，每个边界都是循环，可以取商 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mi>k</mi></msub><mo>&#x0003D;</mo><msub><mi>Z</mi><mi>k</mi></msub><mo>&#x0002F;</mo><msub><mi>B</mi><mi>k</mi></msub></mrow></math></span>。</p>
+<section class="topic" id="method"><h2>循环、边界与同调商群</h2><p>实际计算先解整数线性方程找边界为零的链，再将更高维单形的边界生成的关系除去。只数可画出的闭环会把已经填住的洞也算进去。</p>
+<p><strong>填面与一维同调</strong>　取三个顶点及三条首尾相接的定向边。三边之和的端点两两抵消，形成一循环。若没有二维面，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，这条闭链在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mn>1</mn></msub></mrow></math></span> 中保留。若再附着一个填充的三角面，其整条边界正是该循环，于是它在商群中变成零。零维同调则记录连通分量数，在两种空间中都不变。这说明同调判别的是「闭合但无法用更高维链填充」的类，单看边的邻接关系不足以确定所有同调群。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>填充三角形前后的一维同调</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>三个顶点用三条边围成环。先不加面，再贴入一张以整个环为边界的三角面。分别求两个空间的整系数一维同调群。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>按绕行方向定向三边，边界为零要求三边系数全部相等，循环群由整圈生成。不加面时没有二维链，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mn>1</mn></msub><mo>=</mo><mi>ℤ</mi></mrow></math></span>。加面后整圈是该面的边界，所有循环都被除去，得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。</p>
+<p>把三条有向边依次写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>B</mi><mo>&#x0002C;</mo><mi>B</mi><mi>C</mi><mo>&#x0002C;</mo><mi>C</mi><mi>A</mi></mrow></math></span>，给它们整数系数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo>&#x0002C;</mo><mi>c</mi></mrow></math></span>。边界在顶点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi><mo>&#x0002C;</mo><mi>C</mi></mrow></math></span> 的系数分别为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x02212;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>a</mi><mo>&#x02212;</mo><mi>b</mi><mo>&#x0002C;</mo><mi>b</mi><mo>&#x02212;</mo><mi>c</mi></mrow></math></span>，全为零当且仅当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003D;</mo><mi>b</mi><mo>&#x0003D;</mo><mi>c</mi></mrow></math></span>。填入一张面后，面边界的坐标是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，它的任意整数倍正好给所有循环。这一步显示为何加面可以消掉一维类，却没有删除任何边。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若三点只用两条边连成树，一维同调是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>叶顶点处边界为零先迫使相邻边系数为零，依次消去后只剩零链，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.2 单纯同调、循环与边界</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/topology-chain-complex.html">6.1 定向单形、边界算子与链复形<span>几何与拓扑 · 先修</span></a><a class="graph-neighbor" href="../lessons/proof-equivalence-construction.html">4.2 等价类、良定义与商集<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/topology-polygon-cells.html">5.3 多边形粘合与胞腔分解<span>几何与拓扑 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/geometry-gauss-bonnet.html">《几何与拓扑》6.4 Gauss–Bonnet 定理 (Gauss–Bonnet theorem) 与 Euler 示性数 (Euler characteristic)</a></li><li><a href="../lessons/geometry-topology-check-mastery.html">《几何与拓扑》6.6 同调中的定向与挠元 (orientation and torsion in homology)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>同调类相等的两条循环一定是同一条链吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不必，它们的差可以是某个高维链的边界，商群正把这种差异识别掉。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

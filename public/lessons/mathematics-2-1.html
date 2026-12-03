@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 组合计数 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 组合计数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-1-2.html">1.5 集合、函数与关系<span>数学语言与证明 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-comb-exclusion.html">《离散数学》1.2 容斥原理 (inclusion–exclusion principle) 与鸽巢原理 (pigeonhole principle)</a></li><li><a href="../lessons/discrete-generating-functions.html">《离散数学》1.4 生成函数 (generating function) 与系数提取 (coefficient extraction)</a></li><li><a href="../lessons/discrete-counting-bijections.html">《离散数学》5.1 双射证明 (bijective proof) 与双重计数 (double counting)</a></li><li><a href="../lessons/probability-events.html">《概率论》1.1 样本空间 (sample space)、事件 (event) 与概率公理 (probability axioms)</a></li><li><a href="../lessons/theoretical-computer-science-6-1.html">《理论计算机科学》6.1 布尔电路 (Boolean circuit) 与电路复杂性 (circuit complexity)</a></li><li><a href="../lessons/theoretical-computer-science-6-2.html">《理论计算机科学》6.2 通信复杂性 (communication complexity) 与信息下界 (information lower bound)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/discrete-mathematics.html">离散数学</a></h2>
+      <details open><summary>第 1 章 · 怎样计数与写递推</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>组合计数</span></a></li><li><a href="../lessons/discrete-comb-exclusion.html"><span class="lesson-number">1.2</span><span>容斥原理与鸽巢原理</span></a></li><li><a href="../lessons/mathematics-2-2.html"><span class="lesson-number">1.3</span><span>递推关系</span></a></li><li><a href="../lessons/discrete-generating-functions.html"><span class="lesson-number">1.4</span><span>生成函数与系数提取</span></a></li></ol></details><details><summary>第 2 章 · 整除与有限周期</summary><ol class="contents"><li><a href="../lessons/mathematics-2-4.html"><span class="lesson-number">2.1</span><span>整除与模运算</span></a></li><li><a href="../lessons/discrete-modular-congruences.html"><span class="lesson-number">2.2</span><span>线性同余方程与中国剩余定理</span></a></li></ol></details><details><summary>第 3 章 · 图、树与匹配</summary><ol class="contents"><li><a href="../lessons/mathematics-2-3.html"><span class="lesson-number">3.1</span><span>图的路径、连通分量与树</span></a></li><li><a href="../lessons/discrete-graph-matching.html"><span class="lesson-number">3.2</span><span>二分图、匹配与 Hall 条件</span></a></li></ol></details><details><summary>第 4 章 · 关系、偏序与依赖</summary><ol class="contents"><li><a href="../lessons/mathematics-2-5.html"><span class="lesson-number">4.1</span><span>偏序与等价关系</span></a></li><li><a href="../lessons/discrete-poset-topological.html"><span class="lesson-number">4.2</span><span>哈斯图、线性扩张与有向无环图的拓扑序</span></a></li></ol></details><details><summary>第 5 章 · 从递推公式到组合与图的定理</summary><ol class="contents"><li><a href="../lessons/discrete-counting-bijections.html"><span class="lesson-number">5.1</span><span>双射证明与双重计数</span></a></li><li><a href="../lessons/discrete-generating-recurrence.html"><span class="lesson-number">5.2</span><span>有理生成函数与线性递推</span></a></li><li><a href="../lessons/discrete-matching-proof.html"><span class="lesson-number">5.3</span><span>Hall 婚配定理与增广路</span></a></li><li><a href="../lessons/discrete-posets-width.html"><span class="lesson-number">5.4</span><span>链分解、反链与 Dilworth 定理</span></a></li><li><a href="../lessons/discrete-extremal-counting.html"><span class="lesson-number">5.5</span><span>极值图、平均度与计数下界</span></a></li><li><a href="../lessons/discrete-extremal-counting-mastery.html"><span class="lesson-number">5.6</span><span>匹配存在性的构造证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">加法原理、乘法原理与组合数</a></li><li><a href="#example">例题 · 有标记小组的计数</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 怎样计数与写递推</p>
+        <h1>组合计数</h1>
+        <p class="translation" lang="en">(combinatorial counting)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-1-2.html">《数学语言与证明》1.5 集合 (set)、函数 (function) 与关系 (relation)</a></li></ul></section><p><strong>计数对象</strong>　组合计数（combinatorial counting）求有限集合的元素数。能否按次序区分、能否重复选取，都会改变所数的集合。在开始乘法或除法之前，应写明何种选择被视为同一个结果。</p>
+<p>互斥情形可以相加。分步选择时，若每个第一步都有同样多的第二步机会，则选择数相乘。若忽略顺序会把同一结果重复计数，就除以每一结果被数到的次数。</p>
+<section class="topic" id="method"><h2>加法原理、乘法原理与组合数</h2><p><strong>加法法则与乘法法则</strong>　若选一个对象有两类互不重叠的选择，各有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi></mrow></math></span> 种，合计 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi></mrow></math></span>。若必须先选对象再为它选标签，且每个对象都恰有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 个标签，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 个对象共给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>b</mi></mrow></math></span> 个有标记结果。若每个对象的标签数不同，正确总数应为各对象标签数之和。将有序结果除以常数时，同样必须先确认每个无序结果对应的有序表示数相同。</p>
+<p><strong>等大小的纤维</strong>　从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 个不同对象中依次取出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 个且不放回，共有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x022EF;</mo><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 个序列。忘记次序得到一个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 元子集，每个子集恰好被 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x00021;</mo></mrow></math></span> 个序列表示，所以组合数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo><mo>&#x0003D;</mo><mi>n</mi><mo>&#x00021;</mo><mo>&#x0002F;</mo><mo stretchy="false">[</mo><mi>k</mi><mo>&#x00021;</mo><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x00021;</mo><mo stretchy="false">]</mo></mrow></math></span>。此处能同除以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x00021;</mo></mrow></math></span> 的依据是所有子集对应的排序数完全相同。若某些对象不再可区分，重复表示数可能随结果而异，就要重新建立分类。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>有标记小组的计数</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>从 6 人中选 3 人，再在其中指定一位负责人。怎样从两种顺序数？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>先选小组有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mn>63</mn><mo>&#x0003D;</mo></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo><mn>20</mn></mrow></math></span> 种，每组 3 种负责人，共 60 种。先定负责人有 6 种，再从其余 5 人选两名成员，有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>6</mn><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mn>52</mn><mo>&#x0003D;</mo></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo><mn>60</mn></mrow></math></span> 种。两种做法描述同样的带标记小组。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若还要在另外两人中指定一名记录员，有多少种？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>每个已有结果还有两种标记，得到 120 种，也可依次选负责人、记录员和普通成员，算 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>6</mn><mo>&#x000B7;</mo><mn>5</mn><mo>&#x000B7;</mo><mn>4</mn></mrow></math></span>。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 组合计数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-1-2.html">1.5 集合、函数与关系<span>数学语言与证明 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-comb-exclusion.html">《离散数学》1.2 容斥原理 (inclusion–exclusion principle) 与鸽巢原理 (pigeonhole principle)</a></li><li><a href="../lessons/discrete-generating-functions.html">《离散数学》1.4 生成函数 (generating function) 与系数提取 (coefficient extraction)</a></li><li><a href="../lessons/discrete-counting-bijections.html">《离散数学》5.1 双射证明 (bijective proof) 与双重计数 (double counting)</a></li><li><a href="../lessons/probability-events.html">《概率论》1.1 样本空间 (sample space)、事件 (event) 与概率公理 (probability axioms)</a></li><li><a href="../lessons/theoretical-computer-science-6-1.html">《理论计算机科学》6.1 布尔电路 (Boolean circuit) 与电路复杂性 (circuit complexity)</a></li><li><a href="../lessons/theoretical-computer-science-6-2.html">《理论计算机科学》6.2 通信复杂性 (communication complexity) 与信息下界 (information lower bound)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>什么时候不能直接除以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x00021;</mo></mrow></math></span>？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>当不同结果被数到的次数不同，或顺序本身构成区别时。例如负责人的位置不能与普通成员任意交换。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

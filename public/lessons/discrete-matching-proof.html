@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.3 Hall 婚配定理与增广路 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 Hall 婚配定理与增广路</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-graph-matching.html">3.2 二分图、匹配与 Hall 条件<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/discrete-counting-bijections.html">5.1 双射证明与双重计数<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-2-3.html">2.3 最大流与最小割<span>高级算法 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-posets-width.html">《离散数学》5.4 链分解 (chain decomposition)、反链 (antichain) 与 Dilworth 定理 (Dilworth&#x27;s theorem)</a></li><li><a href="../lessons/discrete-extremal-counting-mastery.html">《离散数学》5.6 匹配存在性的构造证据 (certificates for bipartite matching)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/discrete-mathematics.html">离散数学</a></h2>
+      <details><summary>第 1 章 · 怎样计数与写递推</summary><ol class="contents"><li><a href="../lessons/mathematics-2-1.html"><span class="lesson-number">1.1</span><span>组合计数</span></a></li><li><a href="../lessons/discrete-comb-exclusion.html"><span class="lesson-number">1.2</span><span>容斥原理与鸽巢原理</span></a></li><li><a href="../lessons/mathematics-2-2.html"><span class="lesson-number">1.3</span><span>递推关系</span></a></li><li><a href="../lessons/discrete-generating-functions.html"><span class="lesson-number">1.4</span><span>生成函数与系数提取</span></a></li></ol></details><details><summary>第 2 章 · 整除与有限周期</summary><ol class="contents"><li><a href="../lessons/mathematics-2-4.html"><span class="lesson-number">2.1</span><span>整除与模运算</span></a></li><li><a href="../lessons/discrete-modular-congruences.html"><span class="lesson-number">2.2</span><span>线性同余方程与中国剩余定理</span></a></li></ol></details><details><summary>第 3 章 · 图、树与匹配</summary><ol class="contents"><li><a href="../lessons/mathematics-2-3.html"><span class="lesson-number">3.1</span><span>图的路径、连通分量与树</span></a></li><li><a href="../lessons/discrete-graph-matching.html"><span class="lesson-number">3.2</span><span>二分图、匹配与 Hall 条件</span></a></li></ol></details><details><summary>第 4 章 · 关系、偏序与依赖</summary><ol class="contents"><li><a href="../lessons/mathematics-2-5.html"><span class="lesson-number">4.1</span><span>偏序与等价关系</span></a></li><li><a href="../lessons/discrete-poset-topological.html"><span class="lesson-number">4.2</span><span>哈斯图、线性扩张与有向无环图的拓扑序</span></a></li></ol></details><details open><summary>第 5 章 · 从递推公式到组合与图的定理</summary><ol class="contents"><li><a href="../lessons/discrete-counting-bijections.html"><span class="lesson-number">5.1</span><span>双射证明与双重计数</span></a></li><li><a href="../lessons/discrete-generating-recurrence.html"><span class="lesson-number">5.2</span><span>有理生成函数与线性递推</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>Hall 婚配定理与增广路</span></a></li><li><a href="../lessons/discrete-posets-width.html"><span class="lesson-number">5.4</span><span>链分解、反链与 Dilworth 定理</span></a></li><li><a href="../lessons/discrete-extremal-counting.html"><span class="lesson-number">5.5</span><span>极值图、平均度与计数下界</span></a></li><li><a href="../lessons/discrete-extremal-counting-mastery.html"><span class="lesson-number">5.6</span><span>匹配存在性的构造证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">交替路径与匹配的增广</a></li><li><a href="#example">例题 · 仪器分配中的增广路</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.3</span> 从递推公式到组合与图的定理</p>
+        <h1>Hall 婚配定理与增广路</h1>
+        <p class="translation" lang="en">(Hall&#x27;s marriage theorem and augmenting path)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/discrete-graph-matching.html">《离散数学》3.2 二分图 (bipartite graph)、匹配 (matching) 与 Hall 条件 (Hall&#x27;s condition)</a></li><li><a href="../lessons/discrete-counting-bijections.html">《离散数学》5.1 双射证明 (bijective proof) 与双重计数 (double counting)</a></li></ul></section><p><strong>增广路</strong>　相对于一个已有匹配，交替路在未匹配边和匹配边之间轮流前进。若两个端点都未被覆盖，首尾又都是未匹配边，就得到增广路（augmenting path）。沿路交换已选与未选边后，内部顶点仍各被覆盖一次，而匹配大小增加一。</p>
+<section class="topic" id="method"><h2>交替路径与匹配的增广</h2><p><strong>增广改变的数量</strong>　设一条交替路从未匹配左点到未匹配右点，长为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span>。其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 条原为匹配边，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span> 条不在原匹配。沿路交换选择状态后，每个内部顶点仍只关联一条匹配边，两端从未匹配变为已匹配，总数增加一。由此每次成功搜索都有确切进展，失败时还可检查访问过的顶点集是否构成不可行证书。</p>
+<p>Hall 条件也能看出为什么失败证据只需要一小部分顶点。设左部有三人，甲、乙都只能选岗位 1，丙可选 2 或 3。即使总人数与岗位数相同，集合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mtext>甲</mtext><mo>&#x0002C;</mo><mtext>乙</mtext><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 只有一个邻点。任何匹配至多为这两人安排其中一人。先让甲占 1，从乙开始搜索只能经 1 到甲，再无空岗可达，亲手搜索得到的恰好是这份失败证据。</p>
+<p><strong>从搜索失败得到见证</strong>　在二分图中，从所有未匹配左点出发，向右沿未匹配边，向左沿匹配边遍历。若触到一个未匹配右点，前驱链给出增广路。若没有触到，则可达右点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span> 都匹配到可达左点集合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 内。除起始未匹配左点外，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 内每个点又都来自一条这样的匹配边。由搜索规则，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 的全部邻点恰是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span>。如果仍有未匹配左点，就有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x0007C;</mo><mi>T</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003C;</mo><mo stretchy="false">&#x0007C;</mo><mi>S</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>，具体给出了 Hall 条件失败的子集。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>仪器分配中的增广路</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>A 能用 1、2，B 只能用 1。已有匹配 A–1。如何给 B 安排位置？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>从 B 沿未选边到 1，沿已选边到 A，再沿未选边到空闲的 2，交替路为 B–1–A–2。移除 A–1，选入 B–1 与 A–2，匹配数从 1 增到 2。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若删掉 A–2，从 B 搜索能输出哪个 Hall 反例？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>可到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mn>1</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span>。两左点共用一个右点，邻集不足。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 Hall 婚配定理与增广路</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-graph-matching.html">3.2 二分图、匹配与 Hall 条件<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/discrete-counting-bijections.html">5.1 双射证明与双重计数<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-2-3.html">2.3 最大流与最小割<span>高级算法 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-posets-width.html">《离散数学》5.4 链分解 (chain decomposition)、反链 (antichain) 与 Dilworth 定理 (Dilworth&#x27;s theorem)</a></li><li><a href="../lessons/discrete-extremal-counting-mastery.html">《离散数学》5.6 匹配存在性的构造证据 (certificates for bipartite matching)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能在任意一条路上直接翻边？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>路径须交替且两端未匹配，否则内点可能留下两条匹配边，或边数没有增加。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

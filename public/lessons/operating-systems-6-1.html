@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.1 用户身份、访问权限与进程隔离 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.1 用户身份、访问权限与进程隔离</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/operating-systems-1-2.html">1.2 用户态、内核态与陷入<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-3.html">4.1 虚拟内存、地址空间与分页<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-4.html">5.1 文件系统、文件描述符与持久化<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-2.html">4.2 身份验证、授权与最小权限<span>计算机基础与系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-6-2.html">《操作系统》6.2 虚拟机 (virtual machine)、容器 (container) 与资源配额 (resource quota)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/operating-systems.html">操作系统</a></h2>
+      <details><summary>第 1 章 · 程序如何向内核请求服务</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-1.html"><span class="lesson-number">1.1</span><span>进程、系统调用与运行环境</span></a></li><li><a href="../lessons/operating-systems-1-2.html"><span class="lesson-number">1.2</span><span>用户态、内核态与陷入</span></a></li><li><a href="../lessons/operating-systems-1-3.html"><span class="lesson-number">1.3</span><span>内核、保护边界与内核结构</span></a></li></ol></details><details><summary>第 2 章 · 进程、调度与实时性</summary><ol class="contents"><li><a href="../lessons/operating-systems-2-1.html"><span class="lesson-number">2.1</span><span>进程状态、创建与等待</span></a></li><li><a href="../lessons/computer-systems-3-5.html"><span class="lesson-number">2.2</span><span>调度、响应时间与资源限制</span></a></li><li><a href="../lessons/computer-systems-3-7.html"><span class="lesson-number">2.3</span><span>抢占、中断与实时调度</span></a></li></ol></details><details><summary>第 3 章 · 线程与同步</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-2.html"><span class="lesson-number">3.1</span><span>线程、并发与共享状态</span></a></li><li><a href="../lessons/operating-systems-3-2.html"><span class="lesson-number">3.2</span><span>互斥锁、条件变量与信号量</span></a></li><li><a href="../lessons/operating-systems-3-3.html"><span class="lesson-number">3.3</span><span>死锁、饥饿与活性</span></a></li><li><a href="../lessons/computer-systems-3-6.html"><span class="lesson-number">3.4</span><span>内存模型、先行发生与原子操作</span></a></li></ol></details><details><summary>第 4 章 · 虚拟内存与地址空间</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-3.html"><span class="lesson-number">4.1</span><span>虚拟内存、地址空间与分页</span></a></li><li><a href="../lessons/operating-systems-4-2.html"><span class="lesson-number">4.2</span><span>缺页、按需分配与页面置换</span></a></li><li><a href="../lessons/operating-systems-4-3.html"><span class="lesson-number">4.3</span><span>写时复制、内存映射与共享页</span></a></li></ol></details><details><summary>第 5 章 · 输入输出、文件与持久化</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-4.html"><span class="lesson-number">5.1</span><span>文件系统、文件描述符与持久化</span></a></li><li><a href="../lessons/operating-systems-5-2.html"><span class="lesson-number">5.2</span><span>阻塞、缓冲与设备完成</span></a></li><li><a href="../lessons/operating-systems-5-3.html"><span class="lesson-number">5.3</span><span>磁盘布局、页缓存与读写策略</span></a></li><li><a href="../lessons/operating-systems-5-4.html"><span class="lesson-number">5.4</span><span>日志、持久性与崩溃恢复</span></a></li></ol></details><details open><summary>第 6 章 · 权限、隔离与虚拟化</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">6.1</span><span>用户身份、访问权限与进程隔离</span></a></li><li><a href="../lessons/operating-systems-6-2.html"><span class="lesson-number">6.2</span><span>虚拟机、容器与资源配额</span></a></li><li><a href="../lessons/operating-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合练习与系统观测</span></a></li></ol></details><details><summary>第 7 章 · 内核机制的测量和验证</summary><ol class="contents"><li><a href="../lessons/os-concurrency-invariants.html"><span class="lesson-number">7.1</span><span>临界区不变式、锁顺序与内存可见性</span></a></li><li><a href="../lessons/os-scheduler-accounting.html"><span class="lesson-number">7.2</span><span>调度延迟、响应时间与公平性</span></a></li><li><a href="../lessons/os-memory-faults.html"><span class="lesson-number">7.3</span><span>转换后备缓冲区、缺页开销与工作集</span></a></li><li><a href="../lessons/os-crash-consistency.html"><span class="lesson-number">7.4</span><span>崩溃一致性、持久化顺序与日志回放</span></a></li><li><a href="../lessons/os-kernel-lab-report.html"><span class="lesson-number">7.5</span><span>内核机制实验与事件归因</span></a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html"><span class="lesson-number">7.6</span><span>持久化顺序与可重复恢复</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">用户身份、访问权限与进程隔离</a></li><li><a href="#method">凭据、路径遍历与对象权限</a></li><li><a href="#mechanism">目录操作与文件内容访问的分离</a></li><li><a href="#example">例题 · 报表进程的最小权限</a></li><li><a href="#exercise">练习 · 同名对象与授权身份</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.1</span> 权限、隔离与虚拟化</p>
+        <h1>用户身份、访问权限与进程隔离</h1>
+        <p class="translation" lang="en">(Identities Permissions and Isolation)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/operating-systems-1-2.html">《操作系统》1.2 用户态 (user mode)、内核态 (kernel mode) 与陷入 (trap)</a></li><li><a href="../lessons/computer-systems-3-3.html">《操作系统》4.1 虚拟内存 (virtual memory)、地址空间 (address space) 与分页 (paging)</a></li><li><a href="../lessons/computer-systems-3-4.html">《操作系统》5.1 文件系统 (file system)、文件描述符 (file descriptor) 与持久化 (persistence)</a></li></ul></section><p><strong>访问判定</strong>　操作系统按进程持有的身份与权限处理对文件、目录或其他资源的操作。一个程序文件可以由不同身份启动，因而同一条指令的授权结果会不同。进程隔离还要求程序不能凭自己构造一个地址或数字句柄就取得未经授予的对象。</p>
+<section class="topic" id="concept"><h2>用户身份、访问权限与进程隔离</h2><div class="formal definition">
+<h3>定义 6.1.1</h3>
+<p>访问控制把主体、对象、操作与策略联系起来；身份标识与组用于查权限。进程隔离限制直接访问彼此地址空间，但共享句柄、文件和通信接口仍能在边界间传递能力。</p>
+</div>
+<p>服务要代用户读取一份文件。判断许可时，必须先弄清实际执行操作的主体及其被授权的资源。</p>
+</section><section class="topic" id="method"><h2>凭据、路径遍历与对象权限</h2><p>按最小权限列工作所需的读、写和执行。授权应由资源所有方执行，检查实际资源及操作，记录能定位决定的身份和对象，同时避免在日志中存储敏感正文。</p>
+<p>以常见 Unix 权限模型为例，读取已知路径文件的内容，需要能够沿途搜索相关目录，并对最终对象具有相应读取权限。移除一个目录项修改的是父目录的名称映射，判断条件与是否允许写入该文件内容不同，还要考虑粘滞位等附加规则。因此拿到一个「文件只读」的截图，并不足以回答该名字能否被重新命名或删除。</p>
+<p>一个服务若预先打开某对象后再切换身份，已经持有的描述符可能仍可继续执行获准的读写。审查隔离边界就应同时列出路径获取能力和现存句柄能力，并说明资源授权由哪个时点决定。复核使用最小权限实验账号、独立测试目录及明确的预期结果，便能检查实际策略，而无须访问生产数据。</p>
+</section><section class="topic" id="mechanism"><h2>目录操作与文件内容访问的分离</h2><p>同一文件的读权限与所在目录的遍历权限是两个检查点。服务账户若有文件读权却无法遍历其祖先目录，按普通路径打开仍可能失败。相反，创建新输出还需要相应父目录权限。将“读取既有输入”“覆盖既有输入”“在输出目录新建”列为三条不同的验收操作，分别观察成功或失败，才能核对最小权限配置。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>报表进程的最小权限</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>报表程序需读输入目录并写自己的输出，策略却允许修改所有原始文件。怎样验证修正？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>用专用身份给输入读权、输出目录写权。用测试文件确认读取输入与新建输出成功；对输入写入应被拒，操作记录归属该身份。依赖加载或目录遍历权限另行核查。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 同名对象与授权身份</h2><section class="practice">
+<p>另一个用户也有名为 report 的文件，能仅按文件名授权吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。授权须绑定正确对象及其命名上下文、所有者或明确授予的句柄，不能仅凭显示名称决定。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.1 用户身份、访问权限与进程隔离</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/operating-systems-1-2.html">1.2 用户态、内核态与陷入<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-3.html">4.1 虚拟内存、地址空间与分页<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-4.html">5.1 文件系统、文件描述符与持久化<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-2.html">4.2 身份验证、授权与最小权限<span>计算机基础与系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-6-2.html">《操作系统》6.2 虚拟机 (virtual machine)、容器 (container) 与资源配额 (resource quota)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>已打开句柄为何值得单独审计？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>持有句柄可能自带操作权限；身份切换或路径策略变化不必然撤销已有句柄，须按系统语义管理其生命周期。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

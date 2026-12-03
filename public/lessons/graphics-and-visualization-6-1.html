@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.1 图形性能与可访问性 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.1 图形性能与可访问性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/graphics-and-visualization-5-3.html">5.3 焦点与上下文与渐进展开<span>计算机图形学与可视化 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-8-4.html">3.4 静态站点、动态服务与发布测试<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/graphics-and-visualization-6-2.html">《计算机图形学与可视化》6.2 可视化验证 (visualization validation) 与综合项目 (capstone project)</a></li><li><a href="../lessons/graphics-render-evidence.html">《计算机图形学与可视化》7.3 渲染基准 (rendering benchmark)、均方误差 (mean squared error) 与计算预算 (compute budget)</a></li><li><a href="../lessons/visualization-evidence-review.html">《计算机图形学与可视化》8.3 分层验证 (layered validation) 与适用范围 (scope of validity)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/graphics-and-visualization.html">计算机图形学与可视化</a></h2>
+      <details><summary>第 1 章 · 几何怎样变成屏幕上的图</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-1-1.html"><span class="lesson-number">1.1</span><span>像素、矢量图形与坐标</span></a></li><li><a href="../lessons/graphics-and-visualization-1-2.html"><span class="lesson-number">1.2</span><span>仿射变换与齐次坐标</span></a></li><li><a href="../lessons/graphics-and-visualization-1-3.html"><span class="lesson-number">1.3</span><span>曲线、三角网格与插值</span></a></li></ol></details><details><summary>第 2 章 · 从三维场景到像素</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-2-1.html"><span class="lesson-number">2.1</span><span>观察变换与投影</span></a></li><li><a href="../lessons/graphics-and-visualization-2-2.html"><span class="lesson-number">2.2</span><span>裁剪、光栅化与深度测试</span></a></li><li><a href="../lessons/graphics-and-visualization-2-3.html"><span class="lesson-number">2.3</span><span>纹理映射与反走样</span></a></li><li><a href="../lessons/graphics-and-visualization-2-4.html"><span class="lesson-number">2.4</span><span>图形流水线与着色器</span></a></li></ol></details><details><summary>第 3 章 · 光、材质与运动</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-3-1.html"><span class="lesson-number">3.1</span><span>光照、材质与颜色空间</span></a></li><li><a href="../lessons/graphics-radiometry-brdf.html"><span class="lesson-number">3.2</span><span>辐亮度与双向反射分布函数</span></a></li><li><a href="../lessons/graphics-and-visualization-3-2.html"><span class="lesson-number">3.3</span><span>光线追踪中的求交、可见性与阴影</span></a></li><li><a href="../lessons/graphics-and-visualization-3-4.html"><span class="lesson-number">3.4</span><span>渲染方程中的发射、直接光照与间接光照</span></a></li><li><a href="../lessons/graphics-path-sampling.html"><span class="lesson-number">3.5</span><span>蒙特卡罗路径追踪与光照积分的采样估计</span></a></li><li><a href="../lessons/graphics-and-visualization-3-5.html"><span class="lesson-number">3.6</span><span>光线追踪加速与包围体层次</span></a></li><li><a href="../lessons/graphics-and-visualization-3-3.html"><span class="lesson-number">3.7</span><span>关键帧与动画插值</span></a></li></ol></details><details><summary>第 4 章 · 用图回答关于数据的问题</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-4-1.html"><span class="lesson-number">4.1</span><span>数据类型、分析任务与视觉编码</span></a></li><li><a href="../lessons/graphics-and-visualization-4-2.html"><span class="lesson-number">4.2</span><span>多维数据、小多图与颜色标度</span></a></li><li><a href="../lessons/graphics-and-visualization-4-3.html"><span class="lesson-number">4.3</span><span>空间数据与地图投影</span></a></li><li><a href="../lessons/graphics-and-visualization-4-4.html"><span class="lesson-number">4.4</span><span>不确定性可视化与误差条</span></a></li><li><a href="../lessons/graphics-and-visualization-4-5.html"><span class="lesson-number">4.5</span><span>比例尺度、误导性图表与误读校验</span></a></li></ol></details><details><summary>第 5 章 · 可交互视图与知识图</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-5-1.html"><span class="lesson-number">5.1</span><span>筛选、缩放与联动视图</span></a></li><li><a href="../lessons/graphics-and-visualization-5-2.html"><span class="lesson-number">5.2</span><span>树布局、网络布局与边类型</span></a></li><li><a href="../lessons/graphics-and-visualization-5-3.html"><span class="lesson-number">5.3</span><span>焦点与上下文与渐进展开</span></a></li><li><a href="../lessons/graphics-and-visualization-5-4.html"><span class="lesson-number">5.4</span><span>人机交互、可用性测试与无障碍设计</span></a></li></ol></details><details open><summary>第 6 章 · 交付可读的可视化</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">6.1</span><span>图形性能与可访问性</span></a></li><li><a href="../lessons/graphics-and-visualization-6-2.html"><span class="lesson-number">6.2</span><span>可视化验证与综合项目</span></a></li></ol></details><details><summary>第 7 章 · 物理渲染的采样与误差</summary><ol class="contents"><li><a href="../lessons/graphics-path-estimator.html"><span class="lesson-number">7.1</span><span>路径估计量的期望、偏差与方差</span></a></li><li><a href="../lessons/graphics-mis.html"><span class="lesson-number">7.2</span><span>多重重要性采样与方差比较</span></a></li><li><a href="../lessons/graphics-render-evidence.html"><span class="lesson-number">7.3</span><span>渲染基准、均方误差与计算预算</span></a></li></ol></details><details><summary>第 8 章 · 可视分析的任务设计与证据</summary><ol class="contents"><li><a href="../lessons/visualization-task-abstraction.html"><span class="lesson-number">8.1</span><span>任务抽象、视觉编码与任务适配</span></a></li><li><a href="../lessons/visualization-evaluation-design.html"><span class="lesson-number">8.2</span><span>对照评估、顺序效应与可用性</span></a></li><li><a href="../lessons/visualization-evidence-review.html"><span class="lesson-number">8.3</span><span>分层验证与适用范围</span></a></li><li><a href="../lessons/visualization-evidence-review-mastery.html"><span class="lesson-number">8.4</span><span>任务分层与视觉编码评估</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">帧时延、输入响应与无障碍约束</a></li><li><a href="#understanding">尾部时延、工作负载与主线程阻塞</a></li><li><a href="#example">例题 · 十帧耗时的平均与超期</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.1</span> 交付可读的可视化</p>
+        <h1>图形性能与可访问性</h1>
+        <p class="translation" lang="en">(Graphics performance and accessibility)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/graphics-and-visualization-5-3.html">《计算机图形学与可视化》5.3 焦点与上下文 (focus+context) 与渐进展开 (progressive disclosure)</a></li><li><a href="../lessons/computer-systems-8-4.html">《计算机基础与系统》3.4 静态站点 (static site)、动态服务 (dynamic service) 与发布测试 (release testing)</a></li></ul></section><p><strong>图形性能（graphics performance）</strong>可以用帧的完成时间、交互响应延迟或给定预算下的数据规模衡量。它与可访问性有关，例如长时间更新画面可能打断键盘焦点或使输入迟迟没有反馈。定义测量时，应明确从用户的哪个动作计时，到哪个可见或可感知结果结束。</p>
+<section class="topic" id="method"><h2>帧时延、输入响应与无障碍约束</h2><p>一帧可能包含数据处理、布局、绘制和合成等工作；平均帧时掩盖了偶发长帧。用固定设备、数据规模与手势测量延迟分布、长帧和响应完成时间。降低绘制开销时，可按任务聚合、分层或延迟非关键内容，同时保留可检索的明细、文字摘要与键盘路径。减少绘制点数不能无声改变图示的统计量。</p>
+<p>设每帧预算为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span>，耗时为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mi>i</mi></msub></mrow></math></span>，超期比例可写为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>n</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mo>∑</mo><mi>i</mi></msub><mn>𝟏</mn><mo stretchy="false">{</mo><msub><mi>T</mi><mi>i</mi></msub><mo>&gt;</mo><mi>B</mi><mo stretchy="false">}</mo></mrow></math></span>。平均耗时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>T</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003C;</mo><mi>B</mi></mrow></math></span> 并不推出超期比例为零。例如九帧各 8 毫秒、一帧 80 毫秒，平均为 15.2 毫秒，在 60 Hz 显示条件下仍有一帧明显超期。</p>
+</section><section class="topic" id="understanding"><h2>尾部时延、工作负载与主线程阻塞</h2><p>60 Hz 显示的刷新间隔约为 16.7 毫秒。若布局固定占 4 毫秒、数据准备占 3 毫秒，顺序执行时每帧留给绘制和其他工作的预算最多约 9.7 毫秒。把十帧平均到 16 毫秒以内不代表没有一次超时。分别记录输入到下一次可见更新的延迟、长帧和数据量；若按像素聚合减少绘制元素，保留可查精确数值的表格，并核对图表执行同一筛选。</p>
+<p>吞吐量强调长时间内完成多少工作，输入延迟还包括排队、事件处理、布局和下一次显示。分批绘制可改善输入反馈，却应同时验证键盘焦点保持和读屏更新次序。复测时固定视图大小、数据规模、设备及操作轨迹，再比较延迟分布的中位数与尾部。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>十帧耗时的平均与超期</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>一次滚动有 9 帧各耗 8 毫秒，1 帧耗 80 毫秒。目标刷新频率为 60 Hz。算平均帧时，找出超预算帧，并说明数据表要承担什么作用。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>平均 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>9</mn><mo>&#x000D7;</mo><mn>8</mn><mo>&#x0002B;</mo><mn>80</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>10</mn><mo>&#x0003D;</mo><mn>15.2</mn></mrow></math></span> 毫秒，小于一帧约 16.7 毫秒的预算，但有一帧耗 80 毫秒，约相当于 4.8 个刷新周期，足以产生可见停顿。应定位这一帧的布局或绘制成本。若图用画布渲染，同一筛选下的可读表格和文字摘要还可支持读值与辅助技术查阅。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若为提速每十条只画第一条，哪种模式可能消失？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>与十条周期对齐的系统波动或罕见峰值可能被系统性略过。若任务是查异常，可按桶保留极值或提供原始明细，并标明显示规则。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.1 图形性能与可访问性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/graphics-and-visualization-5-3.html">5.3 焦点与上下文与渐进展开<span>计算机图形学与可视化 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-8-4.html">3.4 静态站点、动态服务与发布测试<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/graphics-and-visualization-6-2.html">《计算机图形学与可视化》6.2 可视化验证 (visualization validation) 与综合项目 (capstone project)</a></li><li><a href="../lessons/graphics-render-evidence.html">《计算机图形学与可视化》7.3 渲染基准 (rendering benchmark)、均方误差 (mean squared error) 与计算预算 (compute budget)</a></li><li><a href="../lessons/visualization-evidence-review.html">《计算机图形学与可视化》8.3 分层验证 (layered validation) 与适用范围 (scope of validity)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么「加了一个下载完整表格的链接」可能仍不足以让用户使用图表？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>用户可能仍无法知道图当前选中了什么、图例与筛选如何改变结果，或无法用键盘完成同一任务。替代内容应传达当前状态并支持所需操作。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

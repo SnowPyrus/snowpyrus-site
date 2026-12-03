@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 特征预处理与流水线 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 特征预处理与流水线</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/machine-learning-3-1.html">3.1 训练集、验证集与测试集<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-2-5.html">2.5 缺失机制与插补<span>数据科学 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/machine-learning-3-4.html">《机器学习》3.4 过拟合 (overfitting)、泛化 (generalization) 与数据泄漏 (data leakage)</a></li><li><a href="../lessons/machine-learning-4-1.html">《机器学习》4.1 线性回归与逻辑回归，及同一回归样本上的最小二乘、岭回归和 Lasso</a></li><li><a href="../lessons/machine-learning-4-2.html">《机器学习》4.2 近邻方法 (nearest-neighbor method)、距离 (distance) 与尺度 (scale)</a></li><li><a href="../lessons/machine-learning-4-4.html">《机器学习》4.4 支持向量机 (support vector machine, SVM)、间隔 (margin) 与特征映射 (feature map)</a></li><li><a href="../lessons/machine-learning-5-1.html">《机器学习》5.1 聚类 (clustering)、距离度量 (distance metric) 与簇验证 (cluster validation)</a></li><li><a href="../lessons/machine-learning-5-2.html">《机器学习》5.2 降维 (dimensionality reduction) 与主成分分析 (principal component analysis, PCA)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/machine-learning.html">机器学习</a></h2>
+      <details><summary>第 1 章 · 从数据到学习任务</summary><ol class="contents"><li><a href="../lessons/machine-learning-1-1.html"><span class="lesson-number">1.1</span><span>样本、特征与标签</span></a></li><li><a href="../lessons/machine-learning-1-2.html"><span class="lesson-number">1.2</span><span>分类、回归与任务定义</span></a></li><li><a href="../lessons/machine-learning-1-3.html"><span class="lesson-number">1.3</span><span>模型、参数与预测分数</span></a></li><li><a href="../lessons/machine-learning-1-4.html"><span class="lesson-number">1.4</span><span>监督学习、无监督学习与强化学习</span></a></li></ol></details><details><summary>第 2 章 · 模型怎样学习</summary><ol class="contents"><li><a href="../lessons/machine-learning-2-1.html"><span class="lesson-number">2.1</span><span>损失函数、训练目标与经验风险</span></a></li><li><a href="../lessons/machine-learning-2-2.html"><span class="lesson-number">2.2</span><span>参数更新、梯度下降与学习率</span></a></li><li><a href="../lessons/machine-learning-2-3.html"><span class="lesson-number">2.3</span><span>非线性、特征变换与表示能力</span></a></li><li><a href="../lessons/machine-learning-2-4.html"><span class="lesson-number">2.4</span><span>训练、推理与批量预测</span></a></li></ol></details><details open><summary>第 3 章 · 从数据准备到独立评估</summary><ol class="contents"><li><a href="../lessons/machine-learning-3-1.html"><span class="lesson-number">3.1</span><span>训练集、验证集与测试集</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>特征预处理与流水线</span></a></li><li><a href="../lessons/machine-learning-3-3.html"><span class="lesson-number">3.3</span><span>基线、评估指标与误差代价</span></a></li><li><a href="../lessons/machine-learning-3-4.html"><span class="lesson-number">3.4</span><span>过拟合、泛化与数据泄漏</span></a></li></ol></details><details><summary>第 4 章 · 常用监督模型怎样选</summary><ol class="contents"><li><a href="../lessons/machine-learning-4-1.html"><span class="lesson-number">4.1</span><span>线性回归与逻辑回归，及同一回归样本上的最小二乘、岭回归和 Lasso</span></a></li><li><a href="../lessons/machine-learning-4-2.html"><span class="lesson-number">4.2</span><span>近邻方法、距离与尺度</span></a></li><li><a href="../lessons/machine-learning-4-3.html"><span class="lesson-number">4.3</span><span>决策树、随机森林与提升</span></a></li><li><a href="../lessons/machine-learning-4-4.html"><span class="lesson-number">4.4</span><span>支持向量机、间隔与特征映射</span></a></li></ol></details><details><summary>第 5 章 · 从无标签和少标签数据学习</summary><ol class="contents"><li><a href="../lessons/machine-learning-5-1.html"><span class="lesson-number">5.1</span><span>聚类、距离度量与簇验证</span></a></li><li><a href="../lessons/machine-learning-5-2.html"><span class="lesson-number">5.2</span><span>降维与主成分分析</span></a></li><li><a href="../lessons/machine-learning-5-3.html"><span class="lesson-number">5.3</span><span>异常检测与异常分数</span></a></li><li><a href="../lessons/machine-learning-5-4.html"><span class="lesson-number">5.4</span><span>半监督学习与主动学习</span></a></li></ol></details><details><summary>第 6 章 · 选模型并完成一次可复现实验</summary><ol class="contents"><li><a href="../lessons/machine-learning-6-1.html"><span class="lesson-number">6.1</span><span>交叉验证与超参数选择，以正则化强度为例</span></a></li><li><a href="../lessons/machine-learning-6-2.html"><span class="lesson-number">6.2</span><span>误差分析与学习曲线</span></a></li><li><a href="../lessons/machine-learning-6-3.html"><span class="lesson-number">6.3</span><span>实验复现与对照试验</span></a></li><li><a href="../lessons/machine-learning-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与模型交付</span></a></li></ol></details><details><summary>第 7 章 · 从经验风险到泛化保证</summary><ol class="contents"><li><a href="../lessons/machine-learning-pac.html"><span class="lesson-number">7.1</span><span>概率近似正确学习与样本复杂度</span></a></li><li><a href="../lessons/machine-learning-uniform-convergence.html"><span class="lesson-number">7.2</span><span>一致收敛与超额风险</span></a></li><li><a href="../lessons/machine-learning-vc-dimension.html"><span class="lesson-number">7.3</span><span>打散、VC 维与增长函数</span></a></li><li><a href="../lessons/machine-learning-rademacher.html"><span class="lesson-number">7.4</span><span>Rademacher 复杂度与对称化</span></a></li><li><a href="../lessons/machine-learning-risk-evidence.html"><span class="lesson-number">7.5</span><span>泛化界检验与独立测试误差</span></a></li></ol></details><details><summary>第 8 章 · 复杂数据条件下的建模证据</summary><ol class="contents"><li><a href="../lessons/ml-grouped-temporal-validation.html"><span class="lesson-number">8.1</span><span>分组验证、时序验证与嵌套评估</span></a></li><li><a href="../lessons/ml-metric-selection.html"><span class="lesson-number">8.2</span><span>成本敏感学习、类别权重与阈值选择</span></a></li><li><a href="../lessons/ml-controlled-ablations.html"><span class="lesson-number">8.3</span><span>消融实验、交互效应与资源约束</span></a></li><li><a href="../lessons/ml-uncertain-comparison.html"><span class="lesson-number">8.4</span><span>配对误差、模型选择偏差与失败分析</span></a></li><li><a href="../lessons/ml-professional-handoff.html"><span class="lesson-number">8.5</span><span>模型交付、可复跑流水线与验收指标</span></a></li><li><a href="../lessons/ml-professional-handoff-mastery.html"><span class="lesson-number">8.6</span><span>独立抽样单位与部署风险</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">预处理估计器与训练流水线</a></li><li><a href="#understanding">折内缺失值填补</a></li><li><a href="#example">留出日对特征尺度的影响</a></li><li><a href="#exercise">常量特征与部署协议</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.2</span> 从数据准备到独立评估</p>
+        <h1>特征预处理与流水线</h1>
+        <p class="translation" lang="en">(Preprocessing and prediction pipelines)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/machine-learning-3-1.html">《机器学习》3.1 训练集 (training set)、验证集 (validation set) 与测试集 (test set)</a></li></ul></section><p><strong>预处理</strong>　特征预处理（feature preprocessing）包括缺失填补、编码、标准化和变量选择。其中凡需从样本估出中位数、类别词表或尺度的步骤，都属于所训练的模型。部署时应复用与该模型一起冻结的变换。</p>
+<section class="topic" id="method"><h2>预处理估计器与训练流水线</h2><p>流水线按顺序组织填补、编码、缩放和预测器。任何从数据估计的规则都应只在训练部分拟合，再用冻结参数变换验证或测试数据。即使变换没有使用标签，加入未来数据也可能改变对训练问题的描述。生产输入还应按同一列名、类型和单位通过这一流程。<a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn 的数据泄漏与流水线示例</a></p>
+<p><strong>折内拟合</strong>　若验证日期的温度远高于训练期，将它一并放入均值和方差估计，会使训练中的尺度预先吸收未来信息，即使没有读取验证标签也会改变所评估程序。在交叉验证中，应为每个训练折单独拟合变换，再将其施用于外折。上线时另应定义从未见过的类别、全缺失列和恒定列如何处理。将未知类别映射为训练时已定义的未知符号，必须和该符号在模型中的语义保持一致。</p>
+</section><section class="topic" id="understanding"><h2>折内缺失值填补</h2><p>训练折有温度 10、缺失、20，验证折有 60、缺失。若采用训练均值填补，先从训练的两个已知值得到 15，两个折各自的缺失都填 15。若先在整表填补，训练那一行会变成 30，未来的 60 已经改变了拟合输入。插补器、缩放器和预测器要按训练顺序组成一条流水线；换到下一折时从该折的训练行重新估计它们。</p>
+</section><section class="topic" id="example"><h2>留出日对特征尺度的影响</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>训练温度为 10、20，测试温度为 60。用训练均值及总体定义的标准差标准化，测试值是多少？若把三天都用来拟合均值，发生了什么？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>训练均值为 15、标准差为 5，测试温度变为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>60</mn><mo>&#x02212;</mo><mn>15</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>5</mn><mo>&#x0003D;</mo><mn>9</mn></mrow></math></span>。全表均值为 30，训练点的中心被未来观测推走。使用全表预处理再交叉验证，验证折的信息已渗入变换参数。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>常量特征与部署协议</h2><section class="practice">
+<p>若训练列恰为常量，不能除以零。怎样处理才可复现？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>在训练阶段按明示规则丢弃该常量列，或采用已定义且可解释的常量列处理，并把决定保存到流水线。不能按测试列是否出现新值临时决定。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 特征预处理与流水线</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/machine-learning-3-1.html">3.1 训练集、验证集与测试集<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-2-5.html">2.5 缺失机制与插补<span>数据科学 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/machine-learning-3-4.html">《机器学习》3.4 过拟合 (overfitting)、泛化 (generalization) 与数据泄漏 (data leakage)</a></li><li><a href="../lessons/machine-learning-4-1.html">《机器学习》4.1 线性回归与逻辑回归，及同一回归样本上的最小二乘、岭回归和 Lasso</a></li><li><a href="../lessons/machine-learning-4-2.html">《机器学习》4.2 近邻方法 (nearest-neighbor method)、距离 (distance) 与尺度 (scale)</a></li><li><a href="../lessons/machine-learning-4-4.html">《机器学习》4.4 支持向量机 (support vector machine, SVM)、间隔 (margin) 与特征映射 (feature map)</a></li><li><a href="../lessons/machine-learning-5-1.html">《机器学习》5.1 聚类 (clustering)、距离度量 (distance metric) 与簇验证 (cluster validation)</a></li><li><a href="../lessons/machine-learning-5-2.html">《机器学习》5.2 降维 (dimensionality reduction) 与主成分分析 (principal component analysis, PCA)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么先把全表中缺失的标签均值当输入填补项，比全表标准化还严重？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它直接利用了目标结果。如果预测时拿不到标签，训练特征便与服务输入不一致；若还使用测试标签，则最终评估也参与了特征构造。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

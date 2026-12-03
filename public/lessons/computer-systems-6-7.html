@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.4 函数依赖、规范化与无损分解 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 函数依赖、规范化与无损分解</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-er-design.html">1.3 多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-2-2.html">2.2 连接、主键与基数<span>数据科学 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-6-1.html">《数据库系统》1.1 关系模型 (relational model) 与结构化查询语言 (Structured Query Language, SQL)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
+      <details open><summary>第 1 章 · 从业务记录到关系查询</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-1.html"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="../lessons/database-relational-algebra.html"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="../lessons/database-pages.html"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="../lessons/database-buffer-pool.html"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details><summary>第 3 章 · 查询怎样执行并选计划</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="../lessons/database-operators.html"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-3.html"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="../lessons/database-serializability.html"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="../lessons/database-locking.html"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="../lessons/computer-systems-6-5.html"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-4.html"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="../lessons/database-write-ahead-logging.html"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="../lessons/database-capstone.html"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="../lessons/database-snapshot-isolation.html"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="../lessons/database-aries.html"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="../lessons/database-engine-evidence.html"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="../lessons/database-engine-evidence-mastery.html"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">函数依赖、规范化与无损分解</a></li><li><a href="#method">属性闭包、无损连接与依赖保持</a></li><li><a href="#mechanism">二元分解的共享属性判据</a></li><li><a href="#example">例题 · 办公地点更新异常</a></li><li><a href="#exercise">练习 · 非无损分解的反例</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.4</span> 从业务记录到关系查询</p>
+        <h1>函数依赖、规范化与无损分解</h1>
+        <p class="translation" lang="en">(Functional Dependencies and Lossless Decomposition)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/database-er-design.html">《数据库系统》1.3 多对多关系的实体–关系建模 (ER modeling) 与关联表的候选键、外键和参照完整性</a></li></ul></section><p><strong>依赖与分解</strong>　函数依赖 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x02192;</mo><mi>Y</mi></mrow></math></span> 是对关系的所有合法实例提出的约束。只要两行在属性集 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 上相同，它们就必须在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 上相同。规范化利用这些约束减少同一事实重复保存造成的更新异常，但分表后仍要能恢复原关系和检查必要约束。</p>
+<section class="topic" id="concept"><h2>函数依赖、规范化与无损分解</h2><div class="formal definition">
+<h3>定义 1.4.1</h3>
+<p>函数依赖 X→Y 指任意合法实例中同 X 必同 Y。二元分解为 R1、R2 时，若交集能够函数决定 R1 或 R2 的全部属性，则在给定依赖下为无损连接分解。</p>
+</div>
+<p>表中把教师办公室随每次授课重复保存，教师搬家后就有多处要更新。分解应消除冗余且能还原原表。</p>
+</section><section class="topic" id="method"><h2>属性闭包、无损连接与依赖保持</h2><p>从业务规则列依赖，求属性闭包找键。BCNF 要求每个非平凡函数依赖的决定项均为超键。无损性与依赖保持分别验证。</p>
+<p>若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 分解成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>R</mi><mn>2</mn></msub></mrow></math></span>，令共享属性为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x0003D;</mo><msub><mi>R</mi><mn>1</mn></msub><mo>&#x02229;</mo><msub><mi>R</mi><mn>2</mn></msub></mrow></math></span>。在函数依赖模型下，二元分解无损当且仅当已知依赖能推出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x02192;</mo><msub><mi>R</mi><mn>1</mn></msub></mrow></math></span> 或 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x02192;</mo><msub><mi>R</mi><mn>2</mn></msub></mrow></math></span>。以第一种为例，两个投影中的行按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 匹配时，对应的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow></math></span> 属性由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 唯一决定，不会把同一共享值的两份不同左侧事实任意拼接。若两侧都可随同一 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 独立变化，就可能在连接时产生原表不存在的交叉组合。</p>
+<p>计算属性闭包时从已知属性出发，反复应用当前左侧已包含的依赖，把右侧加入，直到不再变化。某个样本恰好没有重复决定项，不能据此建立函数依赖，该约束需要来自业务定义。无损是重建条件，依赖能否只在各子表上局部验证则需另查。</p>
+</section><section class="topic" id="mechanism"><h2>二元分解的共享属性判据</h2><p>若原表有 (课甲,师甲,101)、(课乙,师乙,101)，仅按办公室连接“课–室”和“师–室”会因共用 101 造出课甲配师乙等虚假行。正确分解的公共字段应能决定至少一侧全部字段，在给定教师决定办公室的规则下，用教师作公共字段正满足它。规则要来自领域约束，观察一份恰好不重复的数据不能证明函数依赖。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>办公地点更新异常</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>R(课程,教师,办公室)，课程→教师、教师→办公室，每门课一位教师。分解为授课与教师办公室。求候选键，检查原表是否满足 BCNF，并解释分解的无损性与依赖保持性。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>课程闭包覆盖全表，是键；教师未必决定课程，故教师→办公室违反 BCNF。两表交集为教师，教师决定整个办公室表，连接无损，原两条依赖也分别保留。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 非无损分解的反例</h2><section class="practice">
+<p>把选课记录（学生、课、教师）投影为（学生、课）和（学生、教师）。同一学生可以选不同教师的不同课。按学生重新连接两张表，一定能精确恢复原记录吗？请给出最少只用两条原记录的反例。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>某学生选甲课由 X 教、乙课由 Y 教，两投影再按学生连接会生成甲课配 Y 等伪记录，除非业务提供额外依赖。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 函数依赖、规范化与无损分解</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-er-design.html">1.3 多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-2-2.html">2.2 连接、主键与基数<span>数据科学 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-6-1.html">《数据库系统》1.1 关系模型 (relational model) 与结构化查询语言 (Structured Query Language, SQL)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么样本中碰巧教师只教一门课不能当作依赖？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>依赖约束所有允许的实例。当前样本不足以排除以后同一教师开两门课，应从规则或声明约束取得依据。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

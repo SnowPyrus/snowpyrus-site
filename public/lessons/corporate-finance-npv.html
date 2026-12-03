@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 净现值与内部收益率 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 净现值与内部收益率</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/corporate-finance-incremental.html">2.1 增量现金流、沉没成本与机会成本<span>公司金融 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-present-value.html">2.2 现值、折现因子与年金<span>金融学基础 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-present-value.html">《金融学基础》2.2 现值 (present value)、折现因子 (discount factor) 与年金 (annuity)</a></li><li><a href="../lessons/corporate-finance-scenarios.html">《公司金融》2.3 敏感性分析 (sensitivity analysis) 与盈亏平衡点 (break-even point)</a></li><li><a href="../lessons/corporate-finance-capital-cost.html">《公司金融》3.1 权益成本 (cost of equity)、债务成本 (cost of debt) 与加权平均资本成本 (weighted average cost of capital, WACC)</a></li><li><a href="../lessons/corporate-finance-real-options.html">《公司金融》5.3 融资约束 (financing constraint)、实物期权 (real option) 与分阶段投资 (staged investment)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/corporate-finance.html">公司金融</a></h2>
+      <details><summary>第 1 章 · 企业怎样取得并使用资金</summary><ol class="contents"><li><a href="../lessons/corporate-finance-statements.html"><span class="lesson-number">1.1</span><span>财务报表、资产与负债</span></a></li><li><a href="../lessons/corporate-finance-operating.html"><span class="lesson-number">1.2</span><span>经营现金流、资本性支出与自由现金流</span></a></li></ol></details><details open><summary>第 2 章 · 项目应该怎样比较</summary><ol class="contents"><li><a href="../lessons/corporate-finance-incremental.html"><span class="lesson-number">2.1</span><span>增量现金流、沉没成本与机会成本</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>净现值与内部收益率</span></a></li><li><a href="../lessons/corporate-finance-scenarios.html"><span class="lesson-number">2.3</span><span>敏感性分析与盈亏平衡点</span></a></li></ol></details><details><summary>第 3 章 · 贴现率与融资成本</summary><ol class="contents"><li><a href="../lessons/corporate-finance-capital-cost.html"><span class="lesson-number">3.1</span><span>权益成本、债务成本与加权平均资本成本</span></a></li><li><a href="../lessons/corporate-finance-leverage.html"><span class="lesson-number">3.2</span><span>财务杠杆、资本结构与税盾</span></a></li><li><a href="../lessons/corporate-finance-leverage-tradeoffs.html"><span class="lesson-number">3.3</span><span>从无税 MM 定理到杠杆选择：税盾、财务困境成本与债股激励冲突</span></a></li></ol></details><details><summary>第 4 章 · 资本分配、治理与估值</summary><ol class="contents"><li><a href="../lessons/corporate-finance-payout.html"><span class="lesson-number">4.1</span><span>股利、股份回购与代理问题</span></a></li><li><a href="../lessons/corporate-finance-working-capital.html"><span class="lesson-number">4.2</span><span>营运资本、应收与存货周转</span></a></li><li><a href="../lessons/corporate-finance-valuation.html"><span class="lesson-number">4.3</span><span>贴现现金流估值、终值与企业价值</span></a></li></ol></details><details><summary>第 5 章 · 不同融资政策下的公司估值</summary><ol class="contents"><li><a href="../lessons/corporate-finance-apv.html"><span class="lesson-number">5.1</span><span>调整现值、税盾与融资政策</span></a></li><li><a href="../lessons/corporate-finance-valuation-bridges.html"><span class="lesson-number">5.2</span><span>企业价值、权益价值与现金流一致性</span></a></li><li><a href="../lessons/corporate-finance-real-options.html"><span class="lesson-number">5.3</span><span>融资约束、实物期权与分阶段投资</span></a></li><li><a href="../lessons/corporate-finance-professional-case.html"><span class="lesson-number">5.4</span><span>估值底稿与逆向压力测试</span></a></li><li><a href="../lessons/corporate-finance-professional-case-mastery.html"><span class="lesson-number">5.5</span><span>延迟投资权与排他权价格</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">净现值与内部收益率</a></li><li><a href="#derivation">多次符号变化与多重内部收益率</a></li><li><a href="#example">项目规模与净现值排序</a></li><li><a href="#exercise">资本配给下的可行选择</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 项目应该怎样比较</p>
+        <h1>净现值与内部收益率</h1>
+        <p class="translation" lang="en">(NPV and IRR)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/corporate-finance-incremental.html">《公司金融》2.1 增量现金流 (incremental cash flow)、沉没成本 (sunk cost) 与机会成本 (opportunity cost)</a></li><li><a href="../lessons/finance-foundations-present-value.html">《金融学基础》2.2 现值 (present value)、折现因子 (discount factor) 与年金 (annuity)</a></li></ul></section><p><strong>资本预算</strong>　净现值（net present value, NPV）把项目各期增量现金流换算到同一时点，衡量其相对市场资金成本创造或减少的价值。内部收益率（internal rate of return, IRR）是使该现金流序列净现值等于零的折现率。比较互斥项目时，收益率百分比和创造的绝对价值可能给出不同排序。</p>
+<section class="topic" id="method"><h2>净现值与内部收益率</h2><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mi>T</mi></msubsup><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">F</mi></mrow><mi>t</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>k</mi><msup><mo stretchy="false">&#x00029;</mo><mi>t</mi></msup></mrow></math></span>，风险匹配的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 给出资本机会成本。IRR 是令 NPV 等于零的根。常规先投后收现金流有唯一经济根；多次变号可能有多个或没有适当根。互斥项目在同一资源条件下看可行方案的价值增量，规模不同尤其要算 NPV。</p>
+<p><strong>差额项目</strong>　在两个项目风险和折现规则可比时，线性折现意味着 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>B</mi><mo>&#x02212;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。这使「大项目值不值得多投」成为一个明确问题。若 A 今天投 10、明年收 15，B 今天投 100、明年收 125，在 10% 折现率下，多投入 90 元换来未来多收 110 元的现值正好为 100 元，B 比 A 多创造 10 元现值。若今天最多只能投入 10 元且项目不可分，B 的正增量仍无法使它成为可行的选择。</p>
+</section><section class="topic" id="derivation"><h2>多次符号变化与多重内部收益率</h2><p>某项目今天付100，一年后收230，两年后还须付132。取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi></mrow></math></span>，NPV 为零等价于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><msup><mi>z</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>230</mn><mi>z</mi><mo>&#x0002B;</mo><mn>132</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，左侧恰是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>10</mn><mi>z</mi><mo>&#x02212;</mo><mn>11</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>10</mn><mi>z</mi><mo>&#x02212;</mo><mn>12</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，所以内部收益率有10%和20%两个答案。若资本成本为15%，直接算 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>100</mn><mo>&#x0002B;</mo><mn>230</mn><mo>&#x0002F;</mo><mn>1.15</mn><mo>&#x02212;</mo><mn>132</mn><mo>&#x0002F;</mo><msup><mn>1.15</mn><mn>2</mn></msup><mo>&#x02248;</mo><mn>0.19</mn></mrow></math></span>。在这种现金流上，先选任一个 IRR 再与门槛比较会造成相反判断。</p>
+</section><section class="topic" id="example"><h2>项目规模与净现值排序</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>两个互斥的一年项目，A 投 10 收 15，B 投 100 收 130；两者资本成本均为 10%，资金充足。分别求两项投资的内部收益率和净现值。在资金充足且只能选一个的条件下，应选哪个，为什么？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>A 的 IRR 为 50%，NPV 为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>15</mn><mo>&#x0002F;</mo><mn>1.1</mn><mo>&#x02212;</mo><mn>10</mn><mo>&#x0003D;</mo><mn>3.64</mn></mrow></math></span>；B 的 IRR 为 30%，NPV 为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>130</mn><mo>&#x0002F;</mo><mn>1.1</mn><mo>&#x02212;</mo><mn>100</mn><mo>&#x0003D;</mo><mn>18.18</mn></mrow></math></span>。B 增加的价值更多。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>资本配给下的可行选择</h2><section class="practice">
+<h3>练习</h3>
+<p>若公司只有 10 元资金，不能融资且项目不可分，哪些备选仍可行？按净现值应如何选择？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>B 不可行。在可行集中 A 的 NPV 大于不投资的零，选 A。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 净现值与内部收益率</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/corporate-finance-incremental.html">2.1 增量现金流、沉没成本与机会成本<span>公司金融 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-present-value.html">2.2 现值、折现因子与年金<span>金融学基础 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-present-value.html">《金融学基础》2.2 现值 (present value)、折现因子 (discount factor) 与年金 (annuity)</a></li><li><a href="../lessons/corporate-finance-scenarios.html">《公司金融》2.3 敏感性分析 (sensitivity analysis) 与盈亏平衡点 (break-even point)</a></li><li><a href="../lessons/corporate-finance-capital-cost.html">《公司金融》3.1 权益成本 (cost of equity)、债务成本 (cost of debt) 与加权平均资本成本 (weighted average cost of capital, WACC)</a></li><li><a href="../lessons/corporate-finance-real-options.html">《公司金融》5.3 融资约束 (financing constraint)、实物期权 (real option) 与分阶段投资 (staged investment)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么先问方案能否同时做？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>独立且资源充足时可采纳各个正 NPV 项目；互斥或资源约束需要比较可行组合的总价值。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 循环不变式与终止性 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 循环不变式与终止性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-1.html">1.1 输入规模与渐近复杂度<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-1-4.html">2.3 数学归纳法<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/theoretical-computer-science-4-2.html">4.2 霍尔逻辑与程序规范<span>理论计算机科学 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-1-3.html">《数据结构与算法》1.3 递归 (recursion) 与分治 (divide and conquer)</a></li><li><a href="../lessons/data-structures-and-algorithms-2-4.html">《数据结构与算法》2.4 双端队列 (deque) 与滑动窗口 (sliding window)</a></li><li><a href="../lessons/data-structures-and-algorithms-4-1.html">《数据结构与算法》4.1 贪心算法 (greedy algorithm) 与交换论证 (exchange argument)</a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html">《数据结构与算法》5.5 二分图 (bipartite graph)、割点 (articulation point) 与图结构校验</a></li><li><a href="../lessons/data-structures-and-algorithms-6-1.html">《数据结构与算法》6.1 模式匹配 (pattern matching) 与前缀函数 (prefix function)</a></li><li><a href="../lessons/theoretical-computer-science-4-2.html">《理论计算机科学》4.2 霍尔逻辑 (Hoare logic) 与程序规范 (program specification)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-structures-and-algorithms.html">数据结构与算法</a></h2>
+      <details open><summary>第 1 章 · 怎样分析一个算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>输入规模与渐近复杂度</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>循环不变式与终止性</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>递归与分治</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>递归树与主定理</span></a></li></ol></details><details><summary>第 2 章 · 线性结构与查找</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>数组与链表</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>栈与队列</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>散列表与冲突</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>双端队列与滑动窗口</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>位运算、位图与位集</span></a></li></ol></details><details><summary>第 3 章 · 树、优先级与有序数据</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>有序数组的二分查找、二叉搜索树与树遍历</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>堆与优先队列</span></a></li><li><a href="../lessons/dsa-comparison-sorts.html"><span class="lesson-number">3.3</span><span>归并排序与快速排序的稳定性、额外空间和最坏时间</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-3.html"><span class="lesson-number">3.4</span><span>比较排序的决策树与最坏情形下界</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-4.html"><span class="lesson-number">3.5</span><span>计数排序与基数排序</span></a></li></ol></details><details><summary>第 4 章 · 经典算法设计方法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>贪心算法与交换论证</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>动态规划与状态转移</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>回溯与剪枝</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>编辑距离与解的重建</span></a></li></ol></details><details><summary>第 5 章 · 图算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>广度优先搜索与深度优先搜索</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>拓扑排序与有向无环图</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>最短路径与 Dijkstra 算法</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>并查集与最小生成树</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>二分图、割点与图结构校验</span></a></li></ol></details><details><summary>第 6 章 · 字符串、索引与综合练习</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>模式匹配与前缀函数</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>字典树与前缀索引</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>区间处理与扫描线</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与算法验证</span></a></li></ol></details><details><summary>第 7 章 · 数据结构设计与复杂度证据</summary><ol class="contents"><li><a href="../lessons/dsa-amortized-certificate.html"><span class="lesson-number">7.1</span><span>势能法、摊还复杂度与扩容策略</span></a></li><li><a href="../lessons/dsa-union-find-bounds.html"><span class="lesson-number">7.2</span><span>路径压缩、按秩合并与并查集复杂度</span></a></li><li><a href="../lessons/dsa-hash-analysis.html"><span class="lesson-number">7.3</span><span>装载因子、期望查找成本与哈希假设</span></a></li><li><a href="../lessons/dsa-order-statistics.html"><span class="lesson-number">7.4</span><span>子树大小、秩查询与选择查询</span></a></li><li><a href="../lessons/dsa-implementation-study.html"><span class="lesson-number">7.5</span><span>差分检验、最坏情形负载与性能基准</span></a></li><li><a href="../lessons/dsa-implementation-study-mastery.html"><span class="lesson-number">7.6</span><span>回滚并查集与离线动态连通性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">循环不变式与终止性</a></li><li><a href="#method">初始化、保持性与退出条件</a></li><li><a href="#mechanism">秩函数与循环终止性</a></li><li><a href="#example">例题 · 累加循环的不变量</a></li><li><a href="#exercise">练习 · 首个负值的前缀性质</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 怎样分析一个算法</p>
+        <h1>循环不变式与终止性</h1>
+        <p class="translation" lang="en">(Loop Invariants and Termination)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-1-1.html">《数据结构与算法》1.1 输入规模 (input size) 与渐近复杂度 (asymptotic complexity)</a></li><li><a href="../lessons/mathematics-1-4.html">《数学语言与证明》2.3 数学归纳法 (mathematical induction)</a></li></ul></section><p><strong>正确性命题</strong>　对一个循环证明正确，需要说明它从哪些输入出发，执行后应满足什么性质。循环不变式（loop invariant）刻画每次到达同一控制点时已经建立的事实。再给出一个严格下降、有下界的量，才足以从「若结束则正确」推进到「一定正确返回」。</p>
+<section class="topic" id="concept"><h2>循环不变式与终止性</h2><div class="formal definition">
+<h3>定义 1.2.1</h3>
+<p>循环不变式是在每次检查循环条件时成立的断言。部分正确性需要初始化、保持和退出蕴涵目标；完全正确性还要求循环终止。</p>
+</div>
+<p>在扫描账单求前缀和时，一个变量就能概括已经读过的全部项目。这个概括还可以充当程序的证明。</p>
+</section><section class="topic" id="method"><h2>初始化、保持性与退出条件</h2><p>选择与下一个待处理位置有关的命题；用取非负整数且每步严格下降的量证明终止。用空输入检查初始化与退出是否能在同一状态成立。</p>
+<p>已写出的保持性与退出断言，可进一步整理成<a href="theoretical-computer-science-4-2.html">霍尔三元组</a>，说明结论适用于哪些入口状态。</p>
+<p><strong>前缀求和</strong>　若处理数组前 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 项，设累加器 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msubsup><msub><mi>a</mi><mi>j</mi></msub></mrow></math></span>，并同时记录 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>i</mi><mo>&#x02264;</mo><mi>n</mi></mrow></math></span>。初始化 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x0003D;</mo><mi>s</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 时等式用空和成立。循环体先把 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>i</mi></msub></mrow></math></span> 加入，再令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 加一，新等式恰好多一项。退出时若条件是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x0003C;</mo><mi>n</mi></mrow></math></span>，同上下界结合才得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x0003D;</mo><mi>n</mi></mrow></math></span>，进而得到完整数组的和。若忽略下标的界，即使等式看似成立也无法保证下一次读取合法。</p>
+<p><strong>进展</strong>　用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mi>i</mi></mrow></math></span> 作秩函数，每次执行循环体它减少一，且是非负整数。若把更新偷偷改为只在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 时才递增，遇到零就可能永远停在同一状态。此时某些不变式仍可保持，终止性证明确实破裂。正确性检查应分别指出哪一前提支持「值没有算错」，哪一前提支持「最终能离开循环」。</p>
+</section><section class="topic" id="mechanism"><h2>秩函数与循环终止性</h2><p>假设第 i 次检查前，s 恰等于前 i 项和。执行 s←s＋A[i] 后，s 等于前 i＋1 项和；随后 i←i＋1，两者重新匹配。如果漏写最后的下标递增，求和关系很快失效，循环也可能永远读同一项。即使循环体改为什么也不做、关系始终成立，也不能推出会退出。因此终止还须用严格下降且有下界的量论证。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>累加循环的不变量</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>从 i=0、s=0 开始，每次把 A[i] 加入 s 后增加 i，直到 i=n。对 [3,-2,4] 验证。写出循环不变式、每一步的 (i,s) 以及保证终止的下降量。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>断言 s 等于 A[0:i] 之和。轨迹 (i,s) 为 (0,0)、(1,3)、(2,1)、(3,5)。每步把恰好下一个元素计入；退出 i=n 即为总和，n−i 从 3 下降到 0。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 首个负值的前缀性质</h2><section class="practice">
+<p>扫描至遇到负数或结束，返回位置 i，该维持什么断言？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>区间 [0,i) 中所有数均非负。若 i&lt;n，当前元素为负且此前都非负；若 i=n，整个数组都非负。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 循环不变式与终止性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-1.html">1.1 输入规模与渐近复杂度<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-1-4.html">2.3 数学归纳法<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/theoretical-computer-science-4-2.html">4.2 霍尔逻辑与程序规范<span>理论计算机科学 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-1-3.html">《数据结构与算法》1.3 递归 (recursion) 与分治 (divide and conquer)</a></li><li><a href="../lessons/data-structures-and-algorithms-2-4.html">《数据结构与算法》2.4 双端队列 (deque) 与滑动窗口 (sliding window)</a></li><li><a href="../lessons/data-structures-and-algorithms-4-1.html">《数据结构与算法》4.1 贪心算法 (greedy algorithm) 与交换论证 (exchange argument)</a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html">《数据结构与算法》5.5 二分图 (bipartite graph)、割点 (articulation point) 与图结构校验</a></li><li><a href="../lessons/data-structures-and-algorithms-6-1.html">《数据结构与算法》6.1 模式匹配 (pattern matching) 与前缀函数 (prefix function)</a></li><li><a href="../lessons/theoretical-computer-science-4-2.html">《理论计算机科学》4.2 霍尔逻辑 (Hoare logic) 与程序规范 (program specification)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>仅声明“s 最终正确”为什么不够？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>中途 s 通常并非全数组的和。保持性必须把当前程序状态和已经处理的子问题联系起来。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

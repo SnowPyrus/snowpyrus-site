@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.3 磁盘布局、页缓存与读写策略 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 磁盘布局、页缓存与读写策略</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-4.html">5.1 文件系统、文件描述符与持久化<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-5-2.html">5.2 阻塞、缓冲与设备完成<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-5-4.html">《操作系统》5.4 日志 (journaling)、持久性 (durability) 与崩溃恢复 (crash recovery)</a></li><li><a href="../lessons/os-crash-consistency.html">《操作系统》7.4 崩溃一致性 (crash consistency)、持久化顺序 (persistence ordering) 与日志回放 (journal replay)</a></li><li><a href="../lessons/database-buffer-pool.html">《数据库系统》2.2 缓冲池 (buffer pool)、脏页 (dirty page) 与页替换 (page replacement)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/operating-systems.html">操作系统</a></h2>
+      <details><summary>第 1 章 · 程序如何向内核请求服务</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-1.html"><span class="lesson-number">1.1</span><span>进程、系统调用与运行环境</span></a></li><li><a href="../lessons/operating-systems-1-2.html"><span class="lesson-number">1.2</span><span>用户态、内核态与陷入</span></a></li><li><a href="../lessons/operating-systems-1-3.html"><span class="lesson-number">1.3</span><span>内核、保护边界与内核结构</span></a></li></ol></details><details><summary>第 2 章 · 进程、调度与实时性</summary><ol class="contents"><li><a href="../lessons/operating-systems-2-1.html"><span class="lesson-number">2.1</span><span>进程状态、创建与等待</span></a></li><li><a href="../lessons/computer-systems-3-5.html"><span class="lesson-number">2.2</span><span>调度、响应时间与资源限制</span></a></li><li><a href="../lessons/computer-systems-3-7.html"><span class="lesson-number">2.3</span><span>抢占、中断与实时调度</span></a></li></ol></details><details><summary>第 3 章 · 线程与同步</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-2.html"><span class="lesson-number">3.1</span><span>线程、并发与共享状态</span></a></li><li><a href="../lessons/operating-systems-3-2.html"><span class="lesson-number">3.2</span><span>互斥锁、条件变量与信号量</span></a></li><li><a href="../lessons/operating-systems-3-3.html"><span class="lesson-number">3.3</span><span>死锁、饥饿与活性</span></a></li><li><a href="../lessons/computer-systems-3-6.html"><span class="lesson-number">3.4</span><span>内存模型、先行发生与原子操作</span></a></li></ol></details><details><summary>第 4 章 · 虚拟内存与地址空间</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-3.html"><span class="lesson-number">4.1</span><span>虚拟内存、地址空间与分页</span></a></li><li><a href="../lessons/operating-systems-4-2.html"><span class="lesson-number">4.2</span><span>缺页、按需分配与页面置换</span></a></li><li><a href="../lessons/operating-systems-4-3.html"><span class="lesson-number">4.3</span><span>写时复制、内存映射与共享页</span></a></li></ol></details><details open><summary>第 5 章 · 输入输出、文件与持久化</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-4.html"><span class="lesson-number">5.1</span><span>文件系统、文件描述符与持久化</span></a></li><li><a href="../lessons/operating-systems-5-2.html"><span class="lesson-number">5.2</span><span>阻塞、缓冲与设备完成</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>磁盘布局、页缓存与读写策略</span></a></li><li><a href="../lessons/operating-systems-5-4.html"><span class="lesson-number">5.4</span><span>日志、持久性与崩溃恢复</span></a></li></ol></details><details><summary>第 6 章 · 权限、隔离与虚拟化</summary><ol class="contents"><li><a href="../lessons/operating-systems-6-1.html"><span class="lesson-number">6.1</span><span>用户身份、访问权限与进程隔离</span></a></li><li><a href="../lessons/operating-systems-6-2.html"><span class="lesson-number">6.2</span><span>虚拟机、容器与资源配额</span></a></li><li><a href="../lessons/operating-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合练习与系统观测</span></a></li></ol></details><details><summary>第 7 章 · 内核机制的测量和验证</summary><ol class="contents"><li><a href="../lessons/os-concurrency-invariants.html"><span class="lesson-number">7.1</span><span>临界区不变式、锁顺序与内存可见性</span></a></li><li><a href="../lessons/os-scheduler-accounting.html"><span class="lesson-number">7.2</span><span>调度延迟、响应时间与公平性</span></a></li><li><a href="../lessons/os-memory-faults.html"><span class="lesson-number">7.3</span><span>转换后备缓冲区、缺页开销与工作集</span></a></li><li><a href="../lessons/os-crash-consistency.html"><span class="lesson-number">7.4</span><span>崩溃一致性、持久化顺序与日志回放</span></a></li><li><a href="../lessons/os-kernel-lab-report.html"><span class="lesson-number">7.5</span><span>内核机制实验与事件归因</span></a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html"><span class="lesson-number">7.6</span><span>持久化顺序与可重复恢复</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">磁盘布局、页缓存与读写策略</a></li><li><a href="#method">文件区间、页缓存与设备请求</a></li><li><a href="#mechanism">跨页读取的缓存命中和预读</a></li><li><a href="#example">例题 · 按页读取的 I/O 路径</a></li><li><a href="#exercise">练习 · 预取的命中与放大成本</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.3</span> 输入输出、文件与持久化</p>
+        <h1>磁盘布局、页缓存与读写策略</h1>
+        <p class="translation" lang="en">(Disk Layout and Page Caches)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-3-4.html">《操作系统》5.1 文件系统 (file system)、文件描述符 (file descriptor) 与持久化 (persistence)</a></li><li><a href="../lessons/operating-systems-5-2.html">《操作系统》5.2 阻塞 (blocking)、缓冲 (buffering) 与设备完成 (device completion)</a></li></ul></section><p><strong>逻辑与物理访问</strong>　应用按文件偏移请求字节，文件系统把范围映到缓存页和存储块。页缓存保留近期读写的内容，使一次逻辑读取可以完全在内存中完成，也可能触发多块读取。要解释磁盘或设备上的工作量，必须同时追踪偏移、布局与缓存初态。</p>
+<section class="topic" id="concept"><h2>磁盘布局、页缓存与读写策略</h2><div class="formal definition">
+<h3>定义 5.3.1</h3>
+<p>文件系统将逻辑偏移映射到存储块；页缓存按文件位置保留数据。回写策略可先标记内存页为脏，再批量向设备提交；读预取则提前装入可能随后用到的数据。</p>
+</div>
+<p>连续读同一文件两次，第二次变快可能是命中内存，也可能是设备自身缓存。需要明确观测层次。</p>
+</section><section class="topic" id="method"><h2>文件区间、页缓存与设备请求</h2><p>读请求先查页缓存，未命中再沿块映射发 I/O。比较冷暖运行时记录逻辑字节数、缓存命中与设备层实际读取；机械盘寻道与固态设备的成本模型不同。</p>
+<p>设页大小为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math></span>，一个从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>o</mi></mrow></math></span> 开始、长 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 的读取涉及从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0230A;</mi><mi>o</mi><mo>&#x0002F;</mo><mi>P</mi><mi>&#x0230B;</mi></mrow></math></span> 到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mi>o</mi><mo>&#x0002B;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>P</mi><mi>&#x0230B;</mi></mrow></math></span> 的各页。应用只需几十字节，若跨边界可能仍用到两页。若一页已在缓存，另一页需要调入，缺失页数与逻辑请求数便不同。若下层启用预读，也可能实际搬入超出当前请求范围的数据。</p>
+<p>顺序负载容易复用或预读后继页。对大型文件中稀疏分散的偏移取样，同样的预读却可能把不会使用的页带入缓存。实验若需要区分冷读与热读，应记录相同输入的初次和重复访问，注明是否包含其他进程的缓存压力。逻辑上连续的范围也不保证物理块连续，应结合对应的布局证据解释设备代价。</p>
+</section><section class="topic" id="mechanism"><h2>跨页读取的缓存命中和预读</h2><p>设页为 4 KiB，冷缓存下 A、B、A 三次各读 1 字节，三次用户读取一共 3 字节，却可能为了首次装入 A 与 B 而从设备读取 8 KiB。若缓存足够保留这两页且没有驱逐，再跑相同序列设备读量可以为零。顺序预读又可能使设备比当前缺页需求多读几页，因此页缓存未命中数与实际设备命令数也应分开。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>按页读取的 I/O 路径</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>缓存初空，容量足够，无预取；依次读页 0、1、0、2、1。逐次标明页缓存命中或缺失，逻辑访问与缺失装入各有几次？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>前两次装入 0、1，第三次命中 0，第四次装入 2，末次命中 1。五次逻辑访问只需三次缺失装入；设备具体命令数还可能受合并影响。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 预取的命中与放大成本</h2><section class="practice">
+<p>首读 0 时也装入 1，随后 1 命中，能否说设备少读了一页？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。两页仍可能都从设备读取，只是读取发生更早或被合并。观察传输数据量才能区分。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 磁盘布局、页缓存与读写策略</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-4.html">5.1 文件系统、文件描述符与持久化<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-5-2.html">5.2 阻塞、缓冲与设备完成<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-5-4.html">《操作系统》5.4 日志 (journaling)、持久性 (durability) 与崩溃恢复 (crash recovery)</a></li><li><a href="../lessons/os-crash-consistency.html">《操作系统》7.4 崩溃一致性 (crash consistency)、持久化顺序 (persistence ordering) 与日志回放 (journal replay)</a></li><li><a href="../lessons/database-buffer-pool.html">《数据库系统》2.2 缓冲池 (buffer pool)、脏页 (dirty page) 与页替换 (page replacement)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何“写入带宽”必须说明是否含同步阶段？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>仅计缓存接收可能得到内存速度；包含写回和持久化则反映不同的完成边界。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.1 动作契约、允许的状态转移与权限不变式 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.1 动作契约、允许的状态转移与权限不变式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-4-3.html">4.3 最小权限与工具隔离<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-2-7.html">2.7 工作流、自治程度与执行预算<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-spec-safety.html">7.1 状态机规约、安全性与活性<span>分布式系统 · 延伸</span></a><a class="graph-neighbor" href="../lessons/mathematics-1-4.html">2.3 数学归纳法<span>数学语言与证明 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/agent-state-replay.html">《智能体与安全》7.2 轨迹回放 (trace replay)、重复调用 (duplicate call) 与状态一致性 (state consistency)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/agent-systems-and-security.html">智能体与安全</a></h2>
+      <details><summary>第 1 章 · 读懂语言模型的输入与输出</summary><ol class="contents"><li><a href="../lessons/agent-systems-1-1.html"><span class="lesson-number">1.1</span><span>词元、分词与嵌入</span></a></li><li><a href="../lessons/agent-systems-1-2.html"><span class="lesson-number">1.2</span><span>位置编码与上下文窗口</span></a></li><li><a href="../lessons/agent-systems-1-3.html"><span class="lesson-number">1.3</span><span>注意力与多头注意力</span></a></li><li><a href="../lessons/agent-systems-1-4.html"><span class="lesson-number">1.4</span><span>仅解码器 Transformer与自回归生成</span></a></li><li><a href="../lessons/agent-systems-1-5.html"><span class="lesson-number">1.5</span><span>预训练、指令微调与偏好信号</span></a></li><li><a href="../lessons/agent-systems-1-6.html"><span class="lesson-number">1.6</span><span>上下文学习与参数更新</span></a></li></ol></details><details><summary>第 2 章 · 智能体怎样行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-2-1.html"><span class="lesson-number">2.1</span><span>智能体的观察、行动与反馈</span></a></li><li><a href="../lessons/agent-systems-2-2.html"><span class="lesson-number">2.2</span><span>工具调用与参数模式</span></a></li><li><a href="../lessons/agent-systems-minimal-tool.html"><span class="lesson-number">2.3</span><span>最小工具调用与验收用例</span></a></li><li><a href="../lessons/agent-systems-2-3.html"><span class="lesson-number">2.4</span><span>任务状态与持久化</span></a></li><li><a href="../lessons/agent-systems-2-4.html"><span class="lesson-number">2.5</span><span>任务分解与重新规划</span></a></li><li><a href="../lessons/agent-systems-2-5.html"><span class="lesson-number">2.6</span><span>工具调用失败、重试与状态核对</span></a></li><li><a href="../lessons/agent-systems-2-7.html"><span class="lesson-number">2.7</span><span>工作流、自治程度与执行预算</span></a></li><li><a href="../lessons/agent-systems-2-6.html"><span class="lesson-number">2.8</span><span>多智能体协作与结果合并</span></a></li><li><a href="../lessons/agent-systems-2-8.html"><span class="lesson-number">2.9</span><span>模型上下文协议与能力声明</span></a></li></ol></details><details><summary>第 3 章 · 从检索到有证据的回答</summary><ol class="contents"><li><a href="../lessons/agent-systems-3-1.html"><span class="lesson-number">3.1</span><span>检索、实体消歧与来源定位</span></a></li><li><a href="../lessons/agent-systems-3-2.html"><span class="lesson-number">3.2</span><span>检索增强生成</span></a></li><li><a href="../lessons/agent-systems-3-3.html"><span class="lesson-number">3.3</span><span>分块与上下文范围</span></a></li><li><a href="../lessons/agent-systems-3-4.html"><span class="lesson-number">3.4</span><span>幻觉与证据核查</span></a></li><li><a href="../lessons/agent-systems-3-5.html"><span class="lesson-number">3.5</span><span>倒排索引、稠密检索与重排序</span></a></li><li><a href="../lessons/agent-systems-3-6.html"><span class="lesson-number">3.6</span><span>会话记忆与记忆保留</span></a></li><li><a href="../lessons/agent-systems-3-7.html"><span class="lesson-number">3.7</span><span>BM25 相关性、混合检索与排序指标</span></a></li></ol></details><details><summary>第 4 章 · 怎样约束权限和行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-4-1.html"><span class="lesson-number">4.1</span><span>外部内容的信任边界与提示注入防护</span></a></li><li><a href="../lessons/agent-systems-4-2.html"><span class="lesson-number">4.2</span><span>身份验证与授权</span></a></li><li><a href="../lessons/agent-systems-4-3.html"><span class="lesson-number">4.3</span><span>最小权限与工具隔离</span></a></li><li><a href="../lessons/agent-systems-4-4.html"><span class="lesson-number">4.4</span><span>人工确认与审计日志</span></a></li><li><a href="../lessons/agent-systems-4-5.html"><span class="lesson-number">4.5</span><span>秘密管理与数据访问控制</span></a></li></ol></details><details><summary>第 5 章 · 怎样验收与改进系统</summary><ol class="contents"><li><a href="../lessons/agent-systems-5-1.html"><span class="lesson-number">5.1</span><span>端到端验收与证据核对（是否检到证据、回答是否正确使用证据）</span></a></li><li><a href="../lessons/agent-systems-5-2.html"><span class="lesson-number">5.2</span><span>提示敏感性与结果稳定性</span></a></li><li><a href="../lessons/agent-systems-5-3.html"><span class="lesson-number">5.3</span><span>语言模型评审与评分一致性</span></a></li><li><a href="../lessons/agent-systems-5-4.html"><span class="lesson-number">5.4</span><span>执行记录与事件复盘</span></a></li><li><a href="../lessons/agent-systems-5-5.html"><span class="lesson-number">5.5</span><span>检索评估与端到端归因</span></a></li><li><a href="../lessons/agent-systems-5-6.html"><span class="lesson-number">5.6</span><span>评测基准、标注一致性与基准污染</span></a></li></ol></details><details><summary>第 6 章 · 从实验到受控发布</summary><ol class="contents"><li><a href="../lessons/agent-systems-6-1.html"><span class="lesson-number">6.1</span><span>隔离试验与回归评估</span></a></li><li><a href="../lessons/agent-systems-6-2.html"><span class="lesson-number">6.2</span><span>发布门槛与降级路径</span></a></li><li><a href="../lessons/agent-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与安全验收</span></a></li></ol></details><details open><summary>第 7 章 · 可验证的执行边界与评估</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">7.1</span><span>动作契约、允许的状态转移与权限不变式</span></a></li><li><a href="../lessons/agent-state-replay.html"><span class="lesson-number">7.2</span><span>轨迹回放、重复调用与状态一致性</span></a></li><li><a href="../lessons/agent-repeated-evaluation.html"><span class="lesson-number">7.3</span><span>重复评估、全通过率与配对区间</span></a></li><li><a href="../lessons/agent-budgeted-evaluation.html"><span class="lesson-number">7.4</span><span>成本–可靠性权衡、预算上限与终止验证</span></a></li><li><a href="../lessons/agent-independent-review-mastery.html"><span class="lesson-number">7.5</span><span>按任务分组估计重复试验的单次成功率、连续全成功率与至少一次成功率</span></a></li><li><a href="../lessons/agent-independent-review.html"><span class="lesson-number">7.6</span><span>验收协议、回归集与发布证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">动作契约、状态转移与授权不变式</a></li><li><a href="#understanding">归纳证明、版本绑定与并发提交</a></li><li><a href="#example">例题 · 草稿批准与发布的状态证明</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.1</span> 可验证的执行边界与评估</p>
+        <h1>动作契约、允许的状态转移与权限不变式</h1>
+        <p class="translation" lang="en">(Action contracts and authorization invariants)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/agent-systems-4-3.html">《智能体与安全》4.3 最小权限 (least privilege) 与工具隔离 (tool isolation)</a></li><li><a href="../lessons/agent-systems-2-7.html">《智能体与安全》2.7 工作流 (workflow)、自治程度 (degree of autonomy) 与执行预算 (execution budget)</a></li></ul></section><p><strong>状态机（state machine）</strong>以状态集合和允许的转移描述系统。动作契约说明一次转移的前置条件、作用对象和后置条件；不变式（invariant）则是所有可达状态都应满足的命题。例如「每个已发布版本都具有针对同一内容的有效批准」同时约束业务状态与授权记录。</p>
+<section class="topic" id="method"><h2>动作契约、状态转移与授权不变式</h2><p>定义状态集合、允许动作、主体与状态上的前置条件，以及执行后必须成立的结果。对每种允许转移分别证明安全不变式保持，并验证初态满足。需要读取后再写入时，在服务端以同一事务核对对象、版本和权限。只在客户端检查前置条件，无法保证实际提交时条件仍真。</p>
+<p>设初态为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mn>0</mn></msub></mrow></math></span>，许可转移关系为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span>，目标性质为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><msub><mi>s</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 成立，并且对任意 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 成立的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span>，每个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><msup><mi>s</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo><mo>&#x02208;</mo><mi>T</mi></mrow></math></span> 都有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>，则对有限执行轨迹长度作归纳可知每个可达状态都满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span>。这项结论依赖真实执行器确实只能沿 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span> 转移，包括恢复和管理员操作。</p>
+</section><section class="topic" id="understanding"><h2>归纳证明、版本绑定与并发提交</h2><p>若状态只存一个「已批准」位，文件在批准后被编辑而该位仍为真，简单的状态图允许新版直接发布。改为批准记录绑定内容版本，编辑 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math></span> 产生 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math></span> 时新版本回到待批准态，发布转移要求当前内容版本等于获准版本。然后逐一检查创建、编辑、批准、发布四种转移都保持不变式，且实际执行器只允许这些转移。</p>
+<p>并发编辑使「先检查获批、稍后按文件名发布」不再等价于一次受保护转移。若检查时是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math></span>，提交时已变成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math></span>，就应按不可变版本标识执行，或在提交时原子核对批准版本。这样才能让证明中的一次转移对应实现里的实际动作。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>草稿批准与发布的状态证明</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>系统初始文件为草稿，只有 owner 能把自己的草稿提交成「已提交」，审核员可将已提交变成已批准，未经批准不得发布。发布操作仅允许已批准状态。给出「已发布一定经历批准」的证明和一个必要的日志字段。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>初态无已发布文件。唯一能进入发布状态的转移要求之前已批准；其他转移不能创建发布状态。若每个状态分支都原子执行且无旁路，按转移次数归纳，不变式成立。审批还应绑定内容版本，否则文件可在批准后改变而沿用旧批文。<a href="mathematics-1-4.html">用归纳论证不变式</a></p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若允许已批准文件原地改正文却不改状态，原不变式能否保证「发布内容经过批准」？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。状态标签不变，而内容已换。编辑需要产生新版本并回到待批状态，或使审批明确绑定制品摘要并在发布时验证。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.1 动作契约、允许的状态转移与权限不变式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-4-3.html">4.3 最小权限与工具隔离<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-2-7.html">2.7 工作流、自治程度与执行预算<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-spec-safety.html">7.1 状态机规约、安全性与活性<span>分布式系统 · 延伸</span></a><a class="graph-neighbor" href="../lessons/mathematics-1-4.html">2.3 数学归纳法<span>数学语言与证明 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/agent-state-replay.html">《智能体与安全》7.2 轨迹回放 (trace replay)、重复调用 (duplicate call) 与状态一致性 (state consistency)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么一次成功的界面演示不能替代所有转移的检查？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它验证一条路径。不变式要覆盖后台、并发、异常恢复等所有能改变状态的入口，任何未受约束的转移都能破坏归纳步。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

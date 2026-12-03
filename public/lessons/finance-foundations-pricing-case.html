@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.4 统一估值与假设比较 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 统一估值与假设比较</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-market-completeness.html">5.2 市场完备性、套利分离与价格区间<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-stochastic-discount.html">5.3 随机折现因子、Euler 方程与风险溢价<span>金融学基础 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/fixed-income-credit.html">《固定收益与利率》4.1 信用利差 (credit spread)、违约 (default) 与回收率 (recovery rate)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/finance-foundations.html">金融学基础</a></h2>
+      <details><summary>第 1 章 · 金融问题怎样描述</summary><ol class="contents"><li><a href="../lessons/finance-foundations-decisions.html"><span class="lesson-number">1.1</span><span>金融决策、机会成本与资金约束</span></a></li><li><a href="../lessons/finance-foundations-cash-flows.html"><span class="lesson-number">1.2</span><span>现金流与现金流时间线</span></a></li></ol></details><details><summary>第 2 章 · 复利、现值与购买力</summary><ol class="contents"><li><a href="../lessons/finance-foundations-interest.html"><span class="lesson-number">2.1</span><span>单利、复利与有效利率</span></a></li><li><a href="../lessons/finance-foundations-present-value.html"><span class="lesson-number">2.2</span><span>现值、折现因子与年金</span></a></li><li><a href="../lessons/finance-foundations-real-rate.html"><span class="lesson-number">2.3</span><span>名义利率、实际利率与通货膨胀</span></a></li></ol></details><details><summary>第 3 章 · 金融工具与机构</summary><ol class="contents"><li><a href="../lessons/finance-foundations-claims.html"><span class="lesson-number">3.1</span><span>债权与股权的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）</span></a></li><li><a href="../lessons/finance-foundations-markets.html"><span class="lesson-number">3.2</span><span>一级市场、二级市场与金融中介</span></a></li></ol></details><details><summary>第 4 章 · 风险、定价与合同选择</summary><ol class="contents"><li><a href="../lessons/finance-foundations-risk-premium.html"><span class="lesson-number">4.1</span><span>风险溢价与风险分担</span></a></li><li><a href="../lessons/finance-foundations-no-arbitrage.html"><span class="lesson-number">4.2</span><span>一价定律、套利与复制</span></a></li><li><a href="../lessons/finance-foundations-case.html"><span class="lesson-number">4.3</span><span>情景估值与敏感性分析</span></a></li></ol></details><details open><summary>第 5 章 · 从无套利推导一般定价关系</summary><ol class="contents"><li><a href="../lessons/finance-foundations-state-prices.html"><span class="lesson-number">5.1</span><span>状态价格、支付矩阵与可复制支付</span></a></li><li><a href="../lessons/finance-foundations-market-completeness.html"><span class="lesson-number">5.2</span><span>市场完备性、套利分离与价格区间</span></a></li><li><a href="../lessons/finance-foundations-stochastic-discount.html"><span class="lesson-number">5.3</span><span>随机折现因子、Euler 方程与风险溢价</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>统一估值与假设比较</span></a></li><li><a href="../lessons/finance-foundations-pricing-case-mastery.html"><span class="lesson-number">5.5</span><span>三个状态中的无套利价格界</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">复制定价、状态价格与风险中性期望</a></li><li><a href="#example">同一索取权的三种估值</a></li><li><a href="#exercise">确定支付与概率权重</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.4</span> 从无套利推导一般定价关系</p>
+        <h1>统一估值与假设比较</h1>
+        <p class="translation" lang="en">(Consistent valuation and comparison of assumptions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/finance-foundations-market-completeness.html">《金融学基础》5.2 市场完备性 (market completeness)、套利分离 (no-arbitrage separation) 与价格区间 (price interval)</a></li><li><a href="../lessons/finance-foundations-stochastic-discount.html">《金融学基础》5.3 随机折现因子 (stochastic discount factor)、Euler 方程 (Euler equation) 与风险溢价 (risk premium)</a></li></ul></section><p><strong>定价的一致性</strong>　当支付、交易价格和估值日期均已确定，复制组合、状态价格和风险中性概率是同一套无套利关系的不同表达。若三者得到不同答案，最先要核对每个状态的支付是否一致，以及用的是哪种概率和哪种折现因子。</p>
+<section class="topic" id="method"><h2>复制定价、状态价格与风险中性期望</h2><p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mi>s</mi></msub></mrow></math></span> 是状态 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 的每元状态价格，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>s</mi></msub><msub><mi>q</mi><mi>s</mi></msub></mrow></math></span> 是一期无风险折现因子。风险中性权重 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Q</mi><mi>s</mi></msub><mo>&#x0003D;</mo><msub><mi>q</mi><mi>s</mi></msub><mo>&#x0002F;</mo><mi>D</mi></mrow></math></span> 非负且合计为一。同一状态现金流 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>s</mi></msub></mrow></math></span> 的价格既是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>s</mi></msub><msub><mi>q</mi><mi>s</mi></msub><msub><mi>X</mi><mi>s</mi></msub></mrow></math></span>，也是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><msub><mo>&#x02211;</mo><mi>s</mi></msub><msub><mi>Q</mi><mi>s</mi></msub><msub><mi>X</mi><mi>s</mi></msub></mrow></math></span>。如果用真实概率取期望，就必须搭配相应随机折现因子，不能默认用无风险利率折现风险现金流的真实均值。</p>
+<p><strong>概率变换</strong>　设实际概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mi>s</mi></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，对应随机折现因子为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mi>s</mi></msub><mo>&#x0003D;</mo><msub><mi>q</mi><mi>s</mi></msub><mo>&#x0002F;</mo><msub><mi>&#x003C0;</mi><mi>s</mi></msub></mrow></math></span>。一期确定付款的折现因子 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>s</mi></msub><msub><mi>q</mi><mi>s</mi></msub></mrow></math></span>。把支付 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>s</mi></msub></mrow></math></span> 逐项写在相同状态顺序中，便有</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><munder><mo>&#x02211;</mo><mi>s</mi></munder><msub><mi>&#x003C0;</mi><mi>s</mi></msub><msub><mi>m</mi><mi>s</mi></msub><msub><mi>X</mi><mi>s</mi></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>s</mi></munder><msub><mi>q</mi><mi>s</mi></msub><msub><mi>X</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mi>D</mi><munder><mo>&#x02211;</mo><mi>s</mi></munder><msub><mi>Q</mi><mi>s</mi></msub><msub><mi>X</mi><mi>s</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>Q</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>q</mi><mi>s</mi></msub></mrow><mrow><mi>D</mi></mrow></mfrac><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>这里左边按实际概率加权，每个状态的折现不同。右边改用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math></span> 加权，就能把同一个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span> 提到求和之外。若支付恒定，两种概率都对常数给出相同均值，这种测试无法发现把 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math></span> 写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi></mrow></math></span> 的错误。核对工作表还应选择一份状态给付明显不同的合同。<a href="finance-foundations-stochastic-discount.html">随机折现因子的定义</a></p>
+<p><strong>何时有唯一价格</strong>　若市场中只能买卖一份两状态都付 1 元的债券，报价为 0.95，只能推出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>q</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0.95</mn></mrow></math></span>。例如 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0.30</mn><mo>&#x0002C;</mo><mn>0.65</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0.45</mn><mo>&#x0002C;</mo><mn>0.50</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 均给债券定出相同价格，却会给只在第一状态付 1 元的证券报出不同价格。下例中两枚状态价格已经给定，因而计算唯一。若只观察到债券，则要么引入能区分两种状态的另一种交易工具，要么就这份状态给付说明额外估值假设。</p>
+</section><section class="topic" id="example"><h2>同一索取权的三种估值</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>两状态的状态价格为 0.30 和 0.65，真实概率各半。合同分别付 100、20 元。第一位同事按状态价格计算，第二位用归一化权重，第三位把真实平均支付乘 0.95。谁算得一致？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>状态估值给 30+13=43 元。归一化权重为 0.30/0.95 和 0.65/0.95，先算风险中性期望再乘 0.95，仍为 43 元。直接用真实均值则为 (100+20)/2×0.95=57 元。差异来自错配概率和折现规则，并非另一个等价公式。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>确定支付与概率权重</h2><section class="practice">
+<h3>练习</h3>
+<p>若两种状态均付 100 元，三张表会给相同价格吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>都会得到 95 元。确定支付与状态无关，此时仅凭这一个算例，不能验证工作表对风险支付也用了正确的权重。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 统一估值与假设比较</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-market-completeness.html">5.2 市场完备性、套利分离与价格区间<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-stochastic-discount.html">5.3 随机折现因子、Euler 方程与风险溢价<span>金融学基础 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/fixed-income-credit.html">《固定收益与利率》4.1 信用利差 (credit spread)、违约 (default) 与回收率 (recovery rate)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>在复核估值之前，要把哪三项信息抄在工作表顶端？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>抄下每个状态的支付、每个支付的币种和日期，以及所有权重的定义和来源。然后用可交易的标的作回代测试，确认能复原其今天报价。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

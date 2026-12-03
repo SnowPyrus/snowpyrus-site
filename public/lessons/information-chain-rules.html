@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 条件熵、链式法则与 Gibbs 不等式 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 条件熵、链式法则与 Gibbs 不等式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-10-3.html">1.1 熵、互信息与相对熵<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-convexity.html">3.1 凸集、凸函数与 Jensen 不等式<span>最优化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/information-typical-sets.html">《信息论》2.2 典型集 (typical set)、渐近等分性质 (AEP) 与无记忆信源的近无损定长压缩定理</a></li><li><a href="../lessons/information-data-processing.html">《信息论》3.1 数据处理不等式 (data processing inequality) 与马尔可夫结构 (Markov structure)</a></li><li><a href="../lessons/information-gaussian-channel.html">《信息论》3.3 微分熵 (differential entropy) 与高斯信道 (Gaussian channel)</a></li><li><a href="../lessons/information-rate-distortion.html">《信息论》5.3 率失真函数 (rate–distortion function) 与有损压缩 (lossy compression)</a></li><li><a href="../lessons/trustworthy-privacy-accounting.html">《可信机器学习》11.2 Rényi 差分隐私 (Rényi differential privacy)、隐私会计 (privacy accounting) 与组合 (composition)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/information-theory.html">信息论</a></h2>
+      <details open><summary>第 1 章 · 几种信息量怎样计算</summary><ol class="contents"><li><a href="../lessons/mathematics-10-3.html"><span class="lesson-number">1.1</span><span>熵、互信息与相对熵</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>条件熵、链式法则与 Gibbs 不等式</span></a></li></ol></details><details><summary>第 2 章 · 无损压缩与信源编码</summary><ol class="contents"><li><a href="../lessons/information-prefix-codes.html"><span class="lesson-number">2.1</span><span>前缀码、Kraft 不等式与 Huffman 编码</span></a></li><li><a href="../lessons/information-typical-sets.html"><span class="lesson-number">2.2</span><span>典型集、渐近等分性质与无记忆信源的近无损定长压缩定理</span></a></li></ol></details><details><summary>第 3 章 · 噪声信道与信息边界</summary><ol class="contents"><li><a href="../lessons/information-data-processing.html"><span class="lesson-number">3.1</span><span>数据处理不等式与马尔可夫结构</span></a></li><li><a href="../lessons/information-channel-capacity.html"><span class="lesson-number">3.2</span><span>信道容量与二元对称信道</span></a></li><li><a href="../lessons/information-gaussian-channel.html"><span class="lesson-number">3.3</span><span>微分熵与高斯信道</span></a></li></ol></details><details><summary>第 4 章 · 信息论在统计中的应用</summary><ol class="contents"><li><a href="../lessons/information-cross-entropy.html"><span class="lesson-number">4.1</span><span>交叉熵、对数损失与分布拟合</span></a></li><li><a href="../lessons/information-dependent-sources.html"><span class="lesson-number">4.2</span><span>熵率与有记忆信源</span></a></li></ol></details><details><summary>第 5 章 · 通信与有损压缩的可达界</summary><ol class="contents"><li><a href="../lessons/information-fano.html"><span class="lesson-number">5.1</span><span>Fano 不等式与信道编码反定理</span></a></li><li><a href="../lessons/information-coding-achievability.html"><span class="lesson-number">5.2</span><span>随机编码、联合典型性与可达性</span></a></li><li><a href="../lessons/information-rate-distortion.html"><span class="lesson-number">5.3</span><span>率失真函数与有损压缩</span></a></li><li><a href="../lessons/information-finite-blocklength.html"><span class="lesson-number">5.4</span><span>有限码长、误码率与传输速率</span></a></li><li><a href="../lessons/information-finite-blocklength-mastery.html"><span class="lesson-number">5.5</span><span>重复码与相关信道</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">条件熵、链式分解与 KL 非负性</a></li><li><a href="#example">例题 · 先验袋号与条件取样</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 几种信息量怎样计算</p>
+        <h1>条件熵、链式法则与 Gibbs 不等式</h1>
+        <p class="translation" lang="en">(conditional entropy, chain rule, and Gibbs&#x27; inequality)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-10-3.html">《信息论》1.1 熵 (entropy)、互信息 (mutual information) 与相对熵 (relative entropy, KL divergence)</a></li><li><a href="../lessons/optimization-convexity.html">《最优化》3.1 凸集 (convex set)、凸函数 (convex function) 与 Jensen 不等式 (Jensen&#x27;s inequality)</a></li></ul></section><p><strong>条件熵</strong>　给定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><mi>x</mi></mrow></math></span> 后用条件分布计算 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 的熵，再按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0003D;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 求平均，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x02223;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x02223;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，将自信息的对数拆开并按联合分布取平均，得到链式法则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0002C;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x02223;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。</p>
+<section class="topic" id="method"><h2>条件熵、链式分解与 KL 非负性</h2><p><strong>平均条件熵与单一条件</strong>　设二元变量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 在概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.9</mn></mrow></math></span> 的组内总为零，在概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.1</mn></mrow></math></span> 的另一组内为公平比特。未观察组别时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x0003D;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.05</mn></mrow></math></span>，总体熵约为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.286</mn></mrow></math></span> 比特。知道自己恰在小组时，条件熵反而为一比特。按组别平均后却只有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.1</mn></mrow></math></span> 比特。信息不增加平均不确定性，并不要求每种已出现的证据都降低不确定性。</p>
+<p><strong>Gibbs 不等式的推导</strong>　对真实支持上均为正的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>，用自然对数的凹性可得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>E</mi><mi>p</mi></msub><mi>log</mi><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mi>log</mi><msub><mo>&#x02211;</mo><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003E;</mo><mn>0</mn></mrow></msub><mi>q</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mn>0</mn></mrow></math></span>。改换对数底只乘一个正因子，因此 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo fence="false" stretchy="false">&#x02016;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>，等号需要两分布一致。应用于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>X</mi></msub><msub><mi>p</mi><mi>Y</mi></msub></mrow></math></span>，得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x02223;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。这是对所获信息取平均后的结论。个别罕见条件下的子群可能反而更难预测，其条件分布熵可以高于未条件化的总体熵。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>先验袋号与条件取样</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>等概率选袋 A 或 B。A 恒出红球，B 红蓝各半，求袋别 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 和颜色 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 的联合熵。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>选袋熵为 1 比特，已知 A 时颜色熵为 0，已知 B 时为 1，条件熵平均 0.5，所以联合熵 1.5。直接列联合质量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span> 得同样结果。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>仅观察颜色时，颜色熵与条件于 B 的颜色熵哪个大？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>边缘颜色概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span>，熵约 0.811；条件于 B 则为 1，比边缘大。条件熵减小的结论指对所有袋子加权平均。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 条件熵、链式法则与 Gibbs 不等式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-10-3.html">1.1 熵、互信息与相对熵<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-convexity.html">3.1 凸集、凸函数与 Jensen 不等式<span>最优化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/information-typical-sets.html">《信息论》2.2 典型集 (typical set)、渐近等分性质 (AEP) 与无记忆信源的近无损定长压缩定理</a></li><li><a href="../lessons/information-data-processing.html">《信息论》3.1 数据处理不等式 (data processing inequality) 与马尔可夫结构 (Markov structure)</a></li><li><a href="../lessons/information-gaussian-channel.html">《信息论》3.3 微分熵 (differential entropy) 与高斯信道 (Gaussian channel)</a></li><li><a href="../lessons/information-rate-distortion.html">《信息论》5.3 率失真函数 (rate–distortion function) 与有损压缩 (lossy compression)</a></li><li><a href="../lessons/trustworthy-privacy-accounting.html">《可信机器学习》11.2 Rényi 差分隐私 (Rényi differential privacy)、隐私会计 (privacy accounting) 与组合 (composition)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么联合熵通常不能直接等于两个边缘熵相加？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>第二步只需描述知道第一变量后仍未知的部分，共享信息会被重复计算；独立时才取等。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

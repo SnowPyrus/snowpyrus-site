@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.4 IP 与 PSPACE、量化布尔公式与模拟 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.4 IP 与 PSPACE、量化布尔公式与模拟</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/tcs-sum-check.html">7.3 求和检验协议与次数控制<span>理论计算机科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/theoretical-computer-science-3-4.html">3.5 空间复杂性、PSPACE 与可达性<span>理论计算机科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/tcs-proof-reconstruction.html">《理论计算机科学》7.5 资源界 (resource bound) 与证明重建 (proof reconstruction)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/theoretical-computer-science.html">理论计算机科学</a></h2>
+      <details><summary>第 1 章 · 形式语言与自动机</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-1-1.html"><span class="lesson-number">1.1</span><span>字母表、字符串与形式语言</span></a></li><li><a href="../lessons/theoretical-computer-science-1-2.html"><span class="lesson-number">1.2</span><span>确定有限自动机与非确定有限自动机</span></a></li><li><a href="../lessons/theoretical-computer-science-1-3.html"><span class="lesson-number">1.3</span><span>正则表达式与封闭性</span></a></li><li><a href="../lessons/theoretical-computer-science-1-4.html"><span class="lesson-number">1.4</span><span>自动机最小化与可区分性</span></a></li><li><a href="../lessons/theoretical-computer-science-1-5.html"><span class="lesson-number">1.5</span><span>正则语言的抽水引理</span></a></li><li><a href="../lessons/theoretical-computer-science-1-6.html"><span class="lesson-number">1.6</span><span>上下文无关文法与下推自动机</span></a></li><li><a href="../lessons/theoretical-computer-science-1-7.html"><span class="lesson-number">1.7</span><span>上下文无关语言、封闭性质与抽水引理</span></a></li></ol></details><details><summary>第 2 章 · 可计算性</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-2-1.html"><span class="lesson-number">2.1</span><span>图灵机与通用模拟</span></a></li><li><a href="../lessons/theoretical-computer-science-2-2.html"><span class="lesson-number">2.2</span><span>可判定性与可识别性</span></a></li><li><a href="../lessons/theoretical-computer-science-2-3.html"><span class="lesson-number">2.3</span><span>停机问题与对角化</span></a></li><li><a href="../lessons/theoretical-computer-science-2-4.html"><span class="lesson-number">2.4</span><span>可计算归约</span></a></li><li><a href="../lessons/theoretical-computer-science-2-5.html"><span class="lesson-number">2.5</span><span>赖斯定理与程序语义性质</span></a></li></ol></details><details><summary>第 3 章 · 计算复杂性</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-3-1.html"><span class="lesson-number">3.1</span><span>输入编码、时间复杂度与空间复杂度</span></a></li><li><a href="../lessons/theoretical-computer-science-3-2.html"><span class="lesson-number">3.2</span><span>P、NP 与证书验证</span></a></li><li><a href="../lessons/theoretical-computer-science-3-3.html"><span class="lesson-number">3.3</span><span>多项式时间归约的方向、NP 完全性与 Cook–Levin 定理</span></a></li><li><a href="../lessons/theory-three-sat-clique.html"><span class="lesson-number">3.4</span><span>从 3-SAT 到 CLIQUE 的多项式时间构造与充要性证明</span></a></li><li><a href="../lessons/theoretical-computer-science-3-4.html"><span class="lesson-number">3.5</span><span>空间复杂性、PSPACE 与可达性</span></a></li><li><a href="../lessons/theoretical-computer-science-3-5.html"><span class="lesson-number">3.6</span><span>有界错误概率多项式时间</span></a></li><li><a href="../lessons/theoretical-computer-science-3-6.html"><span class="lesson-number">3.7</span><span>补复杂性类与时间层次定理</span></a></li><li><a href="../lessons/theoretical-computer-science-3-7.html"><span class="lesson-number">3.8</span><span>随机化复杂性类、RP、coRP 与 ZPP</span></a></li></ol></details><details><summary>第 4 章 · 程序、规范与证明</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-4-1.html"><span class="lesson-number">4.1</span><span>操作语义与求值规则</span></a></li><li><a href="../lessons/theoretical-computer-science-4-2.html"><span class="lesson-number">4.2</span><span>霍尔逻辑与程序规范</span></a></li><li><a href="../lessons/theoretical-computer-science-4-3.html"><span class="lesson-number">4.3</span><span>类型系统与类型安全</span></a></li><li><a href="../lessons/theoretical-computer-science-4-4.html"><span class="lesson-number">4.4</span><span>λ 演算、绑定与规约</span></a></li></ol></details><details><summary>第 5 章 · 形式化验证</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-5-1.html"><span class="lesson-number">5.1</span><span>状态转移系统与时序逻辑</span></a></li><li><a href="../lessons/theoretical-computer-science-5-2.html"><span class="lesson-number">5.2</span><span>模型检查与反例轨迹</span></a></li><li><a href="../lessons/theoretical-computer-science-5-3.html"><span class="lesson-number">5.3</span><span>抽象、状态空间爆炸与有界检查</span></a></li><li><a href="../lessons/theoretical-computer-science-5-4.html"><span class="lesson-number">5.4</span><span>交互式定理证明与证明核</span></a></li></ol></details><details><summary>第 6 章 · 计算模型与下界</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-6-1.html"><span class="lesson-number">6.1</span><span>布尔电路与电路复杂性</span></a></li><li><a href="../lessons/theoretical-computer-science-6-2.html"><span class="lesson-number">6.2</span><span>通信复杂性与信息下界</span></a></li><li><a href="../lessons/theoretical-computer-science-6-3.html"><span class="lesson-number">6.3</span><span>计数复杂性与 #P</span></a></li><li><a href="../lessons/theoretical-computer-science-6-4.html"><span class="lesson-number">6.4</span><span>量子查询、测量与 BQP</span></a></li><li><a href="../lessons/theoretical-computer-science-6-5.html"><span class="lesson-number">6.5</span><span>不可计算性与复杂性中的证明选择</span></a></li><li><a href="../lessons/theoretical-computer-science-6-6.html"><span class="lesson-number">6.6</span><span>综合专题与模型比较</span></a></li></ol></details><details open><summary>第 7 章 · 交互式证明的能力与限制</summary><ol class="contents"><li><a href="../lessons/tcs-interactive-proofs.html"><span class="lesson-number">7.1</span><span>交互式证明、完备性与可靠性</span></a></li><li><a href="../lessons/tcs-arithmetization.html"><span class="lesson-number">7.2</span><span>算术化、有限域与多项式恒等检验</span></a></li><li><a href="../lessons/tcs-sum-check.html"><span class="lesson-number">7.3</span><span>求和检验协议与次数控制</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.4</span><span>IP 与 PSPACE、量化布尔公式与模拟</span></a></li><li><a href="../lessons/tcs-proof-reconstruction.html"><span class="lesson-number">7.5</span><span>资源界与证明重建</span></a></li><li><a href="../lessons/tcs-proof-reconstruction-mastery.html"><span class="lesson-number">7.6</span><span>适应性证明者与求和检验的随机挑战</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">IP 与 PSPACE、量化布尔公式与模拟</a></li><li><a href="#method">对话树的空间模拟与量化公式的代数验证</a></li><li><a href="#mechanism">布尔点保值与逐变量降次</a></li><li><a href="#example">例题 · 布尔量词的交换次序</a></li><li><a href="#exercise">练习 · 搜索深度与空间复用</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.4</span> 交互式证明的能力与限制</p>
+        <h1>IP 与 PSPACE、量化布尔公式与模拟</h1>
+        <p class="translation" lang="en">(Interactive Proofs and Polynomial Space)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/tcs-sum-check.html">《理论计算机科学》7.3 求和检验协议 (sum-check protocol) 与次数控制 (degree control)</a></li><li><a href="../lessons/theoretical-computer-science-3-4.html">《理论计算机科学》3.5 空间复杂性 (space complexity)、PSPACE 与可达性 (reachability)</a></li></ul></section><p><strong>交互与空间复杂度</strong>　IP 是具有多项式时间随机验证者的交互式证明所能识别的语言类。PSPACE 是确定性机器使用多项式工作空间所能判定的语言类。等式 IP=PSPACE 连接了两种不同的资源约束，一边容许计算能力无界的证明者，另一边允许判定过程运行很久，却限制同时驻留的信息。</p>
+<section class="topic" id="concept"><h2>IP 与 PSPACE、量化布尔公式与模拟</h2><div class="formal definition">
+<h3>定义 7.4.1</h3>
+<p>TQBF 是全量化布尔公式真值问题，为 PSPACE 完全。IP=PSPACE 连接随机交互验证与多项式空间判定；两方向使用的构造不同。</p>
+</div>
+<p>量化布尔公式中交替的“存在”和“对所有”可形成指数大的选择树，却能用深度优先复用空间。</p>
+</section><section class="topic" id="method"><h2>对话树的空间模拟与量化公式的代数验证</h2><p>模拟交互时按对话树递归，证明者结点对可发消息取最佳策略，随机选择按其概率汇总。私有随机性时同一可见历史须用同一应答，可枚举一致随机带计接受条件。反方向把 TQBF 算术化并用低次化与随机核验逐层验证。</p>
+<p><strong>空间界的来源</strong>　以公开随机挑战的协议为例，每个证明者结点在所有可选消息的后继中取最大接受概率，每个随机结点按规定分布求平均。取最大值的前提是证明者只看得到此时已经公布的消息。用深度优先顺序枚举各分支，算完一支就回收空间；多项式长度的对话和随机带使分支计数、当前前缀以及递归栈都可放在多项式空间内。对私有随机带，相同公开历史必须共享同一策略，若将隐藏选择也交给证明者会高估最优接受率。</p>
+<p><strong>低次化</strong>　对于变量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span>，可将表达式 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 换为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>t</mi><mi>p</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。二者在布尔点相同，新式在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 上至多一次。在 TQBF 的交互验证中，这类操作使后续随机核验的次数界保持可控。仅用深度优先搜索计算量化公式，已经解释了其空间上界；要得到交互协议，还须给出验证者能在多项式时间完成的核验步骤。</p>
+</section><section class="topic" id="mechanism"><h2>布尔点保值与逐变量降次</h2><p>在布尔输入上，存在量词可用两个分支的“或”，全称量词可用“与”。连续用乘法消去量词会抬高次数，次数若过大，随机点评估难以给出有用的可靠性界。对某变量可用它在 0、1 处的两个值线性插值，保留布尔点上的值并把该变量次数降到 1。完整 IP=PSPACE 还要证明所有轮数、消息和验证时间均为多项式。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>布尔量词的交换次序</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi></mrow></math></span> 都取布尔值 0 或 1。分别判断 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02200;</mo><mi>x</mi><mspace width="0.167em" /><mo>&#x02203;</mo><mi>y</mi><mspace width="0.278em" /><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0003D;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02203;</mo><mi>y</mi><mspace width="0.167em" /><mo>&#x02200;</mo><mi>x</mi><mspace width="0.278em" /><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0003D;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 的真假。说明哪一个式子允许选择 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 时利用已知的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>先固定 x=0 选 y=0，x=1 选 y=1，两个分支均有见证，原式真。若先选一个 y 再要求所有 x 与它相同，无论 y 取何值都有反例，交换后为假。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 搜索深度与空间复用</h2><section class="practice">
+<p>有 n 个布尔量词，遍历所有分支时为何不必把所有叶子存下来？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>保存当前赋值前缀与每层尚余分支，一支返回后按存在取或、全称取与并复用存储，深度与公式规模为多项式。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.4 IP 与 PSPACE、量化布尔公式与模拟</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/tcs-sum-check.html">7.3 求和检验协议与次数控制<span>理论计算机科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/theoretical-computer-science-3-4.html">3.5 空间复杂性、PSPACE 与可达性<span>理论计算机科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/tcs-proof-reconstruction.html">《理论计算机科学》7.5 资源界 (resource bound) 与证明重建 (proof reconstruction)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>直接把每个布尔连接换算术运算就足以完成验证定理吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不足。反复代入会推高次数，还要控制多项式次数、通信与验证时间，并证明随机检查的可靠性。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

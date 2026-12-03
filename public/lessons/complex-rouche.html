@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.2 Rouché 定理与零点定位 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.2 Rouché 定理与零点定位</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/complex-argument-principle.html">6.1 辐角原理、绕数与零点重数<span>复分析 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/complex-global-check.html">《复分析》6.4 围道选择 (contour selection) 与解析结果验证 (analytic verification)</a></li><li><a href="../lessons/complex-global-check-mastery.html">《复分析》6.5 围道上的稳健零点计数 (robust zero counts)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/complex-analysis.html">复分析</a></h2>
+      <details><summary>第 1 章 · 从复数运算到复可微</summary><ol class="contents"><li><a href="../lessons/complex-functions.html"><span class="lesson-number">1.1</span><span>复函数、复极限与复导数</span></a></li><li><a href="../lessons/complex-holomorphic.html"><span class="lesson-number">1.2</span><span>全纯函数与柯西–黎曼方程</span></a></li></ol></details><details><summary>第 2 章 · 路径与柯西定理</summary><ol class="contents"><li><a href="../lessons/complex-contours.html"><span class="lesson-number">2.1</span><span>复曲线积分、围道与原函数</span></a></li><li><a href="../lessons/complex-cauchy-theorem.html"><span class="lesson-number">2.2</span><span>柯西积分定理与单连通域</span></a></li></ol></details><details><summary>第 3 章 · 柯西公式、解析性与级数</summary><ol class="contents"><li><a href="../lessons/complex-cauchy-formula.html"><span class="lesson-number">3.1</span><span>柯西积分公式与导数估计</span></a></li><li><a href="../lessons/complex-series.html"><span class="lesson-number">3.2</span><span>泰勒级数、洛朗级数与收敛环域</span></a></li><li><a href="../lessons/complex-liouville.html"><span class="lesson-number">3.3</span><span>刘维尔定理与最大模原理</span></a></li></ol></details><details><summary>第 4 章 · 奇点、留数与积分计算</summary><ol class="contents"><li><a href="../lessons/complex-residues.html"><span class="lesson-number">4.1</span><span>孤立奇点、极点与留数定理</span></a></li><li><a href="../lessons/complex-real-integrals.html"><span class="lesson-number">4.2</span><span>反常积分与弧段估计</span></a></li></ol></details><details><summary>第 5 章 · 复映射与边值问题</summary><ol class="contents"><li><a href="../lessons/complex-conformal.html"><span class="lesson-number">5.1</span><span>保角映射与 Möbius 变换</span></a></li><li><a href="../lessons/complex-harmonic.html"><span class="lesson-number">5.2</span><span>调和函数、调和共轭与边值问题</span></a></li></ol></details><details open><summary>第 6 章 · 全纯函数的整体性质</summary><ol class="contents"><li><a href="../lessons/complex-argument-principle.html"><span class="lesson-number">6.1</span><span>辐角原理、绕数与零点重数</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.2</span><span>Rouché 定理与零点定位</span></a></li><li><a href="../lessons/complex-continuation.html"><span class="lesson-number">6.3</span><span>恒等定理、解析延拓与分支割线</span></a></li><li><a href="../lessons/complex-global-check.html"><span class="lesson-number">6.4</span><span>围道选择与解析结果验证</span></a></li><li><a href="../lessons/complex-global-check-mastery.html"><span class="lesson-number">6.5</span><span>围道上的稳健零点计数</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">边界模严格不等式与零点计数</a></li><li><a href="#example">例题 · 四次多项式的区域根数</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.2</span> 全纯函数的整体性质</p>
+        <h1>Rouché 定理与零点定位</h1>
+        <p class="translation" lang="en">(Rouché&#x27;s theorem and zero localization)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/complex-argument-principle.html">《复分析》6.1 辐角原理 (argument principle)、绕数 (winding number) 与零点重数 (zero multiplicity)</a></li></ul></section><p><strong>Rouché 定理</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo>&#x0002C;</mo><mi>g</mi></mrow></math></span> 在简单正向围道及其内部邻域全纯，且边界上 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mo>&#x0003C;</mo><mo stretchy="false">&#x0007C;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math></span> 处处成立，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo>&#x0002B;</mo><mi>g</mi></mrow></math></span> 的内部零点总数相同，按重数计。要求是一整条边界上的严格比较，并不要求内部两函数也保持同一大小顺序。</p>
+<section class="topic" id="method"><h2>边界模严格不等式与零点计数</h2><p>使用时先选容易计根的主项，再为它给出边界下界，为剩余项给出上界。两者必须严格分离。比较多条半径的根数还可定位环带内根的数量。</p>
+<p><strong>绕数不变性的证明</strong>　以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>f</mi><mo>&#x0002B;</mo><mi>t</mi><mi>g</mi></mrow></math></span> 连接两端。任意 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>t</mi><mo>&#x02264;</mo><mn>1</mn></mrow></math></span> 和边界点都有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>f</mi><mi>t</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x02265;</mo><mo stretchy="false">&#x0007C;</mo><mi>f</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02212;</mo><mi>t</mi><mo stretchy="false">&#x0007C;</mo><mi>g</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>。因此像曲线在变形中始终避开原点，绕数这个整数不能连续地改变。由辐角原理，内部零点数保持不变。若放松成非严格不等式，边界可能恰好触零，例如在单位圆上 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>z</mi><mo>&#x0002C;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo>&#x0002B;</mo><mi>g</mi></mrow></math></span> 在边界点 1 为零。即使保证计数相同，定理本身也没有指出每个根的精确位置。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>四次多项式的区域根数</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>判断 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>z</mi><mn>4</mn></msup><mo>&#x0002B;</mo><mn>3</mn><mi>z</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span> 在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>z</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003C;</mo><mn>1</mn></mrow></math></span> 内的零点数。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo>&#x0003D;</mo><mn>3</mn><mi>z</mi><mo>&#x0002C;</mo><mi>g</mi><mo>&#x0003D;</mo><msup><mi>z</mi><mn>4</mn></msup><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span>。圆上 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>f</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span> 而 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>g</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mn>2</mn><mo>&#x0003C;</mo><mn>3</mn></mrow></math></span>，故与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mi>z</mi></mrow></math></span> 一样只有一个零点，按重数计。若错误地取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>z</mi><mn>4</mn></msup></mrow></math></span> 为主项，其模仅为 1，当前上界无法支持该比较。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>这个多项式在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>z</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003C;</mo><mn>2</mn></mrow></math></span> 有几个零点？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>z</mi><mn>4</mn></msup></mrow></math></span> 为主项，边界模 16，剩余模至多 7，所以有四个根。结合单位圆结果，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0003C;</mo><mo stretchy="false">&#x0007C;</mo><mi>z</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003C;</mo><mn>2</mn></mrow></math></span> 有三个。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.2 Rouché 定理与零点定位</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/complex-argument-principle.html">6.1 辐角原理、绕数与零点重数<span>复分析 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/complex-global-check.html">《复分析》6.4 围道选择 (contour selection) 与解析结果验证 (analytic verification)</a></li><li><a href="../lessons/complex-global-check-mastery.html">《复分析》6.5 围道上的稳健零点计数 (robust zero counts)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>若某一点只能证明两侧相等，应如何判断？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>当前严格比较证据不足。可改主项、细化界或微调围道并重验边界；不能直接沿用根数结论。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

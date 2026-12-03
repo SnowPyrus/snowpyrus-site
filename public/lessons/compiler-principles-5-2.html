@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.2 别名分析与副作用 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 别名分析与副作用</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-7-3.html">4.1 中间表示、基本块与控制流图<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/compiler-principles-5-1.html">5.1 常量传播、死代码消除与优化验证<span>编译原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/compiler-principles-5-3.html">《编译原理》5.3 循环不变代码外提 (loop-invariant code motion) 与性能测量 (performance measurement)</a></li><li><a href="../lessons/compiler-transform-safety.html">《编译原理》8.3 变换前提 (transformation precondition)、副作用 (side effect) 与已定义行为 (defined behavior)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/compiler-principles.html">编译原理</a></h2>
+      <details><summary>第 1 章 · 从程序文本到执行</summary><ol class="contents"><li><a href="../lessons/compiler-principles-1-1.html"><span class="lesson-number">1.1</span><span>编译器、解释器与程序输入输出</span></a></li><li><a href="../lessons/compiler-principles-1-2.html"><span class="lesson-number">1.2</span><span>前端、中端与后端</span></a></li><li><a href="../lessons/compiler-principles-1-3.html"><span class="lesson-number">1.3</span><span>语义保持与可观察行为</span></a></li></ol></details><details><summary>第 2 章 · 词法与语法分析</summary><ol class="contents"><li><a href="../lessons/compiler-principles-2-1.html"><span class="lesson-number">2.1</span><span>词法分析、词法单元与正则表达式</span></a></li><li><a href="../lessons/computer-systems-7-1.html"><span class="lesson-number">2.2</span><span>语法分析、上下文无关文法与抽象语法树</span></a></li><li><a href="../lessons/compiler-principles-2-3.html"><span class="lesson-number">2.3</span><span>递归下降、预测分析与移进归约</span></a></li></ol></details><details><summary>第 3 章 · 名字、类型与语义</summary><ol class="contents"><li><a href="../lessons/compiler-principles-3-1.html"><span class="lesson-number">3.1</span><span>作用域、名字绑定与符号表</span></a></li><li><a href="../lessons/computer-systems-7-5.html"><span class="lesson-number">3.2</span><span>类型系统、静态检查与语言范式</span></a></li><li><a href="../lessons/computer-systems-7-2.html"><span class="lesson-number">3.3</span><span>解释执行、求值与运行时状态</span></a></li></ol></details><details><summary>第 4 章 · 中间表示与程序分析</summary><ol class="contents"><li><a href="../lessons/computer-systems-7-3.html"><span class="lesson-number">4.1</span><span>中间表示、基本块与控制流图</span></a></li><li><a href="../lessons/compiler-principles-4-2.html"><span class="lesson-number">4.2</span><span>支配关系与静态单赋值</span></a></li><li><a href="../lessons/compiler-principles-4-3.html"><span class="lesson-number">4.3</span><span>数据流分析、活跃变量与不动点</span></a></li></ol></details><details open><summary>第 5 章 · 优化与正确性</summary><ol class="contents"><li><a href="../lessons/compiler-principles-5-1.html"><span class="lesson-number">5.1</span><span>常量传播、死代码消除与优化验证</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.2</span><span>别名分析与副作用</span></a></li><li><a href="../lessons/compiler-principles-5-3.html"><span class="lesson-number">5.3</span><span>循环不变代码外提与性能测量</span></a></li></ol></details><details><summary>第 6 章 · 目标代码与运行时</summary><ol class="contents"><li><a href="../lessons/compiler-principles-6-1.html"><span class="lesson-number">6.1</span><span>指令选择与目标指令集</span></a></li><li><a href="../lessons/compiler-principles-6-2.html"><span class="lesson-number">6.2</span><span>寄存器分配、溢出到栈与调用约定</span></a></li><li><a href="../lessons/computer-systems-7-4.html"><span class="lesson-number">6.3</span><span>目标代码、链接、装载与运行时</span></a></li><li><a href="../lessons/compiler-principles-6-4.html"><span class="lesson-number">6.4</span><span>堆管理与垃圾回收</span></a></li></ol></details><details><summary>第 7 章 · 综合实验</summary><ol class="contents"><li><a href="../lessons/compiler-principles-7-1.html"><span class="lesson-number">7.1</span><span>编译测试、差分测试与可复现诊断</span></a></li><li><a href="../lessons/compiler-principles-7-2.html"><span class="lesson-number">7.2</span><span>综合项目与可运行的小语言</span></a></li></ol></details><details><summary>第 8 章 · 中间表示的优化正确性</summary><ol class="contents"><li><a href="../lessons/compiler-ssa-invariants.html"><span class="lesson-number">8.1</span><span>支配边界、φ 节点与 SSA 不变式</span></a></li><li><a href="../lessons/compiler-dataflow-fixedpoint.html"><span class="lesson-number">8.2</span><span>格、单调框架与迭代不动点</span></a></li><li><a href="../lessons/compiler-transform-safety.html"><span class="lesson-number">8.3</span><span>变换前提、副作用与已定义行为</span></a></li><li><a href="../lessons/compiler-translation-validation.html"><span class="lesson-number">8.4</span><span>翻译验证与有界等价检查</span></a></li><li><a href="../lessons/compiler-pass-study.html"><span class="lesson-number">8.5</span><span>优化验证报告与性能回归</span></a></li><li><a href="../lessons/compiler-pass-study-mastery.html"><span class="lesson-number">8.6</span><span>位向量语义与带前提的优化</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">别名分析与副作用</a></li><li><a href="#method">访问范围、内存依赖与副作用</a></li><li><a href="#mechanism">相交字节区间与加载复用</a></li><li><a href="#example">例题 · 写前写后的内存加载</a></li><li><a href="#exercise">练习 · 部分重叠的字节范围</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.2</span> 优化与正确性</p>
+        <h1>别名分析与副作用</h1>
+        <p class="translation" lang="en">(Alias Analysis and Effects)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-7-3.html">《编译原理》4.1 中间表示 (intermediate representation, IR)、基本块 (basic block) 与控制流图 (control-flow graph, CFG)</a></li><li><a href="../lessons/compiler-principles-5-1.html">《编译原理》5.1 常量传播 (constant propagation)、死代码消除 (dead-code elimination) 与优化验证 (optimization validation)</a></li></ul></section><p><strong>别名分析</strong>　别名分析（alias analysis）判断两个内存访问在某些执行中能否涉及相同字节。可能别名要求保守保留依赖，证明绝不别名则可为加载复用或重排提供依据。分析对象应包括基址、偏移、访问宽度和可达的调用副作用。</p>
+<section class="topic" id="concept"><h2>别名分析与副作用</h2><div class="formal definition">
+<h3>定义 5.2.1</h3>
+<p>别名分析描述两个访问是否可能指向重叠内存。must-alias 表示必指同处，no-alias 表示保证不重叠，may-alias 保留两种可能。副作用包括内存修改、I/O 和约定内的其他可观察影响。</p>
+</div>
+<p>指针 p、q 文字上不同，却可能指向同一位置。把读取放到另一次写入之前，结果可能因此改变。</p>
+</section><section class="topic" id="method"><h2>访问范围、内存依赖与副作用</h2><p>给每个操作标读写集合。两个访问若可能重叠且至少一个写，重排前须有独立性证明；未知调用也须依据实际效果摘要推断。</p>
+<p>先从地址 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 读一个值，写 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 后再读 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>。若所有合法执行中两次读访问同一稳定对象，写入的字节区间与之不交，期间也无其他可见修改，则第二次读才可复用第一次结果。仅知两个起始地址不同不够，多字节访问仍可能部分重叠。</p>
+<p>即使不别名，易失、原子或具有外部设备语义的读取还受语言内存模型约束。静态分析回答的是“可能访问哪里”，具体改写还要验证能否改变读取次数或与其他操作的顺序。</p>
+</section><section class="topic" id="mechanism"><h2>相交字节区间与加载复用</h2><p>程序先 a←读取 p，再写 q 为 9，最后 b←读取 p。若 p 与 q 是不同地址且中间无其他修改，可用 a 代替第二次读取。让二者都指向一个初值 4 的地址，原返回 b=9，替代版会返回 4，形成直接反例。保守的“可能别名”只说明无法用这些信息证明变换，不是断言每次运行都会指向同址。</p>
+<p><strong>类型正确仍可能重叠</strong>　令字节缓冲起点为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>。一次读覆盖半开区间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>&#x0002C;</mo><mi>a</mi><mo>&#x0002B;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，另一次写覆盖 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>&#x0002B;</mo><mn>3</mn><mo>&#x0002C;</mo><mi>a</mi><mo>&#x0002B;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，两者交集是最后一个被读字节。若先缓存读值，再跨过写操作把它复用于下一次读，即使起点与长度都不同，也会遗漏这一字节的更新。若改成写 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>&#x0002B;</mo><mn>4</mn><mo>&#x0002C;</mo><mi>a</mi><mo>&#x0002B;</mo><mn>6</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，两区间恰在边界相接而不相交。判断公式是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>l</mi><mn>1</mn></msub><mo>&#x0003C;</mo><msub><mi>r</mi><mn>2</mn></msub></mrow></math></span> 且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>l</mi><mn>2</mn></msub><mo>&#x0003C;</mo><msub><mi>r</mi><mn>1</mn></msub></mrow></math></span>，使用严格不等号可以正确处理相接边界；还须排除空区间并保证端点计算不溢出。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>写前写后的内存加载</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>先读 *p 得 a，再令 *q=9，再读 *p 得 b。能否把 b 替换成 a？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>若 p=q 且原值 4，则 a=4、b=9，替换错误。若已证明两处不重叠且中间无其他写、读取无特殊可观察语义，则普通读取结果可复用。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 部分重叠的字节范围</h2><section class="practice">
+<p>两个指针起始地址不同就能推 no-alias 吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。多字节读写区间可能相交，要核对起始位置、访问宽度和对象模型。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 别名分析与副作用</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-7-3.html">4.1 中间表示、基本块与控制流图<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/compiler-principles-5-1.html">5.1 常量传播、死代码消除与优化验证<span>编译原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/compiler-principles-5-3.html">《编译原理》5.3 循环不变代码外提 (loop-invariant code motion) 与性能测量 (performance measurement)</a></li><li><a href="../lessons/compiler-transform-safety.html">《编译原理》8.3 变换前提 (transformation precondition)、副作用 (side effect) 与已定义行为 (defined behavior)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>保守分析多报 may-alias 有什么代价？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>会错失优化机会，但不应由此引入误编译。把可能重叠误报为不相交则可破坏结果。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

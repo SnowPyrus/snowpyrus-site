@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.3 归并排序与快速排序的稳定性、额外空间和最坏时间 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 归并排序与快速排序的稳定性、额外空间和最坏时间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-4.html">1.4 递归树与主定理<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-1.html">2.1 数组与链表<span>数据结构与算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-3-3.html">《数据结构与算法》3.4 比较排序的决策树 (decision tree) 与最坏情形下界 (worst-case lower bound)</a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html">《数据结构与算法》6.3 区间处理 (interval processing) 与扫描线 (sweep line)</a></li><li><a href="../lessons/advanced-algorithms-6-2.html">《高级算法》6.2 外存算法 (external-memory algorithm) 与块传输 (block transfer)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-structures-and-algorithms.html">数据结构与算法</a></h2>
+      <details><summary>第 1 章 · 怎样分析一个算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>输入规模与渐近复杂度</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>循环不变式与终止性</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>递归与分治</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>递归树与主定理</span></a></li></ol></details><details><summary>第 2 章 · 线性结构与查找</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>数组与链表</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>栈与队列</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>散列表与冲突</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>双端队列与滑动窗口</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>位运算、位图与位集</span></a></li></ol></details><details open><summary>第 3 章 · 树、优先级与有序数据</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>有序数组的二分查找、二叉搜索树与树遍历</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>堆与优先队列</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.3</span><span>归并排序与快速排序的稳定性、额外空间和最坏时间</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-3.html"><span class="lesson-number">3.4</span><span>比较排序的决策树与最坏情形下界</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-4.html"><span class="lesson-number">3.5</span><span>计数排序与基数排序</span></a></li></ol></details><details><summary>第 4 章 · 经典算法设计方法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>贪心算法与交换论证</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>动态规划与状态转移</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>回溯与剪枝</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>编辑距离与解的重建</span></a></li></ol></details><details><summary>第 5 章 · 图算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>广度优先搜索与深度优先搜索</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>拓扑排序与有向无环图</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>最短路径与 Dijkstra 算法</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>并查集与最小生成树</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>二分图、割点与图结构校验</span></a></li></ol></details><details><summary>第 6 章 · 字符串、索引与综合练习</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>模式匹配与前缀函数</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>字典树与前缀索引</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>区间处理与扫描线</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与算法验证</span></a></li></ol></details><details><summary>第 7 章 · 数据结构设计与复杂度证据</summary><ol class="contents"><li><a href="../lessons/dsa-amortized-certificate.html"><span class="lesson-number">7.1</span><span>势能法、摊还复杂度与扩容策略</span></a></li><li><a href="../lessons/dsa-union-find-bounds.html"><span class="lesson-number">7.2</span><span>路径压缩、按秩合并与并查集复杂度</span></a></li><li><a href="../lessons/dsa-hash-analysis.html"><span class="lesson-number">7.3</span><span>装载因子、期望查找成本与哈希假设</span></a></li><li><a href="../lessons/dsa-order-statistics.html"><span class="lesson-number">7.4</span><span>子树大小、秩查询与选择查询</span></a></li><li><a href="../lessons/dsa-implementation-study.html"><span class="lesson-number">7.5</span><span>差分检验、最坏情形负载与性能基准</span></a></li><li><a href="../lessons/dsa-implementation-study-mastery.html"><span class="lesson-number">7.6</span><span>回滚并查集与离线动态连通性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">归并排序与快速排序的稳定性、额外空间和最坏时间</a></li><li><a href="#method">分治递归、稳定性与辅助空间</a></li><li><a href="#mechanism">归并的平局规则与分区的平衡性</a></li><li><a href="#example">例题 · 相等键的稳定排序</a></li><li><a href="#exercise">练习 · 极端枢轴的递归代价</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.3</span> 树、优先级与有序数据</p>
+        <h1>归并排序与快速排序的稳定性、额外空间和最坏时间</h1>
+        <p class="translation" lang="en">(Mergesort and Quicksort)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-1-4.html">《数据结构与算法》1.4 递归树 (recursion tree) 与主定理 (master theorem)</a></li><li><a href="../lessons/data-structures-and-algorithms-2-1.html">《数据结构与算法》2.1 数组 (array) 与链表 (linked list)</a></li></ul></section><p><strong>排序规格</strong>　比较排序以键之间的比较决定输出次序。若记录还带有键以外的内容，相同键的记录能否保留原先相对次序称为稳定性。归并排序在合并有序段时完成主要比较，快速排序在递归前按枢轴划分，二者的时间、存储和稳定性要结合具体实现讨论。</p>
+<section class="topic" id="concept"><h2>归并排序与快速排序的稳定性、额外空间和最坏时间</h2><div class="formal definition">
+<h3>定义 3.3.1</h3>
+<p>稳定排序保留相等键在输入中的相对顺序。归并排序递归排好两半并线性合并；快速排序围绕枢轴划分，再递归处理分区。</p>
+</div>
+<p>要把带到达顺序的订单按金额排序，同金额订单的先后可能也是一项交付约束。</p>
+</section><section class="topic" id="method"><h2>分治递归、稳定性与辅助空间</h2><p>数组归并通常用线性辅助空间，相等时先取左侧即可稳定，最坏时间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mi>log</mi><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。常见原地交换分区不保证稳定；若反复产生 0 与 n−1 的分区，快排需二次比较。随机枢轴在互异键上给出期望 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mi>log</mi><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。</p>
+<p><strong>归并证明</strong>　合并时两个输入段都已升序。剩余元素中的最小键必在两段首项之一，取较小者放入输出，便能保持「已输出的是全体最小的一段」这一不变式。键相等时先取原序列中较靠前的左段记录，结合子问题本身的稳定性，就能由归纳得到整项算法稳定。标准数组合并常用与区间长度成比例的临时空间。</p>
+<p><strong>快速排序的代价</strong>　长度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 的区间若每次得到大小 0 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 的两侧，划分成本总和与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span> 同阶。随机选枢轴在独立的适当随机选择下改善期望代价，却保留极端划分的可能。常见交换式原地划分也可能逆转两个等键记录的先后，不过另行设计稳定划分会改变资源权衡。比较时应写清算法和实现两层前提。</p>
+</section><section class="topic" id="mechanism"><h2>归并的平局规则与分区的平衡性</h2><p>归并把索引区间切成数量相近的两半，两边排序后每输出一项都比较两个当前首项，单层最多线性工作。快排先围绕枢轴分区，低键与高键各自递归；若每次枢轴是最小元素，子问题规模变为 n−1，总分区工作为 (n−1)＋…＋1。随机化改变枢轴落在极端位置的概率，单次运行仍可能出现这种轨迹。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>相等键的稳定排序</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>订单 2甲、1乙、2丙、1丁 对半归并。按键值稳定排序，列出两半排序结果和归并后的完整记录顺序。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两半各排序为 [1乙,2甲]、[1丁,2丙]。合并时相等先取左，依次取乙、丁、甲、丙。两个金额组内部均保留输入次序。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 极端枢轴的递归代价</h2><section class="practice">
+<p>对 1,2,3,4 反复选首项且分区只扫描其余项，要比较几次？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>第一次 3 次留下 3 个较大项，再做 2 次和 1 次，共 6 次。一般为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 归并排序与快速排序的稳定性、额外空间和最坏时间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-4.html">1.4 递归树与主定理<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-1.html">2.1 数组与链表<span>数据结构与算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-3-3.html">《数据结构与算法》3.4 比较排序的决策树 (decision tree) 与最坏情形下界 (worst-case lower bound)</a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html">《数据结构与算法》6.3 区间处理 (interval processing) 与扫描线 (sweep line)</a></li><li><a href="../lessons/advanced-algorithms-6-2.html">《高级算法》6.2 外存算法 (external-memory algorithm) 与块传输 (block transfer)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何说“原地快排”还需交代递归栈？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>分区可以只用常数临时变量，但普通双递归在极端划分下栈深可达 n；先递归较小侧、迭代处理较大侧可控制栈深。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

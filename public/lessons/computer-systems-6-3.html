@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.1 事务与隔离级别 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 事务与隔离级别</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-2.html">3.1 线程、并发与共享状态<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-1.html">1.1 关系模型与结构化查询语言<span>数据库系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-10-5.html">《计算机基础与系统》4.5 综合项目 (capstone project) 与服务验收 (service acceptance)</a></li><li><a href="../lessons/database-serializability.html">《数据库系统》4.2 可串行化 (serializability)、冲突图 (conflict graph) 与隔离异常 (isolation anomaly)</a></li><li><a href="../lessons/computer-systems-6-4.html">《数据库系统》5.1 存储引擎 (storage engine) 与故障恢复 (crash recovery)</a></li><li><a href="../lessons/computer-systems-9-2.html">《分布式系统》2.1 消息传递 (message passing)、超时 (timeout) 与幂等性 (idempotency)</a></li><li><a href="../lessons/distributed-deduplication.html">《分布式系统》2.3 请求标识 (request identifier)、去重记录 (deduplication record) 与重试语义 (retry semantics)</a></li><li><a href="../lessons/distributed-atomic-commit.html">《分布式系统》5.2 原子提交 (atomic commit) 与两阶段提交 (two-phase commit, 2PC)</a></li><li><a href="../lessons/agent-systems-2-3.html">《智能体与安全》2.4 任务状态 (task state) 与持久化 (persistence)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
+      <details><summary>第 1 章 · 从业务记录到关系查询</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-1.html"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="../lessons/database-relational-algebra.html"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="../lessons/computer-systems-6-7.html"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="../lessons/database-pages.html"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="../lessons/database-buffer-pool.html"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details><summary>第 3 章 · 查询怎样执行并选计划</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="../lessons/database-operators.html"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details open><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="../lessons/database-serializability.html"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="../lessons/database-locking.html"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="../lessons/computer-systems-6-5.html"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-4.html"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="../lessons/database-write-ahead-logging.html"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="../lessons/database-capstone.html"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="../lessons/database-snapshot-isolation.html"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="../lessons/database-aries.html"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="../lessons/database-engine-evidence.html"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="../lessons/database-engine-evidence-mastery.html"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">事务与隔离级别</a></li><li><a href="#method">并发历史、提交边界与读视图</a></li><li><a href="#mechanism">语句快照与事务快照的版本选择</a></li><li><a href="#example">例题 · 同一事务的两次读取</a></li><li><a href="#exercise">练习 · 未提交版本的可见性</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.1</span> 事务与并发控制</p>
+        <h1>事务与隔离级别</h1>
+        <p class="translation" lang="en">(Transactions and Isolation Levels)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-3-2.html">《操作系统》3.1 线程 (thread)、并发 (concurrency) 与共享状态 (shared state)</a></li><li><a href="../lessons/computer-systems-6-1.html">《数据库系统》1.1 关系模型 (relational model) 与结构化查询语言 (Structured Query Language, SQL)</a></li></ul></section><p><strong>提交与观察</strong>　事务（transaction）把一组读写作为一个可提交或回滚的工作单位。原子性关心这组更新的命运是否一致，隔离性关心其他事务在同时执行时看见哪些版本。即使每次单独更新都能原子提交，同时作出的两个决定仍可能基于彼此未见的旧状态。</p>
+<section class="topic" id="concept"><h2>事务与隔离级别</h2><div class="formal definition">
+<h3>定义 4.1.1</h3>
+<p>事务将一组操作提交或回滚。隔离约束并发可观察历史；可串行化要求已提交效果和读结果可解释成某个串行顺序。不同系统对同名隔离级别的保证可能更强。<a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL 隔离语义</a></p>
+</div>
+<p>转账包括扣款和入账。事务可把它们作为一个提交单位，但其他事务在过程中能看见什么由隔离语义决定。</p>
+</section><section class="topic" id="method"><h2>并发历史、提交边界与读视图</h2><p>写出发生顺序，标出每次读所见版本以及每个提交点。判断脏读、不可重复读或谓词结果变化，再把历史与目标系统的实际保证比较。</p>
+<p>可将事务历史写成操作序列，保留「谁读了哪个版本」「谁写出哪个版本」「何时提交或回滚」。同样是价格从 10 变成 12，若第二次读取发生在写事务提交前，问题在于未提交值是否可见。若两次读取分别使用不同的已提交快照，则涉及同一事务能否重复得到第一次的值。单独一张最终价格表无法还原这两种历史。</p>
+<p>可重复看到同一个快照，仍不保证一批事务的所有结果等价于某种串行次序。两个事务可以读取彼此尚未更新的不同记录，并各自修改另一行。隔离要求越强，系统可能需要阻塞某些操作或使某一事务失败，调用方也须按契约重新读取并判定。具体隔离级别的行为应以目标系统说明为准。</p>
+</section><section class="topic" id="mechanism"><h2>语句快照与事务快照的版本选择</h2><p>T1 第一次读价 10，T2 写 12 尚未提交，T1 此刻若读到 12 就是脏读。若 T1 等 T2 已提交才再次读到 12，问题变成同一事务两次读值不同。两个现象即使产生同样的 10、12 输出，依据也不同；事务提交时刻与每次语句快照的建立点都是必要证据。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>同一事务的两次读取</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>T1 读价格为 10；T2 改为 12 并提交；T1 同一事务再次读取。在逐语句建立快照的读已提交与固定事务快照下，T1 分别可看到什么？属于哪种现象？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>使用每条语句新建快照的读已提交实现，第二次可读 12，属不可重复读。固定事务快照且 T1 自身未改价时通常仍读 10。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 未提交版本的可见性</h2><section class="practice">
+<p>若 T2 回滚而 T1 已读到 T2 的 12，这是什么现象？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>读到了未提交版本，为脏读，不能从 T2 最后有写操作就推定其曾提交。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 事务与隔离级别</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-2.html">3.1 线程、并发与共享状态<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-1.html">1.1 关系模型与结构化查询语言<span>数据库系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-10-5.html">《计算机基础与系统》4.5 综合项目 (capstone project) 与服务验收 (service acceptance)</a></li><li><a href="../lessons/database-serializability.html">《数据库系统》4.2 可串行化 (serializability)、冲突图 (conflict graph) 与隔离异常 (isolation anomaly)</a></li><li><a href="../lessons/computer-systems-6-4.html">《数据库系统》5.1 存储引擎 (storage engine) 与故障恢复 (crash recovery)</a></li><li><a href="../lessons/computer-systems-9-2.html">《分布式系统》2.1 消息传递 (message passing)、超时 (timeout) 与幂等性 (idempotency)</a></li><li><a href="../lessons/distributed-deduplication.html">《分布式系统》2.3 请求标识 (request identifier)、去重记录 (deduplication record) 与重试语义 (retry semantics)</a></li><li><a href="../lessons/distributed-atomic-commit.html">《分布式系统》5.2 原子提交 (atomic commit) 与两阶段提交 (two-phase commit, 2PC)</a></li><li><a href="../lessons/agent-systems-2-3.html">《智能体与安全》2.4 任务状态 (task state) 与持久化 (persistence)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>原子性为何不排除两笔转账合起来违反额度？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>原子性规定每笔操作全成或全撤。额度跨事务的并发读写还需适当隔离、约束或同步。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

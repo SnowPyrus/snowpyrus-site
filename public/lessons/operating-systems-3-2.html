@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 互斥锁、条件变量与信号量 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 互斥锁、条件变量与信号量</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-2.html">3.1 线程、并发与共享状态<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-3-3.html">《操作系统》3.3 死锁 (deadlock)、饥饿 (starvation) 与活性 (liveness)</a></li><li><a href="../lessons/computer-systems-3-6.html">《操作系统》3.4 内存模型 (memory model)、先行发生 (happens-before) 与原子操作 (atomic operation)</a></li><li><a href="../lessons/operating-systems-6-3.html">《操作系统》6.3 综合练习 (capstone exercise) 与系统观测 (system observation)</a></li><li><a href="../lessons/os-concurrency-invariants.html">《操作系统》7.1 临界区不变式 (critical-section invariant)、锁顺序 (lock ordering) 与内存可见性 (memory visibility)</a></li><li><a href="../lessons/database-locking.html">《数据库系统》4.3 两阶段加锁 (two-phase locking, 2PL) 与死锁 (deadlock)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/operating-systems.html">操作系统</a></h2>
+      <details><summary>第 1 章 · 程序如何向内核请求服务</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-1.html"><span class="lesson-number">1.1</span><span>进程、系统调用与运行环境</span></a></li><li><a href="../lessons/operating-systems-1-2.html"><span class="lesson-number">1.2</span><span>用户态、内核态与陷入</span></a></li><li><a href="../lessons/operating-systems-1-3.html"><span class="lesson-number">1.3</span><span>内核、保护边界与内核结构</span></a></li></ol></details><details><summary>第 2 章 · 进程、调度与实时性</summary><ol class="contents"><li><a href="../lessons/operating-systems-2-1.html"><span class="lesson-number">2.1</span><span>进程状态、创建与等待</span></a></li><li><a href="../lessons/computer-systems-3-5.html"><span class="lesson-number">2.2</span><span>调度、响应时间与资源限制</span></a></li><li><a href="../lessons/computer-systems-3-7.html"><span class="lesson-number">2.3</span><span>抢占、中断与实时调度</span></a></li></ol></details><details open><summary>第 3 章 · 线程与同步</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-2.html"><span class="lesson-number">3.1</span><span>线程、并发与共享状态</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>互斥锁、条件变量与信号量</span></a></li><li><a href="../lessons/operating-systems-3-3.html"><span class="lesson-number">3.3</span><span>死锁、饥饿与活性</span></a></li><li><a href="../lessons/computer-systems-3-6.html"><span class="lesson-number">3.4</span><span>内存模型、先行发生与原子操作</span></a></li></ol></details><details><summary>第 4 章 · 虚拟内存与地址空间</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-3.html"><span class="lesson-number">4.1</span><span>虚拟内存、地址空间与分页</span></a></li><li><a href="../lessons/operating-systems-4-2.html"><span class="lesson-number">4.2</span><span>缺页、按需分配与页面置换</span></a></li><li><a href="../lessons/operating-systems-4-3.html"><span class="lesson-number">4.3</span><span>写时复制、内存映射与共享页</span></a></li></ol></details><details><summary>第 5 章 · 输入输出、文件与持久化</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-4.html"><span class="lesson-number">5.1</span><span>文件系统、文件描述符与持久化</span></a></li><li><a href="../lessons/operating-systems-5-2.html"><span class="lesson-number">5.2</span><span>阻塞、缓冲与设备完成</span></a></li><li><a href="../lessons/operating-systems-5-3.html"><span class="lesson-number">5.3</span><span>磁盘布局、页缓存与读写策略</span></a></li><li><a href="../lessons/operating-systems-5-4.html"><span class="lesson-number">5.4</span><span>日志、持久性与崩溃恢复</span></a></li></ol></details><details><summary>第 6 章 · 权限、隔离与虚拟化</summary><ol class="contents"><li><a href="../lessons/operating-systems-6-1.html"><span class="lesson-number">6.1</span><span>用户身份、访问权限与进程隔离</span></a></li><li><a href="../lessons/operating-systems-6-2.html"><span class="lesson-number">6.2</span><span>虚拟机、容器与资源配额</span></a></li><li><a href="../lessons/operating-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合练习与系统观测</span></a></li></ol></details><details><summary>第 7 章 · 内核机制的测量和验证</summary><ol class="contents"><li><a href="../lessons/os-concurrency-invariants.html"><span class="lesson-number">7.1</span><span>临界区不变式、锁顺序与内存可见性</span></a></li><li><a href="../lessons/os-scheduler-accounting.html"><span class="lesson-number">7.2</span><span>调度延迟、响应时间与公平性</span></a></li><li><a href="../lessons/os-memory-faults.html"><span class="lesson-number">7.3</span><span>转换后备缓冲区、缺页开销与工作集</span></a></li><li><a href="../lessons/os-crash-consistency.html"><span class="lesson-number">7.4</span><span>崩溃一致性、持久化顺序与日志回放</span></a></li><li><a href="../lessons/os-kernel-lab-report.html"><span class="lesson-number">7.5</span><span>内核机制实验与事件归因</span></a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html"><span class="lesson-number">7.6</span><span>持久化顺序与可重复恢复</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">互斥锁、条件变量与信号量</a></li><li><a href="#method">谓词、互斥与原子等待</a></li><li><a href="#mechanism">通知、重新竞争与谓词复核</a></li><li><a href="#example">例题 · 单项资源的竞争与唤醒</a></li><li><a href="#exercise">练习 · 多个资源许可的释放</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.2</span> 线程与同步</p>
+        <h1>互斥锁、条件变量与信号量</h1>
+        <p class="translation" lang="en">(Mutexes Conditions and Semaphores)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-3-2.html">《操作系统》3.1 线程 (thread)、并发 (concurrency) 与共享状态 (shared state)</a></li></ul></section><p><strong>同步原语</strong>　互斥锁（mutex）串行化对共同状态的临界区访问。条件变量（condition variable）允许线程在某个谓词未满足时释放锁并等待变化。计数信号量（semaphore）维护可获取的许可数，释放许可可以先于后续获取发生。三种抽象保存的状态不同，不能只因都支持等待就互换。</p>
+<section class="topic" id="concept"><h2>互斥锁、条件变量与信号量</h2><div class="formal definition">
+<h3>定义 3.2.1</h3>
+<p>互斥锁规定临界区的排他进入。条件变量允许在锁保护的谓词尚不成立时等待，等待会原子释放锁并在返回前重新获得锁。信号量用计数记录可取资源数。</p>
+</div>
+<p>队列为空时消费者应休眠；仅用一把锁反复检查队列会浪费 CPU。</p>
+</section><section class="topic" id="method"><h2>谓词、互斥与原子等待</h2><p>消费者持锁循环检查“非空”，条件不满足就等待；生产者在同锁下更新队列后发通知。通知后须重新检查，因为可能虚假唤醒，或另一消费者先取走了元素。</p>
+<p>设消费者只有在队列非空时才能取项。若先独立检查队列为空、释放锁、随后才进入等待，生产者可能恰在两者之间入队并发出通知。消费者之后睡眠，队列明明有项却再无通知。条件变量的等待操作将释放互斥锁与加入等待协议联系起来，返回时重新取得锁。正确使用还需让生产者和消费者通过同一把锁协调共享谓词。</p>
+<p>被唤醒表示可以重新检查条件。若两个消费者同时被唤醒，第一个可能先拿走唯一项目，第二个取得锁时条件又为假。即使只有一个消费者，也要遵循接口允许的虚假唤醒语义。因此在锁内以循环检查谓词，成功时才修改状态。需要保存尚未被消耗的多个许可时，要显式计数或采用计数信号量。</p>
+</section><section class="topic" id="mechanism"><h2>通知、重新竞争与谓词复核</h2><p>消费者若先独立检查空、放锁，再单独开始睡眠，生产者可能恰在两步之间入队并通知，此时无人等待，消费者随后反倒睡过已有数据。条件变量的 wait 在相应协议中把释放锁与进入等待配合起来，恢复时重新持锁。信号量则维护许可数，先发生的一次有效释放可以留给随后获取者；把单纯通知理解成持久许可会推错执行轨迹。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>单项资源的竞争与唤醒</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>C1、C2 均等待，生产者放入一项并广播。会有几次成功取出？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两者依次重新取得锁。先到者见非空取走该项；后到者见空再次等待。谓词循环保证一次入队只支持一次有效出队。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 多个资源许可的释放</h2><section class="practice">
+<p>用一个初值为 2 的计数信号量管理两个车位，每辆车必须先取得一个许可才能进入。三辆车依次到达，期间无人离场。哪辆车要等待？之后离开一辆时，等待者何时能进入？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>前两次获取把计数降至 0，第三辆等待。已占用者释放一个许可后可让一辆继续；应确保每次成功获取对应一次释放。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 互斥锁、条件变量与信号量</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-2.html">3.1 线程、并发与共享状态<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-3-3.html">《操作系统》3.3 死锁 (deadlock)、饥饿 (starvation) 与活性 (liveness)</a></li><li><a href="../lessons/computer-systems-3-6.html">《操作系统》3.4 内存模型 (memory model)、先行发生 (happens-before) 与原子操作 (atomic operation)</a></li><li><a href="../lessons/operating-systems-6-3.html">《操作系统》6.3 综合练习 (capstone exercise) 与系统观测 (system observation)</a></li><li><a href="../lessons/os-concurrency-invariants.html">《操作系统》7.1 临界区不变式 (critical-section invariant)、锁顺序 (lock ordering) 与内存可见性 (memory visibility)</a></li><li><a href="../lessons/database-locking.html">《数据库系统》4.3 两阶段加锁 (two-phase locking, 2PL) 与死锁 (deadlock)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>条件变量为什么不能替代保存业务状态的队列？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>通知只提示可能发生变化，许多接口不为未来等待者保存历史通知。是否有工作要从受保护的实际状态判断。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

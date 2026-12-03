@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1 约束满足问题 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 约束满足问题</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/artificial-intelligence-1-2.html">1.2 状态空间、动作与代价<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-4-3.html">4.3 回溯与剪枝<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-1.html">1.1 离散优化与整数规划<span>离散与优化建模 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/artificial-intelligence-3-2.html">《人工智能基础》3.2 命题逻辑 (propositional logic)、可满足性 (satisfiability) 与推理 (inference)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/artificial-intelligence.html">人工智能基础</a></h2>
+      <details><summary>第 1 章 · 怎样把问题写成 AI 任务</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-1-1.html"><span class="lesson-number">1.1</span><span>智能体、环境与任务目标</span></a></li><li><a href="../lessons/artificial-intelligence-1-2.html"><span class="lesson-number">1.2</span><span>状态空间、动作与代价</span></a></li><li><a href="../lessons/artificial-intelligence-1-3.html"><span class="lesson-number">1.3</span><span>基线与评估协议</span></a></li><li><a href="../lessons/artificial-intelligence-1-4.html"><span class="lesson-number">1.4</span><span>任务环境、表现指标与理性行动</span></a></li></ol></details><details><summary>第 2 章 · 搜索与对抗决策</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-2-1.html"><span class="lesson-number">2.1</span><span>无信息搜索与一致代价搜索</span></a></li><li><a href="../lessons/artificial-intelligence-2-2.html"><span class="lesson-number">2.2</span><span>启发式搜索与 A* 算法</span></a></li><li><a href="../lessons/artificial-intelligence-2-3.html"><span class="lesson-number">2.3</span><span>对抗搜索、极小极大与 α–β 剪枝</span></a></li><li><a href="../lessons/artificial-intelligence-2-4.html"><span class="lesson-number">2.4</span><span>局部搜索、爬山法与随机重启</span></a></li></ol></details><details open><summary>第 3 章 · 约束、逻辑与知识表示</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">3.1</span><span>约束满足问题</span></a></li><li><a href="../lessons/artificial-intelligence-3-2.html"><span class="lesson-number">3.2</span><span>命题逻辑、可满足性与推理</span></a></li><li><a href="../lessons/artificial-intelligence-3-3.html"><span class="lesson-number">3.3</span><span>一阶逻辑与知识表示</span></a></li><li><a href="../lessons/ai-rule-unification.html"><span class="lesson-number">3.4</span><span>一阶规则推理中的替换、合一与前向链推</span></a></li></ol></details><details><summary>第 4 章 · 在不确定性下推理</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-4-1.html"><span class="lesson-number">4.1</span><span>贝叶斯网络与条件独立</span></a></li><li><a href="../lessons/artificial-intelligence-4-2.html"><span class="lesson-number">4.2</span><span>变量消元与近似推断</span></a></li><li><a href="../lessons/artificial-intelligence-4-3.html"><span class="lesson-number">4.3</span><span>效用、决策网络与信息价值</span></a></li></ol></details><details><summary>第 5 章 · 规划与序贯决策</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-5-1.html"><span class="lesson-number">5.1</span><span>经典规划与前置条件</span></a></li><li><a href="../lessons/artificial-intelligence-5-2.html"><span class="lesson-number">5.2</span><span>马尔可夫决策过程与贝尔曼方程</span></a></li><li><a href="../lessons/artificial-intelligence-5-3.html"><span class="lesson-number">5.3</span><span>价值迭代与策略迭代</span></a></li><li><a href="../lessons/artificial-intelligence-5-4.html"><span class="lesson-number">5.4</span><span>部分可观测决策与信念状态</span></a></li></ol></details><details><summary>第 6 章 · 怎样从交互中学习</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-6-1.html"><span class="lesson-number">6.1</span><span>多臂老虎机与探索利用权衡</span></a></li><li><a href="../lessons/artificial-intelligence-6-2.html"><span class="lesson-number">6.2</span><span>强化学习、时序差分与 Q 学习</span></a></li><li><a href="../lessons/artificial-intelligence-6-3.html"><span class="lesson-number">6.3</span><span>策略梯度与训练评估</span></a></li><li><a href="../lessons/artificial-intelligence-6-4.html"><span class="lesson-number">6.4</span><span>奖励设计与规格错设</span></a></li><li><a href="../lessons/artificial-intelligence-6-5.html"><span class="lesson-number">6.5</span><span>异策略评估与重要性加权</span></a></li><li><a href="../lessons/artificial-intelligence-6-6.html"><span class="lesson-number">6.6</span><span>离线强化学习与分布约束</span></a></li><li><a href="../lessons/artificial-intelligence-6-7.html"><span class="lesson-number">6.7</span><span>综合项目与方法选择</span></a></li></ol></details><details><summary>第 7 章 · 搜索、决策与学习的理论保证</summary><ol class="contents"><li><a href="../lessons/ai-search-guarantees.html"><span class="lesson-number">7.1</span><span>可采纳启发式、一致性与 A* 最优性</span></a></li><li><a href="../lessons/ai-bellman-contraction.html"><span class="lesson-number">7.2</span><span>Bellman 算子、收缩映射与价值迭代误差</span></a></li><li><a href="../lessons/ai-policy-improvement.html"><span class="lesson-number">7.3</span><span>策略改进、策略迭代与模型误差</span></a></li><li><a href="../lessons/ai-off-policy-coverage.html"><span class="lesson-number">7.4</span><span>行为策略覆盖、重要性权重与双重稳健估计</span></a></li><li><a href="../lessons/ai-decision-study.html"><span class="lesson-number">7.5</span><span>决策研究与反事实对照</span></a></li><li><a href="../lessons/ai-decision-study-mastery.html"><span class="lesson-number">7.6</span><span>策略价值的可识别性与覆盖缺口</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">变量、取值域与可行赋值</a></li><li><a href="#understanding">弧一致性、约束传播与全局可行性</a></li><li><a href="#example">例题 · 三个互斥活动的两时段排程</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.1</span> 约束、逻辑与知识表示</p>
+        <h1>约束满足问题</h1>
+        <p class="translation" lang="en">(Constraint satisfaction problems)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/artificial-intelligence-1-2.html">《人工智能基础》1.2 状态空间 (state space)、动作 (action) 与代价 (cost)</a></li><li><a href="../lessons/data-structures-and-algorithms-4-3.html">《数据结构与算法》4.3 回溯 (backtracking) 与剪枝 (pruning)</a></li></ul></section><p><strong>约束满足</strong>　约束满足问题（constraint satisfaction problem，CSP）要求给一组变量各选一个取值，使指定的关系全部成立。给三场讲座安排时段时，变量可以是三场讲座的开始时间，共用讲者的两场必须错开。这样写的好处是，一次局部冲突可以排除许多完整排表，无需逐一生成后才打分。</p>
+<section class="topic" id="method"><h2>变量、取值域与可行赋值</h2><p>记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>X</mi><mi>n</mi></msub></mrow></math></span> 为变量，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub></mrow></math></span> 为变量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>i</mi></msub></mrow></math></span> 的域（domain）。一条约束有作用域，即它涉及哪些变量，还有一个关系 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span>，即允许这些变量共同取哪些值。例如，两场课不能同时开始可写为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mi>&#x027FA;</mi><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02260;</mo><msub><mi>x</mi><mi>j</mi></msub></mrow></math></span>。一个完整赋值是元组 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x02208;</mo><msub><mi>D</mi><mn>1</mn></msub><mo>&#x000D7;</mo><mo>&#x022EF;</mo><mo>&#x000D7;</mo><msub><mi>D</mi><mi>n</mi></msub></mrow></math></span>。对每条约束，把元组限制到该约束的作用域，所得组合都属于允许关系时，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 才是解。若还希望在可行排表中选空档最少的一份，可以另外定义目标函数。<a href="mathematical-modeling-3-1.html">离散建模中的决策变量与可行域</a></p>
+<p><strong>部分赋值</strong>　回溯搜索（backtracking search）先为一个变量试选值，检查已能判断的约束，再继续给下一个变量赋值。一旦某变量的域变空，这个分支已经无法完成。选择剩余值最少的变量，有助于较早发现冲突，但搜索结果的完备性依赖于是否最终检查了每个未被可靠排除的分支。回溯时要撤回暂定值及其引起的全部删值。</p>
+</section><section class="topic" id="understanding"><h2>弧一致性、约束传播与全局可行性</h2><p>对二元约束 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math></span>，若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub></mrow></math></span> 中每个值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 都能在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>j</mi></msub></mrow></math></span> 找到至少一个值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span>，使得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 成立，就称有向弧 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 满足弧一致性（arc consistency）。把这个条件写出来，可以看清删值的依据：</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>a</mi><mo>&#x02208;</mo><msub><mi>D</mi><mi>i</mi></msub><mtext>&#x000A0;</mtext><mtext>可保留在该弧上</mtext><mspace width="1em" /><mi>&#x027FA;</mi><mspace width="1em" /><mo>&#x02203;</mo><mi>b</mi><mo>&#x02208;</mo><msub><mi>D</mi><mi>j</mi></msub><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mi>R</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>在当前分支，缺乏任何支持的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 不可能出现在完整解里。删除 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 后，原先由它支持的其他值又可能失去支持，因此需要重新检查受影响的弧。有限域中每次实际删值都会使剩余候选总数下降，传播最终会停止。</p>
+<p>若只有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x02260;</mo><mi>B</mi></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x02260;</mo><mi>C</mi></mrow></math></span> 两条约束，每个域均为上午和下午，暂定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span> 为上午就能依次推出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span> 下午、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> 上午。再加上 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x02260;</mo><mi>C</mi></mrow></math></span> 后，初始的每条弧仍有支持，但暂定任一 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span> 都会导致冲突。这个三角形揭示了量词的差别：每条弧可以<strong>各选一个</strong>支持，完整解却要求<strong>同一组赋值</strong>同时支持全部约束。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>三个互斥活动的两时段排程</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>A、B、C 的域均为上午和下午，三对讲座都不能同一时段。初始时逐对检查能发现矛盾吗？试着给 A 赋值。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>对任一讲座的上午值，另一讲座总有下午提供支持，反之亦然，所以逐对检查不删值。令 A 上午，则 B、C 都被迫下午，违反 B 与 C 的约束。改令 A 下午，矛盾对称地重现。两项选择已穷尽，因此无解。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若删去 B 与 C 互斥这一条约束，有多少解？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>给 A 选定时段后，B、C 均被迫选另一个时段，且现在它们可以同时举行。A 有两种选法，共两解。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 约束满足问题</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/artificial-intelligence-1-2.html">1.2 状态空间、动作与代价<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-4-3.html">4.3 回溯与剪枝<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-1.html">1.1 离散优化与整数规划<span>离散与优化建模 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/artificial-intelligence-3-2.html">《人工智能基础》3.2 命题逻辑 (propositional logic)、可满足性 (satisfiability) 与推理 (inference)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么回溯时要恢复因为 A＝上午而从 B 的域中删去的值？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>删减依据是当前暂定的 A 值。换成 A＝下午后，B＝上午恰好可能成为唯一可行值。若把暂时结论留在新分支中，算法会漏解。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

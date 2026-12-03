@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.2 Fama–MacBeth 两步回归与风险价格 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 Fama–MacBeth 两步回归与风险价格</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-factor-regression.html">5.1 时间序列回归、因子暴露与定价误差<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-5.html">3.5 区块自助法与依赖样本<span>统计学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/investments-empirical-study-mastery.html">5.5 风险价格的横截面识别<span>投资学与资产定价 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/investments-model-diagnosis.html">《投资学与资产定价》5.3 特征与风险暴露 (characteristics and risk exposures)、联合检验 (joint test) 与模型比较 (model comparison)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/investments-and-asset-pricing.html">投资学与资产定价</a></h2>
+      <details><summary>第 1 章 · 收益、风险与基准</summary><ol class="contents"><li><a href="../lessons/investments-returns.html"><span class="lesson-number">1.1</span><span>持有期收益、复合收益与基准</span></a></li><li><a href="../lessons/investments-portfolio-variance.html"><span class="lesson-number">1.2</span><span>投资组合、协方差与分散化</span></a></li></ol></details><details><summary>第 2 章 · 有效前沿与市场风险</summary><ol class="contents"><li><a href="../lessons/investments-efficient-frontier.html"><span class="lesson-number">2.1</span><span>两项风险资产的均值–方差优化与有效前沿</span></a></li><li><a href="../lessons/investments-equilibrium.html"><span class="lesson-number">2.2</span><span>无风险资产、资本配置线与切点组合</span></a></li><li><a href="../lessons/investments-capm.html"><span class="lesson-number">2.3</span><span>市场出清、市场组合与资本资产定价模型中的贝塔和系统性风险</span></a></li></ol></details><details><summary>第 3 章 · 多因子与市场证据</summary><ol class="contents"><li><a href="../lessons/investments-factors.html"><span class="lesson-number">3.1</span><span>套利定价理论、多因子模型与因子暴露</span></a></li><li><a href="../lessons/investments-efficiency.html"><span class="lesson-number">3.2</span><span>有效市场假说与行为金融</span></a></li></ol></details><details><summary>第 4 章 · 组合管理与绩效</summary><ol class="contents"><li><a href="../lessons/investments-active-passive.html"><span class="lesson-number">4.1</span><span>指数跟踪、主动权重与再平衡</span></a></li><li><a href="../lessons/investments-performance.html"><span class="lesson-number">4.2</span><span>风险调整绩效、跟踪误差与归因</span></a></li></ol></details><details open><summary>第 5 章 · 实证资产定价的模型与检验</summary><ol class="contents"><li><a href="../lessons/investments-factor-regression.html"><span class="lesson-number">5.1</span><span>时间序列回归、因子暴露与定价误差</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.2</span><span>Fama–MacBeth 两步回归与风险价格</span></a></li><li><a href="../lessons/investments-model-diagnosis.html"><span class="lesson-number">5.3</span><span>特征与风险暴露、联合检验与模型比较</span></a></li><li><a href="../lessons/investments-empirical-study.html"><span class="lesson-number">5.4</span><span>资产定价报告、误差归因与样本外复核</span></a></li><li><a href="../lessons/investments-empirical-study-mastery.html"><span class="lesson-number">5.5</span><span>风险价格的横截面识别</span></a></li><li><a href="../lessons/investments-sdf-moments.html"><span class="lesson-number">5.6</span><span>选读 · 定价矩条件与广义矩估计</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">两步回归与横截面风险价格</a></li><li><a href="#derivation">估计暴露与第二步解释变量</a></li><li><a href="#example">逐期风险价格的时间平均</a></li><li><a href="#exercise">暴露间距与单位溢价</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.2</span> 实证资产定价的模型与检验</p>
+        <h1>Fama–MacBeth 两步回归与风险价格</h1>
+        <p class="translation" lang="en">(Fama–MacBeth Risk Prices)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/investments-factor-regression.html">《投资学与资产定价》5.1 时间序列回归 (time-series regression)、因子暴露 (factor exposure) 与定价误差 (pricing error)</a></li><li><a href="../lessons/statistical-learning-3-5.html">《统计学习》3.5 区块自助法 (block bootstrap) 与依赖样本 (dependent observations)</a></li></ul></section><p><strong>两步回归</strong>　以横截面估计风险价格时，第一步用每项资产跨期的收益估计暴露，第二步用同一日期不同资产的收益差异估计每单位暴露的补偿。第一步的观察单位是日期，第二步的观察单位是资产，两种样本数量不能互换。</p>
+<section class="topic" id="method"><h2>两步回归与横截面风险价格</h2><p>记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow></math></span> 为资产 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 在月份 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 超过无风险利率的收益，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>t</mi></msub></mrow></math></span> 为当月的因子收益。先在训练窗内对每只资产分别拟合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x003B1;</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>&#x003B2;</mi><mi>i</mi></msub><msub><mi>f</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>&#x003B5;</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow></math></span>。斜率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B2;</mi><mi>i</mi></msub></mrow></math></span> 称为因子暴露（factor loading），表示因子收益每增加一个百分点，拟合的资产收益改变多少个百分点。再固定测试月份，把各只资产的估计暴露当作解释变量，在资产间拟合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>a</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mover accent="true"><mi>&#x003B2;</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msub><mi>&#x003BB;</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>u</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow></math></span>，再汇总 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>&#x003BB;</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span>。独立同分布月份的标准误为月度斜率样本标准差除以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mi>T</mi></msqrt></mrow></math></span>；存在序列相关时应改用长期方差。估计贝塔有测量误差，也须检查窗口、弱暴露和相应推断修正。</p>
+<p><strong>两个资产的斜率</strong>　同一期只有两项资产且允许截距时，斜率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mrow><mn>2</mn><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>R</mi><mrow><mn>1</mn><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msub><mover><mi>&#x003B2;</mi><mo>&#x0005E;</mo></mover><mn>2</mn></msub><mo>&#x02212;</mo><msub><mover><mi>&#x003B2;</mi><mo>&#x0005E;</mo></mover><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若暴露几乎相同，一个很小的收益测量误差就会造成很大的斜率变化。逐期估出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>&#x003BB;</mi><mo>&#x0005E;</mo></mover><mi>t</mi></msub></mrow></math></span> 后可以报告时间平均，却还要处理各期价格的时间依赖及暴露本身的估计误差。用未来时期的收益估计暴露再声称当期可做预测，还会引入不属于当时信息集的资料。<a href="investments-empirical-study-mastery.html">暴露分散度与弱识别</a></p>
+</section><section class="topic" id="derivation"><h2>估计暴露与第二步解释变量</h2><p>对每个测试月 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span>，可用此前 36 个月的资产与因子超额收益回归得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mi>&#x003B2;</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></span>。将这些事前估得的暴露与各资产当月的实现超额收益配对，才形成第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 次横截面回归。若不同资产的估计暴露都很接近，但每个估计自身的误差很大，第二步斜率会对它们的次序很敏感。保存每月窗口与暴露原值就能区分这种变化和真正的风险补偿变动。</p>
+</section><section class="topic" id="example"><h2>逐期风险价格的时间平均</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>两资产贝塔 0、1，两个月的超额收益分别为 (1%,3%) 与 (0%,4%)。各月斜率和平均风险价格多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>第一个月，两只资产的拟合方程是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mi>&#x00025;</mi><mo>&#x0003D;</mo><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>0</mn><msub><mi>&#x003BB;</mi><mn>1</mn></msub></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mi>&#x00025;</mi><mo>&#x0003D;</mo><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>1</mn><msub><mi>&#x003BB;</mi><mn>1</mn></msub></mrow></math></span>。相减消去截距，得到每单位暴露的月度补偿 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>2</mn><mi>&#x00025;</mi></mrow></math></span>。第二个月同理得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>4</mn><mi>&#x00025;</mi><mo>&#x02212;</mo><mn>0</mn><mi>&#x00025;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>4</mn><mi>&#x00025;</mi></mrow></math></span>。两月平均为 3%。贝塔为零的资产直接给出各月截距，分别为 1% 和 0%。两个点可以精确画线，两个测试月却不足以做可靠推断。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>暴露间距与单位溢价</h2><section class="practice">
+<h3>练习</h3>
+<p>若第二只资产的贝塔从 1 变为 2，两只资产的月收益保持不变，每个月估出的斜率和两个月的平均斜率是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>斜率分别为 1%、2%，平均 1.5%。两只资产的收益差保持原值，暴露差扩大了一倍，所以每单位暴露对应的收益差减半。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 Fama–MacBeth 两步回归与风险价格</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-factor-regression.html">5.1 时间序列回归、因子暴露与定价误差<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-5.html">3.5 区块自助法与依赖样本<span>统计学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/investments-empirical-study-mastery.html">5.5 风险价格的横截面识别<span>投资学与资产定价 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/investments-model-diagnosis.html">《投资学与资产定价》5.3 特征与风险暴露 (characteristics and risk exposures)、联合检验 (joint test) 与模型比较 (model comparison)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么有许多资产仍可能估不出当月的风险价格？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>每月横截面用资产之间的收益差与暴露差来估计同一条回归线的斜率。如果所有暴露相同，斜率与截距无法分开。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

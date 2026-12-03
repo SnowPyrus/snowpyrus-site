@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 风险限额、风险偏好与风险预算 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 风险限额、风险偏好与风险预算</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/financial-risk-exposure.html">1.1 风险敞口、风险因子与损失分布<span>金融风险管理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/financial-risk-report.html">《金融风险管理》4.3 风险归因 (risk attribution)、事件记录 (incident logging) 与风险报告 (risk reporting)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/financial-risk-management.html">金融风险管理</a></h2>
+      <details open><summary>第 1 章 · 识别风险敞口</summary><ol class="contents"><li><a href="../lessons/financial-risk-exposure.html"><span class="lesson-number">1.1</span><span>风险敞口、风险因子与损失分布</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>风险限额、风险偏好与风险预算</span></a></li></ol></details><details><summary>第 2 章 · 市场风险与尾部</summary><ol class="contents"><li><a href="../lessons/financial-risk-market-measures.html"><span class="lesson-number">2.1</span><span>在险价值与预期尾部损失</span></a></li><li><a href="../lessons/financial-risk-valuation.html"><span class="lesson-number">2.2</span><span>全量重估、敏感度近似与历史模拟</span></a></li></ol></details><details><summary>第 3 章 · 信用与流动性</summary><ol class="contents"><li><a href="../lessons/financial-risk-credit.html"><span class="lesson-number">3.1</span><span>违约概率、违约损失率与违约风险敞口</span></a></li><li><a href="../lessons/financial-risk-credit-portfolio.html"><span class="lesson-number">3.2</span><span>信用组合损失与共同因子：比较相同边际违约概率下两笔贷款的独立违约与相关违约</span></a></li><li><a href="../lessons/financial-risk-liquidity.html"><span class="lesson-number">3.3</span><span>融资流动性、市场流动性与流动性缺口</span></a></li></ol></details><details><summary>第 4 章 · 压力测试、模型风险与治理</summary><ol class="contents"><li><a href="../lessons/financial-risk-stress.html"><span class="lesson-number">4.1</span><span>压力测试与联合情景</span></a></li><li><a href="../lessons/financial-risk-model.html"><span class="lesson-number">4.2</span><span>模型风险、风险回测与操作风险</span></a></li><li><a href="../lessons/financial-risk-report.html"><span class="lesson-number">4.3</span><span>风险归因、事件记录与风险报告</span></a></li></ol></details><details><summary>第 5 章 · 风险模型的样本外验证</summary><ol class="contents"><li><a href="../lessons/financial-risk-extreme-value.html"><span class="lesson-number">5.1</span><span>超阈值法、广义 Pareto 分布与外推误差</span></a></li><li><a href="../lessons/financial-risk-joint-backtesting.html"><span class="lesson-number">5.2</span><span>覆盖率检验、穿越聚集与联合评分</span></a></li><li><a href="../lessons/financial-risk-dependence-stress.html"><span class="lesson-number">5.3</span><span>尾部依赖、组合集中度与流动性反馈</span></a></li><li><a href="../lessons/financial-risk-model-review.html"><span class="lesson-number">5.4</span><span>独立模型验证、模型限制与压力复核</span></a></li><li><a href="../lessons/financial-risk-model-review-mastery.html"><span class="lesson-number">5.5</span><span>概率质量点与共同极端损失</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">风险偏好、预算与可执行限额</a></li><li><a href="#derivation">总体约束的业务分配</a></li><li><a href="#example">跨业务共同压力损失</a></li><li><a href="#exercise">抵消收益的可实现性</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 识别风险敞口</p>
+        <h1>风险限额、风险偏好与风险预算</h1>
+        <p class="translation" lang="en">(Risk Appetite, Limits and Budgets)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/financial-risk-exposure.html">《金融风险管理》1.1 风险敞口 (risk exposure)、风险因子 (risk factor) 与损失分布 (loss distribution)</a></li></ul></section><p><strong>风险限额</strong>　风险偏好（risk appetite）描述机构愿意承担何种风险。限额将这种选择表达为能计算、能核对、超出后有明确处置权限的约束。若各业务使用不同持有期或不同压力情景，直接比较它们的限额利用率没有明确经济含义。</p>
+<section class="topic" id="method"><h2>风险偏好、预算与可执行限额</h2><p>风险偏好说明整体可接受的损失或破坏程度；预算将组合风险分配给业务；限额给出具体指标、期限、阈值和责任人。风险未必可简单相加，局部限额合规仍要检验全组合的同一压力或风险度量。区分预警、硬限与临时豁免，并记录审批与截止时间。</p>
+<p><strong>合计条件</strong>　在同一冻结时刻、同一压力情景和相同计价货币下，若业务损失分别为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mi>A</mi></msub><mo>&#x0002C;</mo><msub><mi>L</mi><mi>B</mi></msub></mrow></math></span>，且已消除内部重复交易，合计损失可按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mi>A</mi></msub><mo>&#x0002B;</mo><msub><mi>L</mi><mi>B</mi></msub></mrow></math></span> 汇总。但两个业务各自的最坏情景未必同日发生，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>max</mo><mi>s</mi></msub><mo stretchy="false">[</mo><msub><mi>L</mi><mi>A</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>L</mi><mi>B</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span> 一般不等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>max</mo><mi>s</mi></msub><msub><mi>L</mi><mi>A</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mo>max</mo><mi>s</mi></msub><msub><mi>L</mi><mi>B</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。前者保留同一情景中的抵消，后者是保守上界。若盈利业务的现金不能跨法人及时动用，则它能改善合并市值，却未必能解另一业务当天的流动性缺口。</p>
+</section><section class="topic" id="derivation"><h2>总体约束的业务分配</h2><p>若机构的同一压力情景只容许损失 10 百万，可先把可用空间分配为 A 组 6、B 组 4。情景损益可以相加时，这个分配使两组同时恰好用满也等于总额。若两组各自报「最坏情景损失」，其中 A 的最坏来自利率上行、B 的最坏来自下行，则两数之和代表保守上界，不必等于任何单个共同情景实际可能出现的组合损失。风险预算、硬性单组限额与最终机构检验应明确用哪一个口径。</p>
+</section><section class="topic" id="example"><h2>跨业务共同压力损失</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>A、B 业务的压力损失限额各 7 百万，全机构在同一情景的损失上限为 10 百万。今日两组压力损失为 6、5 百万。检查两组及全机构是否超限，并指出应记录哪一项差额。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>局部均低于 7；同一情景下合计 11，超机构限额 1。记录超限量、原因、处理时限和有权放行者，并重估减仓后组合。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>抵消收益的可实现性</h2><section class="practice">
+<h3>练习</h3>
+<p>若 B 在相同压力情景中盈利 2 百万，机构的净压力损失是多少？是否触及 10 百万的整体限额？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>同一情景净损失为 4，无该项整体超限，但仍需检查 B 在其他压力情景及其独立限额。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 风险限额、风险偏好与风险预算</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/financial-risk-exposure.html">1.1 风险敞口、风险因子与损失分布<span>金融风险管理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/financial-risk-report.html">《金融风险管理》4.3 风险归因 (risk attribution)、事件记录 (incident logging) 与风险报告 (risk reporting)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能分别取每组最坏损失再称为某个共同情景？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>各自最坏状态可能不在同一天发生。相加可作保守界，不能直接解释为同一联合情景的损失。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

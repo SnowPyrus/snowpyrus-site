@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.2 市场完备性、套利分离与价格区间 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 市场完备性、套利分离与价格区间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-state-prices.html">5.1 状态价格、支付矩阵与可复制支付<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-duality.html">3.3 拉格朗日对偶、强对偶、互补松弛与 KKT 条件<span>最优化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-pricing-case.html">《金融学基础》5.4 统一估值 (consistent valuation) 与假设比较 (assumption comparison)</a></li><li><a href="../lessons/finance-foundations-pricing-case-mastery.html">《金融学基础》5.5 三个状态中的无套利价格界 (no-arbitrage price bounds)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/finance-foundations.html">金融学基础</a></h2>
+      <details><summary>第 1 章 · 金融问题怎样描述</summary><ol class="contents"><li><a href="../lessons/finance-foundations-decisions.html"><span class="lesson-number">1.1</span><span>金融决策、机会成本与资金约束</span></a></li><li><a href="../lessons/finance-foundations-cash-flows.html"><span class="lesson-number">1.2</span><span>现金流与现金流时间线</span></a></li></ol></details><details><summary>第 2 章 · 复利、现值与购买力</summary><ol class="contents"><li><a href="../lessons/finance-foundations-interest.html"><span class="lesson-number">2.1</span><span>单利、复利与有效利率</span></a></li><li><a href="../lessons/finance-foundations-present-value.html"><span class="lesson-number">2.2</span><span>现值、折现因子与年金</span></a></li><li><a href="../lessons/finance-foundations-real-rate.html"><span class="lesson-number">2.3</span><span>名义利率、实际利率与通货膨胀</span></a></li></ol></details><details><summary>第 3 章 · 金融工具与机构</summary><ol class="contents"><li><a href="../lessons/finance-foundations-claims.html"><span class="lesson-number">3.1</span><span>债权与股权的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）</span></a></li><li><a href="../lessons/finance-foundations-markets.html"><span class="lesson-number">3.2</span><span>一级市场、二级市场与金融中介</span></a></li></ol></details><details><summary>第 4 章 · 风险、定价与合同选择</summary><ol class="contents"><li><a href="../lessons/finance-foundations-risk-premium.html"><span class="lesson-number">4.1</span><span>风险溢价与风险分担</span></a></li><li><a href="../lessons/finance-foundations-no-arbitrage.html"><span class="lesson-number">4.2</span><span>一价定律、套利与复制</span></a></li><li><a href="../lessons/finance-foundations-case.html"><span class="lesson-number">4.3</span><span>情景估值与敏感性分析</span></a></li></ol></details><details open><summary>第 5 章 · 从无套利推导一般定价关系</summary><ol class="contents"><li><a href="../lessons/finance-foundations-state-prices.html"><span class="lesson-number">5.1</span><span>状态价格、支付矩阵与可复制支付</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.2</span><span>市场完备性、套利分离与价格区间</span></a></li><li><a href="../lessons/finance-foundations-stochastic-discount.html"><span class="lesson-number">5.3</span><span>随机折现因子、Euler 方程与风险溢价</span></a></li><li><a href="../lessons/finance-foundations-pricing-case.html"><span class="lesson-number">5.4</span><span>统一估值与假设比较</span></a></li><li><a href="../lessons/finance-foundations-pricing-case-mastery.html"><span class="lesson-number">5.5</span><span>三个状态中的无套利价格界</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">支付空间的秩与市场完备性</a></li><li><a href="#derivation">可复制支付的价格唯一性</a></li><li><a href="#example">不完备市场的状态权利价格界</a></li><li><a href="#exercise">新增证券与完备化</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.2</span> 从无套利推导一般定价关系</p>
+        <h1>市场完备性、套利分离与价格区间</h1>
+        <p class="translation" lang="en">(Market completeness, separating prices, and arbitrage bounds)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/finance-foundations-state-prices.html">《金融学基础》5.1 状态价格 (state price)、支付矩阵 (payoff matrix) 与可复制支付 (replicable payoff)</a></li><li><a href="../lessons/optimization-duality.html">《最优化》3.3 拉格朗日对偶、强对偶、互补松弛与 KKT 条件 (Lagrange duality, strong duality, complementary slackness, and KKT conditions)</a></li></ul></section><p><strong>市场完备性</strong>　市场完备（market completeness）是指交易者能用已有证券的组合复制任意状态支付。应该考察的是独立支付的数目。两张证券即使名称不同，若一张在所有状态都恰为另一张的两倍，增加它并没有扩大可交易的支付空间。</p>
+<section class="topic" id="method"><h2>支付空间的秩与市场完备性</h2><p>有限状态、单期、可自由做多做空的市场中，支付矩阵的秩等于状态数时称市场完备。用每元状态支付的严格正价格同时解释现有证券报价，就能把可达交易的零成本支付与正收益套利分开。未被复制的权利可有多种无套利价格，需对全部相容的正状态价格求其估值集合。边界可否取到要另检严格正性。</p>
+<p><strong>缺少的定价方向</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>A</mi><mo>&#x022A4;</mo></msup><mi>q</mi><mo>&#x0003D;</mo><mi>p</mi></mrow></math></span> 有严格正解，另有非零向量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>A</mi><mo>&#x022A4;</mo></msup><mi>v</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，那么 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo>&#x0002B;</mo><mi>&#x003BB;</mi><mi>v</mi></mrow></math></span> 对所有足够小的正负 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 仍严格为正，也仍能解释已有报价。对新合同 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>，新旧两套估值的差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi><msup><mi>v</mi><mo>&#x022A4;</mo></msup><mi>x</mi></mrow></math></span>。若新合同可以复制，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mi>A</mi><mi>h</mi></mrow></math></span> 使该差额恒为零。若它在无法由已有证券覆盖的方向上有分量，某个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 就能改变其价格。因而严格正解的存在回答「有没有套利」，估值随 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 是否变化则回答「这份支付的价格是否由市场唯一决定」。<a href="finance-foundations-state-prices.html">支付矩阵与状态价格</a></p>
+</section><section class="topic" id="derivation"><h2>可复制支付的价格唯一性</h2><p>把已有证券的支付按列排成矩阵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span>，价格列为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>。若组合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 复制合同 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mi>A</mi><mi>h</mi></mrow></math></span>，任一满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>A</mi><mo>&#x022A4;</mo></msup><mi>q</mi><mo>&#x0003D;</mo><mi>p</mi></mrow></math></span> 的状态价格均给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>q</mi><mo>&#x022A4;</mo></msup><mi>x</mi><mo>&#x0003D;</mo><msup><mi>p</mi><mo>&#x022A4;</mo></msup><mi>h</mi></mrow></math></span>。反过来，有两组正价格 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo>&#x0002C;</mo><msup><mi>q</mi><mi>&#x02032;</mi></msup></mrow></math></span> 对同一合同给出不同金额，就能断定该合同不在列空间内。边界报价被排除，是因为存在可交易组合在每个状态支付非负，且在至少一个有正概率的状态有正支付，而组合定价没有要求任何正投入。</p>
+</section><section class="topic" id="example"><h2>不完备市场的状态权利价格界</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>晴雨两种状态都可能出现，市场只交易一年后确定付 1 元的债券，今天价格 0.96 元。拟新增一张仅晴天给 1 元的权利。哪些报价能与原市场共存？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>债券只有一个支付方向，无法复制只晴天给付。晴、雨的状态价格都须为正，且和为 0.96，因此新证券价格可取 0 与 0.96 之间的任意值。若卖 0 元，可免费买入只在晴天到账的给付；若为 0.96 元，买债券并卖该权利，初始不花钱、雨天可净得 1 元。两端均不能取。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>新增证券与完备化</h2><section class="practice">
+<h3>练习</h3>
+<p>若市场再交易一张仅雨天付 1 元、现价 0.40 元的权利，晴天权利还有多少种价格？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>债券减雨天权利恰好复制晴天权利，唯一价格是 0.96−0.40=0.56 元。新增的独立支付使二状态市场完备。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 市场完备性、套利分离与价格区间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-state-prices.html">5.1 状态价格、支付矩阵与可复制支付<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-duality.html">3.3 拉格朗日对偶、强对偶、互补松弛与 KKT 条件<span>最优化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-pricing-case.html">《金融学基础》5.4 统一估值 (consistent valuation) 与假设比较 (assumption comparison)</a></li><li><a href="../lessons/finance-foundations-pricing-case-mastery.html">《金融学基础》5.5 三个状态中的无套利价格界 (no-arbitrage price bounds)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>已经有 100 种证券，为什么仍然可能不能给新合同唯一报价？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>同样的支付可以重复发行，或每列都是少数几列的线性组合。应检查新支付是否在已有列空间内，以及相容的正定价向量对它是否给出同一价值。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

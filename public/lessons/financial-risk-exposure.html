@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 风险敞口、风险因子与损失分布 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 风险敞口、风险因子与损失分布</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-risk-premium.html">4.1 风险溢价与风险分担<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/money-banking-transformation.html">2.1 期限转换与流动性转换<span>货币银行学 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/financial-risk-limits.html">《金融风险管理》1.2 风险限额 (risk limit)、风险偏好 (risk appetite) 与风险预算 (risk budget)</a></li><li><a href="../lessons/financial-risk-market-measures.html">《金融风险管理》2.1 在险价值 (value at risk, VaR) 与预期尾部损失 (expected shortfall, ES)</a></li><li><a href="../lessons/financial-risk-credit.html">《金融风险管理》3.1 违约概率 (probability of default, PD)、违约损失率 (loss given default, LGD) 与违约风险敞口 (exposure at default, EAD)</a></li><li><a href="../lessons/financial-risk-liquidity.html">《金融风险管理》3.3 融资流动性 (funding liquidity)、市场流动性 (market liquidity) 与流动性缺口 (liquidity gap)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/financial-risk-management.html">金融风险管理</a></h2>
+      <details open><summary>第 1 章 · 识别风险敞口</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>风险敞口、风险因子与损失分布</span></a></li><li><a href="../lessons/financial-risk-limits.html"><span class="lesson-number">1.2</span><span>风险限额、风险偏好与风险预算</span></a></li></ol></details><details><summary>第 2 章 · 市场风险与尾部</summary><ol class="contents"><li><a href="../lessons/financial-risk-market-measures.html"><span class="lesson-number">2.1</span><span>在险价值与预期尾部损失</span></a></li><li><a href="../lessons/financial-risk-valuation.html"><span class="lesson-number">2.2</span><span>全量重估、敏感度近似与历史模拟</span></a></li></ol></details><details><summary>第 3 章 · 信用与流动性</summary><ol class="contents"><li><a href="../lessons/financial-risk-credit.html"><span class="lesson-number">3.1</span><span>违约概率、违约损失率与违约风险敞口</span></a></li><li><a href="../lessons/financial-risk-credit-portfolio.html"><span class="lesson-number">3.2</span><span>信用组合损失与共同因子：比较相同边际违约概率下两笔贷款的独立违约与相关违约</span></a></li><li><a href="../lessons/financial-risk-liquidity.html"><span class="lesson-number">3.3</span><span>融资流动性、市场流动性与流动性缺口</span></a></li></ol></details><details><summary>第 4 章 · 压力测试、模型风险与治理</summary><ol class="contents"><li><a href="../lessons/financial-risk-stress.html"><span class="lesson-number">4.1</span><span>压力测试与联合情景</span></a></li><li><a href="../lessons/financial-risk-model.html"><span class="lesson-number">4.2</span><span>模型风险、风险回测与操作风险</span></a></li><li><a href="../lessons/financial-risk-report.html"><span class="lesson-number">4.3</span><span>风险归因、事件记录与风险报告</span></a></li></ol></details><details><summary>第 5 章 · 风险模型的样本外验证</summary><ol class="contents"><li><a href="../lessons/financial-risk-extreme-value.html"><span class="lesson-number">5.1</span><span>超阈值法、广义 Pareto 分布与外推误差</span></a></li><li><a href="../lessons/financial-risk-joint-backtesting.html"><span class="lesson-number">5.2</span><span>覆盖率检验、穿越聚集与联合评分</span></a></li><li><a href="../lessons/financial-risk-dependence-stress.html"><span class="lesson-number">5.3</span><span>尾部依赖、组合集中度与流动性反馈</span></a></li><li><a href="../lessons/financial-risk-model-review.html"><span class="lesson-number">5.4</span><span>独立模型验证、模型限制与压力复核</span></a></li><li><a href="../lessons/financial-risk-model-review-mastery.html"><span class="lesson-number">5.5</span><span>概率质量点与共同极端损失</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">计价单位、损失变量与风险敞口</a></li><li><a href="#example">外币资产的本币损益</a></li><li><a href="#exercise">外币资产负债的净敞口</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 识别风险敞口</p>
+        <h1>风险敞口、风险因子与损失分布</h1>
+        <p class="translation" lang="en">(Exposures, Factors and Loss Distributions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/finance-foundations-risk-premium.html">《金融学基础》4.1 风险溢价 (risk premium) 与风险分担 (risk sharing)</a></li></ul></section><p><strong>风险敞口</strong>　风险敞口（risk exposure）描述某个价格、利率、信用事件或流动性条件变化时，持有者的经济价值或现金流会怎样变化。量化以前须说明持仓在哪一个时点冻结，结果用何种货币、何种期间以及损失为正还是收益为正来报告。</p>
+<section class="topic" id="method"><h2>计价单位、损失变量与风险敞口</h2><p>取损失 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0003D;</mo><msub><mi>V</mi><mn>0</mn></msub><mo>&#x02212;</mo><msub><mi>V</mi><mn>1</mn></msub></mrow></math></span>，为简明假定期内没有外部流入或分配。列持仓、风险因子和共同情景，把每个情景代入定价或敏感度近似，得到损失及其概率。对组合应在同一情景内先相加，保留因子间依赖。</p>
+<p><strong>外币资产的双重变化</strong>　持有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 单位外币资产，外币价为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math></span>，本币每单位外币汇率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span>，则本币价值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mi>P</mi><mi>S</mi></mrow></math></span>。外币资产收益为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>P</mi></msub></mrow></math></span>、汇率变化率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>S</mi></msub></mrow></math></span> 时，本币收益为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>r</mi><mi>P</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>r</mi><mi>S</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>。若还有同币种负债 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span>，汇率的净敏感度是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mi>P</mi><mo>&#x02212;</mo><mi>B</mi></mrow></math></span>。资产和负债在同一币种只是抵消的必要线索，是否真正覆盖还取决于金额、到期日和压力期间还款时点。</p>
+<p><strong>损失尾部与期望值</strong>　若十单位外币现金面对两种等可能汇率变化 −0.2 和 +0.3，本币损失分别为 +2 与 −3，期望损失为 −0.5。负的期望损失对应平均盈利，却仍有一半情景发生损失。若进而承诺「亏损不能超过 1 本币」，这份头寸违反承诺的概率为一半。将风险限额写成期望、超过门槛的概率或最坏情景，会对同一组头寸给出不同判断，报告应同时指出所采用的损失函数和概率基准。</p>
+</section><section class="topic" id="example"><h2>外币资产的本币损益</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>持 10 单位外币现金和 60 本币现金，汇率现为 7 本币/外币，明日等概率到 6.8 或 7.3，无利息。分别求当前财富、明日各情景损失及期望损失。用本币说明正负号的含义。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>今日价值 130。明日价值 128 或 133，对应损失 +2 或 −3，均值 −0.5。单位和方向表明本币升值时该持仓损失。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>外币资产负债的净敞口</h2><section class="practice">
+<h3>练习</h3>
+<p>若还欠 8 单位外币，债务在观察期内不变，净外币敞口是多少？按两种汇率分别计算新的本币损失。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>净外币敞口只剩 2，各情景损失变为 +0.4 或 −0.6。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 风险敞口、风险因子与损失分布</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-risk-premium.html">4.1 风险溢价与风险分担<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/money-banking-transformation.html">2.1 期限转换与流动性转换<span>货币银行学 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/financial-risk-limits.html">《金融风险管理》1.2 风险限额 (risk limit)、风险偏好 (risk appetite) 与风险预算 (risk budget)</a></li><li><a href="../lessons/financial-risk-market-measures.html">《金融风险管理》2.1 在险价值 (value at risk, VaR) 与预期尾部损失 (expected shortfall, ES)</a></li><li><a href="../lessons/financial-risk-credit.html">《金融风险管理》3.1 违约概率 (probability of default, PD)、违约损失率 (loss given default, LGD) 与违约风险敞口 (exposure at default, EAD)</a></li><li><a href="../lessons/financial-risk-liquidity.html">《金融风险管理》3.3 融资流动性 (funding liquidity)、市场流动性 (market liquidity) 与流动性缺口 (liquidity gap)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能把「汇率波动 3%」直接当成「组合损失 3%」？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>需知道资产与负债净敞口、报价方向和其他情景中的共同变化，才能把因子变化换成组合价值。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

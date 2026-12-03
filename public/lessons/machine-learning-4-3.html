@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.3 决策树、随机森林与提升 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 决策树、随机森林与提升</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/machine-learning-3-3.html">3.3 基线、评估指标与误差代价<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/machine-learning-3-4.html">3.4 过拟合、泛化与数据泄漏<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-4-1.html">4.1 决策树、节点分裂与剪枝<span>统计学习 · 延伸</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-4-2.html">4.2 装袋与随机森林<span>统计学习 · 延伸</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-4-3.html">4.3 提升方法与梯度提升<span>统计学习 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/machine-learning.html">机器学习</a></h2>
+      <details><summary>第 1 章 · 从数据到学习任务</summary><ol class="contents"><li><a href="../lessons/machine-learning-1-1.html"><span class="lesson-number">1.1</span><span>样本、特征与标签</span></a></li><li><a href="../lessons/machine-learning-1-2.html"><span class="lesson-number">1.2</span><span>分类、回归与任务定义</span></a></li><li><a href="../lessons/machine-learning-1-3.html"><span class="lesson-number">1.3</span><span>模型、参数与预测分数</span></a></li><li><a href="../lessons/machine-learning-1-4.html"><span class="lesson-number">1.4</span><span>监督学习、无监督学习与强化学习</span></a></li></ol></details><details><summary>第 2 章 · 模型怎样学习</summary><ol class="contents"><li><a href="../lessons/machine-learning-2-1.html"><span class="lesson-number">2.1</span><span>损失函数、训练目标与经验风险</span></a></li><li><a href="../lessons/machine-learning-2-2.html"><span class="lesson-number">2.2</span><span>参数更新、梯度下降与学习率</span></a></li><li><a href="../lessons/machine-learning-2-3.html"><span class="lesson-number">2.3</span><span>非线性、特征变换与表示能力</span></a></li><li><a href="../lessons/machine-learning-2-4.html"><span class="lesson-number">2.4</span><span>训练、推理与批量预测</span></a></li></ol></details><details><summary>第 3 章 · 从数据准备到独立评估</summary><ol class="contents"><li><a href="../lessons/machine-learning-3-1.html"><span class="lesson-number">3.1</span><span>训练集、验证集与测试集</span></a></li><li><a href="../lessons/machine-learning-3-2.html"><span class="lesson-number">3.2</span><span>特征预处理与流水线</span></a></li><li><a href="../lessons/machine-learning-3-3.html"><span class="lesson-number">3.3</span><span>基线、评估指标与误差代价</span></a></li><li><a href="../lessons/machine-learning-3-4.html"><span class="lesson-number">3.4</span><span>过拟合、泛化与数据泄漏</span></a></li></ol></details><details open><summary>第 4 章 · 常用监督模型怎样选</summary><ol class="contents"><li><a href="../lessons/machine-learning-4-1.html"><span class="lesson-number">4.1</span><span>线性回归与逻辑回归，及同一回归样本上的最小二乘、岭回归和 Lasso</span></a></li><li><a href="../lessons/machine-learning-4-2.html"><span class="lesson-number">4.2</span><span>近邻方法、距离与尺度</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>决策树、随机森林与提升</span></a></li><li><a href="../lessons/machine-learning-4-4.html"><span class="lesson-number">4.4</span><span>支持向量机、间隔与特征映射</span></a></li></ol></details><details><summary>第 5 章 · 从无标签和少标签数据学习</summary><ol class="contents"><li><a href="../lessons/machine-learning-5-1.html"><span class="lesson-number">5.1</span><span>聚类、距离度量与簇验证</span></a></li><li><a href="../lessons/machine-learning-5-2.html"><span class="lesson-number">5.2</span><span>降维与主成分分析</span></a></li><li><a href="../lessons/machine-learning-5-3.html"><span class="lesson-number">5.3</span><span>异常检测与异常分数</span></a></li><li><a href="../lessons/machine-learning-5-4.html"><span class="lesson-number">5.4</span><span>半监督学习与主动学习</span></a></li></ol></details><details><summary>第 6 章 · 选模型并完成一次可复现实验</summary><ol class="contents"><li><a href="../lessons/machine-learning-6-1.html"><span class="lesson-number">6.1</span><span>交叉验证与超参数选择，以正则化强度为例</span></a></li><li><a href="../lessons/machine-learning-6-2.html"><span class="lesson-number">6.2</span><span>误差分析与学习曲线</span></a></li><li><a href="../lessons/machine-learning-6-3.html"><span class="lesson-number">6.3</span><span>实验复现与对照试验</span></a></li><li><a href="../lessons/machine-learning-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与模型交付</span></a></li></ol></details><details><summary>第 7 章 · 从经验风险到泛化保证</summary><ol class="contents"><li><a href="../lessons/machine-learning-pac.html"><span class="lesson-number">7.1</span><span>概率近似正确学习与样本复杂度</span></a></li><li><a href="../lessons/machine-learning-uniform-convergence.html"><span class="lesson-number">7.2</span><span>一致收敛与超额风险</span></a></li><li><a href="../lessons/machine-learning-vc-dimension.html"><span class="lesson-number">7.3</span><span>打散、VC 维与增长函数</span></a></li><li><a href="../lessons/machine-learning-rademacher.html"><span class="lesson-number">7.4</span><span>Rademacher 复杂度与对称化</span></a></li><li><a href="../lessons/machine-learning-risk-evidence.html"><span class="lesson-number">7.5</span><span>泛化界检验与独立测试误差</span></a></li></ol></details><details><summary>第 8 章 · 复杂数据条件下的建模证据</summary><ol class="contents"><li><a href="../lessons/ml-grouped-temporal-validation.html"><span class="lesson-number">8.1</span><span>分组验证、时序验证与嵌套评估</span></a></li><li><a href="../lessons/ml-metric-selection.html"><span class="lesson-number">8.2</span><span>成本敏感学习、类别权重与阈值选择</span></a></li><li><a href="../lessons/ml-controlled-ablations.html"><span class="lesson-number">8.3</span><span>消融实验、交互效应与资源约束</span></a></li><li><a href="../lessons/ml-uncertain-comparison.html"><span class="lesson-number">8.4</span><span>配对误差、模型选择偏差与失败分析</span></a></li><li><a href="../lessons/ml-professional-handoff.html"><span class="lesson-number">8.5</span><span>模型交付、可复跑流水线与验收指标</span></a></li><li><a href="../lessons/ml-professional-handoff-mastery.html"><span class="lesson-number">8.6</span><span>独立抽样单位与部署风险</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">树分裂、随机森林与梯度提升</a></li><li><a href="#understanding">两种集成的误差机制</a></li><li><a href="#example">节点切分的损失下降</a></li><li><a href="#exercise">树深和最小叶样本数</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.3</span> 常用监督模型怎样选</p>
+        <h1>决策树、随机森林与提升</h1>
+        <p class="translation" lang="en">(Decision trees, random forests, and boosting)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/machine-learning-3-3.html">《机器学习》3.3 基线 (baseline)、评估指标 (evaluation metric) 与误差代价 (error cost)</a></li><li><a href="../lessons/machine-learning-3-4.html">《机器学习》3.4 过拟合 (overfitting)、泛化 (generalization) 与数据泄漏 (data leakage)</a></li></ul></section><p><strong>树与集成</strong>　决策树（decision tree）用一系列局部条件将输入分流到叶节点，以该叶的数据给出预测。随机森林通过并行训练并平均许多有差异的树来稳定预测。梯度提升则按顺序拟合当前模型尚未解释的方向。</p>
+<section class="topic" id="method"><h2>树分裂、随机森林与梯度提升</h2><p>分类树可用 Gini 不纯度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>k</mi></msub><msubsup><mi>p</mi><mi>k</mi><mn>2</mn></msubsup></mrow></math></span> 衡量结点标签的混杂。候选分裂的得分是父结点不纯度减子结点按样本数加权的不纯度。随机森林对重抽样数据建树并在分裂时随机挑选候选变量，聚合多棵不完全相关的树以减小波动。提升法顺序训练基学习器修正已有组合的误差，例如平方损失下拟合残差再乘学习率加入。</p>
+<p><strong>切分后的独立表现</strong>　若一片叶仅有一个训练点，预测它的标签就能使该点的训练损失为零，但对未来落入此叶的样本几乎没有估计精度。设置最小叶样本数能限制这种记忆，树深则限制连续作出多少层条件判断。随机森林中的单树仍可很深，独立于树数的超参数是每个节点可选特征数。提升树还要记录轮数与步长，比较两种集成时应同时核对验证误差、推理成本和训练预算。<a href="statistical-learning-4-2.html">树平均的误差分解</a></p>
+</section><section class="topic" id="understanding"><h2>两种集成的误差机制</h2><p>假设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 棵树的预测误差方差均为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span>，树之间两两相关系数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi></mrow></math></span>。展开平均误差的方差，分子中有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 个方差项和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 个协方差项，除以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>m</mi><mn>2</mn></msup></mrow></math></span> 后得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo stretchy="false">[</mo><mn>1</mn><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mi>&#x003C1;</mi><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mi>m</mi></mrow></math></span>；若十棵树完全同错，平均毫无收益。随机森林让树在重抽样数据与部分随机候选特征上分别建树，以减少误差相关。</p>
+<p>平方损失下的提升则逐轮校正当前残差。两个目标为 2、6，初始常数预测 4，残差为 −2、2。下一棵浅树若能把两点分开并给出这两个残差，学习率取 0.5 后预测变成 3、5，平方误差和从 8 降到 2。训练下一棵时要重新算残差。</p>
+</section><section class="topic" id="example"><h2>节点切分的损失下降</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>一个结点有四晴、四雨。阈值把它分成左边三晴一雨、右边一晴三雨。求不纯度减少，再与「只把一个晴天分出去」比较。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>父结点 Gini 为 0.5。第一种左右 Gini 均为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>4</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0.375</mn></mrow></math></span>，减少 0.125。第二种左一条纯，右为三晴四雨，加权后为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>7</mn><mo>&#x0002F;</mo><mn>8</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>24</mn><mo>&#x0002F;</mo><mn>49</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>7</mn></mrow></math></span>，减少约 0.071。所给准则更偏好第一刀。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>树深和最小叶样本数</h2><section class="practice">
+<p>若连续添加叶子，可以使每个训练点独占一叶，为什么还需限制深度或最小叶样本数？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>小叶的标签比例受个别点影响，训练纯度提高未必改善新样本表现。用独立验证选择树复杂度，才能检验这种细分是否有可重复的信号。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 决策树、随机森林与提升</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/machine-learning-3-3.html">3.3 基线、评估指标与误差代价<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/machine-learning-3-4.html">3.4 过拟合、泛化与数据泄漏<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-4-1.html">4.1 决策树、节点分裂与剪枝<span>统计学习 · 延伸</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-4-2.html">4.2 装袋与随机森林<span>统计学习 · 延伸</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-4-3.html">4.3 提升方法与梯度提升<span>统计学习 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>森林和提升都用多棵树，怎么从训练过程分辨它们？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>森林的各树主要靠样本和特征随机化产生差异，可以相对独立地训练。提升的下一棵树取决于当前组合及其误差，是顺序修正。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.1 套接字、阻塞 I/O与非阻塞 I/O · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.1 套接字、阻塞 I/O与非阻塞 I/O</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-networks-3-1.html">3.1 端口、传输控制协议与用户数据报协议<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-1.html">1.1 进程、系统调用与运行环境<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-5-2.html">5.2 阻塞、缓冲与设备完成<span>操作系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-4-6.html">《计算机网络》6.2 I/O 多路复用 (I/O multiplexing)、epoll 与事件循环 (event loop)</a></li><li><a href="../lessons/computer-systems-4-7.html">《计算机网络》6.3 连接复用 (connection reuse)、保活探测 (keepalive) 与连接池 (connection pool)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-1.html"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="../lessons/computer-networks-1-3.html"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="../lessons/computer-networks-2-1.html"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="../lessons/computer-systems-4-3.html"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="../lessons/computer-networks-2-3.html"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="../lessons/computer-networks-4-1.html"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="../lessons/computer-networks-4-2.html"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="../lessons/computer-networks-4-3.html"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="../lessons/computer-networks-4-4.html"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="../lessons/computer-networks-5-1.html"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="../lessons/computer-networks-5-3.html"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details open><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="../lessons/computer-systems-4-7.html"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="../lessons/computer-systems-4-4.html"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="../lessons/computer-networks-7-1.html"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="../lessons/network-congestion-analysis.html"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="../lessons/network-end-to-end-diagnosis.html"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="../lessons/network-protocol-study-mastery.html"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">套接字、阻塞 I/O与非阻塞 I/O</a></li><li><a href="#method">非阻塞读取、部分进展与接收状态</a></li><li><a href="#mechanism">长度前缀帧的增量解析</a></li><li><a href="#example">例题 · 长度前缀帧的分段到达</a></li><li><a href="#exercise">练习 · 帧未完整时的连接终止</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.1</span> 套接字、服务与排障</p>
+        <h1>套接字、阻塞 I/O与非阻塞 I/O</h1>
+        <p class="translation" lang="en">(Sockets and Nonblocking I/O)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-networks-3-1.html">《计算机网络》3.1 端口 (port)、传输控制协议 (Transmission Control Protocol, TCP) 与用户数据报协议 (User Datagram Protocol, UDP)</a></li><li><a href="../lessons/computer-systems-3-1.html">《操作系统》1.1 进程 (process)、系统调用 (system call) 与运行环境 (runtime environment)</a></li></ul></section><p><strong>套接字接口</strong>　套接字（socket）为应用提供收发数据的系统接口。阻塞与非阻塞描述当前操作无法立即推进时怎样返回，字节流和数据报描述收发数据的组织方式。这两组性质彼此独立。可靠字节流上的非阻塞读取仍需应用自行确定消息边界。</p>
+<section class="topic" id="concept"><h2>套接字、阻塞 I/O与非阻塞 I/O</h2><div class="formal definition">
+<h3>定义 6.1.1</h3>
+<p>套接字是应用使用传输服务的句柄。阻塞调用可以等待条件满足；非阻塞调用在当前无进展时按接口返回“稍后再试”。流式读取可能少于请求长度。</p>
+</div>
+<p>程序读取网络字节时暂时没有数据，与对端已经有序关闭，在接口上代表两件不同的事。</p>
+</section><section class="topic" id="method"><h2>非阻塞读取、部分进展与接收状态</h2><p>对 TCP 字节流分别处理正长度数据、有序流末尾、暂不可用与其他错误。发送也要保存未写完部分；分帧时先把已有字节放入缓冲，再检查消息是否完整。</p>
+<p>设每条消息先写两字节长度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span>，再写 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span> 字节正文。解析器应保留两个状态：尚缺多少首部、已知首部后尚缺多少正文。读取一次只到达首部第一字节时，不能假定第二字节为零。一次到达完整消息外加下一条的一部分时，应仅消费当前长度并保留剩余内容。对宣告长度还应依据接口预算先做上限校验，避免为未验证的数据分配过大缓冲区。</p>
+<p>可读事件或读取返回若表示对端有序关闭，要检查尚未完成的消息。完整帧恰好结束和帧中途结束应有不同处理。非阻塞操作暂时没有数据则保留解析状态等待后续通知，这与连接永久关闭不同。发送侧也可能只接受部分缓冲区，需要按实际返回的字节位置继续。</p>
+</section><section class="topic" id="mechanism"><h2>长度前缀帧的增量解析</h2><p>设协议用一字节长度加正文，收到字节依次为长度 4、ab、cd、长度 1、z。第一次只有两个正文字节，应保留缓冲；补到 cd 后交付 abcd 并从缓冲移除这一帧，再尝试解析后面的 z。若读到流结束时只剩长度和 ab，则是应用层的不完整帧，不能把截短内容当成成功记录。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>长度前缀帧的分段到达</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>协议前缀表示负载长 4，本次非阻塞读仅得“ab”，下次暂不可用，后来收到“cd”。每次读取后怎样更新缓冲与连接状态？哪一步才能向业务交付完整消息？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>先保留前缀和 ab。暂不可用时等待读取就绪，不将它当结束。最后缓冲凑足 abcd 才交业务层处理，一条完整消息只交一次。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 帧未完整时的连接终止</h2><section class="practice">
+<p>收到 ab 后对端便有序关闭，如何解释？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>传输层可正常结束，但应用层这一帧被截断；应按协议报告不完整数据。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.1 套接字、阻塞 I/O与非阻塞 I/O</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-networks-3-1.html">3.1 端口、传输控制协议与用户数据报协议<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-1.html">1.1 进程、系统调用与运行环境<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-5-2.html">5.2 阻塞、缓冲与设备完成<span>操作系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-4-6.html">《计算机网络》6.2 I/O 多路复用 (I/O multiplexing)、epoll 与事件循环 (event loop)</a></li><li><a href="../lessons/computer-systems-4-7.html">《计算机网络》6.3 连接复用 (connection reuse)、保活探测 (keepalive) 与连接池 (connection pool)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>“可读”是否承诺能一次读满应用消息？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不承诺。它只指某次读取可以返回相应状态，数据量与应用消息边界仍需程序自行处理。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-2-3.html">2.3 分组聚合与指标口径<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-4-1.html">4.1 重抽样与置换检验<span>数据科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-5-2.html">《建模方法与验证》3.2 模型比较 (model comparison) 与建模报告 (modeling report)</a></li><li><a href="../lessons/ai-decision-study.html">《人工智能基础》7.5 决策研究 (decision study) 与反事实对照 (counterfactual comparison)</a></li><li><a href="../lessons/data-science-4-3.html">《数据科学》4.3 混杂 (confounding)、因果图 (causal graph) 与观察性研究 (observational study)</a></li><li><a href="../lessons/data-science-estimand.html">《数据科学》7.1 潜在结果 (potential outcomes)、估计目标 (estimand) 与目标人群的界定</a></li><li><a href="../lessons/data-science-study-package-mastery.html">《数据科学》7.6 失访下的部分识别 (partial identification) 与敏感性分析</a></li><li><a href="../lessons/ai-infrastructure-4-7.html">《AI 工程基础设施》4.7 在线对照实验 (controlled online experiment)、分配单位 (unit of assignment) 与效果评估 (impact evaluation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-science.html">数据科学</a></h2>
+      <details><summary>第 1 章 · 从问题到可用的记录</summary><ol class="contents"><li><a href="../lessons/data-science-1-1.html"><span class="lesson-number">1.1</span><span>分析问题、观测单位与总体</span></a></li><li><a href="../lessons/data-science-1-2.html"><span class="lesson-number">1.2</span><span>抽样、覆盖偏差与非响应</span></a></li><li><a href="../lessons/data-science-1-3.html"><span class="lesson-number">1.3</span><span>数据来源、数据字典与使用许可</span></a></li><li><a href="../lessons/data-science-1-4.html"><span class="lesson-number">1.4</span><span>数据生成过程、测量有效性与观测误差</span></a></li></ol></details><details><summary>第 2 章 · 怎样整理并核对数据</summary><ol class="contents"><li><a href="../lessons/data-science-2-1.html"><span class="lesson-number">2.1</span><span>整洁数据、类型与缺失值</span></a></li><li><a href="../lessons/data-science-2-2.html"><span class="lesson-number">2.2</span><span>连接、主键与基数</span></a></li><li><a href="../lessons/data-science-2-3.html"><span class="lesson-number">2.3</span><span>分组聚合与指标口径</span></a></li><li><a href="../lessons/data-science-2-4.html"><span class="lesson-number">2.4</span><span>数据质量检查与可复现清洗</span></a></li><li><a href="../lessons/data-science-2-5.html"><span class="lesson-number">2.5</span><span>缺失机制与插补</span></a></li></ol></details><details><summary>第 3 章 · 用图和统计量读懂数据</summary><ol class="contents"><li><a href="../lessons/data-science-3-1.html"><span class="lesson-number">3.1</span><span>探索性数据分析与分布</span></a></li><li><a href="../lessons/data-science-3-2.html"><span class="lesson-number">3.2</span><span>关联、分组比较与辛普森悖论</span></a></li><li><a href="../lessons/data-science-3-3.html"><span class="lesson-number">3.3</span><span>分析图表与不确定性区间</span></a></li></ol></details><details open><summary>第 4 章 · 怎样用数据支持结论</summary><ol class="contents"><li><a href="../lessons/data-science-4-1.html"><span class="lesson-number">4.1</span><span>重抽样与置换检验</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应</span></a></li><li><a href="../lessons/data-science-4-3.html"><span class="lesson-number">4.3</span><span>混杂、因果图与观察性研究</span></a></li><li><a href="../lessons/data-science-4-4.html"><span class="lesson-number">4.4</span><span>双重差分、面板数据与固定效应</span></a></li><li><a href="../lessons/data-science-4-5.html"><span class="lesson-number">4.5</span><span>工具变量与识别假设</span></a></li><li><a href="../lessons/data-science-4-6.html"><span class="lesson-number">4.6</span><span>生存分析、右删失与 Kaplan–Meier 估计</span></a></li></ol></details><details><summary>第 5 章 · 会变化的数据怎样比较</summary><ol class="contents"><li><a href="../lessons/data-science-5-1.html"><span class="lesson-number">5.1</span><span>时间戳、时间窗口与同期比较</span></a></li><li><a href="../lessons/data-science-5-2.html"><span class="lesson-number">5.2</span><span>队列分析、留存与分组构成</span></a></li><li><a href="../lessons/data-science-5-3.html"><span class="lesson-number">5.3</span><span>变更评估与持续分析</span></a></li><li><a href="../lessons/data-science-5-4.html"><span class="lesson-number">5.4</span><span>时点数据与信息可得时间</span></a></li><li><a href="../lessons/data-science-5-5.html"><span class="lesson-number">5.5</span><span>特征准备与预测基线</span></a></li></ol></details><details><summary>第 6 章 · 怎样交付可复查的数据分析</summary><ol class="contents"><li><a href="../lessons/data-science-6-1.html"><span class="lesson-number">6.1</span><span>可复现分析与数据版本</span></a></li><li><a href="../lessons/data-science-6-2.html"><span class="lesson-number">6.2</span><span>沟通不确定性与数据伦理</span></a></li><li><a href="../lessons/data-science-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与分析报告</span></a></li></ol></details><details><summary>第 7 章 · 从研究设计到可复核的因果结论</summary><ol class="contents"><li><a href="../lessons/data-science-estimand.html"><span class="lesson-number">7.1</span><span>潜在结果、估计目标与目标人群的界定</span></a></li><li><a href="../lessons/data-science-identification.html"><span class="lesson-number">7.2</span><span>后门调整、可交换性与正值性</span></a></li><li><a href="../lessons/data-science-doubly-robust.html"><span class="lesson-number">7.3</span><span>逆概率加权、双重稳健估计与交叉拟合</span></a></li><li><a href="../lessons/data-science-robustness-audit.html"><span class="lesson-number">7.4</span><span>未测混杂、敏感性分析与可迁移性</span></a></li><li><a href="../lessons/data-science-study-package.html"><span class="lesson-number">7.5</span><span>研究复现与独立复核</span></a></li><li><a href="../lessons/data-science-study-package-mastery.html"><span class="lesson-number">7.6</span><span>失访下的部分识别与敏感性分析</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">随机分配、处理对比与目标人群</a></li><li><a href="#understanding">意向处理效应与依从性</a></li><li><a href="#example">例题 · 短信分配、阅读与按时归还</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 怎样用数据支持结论</p>
+        <h1>随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应</h1>
+        <p class="translation" lang="en">(Randomized experiments, treatment contrasts, and average effects)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-science-2-3.html">《数据科学》2.3 分组聚合 (grouped aggregation) 与指标口径 (metric definition)</a></li><li><a href="../lessons/data-science-4-1.html">《数据科学》4.1 重抽样 (resampling) 与置换检验 (permutation test)</a></li></ul></section><p><strong>随机试验</strong>　随机对照试验（randomized controlled trial）按照已知的随机规则分配干预。A/B 测试是这种设计在两个版本比较中的一种形式。对提醒短信而言，「被分配到发送组」是可随机的动作，「真的点开短信」却是接收者随后发生的行为。先把干预定义在可以实际分配的层面，才能解释随机化支持哪一种效果。</p>
+<section class="topic" id="method"><h2>随机分配、处理对比与目标人群</h2><p>从到期前一天仍未归还且可接收通知的预约中，以会员为单位随机分配短信或原流程。干预是被分配发送通知；实际读到短信属于后续事件。按初始分配比较给出意向处理效应。若一人多笔预约，统计推断要保留会员层级，且需预先定好指标是按会员还是按预约等权。<a href="https://miguelhernan.org/whatifbook">Hernán 与 Robins 的因果推断教材</a></p>
+<p>对纳入的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 位会员，令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Y</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><msub><mi>Y</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 分别为分配到发送组和原流程组时，按同一口径定义的按时归还指标。若每位会员都有两种清楚定义的潜在结果，其间没有跨会员干扰，有限试验总体的目标效应是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi><mo>&#x0003D;</mo><msup><mi>N</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">[</mo><msub><mi>Y</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>Y</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span>。等概率完全随机分配且两组大小固定时，各组样本均值对相应潜在结果总体均值无偏，两组之差因而对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi></mrow></math></span> 无偏。这个论证针对<strong>已纳入试验的会员</strong>，不能自动推到没有手机或未同意接收提醒的读者。</p>
+</section><section class="topic" id="understanding"><h2>意向处理效应与依从性</h2><p>在分配短信前，读者原有的归还习惯不能决定随机标签。分配后，把「点开短信者」挑出来比较，却是在按读者自己的行动筛选。哪怕短信完全无效，向来按时的人也可能更愿意点开。先计算所有被分到短信组与对照组的率差，再另报送达率和点开率，就能把政策的平均效果与实施过程区分开。</p>
+<p>随机化的另一个边界是结果是否完整。若发送组只统计成功送达的短信，而对照组统计所有分配会员，随机化建立的可比性已经被筛选破坏。如果部分会员结局失访，应按组列出失访人数，并说明把失访者置于最佳或最差结局时结论会怎样变化。一个会员有十次预约时，也须区分「每人按时归还的比例再按人平均」与「全体预约合计的按时率」。前者给每位会员相同权重，后者会给高频借阅者更多权重。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>短信分配、阅读与按时归还</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>为简化令每位会员恰有一单，两组各 100 人。短信组 86 人按时归还，对照组 78 人按时归还；短信组内仅 60 人点开。估计分配短信对按时率的平均效应。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>按分配比较得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>86</mn><mo>&#x0002F;</mo><mn>100</mn><mo>&#x02212;</mo><mn>78</mn><mo>&#x0002F;</mo><mn>100</mn><mo>&#x0003D;</mo><mn>0.08</mn></mrow></math></span>，提高 8 个百分点。这里处理是分配短信。不能用 0.08 直接说明「点开」的效果，因为点开与读者的习惯和忙碌程度可能有关。记录送达与点开的比例，有助于说明实施过程。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若对照组有 10 人结局未回传，78 表示已确认按时者，总体对照组按时率可在哪个区间？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>其余未回传者全不按时或全按时给出 [78%,88%]，因此单凭这些记录，短信组与对照组的按时率差在 [−2,8] 个百分点。随机化不能自动补回失访结果。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-2-3.html">2.3 分组聚合与指标口径<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-4-1.html">4.1 重抽样与置换检验<span>数据科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-5-2.html">《建模方法与验证》3.2 模型比较 (model comparison) 与建模报告 (modeling report)</a></li><li><a href="../lessons/ai-decision-study.html">《人工智能基础》7.5 决策研究 (decision study) 与反事实对照 (counterfactual comparison)</a></li><li><a href="../lessons/data-science-4-3.html">《数据科学》4.3 混杂 (confounding)、因果图 (causal graph) 与观察性研究 (observational study)</a></li><li><a href="../lessons/data-science-estimand.html">《数据科学》7.1 潜在结果 (potential outcomes)、估计目标 (estimand) 与目标人群的界定</a></li><li><a href="../lessons/data-science-study-package-mastery.html">《数据科学》7.6 失访下的部分识别 (partial identification) 与敏感性分析</a></li><li><a href="../lessons/ai-infrastructure-4-7.html">《AI 工程基础设施》4.7 在线对照实验 (controlled online experiment)、分配单位 (unit of assignment) 与效果评估 (impact evaluation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么把入馆所有人都写成目标人群可能夸大结论？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>分配只覆盖临近到期、仍未归还且能接收通知的预约。扩大到无联系方式或未借书者，干预能否执行及反应机制都不同。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

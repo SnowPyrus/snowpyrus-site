@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 线性一致性、真实时间约束与并发历史 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 线性一致性、真实时间约束与并发历史</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-9-4.html">4.1 一致性模型与网络分区<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-logical-clocks.html">2.2 先行发生关系与逻辑时钟<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-replica-convergence.html">《分布式系统》4.3 线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</a></li><li><a href="../lessons/distributed-service-lab.html">《分布式系统》6.3 故障恢复实验 (failure recovery experiment) 与读写历史 (read/write history)</a></li><li><a href="../lessons/distributed-history-checks.html">《分布式系统》7.3 历史检查 (history checking)、线性化点 (linearization point) 与可见状态 (visible state)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details open><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">线性一致性、真实时间约束与并发历史</a></li><li><a href="#method">真实时间约束与顺序对象规约</a></li><li><a href="#mechanism">线性化见证的构造</a></li><li><a href="#example">例题 · 并发读写的线性化次序</a></li><li><a href="#exercise">练习 · 较晚发起读取的真实时间约束</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 一致性与分区期间的取舍</p>
+        <h1>线性一致性、真实时间约束与并发历史</h1>
+        <p class="translation" lang="en">(Linearizability and Real Time)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-9-4.html">《分布式系统》4.1 一致性模型 (consistency model) 与网络分区 (network partition)</a></li><li><a href="../lessons/distributed-logical-clocks.html">《分布式系统》2.2 先行发生关系 (happened-before relation) 与逻辑时钟 (logical clock)</a></li></ul></section><p><strong>线性一致性</strong>　线性一致性（linearizability）要求一次并发执行可以解释为符合对象顺序规约的串行历史，而且若某操作已经返回、另一操作才开始，串行历史必须保留这个次序。两个调用区间有重叠时，线性化的先后可不同于开始或返回的时间顺序。</p>
+<section class="topic" id="concept"><h2>线性一致性、真实时间约束与并发历史</h2><div class="formal definition">
+<h3>定义 4.2.1</h3>
+<p>线性一致要求每项完成操作看似在其调用与返回之间某时刻原子发生，得到符合对象串行规格且保留真实时间先后的全序。两操作区间重叠时不由真实时间强制某一顺序。</p>
+</div>
+<p>同一个寄存器的并发写可以任选先后，但一个已确认完成的写不能被随后才开始的读越过。</p>
+</section><section class="topic" id="method"><h2>真实时间约束与顺序对象规约</h2><p>画出调用—响应区间；对前项已返回后项才调用的操作加必选边，再尝试满足返回值的串行排列。要证明违规须排除所有合法排列。</p>
+<p>给操作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 定义边 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0227A;</mo><mi>b</mi></mrow></math></span> 当且仅当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 的返回先于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 的调用。再枚举满足这些边的顺序，并按寄存器、队列等对象的转移规则验证每一项返回值。仅得到一个拓扑顺序还不够；例如一个初始为空且只有一次入队的队列，不可能在两次完成的出队中都返回那个元素。</p>
+<p><strong>跨对象的性质</strong>　线性一致性具有局部性。若每个独立对象的投影都是线性一致的，则整个历史对这些对象也线性一致。若业务操作本身跨账户且要求原子转账，规约对象必须包括这项复合操作；仅检查各账户的单项寄存器规约无法检验转账原子性。</p>
+</section><section class="topic" id="mechanism"><h2>线性化见证的构造</h2><p>写 W 在 1 调用、4 返回，读 R 在 3 调用、5 返回，它们重叠，可尝试两个顺序。若把 R 的调用改为 4.1，W 的返回已经在前，只剩 W→R。一项读旧值在第一张图上或许合法，在第二张图上却违背寄存器规格。挑选线性化点的自由只存在于各自调用与响应区间内。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>并发读写的线性化次序</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>x 初始 0，写 1 区间 [1,5]，读区间 [2,4] 返回 0。能线性化吗？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两区间重叠，可把读的生效点放 3、写的生效点放 4.5，顺序读旧值再写 1，满足规格。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 较晚发起读取的真实时间约束</h2><section class="practice">
+<p>把例题的读操作改在时刻 6 发起、7 返回，读到的仍是 0。写 1 已在时刻 5 返回，期间没有其他写。列出真实时间强制的操作次序，判断这个读值还能否线性化。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>写在 5 已返回，读在 6 才开始，真实时间强制写先读后，应读 1，不能线性化。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 线性一致性、真实时间约束与并发历史</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-9-4.html">4.1 一致性模型与网络分区<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-logical-clocks.html">2.2 先行发生关系与逻辑时钟<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-replica-convergence.html">《分布式系统》4.3 线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</a></li><li><a href="../lessons/distributed-service-lab.html">《分布式系统》6.3 故障恢复实验 (failure recovery experiment) 与读写历史 (read/write history)</a></li><li><a href="../lessons/distributed-history-checks.html">《分布式系统》7.3 历史检查 (history checking)、线性化点 (linearization point) 与可见状态 (visible state)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>机器时钟不准时怎样记录真实时间边？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>可用单一观察者的调用返回顺序或明确的消息因果证据；不可简单把未经校准的跨机墙钟读数当作确定顺序。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.3 价值迭代与策略迭代 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 价值迭代与策略迭代</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/artificial-intelligence-5-2.html">5.2 马尔可夫决策过程与贝尔曼方程<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-bellman-contraction.html">7.2 Bellman 算子、收缩映射与价值迭代误差<span>人工智能基础 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/artificial-intelligence-6-2.html">《人工智能基础》6.2 强化学习 (reinforcement learning, RL)、时序差分 (temporal difference, TD) 与 Q 学习 (Q-learning)</a></li><li><a href="../lessons/artificial-intelligence-6-7.html">《人工智能基础》6.7 综合项目 (capstone project) 与方法选择</a></li><li><a href="../lessons/ai-bellman-contraction.html">《人工智能基础》7.2 Bellman 算子 (Bellman operator)、收缩映射 (contraction mapping) 与价值迭代误差 (value iteration error)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/artificial-intelligence.html">人工智能基础</a></h2>
+      <details><summary>第 1 章 · 怎样把问题写成 AI 任务</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-1-1.html"><span class="lesson-number">1.1</span><span>智能体、环境与任务目标</span></a></li><li><a href="../lessons/artificial-intelligence-1-2.html"><span class="lesson-number">1.2</span><span>状态空间、动作与代价</span></a></li><li><a href="../lessons/artificial-intelligence-1-3.html"><span class="lesson-number">1.3</span><span>基线与评估协议</span></a></li><li><a href="../lessons/artificial-intelligence-1-4.html"><span class="lesson-number">1.4</span><span>任务环境、表现指标与理性行动</span></a></li></ol></details><details><summary>第 2 章 · 搜索与对抗决策</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-2-1.html"><span class="lesson-number">2.1</span><span>无信息搜索与一致代价搜索</span></a></li><li><a href="../lessons/artificial-intelligence-2-2.html"><span class="lesson-number">2.2</span><span>启发式搜索与 A* 算法</span></a></li><li><a href="../lessons/artificial-intelligence-2-3.html"><span class="lesson-number">2.3</span><span>对抗搜索、极小极大与 α–β 剪枝</span></a></li><li><a href="../lessons/artificial-intelligence-2-4.html"><span class="lesson-number">2.4</span><span>局部搜索、爬山法与随机重启</span></a></li></ol></details><details><summary>第 3 章 · 约束、逻辑与知识表示</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-3-1.html"><span class="lesson-number">3.1</span><span>约束满足问题</span></a></li><li><a href="../lessons/artificial-intelligence-3-2.html"><span class="lesson-number">3.2</span><span>命题逻辑、可满足性与推理</span></a></li><li><a href="../lessons/artificial-intelligence-3-3.html"><span class="lesson-number">3.3</span><span>一阶逻辑与知识表示</span></a></li><li><a href="../lessons/ai-rule-unification.html"><span class="lesson-number">3.4</span><span>一阶规则推理中的替换、合一与前向链推</span></a></li></ol></details><details><summary>第 4 章 · 在不确定性下推理</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-4-1.html"><span class="lesson-number">4.1</span><span>贝叶斯网络与条件独立</span></a></li><li><a href="../lessons/artificial-intelligence-4-2.html"><span class="lesson-number">4.2</span><span>变量消元与近似推断</span></a></li><li><a href="../lessons/artificial-intelligence-4-3.html"><span class="lesson-number">4.3</span><span>效用、决策网络与信息价值</span></a></li></ol></details><details open><summary>第 5 章 · 规划与序贯决策</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-5-1.html"><span class="lesson-number">5.1</span><span>经典规划与前置条件</span></a></li><li><a href="../lessons/artificial-intelligence-5-2.html"><span class="lesson-number">5.2</span><span>马尔可夫决策过程与贝尔曼方程</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>价值迭代与策略迭代</span></a></li><li><a href="../lessons/artificial-intelligence-5-4.html"><span class="lesson-number">5.4</span><span>部分可观测决策与信念状态</span></a></li></ol></details><details><summary>第 6 章 · 怎样从交互中学习</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-6-1.html"><span class="lesson-number">6.1</span><span>多臂老虎机与探索利用权衡</span></a></li><li><a href="../lessons/artificial-intelligence-6-2.html"><span class="lesson-number">6.2</span><span>强化学习、时序差分与 Q 学习</span></a></li><li><a href="../lessons/artificial-intelligence-6-3.html"><span class="lesson-number">6.3</span><span>策略梯度与训练评估</span></a></li><li><a href="../lessons/artificial-intelligence-6-4.html"><span class="lesson-number">6.4</span><span>奖励设计与规格错设</span></a></li><li><a href="../lessons/artificial-intelligence-6-5.html"><span class="lesson-number">6.5</span><span>异策略评估与重要性加权</span></a></li><li><a href="../lessons/artificial-intelligence-6-6.html"><span class="lesson-number">6.6</span><span>离线强化学习与分布约束</span></a></li><li><a href="../lessons/artificial-intelligence-6-7.html"><span class="lesson-number">6.7</span><span>综合项目与方法选择</span></a></li></ol></details><details><summary>第 7 章 · 搜索、决策与学习的理论保证</summary><ol class="contents"><li><a href="../lessons/ai-search-guarantees.html"><span class="lesson-number">7.1</span><span>可采纳启发式、一致性与 A* 最优性</span></a></li><li><a href="../lessons/ai-bellman-contraction.html"><span class="lesson-number">7.2</span><span>Bellman 算子、收缩映射与价值迭代误差</span></a></li><li><a href="../lessons/ai-policy-improvement.html"><span class="lesson-number">7.3</span><span>策略改进、策略迭代与模型误差</span></a></li><li><a href="../lessons/ai-off-policy-coverage.html"><span class="lesson-number">7.4</span><span>行为策略覆盖、重要性权重与双重稳健估计</span></a></li><li><a href="../lessons/ai-decision-study.html"><span class="lesson-number">7.5</span><span>决策研究与反事实对照</span></a></li><li><a href="../lessons/ai-decision-study-mastery.html"><span class="lesson-number">7.6</span><span>策略价值的可识别性与覆盖缺口</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">Bellman 最优备份与策略评价</a></li><li><a href="#understanding">有限期备份与无穷期策略价值</a></li><li><a href="#example">例题 · 单状态停运决策的两种动态规划算法</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.3</span> 规划与序贯决策</p>
+        <h1>价值迭代与策略迭代</h1>
+        <p class="translation" lang="en">(Value iteration and policy iteration)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/artificial-intelligence-5-2.html">《人工智能基础》5.2 马尔可夫决策过程 (Markov decision process, MDP) 与贝尔曼方程 (Bellman equation)</a></li></ul></section><p><strong>动态规划</strong>　已知动作效果和奖励分布时，可以通过重复使用后继状态的价值，求解多个互相依赖的序贯决策。价值迭代（value iteration）直接修正各状态的价值估计。策略迭代（policy iteration）则交替回答两个问题：照当前策略一直做值多少，在此基础上更换某个动作能否取得更高回报。</p>
+<section class="topic" id="method"><h2>Bellman 最优备份与策略评价</h2><p>设状态和动作均有限，奖励有界，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>&#x003B3;</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math></span>。给一张候选价值表 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span>，对状态 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 和动作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 定义一步备份（backup）</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>Q</mi><mi>V</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>R</mi><mo>&#x0002B;</mo><mi>&#x003B3;</mi><mi>V</mi><mo stretchy="false">&#x00028;</mo><msup><mi>S</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo><mo>&#x02223;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="2em" /><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>V</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>max</mo><mi>a</mi></msub><msub><mi>Q</mi><mi>V</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>价值迭代令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><mi>T</mi><msub><mi>V</mi><mi>k</mi></msub></mrow></math></span>。同步更新时，对所有当前状态都读取上一轮的同一张表，不能在手算中无意混用两轮结果。若初始表为零，迭代 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 次得到的是终止价值为零、只看未来 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 步的最优值。折扣使远期回报对当前数值的影响逐渐变小，在上述条件下迭代收敛到无穷期最优值。<a href="ai-bellman-contraction.html">Bellman 算子的收缩性与误差界</a></p>
+<p>策略评价先固定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi></mrow></math></span>。其诱导的状态转移矩阵记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>P</mi><mi>&#x003C0;</mi></msup></mrow></math></span>，期望单步奖励向量记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>r</mi><mi>&#x003C0;</mi></msup></mrow></math></span>。动作分布已经确定，Bellman 方程成为线性方程组 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>V</mi><mi>&#x003C0;</mi></msup><mo>&#x0003D;</mo><msup><mi>r</mi><mi>&#x003C0;</mi></msup><mo>&#x0002B;</mo><mi>&#x003B3;</mi><msup><mi>P</mi><mi>&#x003C0;</mi></msup><msup><mi>V</mi><mi>&#x003C0;</mi></msup></mrow></math></span>。可以解方程，也可以反复应用固定策略的备份至所需精度。精确策略迭代的改进步选取使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Q</mi><mrow><msup><mi>V</mi><mi>&#x003C0;</mi></msup></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 最大的动作。若在所有状态原动作都已达到最大值，当前价值也满足最优性方程，策略已最优。并列时保留原动作可以避免两个同值策略来回切换。</p>
+</section><section class="topic" id="understanding"><h2>有限期备份与无穷期策略价值</h2><p>在只有一个运行状态的设备上，若每次继续运行赚 2 并返回同一状态，折扣为 0.8，那么「始终继续」这项策略的价值解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002B;</mo><mn>0.8</mn><mi>v</mi></mrow></math></span>，即 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0003D;</mo><mn>10</mn></mrow></math></span>。这等价于累加几何级数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>0.8</mn><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msup><mn>0.8</mn><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo>&#x022EF;</mo></mrow></math></span>。即使只评价这一个动作，也已经把今后所有轮次的回报纳入。</p>
+<p>再加入一个立即取得 5 并终止的动作，最优备份成为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mi>V</mi><mo>&#x0003D;</mo><mo>max</mo><mo stretchy="false">&#x0007B;</mo><mn>5</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002B;</mo><mn>0.8</mn><mi>V</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span>。从零开始，第一轮看见的只有立即收益，退出更优。随着迭代步数增加，后续继续运行带来的收益才逐步反映到数值中。策略迭代若从「总退出」开始，先评价该策略得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>V</mi><mi>&#x003C0;</mi></msup><mo>&#x0003D;</mo><mn>5</mn></mrow></math></span>，然后在第一步尝试改为继续、以后仍按原策略行事，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>0.8</mn><mo stretchy="false">&#x00028;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>6</mn></mrow></math></span>。这个 6 是一次偏离原策略的回报，真正换成「始终继续」以后还需要重新评价，才会得到 10。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>单状态停运决策的两种动态规划算法</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>唯一的运行状态可以「继续」，当期赚 2 并留在原状态，或「退出」，一次赚 5 后终止。折扣为 0.8。从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 手算三轮，另从「总退出」做一次策略改进。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>在第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 轮，每个候选动作都使用同一张旧表 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></span>。退出的当期收益是 5，退出后没有后续价值。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>轮次</th>
+<th style="text-align:right">上一轮的值</th>
+<th style="text-align:right">继续的候选值</th>
+<th style="text-align:right">退出的候选值</th>
+<th style="text-align:right">取最大后的新值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>0.8</mn><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn></mrow></math></span></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>0.8</mn><mo stretchy="false">&#x00028;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>6</mn></mrow></math></span></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>0.8</mn><mo stretchy="false">&#x00028;</mo><mn>6</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>6.8</mn></mrow></math></span></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">6.8</td>
+</tr>
+</tbody>
+</table></div>
+<p>策略迭代先把「总退出」整条策略算完，其值为 5。若只把第一步改为继续、以后按旧策略，得到 6，大于 5，故改选继续。重新评价「总继续」要解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002B;</mo><mn>0.8</mn><mi>V</mi></mrow></math></span>，得到 10，而退出只有 5。此时再做策略改进，动作已经稳定。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若折扣变为 0.4，从总退出开始还会换策略吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>用退出策略的值 5 评估一次继续，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>0.4</mn><mo stretchy="false">&#x00028;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>4</mn></mrow></math></span>，低于 5。因此总退出已经最优。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 价值迭代与策略迭代</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/artificial-intelligence-5-2.html">5.2 马尔可夫决策过程与贝尔曼方程<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-bellman-contraction.html">7.2 Bellman 算子、收缩映射与价值迭代误差<span>人工智能基础 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/artificial-intelligence-6-2.html">《人工智能基础》6.2 强化学习 (reinforcement learning, RL)、时序差分 (temporal difference, TD) 与 Q 学习 (Q-learning)</a></li><li><a href="../lessons/artificial-intelligence-6-7.html">《人工智能基础》6.7 综合项目 (capstone project) 与方法选择</a></li><li><a href="../lessons/ai-bellman-contraction.html">《人工智能基础》7.2 Bellman 算子 (Bellman operator)、收缩映射 (contraction mapping) 与价值迭代误差 (value iteration error)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何用旧策略的值来选一次新动作，不能立刻把那个数叫作整套新策略的价值？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>这个数先做一次新动作，随后按旧策略行动。新策略会在每次再访时都用新选择，需要另解新策略的整张值表。例中的 6 与 10 正好显示差异。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

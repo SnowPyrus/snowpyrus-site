@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.2 阻塞、缓冲与设备完成 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 阻塞、缓冲与设备完成</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-4.html">5.1 文件系统、文件描述符与持久化<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-2-1.html">2.1 进程状态、创建与等待<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-6-2.html">6.2 直接内存访问与总线<span>计算机组成原理 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-5-3.html">《操作系统》5.3 磁盘布局 (disk layout)、页缓存 (page cache) 与读写策略 (read/write policy)</a></li><li><a href="../lessons/operating-systems-6-3.html">《操作系统》6.3 综合练习 (capstone exercise) 与系统观测 (system observation)</a></li><li><a href="../lessons/os-scheduler-accounting.html">《操作系统》7.2 调度延迟 (scheduling latency)、响应时间 (response time) 与公平性 (fairness)</a></li><li><a href="../lessons/computer-systems-4-5.html">《计算机网络》6.1 套接字 (socket)、阻塞 I/O (blocking I/O) 与非阻塞 I/O (non-blocking I/O)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/operating-systems.html">操作系统</a></h2>
+      <details><summary>第 1 章 · 程序如何向内核请求服务</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-1.html"><span class="lesson-number">1.1</span><span>进程、系统调用与运行环境</span></a></li><li><a href="../lessons/operating-systems-1-2.html"><span class="lesson-number">1.2</span><span>用户态、内核态与陷入</span></a></li><li><a href="../lessons/operating-systems-1-3.html"><span class="lesson-number">1.3</span><span>内核、保护边界与内核结构</span></a></li></ol></details><details><summary>第 2 章 · 进程、调度与实时性</summary><ol class="contents"><li><a href="../lessons/operating-systems-2-1.html"><span class="lesson-number">2.1</span><span>进程状态、创建与等待</span></a></li><li><a href="../lessons/computer-systems-3-5.html"><span class="lesson-number">2.2</span><span>调度、响应时间与资源限制</span></a></li><li><a href="../lessons/computer-systems-3-7.html"><span class="lesson-number">2.3</span><span>抢占、中断与实时调度</span></a></li></ol></details><details><summary>第 3 章 · 线程与同步</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-2.html"><span class="lesson-number">3.1</span><span>线程、并发与共享状态</span></a></li><li><a href="../lessons/operating-systems-3-2.html"><span class="lesson-number">3.2</span><span>互斥锁、条件变量与信号量</span></a></li><li><a href="../lessons/operating-systems-3-3.html"><span class="lesson-number">3.3</span><span>死锁、饥饿与活性</span></a></li><li><a href="../lessons/computer-systems-3-6.html"><span class="lesson-number">3.4</span><span>内存模型、先行发生与原子操作</span></a></li></ol></details><details><summary>第 4 章 · 虚拟内存与地址空间</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-3.html"><span class="lesson-number">4.1</span><span>虚拟内存、地址空间与分页</span></a></li><li><a href="../lessons/operating-systems-4-2.html"><span class="lesson-number">4.2</span><span>缺页、按需分配与页面置换</span></a></li><li><a href="../lessons/operating-systems-4-3.html"><span class="lesson-number">4.3</span><span>写时复制、内存映射与共享页</span></a></li></ol></details><details open><summary>第 5 章 · 输入输出、文件与持久化</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-4.html"><span class="lesson-number">5.1</span><span>文件系统、文件描述符与持久化</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.2</span><span>阻塞、缓冲与设备完成</span></a></li><li><a href="../lessons/operating-systems-5-3.html"><span class="lesson-number">5.3</span><span>磁盘布局、页缓存与读写策略</span></a></li><li><a href="../lessons/operating-systems-5-4.html"><span class="lesson-number">5.4</span><span>日志、持久性与崩溃恢复</span></a></li></ol></details><details><summary>第 6 章 · 权限、隔离与虚拟化</summary><ol class="contents"><li><a href="../lessons/operating-systems-6-1.html"><span class="lesson-number">6.1</span><span>用户身份、访问权限与进程隔离</span></a></li><li><a href="../lessons/operating-systems-6-2.html"><span class="lesson-number">6.2</span><span>虚拟机、容器与资源配额</span></a></li><li><a href="../lessons/operating-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合练习与系统观测</span></a></li></ol></details><details><summary>第 7 章 · 内核机制的测量和验证</summary><ol class="contents"><li><a href="../lessons/os-concurrency-invariants.html"><span class="lesson-number">7.1</span><span>临界区不变式、锁顺序与内存可见性</span></a></li><li><a href="../lessons/os-scheduler-accounting.html"><span class="lesson-number">7.2</span><span>调度延迟、响应时间与公平性</span></a></li><li><a href="../lessons/os-memory-faults.html"><span class="lesson-number">7.3</span><span>转换后备缓冲区、缺页开销与工作集</span></a></li><li><a href="../lessons/os-crash-consistency.html"><span class="lesson-number">7.4</span><span>崩溃一致性、持久化顺序与日志回放</span></a></li><li><a href="../lessons/os-kernel-lab-report.html"><span class="lesson-number">7.5</span><span>内核机制实验与事件归因</span></a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html"><span class="lesson-number">7.6</span><span>持久化顺序与可重复恢复</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">阻塞、缓冲与设备完成</a></li><li><a href="#method">短写、缓冲所有权与完成语义</a></li><li><a href="#mechanism">从用户缓冲到设备确认的阶段划分</a></li><li><a href="#example">例题 · 管道的写入与读取边界</a></li><li><a href="#exercise">练习 · 阻塞读取的返回条件</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.2</span> 输入输出、文件与持久化</p>
+        <h1>阻塞、缓冲与设备完成</h1>
+        <p class="translation" lang="en">(Blocking Buffering and Device Completion)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-3-4.html">《操作系统》5.1 文件系统 (file system)、文件描述符 (file descriptor) 与持久化 (persistence)</a></li><li><a href="../lessons/operating-systems-2-1.html">《操作系统》2.1 进程状态 (process state)、创建 (creation) 与等待 (wait)</a></li></ul></section><p><strong>完成层次</strong>　阻塞调用会等待特定完成条件再返回，缓冲则允许生产者先把数据交给一个中间层。调用者必须知道返回值承诺的是「已接受多少字节」「设备已经传输」还是「数据已经持久」。同一个函数名中的“写”不能自行回答这三件事。</p>
+<section class="topic" id="concept"><h2>阻塞、缓冲与设备完成</h2><div class="formal definition">
+<h3>定义 5.2.1</h3>
+<p>阻塞是调用者等待某条件而暂停。缓冲是在不同速率或批次的部件间暂存数据。设备完成表示某个已经提交的设备请求达到规定完成点，其含义由设备接口定义。</p>
+</div>
+<p>一份输出刚写进用户缓冲，应用就显示“保存”。这个时刻距离设备完成可能还有多个队列。</p>
+</section><section class="topic" id="method"><h2>短写、缓冲所有权与完成语义</h2><p>画出用户缓冲、内核队列、设备队列与通知；标清各函数返回的承诺。异步提交通常还需观察完成结果，短读写和失败也必须在相应层处理。</p>
+<p>一次要求写 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 个字节的操作若返回 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0003C;</mo><mi>k</mi><mo>&#x0003C;</mo><mi>n</mi></mrow></math></span>，只应按接口承诺推进已接受的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 个字节。继续发送整个旧缓冲，可能复制前缀；假设整段已成功，又会漏掉后缀。非阻塞接口还可能指示暂时无法推进，需要等待新的就绪条件。就绪本身并非对未来一次完整请求的永久保证，竞争者和可用容量可在两步之间变化。</p>
+<p>若接口在复制到内核缓冲后即可返回，程序可以按约定复用自己的输入缓冲，却不能把这个时刻当作另一端已经读取或介质已经持久化。评估端到端延迟时要为每个阶段选择对应事件。只统计用户线程被阻塞多久，还会遗漏工作转交后在设备队列中的等待。</p>
+</section><section class="topic" id="mechanism"><h2>从用户缓冲到设备确认的阶段划分</h2><p>假设程序尝试交给操作系统 8 个字节，写调用返回 3，表示本次只接受前 3 个。若契约要求全部交付，就应在允许重试的条件下从偏移 3 继续，并处理接下来的错误或无进展情况。即使最终交齐，进程的用户缓冲、内核写回缓存和介质持久完成仍是不同的里程碑，需选择契约真正要求的一个。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>管道的写入与读取边界</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>库缓冲容量 8，程序先写 3 字节再写 2 字节，题设库满或显式刷新才提交。第二次返回时发生了什么？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>缓冲中有 5 字节，两个库调用均可返回而仍无内核写入。显式刷新后库会尝试把数据交给内核；这种刷新仍要与持久化同步分开。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 阻塞读取的返回条件</h2><section class="practice">
+<p>从空管道读取，写端仍开着且设置为阻塞，为什么线程可能不占 CPU？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>内核可让线程睡眠直到出现数据、写端关闭或其他返回条件；期间让其他就绪线程运行。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 阻塞、缓冲与设备完成</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-4.html">5.1 文件系统、文件描述符与持久化<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-2-1.html">2.1 进程状态、创建与等待<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-6-2.html">6.2 直接内存访问与总线<span>计算机组成原理 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-5-3.html">《操作系统》5.3 磁盘布局 (disk layout)、页缓存 (page cache) 与读写策略 (read/write policy)</a></li><li><a href="../lessons/operating-systems-6-3.html">《操作系统》6.3 综合练习 (capstone exercise) 与系统观测 (system observation)</a></li><li><a href="../lessons/os-scheduler-accounting.html">《操作系统》7.2 调度延迟 (scheduling latency)、响应时间 (response time) 与公平性 (fairness)</a></li><li><a href="../lessons/computer-systems-4-5.html">《计算机网络》6.1 套接字 (socket)、阻塞 I/O (blocking I/O) 与非阻塞 I/O (non-blocking I/O)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>异步提交成功为什么仍须保留待用缓冲？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>某些接口直到完成事件才结束对缓冲的访问；过早改写或释放会破坏尚未完成的传输，需遵照接口所有权约定。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

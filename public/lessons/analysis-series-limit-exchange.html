@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 一致收敛判别与逐项积分 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 一致收敛判别与逐项积分</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-8-3.html">3.1 逐点收敛与一致收敛<span>实分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-9.html">3.1 数项级数、幂级数与收敛半径<span>微积分 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/real-analysis.html">实分析</a></h2>
+      <details><summary>第 1 章 · 实数、数列与极限</summary><ol class="contents"><li><a href="../lessons/mathematics-8-1.html"><span class="lesson-number">1.1</span><span>实数完备性与收敛</span></a></li><li><a href="../lessons/analysis-epsilon-delta.html"><span class="lesson-number">1.2</span><span>ε–δ 定义、柯西列与连续性</span></a></li></ol></details><details><summary>第 2 章 · 度量空间上的连续</summary><ol class="contents"><li><a href="../lessons/mathematics-8-2.html"><span class="lesson-number">2.1</span><span>度量空间与紧致性</span></a></li><li><a href="../lessons/analysis-uniform-continuity.html"><span class="lesson-number">2.2</span><span>一致连续与完备空间</span></a></li><li><a href="../lessons/analysis-contraction-mapping.html"><span class="lesson-number">2.3</span><span>压缩映射原理与误差界</span></a></li></ol></details><details open><summary>第 3 章 · 函数列与极限交换</summary><ol class="contents"><li><a href="../lessons/mathematics-8-3.html"><span class="lesson-number">3.1</span><span>逐点收敛与一致收敛</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>一致收敛判别与逐项积分</span></a></li></ol></details><details><summary>第 4 章 · 测度与勒贝格积分</summary><ol class="contents"><li><a href="../lessons/analysis-sigma-algebra.html"><span class="lesson-number">4.1</span><span>测度空间、σ-代数、可测函数与零测集</span></a></li><li><a href="../lessons/mathematics-8-4.html"><span class="lesson-number">4.2</span><span>黎曼积分与勒贝格积分的比较及有理数集示性函数</span></a></li><li><a href="../lessons/analysis-integral-exchange.html"><span class="lesson-number">4.3</span><span>单调收敛定理、Fatou 引理与支配收敛定理</span></a></li><li><a href="../lessons/analysis-product-measure.html"><span class="lesson-number">4.4</span><span>乘积测度的矩形构造、非负与绝对可积函数的 Fubini–Tonelli 定理</span></a></li></ol></details><details><summary>第 5 章 · 函数空间与测度分解</summary><ol class="contents"><li><a href="../lessons/analysis-lp-inequalities.html"><span class="lesson-number">5.1</span><span>Lp 空间、Hölder 不等式与 Minkowski 不等式</span></a></li><li><a href="../lessons/analysis-lp-completeness.html"><span class="lesson-number">5.2</span><span>完备性、Lp 收敛与稠密性</span></a></li><li><a href="../lessons/analysis-uniform-integrability.html"><span class="lesson-number">5.3</span><span>一致可积性与依测度收敛</span></a></li><li><a href="../lessons/analysis-radon-nikodym.html"><span class="lesson-number">5.4</span><span>绝对连续、奇异测度与 Radon–Nikodym 导数</span></a></li><li><a href="../lessons/analysis-limit-proof-mastery.html"><span class="lesson-number">5.5</span><span>尖峰函数的积分与极限</span></a></li><li><a href="../lessons/analysis-limit-proof.html"><span class="lesson-number">5.6</span><span>极限交换与反例构造</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">Weierstrass 判别法与逐项积分</a></li><li><a href="#example">例题 · 振荡级数的逐项积分</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.2</span> 函数列与极限交换</p>
+        <h1>一致收敛判别与逐项积分</h1>
+        <p class="translation" lang="en">(uniform convergence test and termwise integration)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-8-3.html">《实分析》3.1 逐点收敛 (pointwise convergence) 与一致收敛 (uniform convergence)</a></li><li><a href="../lessons/mathematics-4-9.html">《微积分》3.1 数项级数 (infinite series)、幂级数 (power series) 与收敛半径 (radius of convergence)</a></li></ul></section><p><strong>统一尾部控制</strong>　若在整个定义域都有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>u</mi><mi>n</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><msub><mi>M</mi><mi>n</mi></msub></mrow></math></span>，且数项级数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><msub><mi>M</mi><mi>n</mi></msub></mrow></math></span> 收敛，则函数级数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><msub><mi>u</mi><mi>n</mi></msub></mrow></math></span> 一致绝对收敛。这是 Weierstrass 的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 判别法。它的作用是以同一个可计算的数项尾和控制所有位置的余项。</p>
+<section class="topic" id="method"><h2>Weierstrass 判别法与逐项积分</h2><p><strong>点态收敛的反例</strong>　在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span> 上令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><msub><mn>𝟏</mn><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>/</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msub></mrow></math></span>。对每个固定点，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>n</mi></msub></mrow></math></span> 最终为零，但每一项的积分都等于一。质量集中到越来越窄的区间，导致积分极限与极限函数的积分不同。一致尾界可以防止这种集中，另一条常用途径则是找到同一个可积控制函数。</p>
+<p><strong>积分与微分的不同要求</strong>　在有限区间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">]</mo></mrow></math></span>，若各项可黎曼积分且部分和一致收敛到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math></span>，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mo>&#x0222B;</mo><mi>f</mi><mo>&#x02212;</mo><mo>&#x0222B;</mo><msub><mi>S</mi><mi>N</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo>&#x02212;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo fence="false" stretchy="false">&#x02016;</mo><mi>f</mi><mo>&#x02212;</mo><msub><mi>S</mi><mi>N</mi></msub><msub><mo fence="false" stretchy="false">&#x02016;</mo><mo>&#x0221E;</mo></msub><mo>&#x02192;</mo><mn>0</mn></mrow></math></span>，可以逐项积分。逐项微分没有相同的一步界，因为很小的函数也可以振荡得很快。取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>n</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>sin</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span>，它一致趋零，但导数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>cos</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 在零点恒为一。一个常用充分条件是导数级数在区间上一致收敛，并且原函数级数在某一点收敛，再结合微积分基本定理恢复整体结论。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>振荡级数的逐项积分</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mi>&#x003C0;</mi><mo stretchy="false">]</mo></mrow></math></span> 取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mrow><mi>n</mi><mo>&#x02265;</mo><mn>1</mn></mrow></msub><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>n</mi></mrow></msup><mi>sin</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。证明可逐项积分并算头两项积分。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>每项绝对值至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>n</mi></mrow></msup></mrow></math></span>，几何级数可和，满足一致收敛判别。第一项积分为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x000B7;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，第二项覆盖一个完整正弦周期，积分为 0。取至第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 项时总积分遗漏量至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>N</mi></mrow></msup></mrow></math></span>。</p>
+<p><strong>实际决定需要保留多少项</strong></p>
+<p>记前 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 项之和为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>N</mi></msub></mrow></math></span>。因每项的绝对值至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>n</mi></mrow></msup></mrow></math></span>，任何 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x02208;</mo><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mi>&#x003C0;</mi><mo stretchy="false">]</mo></mrow></math></span> 处的尾差都不超过 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mrow><mi>n</mi><mo>&#x0003E;</mo><mi>N</mi></mrow></msub><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>n</mi></mrow></msup><mo>&#x0003D;</mo><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>N</mi></mrow></msup></mrow></math></span>。积分后总误差至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>N</mi></mrow></msup></mrow></math></span>。要求绝对误差小于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.01</mn></mrow></math></span>，取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>9</mn></mrow></math></span> 即可，因为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>512</mn><mo>&#x0003C;</mo><mn>0.01</mn></mrow></math></span>。这是一个可以在积分前确定的保守截断数。实际算出的偶数频率积分为零，还可能使真正误差更小。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若只算奇数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>，单项积分是什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mo>&#x0222B;</mo><mn>0</mn><mi>&#x003C0;</mi></msubsup><mi>sin</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mi>x</mi><mo stretchy="false">&#x00029;</mo><mi>d</mi><mi>x</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>n</mi><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span>，再乘系数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>n</mi></mrow></msup></mrow></math></span>。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 一致收敛判别与逐项积分</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-8-3.html">3.1 逐点收敛与一致收敛<span>实分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-9.html">3.1 数项级数、幂级数与收敛半径<span>微积分 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>有些级数每个位置都收敛，为什么仍不能自动逐项积分？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>点点不同的尾部可能在移动的小区间积累面积，需统一尾界、支配函数或其他独立的交换条件。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

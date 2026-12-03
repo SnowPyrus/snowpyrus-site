@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.6 上下文学习与参数更新 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.6 上下文学习与参数更新</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-1-5.html">1.5 预训练、指令微调与偏好信号<span>智能体与安全 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/agent-systems-and-security.html">智能体与安全</a></h2>
+      <details open><summary>第 1 章 · 读懂语言模型的输入与输出</summary><ol class="contents"><li><a href="../lessons/agent-systems-1-1.html"><span class="lesson-number">1.1</span><span>词元、分词与嵌入</span></a></li><li><a href="../lessons/agent-systems-1-2.html"><span class="lesson-number">1.2</span><span>位置编码与上下文窗口</span></a></li><li><a href="../lessons/agent-systems-1-3.html"><span class="lesson-number">1.3</span><span>注意力与多头注意力</span></a></li><li><a href="../lessons/agent-systems-1-4.html"><span class="lesson-number">1.4</span><span>仅解码器 Transformer与自回归生成</span></a></li><li><a href="../lessons/agent-systems-1-5.html"><span class="lesson-number">1.5</span><span>预训练、指令微调与偏好信号</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.6</span><span>上下文学习与参数更新</span></a></li></ol></details><details><summary>第 2 章 · 智能体怎样行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-2-1.html"><span class="lesson-number">2.1</span><span>智能体的观察、行动与反馈</span></a></li><li><a href="../lessons/agent-systems-2-2.html"><span class="lesson-number">2.2</span><span>工具调用与参数模式</span></a></li><li><a href="../lessons/agent-systems-minimal-tool.html"><span class="lesson-number">2.3</span><span>最小工具调用与验收用例</span></a></li><li><a href="../lessons/agent-systems-2-3.html"><span class="lesson-number">2.4</span><span>任务状态与持久化</span></a></li><li><a href="../lessons/agent-systems-2-4.html"><span class="lesson-number">2.5</span><span>任务分解与重新规划</span></a></li><li><a href="../lessons/agent-systems-2-5.html"><span class="lesson-number">2.6</span><span>工具调用失败、重试与状态核对</span></a></li><li><a href="../lessons/agent-systems-2-7.html"><span class="lesson-number">2.7</span><span>工作流、自治程度与执行预算</span></a></li><li><a href="../lessons/agent-systems-2-6.html"><span class="lesson-number">2.8</span><span>多智能体协作与结果合并</span></a></li><li><a href="../lessons/agent-systems-2-8.html"><span class="lesson-number">2.9</span><span>模型上下文协议与能力声明</span></a></li></ol></details><details><summary>第 3 章 · 从检索到有证据的回答</summary><ol class="contents"><li><a href="../lessons/agent-systems-3-1.html"><span class="lesson-number">3.1</span><span>检索、实体消歧与来源定位</span></a></li><li><a href="../lessons/agent-systems-3-2.html"><span class="lesson-number">3.2</span><span>检索增强生成</span></a></li><li><a href="../lessons/agent-systems-3-3.html"><span class="lesson-number">3.3</span><span>分块与上下文范围</span></a></li><li><a href="../lessons/agent-systems-3-4.html"><span class="lesson-number">3.4</span><span>幻觉与证据核查</span></a></li><li><a href="../lessons/agent-systems-3-5.html"><span class="lesson-number">3.5</span><span>倒排索引、稠密检索与重排序</span></a></li><li><a href="../lessons/agent-systems-3-6.html"><span class="lesson-number">3.6</span><span>会话记忆与记忆保留</span></a></li><li><a href="../lessons/agent-systems-3-7.html"><span class="lesson-number">3.7</span><span>BM25 相关性、混合检索与排序指标</span></a></li></ol></details><details><summary>第 4 章 · 怎样约束权限和行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-4-1.html"><span class="lesson-number">4.1</span><span>外部内容的信任边界与提示注入防护</span></a></li><li><a href="../lessons/agent-systems-4-2.html"><span class="lesson-number">4.2</span><span>身份验证与授权</span></a></li><li><a href="../lessons/agent-systems-4-3.html"><span class="lesson-number">4.3</span><span>最小权限与工具隔离</span></a></li><li><a href="../lessons/agent-systems-4-4.html"><span class="lesson-number">4.4</span><span>人工确认与审计日志</span></a></li><li><a href="../lessons/agent-systems-4-5.html"><span class="lesson-number">4.5</span><span>秘密管理与数据访问控制</span></a></li></ol></details><details><summary>第 5 章 · 怎样验收与改进系统</summary><ol class="contents"><li><a href="../lessons/agent-systems-5-1.html"><span class="lesson-number">5.1</span><span>端到端验收与证据核对（是否检到证据、回答是否正确使用证据）</span></a></li><li><a href="../lessons/agent-systems-5-2.html"><span class="lesson-number">5.2</span><span>提示敏感性与结果稳定性</span></a></li><li><a href="../lessons/agent-systems-5-3.html"><span class="lesson-number">5.3</span><span>语言模型评审与评分一致性</span></a></li><li><a href="../lessons/agent-systems-5-4.html"><span class="lesson-number">5.4</span><span>执行记录与事件复盘</span></a></li><li><a href="../lessons/agent-systems-5-5.html"><span class="lesson-number">5.5</span><span>检索评估与端到端归因</span></a></li><li><a href="../lessons/agent-systems-5-6.html"><span class="lesson-number">5.6</span><span>评测基准、标注一致性与基准污染</span></a></li></ol></details><details><summary>第 6 章 · 从实验到受控发布</summary><ol class="contents"><li><a href="../lessons/agent-systems-6-1.html"><span class="lesson-number">6.1</span><span>隔离试验与回归评估</span></a></li><li><a href="../lessons/agent-systems-6-2.html"><span class="lesson-number">6.2</span><span>发布门槛与降级路径</span></a></li><li><a href="../lessons/agent-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与安全验收</span></a></li></ol></details><details><summary>第 7 章 · 可验证的执行边界与评估</summary><ol class="contents"><li><a href="../lessons/agent-contract-state-machine.html"><span class="lesson-number">7.1</span><span>动作契约、允许的状态转移与权限不变式</span></a></li><li><a href="../lessons/agent-state-replay.html"><span class="lesson-number">7.2</span><span>轨迹回放、重复调用与状态一致性</span></a></li><li><a href="../lessons/agent-repeated-evaluation.html"><span class="lesson-number">7.3</span><span>重复评估、全通过率与配对区间</span></a></li><li><a href="../lessons/agent-budgeted-evaluation.html"><span class="lesson-number">7.4</span><span>成本–可靠性权衡、预算上限与终止验证</span></a></li><li><a href="../lessons/agent-independent-review-mastery.html"><span class="lesson-number">7.5</span><span>按任务分组估计重复试验的单次成功率、连续全成功率与至少一次成功率</span></a></li><li><a href="../lessons/agent-independent-review.html"><span class="lesson-number">7.6</span><span>验收协议、回归集与发布证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">上下文学习与参数持久性</a></li><li><a href="#understanding">对照请求、外部记忆与归因</a></li><li><a href="#example">例题 · 格式示例对同一模型输出的影响</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.6</span> 读懂语言模型的输入与输出</p>
+        <h1>上下文学习与参数更新</h1>
+        <p class="translation" lang="en">(In-context learning and parameter updates)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/agent-systems-1-5.html">《智能体与安全》1.5 预训练 (pretraining)、指令微调 (instruction tuning) 与偏好信号 (preference signal)</a></li></ul></section><p><strong>上下文学习（in-context learning）</strong>指模型在参数保持固定时，依据当前输入中的示例或说明改变任务表现。参数更新会改变模型本身；外部记忆则把资料存储在模型之外，在之后的请求中检索回来。三种机制都可能让第二次回答看起来比第一次更懂任务。</p>
+<section class="topic" id="method"><h2>上下文学习与参数持久性</h2><p>上下文学习通过示例改变条件输入，从而改变固定模型的输出分布，通常没有梯度更新。参数微调则运行优化算法改变模型权重，效果可跨会话保留。系统还可能把示例写入外部记忆并在新会话检索，这又是第三种机制。检查持久性时需要知道新请求究竟包含什么。</p>
+<p>可把一次回答写作条件分布 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>&#x003B8;</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x02223;</mo><mi>q</mi><mo>&#x0002C;</mo><mi>C</mi><mo>&#x0002C;</mo><mi>M</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 为问题，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> 是显式上下文，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 是本次实际取出的外部资料。改变 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> 后回答变化，只说明生成条件发生改变。若连 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 都没有记录，就不能从回答文本单独识别究竟是示例、记忆还是模型更新造成了变化。</p>
+</section><section class="topic" id="understanding"><h2>对照请求、外部记忆与归因</h2><p>先固定模型、分词器和解码设置，在新会话询问一个人工编号的类别。分别给出「甲类叫蓝」与「甲类叫绿」两套提示，若答案随之改变，说明模型利用了当前输入。再用真正空白的独立会话复测，同时核查最终输入没有系统自动取回这些示例。若不清理检索或会话摘要，观察到的跨会话延续有第三种解释，不能直接归到权重更新。</p>
+<p>可冻结模型与解码设置，对同一组独立问题配对比较有示例、去示例和替换示例的表现，并禁用或记录外部记忆。随机解码时应重复运行并按问题而非输出条数计算不确定性。这样的实验可以支持「在这些请求上示例改善了格式」；若要说明泛化到新任务，还需新任务上的对照。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>格式示例对同一模型输出的影响</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>参数摘要两次相同。第一条请求只有任务说明，第二条多了「词条甲 → 甲｜索书号」两个示例，新回答格式正确。给出最直接解释，并设计能排查外部记忆的对照。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>示例作为条件改变了生成，这与上下文学习一致。用相同版本、解码设置和独立会话，分别有无示例，核查最终输入中是否又检索回旧示例。若新会话仍含示例，不能据此证明参数改变。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若清空当前显示的对话却保留服务器端摘要，能否把它当作无示例的对照？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。应查看实际送进模型的消息与检索材料。界面显示为空并不保证上下文没有保留旧信息。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.6 上下文学习与参数更新</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-1-5.html">1.5 预训练、指令微调与偏好信号<span>智能体与安全 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>如何向同学区分「本次记住规则」与「以后都会遵守规则」？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>明确规则存在哪里、何时载入和谁能修改。同一窗口内的遵循，只能说明条件上下文中的表现；跨会话承诺还需持久状态或参数变更的独立证据。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 随机优化与收敛诊断 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 随机优化与收敛诊断</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-2.html">2.1 梯度下降与学习率<span>最优化 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-12.html">5.1 伪随机数发生器与随机性检验<span>数理统计 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/artificial-intelligence-6-3.html">《人工智能基础》6.3 策略梯度 (policy gradient) 与训练评估 (training evaluation)</a></li><li><a href="../lessons/deep-learning-2-3.html">《深度学习》2.3 小批量随机梯度下降 (mini-batch stochastic gradient descent)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/optimization.html">最优化</a></h2>
+      <details><summary>第 1 章 · 怎样写成优化问题</summary><ol class="contents"><li><a href="../lessons/mathematics-6-1.html"><span class="lesson-number">1.1</span><span>目标函数与可行域</span></a></li><li><a href="../lessons/optimization-linear-programming.html"><span class="lesson-number">1.2</span><span>线性规划与极点</span></a></li></ol></details><details><summary>第 2 章 · 无约束优化</summary><ol class="contents"><li><a href="../lessons/mathematics-6-2.html"><span class="lesson-number">2.1</span><span>梯度下降与学习率</span></a></li><li><a href="../lessons/optimization-newton-linesearch.html"><span class="lesson-number">2.2</span><span>线搜索、牛顿法与下降方向</span></a></li></ol></details><details><summary>第 3 章 · 凸性、约束与对偶</summary><ol class="contents"><li><a href="../lessons/optimization-convexity.html"><span class="lesson-number">3.1</span><span>凸集、凸函数与 Jensen 不等式</span></a></li><li><a href="../lessons/mathematics-6-3.html"><span class="lesson-number">3.2</span><span>凸优化与拉格朗日函数</span></a></li><li><a href="../lessons/optimization-duality.html"><span class="lesson-number">3.3</span><span>拉格朗日对偶、强对偶、互补松弛与 KKT 条件</span></a></li><li><a href="../lessons/mathematics-6-9.html"><span class="lesson-number">3.4</span><span>投影梯度、二次规划与约束求解</span></a></li></ol></details><details open><summary>第 4 章 · 非线性、随机与不可微目标</summary><ol class="contents"><li><a href="../lessons/mathematics-6-8.html"><span class="lesson-number">4.1</span><span>非线性最小二乘与可识别性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>随机优化与收敛诊断</span></a></li><li><a href="../lessons/optimization-proximal.html"><span class="lesson-number">4.3</span><span>次梯度、近端算子与稀疏优化</span></a></li></ol></details><details><summary>第 5 章 · 最优性与收敛性分析</summary><ol class="contents"><li><a href="../lessons/optimization-rates.html"><span class="lesson-number">5.1</span><span>光滑性、强凸性与收敛率</span></a></li><li><a href="../lessons/optimization-certificates.html"><span class="lesson-number">5.2</span><span>对偶证书、对偶间隙与残差</span></a></li><li><a href="../lessons/optimization-globalization.html"><span class="lesson-number">5.3</span><span>信赖域、模型充分下降与停机条件</span></a></li></ol></details><details><summary>第 6 章 · 大规模凸优化与分裂方法</summary><ol class="contents"><li><a href="../lessons/optimization-proximal-gradient.html"><span class="lesson-number">6.1</span><span>近端梯度、复合目标与软阈值</span></a></li><li><a href="../lessons/optimization-admm.html"><span class="lesson-number">6.2</span><span>交替方向乘子法与分裂残差</span></a></li><li><a href="../lessons/optimization-solver-study.html"><span class="lesson-number">6.3</span><span>求解器对照与最优性校验</span></a></li><li><a href="../lessons/optimization-solver-study-mastery.html"><span class="lesson-number">6.4</span><span>稀疏回归的可核对最优值</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">随机梯度、方差与步长</a></li><li><a href="#example">例题 · 随机梯度的稳态噪声</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 非线性、随机与不可微目标</p>
+        <h1>随机优化与收敛诊断</h1>
+        <p class="translation" lang="en">(stochastic optimization and convergence diagnostics)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-5-4.html">《概率论》3.1 联合分布 (joint distribution)、条件期望 (conditional expectation) 与协方差 (covariance)</a></li><li><a href="../lessons/mathematics-6-2.html">《最优化》2.1 梯度下降 (gradient descent) 与学习率 (learning rate)</a></li></ul></section><p><strong>随机近似</strong>　总体目标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>&#x02113;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mi>;</mi><mi>Z</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span> 经常无法精确求梯度，可用小批观测构造随机梯度。若给定当前参数的条件期望为真实梯度，且噪声有受控方差，才可将更新解释为有噪声的一阶优化。</p>
+<section class="topic" id="method"><h2>随机梯度、方差与步长</h2><p>在适当凸性与有界矩条件下，递减步长满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><msub><mi>&#x003B7;</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mo>&#x0221E;</mo><mo>&#x0002C;</mo><mo>&#x02211;</mo><msubsup><mi>&#x003B7;</mi><mi>k</mi><mn>2</mn></msubsup><mo>&#x0003C;</mo><mo>&#x0221E;</mo></mrow></math></span> 是经典收敛条件的一部分。固定步长通常保留噪声平台。诊断时在固定验证样本或独立批上比较，不把训练批损失下降当成总体保证。</p>
+<p><strong>常步长产生的波动</strong>　考虑一维 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，每次梯度观测为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo><msub><mi>&#x003BE;</mi><mi>k</mi></msub></mrow></math></span>，其中噪声独立于过去、均值零、方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span>。递推为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B7;</mi><mo stretchy="false">&#x00029;</mo><msub><mi>x</mi><mi>k</mi></msub><mo>&#x02212;</mo><mi>&#x003B7;</mi><msub><mi>&#x003BE;</mi><mi>k</mi></msub></mrow></math></span>。取二阶矩得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><msubsup><mi>x</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B7;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mi>E</mi><msubsup><mi>x</mi><mi>k</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msup><mi>&#x003B7;</mi><mn>2</mn></msup><mi>v</mi></mrow></math></span>。当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0003C;</mo><mi>&#x003B7;</mi><mo>&#x0003C;</mo><mn>2</mn></mrow></math></span>，长期二阶矩趋于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi><mi>v</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x02212;</mo><mi>&#x003B7;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。减小步长可降低稳态误差，但早期收敛更慢。固定步长下曲线波动并不单独意味着无下降信息。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>随机梯度的稳态噪声</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 等概率取 0 或 2，目标为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mi>Y</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">]</mo></mrow></math></span>。从总体最优点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 用一个样本做一步 SGD，步长为 0.2。求两种可能的更新点，以及更新后总体目标比最优值高多少。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>随机梯度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x02212;</mo><mi>Y</mi></mrow></math></span>，在 1 取 1 或 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>，条件均值为零。更新到 0.8 或 1.2，距最优 0.2。总体超额目标为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>0.02</mn></mrow></math></span>，说明在真最优也会被固定步长噪声推开。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若平均四个独立样本的梯度，同一位置下一步的期望超额目标是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>梯度均值方差从 1 变为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span>，步长平方乘它再除 2，得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.04</mn><mo>&#x0002F;</mo><mn>8</mn><mo>&#x0003D;</mo><mn>0.005</mn></mrow></math></span>。</p>
+</details>
+</section>
+<p>相关应用见<a href="mathematics-5-12.html">数理统计 5.1</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 随机优化与收敛诊断</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-2.html">2.1 梯度下降与学习率<span>最优化 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-12.html">5.1 伪随机数发生器与随机性检验<span>数理统计 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/artificial-intelligence-6-3.html">《人工智能基础》6.3 策略梯度 (policy gradient) 与训练评估 (training evaluation)</a></li><li><a href="../lessons/deep-learning-2-3.html">《深度学习》2.3 小批量随机梯度下降 (mini-batch stochastic gradient descent)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>如果四个样本其实完全重复，方差还会缩四倍吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不会。噪声完全相关时平均仍等于一次抽样，独立性是方差缩减的来源。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

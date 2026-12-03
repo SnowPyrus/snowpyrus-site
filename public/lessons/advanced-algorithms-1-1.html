@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 摊还分析与势能法 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 摊还分析与势能法</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-2.html">2.2 栈与队列<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/dsa-amortized-certificate.html">7.1 势能法、摊还复杂度与扩容策略<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-1-4.html">1.4 可持久化结构与路径复制<span>高级算法 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/dsa-amortized-certificate.html">《数据结构与算法》7.1 势能法 (potential method)、摊还复杂度 (amortized complexity) 与扩容策略 (resizing policy)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/advanced-algorithms.html">高级算法</a></h2>
+      <details open><summary>第 1 章 · 进阶分析与数据结构</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>摊还分析与势能法</span></a></li><li><a href="../lessons/advanced-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>平衡搜索树与旋转</span></a></li><li><a href="../lessons/advanced-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>线段树与树状数组</span></a></li><li><a href="../lessons/advanced-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>可持久化结构与路径复制</span></a></li></ol></details><details><summary>第 2 章 · 图上的结构与优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>强连通分量与缩点</span></a></li><li><a href="../lessons/advanced-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>负边权最短路与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>最大流与最小割</span></a></li><li><a href="../lessons/advanced-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>二分图匹配与最小费用流</span></a></li><li><a href="../lessons/advanced-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>拟阵与贪心最优性</span></a></li></ol></details><details><summary>第 3 章 · 随机算法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>随机选择与期望运行时间</span></a></li><li><a href="../lessons/advanced-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>概率尾界与成功概率放大</span></a></li><li><a href="../lessons/advanced-algorithms-3-3.html"><span class="lesson-number">3.3</span><span>拉斯维加斯算法与蒙特卡罗算法</span></a></li><li><a href="../lessons/advanced-algorithms-3-4.html"><span class="lesson-number">3.4</span><span>随机散列与随机采样</span></a></li><li><a href="../lessons/advanced-algorithms-3-5.html"><span class="lesson-number">3.5</span><span>伪随机输入与随机化保证</span></a></li></ol></details><details><summary>第 4 章 · 线性与整数优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>线性规划与多面体</span></a></li><li><a href="../lessons/advanced-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>有限维线性规划的弱对偶界与最优性证书</span></a></li><li><a href="../lessons/advanced-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>整数规划与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>线性规划算法与数值校验</span></a></li></ol></details><details><summary>第 5 章 · 怎样处理难问题</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>精确指数时间算法与分支定界</span></a></li><li><a href="../lessons/advanced-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>参数化算法与固定参数可解性</span></a></li><li><a href="../lessons/advanced-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>近似算法与近似比</span></a></li><li><a href="../lessons/advanced-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>线性规划舍入与整数性差距</span></a></li><li><a href="../lessons/advanced-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>原始–对偶近似与近似证书</span></a></li></ol></details><details><summary>第 6 章 · 数据规模和机器资源受限时怎么办</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>流式算法与摘要结构</span></a></li><li><a href="../lessons/advanced-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>外存算法与块传输</span></a></li><li><a href="../lessons/advanced-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>并行算法的工作量与关键路径</span></a></li><li><a href="../lessons/advanced-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>分布式算法与通信代价</span></a></li></ol></details><details><summary>第 7 章 · 在线、几何与谱方法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-7-1.html"><span class="lesson-number">7.1</span><span>在线算法与竞争比</span></a></li><li><a href="../lessons/advanced-algorithms-7-2.html"><span class="lesson-number">7.2</span><span>计算几何与凸包</span></a></li><li><a href="../lessons/advanced-algorithms-7-3.html"><span class="lesson-number">7.3</span><span>图拉普拉斯矩阵与谱划分</span></a></li><li><a href="../lessons/advanced-algorithms-7-4.html"><span class="lesson-number">7.4</span><span>元启发式、模拟退火、遗传算法与禁忌搜索</span></a></li><li><a href="../lessons/advanced-algorithms-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与算法选型</span></a></li></ol></details><details><summary>第 8 章 · 受限资源算法的上界和下界</summary><ol class="contents"><li><a href="../lessons/advanced-stream-sketch.html"><span class="lesson-number">8.1</span><span>频率矩、AMS 草图与相对误差</span></a></li><li><a href="../lessons/advanced-stream-lower-bounds.html"><span class="lesson-number">8.2</span><span>单向通信、Index 问题与流式空间下界</span></a></li><li><a href="../lessons/advanced-approx-certificate.html"><span class="lesson-number">8.3</span><span>可行解证书、松弛下界与近似差距</span></a></li><li><a href="../lessons/advanced-resource-evaluation-mastery.html"><span class="lesson-number">8.4</span><span>流式草图合并与随机种子</span></a></li><li><a href="../lessons/advanced-resource-evaluation.html"><span class="lesson-number">8.5</span><span>资源边界、误差分布与基线</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">摊还分析与势能法</a></li><li><a href="#method">势能函数与求和抵消</a></li><li><a href="#mechanism">双栈队列的搬运成本</a></li><li><a href="#example">例题 · 双栈队列的批量搬运成本</a></li><li><a href="#exercise">练习 · 后续出队的摊还费用</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 进阶分析与数据结构</p>
+        <h1>摊还分析与势能法</h1>
+        <p class="translation" lang="en">(Amortized Analysis by Potential)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-2-2.html">《数据结构与算法》2.2 栈 (stack) 与队列 (queue)</a></li><li><a href="../lessons/dsa-amortized-certificate.html">《数据结构与算法》7.1 势能法 (potential method)、摊还复杂度 (amortized complexity) 与扩容策略 (resizing policy)</a></li></ul></section><p><strong>摊还成本</strong>　摊还分析（amortized analysis）对任意合法操作序列的总成本给出确定性上界，允许个别步骤很贵。势能法（potential method）给数据结构状态 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span> 赋予势能 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A6;</mi><mo stretchy="false">&#x00028;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，并把本次存下或取出的势能计入该步的分析成本。</p>
+<section class="topic" id="concept"><h2>摊还分析与势能法</h2><div class="formal definition">
+<h3>定义 1.1.1</h3>
+<p>势能 Φ 是状态上非负的预存工作量。一次摊还成本等于实际成本加势能增量；若初始势能为零，整段实际总成本不超过摊还成本总和。</p>
+</div>
+<p>两栈实现一个队列时，偶尔一次出队会移动很多项。但每项一生最多从输入栈搬到输出栈一次。</p>
+</section><section class="topic" id="method"><h2>势能函数与求和抵消</h2><p>入队压进输入栈 I；出队先看输出栈 O，若空就把 I 逐项弹出压到 O，再从 O 弹出队首。让每次栈压弹各计 1，取 Φ=2|I|。</p>
+<p>若第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 步真实成本为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>i</mi></msub></mrow></math></span>，定义 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>c</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mi>&#x003A6;</mi><mo stretchy="false">&#x00028;</mo><msub><mi>D</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>&#x003A6;</mi><mo stretchy="false">&#x00028;</mo><msub><mi>D</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。于是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>c</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mi>&#x003A6;</mi><mo stretchy="false">&#x00028;</mo><msub><mi>D</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>&#x003A6;</mi><mo stretchy="false">&#x00028;</mo><msub><mi>D</mi><mi>m</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若初势能为零且任一可达状态势能非负，则摊还总额确是开销上界。若由非空结构起步，则初始势能须另计，不能白得一批预付工作。</p>
+<p>例如双栈队列一次搬一个元素需要从输入栈弹出、向输出栈压入。将输入栈每个元素计两单位势能，可在入队时存够这两次操作的成本。已经转入输出栈的元素不再被搬回，正是能用常数摊还成本支付整段操作的结构条件。</p>
+</section><section class="topic" id="mechanism"><h2>双栈队列的搬运成本</h2><p>每个入队项先付一次压入，未来若搬去输出栈还需一次从 I 弹出、一次压入 O。把尚未搬运元素的这两次工作记为 Φ=2|I|。一次搬 k 项使实际费用多 2k，却同时释放 2k 势能。对整段操作把势能增量相加，只剩末势能减初势能；从空开始且末势能非负，总实际成本便不超过总摊还成本。</p>
+<p><strong>扩容后的势能</strong>　作一个只追加的动态数组，容量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> 满时翻倍并复制 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> 项。设当前元素数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>，可取非负势能 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A6;</mi><mo>&#x0003D;</mo><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>2</mn><mi>n</mi><mo>&#x02212;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。普通追加使势能至多升 2，支付一次写入后的摊还成本至多 3。扩容前 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><mi>C</mi></mrow></math></span>，势能为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span>；扩容并写入后 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>n</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>C</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002C;</mo><msup><mi>C</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mn>2</mn><mi>C</mi></mrow></math></span>，势能为 2。这一步真实成本为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span>，摊还成本仍为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>2</mn><mo>&#x02212;</mo><mi>C</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span>。若另允许删除和自动缩容，势能变化与触发阈值要重新验证。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>双栈队列的批量搬运成本</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>连续入 A、B、C，后出一项。逐项核算势能。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>每次入队实际 1、势能增 2，摊还 3。出队搬三项需 6 次栈操作，另弹一次，共 7，势能从 6 降至 0，摊还 1。整段实际为 10，摊还和也为 10。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 后续出队的摊还费用</h2><section class="practice">
+<p>接着出 B，不搬运时实际与摊还各多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>从 O 弹一下，实际 1，I 仍空故势能不变，摊还仍为 1。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 摊还分析与势能法</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-2.html">2.2 栈与队列<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/dsa-amortized-certificate.html">7.1 势能法、摊还复杂度与扩容策略<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-1-4.html">1.4 可持久化结构与路径复制<span>高级算法 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/dsa-amortized-certificate.html">《数据结构与算法》7.1 势能法 (potential method)、摊还复杂度 (amortized complexity) 与扩容策略 (resizing policy)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么这是任意序列的结论而非期望？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>证明只使用操作及势能的确定性计数，没给输入或请求顺序引入概率分布。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

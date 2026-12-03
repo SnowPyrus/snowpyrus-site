@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.5 风险价格的横截面识别 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 风险价格的横截面识别</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-factors.html">3.1 套利定价理论、多因子模型与因子暴露<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-3-4.html">2.1 线性方程组、基与秩<span>线性代数 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/investments-cross-sectional-prices.html">《投资学与资产定价》5.2 Fama–MacBeth 两步回归 (Fama–MacBeth two-pass regression) 与风险价格 (price of risk)</a></li><li><a href="../lessons/investments-sdf-moments.html">《投资学与资产定价》5.6 选读 · 定价矩条件 (pricing moment conditions) 与广义矩估计 (GMM)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/investments-and-asset-pricing.html">投资学与资产定价</a></h2>
+      <details><summary>第 1 章 · 收益、风险与基准</summary><ol class="contents"><li><a href="../lessons/investments-returns.html"><span class="lesson-number">1.1</span><span>持有期收益、复合收益与基准</span></a></li><li><a href="../lessons/investments-portfolio-variance.html"><span class="lesson-number">1.2</span><span>投资组合、协方差与分散化</span></a></li></ol></details><details><summary>第 2 章 · 有效前沿与市场风险</summary><ol class="contents"><li><a href="../lessons/investments-efficient-frontier.html"><span class="lesson-number">2.1</span><span>两项风险资产的均值–方差优化与有效前沿</span></a></li><li><a href="../lessons/investments-equilibrium.html"><span class="lesson-number">2.2</span><span>无风险资产、资本配置线与切点组合</span></a></li><li><a href="../lessons/investments-capm.html"><span class="lesson-number">2.3</span><span>市场出清、市场组合与资本资产定价模型中的贝塔和系统性风险</span></a></li></ol></details><details><summary>第 3 章 · 多因子与市场证据</summary><ol class="contents"><li><a href="../lessons/investments-factors.html"><span class="lesson-number">3.1</span><span>套利定价理论、多因子模型与因子暴露</span></a></li><li><a href="../lessons/investments-efficiency.html"><span class="lesson-number">3.2</span><span>有效市场假说与行为金融</span></a></li></ol></details><details><summary>第 4 章 · 组合管理与绩效</summary><ol class="contents"><li><a href="../lessons/investments-active-passive.html"><span class="lesson-number">4.1</span><span>指数跟踪、主动权重与再平衡</span></a></li><li><a href="../lessons/investments-performance.html"><span class="lesson-number">4.2</span><span>风险调整绩效、跟踪误差与归因</span></a></li></ol></details><details open><summary>第 5 章 · 实证资产定价的模型与检验</summary><ol class="contents"><li><a href="../lessons/investments-factor-regression.html"><span class="lesson-number">5.1</span><span>时间序列回归、因子暴露与定价误差</span></a></li><li><a href="../lessons/investments-cross-sectional-prices.html"><span class="lesson-number">5.2</span><span>Fama–MacBeth 两步回归与风险价格</span></a></li><li><a href="../lessons/investments-model-diagnosis.html"><span class="lesson-number">5.3</span><span>特征与风险暴露、联合检验与模型比较</span></a></li><li><a href="../lessons/investments-empirical-study.html"><span class="lesson-number">5.4</span><span>资产定价报告、误差归因与样本外复核</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.5</span><span>风险价格的横截面识别</span></a></li><li><a href="../lessons/investments-sdf-moments.html"><span class="lesson-number">5.6</span><span>选读 · 定价矩条件与广义矩估计</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">暴露离散度与弱识别</a></li><li><a href="#example">暴露差距与斜率噪声放大</a></li><li><a href="#exercise">扩大横截面暴露跨度</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.5</span> 实证资产定价的模型与检验</p>
+        <h1>风险价格的横截面识别</h1>
+        <p class="translation" lang="en">(Cross-Sectional Identification of Risk Prices)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/investments-factors.html">《投资学与资产定价》3.1 套利定价理论 (arbitrage pricing theory, APT)、多因子模型 (multifactor model) 与因子暴露 (factor exposure)</a></li><li><a href="../lessons/mathematics-3-4.html">《线性代数》2.1 线性方程组 (linear system)、基 (basis) 与秩 (rank)</a></li></ul></section><p><strong>弱识别</strong>　当可用资产对因子的暴露极其接近时，它们可以提供很多收益记录，却很难揭示每增加一单位暴露对应的风险价格。识别强度取决于设计矩阵中独立变化的大小，也取决于收益噪声的尺度。</p>
+<section class="topic" id="method"><h2>暴露离散度与弱识别</h2><p>含截距的单因子截面斜率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003B2;</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>&#x003B2;</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>r</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>r</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003B2;</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>&#x003B2;</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>。分母为零则无法识别；很小时报价噪声、暴露估计误差会被放大。多因子要求暴露矩阵在扣去截距后有足够独立方向，报告奇异值或条件数并解释暴露尺度。</p>
+<p><strong>误差放大</strong>　对于两项资产，将横截面斜率写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>&#x003BB;</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mi>&#x00394;</mi><mi>R</mi><mo>&#x0002F;</mo><mi>&#x00394;</mi><mi>&#x003B2;</mi></mrow></math></span>。若只让第二项收益多记录 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi></mrow></math></span>，在暴露固定的前提下，斜率便多出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi><mo>&#x0002F;</mo><mi>&#x00394;</mi><mi>&#x003B2;</mi></mrow></math></span>。当暴露间距从 1 缩至 0.05，同一笔误差放大二十倍。若暴露本身会测错，分母的误差还可能改变斜率方向。更长的时间序列有助于精确估计各自收益，但若所有真正的暴露都相同，仍需能够提供不同暴露的测试资产才能区分截距和价格。</p>
+<p><strong>可检验的组合方向</strong>　设两个因子在所有测试资产上的暴露逐项满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B2;</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub><mo>&#x0003D;</mo><mn>2</mn><msub><mi>&#x003B2;</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub></mrow></math></span>。即使各资产在第一个因子上的暴露相差很大，预测的超额收益仍只能写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B2;</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>2</mn><msub><mi>&#x003BB;</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。价格组合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0.04</mn><mo>&#x0002C;</mo><mn>0.01</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0.02</mn><mo>&#x0002C;</mo><mn>0.02</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 给每项资产的预测完全相同。要分别识别两个价格，可新增对第二因子有独立暴露的资产，并检查它的暴露估计是否足够精确。复制同一类资产的收益记录不会提供缺少的横截面方向。</p>
+</section><section class="topic" id="example"><h2>暴露差距与斜率噪声放大</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>两个组合的贝塔为 1 与 1.01，超额收益为 5% 与 5.1%。算隐含风险价格及对第二个收益的敏感度。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>斜率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.1</mn><mo>&#x0002F;</mo><mn>0.01</mn><mo>&#x0003D;</mo><mn>10</mn></mrow></math></span> 个百分点每单位贝塔。第二个收益再加 0.1 个百分点，斜率变成 20 个百分点，几乎相同的资产不足以精确反推风险价格。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>扩大横截面暴露跨度</h2><section class="practice">
+<h3>练习</h3>
+<p>若第二个贝塔是 2，同样的报价扰动对斜率影响多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>贝塔差为一，斜率只增加 0.1 个百分点。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 风险价格的横截面识别</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-factors.html">3.1 套利定价理论、多因子模型与因子暴露<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-3-4.html">2.1 线性方程组、基与秩<span>线性代数 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/investments-cross-sectional-prices.html">《投资学与资产定价》5.2 Fama–MacBeth 两步回归 (Fama–MacBeth two-pass regression) 与风险价格 (price of risk)</a></li><li><a href="../lessons/investments-sdf-moments.html">《投资学与资产定价》5.6 选读 · 定价矩条件 (pricing moment conditions) 与广义矩估计 (GMM)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>怎样设计更有辨识力的测试资产？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>让组合在待估因子上的暴露有足够跨度，并检查其他因子没有同步共线；保留收益测量和交易可行性的一致性。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

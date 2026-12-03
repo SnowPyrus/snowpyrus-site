@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.4 端到端测量、握手时延与假设驱动排障 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.4 端到端测量、握手时延与假设驱动排障</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/network-queue-dynamics.html">8.2 队列积压、缓冲膨胀与流间公平<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-4-4.html">6.4 网络诊断、抓包与时延分解<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-4-3.html">2.2 超文本传输协议与传输层安全<span>计算机网络 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/network-protocol-study.html">《计算机网络》8.5 协议对照 (protocol comparison) 与可复跑测量 (reproducible measurement)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-1.html"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="../lessons/computer-networks-1-3.html"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="../lessons/computer-networks-2-1.html"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="../lessons/computer-systems-4-3.html"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="../lessons/computer-networks-2-3.html"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="../lessons/computer-networks-4-1.html"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="../lessons/computer-networks-4-2.html"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="../lessons/computer-networks-4-3.html"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="../lessons/computer-networks-4-4.html"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="../lessons/computer-networks-5-1.html"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="../lessons/computer-networks-5-3.html"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-5.html"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="../lessons/computer-systems-4-7.html"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="../lessons/computer-systems-4-4.html"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="../lessons/computer-networks-7-1.html"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details open><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="../lessons/network-congestion-analysis.html"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="../lessons/network-protocol-study-mastery.html"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">端到端测量、握手时延与假设驱动排障</a></li><li><a href="#method">连接状态分层与假设检验</a></li><li><a href="#mechanism">冷连接、复用连接与首响应分解</a></li><li><a href="#example">例题 · 请求差异的配对诊断</a></li><li><a href="#exercise">练习 · 首字节时间的变化</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>8.4</span> 协议行为与网络测量</p>
+        <h1>端到端测量、握手时延与假设驱动排障</h1>
+        <p class="translation" lang="en">(Handshake Latency and Diagnosis)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/network-queue-dynamics.html">《计算机网络》8.2 队列积压 (queue buildup)、缓冲膨胀 (bufferbloat) 与流间公平 (flow fairness)</a></li><li><a href="../lessons/computer-systems-4-4.html">《计算机网络》6.4 网络诊断 (network diagnostics)、抓包 (packet capture) 与时延分解 (latency breakdown)</a></li><li><a href="../lessons/computer-systems-4-3.html">《计算机网络》2.2 超文本传输协议 (Hypertext Transfer Protocol, HTTP) 与传输层安全 (Transport Layer Security, TLS)</a></li></ul></section><p><strong>测量分组</strong>　握手时延只属于实际建立相应会话的请求。已有连接、恢复会话、首次连接和与代理通信的请求可能经过不同阶段。若把它们合并成一个平均耗时，客户端模式变化就会看起来像网络路径或服务器性能变化。</p>
+<section class="topic" id="concept"><h2>端到端测量、握手时延与假设驱动排障</h2><div class="formal definition">
+<h3>定义 8.4.1</h3>
+<p>握手时延取决于协议版本、连接状态、往返和重试。端到端测量应给出起止事件与资源是否冷启动；假设驱动排障为每个候选机制指定能将其与其他机制区分的证据。</p>
+</div>
+<p>用户在同一网络上访问同一服务时，首次打开明显慢于接着刷新。握手成本只是一个可检验的候选。</p>
+</section><section class="topic" id="method"><h2>连接状态分层与假设检验</h2><p>记录解析完成、传输与 TLS 完成、请求发出、首字节、末字节。将冷连接与已复用连接分层，并保持域名缓存、资源大小、服务器负载等条件可比。</p>
+<p>设冷请求平均耗时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow></math></span>，复用请求平均耗时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mi>w</mi></msub></mrow></math></span>，冷请求比例为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>，混合均值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><msub><mi>T</mi><mi>c</mi></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><msub><mi>T</mi><mi>w</mi></msub></mrow></math></span>。即使两组各自都没有变慢，只要 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 增大，整体均值也可能升高。因此比较两天的观测时，应同时报告分组耗时和构成比例，而不应先把总差异解释成握手变慢。</p>
+<p>对每个冷请求标记名称解析、传输连接、身份协商和首字节阶段，只在实际发生的阶段报告时长。若某阶段被缓存或与其他阶段重叠，则按可观察事件而非预设常数估计。提出「返回路径变慢」等假设时，还要给出能与服务端排队区分的测量或受控条件，否则结论只能覆盖端到端总量。</p>
+</section><section class="topic" id="mechanism"><h2>冷连接、复用连接与首响应分解</h2><p>若一次所谓热请求换了目标后端或已关闭的连接，它也可能重新握手。通过连接标识与握手事件确认复用后，才有理由从热路径中消去建连耗时。若冷热仍返回不同资源大小，末字节持续时间会改变，应把首字节前与正文传输分别比较；只减两个总时间可能把正文大小差也算成握手节省。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>请求差异的配对诊断</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>冷请求分段为 DNS 10、建连 30、加密 30、请求至首字节 45、收正文 5 ms；热请求总 50 ms。冷请求各段合计多少？要把冷热差额归给前三阶段，还需确认哪些条件？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>冷总计 120 ms。若热请求确实复用连接、DNS 不在本次区间且后两段仍为 45 和 5，则节省的 70 ms 正好等于前三段。只给总量时不能确认这种分解。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 首字节时间的变化</h2><section class="practice">
+<p>若热请求的请求至首字节仅 10 ms，还应检查什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>核对 CDN 或服务端缓存、后端队列与请求内容；复用握手不能解释发送完成后的 35 ms 差异。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.4 端到端测量、握手时延与假设驱动排障</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/network-queue-dynamics.html">8.2 队列积压、缓冲膨胀与流间公平<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-4-4.html">6.4 网络诊断、抓包与时延分解<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-4-3.html">2.2 超文本传输协议与传输层安全<span>计算机网络 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/network-protocol-study.html">《计算机网络》8.5 协议对照 (protocol comparison) 与可复跑测量 (reproducible measurement)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何应按连接或请求标识匹配事件？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>并行请求的事件可交错，按时间邻近拼接可能把甲的握手与乙的响应错误相连。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

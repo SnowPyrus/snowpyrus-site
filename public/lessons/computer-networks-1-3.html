@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.3 分组交换、排队与端到端时延 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 分组交换、排队与端到端时延</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-2.html">1.2 分层、封装与网络寻址<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-2-5.html">1.3 执行时间、吞吐量与加速比<span>计算机组成原理 · 延伸</span></a><a class="graph-neighbor" href="../lessons/computer-systems-9-5.html">6.1 分布式作业与背压<span>分布式系统 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-birth-death.html">《随机过程》2.2 连续时间马尔可夫链 (continuous-time Markov chain)、生成矩阵 (generator matrix) 与生灭过程 (birth–death process)</a></li><li><a href="../lessons/computer-networks-2-3.html">《计算机网络》2.3 HTTP 缓存 (HTTP caching)、代理 (proxy) 与内容分发网络 (content delivery network, CDN)</a></li><li><a href="../lessons/computer-systems-4-8.html">《计算机网络》3.3 流量控制 (flow control) 与拥塞控制 (congestion control)</a></li><li><a href="../lessons/computer-networks-5-3.html">《计算机网络》5.3 无线局域网 (wireless local area network)、争用 (contention) 与链路重传 (link retransmission)</a></li><li><a href="../lessons/computer-systems-4-4.html">《计算机网络》6.4 网络诊断 (network diagnostics)、抓包 (packet capture) 与时延分解 (latency breakdown)</a></li><li><a href="../lessons/network-congestion-analysis.html">《计算机网络》8.1 拥塞窗口 (congestion window)、重传超时 (retransmission timeout) 与带宽时延积 (bandwidth–delay product)</a></li><li><a href="../lessons/network-protocol-study-mastery.html">《计算机网络》8.6 端到端测量的可识别性 (measurement identifiability)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details open><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-1.html"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="../lessons/computer-networks-2-1.html"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="../lessons/computer-systems-4-3.html"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="../lessons/computer-networks-2-3.html"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="../lessons/computer-networks-4-1.html"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="../lessons/computer-networks-4-2.html"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="../lessons/computer-networks-4-3.html"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="../lessons/computer-networks-4-4.html"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="../lessons/computer-networks-5-1.html"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="../lessons/computer-networks-5-3.html"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-5.html"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="../lessons/computer-systems-4-7.html"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="../lessons/computer-systems-4-4.html"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="../lessons/computer-networks-7-1.html"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="../lessons/network-congestion-analysis.html"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="../lessons/network-end-to-end-diagnosis.html"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="../lessons/network-protocol-study-mastery.html"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">分组交换、排队与端到端时延</a></li><li><a href="#method">发送、传播与排队时延</a></li><li><a href="#mechanism">多分组传输的链路流水</a></li><li><a href="#example">例题 · 双跳链路的分组时延</a></li><li><a href="#exercise">练习 · 连续分组的流水线效应</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.3</span> 从一次请求读懂网络</p>
+        <h1>分组交换、排队与端到端时延</h1>
+        <p class="translation" lang="en">(Packet Switching and Delay)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-4-2.html">《计算机网络》1.2 分层 (layering)、封装 (encapsulation) 与网络寻址 (network addressing)</a></li></ul></section><p><strong>存储转发</strong>　分组交换让多条业务流在链路上共享传输机会。一个分组从源到目的经历处理、排队、把比特送上链路的发送时延，以及信号在物理介质中的传播时延。提高带宽主要缩短发送时间，并不自动缩短传播距离或消除前方队列。</p>
+<section class="topic" id="concept"><h2>分组交换、排队与端到端时延</h2><div class="formal definition">
+<h3>定义 1.3.1</h3>
+<p>分组交换在共享链路上按包调度。单跳时延可分处理、排队、传输和传播；传输时延 L/R 随包大小变化，传播时延 d/v 取决于距离与介质。</p>
+</div>
+<p>一段 1000 字节的数据进入一条慢链路时，既需要把比特送上链路，也要等待信号传播到另一端。</p>
+</section><section class="topic" id="method"><h2>发送、传播与排队时延</h2><p>统一比特、秒和距离单位，多跳存储转发对同一包逐段求和。在分组流水线中，不同包的多跳时间可以重叠，不能把整批视作单个大包。</p>
+<p>同一个排队模型也适用于应用阶段之间的等待。<a href="computer-systems-9-5.html">背压算例</a>从输入和服务速率算出缓冲区填满所需时间。</p>
+<p>设分组长 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span> 比特，链路速率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 比特每秒，发送时延为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0002F;</mo><mi>R</mi></mrow></math></span>。长度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 的链路若传播速度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span>，首比特从一端到另一端需要 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0002F;</mo><mi>v</mi></mrow></math></span>。对两个相同速率的链路，在完整存储再转发、无排队且忽略处理及传播的教学模型中，一包需要两次 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0002F;</mo><mi>R</mi></mrow></math></span>。第二个包可以在第一包占用第二跳时占用第一跳，因此 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 个等长包完成共需 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mi>L</mi><mo>&#x0002F;</mo><mi>R</mi></mrow></math></span>。</p>
+<p>两跳不同速率时，稳态吞吐受较慢链路限制，上游比下游快还可能在中间结点积压。计算单包完成时间应沿该包累加，而计算多个包总耗时则需把每条链路的空闲和占用画在共同时间线上。直接把单包时间乘以包数会漏掉跨包重叠。</p>
+</section><section class="topic" id="mechanism"><h2>多分组传输的链路流水</h2><p>两跳存储转发中，每跳传输需 1 毫秒，传播需 2 毫秒。第一包最后一位第 3 毫秒到路由器，第 6 毫秒到目的地。第二包可在源端第 1 毫秒就开传，第 4 毫秒完整到路由器；此时第二跳恰传完第一包，可以接着传第二包，后者第 7 毫秒到达。传播、传输和等待涉及的资源不同。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>双跳链路的分组时延</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>包 1000 字节，两条各 8 Mbit/s 链路，每跳传播 2 ms，忽略其余开销。按整包存储转发，分别求每跳传输与传播时延，以及整包到达目的端的时间。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>每跳传输 8000/8,000,000=1 ms，加传播为 3 ms。存储转发按两跳串行，整包到达用 6 ms。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 连续分组的流水线效应</h2><section class="practice">
+<p>两个同样大小的包连续发送，何时第二包完整抵达？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>均衡无排队冲突的流水线每 1 ms 可完成一包，因此第二包在 7 ms 到达；传播不要求停止发送下一包。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 分组交换、排队与端到端时延</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-2.html">1.2 分层、封装与网络寻址<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-2-5.html">1.3 执行时间、吞吐量与加速比<span>计算机组成原理 · 延伸</span></a><a class="graph-neighbor" href="../lessons/computer-systems-9-5.html">6.1 分布式作业与背压<span>分布式系统 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-birth-death.html">《随机过程》2.2 连续时间马尔可夫链 (continuous-time Markov chain)、生成矩阵 (generator matrix) 与生灭过程 (birth–death process)</a></li><li><a href="../lessons/computer-networks-2-3.html">《计算机网络》2.3 HTTP 缓存 (HTTP caching)、代理 (proxy) 与内容分发网络 (content delivery network, CDN)</a></li><li><a href="../lessons/computer-systems-4-8.html">《计算机网络》3.3 流量控制 (flow control) 与拥塞控制 (congestion control)</a></li><li><a href="../lessons/computer-networks-5-3.html">《计算机网络》5.3 无线局域网 (wireless local area network)、争用 (contention) 与链路重传 (link retransmission)</a></li><li><a href="../lessons/computer-systems-4-4.html">《计算机网络》6.4 网络诊断 (network diagnostics)、抓包 (packet capture) 与时延分解 (latency breakdown)</a></li><li><a href="../lessons/network-congestion-analysis.html">《计算机网络》8.1 拥塞窗口 (congestion window)、重传超时 (retransmission timeout) 与带宽时延积 (bandwidth–delay product)</a></li><li><a href="../lessons/network-protocol-study-mastery.html">《计算机网络》8.6 端到端测量的可识别性 (measurement identifiability)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何链路利用率接近满载时小突发会增加时延？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>到达超过瞬时服务能力的工作积成队列，长期可用的空闲服务量越少，积压消散越慢。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

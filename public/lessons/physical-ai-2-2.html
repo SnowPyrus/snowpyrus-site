@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 自由度、构型空间与工作空间 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 自由度、构型空间与工作空间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/physical-ai-2-1.html">2.1 坐标系、姿态与刚体变换<span>物理人工智能 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/physical-ai-2-3.html">《物理人工智能》2.3 正向运动学 (forward kinematics) 与逆向运动学 (inverse kinematics)</a></li><li><a href="../lessons/physical-ai-5-2.html">《物理人工智能》5.2 路径规划 (path planning) 与碰撞约束 (collision constraint)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/physical-ai.html">物理人工智能</a></h2>
+      <details><summary>第 1 章 · 机器怎样知道外面发生了什么</summary><ol class="contents"><li><a href="../lessons/physical-ai-1-1.html"><span class="lesson-number">1.1</span><span>传感器与观测</span></a></li><li><a href="../lessons/physical-ai-1-2.html"><span class="lesson-number">1.2</span><span>时间同步与测量延迟</span></a></li><li><a href="../lessons/physical-ai-1-3.html"><span class="lesson-number">1.3</span><span>传感器标定与测量漂移</span></a></li><li><a href="../lessons/physical-ai-1-4.html"><span class="lesson-number">1.4</span><span>测量噪声与误差模型</span></a></li></ol></details><details open><summary>第 2 章 · 从坐标到机器人运动</summary><ol class="contents"><li><a href="../lessons/physical-ai-2-1.html"><span class="lesson-number">2.1</span><span>坐标系、姿态与刚体变换</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>自由度、构型空间与工作空间</span></a></li><li><a href="../lessons/physical-ai-2-3.html"><span class="lesson-number">2.3</span><span>正向运动学与逆向运动学</span></a></li><li><a href="../lessons/physical-ai-2-4.html"><span class="lesson-number">2.4</span><span>速度运动学与奇异位形</span></a></li><li><a href="../lessons/robot-jacobian-statics.html"><span class="lesson-number">2.5</span><span>二关节机械臂的静力学与雅可比转置的末端力到关节力矩映射</span></a></li><li><a href="../lessons/physical-ai-2-5.html"><span class="lesson-number">2.6</span><span>外参标定与坐标配准</span></a></li><li><a href="../lessons/physical-ai-2-6.html"><span class="lesson-number">2.7</span><span>空间表示、占据栅格与点云</span></a></li></ol></details><details><summary>第 3 章 · 感知、定位与状态估计</summary><ol class="contents"><li><a href="../lessons/physical-ai-3-1.html"><span class="lesson-number">3.1</span><span>感知与观测模型</span></a></li><li><a href="../lessons/physical-ai-3-2.html"><span class="lesson-number">3.2</span><span>状态估计与部分可观测性</span></a></li><li><a href="../lessons/physical-ai-3-3.html"><span class="lesson-number">3.3</span><span>传感器融合与卡尔曼滤波</span></a></li><li><a href="../lessons/physical-ai-3-4.html"><span class="lesson-number">3.4</span><span>定位、建图与同时定位建图</span></a></li><li><a href="../lessons/physical-ai-3-5.html"><span class="lesson-number">3.5</span><span>非线性状态估计、扩展与无迹卡尔曼滤波与粒子滤波</span></a></li><li><a href="../lessons/physical-ai-3-6.html"><span class="lesson-number">3.6</span><span>图优化建图与回环约束</span></a></li></ol></details><details><summary>第 4 章 · 动力学与反馈控制</summary><ol class="contents"><li><a href="../lessons/physical-ai-4-1.html"><span class="lesson-number">4.1</span><span>开环控制、闭环控制与停止距离</span></a></li><li><a href="../lessons/physical-ai-4-2.html"><span class="lesson-number">4.2</span><span>动力学、执行器与状态空间模型</span></a></li><li><a href="../lessons/physical-ai-4-3.html"><span class="lesson-number">4.3</span><span>闭环稳定性与 PID 控制</span></a></li><li><a href="../lessons/physical-ai-4-4.html"><span class="lesson-number">4.4</span><span>执行器饱和与控制延迟</span></a></li><li><a href="../lessons/physical-ai-4-5.html"><span class="lesson-number">4.5</span><span>状态反馈、可控性与可观性</span></a></li><li><a href="../lessons/physical-ai-4-6.html"><span class="lesson-number">4.6</span><span>线性二次调节与模型预测控制</span></a></li><li><a href="../lessons/physical-ai-4-7.html"><span class="lesson-number">4.7</span><span>力控制、位置–力混合控制与顺应性</span></a></li></ol></details><details><summary>第 5 章 · 从规划到行动</summary><ol class="contents"><li><a href="../lessons/physical-ai-5-1.html"><span class="lesson-number">5.1</span><span>感知–规划–行动与任务状态</span></a></li><li><a href="../lessons/physical-ai-5-2.html"><span class="lesson-number">5.2</span><span>路径规划与碰撞约束</span></a></li><li><a href="../lessons/physical-ai-sampling-planners.html"><span class="lesson-number">5.3</span><span>采样运动规划、概率完备性与渐近最优性</span></a></li><li><a href="../lessons/physical-ai-5-3.html"><span class="lesson-number">5.4</span><span>轨迹生成与时间参数化</span></a></li><li><a href="../lessons/physical-ai-5-4.html"><span class="lesson-number">5.5</span><span>多机器人协作与资源竞争</span></a></li><li><a href="../lessons/physical-ai-5-5.html"><span class="lesson-number">5.6</span><span>模仿学习与策略验证</span></a></li></ol></details><details><summary>第 6 章 · 真实环境里怎样评估</summary><ol class="contents"><li><a href="../lessons/physical-ai-6-1.html"><span class="lesson-number">6.1</span><span>仿真、软件在环与硬件在环</span></a></li><li><a href="../lessons/physical-ai-6-2.html"><span class="lesson-number">6.2</span><span>仿真到现实的差距与域随机化</span></a></li><li><a href="../lessons/physical-ai-6-3.html"><span class="lesson-number">6.3</span><span>端到端延迟与实时性</span></a></li><li><a href="../lessons/physical-ai-6-4.html"><span class="lesson-number">6.4</span><span>重复试验与场景覆盖</span></a></li></ol></details><details><summary>第 7 章 · 出现故障时怎样保持安全</summary><ol class="contents"><li><a href="../lessons/physical-ai-7-1.html"><span class="lesson-number">7.1</span><span>控制权移交与人工接管</span></a></li><li><a href="../lessons/physical-ai-7-2.html"><span class="lesson-number">7.2</span><span>失效模式、冗余与安全停机</span></a></li><li><a href="../lessons/physical-ai-7-3.html"><span class="lesson-number">7.3</span><span>重复命令与物理副作用</span></a></li><li><a href="../lessons/physical-ai-7-4.html"><span class="lesson-number">7.4</span><span>事件时间线与责任记录</span></a></li><li><a href="../lessons/physical-ai-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与安全验收</span></a></li></ol></details><details><summary>第 8 章 · 估计到控制的联合验证</summary><ol class="contents"><li><a href="../lessons/physical-ai-estimation-geometry.html"><span class="lesson-number">8.1</span><span>位姿扰动、协方差传播与观测雅可比</span></a></li><li><a href="../lessons/physical-ai-observability.html"><span class="lesson-number">8.2</span><span>可观性、规范自由度与因子图</span></a></li><li><a href="../lessons/physical-ai-mpc-feasibility.html"><span class="lesson-number">8.3</span><span>滚动时域控制、终端约束与递归可行性</span></a></li><li><a href="../lessons/physical-ai-closed-loop-uncertainty.html"><span class="lesson-number">8.4</span><span>闭环误差、不确定性界与安全停机</span></a></li><li><a href="../lessons/physical-ai-professional-report-mastery.html"><span class="lesson-number">8.5</span><span>观测可辨识性与噪声放大</span></a></li><li><a href="../lessons/physical-ai-professional-report.html"><span class="lesson-number">8.6</span><span>仿真验证、安全案例与失败复盘</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">独立构型参数与末端可达集合</a></li><li><a href="#example">例题 · 双杆绘图机构的可达半径</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 从坐标到机器人运动</p>
+        <h1>自由度、构型空间与工作空间</h1>
+        <p class="translation" lang="en">(Degrees of Freedom, Configuration and Workspace)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/physical-ai-2-1.html">《物理人工智能》2.1 坐标系 (coordinate frame)、姿态 (pose) 与刚体变换 (rigid-body transformation)</a></li></ul></section><p><strong>三个空间概念</strong>　自由度（degree of freedom）是描述机构局部构型所需的独立参数数目。构型空间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝒬</mi></mrow></math></span> 含所有允许的关节状态，工作空间是给定任务映射 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math></span> 的像 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>𝒬</mi><mo stretchy="false">)</mo></mrow></math></span>。任务若同时指定末端朝向，其工作空间便与只指定位置时不同。</p>
+<section class="topic" id="method"><h2>独立构型参数与末端可达集合</h2><p><strong>平面两杆机构</strong>　设两根杆长度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>l</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>l</mi><mn>2</mn></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 且两关节全转、无碰撞约束。末端到基座的距离满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>&#x0003D;</mo><msubsup><mi>l</mi><mn>1</mn><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>l</mi><mn>2</mn><mn>2</mn></msubsup><mo>&#x0002B;</mo><mn>2</mn><msub><mi>l</mi><mn>1</mn></msub><msub><mi>l</mi><mn>2</mn></msub><mi>cos</mi><msub><mi>q</mi><mn>2</mn></msub></mrow></math></span>，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>l</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>l</mi><mn>2</mn></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mi>r</mi><mo>&#x02264;</mo><msub><mi>l</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>l</mi><mn>2</mn></msub></mrow></math></span>。改变第一关节即可将一个半径上的点旋到任意方位。两转角各按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></math></span> 周期识别，完整构型空间可表示为两个圆的直积。限位或自碰撞会在构型空间删去一部分点，真实可达区域也随之改变。</p>
+<p><strong>多值原像</strong>　取两杆都长一米、目标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。从横向伸出再转向纵向，或从纵向伸出再向横向回折，两种肘形都命中目标，关节角分别可取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。只观测笔尖时两者不可区分，检查中间杆与桌面障碍的距离却可能给出不同结果。规划时仅知道目标落在工作空间内，尚不足以选出一条无碰撞的关节轨迹。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>双杆绘图机构的可达半径</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>平面两旋转关节臂，杆长 3、1 厘米，关节可自由旋转、无障碍。笔尖距底座距离的范围是多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两杆同向时最大 4，反向时最小 2；夹角连续，故工作空间为半径 2 至 4 的闭圆环。构型由两个角给出，是两个圆的乘积。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若把第二杆改为 3 厘米，笔尖到基座的最小、最大距离各是多少？中心点可对应哪些构型？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>最小半径变为零、最大 6，位置工作空间是闭圆盘；在中心时第一关节角可任意，说明同一点可对应许多构型。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 自由度、构型空间与工作空间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/physical-ai-2-1.html">2.1 坐标系、姿态与刚体变换<span>物理人工智能 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/physical-ai-2-3.html">《物理人工智能》2.3 正向运动学 (forward kinematics) 与逆向运动学 (inverse kinematics)</a></li><li><a href="../lessons/physical-ai-5-2.html">《物理人工智能》5.2 路径规划 (path planning) 与碰撞约束 (collision constraint)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>笔尖任务有两个坐标是否意味着每个位置一定恰有一解？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>维数相同不保证映射一一对应，边界、奇异点、关节限制和多分支都可改解的数量。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.3 语义保持与可观察行为 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 语义保持与可观察行为</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-principles-1-2.html">1.2 前端、中端与后端<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/theoretical-computer-science-4-1.html">4.1 操作语义与求值规则<span>理论计算机科学 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-7-2.html">《编译原理》3.3 解释执行 (interpretation)、求值 (evaluation) 与运行时状态 (runtime state)</a></li><li><a href="../lessons/compiler-principles-5-1.html">《编译原理》5.1 常量传播 (constant propagation)、死代码消除 (dead-code elimination) 与优化验证 (optimization validation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/compiler-principles.html">编译原理</a></h2>
+      <details open><summary>第 1 章 · 从程序文本到执行</summary><ol class="contents"><li><a href="../lessons/compiler-principles-1-1.html"><span class="lesson-number">1.1</span><span>编译器、解释器与程序输入输出</span></a></li><li><a href="../lessons/compiler-principles-1-2.html"><span class="lesson-number">1.2</span><span>前端、中端与后端</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.3</span><span>语义保持与可观察行为</span></a></li></ol></details><details><summary>第 2 章 · 词法与语法分析</summary><ol class="contents"><li><a href="../lessons/compiler-principles-2-1.html"><span class="lesson-number">2.1</span><span>词法分析、词法单元与正则表达式</span></a></li><li><a href="../lessons/computer-systems-7-1.html"><span class="lesson-number">2.2</span><span>语法分析、上下文无关文法与抽象语法树</span></a></li><li><a href="../lessons/compiler-principles-2-3.html"><span class="lesson-number">2.3</span><span>递归下降、预测分析与移进归约</span></a></li></ol></details><details><summary>第 3 章 · 名字、类型与语义</summary><ol class="contents"><li><a href="../lessons/compiler-principles-3-1.html"><span class="lesson-number">3.1</span><span>作用域、名字绑定与符号表</span></a></li><li><a href="../lessons/computer-systems-7-5.html"><span class="lesson-number">3.2</span><span>类型系统、静态检查与语言范式</span></a></li><li><a href="../lessons/computer-systems-7-2.html"><span class="lesson-number">3.3</span><span>解释执行、求值与运行时状态</span></a></li></ol></details><details><summary>第 4 章 · 中间表示与程序分析</summary><ol class="contents"><li><a href="../lessons/computer-systems-7-3.html"><span class="lesson-number">4.1</span><span>中间表示、基本块与控制流图</span></a></li><li><a href="../lessons/compiler-principles-4-2.html"><span class="lesson-number">4.2</span><span>支配关系与静态单赋值</span></a></li><li><a href="../lessons/compiler-principles-4-3.html"><span class="lesson-number">4.3</span><span>数据流分析、活跃变量与不动点</span></a></li></ol></details><details><summary>第 5 章 · 优化与正确性</summary><ol class="contents"><li><a href="../lessons/compiler-principles-5-1.html"><span class="lesson-number">5.1</span><span>常量传播、死代码消除与优化验证</span></a></li><li><a href="../lessons/compiler-principles-5-2.html"><span class="lesson-number">5.2</span><span>别名分析与副作用</span></a></li><li><a href="../lessons/compiler-principles-5-3.html"><span class="lesson-number">5.3</span><span>循环不变代码外提与性能测量</span></a></li></ol></details><details><summary>第 6 章 · 目标代码与运行时</summary><ol class="contents"><li><a href="../lessons/compiler-principles-6-1.html"><span class="lesson-number">6.1</span><span>指令选择与目标指令集</span></a></li><li><a href="../lessons/compiler-principles-6-2.html"><span class="lesson-number">6.2</span><span>寄存器分配、溢出到栈与调用约定</span></a></li><li><a href="../lessons/computer-systems-7-4.html"><span class="lesson-number">6.3</span><span>目标代码、链接、装载与运行时</span></a></li><li><a href="../lessons/compiler-principles-6-4.html"><span class="lesson-number">6.4</span><span>堆管理与垃圾回收</span></a></li></ol></details><details><summary>第 7 章 · 综合实验</summary><ol class="contents"><li><a href="../lessons/compiler-principles-7-1.html"><span class="lesson-number">7.1</span><span>编译测试、差分测试与可复现诊断</span></a></li><li><a href="../lessons/compiler-principles-7-2.html"><span class="lesson-number">7.2</span><span>综合项目与可运行的小语言</span></a></li></ol></details><details><summary>第 8 章 · 中间表示的优化正确性</summary><ol class="contents"><li><a href="../lessons/compiler-ssa-invariants.html"><span class="lesson-number">8.1</span><span>支配边界、φ 节点与 SSA 不变式</span></a></li><li><a href="../lessons/compiler-dataflow-fixedpoint.html"><span class="lesson-number">8.2</span><span>格、单调框架与迭代不动点</span></a></li><li><a href="../lessons/compiler-transform-safety.html"><span class="lesson-number">8.3</span><span>变换前提、副作用与已定义行为</span></a></li><li><a href="../lessons/compiler-translation-validation.html"><span class="lesson-number">8.4</span><span>翻译验证与有界等价检查</span></a></li><li><a href="../lessons/compiler-pass-study.html"><span class="lesson-number">8.5</span><span>优化验证报告与性能回归</span></a></li><li><a href="../lessons/compiler-pass-study-mastery.html"><span class="lesson-number">8.6</span><span>位向量语义与带前提的优化</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">语义保持与可观察行为</a></li><li><a href="#method">行为集合与目标程序精化</a></li><li><a href="#mechanism">状态模拟与可观察轨迹</a></li><li><a href="#example">例题 · 额外输出的语义差异</a></li><li><a href="#exercise">练习 · 纯中间计算的消除</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.3</span> 从程序文本到执行</p>
+        <h1>语义保持与可观察行为</h1>
+        <p class="translation" lang="en">(Semantics Preservation)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/compiler-principles-1-2.html">《编译原理》1.2 前端 (front end)、中端 (middle end) 与后端 (back end)</a></li></ul></section><p><strong>语义保持</strong>　语义保持（semantics preservation）要求翻译后的程序在语言规定的观察上符合原程序。可观察行为常包括返回值、输入输出次序、终止或异常。证明前应明确输入域、外部环境及源语言允许哪些结果，才能说明哪种变化仍是合法优化。</p>
+<section class="topic" id="concept"><h2>语义保持与可观察行为</h2><div class="formal definition">
+<h3>定义 1.3.1</h3>
+<p>可观察行为可包括返回、I/O 轨迹、异常和终止，具体由语言模型规定。对确定且有定义的程序常要求行为相同；对允许多种行为的语义，正确编译通常要求实现的行为符合源规范。<a href="https://compcert.org/man/manual001.html">CompCert 对语义保持的说明</a></p>
+</div>
+<p>把两行计算调换后返回值相同，却让两条输出消息交换了先后。若输出顺序属于语言合同，这次优化就错了。</p>
+</section><section class="topic" id="method"><h2>行为集合与目标程序精化</h2><p>先列可观察项和定义域。证明源与目标的对应状态在每个关键步维持关系，或用解释器作差分验证具体样本；测试与对所有输入的证明有不同强度。</p>
+<p>对确定且总能终止的程序，可要求同一输入得到同一结果。若源语言允许某些选择，例如两个互不依赖动作可有多个合法顺序，更通用的形式是目标的可观察行为集合包含于源程序允许集合。是否还须保持终止、资源异常或外部调用，要由所选语言模型决定。<a href="https://compcert.org/man/manual001.html">CompCert 的语义保持说明</a></p>
+<p><strong>模拟关系</strong>　定义 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 联系源状态 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 与目标状态 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span>。目标可能插入寄存器移动等不产生外部事件的步骤。证明应说明两端从相关初态出发，每个相应片段发出相同事件并回到相关状态；仅证明最后整数相同会漏掉中途多打印一次等可观察变化。</p>
+</section><section class="topic" id="mechanism"><h2>状态模拟与可观察轨迹</h2><p>若源变量 x=3，目标把它存在寄存器 R1，两台机器状态不必逐字段相同，所需关系是 R1 表示源 x 且已有输出轨迹一致。源一次加法可能由目标多条步骤完成；证明要看这些步骤结束时关系能否重新成立，并核对期间没有多发可观察事件。若允许未定义输入，验证域还要按源和目标语义明确规定。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>额外输出的语义差异</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>源程序先打印 A 再返回 2；目标直接返回 2。是否等价？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>若输出轨迹可观察，源行为为 ([A],2)，目标为 ([],2)，不同。仅检查返回值的测试会漏掉它。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 纯中间计算的消除</h2><section class="practice">
+<p>若源只计算无副作用且不会报错的 1+1 再丢弃结果，可删除吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>在该表达式的耗时和资源用量不属于规格时可以，因删除不会改变指定的可观察行为。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 语义保持与可观察行为</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-principles-1-2.html">1.2 前端、中端与后端<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/theoretical-computer-science-4-1.html">4.1 操作语义与求值规则<span>理论计算机科学 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-7-2.html">《编译原理》3.3 解释执行 (interpretation)、求值 (evaluation) 与运行时状态 (runtime state)</a></li><li><a href="../lessons/compiler-principles-5-1.html">《编译原理》5.1 常量传播 (constant propagation)、死代码消除 (dead-code elimination) 与优化验证 (optimization validation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么证明时须提及未定义行为？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>语言只对其定义域承诺行为。若错把一个有定义边界输入判为未定义，可能排除合法反例；若源本来未定义，也不能据一次机器结果要求普遍等价。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

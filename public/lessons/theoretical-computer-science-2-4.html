@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.4 可计算归约 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.4 可计算归约</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/theoretical-computer-science-2-3.html">2.3 停机问题与对角化<span>理论计算机科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/theoretical-computer-science-2-5.html">《理论计算机科学》2.5 赖斯定理 (Rice&#x27;s theorem) 与程序语义性质 (semantic property)</a></li><li><a href="../lessons/theoretical-computer-science-3-3.html">《理论计算机科学》3.3 多项式时间归约 (polynomial-time reduction) 的方向、NP 完全性与 Cook–Levin 定理</a></li><li><a href="../lessons/theoretical-computer-science-6-5.html">《理论计算机科学》6.5 不可计算性与复杂性中的证明选择 (choice of proof technique)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/theoretical-computer-science.html">理论计算机科学</a></h2>
+      <details><summary>第 1 章 · 形式语言与自动机</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-1-1.html"><span class="lesson-number">1.1</span><span>字母表、字符串与形式语言</span></a></li><li><a href="../lessons/theoretical-computer-science-1-2.html"><span class="lesson-number">1.2</span><span>确定有限自动机与非确定有限自动机</span></a></li><li><a href="../lessons/theoretical-computer-science-1-3.html"><span class="lesson-number">1.3</span><span>正则表达式与封闭性</span></a></li><li><a href="../lessons/theoretical-computer-science-1-4.html"><span class="lesson-number">1.4</span><span>自动机最小化与可区分性</span></a></li><li><a href="../lessons/theoretical-computer-science-1-5.html"><span class="lesson-number">1.5</span><span>正则语言的抽水引理</span></a></li><li><a href="../lessons/theoretical-computer-science-1-6.html"><span class="lesson-number">1.6</span><span>上下文无关文法与下推自动机</span></a></li><li><a href="../lessons/theoretical-computer-science-1-7.html"><span class="lesson-number">1.7</span><span>上下文无关语言、封闭性质与抽水引理</span></a></li></ol></details><details open><summary>第 2 章 · 可计算性</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-2-1.html"><span class="lesson-number">2.1</span><span>图灵机与通用模拟</span></a></li><li><a href="../lessons/theoretical-computer-science-2-2.html"><span class="lesson-number">2.2</span><span>可判定性与可识别性</span></a></li><li><a href="../lessons/theoretical-computer-science-2-3.html"><span class="lesson-number">2.3</span><span>停机问题与对角化</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.4</span><span>可计算归约</span></a></li><li><a href="../lessons/theoretical-computer-science-2-5.html"><span class="lesson-number">2.5</span><span>赖斯定理与程序语义性质</span></a></li></ol></details><details><summary>第 3 章 · 计算复杂性</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-3-1.html"><span class="lesson-number">3.1</span><span>输入编码、时间复杂度与空间复杂度</span></a></li><li><a href="../lessons/theoretical-computer-science-3-2.html"><span class="lesson-number">3.2</span><span>P、NP 与证书验证</span></a></li><li><a href="../lessons/theoretical-computer-science-3-3.html"><span class="lesson-number">3.3</span><span>多项式时间归约的方向、NP 完全性与 Cook–Levin 定理</span></a></li><li><a href="../lessons/theory-three-sat-clique.html"><span class="lesson-number">3.4</span><span>从 3-SAT 到 CLIQUE 的多项式时间构造与充要性证明</span></a></li><li><a href="../lessons/theoretical-computer-science-3-4.html"><span class="lesson-number">3.5</span><span>空间复杂性、PSPACE 与可达性</span></a></li><li><a href="../lessons/theoretical-computer-science-3-5.html"><span class="lesson-number">3.6</span><span>有界错误概率多项式时间</span></a></li><li><a href="../lessons/theoretical-computer-science-3-6.html"><span class="lesson-number">3.7</span><span>补复杂性类与时间层次定理</span></a></li><li><a href="../lessons/theoretical-computer-science-3-7.html"><span class="lesson-number">3.8</span><span>随机化复杂性类、RP、coRP 与 ZPP</span></a></li></ol></details><details><summary>第 4 章 · 程序、规范与证明</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-4-1.html"><span class="lesson-number">4.1</span><span>操作语义与求值规则</span></a></li><li><a href="../lessons/theoretical-computer-science-4-2.html"><span class="lesson-number">4.2</span><span>霍尔逻辑与程序规范</span></a></li><li><a href="../lessons/theoretical-computer-science-4-3.html"><span class="lesson-number">4.3</span><span>类型系统与类型安全</span></a></li><li><a href="../lessons/theoretical-computer-science-4-4.html"><span class="lesson-number">4.4</span><span>λ 演算、绑定与规约</span></a></li></ol></details><details><summary>第 5 章 · 形式化验证</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-5-1.html"><span class="lesson-number">5.1</span><span>状态转移系统与时序逻辑</span></a></li><li><a href="../lessons/theoretical-computer-science-5-2.html"><span class="lesson-number">5.2</span><span>模型检查与反例轨迹</span></a></li><li><a href="../lessons/theoretical-computer-science-5-3.html"><span class="lesson-number">5.3</span><span>抽象、状态空间爆炸与有界检查</span></a></li><li><a href="../lessons/theoretical-computer-science-5-4.html"><span class="lesson-number">5.4</span><span>交互式定理证明与证明核</span></a></li></ol></details><details><summary>第 6 章 · 计算模型与下界</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-6-1.html"><span class="lesson-number">6.1</span><span>布尔电路与电路复杂性</span></a></li><li><a href="../lessons/theoretical-computer-science-6-2.html"><span class="lesson-number">6.2</span><span>通信复杂性与信息下界</span></a></li><li><a href="../lessons/theoretical-computer-science-6-3.html"><span class="lesson-number">6.3</span><span>计数复杂性与 #P</span></a></li><li><a href="../lessons/theoretical-computer-science-6-4.html"><span class="lesson-number">6.4</span><span>量子查询、测量与 BQP</span></a></li><li><a href="../lessons/theoretical-computer-science-6-5.html"><span class="lesson-number">6.5</span><span>不可计算性与复杂性中的证明选择</span></a></li><li><a href="../lessons/theoretical-computer-science-6-6.html"><span class="lesson-number">6.6</span><span>综合专题与模型比较</span></a></li></ol></details><details><summary>第 7 章 · 交互式证明的能力与限制</summary><ol class="contents"><li><a href="../lessons/tcs-interactive-proofs.html"><span class="lesson-number">7.1</span><span>交互式证明、完备性与可靠性</span></a></li><li><a href="../lessons/tcs-arithmetization.html"><span class="lesson-number">7.2</span><span>算术化、有限域与多项式恒等检验</span></a></li><li><a href="../lessons/tcs-sum-check.html"><span class="lesson-number">7.3</span><span>求和检验协议与次数控制</span></a></li><li><a href="../lessons/tcs-interactive-space.html"><span class="lesson-number">7.4</span><span>IP 与 PSPACE、量化布尔公式与模拟</span></a></li><li><a href="../lessons/tcs-proof-reconstruction.html"><span class="lesson-number">7.5</span><span>资源界与证明重建</span></a></li><li><a href="../lessons/tcs-proof-reconstruction-mastery.html"><span class="lesson-number">7.6</span><span>适应性证明者与求和检验的随机挑战</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">可计算归约</a></li><li><a href="#method">全可计算变换与双向保持</a></li><li><a href="#mechanism">机器描述的构造时间与运行时间</a></li><li><a href="#example">例题 · 语言非空性的不可判定性</a></li><li><a href="#exercise">练习 · 可计算归约的方向</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.4</span> 可计算性</p>
+        <h1>可计算归约</h1>
+        <p class="translation" lang="en">(Computable Mapping Reductions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/theoretical-computer-science-2-3.html">《理论计算机科学》2.3 停机问题 (halting problem) 与对角化 (diagonalization)</a></li></ul></section><p><strong>映射归约</strong>　把语言 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span> 映射归约到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span>，需要一个对所有输入都停的可计算函数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math></span>，使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x02208;</mo><mi>A</mi></mrow></math></span> 当且仅当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02208;</mo><mi>B</mi></mrow></math></span>。目标问题若有判定器，先计算这个变换再调用目标判定器，就能回答源问题。困难性的推理方向由这个组合次序决定。</p>
+<section class="topic" id="concept"><h2>可计算归约</h2><div class="formal definition">
+<h3>定义 2.4.1</h3>
+<p>A 可计算多一归约到 B 指存在总可计算 f，使每个 x 满足 x∈A 当且仅当 f(x)∈B。归约方向体现将源实例交给目标求解器。</p>
+</div>
+<p>已有难题可转写成新问题。若新问题能被判定，转写过程就会给旧题一个判定器。</p>
+</section><section class="topic" id="method"><h2>全可计算变换与双向保持</h2><p>构造 f 时不能偷偷解决 A。可产生一台新机器的代码，把耗时或可能不停的模拟留在新机器运行时；生成这台机器的代码本身必须停机。</p>
+<p>从「<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 是否接受 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></span>」构造一台新机器 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span>。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 在任意输入上模拟 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，仅当该模拟接受时才接受自己的输入。构造器只需输出含有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0002C;</mo><mi>w</mi></mrow></math></span> 的这段有限描述，不用等到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 结束。因此构造器总停。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 接受，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 的语言含所有输入；若不接受，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 无任何接受输入，语言为空。于是源问题映到机器语言非空问题，两方向均成立。</p>
+<p>若只证明「源是时目标是」，把每个实例都映成同一个“是”实例也能满足它，却不能从目标答案恢复源答案。若构造器先运行 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 再决定输出什么，则在非停机情形未必产生目标实例。这两类错误分别违反等价条件和变换的全定义性。</p>
+</section><section class="topic" id="mechanism"><h2>机器描述的构造时间与运行时间</h2><p>输入 (M,w) 后，生成器只输出如下有限说明：在任意输入 z 上先模拟 M(w)，若停则接受 z。写出这段说明无需实际等 M(w) 停机，因此映射是全可计算的。设目标非空语言判定器存在，原问题判定器可先生成说明，再询问目标。反向“停机困难所以目标归约到停机也困难”缺少这一合成方向。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>语言非空性的不可判定性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>将停机实例 (M,w) 转成机器 N，N 对任意输入先模拟 M(w)，停止后才接受。为何 N 的编码可在有限时间内生成？用哪项关于 L(N) 的性质区分 M(w) 是否停机？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>构造 N 的编码只需嵌入 M,w，故总能完成。若 M 停，N 接受所有串，语言非空；若 M 不停，N 不接受任何串。若能判机器语言非空，即可判停机。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 可计算归约的方向</h2><section class="practice">
+<p>若已知一个简单语言归约到 B，可直接推出 B 不可判定吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能，源的不可判定性才会经此蕴涵传给目标。简单语言也可能归约到简单目标。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.4 可计算归约</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/theoretical-computer-science-2-3.html">2.3 停机问题与对角化<span>理论计算机科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/theoretical-computer-science-2-5.html">《理论计算机科学》2.5 赖斯定理 (Rice&#x27;s theorem) 与程序语义性质 (semantic property)</a></li><li><a href="../lessons/theoretical-computer-science-3-3.html">《理论计算机科学》3.3 多项式时间归约 (polynomial-time reduction) 的方向、NP 完全性与 Cook–Levin 定理</a></li><li><a href="../lessons/theoretical-computer-science-6-5.html">《理论计算机科学》6.5 不可计算性与复杂性中的证明选择 (choice of proof technique)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>归约为什么要求对否实例也正确？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>目标判定器的两个输出都要能解答源问题；仅证明源是则目标是，不能排除源否被错误转为目标是。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

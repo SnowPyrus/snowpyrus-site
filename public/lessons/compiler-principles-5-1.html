@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 常量传播、死代码消除与优化验证 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 常量传播、死代码消除与优化验证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-principles-1-3.html">1.3 语义保持与可观察行为<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/compiler-principles-4-3.html">4.3 数据流分析、活跃变量与不动点<span>编译原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/compiler-principles-5-2.html">《编译原理》5.2 别名分析 (alias analysis) 与副作用 (side effect)</a></li><li><a href="../lessons/compiler-principles-7-2.html">《编译原理》7.2 综合项目 (capstone project) 与可运行的小语言 (runnable small language)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/compiler-principles.html">编译原理</a></h2>
+      <details><summary>第 1 章 · 从程序文本到执行</summary><ol class="contents"><li><a href="../lessons/compiler-principles-1-1.html"><span class="lesson-number">1.1</span><span>编译器、解释器与程序输入输出</span></a></li><li><a href="../lessons/compiler-principles-1-2.html"><span class="lesson-number">1.2</span><span>前端、中端与后端</span></a></li><li><a href="../lessons/compiler-principles-1-3.html"><span class="lesson-number">1.3</span><span>语义保持与可观察行为</span></a></li></ol></details><details><summary>第 2 章 · 词法与语法分析</summary><ol class="contents"><li><a href="../lessons/compiler-principles-2-1.html"><span class="lesson-number">2.1</span><span>词法分析、词法单元与正则表达式</span></a></li><li><a href="../lessons/computer-systems-7-1.html"><span class="lesson-number">2.2</span><span>语法分析、上下文无关文法与抽象语法树</span></a></li><li><a href="../lessons/compiler-principles-2-3.html"><span class="lesson-number">2.3</span><span>递归下降、预测分析与移进归约</span></a></li></ol></details><details><summary>第 3 章 · 名字、类型与语义</summary><ol class="contents"><li><a href="../lessons/compiler-principles-3-1.html"><span class="lesson-number">3.1</span><span>作用域、名字绑定与符号表</span></a></li><li><a href="../lessons/computer-systems-7-5.html"><span class="lesson-number">3.2</span><span>类型系统、静态检查与语言范式</span></a></li><li><a href="../lessons/computer-systems-7-2.html"><span class="lesson-number">3.3</span><span>解释执行、求值与运行时状态</span></a></li></ol></details><details><summary>第 4 章 · 中间表示与程序分析</summary><ol class="contents"><li><a href="../lessons/computer-systems-7-3.html"><span class="lesson-number">4.1</span><span>中间表示、基本块与控制流图</span></a></li><li><a href="../lessons/compiler-principles-4-2.html"><span class="lesson-number">4.2</span><span>支配关系与静态单赋值</span></a></li><li><a href="../lessons/compiler-principles-4-3.html"><span class="lesson-number">4.3</span><span>数据流分析、活跃变量与不动点</span></a></li></ol></details><details open><summary>第 5 章 · 优化与正确性</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>常量传播、死代码消除与优化验证</span></a></li><li><a href="../lessons/compiler-principles-5-2.html"><span class="lesson-number">5.2</span><span>别名分析与副作用</span></a></li><li><a href="../lessons/compiler-principles-5-3.html"><span class="lesson-number">5.3</span><span>循环不变代码外提与性能测量</span></a></li></ol></details><details><summary>第 6 章 · 目标代码与运行时</summary><ol class="contents"><li><a href="../lessons/compiler-principles-6-1.html"><span class="lesson-number">6.1</span><span>指令选择与目标指令集</span></a></li><li><a href="../lessons/compiler-principles-6-2.html"><span class="lesson-number">6.2</span><span>寄存器分配、溢出到栈与调用约定</span></a></li><li><a href="../lessons/computer-systems-7-4.html"><span class="lesson-number">6.3</span><span>目标代码、链接、装载与运行时</span></a></li><li><a href="../lessons/compiler-principles-6-4.html"><span class="lesson-number">6.4</span><span>堆管理与垃圾回收</span></a></li></ol></details><details><summary>第 7 章 · 综合实验</summary><ol class="contents"><li><a href="../lessons/compiler-principles-7-1.html"><span class="lesson-number">7.1</span><span>编译测试、差分测试与可复现诊断</span></a></li><li><a href="../lessons/compiler-principles-7-2.html"><span class="lesson-number">7.2</span><span>综合项目与可运行的小语言</span></a></li></ol></details><details><summary>第 8 章 · 中间表示的优化正确性</summary><ol class="contents"><li><a href="../lessons/compiler-ssa-invariants.html"><span class="lesson-number">8.1</span><span>支配边界、φ 节点与 SSA 不变式</span></a></li><li><a href="../lessons/compiler-dataflow-fixedpoint.html"><span class="lesson-number">8.2</span><span>格、单调框架与迭代不动点</span></a></li><li><a href="../lessons/compiler-transform-safety.html"><span class="lesson-number">8.3</span><span>变换前提、副作用与已定义行为</span></a></li><li><a href="../lessons/compiler-translation-validation.html"><span class="lesson-number">8.4</span><span>翻译验证与有界等价检查</span></a></li><li><a href="../lessons/compiler-pass-study.html"><span class="lesson-number">8.5</span><span>优化验证报告与性能回归</span></a></li><li><a href="../lessons/compiler-pass-study-mastery.html"><span class="lesson-number">8.6</span><span>位向量语义与带前提的优化</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">常量传播、死代码消除与优化验证</a></li><li><a href="#method">可达边、合流信息与常量格</a></li><li><a href="#mechanism">死值、死块与可观察效果</a></li><li><a href="#example">例题 · 确定分支的常量传播</a></li><li><a href="#exercise">练习 · 未使用返回值的函数效果</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 优化与正确性</p>
+        <h1>常量传播、死代码消除与优化验证</h1>
+        <p class="translation" lang="en">(Constant Propagation and Dead Code)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/compiler-principles-1-3.html">《编译原理》1.3 语义保持 (semantics preservation) 与可观察行为 (observable behavior)</a></li><li><a href="../lessons/compiler-principles-4-3.html">《编译原理》4.3 数据流分析 (data-flow analysis)、活跃变量 (live variable) 与不动点 (fixed point)</a></li></ul></section><p><strong>局部优化</strong>　常量传播（constant propagation）追踪某个值在所有可到达路径上是否为同一常量。死代码消除（dead-code elimination）删除其执行对可观察行为没有影响的计算。两者常配合使用，因为已知的分支条件能消去一些路径，从而显露新的常量或无用赋值。</p>
+<section class="topic" id="concept"><h2>常量传播、死代码消除与优化验证</h2><div class="formal definition">
+<h3>定义 5.1.1</h3>
+<p>常量传播把所有可达路径上都已知相同的值替换为常量。死代码消除删除不影响可观察行为的指令，需要考虑副作用、异常、终止与控制依赖。</p>
+</div>
+<p>知道一项值不再被用，可以删去保存它的指令；若产生这个值的计算会打印或抛错，却不能连效果一起删。</p>
+</section><section class="topic" id="method"><h2>可达边、合流信息与常量格</h2><p>跟踪可达控制边及变量可能值。汇合时只有所有相关定义一致才传播常量；删除表达式需另证纯、可安全去除及结果无人使用。</p>
+<p>考虑两条前驱边分别赋值 2 和 7。若两边均可达，合流处不能认定一个常量；若条件已经证明只可能走赋值 7 的边，则不可达边不应妨碍传播。必须区分“尚未获得信息”和“已经发现取值不同”，否则一次过早决定会被错误保留。</p>
+<p>消去赋值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mi>E</mi></mrow></math></span> 需要 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 的结果以后无用，并且求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math></span> 不会改变外部状态、发出可观察异常或产生语言要求保留的其他行为。调用打印函数的返回值虽可丢弃，打印动作却必须按原次序发生。这样可分别证明控制流简化和值删除的合法性。</p>
+</section><section class="topic" id="mechanism"><h2>死值、死块与可观察效果</h2><p>若 p 尚不能确定，左右分支分别定义 x=2、x=4，汇合后不能把 x 当成恒 2。若已证明 p 恒真，只有左边是可达前驱，汇合才可保留 2。另若无用语句形为 x←可能打印的调用，即便 x 后续不读，这次调用的打印仍须保留。常量传播与删除无用计算各需要独立证据。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>确定分支的常量传播</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>p 恒真，if p then x=2 else x=7，之后 y=x+3，输出 y。哪些分支可达，哪些值可折叠？可删哪些纯计算，同时要保留什么输出？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>只真分支可达，x 恒 2，y 可折为 5。若赋值和算术都纯且有定义，可删无用中间赋值并保留输出 5。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 未使用返回值的函数效果</h2><section class="practice">
+<p>调用 print_and_return_1() 后未用其返回值，整条调用可删吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能，打印仍是可观察效果；可删未用临时变量，保留调用效果。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 常量传播、死代码消除与优化验证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-principles-1-3.html">1.3 语义保持与可观察行为<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/compiler-principles-4-3.html">4.3 数据流分析、活跃变量与不动点<span>编译原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/compiler-principles-5-2.html">《编译原理》5.2 别名分析 (alias analysis) 与副作用 (side effect)</a></li><li><a href="../lessons/compiler-principles-7-2.html">《编译原理》7.2 综合项目 (capstone project) 与可运行的小语言 (runnable small language)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能只看本次运行没有抛异常就删除求值？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>变换须对所有满足前提的输入保持行为，其他定义域内输入可能产生可观察异常。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

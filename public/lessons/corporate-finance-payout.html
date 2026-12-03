@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.1 股利、股份回购与代理问题 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 股利、股份回购与代理问题</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/corporate-finance-leverage.html">3.2 财务杠杆、资本结构与税盾<span>公司金融 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/corporate-finance.html">公司金融</a></h2>
+      <details><summary>第 1 章 · 企业怎样取得并使用资金</summary><ol class="contents"><li><a href="../lessons/corporate-finance-statements.html"><span class="lesson-number">1.1</span><span>财务报表、资产与负债</span></a></li><li><a href="../lessons/corporate-finance-operating.html"><span class="lesson-number">1.2</span><span>经营现金流、资本性支出与自由现金流</span></a></li></ol></details><details><summary>第 2 章 · 项目应该怎样比较</summary><ol class="contents"><li><a href="../lessons/corporate-finance-incremental.html"><span class="lesson-number">2.1</span><span>增量现金流、沉没成本与机会成本</span></a></li><li><a href="../lessons/corporate-finance-npv.html"><span class="lesson-number">2.2</span><span>净现值与内部收益率</span></a></li><li><a href="../lessons/corporate-finance-scenarios.html"><span class="lesson-number">2.3</span><span>敏感性分析与盈亏平衡点</span></a></li></ol></details><details><summary>第 3 章 · 贴现率与融资成本</summary><ol class="contents"><li><a href="../lessons/corporate-finance-capital-cost.html"><span class="lesson-number">3.1</span><span>权益成本、债务成本与加权平均资本成本</span></a></li><li><a href="../lessons/corporate-finance-leverage.html"><span class="lesson-number">3.2</span><span>财务杠杆、资本结构与税盾</span></a></li><li><a href="../lessons/corporate-finance-leverage-tradeoffs.html"><span class="lesson-number">3.3</span><span>从无税 MM 定理到杠杆选择：税盾、财务困境成本与债股激励冲突</span></a></li></ol></details><details open><summary>第 4 章 · 资本分配、治理与估值</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>股利、股份回购与代理问题</span></a></li><li><a href="../lessons/corporate-finance-working-capital.html"><span class="lesson-number">4.2</span><span>营运资本、应收与存货周转</span></a></li><li><a href="../lessons/corporate-finance-valuation.html"><span class="lesson-number">4.3</span><span>贴现现金流估值、终值与企业价值</span></a></li></ol></details><details><summary>第 5 章 · 不同融资政策下的公司估值</summary><ol class="contents"><li><a href="../lessons/corporate-finance-apv.html"><span class="lesson-number">5.1</span><span>调整现值、税盾与融资政策</span></a></li><li><a href="../lessons/corporate-finance-valuation-bridges.html"><span class="lesson-number">5.2</span><span>企业价值、权益价值与现金流一致性</span></a></li><li><a href="../lessons/corporate-finance-real-options.html"><span class="lesson-number">5.3</span><span>融资约束、实物期权与分阶段投资</span></a></li><li><a href="../lessons/corporate-finance-professional-case.html"><span class="lesson-number">5.4</span><span>估值底稿与逆向压力测试</span></a></li><li><a href="../lessons/corporate-finance-professional-case-mastery.html"><span class="lesson-number">5.5</span><span>延迟投资权与排他权价格</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">现金股利与公平价回购</a></li><li><a href="#derivation">自制股利与持股比例</a></li><li><a href="#example">股数变化和每股价值</a></li><li><a href="#exercise">溢价回购的财富转移</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.1</span> 资本分配、治理与估值</p>
+        <h1>股利、股份回购与代理问题</h1>
+        <p class="translation" lang="en">(Dividends, Repurchases and Agency)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/corporate-finance-leverage.html">《公司金融》3.2 财务杠杆 (financial leverage)、资本结构 (capital structure) 与税盾 (tax shield)</a></li></ul></section><p><strong>分配政策</strong>　现金股利（cash dividend）按持股比例向股东支付现金。股票回购（share repurchase）则向出售股份的持有人支付现金，同时减少流通股数。相同现金分配给不同交易对手时，要分别追踪公司剩余资产和各股东的持股比例。</p>
+<section class="topic" id="method"><h2>现金股利与公平价回购</h2><p>在无税费、无信息效应的基线下，除息后每股价值减少每股现金股利；公平价格回购则以现金换回相称的股份，余下每股价值不变。回购的成交价偏离内在价值时会在退出者和留下者间转移价值。分配可约束自由现金的浪费，也可能挤出有价值项目。</p>
+<p><strong>公平价条件</strong>　公司股权市值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span>、股数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span>，拿 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003C;</mo><mi>V</mi></mrow></math></span> 元回购。如回购价为原每股价值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo>&#x0002F;</mo><mi>N</mi></mrow></math></span>，公司回购 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mi>N</mi><mo>&#x0002F;</mo><mi>V</mi></mrow></math></span> 股。余下每股价值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>V</mi><mo>&#x02212;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo>&#x02212;</mo><mi>C</mi><mi>N</mi><mo>&#x0002F;</mo><mi>V</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>V</mi><mo>&#x0002F;</mo><mi>N</mi></mrow></math></span>。现金和股数按同一比例下降，留下股东每股价值相同。若回购价高于公平价值，相同的一元现金购回的股份较少，继续持有者分得的剩余价值会受影响。这个比较固定经营价值，而且暂不计税费、信息信号和股东不同的现金需求。</p>
+</section><section class="topic" id="derivation"><h2>自制股利与持股比例</h2><p>按下例每股 10 元，一名投资者持有 5 股，回购前财富为 50。现金股利方案让他收到 10 元并保有价值 40 的股份。若公司改按 10 元回购，在可按比例出售且无交易费时，他卖 1 股也得现金 10，余下 4 股值 40。若他坚持不卖，其现金收入为零，在公司剩余股份中的比例却上升；评估分配政策要先说清投资者采取哪种行为。</p>
+</section><section class="topic" id="example"><h2>股数变化和每股价值</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>公司总权益价值 100，其中可分现金 20，共 10 股。比较每股发 2 与按每股 10 回购。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>股利方案后每股值 8，每股另收 2。回购注销 2 股，剩余价值 80、股数 8，每股仍 10；持股者可按原比例卖出以复制现金分配。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>溢价回购的财富转移</h2><section class="practice">
+<h3>练习</h3>
+<p>若公司仍用 20 回购，但成交价为每股 12.5，且允许交易零碎股，可回购多少股？未卖出的每股还值多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>买回 1.6 股，剩 8.4 股分享 80，每股约 9.52。较高成交价有利于卖方。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 股利、股份回购与代理问题</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/corporate-finance-leverage.html">3.2 财务杠杆、资本结构与税盾<span>公司金融 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>每股收益在回购后上升，足以证明创造了价值吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>分母股数会机械下降，同时公司失去现金及其收益。需检查支付价格、剩余投资机会及风险。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

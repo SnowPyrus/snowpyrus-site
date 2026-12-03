@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.5 原始–对偶近似与近似证书 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 原始–对偶近似与近似证书</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/advanced-algorithms-4-2.html">4.2 有限维线性规划的弱对偶界与最优性证书<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-5-3.html">5.3 近似算法与近似比<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-5-4.html">5.4 线性规划舍入与整数性差距<span>高级算法 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/advanced-approx-certificate.html">《高级算法》8.3 可行解证书 (feasible-solution certificate)、松弛下界 (relaxation lower bound) 与近似差距 (approximation gap)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/advanced-algorithms.html">高级算法</a></h2>
+      <details><summary>第 1 章 · 进阶分析与数据结构</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>摊还分析与势能法</span></a></li><li><a href="../lessons/advanced-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>平衡搜索树与旋转</span></a></li><li><a href="../lessons/advanced-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>线段树与树状数组</span></a></li><li><a href="../lessons/advanced-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>可持久化结构与路径复制</span></a></li></ol></details><details><summary>第 2 章 · 图上的结构与优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>强连通分量与缩点</span></a></li><li><a href="../lessons/advanced-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>负边权最短路与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>最大流与最小割</span></a></li><li><a href="../lessons/advanced-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>二分图匹配与最小费用流</span></a></li><li><a href="../lessons/advanced-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>拟阵与贪心最优性</span></a></li></ol></details><details><summary>第 3 章 · 随机算法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>随机选择与期望运行时间</span></a></li><li><a href="../lessons/advanced-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>概率尾界与成功概率放大</span></a></li><li><a href="../lessons/advanced-algorithms-3-3.html"><span class="lesson-number">3.3</span><span>拉斯维加斯算法与蒙特卡罗算法</span></a></li><li><a href="../lessons/advanced-algorithms-3-4.html"><span class="lesson-number">3.4</span><span>随机散列与随机采样</span></a></li><li><a href="../lessons/advanced-algorithms-3-5.html"><span class="lesson-number">3.5</span><span>伪随机输入与随机化保证</span></a></li></ol></details><details><summary>第 4 章 · 线性与整数优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>线性规划与多面体</span></a></li><li><a href="../lessons/advanced-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>有限维线性规划的弱对偶界与最优性证书</span></a></li><li><a href="../lessons/advanced-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>整数规划与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>线性规划算法与数值校验</span></a></li></ol></details><details open><summary>第 5 章 · 怎样处理难问题</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>精确指数时间算法与分支定界</span></a></li><li><a href="../lessons/advanced-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>参数化算法与固定参数可解性</span></a></li><li><a href="../lessons/advanced-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>近似算法与近似比</span></a></li><li><a href="../lessons/advanced-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>线性规划舍入与整数性差距</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.5</span><span>原始–对偶近似与近似证书</span></a></li></ol></details><details><summary>第 6 章 · 数据规模和机器资源受限时怎么办</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>流式算法与摘要结构</span></a></li><li><a href="../lessons/advanced-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>外存算法与块传输</span></a></li><li><a href="../lessons/advanced-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>并行算法的工作量与关键路径</span></a></li><li><a href="../lessons/advanced-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>分布式算法与通信代价</span></a></li></ol></details><details><summary>第 7 章 · 在线、几何与谱方法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-7-1.html"><span class="lesson-number">7.1</span><span>在线算法与竞争比</span></a></li><li><a href="../lessons/advanced-algorithms-7-2.html"><span class="lesson-number">7.2</span><span>计算几何与凸包</span></a></li><li><a href="../lessons/advanced-algorithms-7-3.html"><span class="lesson-number">7.3</span><span>图拉普拉斯矩阵与谱划分</span></a></li><li><a href="../lessons/advanced-algorithms-7-4.html"><span class="lesson-number">7.4</span><span>元启发式、模拟退火、遗传算法与禁忌搜索</span></a></li><li><a href="../lessons/advanced-algorithms-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与算法选型</span></a></li></ol></details><details><summary>第 8 章 · 受限资源算法的上界和下界</summary><ol class="contents"><li><a href="../lessons/advanced-stream-sketch.html"><span class="lesson-number">8.1</span><span>频率矩、AMS 草图与相对误差</span></a></li><li><a href="../lessons/advanced-stream-lower-bounds.html"><span class="lesson-number">8.2</span><span>单向通信、Index 问题与流式空间下界</span></a></li><li><a href="../lessons/advanced-approx-certificate.html"><span class="lesson-number">8.3</span><span>可行解证书、松弛下界与近似差距</span></a></li><li><a href="../lessons/advanced-resource-evaluation-mastery.html"><span class="lesson-number">8.4</span><span>流式草图合并与随机种子</span></a></li><li><a href="../lessons/advanced-resource-evaluation.html"><span class="lesson-number">8.5</span><span>资源边界、误差分布与基线</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">原始–对偶近似与近似证书</a></li><li><a href="#method">顶点负载、边价格与对偶可行性</a></li><li><a href="#mechanism">紧顶点费用的双重计数</a></li><li><a href="#example">例题 · 异权端点的对偶价格</a></li><li><a href="#exercise">练习 · 仅凭紧约束的证明缺口</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.5</span> 怎样处理难问题</p>
+        <h1>原始–对偶近似与近似证书</h1>
+        <p class="translation" lang="en">(Primal Dual Approximation Certificates)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/advanced-algorithms-4-2.html">《高级算法》4.2 有限维线性规划的弱对偶界 (weak duality bound) 与最优性证书</a></li><li><a href="../lessons/advanced-algorithms-5-3.html">《高级算法》5.3 近似算法 (approximation algorithm) 与近似比 (approximation ratio)</a></li></ul></section><p><strong>原始–对偶近似</strong>　原始–对偶法（primal-dual method）同步构造原问题的离散可行解与松弛对偶的可行价格。对偶目标提供最优成本下界，即使两者未达到相同目标，也可用受控的收费次数证明近似比。</p>
+<section class="topic" id="concept"><h2>原始–对偶近似与近似证书</h2><div class="formal definition">
+<h3>定义 5.5.1</h3>
+<p>对偶给每条边变量 y≥0，要求每个顶点 incident 边的 y 之和不超过点权。对任一覆盖，边总出价不超过覆盖成本，所以对偶可行值是下界。</p>
+</div>
+<p>对有权顶点覆盖，可同时增长“边的出价”和选择被出价填满的端点，给解与下界配一张共同账本。</p>
+</section><section class="topic" id="method"><h2>顶点负载、边价格与对偶可行性</h2><p>从零开始，选尚未覆盖的边，提高其价格直到至少一个端点约束变紧，把紧端点选入覆盖。已选顶点所邻边已覆盖，后续不会使其超预算。每条边最多被已选两端各计一次。</p>
+<p>对加权顶点覆盖，给每条边非负价格 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mi>e</mi></msub></mrow></math></span>，要求每个顶点的关联边价格之和至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>v</mi></msub></mrow></math></span>。选择一条未覆盖边共同提高其价格，直至至少一个端点的约束变紧，选入变紧的端点并覆盖其邻边。只要每次增加不超过两端剩余容量，全部顶点约束保持可行；零权顶点可在一开始作为紧顶点处理。</p>
+<p>每个选中顶点都满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>v</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mrow><mi>e</mi><mo>&#x0220B;</mo><mi>v</mi></mrow></msub><msub><mi>y</mi><mi>e</mi></msub></mrow></math></span>，所以把选中点费用相加时，一条边的价格至多被计两次。于是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mn>2</mn><msub><mo>&#x02211;</mo><mi>e</mi></msub><msub><mi>y</mi><mi>e</mi></msub><mo>&#x02264;</mo><mn>2</mn><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">T</mi></mrow></mrow></math></span>。若还允许一条“边”连接任意多个端点，则计数因子随最大端点数改变，原先的 2 不能沿用。</p>
+</section><section class="topic" id="mechanism"><h2>紧顶点费用的双重计数</h2><p>选中的每个顶点 v 已紧，即各相邻边价之和等于其费用。把所有选中费相加，每条边的价格最多在它两个端点各出现一次，故总费至多两倍全部边价。任一合法覆盖至少选中每条边某一端，而各端收到价格并未超过其费用，于是全部边价给最优覆盖的下界。两方向合并就得到可验证的近似界。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>异权端点的对偶价格</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>路径 A–B–C，点权 A=2、B=3、C=2。先提高 AB 的 y 再提高 BC。各边价能增至多少，哪些顶点变紧？比较所得覆盖、对偶下界与真实最优值。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>AB 提至 2 时 A 紧，选 A。B 已收到 2，再给 BC 提 1 使 B 紧，选 B。覆盖成本 5，对偶值 3；最优选 B 的成本恰为 3，本例证实际比 5/3。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 仅凭紧约束的证明缺口</h2><section class="practice">
+<p>若任意挑一些紧点却留下一条边两端均未选，会给什么证书？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>只证那些点饱和，不能证原问题可行。须同时检验所有边被覆盖以及对偶可行。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 原始–对偶近似与近似证书</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/advanced-algorithms-4-2.html">4.2 有限维线性规划的弱对偶界与最优性证书<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-5-3.html">5.3 近似算法与近似比<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-5-4.html">5.4 线性规划舍入与整数性差距<span>高级算法 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/advanced-approx-certificate.html">《高级算法》8.3 可行解证书 (feasible-solution certificate)、松弛下界 (relaxation lower bound) 与近似差距 (approximation gap)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>两倍因子来自哪里？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>覆盖成本等于所有已选紧点的关联边价格之和，每一边在这份总账中至多出现两次，因此成本≤2∑y≤2OPT。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

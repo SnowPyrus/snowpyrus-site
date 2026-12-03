@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.5 伪随机输入与随机化保证 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.5 伪随机输入与随机化保证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/advanced-algorithms-3-3.html">3.3 拉斯维加斯算法与蒙特卡罗算法<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-12.html">5.1 伪随机数发生器与随机性检验<span>数理统计 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/advanced-algorithms-7-4.html">《高级算法》7.4 元启发式 (metaheuristic)、模拟退火 (simulated annealing)、遗传算法 (genetic algorithm) 与禁忌搜索 (tabu search)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/advanced-algorithms.html">高级算法</a></h2>
+      <details><summary>第 1 章 · 进阶分析与数据结构</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>摊还分析与势能法</span></a></li><li><a href="../lessons/advanced-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>平衡搜索树与旋转</span></a></li><li><a href="../lessons/advanced-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>线段树与树状数组</span></a></li><li><a href="../lessons/advanced-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>可持久化结构与路径复制</span></a></li></ol></details><details><summary>第 2 章 · 图上的结构与优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>强连通分量与缩点</span></a></li><li><a href="../lessons/advanced-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>负边权最短路与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>最大流与最小割</span></a></li><li><a href="../lessons/advanced-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>二分图匹配与最小费用流</span></a></li><li><a href="../lessons/advanced-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>拟阵与贪心最优性</span></a></li></ol></details><details open><summary>第 3 章 · 随机算法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>随机选择与期望运行时间</span></a></li><li><a href="../lessons/advanced-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>概率尾界与成功概率放大</span></a></li><li><a href="../lessons/advanced-algorithms-3-3.html"><span class="lesson-number">3.3</span><span>拉斯维加斯算法与蒙特卡罗算法</span></a></li><li><a href="../lessons/advanced-algorithms-3-4.html"><span class="lesson-number">3.4</span><span>随机散列与随机采样</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.5</span><span>伪随机输入与随机化保证</span></a></li></ol></details><details><summary>第 4 章 · 线性与整数优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>线性规划与多面体</span></a></li><li><a href="../lessons/advanced-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>有限维线性规划的弱对偶界与最优性证书</span></a></li><li><a href="../lessons/advanced-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>整数规划与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>线性规划算法与数值校验</span></a></li></ol></details><details><summary>第 5 章 · 怎样处理难问题</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>精确指数时间算法与分支定界</span></a></li><li><a href="../lessons/advanced-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>参数化算法与固定参数可解性</span></a></li><li><a href="../lessons/advanced-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>近似算法与近似比</span></a></li><li><a href="../lessons/advanced-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>线性规划舍入与整数性差距</span></a></li><li><a href="../lessons/advanced-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>原始–对偶近似与近似证书</span></a></li></ol></details><details><summary>第 6 章 · 数据规模和机器资源受限时怎么办</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>流式算法与摘要结构</span></a></li><li><a href="../lessons/advanced-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>外存算法与块传输</span></a></li><li><a href="../lessons/advanced-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>并行算法的工作量与关键路径</span></a></li><li><a href="../lessons/advanced-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>分布式算法与通信代价</span></a></li></ol></details><details><summary>第 7 章 · 在线、几何与谱方法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-7-1.html"><span class="lesson-number">7.1</span><span>在线算法与竞争比</span></a></li><li><a href="../lessons/advanced-algorithms-7-2.html"><span class="lesson-number">7.2</span><span>计算几何与凸包</span></a></li><li><a href="../lessons/advanced-algorithms-7-3.html"><span class="lesson-number">7.3</span><span>图拉普拉斯矩阵与谱划分</span></a></li><li><a href="../lessons/advanced-algorithms-7-4.html"><span class="lesson-number">7.4</span><span>元启发式、模拟退火、遗传算法与禁忌搜索</span></a></li><li><a href="../lessons/advanced-algorithms-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与算法选型</span></a></li></ol></details><details><summary>第 8 章 · 受限资源算法的上界和下界</summary><ol class="contents"><li><a href="../lessons/advanced-stream-sketch.html"><span class="lesson-number">8.1</span><span>频率矩、AMS 草图与相对误差</span></a></li><li><a href="../lessons/advanced-stream-lower-bounds.html"><span class="lesson-number">8.2</span><span>单向通信、Index 问题与流式空间下界</span></a></li><li><a href="../lessons/advanced-approx-certificate.html"><span class="lesson-number">8.3</span><span>可行解证书、松弛下界与近似差距</span></a></li><li><a href="../lessons/advanced-resource-evaluation-mastery.html"><span class="lesson-number">8.4</span><span>流式草图合并与随机种子</span></a></li><li><a href="../lessons/advanced-resource-evaluation.html"><span class="lesson-number">8.5</span><span>资源边界、误差分布与基线</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">伪随机输入与随机化保证</a></li><li><a href="#method">固定输入、随机种子与输入分布</a></li><li><a href="#mechanism">可复现实验与理论保证</a></li><li><a href="#example">例题 · 固定枢轴与随机枢轴的快排</a></li><li><a href="#exercise">练习 · 相同种子的重复运行</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.5</span> 随机算法</p>
+        <h1>伪随机输入与随机化保证</h1>
+        <p class="translation" lang="en">(Pseudorandom Inputs and Randomized Guarantees)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/advanced-algorithms-3-3.html">《高级算法》3.3 拉斯维加斯算法 (Las Vegas algorithm) 与蒙特卡罗算法 (Monte Carlo algorithm)</a></li><li><a href="../lessons/mathematics-5-12.html">《数理统计》5.1 伪随机数发生器 (pseudorandom number generator, PRNG) 与随机性检验 (randomness test)</a></li></ul></section><p><strong>随机保证的量词</strong>　随机算法在固定输入上的期望或成功概率，是对算法内部随机源计算的。平均情形分析则对指定输入分布取平均。伪随机生成器从种子确定一条可重现序列，能复现实验；要获得某一定理的保证，还需说明生成分布是否具有证明用到的独立性。</p>
+<section class="topic" id="concept"><h2>伪随机输入与随机化保证</h2><div class="formal definition">
+<h3>定义 3.5.1</h3>
+<p>平均输入分析对输入分布取期望；随机化算法保证通常对每个固定输入，对算法随机位取期望或概率。伪随机生成器由种子确定，所需独立性或不可预测性须与证明假设吻合。</p>
+</div>
+<p>在固定种子生成的均匀数据上表现良好，只说明测试输入上的表现，不能替代算法对每个固定输入的随机保证。</p>
+</section><section class="topic" id="method"><h2>固定输入、随机种子与输入分布</h2><p>写出量词次序，区分先定数据后抽种子、可依公开种子选数据及自适应观察结果后选下一项。保存种子便于复现，并用独立种子估计分布。</p>
+<p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为输入 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>、随机带 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 上的工作量。若对所有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 都有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>𝔼</mi><mi>r</mi></msub><mi>C</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>r</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>g</mi><mo stretchy="false">(</mo><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo><mo stretchy="false">)</mo></mrow></math></span>，则坏输入不能在选定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 后迫使期望超过该界。若只知道 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>𝔼</mi><mrow><mi>x</mi><mi>~</mi><mi>D</mi></mrow></msub><mi>C</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><msub><mi>r</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow></math></span> 小，则仍可能存在某个特定输入使固定算法极慢。交换或删去量词会改变结论。</p>
+<p>测试时保留种子有助于重放异常轨迹。估计随机波动时应在同一份输入上变换独立抽取的种子，再把不同输入族分层比较。若只展示为每种算法挑到的最快一次，就无法区分输入效应、随机波动和算法本身的差异。</p>
+</section><section class="topic" id="mechanism"><h2>可复现实验与理论保证</h2><p>固定序列 1,…,n 后为快排独立抽随机枢轴，是对给定输入的随机运行；先把输入均匀打乱再用首项枢轴，是对输入分布取平均；固定种子后再挑能使其极端分区的输入，则改变了选择顺序。三种实验的记录都可复跑，却不证明同一性能保证。应让随机源和对手可见的信息一起进入问题描述。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>固定枢轴与随机枢轴的快排</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>固定首枢轴快排在随机排列上平均较快；均匀随机枢轴快排在固定升序排列上表现怎样？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>前者依赖随机排列假设，对升序固定输入会二次退化；后者对这份固定升序输入仍有标准期望 O(n log n) 界，随机来源不同。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 相同种子的重复运行</h2><section class="practice">
+<p>同一数据同一种子运行十次均得相同比较次数，能估出随机枢轴方差吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。只重复了同一轨迹；要采不同算法随机位，并清楚是否固定输入。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.5 伪随机输入与随机化保证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/advanced-algorithms-3-3.html">3.3 拉斯维加斯算法与蒙特卡罗算法<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-12.html">5.1 伪随机数发生器与随机性检验<span>数理统计 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/advanced-algorithms-7-4.html">《高级算法》7.4 元启发式 (metaheuristic)、模拟退火 (simulated annealing)、遗传算法 (genetic algorithm) 与禁忌搜索 (tabu search)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么“种子能复现”不是概率正确性证明？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>可复现描述确定轨迹，概率保证描述整个随机选择空间上的坏事件大小，需要分析分布和依赖。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

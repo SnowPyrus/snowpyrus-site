@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.6 选读 · 定价矩条件与广义矩估计 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.6 选读 · 定价矩条件与广义矩估计</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-empirical-study-mastery.html">5.5 风险价格的横截面识别<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-stochastic-discount.html">5.3 随机折现因子、Euler 方程与风险溢价<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistics-m-estimation.html">6.1 M 估计、一致性与渐近线性展开<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-5.html">3.5 区块自助法与依赖样本<span>统计学习 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/investments-and-asset-pricing.html">投资学与资产定价</a></h2>
+      <details><summary>第 1 章 · 收益、风险与基准</summary><ol class="contents"><li><a href="../lessons/investments-returns.html"><span class="lesson-number">1.1</span><span>持有期收益、复合收益与基准</span></a></li><li><a href="../lessons/investments-portfolio-variance.html"><span class="lesson-number">1.2</span><span>投资组合、协方差与分散化</span></a></li></ol></details><details><summary>第 2 章 · 有效前沿与市场风险</summary><ol class="contents"><li><a href="../lessons/investments-efficient-frontier.html"><span class="lesson-number">2.1</span><span>两项风险资产的均值–方差优化与有效前沿</span></a></li><li><a href="../lessons/investments-equilibrium.html"><span class="lesson-number">2.2</span><span>无风险资产、资本配置线与切点组合</span></a></li><li><a href="../lessons/investments-capm.html"><span class="lesson-number">2.3</span><span>市场出清、市场组合与资本资产定价模型中的贝塔和系统性风险</span></a></li></ol></details><details><summary>第 3 章 · 多因子与市场证据</summary><ol class="contents"><li><a href="../lessons/investments-factors.html"><span class="lesson-number">3.1</span><span>套利定价理论、多因子模型与因子暴露</span></a></li><li><a href="../lessons/investments-efficiency.html"><span class="lesson-number">3.2</span><span>有效市场假说与行为金融</span></a></li></ol></details><details><summary>第 4 章 · 组合管理与绩效</summary><ol class="contents"><li><a href="../lessons/investments-active-passive.html"><span class="lesson-number">4.1</span><span>指数跟踪、主动权重与再平衡</span></a></li><li><a href="../lessons/investments-performance.html"><span class="lesson-number">4.2</span><span>风险调整绩效、跟踪误差与归因</span></a></li></ol></details><details open><summary>第 5 章 · 实证资产定价的模型与检验</summary><ol class="contents"><li><a href="../lessons/investments-factor-regression.html"><span class="lesson-number">5.1</span><span>时间序列回归、因子暴露与定价误差</span></a></li><li><a href="../lessons/investments-cross-sectional-prices.html"><span class="lesson-number">5.2</span><span>Fama–MacBeth 两步回归与风险价格</span></a></li><li><a href="../lessons/investments-model-diagnosis.html"><span class="lesson-number">5.3</span><span>特征与风险暴露、联合检验与模型比较</span></a></li><li><a href="../lessons/investments-empirical-study.html"><span class="lesson-number">5.4</span><span>资产定价报告、误差归因与样本外复核</span></a></li><li><a href="../lessons/investments-empirical-study-mastery.html"><span class="lesson-number">5.5</span><span>风险价格的横截面识别</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.6</span><span>选读 · 定价矩条件与广义矩估计</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">随机折现因子与资产定价矩条件</a></li><li><a href="#derivation">多项资产的共同残差</a></li><li><a href="#example">常数折现因子的矩约束</a></li><li><a href="#exercise">测试资产集合的变化</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.6</span> 实证资产定价的模型与检验</p>
+        <h1>选读 · 定价矩条件与广义矩估计</h1>
+        <p class="translation" lang="en">(Pricing Moments and GMM)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/investments-empirical-study-mastery.html">《投资学与资产定价》5.5 风险价格的横截面识别 (cross-sectional identification of risk prices)</a></li><li><a href="../lessons/finance-foundations-stochastic-discount.html">《金融学基础》5.3 随机折现因子 (stochastic discount factor)、Euler 方程 (Euler equation) 与风险溢价 (risk premium)</a></li><li><a href="../lessons/statistics-m-estimation.html">《数理统计》6.1 M 估计 (M-estimation)、一致性 (consistency) 与渐近线性展开 (asymptotic linearization)</a></li><li><a href="../lessons/statistical-learning-3-5.html">《统计学习》3.5 区块自助法 (block bootstrap) 与依赖样本 (dependent observations)</a></li></ul></section><p><strong>定价矩条件</strong>　随机折现因子模型对每一项交易资产都给出一条期望等式。若资产 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 的总回报为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>i</mi></msub></mrow></math></span>，正确的模型应满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>m</mi><msub><mi>R</mi><mi>i</mi></msub><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。利用多项资产的矩条件可同时估计折现因子参数，并检查一套参数能否解释性质不同的支付。</p>
+<section class="topic" id="method"><h2>随机折现因子与资产定价矩条件</h2><p>对总收益 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>i</mi></msub></mrow></math></span>，定价条件 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><msub><mi>m</mi><mi>&#x003B8;</mi></msub><msub><mi>R</mi><mi>i</mi></msub><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mi>T</mi></msub><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 收集样本矩，GMM 最小化 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>g</mi><mi>T</mi><mi>&#x02032;</mi></msubsup><mi>W</mi><msub><mi>g</mi><mi>T</mi></msub></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math></span> 为正定矩阵。参数识别还要求矩对参数的导数有足够秩。有效权重估计矩的长期协方差逆；在识别和正则条件成立时，过度识别检验 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><msubsup><mi>g</mi><mi>T</mi><mi>&#x02032;</mi></msubsup><mi>W</mi><msub><mi>g</mi><mi>T</mi></msub></mrow></math></span> 可与自由度为矩数减参数数的卡方参照比较。</p>
+<p><strong>过度识别</strong>　若假设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x0003D;</mo><mi>c</mi></mrow></math></span> 恒定，各资产便分别要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mi>E</mi><mo stretchy="false">[</mo><msub><mi>R</mi><mi>i</mi></msub><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>。两项资产的平均总回报若不同，就不存在一个常数同时精确满足两条样本等式。可选择参数使矩残差向量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 的加权平方 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>c</mi><msup><mo stretchy="false">&#x00029;</mo><mo>&#x022A4;</mo></msup><mi>W</mi><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 尽可能小。若两项收益高度相关，两条残差共享许多噪声，把它们当独立观察会夸大检验精度。样本矩不能同时等于零也未自动证明总体模型错误，须结合时间样本的不确定性。<a href="finance-foundations-stochastic-discount.html">随机折现因子与 Euler 方程</a></p>
+</section><section class="topic" id="derivation"><h2>多项资产的共同残差</h2><p>例中两个定价误差分别是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mi>m</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>1.2</mn><mi>m</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>。增大 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 一个小单位，第一项残差按 1 增长，第二项按 1.2 增长，所以最小平方和的一阶条件是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>1.2</mn><msub><mi>g</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，并非要求两项残差平均为零。若有独立依据把第二个矩的权重调为 4，条件就变成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>4.8</mn><msub><mi>g</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，解为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5.8</mn><mo>&#x0002F;</mo><mn>6.76</mn><mo>&#x02248;</mo><mn>0.8580</mn></mrow></math></span>，更贴近单独拟合第二项得到的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>1.2</mn></mrow></math></span>。</p>
+</section><section class="topic" id="example"><h2>常数折现因子的矩约束</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>设折现因子为常数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span>，两项资产样本平均总收益为 1 和 1.2。用单位权重估计 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span>。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>目标为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1.2</mn><mi>m</mi><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>，一阶条件给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>2.2</mn><mo>&#x0002F;</mo><mn>2.44</mn><mo>&#x02248;</mo><mn>0.9016</mn></mrow></math></span>。矩残差约 −0.0984 与 +0.0820，两式无法同时精确满足。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>测试资产集合的变化</h2><section class="practice">
+<h3>练习</h3>
+<p>若只保留平均总收益为 1.2 的第二项资产，能否让它的矩残差恰好为零？求相应的折现因子，并解释少了哪一项模型检验。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>解为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>1.2</mn></mrow></math></span>，一个参数一条矩可以精确拟合，失去了另一项报价提供的过度识别限制。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.6 选读 · 定价矩条件与广义矩估计</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-empirical-study-mastery.html">5.5 风险价格的横截面识别<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-stochastic-discount.html">5.3 随机折现因子、Euler 方程与风险溢价<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistics-m-estimation.html">6.1 M 估计、一致性与渐近线性展开<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-5.html">3.5 区块自助法与依赖样本<span>统计学习 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么单位权重的目标值不自动是卡方检验统计量？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>各项矩的尺度和相关性影响目标大小；标准检验需要合适的协方差权重与抽样尺度。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

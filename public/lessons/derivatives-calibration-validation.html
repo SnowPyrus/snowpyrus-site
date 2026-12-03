@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.3 波动率拟合、校准目标与留出报价 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 波动率拟合、校准目标与留出报价</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-static-arbitrage-check.html">5.1 静态无套利、行权价凸性与价差边界<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-8.html">4.1 非线性最小二乘与可识别性<span>最优化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-model-comparison.html">《金融衍生品》5.4 模型风险 (model risk)、离散对冲误差 (discrete hedging error) 与价差检验 (pricing comparison)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/financial-derivatives.html">金融衍生品</a></h2>
+      <details><summary>第 1 章 · 从合约读出到期支付</summary><ol class="contents"><li><a href="../lessons/derivatives-payoffs.html"><span class="lesson-number">1.1</span><span>标的资产、多头与空头及到期支付</span></a></li><li><a href="../lessons/derivatives-forward-pricing.html"><span class="lesson-number">1.2</span><span>远期、交割价与持有成本</span></a></li><li><a href="../lessons/derivatives-futures-margin.html"><span class="lesson-number">1.3</span><span>期货、每日盯市与保证金</span></a></li><li><a href="../lessons/derivatives-futures-hedging.html"><span class="lesson-number">1.4</span><span>现货敞口的期货套保、基差风险与最小方差套保比率</span></a></li></ol></details><details><summary>第 2 章 · 互换、期权与价格关系</summary><ol class="contents"><li><a href="../lessons/derivatives-swap-pricing.html"><span class="lesson-number">2.1</span><span>利率互换与固定端和浮动端</span></a></li><li><a href="../lessons/derivatives-option-parity.html"><span class="lesson-number">2.2</span><span>看涨期权、看跌期权与看跌–看涨平价</span></a></li><li><a href="../lessons/derivatives-binomial.html"><span class="lesson-number">2.3</span><span>二叉树定价、风险中性概率与提前行权</span></a></li></ol></details><details><summary>第 3 章 · 连续时间定价</summary><ol class="contents"><li><a href="../lessons/derivatives-continuous-hedge.html"><span class="lesson-number">3.1</span><span>几何布朗运动与动态复制</span></a></li><li><a href="../lessons/derivatives-bsm.html"><span class="lesson-number">3.2</span><span>Black–Scholes–Merton 定价与隐含波动率</span></a></li></ol></details><details><summary>第 4 章 · 敏感度、对冲与模型边界</summary><ol class="contents"><li><a href="../lessons/derivatives-greeks.html"><span class="lesson-number">4.1</span><span>希腊字母、Delta 对冲与 Gamma 风险</span></a></li><li><a href="../lessons/derivatives-vol-surface.html"><span class="lesson-number">4.2</span><span>波动率微笑、波动率曲面与模型风险</span></a></li></ol></details><details open><summary>第 5 章 · 定价模型、校准与误差检验</summary><ol class="contents"><li><a href="../lessons/derivatives-static-arbitrage-check.html"><span class="lesson-number">5.1</span><span>静态无套利、行权价凸性与价差边界</span></a></li><li><a href="../lessons/derivatives-numerical-pricing.html"><span class="lesson-number">5.2</span><span>定价偏微分方程、有限差分与终端支付</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>波动率拟合、校准目标与留出报价</span></a></li><li><a href="../lessons/derivatives-model-comparison.html"><span class="lesson-number">5.4</span><span>模型风险、离散对冲误差与价差检验</span></a></li><li><a href="../lessons/derivatives-model-comparison-mastery.html"><span class="lesson-number">5.5</span><span>可成交报价下的蝶式价差</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">加权报价误差与独立验证</a></li><li><a href="#derivation">留出合约与泛化主张</a></li><li><a href="#example">不同报价精度的拟合权重</a></li><li><a href="#exercise">调参后的验证样本</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.3</span> 定价模型、校准与误差检验</p>
+        <h1>波动率拟合、校准目标与留出报价</h1>
+        <p class="translation" lang="en">(Volatility Calibration and Hold-Out Quotes)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/derivatives-static-arbitrage-check.html">《金融衍生品》5.1 静态无套利 (static no-arbitrage)、行权价凸性 (strike convexity) 与价差边界 (spread bounds)</a></li><li><a href="../lessons/mathematics-6-8.html">《最优化》4.1 非线性最小二乘 (nonlinear least squares) 与可识别性 (identifiability)</a></li></ul></section><p><strong>模型校准</strong>　校准（calibration）用市场报价约束模型参数。独立验证（validation）则考察这套参数能否解释未用于调整的合约、日期或对冲损益。先说清模型将用于报价插值、跨期限外推还是风险管理，才能选定与用途相称的检验。</p>
+<section class="topic" id="method"><h2>加权报价误差与独立验证</h2><p>可最小化 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>M</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msub><mi>s</mi><mi>i</mi></msub><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mi>i</mi></msub></mrow></math></span> 为中价、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>i</mi></msub></mrow></math></span> 为正的价差尺度或报价误差标准差。按报价日、期限或执行价留出取决于拟验证的是跨时稳定性还是曲面插值。记录约束、起点与残差；若以隐波误差拟合，应考虑低 vega 区域的逆解不稳定。</p>
+<p><strong>误差尺度</strong>　价格残差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mi>P</mi><mi>j</mi></msub><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msubsup><mi>P</mi><mi>j</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow></msubsup></mrow></math></span>，若第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 笔报价分辨率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>j</mi></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，可按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>e</mi><mi>j</mi></msub><mo>&#x0002F;</mo><msub><mi>s</mi><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span> 比较误差。把 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>j</mi></msub></mrow></math></span> 设为半价差隐含了价差越窄、约束越强的选择。若改在隐含波动率空间拟合，一阶下隐波残差近似等于价格残差除以 Vega，低 Vega 报价中的微小价格噪声会受放大。这两种目标并不等价。至少应分别核对价格是否落在买卖价内，以及预先留出的用途检验是否通过。</p>
+</section><section class="topic" id="derivation"><h2>留出合约与泛化主张</h2><p>若模型将被用来给同一天未成交的某档期权估值，应在同一天留下完整若干档执行价，校准时看不到这些档，再核其买卖区间。若主张是参数可维持一周，则冻结今天拟合的参数，并明确下一周允许更新哪些市场输入，再检验未来的报价。第一种留出检验曲面内插，第二种同时检验跨日稳定性；不能因为一个未见行权价拟合得好，就把模型当作已通过一周的稳定验证。</p>
+</section><section class="topic" id="example"><h2>不同报价精度的拟合权重</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>模型对两条训练报价的价格误差都是 0.2，两者半价差分别为 0.1、0.4。留出一期权的实报 5.0±0.1，预测 5.3。两条训练误差对标准化平方损失各贡献多少？留出报价是否覆盖模型价？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>训练的标准化残差为 2、0.5，对损失贡献 4 与 0.25。留出误差为 0.3，即三个半价差，模型价落在买卖区间外，应单独报告。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>调参后的验证样本</h2><section class="practice">
+<h3>练习</h3>
+<p>若看到 5.3 的误差后重选参数，还能把该报价用作独立留出吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。它已参与模型选择，须另取未使用报价或后续时段评价修改结果。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 波动率拟合、校准目标与留出报价</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-static-arbitrage-check.html">5.1 静态无套利、行权价凸性与价差边界<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-8.html">4.1 非线性最小二乘与可识别性<span>最优化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-model-comparison.html">《金融衍生品》5.4 模型风险 (model risk)、离散对冲误差 (discrete hedging error) 与价差检验 (pricing comparison)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何各报价赋相同货币权重可能不合理？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>流动性和报价精度可大不相同，同样 0.2 的偏离在狭窄和宽阔价差中的含义不同。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

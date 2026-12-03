@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.6 同调中的定向与挠元 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.6 同调中的定向与挠元</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/topology-homology.html">6.2 单纯同调、循环与边界<span>几何与拓扑 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/geometry-and-topology.html">几何与拓扑</a></h2>
+      <details><summary>第 1 章 · 怎样描述一个空间</summary><ol class="contents"><li><a href="../lessons/topology-spaces.html"><span class="lesson-number">1.1</span><span>拓扑空间、开集与度量拓扑</span></a></li><li><a href="../lessons/topology-bases.html"><span class="lesson-number">1.2</span><span>拓扑基、子空间拓扑与积拓扑</span></a></li></ol></details><details><summary>第 2 章 · 连续、粘接与整体性质</summary><ol class="contents"><li><a href="../lessons/topology-maps.html"><span class="lesson-number">2.1</span><span>连续映射、同胚与商拓扑</span></a></li><li><a href="../lessons/topology-connected-compact.html"><span class="lesson-number">2.2</span><span>连通性、紧致性与 Hausdorff 性</span></a></li></ol></details><details><summary>第 3 章 · 曲线、曲面与坐标</summary><ol class="contents"><li><a href="../lessons/geometry-parametrization.html"><span class="lesson-number">3.1</span><span>参数曲线、曲面与坐标图</span></a></li><li><a href="../lessons/geometry-tangent-metric.html"><span class="lesson-number">3.2</span><span>切空间、诱导度量与弧长</span></a></li></ol></details><details><summary>第 4 章 · 曲率与最短路径</summary><ol class="contents"><li><a href="../lessons/geometry-curvature.html"><span class="lesson-number">4.1</span><span>曲率、主曲率与高斯曲率</span></a></li><li><a href="../lessons/geometry-geodesics.html"><span class="lesson-number">4.2</span><span>测地线与测地距离</span></a></li></ol></details><details><summary>第 5 章 · 从变形到拓扑不变量</summary><ol class="contents"><li><a href="../lessons/topology-fundamental-group.html"><span class="lesson-number">5.1</span><span>同伦、闭路与基本群</span></a></li><li><a href="../lessons/topology-euler-characteristic.html"><span class="lesson-number">5.2</span><span>三角剖分与欧拉示性数</span></a></li><li><a href="../lessons/topology-polygon-cells.html"><span class="lesson-number">5.3</span><span>多边形粘合与胞腔分解</span></a></li></ol></details><details open><summary>第 6 章 · 从局部曲率到整体不变量</summary><ol class="contents"><li><a href="../lessons/topology-chain-complex.html"><span class="lesson-number">6.1</span><span>定向单形、边界算子与链复形</span></a></li><li><a href="../lessons/topology-homology.html"><span class="lesson-number">6.2</span><span>单纯同调、循环与边界</span></a></li><li><a href="../lessons/geometry-curvature-forms.html"><span class="lesson-number">6.3</span><span>曲面定向、曲率形式与测地曲率</span></a></li><li><a href="../lessons/geometry-gauss-bonnet.html"><span class="lesson-number">6.4</span><span>Gauss–Bonnet 定理与 Euler 示性数</span></a></li><li><a href="../lessons/geometry-topology-check.html"><span class="lesson-number">6.5</span><span>不变量对照与曲面验证</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.6</span><span>同调中的定向与挠元</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">胞腔边界、系数变换与挠元</a></li><li><a href="#example">例题 · 整数系数与模二系数的同调</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.6</span> 从局部曲率到整体不变量</p>
+        <h1>同调中的定向与挠元</h1>
+        <p class="translation" lang="en">(orientation and torsion in homology)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/topology-homology.html">《几何与拓扑》6.2 单纯同调 (simplicial homology)、循环 (cycle) 与边界 (boundary)</a></li></ul></section><p><strong>同调的系数环</strong>　整系数同调既记录自由方向，又记录被某个非零整数倍杀掉的挠元。改为域系数会改变可以约去的数。例如实数上乘二可逆，而在模二系数中乘二就是零，所得边界和循环都可能改变。</p>
+<section class="topic" id="method"><h2>胞腔边界、系数变换与挠元</h2><p>实射影平面有一零胞腔、一一胞腔、一二胞腔。二胞腔边界沿一胞腔同向绕两次，所以整系数边界 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02202;</mo><mn>2</mn></msub></mrow></math></span> 为乘 2，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02202;</mo><mn>1</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。一维关系与顶维定向均可从同一链复形读取。<a href="https://pi.math.cornell.edu/~hatcher/AT/AT.pdf">Hatcher，《Algebraic Topology》第 2 章</a></p>
+<p>系数改变了哪些方程有解？取矩阵只有一项 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>2</mn><mo stretchy="false">]</mo></mrow></math></span> 的边界映射。用整系数时，求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>a</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 无解，因此代表一次绕行的系数 1 不在像中；求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>a</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 又只有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。改用模 2 系数时，两个剩余类 0、1 都满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>a</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，而像只含 0。这同时解释了一维同调保留一次绕行、二维同调又出现一个新类。</p>
+<p><strong>从同一矩阵比较三种系数</strong>　实射影平面有各一个零、一、二维胞腔。整系数边界满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02202;</mo><mn>1</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02202;</mo><mn>2</mn></msub></mrow></math></span> 为乘二，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mn>1</mn></msub><mo>=</mo><mi>ℤ</mi><mo>/</mo><mn>2</mn><mi>ℤ</mi></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。改为实系数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02202;</mo><mn>2</mn></msub></mrow></math></span> 可逆，这两群都消失。改为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>𝔽</mi><mn>2</mn></msub></mrow></math></span>，两张边界矩阵都为零，一维和二维同调均是一维。这说明换系数后不能只给原来算出的自由秩换个符号，必须重新考虑边界映射的核与像。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>整数系数与模二系数的同调</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>实射影平面的标准胞腔分解在 0、1、2 维各有一个胞腔，无更高维胞腔。整数边界映射 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002C;</mo><msub><mi>d</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo>&#x000D7;</mo><mn>2</mn></mrow></math></span>。分别以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℤ</mi></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>𝔽</mi><mn>2</mn></msub></mrow></math></span> 为系数计算 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>H</mi><mn>2</mn></msub></mrow></math></span>。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>整数下 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mn>1</mn></msub><mo>=</mo><mi>ℤ</mi><mo>/</mo><mn>2</mn><mi>ℤ</mi></mrow></math></span>，一圈不为边界但两圈是；<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mi>ker</mi><mo stretchy="false">&#x00028;</mo><mo>&#x000D7;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。模 2 后乘 2 成零，两个边界都为零，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mn>1</mn></msub><mo>=</mo><msub><mi>H</mi><mn>2</mn></msub><mo>=</mo><msub><mi>𝔽</mi><mn>2</mn></msub></mrow></math></span>。模二基本类不需要给面选择一致的正负符号。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若用实数系数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>H</mi><mn>2</mn></msub></mrow></math></span> 是什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>乘 2 在实数上可逆，像是全体且核为零，所以二者都为零。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.6 同调中的定向与挠元</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/topology-homology.html">6.2 单纯同调、循环与边界<span>几何与拓扑 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>看到二维模二同调非零能否证明曲面可定向？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不能。实射影平面本身就是反例。应以整系数基本类或一致定向检查可定向性。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.4 模型平均与堆叠 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.4 模型平均与堆叠</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/statistical-learning-3-1.html">3.1 交叉验证、超参数与模型选择<span>统计学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-4-2.html">4.2 装袋与随机森林<span>统计学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-4-3.html">4.3 提升方法与梯度提升<span>统计学习 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/statistical-learning.html">统计学习</a></h2>
+      <details><summary>第 1 章 · 用数据学习预测规则</summary><ol class="contents"><li><a href="../lessons/statistical-learning-1-1.html"><span class="lesson-number">1.1</span><span>统计学习与监督学习</span></a></li><li><a href="../lessons/statistical-learning-1-2.html"><span class="lesson-number">1.2</span><span>线性回归与最小二乘</span></a></li><li><a href="../lessons/statistical-learning-1-3.html"><span class="lesson-number">1.3</span><span>逻辑回归与线性分类</span></a></li><li><a href="../lessons/statistical-learning-1-4.html"><span class="lesson-number">1.4</span><span>线性判别分析</span></a></li><li><a href="../lessons/statistical-learning-1-5.html"><span class="lesson-number">1.5</span><span>广义线性模型与连接函数</span></a></li></ol></details><details><summary>第 2 章 · 从直线到灵活拟合</summary><ol class="contents"><li><a href="../lessons/statistical-learning-2-1.html"><span class="lesson-number">2.1</span><span>基函数与样条</span></a></li><li><a href="../lessons/statistical-learning-2-2.html"><span class="lesson-number">2.2</span><span>核平滑与带宽</span></a></li><li><a href="../lessons/statistical-learning-2-3.html"><span class="lesson-number">2.3</span><span>原型方法与最近邻</span></a></li><li><a href="../lessons/statistical-learning-2-4.html"><span class="lesson-number">2.4</span><span>支持向量机与核技巧</span></a></li><li><a href="../lessons/statistical-learning-2-5.html"><span class="lesson-number">2.5</span><span>稳健回归与分位数回归</span></a></li><li><a href="../lessons/statistical-learning-2-6.html"><span class="lesson-number">2.6</span><span>广义加性模型与平滑项</span></a></li></ol></details><details><summary>第 3 章 · 如何比较和解释模型结果</summary><ol class="contents"><li><a href="../lessons/statistical-learning-3-1.html"><span class="lesson-number">3.1</span><span>交叉验证、超参数与模型选择</span></a></li><li><a href="../lessons/statistical-learning-3-2.html"><span class="lesson-number">3.2</span><span>重抽样比较、成对重抽样与分组重抽样</span></a></li><li><a href="../lessons/statistical-learning-3-3.html"><span class="lesson-number">3.3</span><span>岭回归与 Lasso 的惩罚目标、相关特征的系数收缩与变量选择、偏差–方差权衡</span></a></li><li><a href="../lessons/statistical-learning-3-4.html"><span class="lesson-number">3.4</span><span>学习曲线、效应量与模型诊断</span></a></li><li><a href="../lessons/statistical-learning-3-5.html"><span class="lesson-number">3.5</span><span>区块自助法与依赖样本</span></a></li></ol></details><details open><summary>第 4 章 · 组合和扩展预测模型</summary><ol class="contents"><li><a href="../lessons/statistical-learning-4-1.html"><span class="lesson-number">4.1</span><span>决策树、节点分裂与剪枝</span></a></li><li><a href="../lessons/statistical-learning-4-2.html"><span class="lesson-number">4.2</span><span>装袋与随机森林</span></a></li><li><a href="../lessons/statistical-learning-4-3.html"><span class="lesson-number">4.3</span><span>提升方法与梯度提升</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.4</span><span>模型平均与堆叠</span></a></li><li><a href="../lessons/statistical-learning-4-5.html"><span class="lesson-number">4.5</span><span>神经网络与非线性预测</span></a></li></ol></details><details><summary>第 5 章 · 没有标签怎样发现结构</summary><ol class="contents"><li><a href="../lessons/statistical-learning-5-1.html"><span class="lesson-number">5.1</span><span>聚类与簇验证</span></a></li><li><a href="../lessons/statistical-learning-5-2.html"><span class="lesson-number">5.2</span><span>主成分分析</span></a></li><li><a href="../lessons/statistical-learning-5-3.html"><span class="lesson-number">5.3</span><span>混合模型与期望最大化</span></a></li><li><a href="../lessons/statistical-learning-5-4.html"><span class="lesson-number">5.4</span><span>流形学习与低维表示</span></a></li><li><a href="../lessons/statistical-learning-5-5.html"><span class="lesson-number">5.5</span><span>半监督学习与主动学习</span></a></li></ol></details><details><summary>第 6 章 · 图结构、高维数据与学习保证</summary><ol class="contents"><li><a href="../lessons/statistical-learning-6-1.html"><span class="lesson-number">6.1</span><span>无向图模型与条件独立</span></a></li><li><a href="../lessons/statistical-learning-6-2.html"><span class="lesson-number">6.2</span><span>高维统计与稀疏性</span></a></li><li><a href="../lessons/statistical-learning-6-3.html"><span class="lesson-number">6.3</span><span>经验风险与泛化界</span></a></li><li><a href="../lessons/statistical-learning-6-4.html"><span class="lesson-number">6.4</span><span>贝叶斯模型与后验预测</span></a></li><li><a href="../lessons/statistical-learning-6-5.html"><span class="lesson-number">6.5</span><span>信息准则、AIC 与 BIC</span></a></li></ol></details><details><summary>第 7 章 · 含时间依赖的数据与综合比较</summary><ol class="contents"><li><a href="../lessons/statistical-learning-7-1.html"><span class="lesson-number">7.1</span><span>时间序列、趋势与自相关</span></a></li><li><a href="../lessons/statistical-learning-7-2.html"><span class="lesson-number">7.2</span><span>自回归与滚动评估</span></a></li><li><a href="../lessons/statistical-learning-7-3.html"><span class="lesson-number">7.3</span><span>自回归移动平均、差分与 ARIMA</span></a></li><li><a href="../lessons/statistical-learning-7-4.html"><span class="lesson-number">7.4</span><span>协整与误差修正模型</span></a></li><li><a href="../lessons/statistical-learning-7-5.html"><span class="lesson-number">7.5</span><span>条件异方差与 GARCH</span></a></li><li><a href="../lessons/statistical-learning-7-6.html"><span class="lesson-number">7.6</span><span>统计状态空间模型与滤波</span></a></li><li><a href="../lessons/statistical-learning-7-7.html"><span class="lesson-number">7.7</span><span>综合项目与模型比较</span></a></li></ol></details><details><summary>第 8 章 · 高维模型的可证明条件</summary><ol class="contents"><li><a href="../lessons/statistical-highdimensional-noise.html"><span class="lesson-number">8.1</span><span>高维得分、统一尾界与正则化尺度</span></a></li><li><a href="../lessons/statistical-lasso-basic.html"><span class="lesson-number">8.2</span><span>相关特征下的 Lasso 基本不等式与受限特征值</span></a></li><li><a href="../lessons/statistical-highdimensional-covariance.html"><span class="lesson-number">8.3</span><span>样本协方差、谱误差与结构化收缩</span></a></li><li><a href="../lessons/statistical-model-identifiability.html"><span class="lesson-number">8.4</span><span>模型选择一致性、支持集与共线性</span></a></li><li><a href="../lessons/statistical-theory-experiment.html"><span class="lesson-number">8.5</span><span>理论假设诊断与有限样本对照</span></a></li><li><a href="../lessons/statistical-theory-experiment-mastery.html"><span class="lesson-number">8.6</span><span>可识别性与变量选择的误差下界</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">堆叠集成与折外基预测</a></li><li><a href="#derivation">第二层训练矩阵的构造</a></li><li><a href="#example">互补预测误差的组合</a></li><li><a href="#exercise">元学习器的信息边界</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.4</span> 组合和扩展预测模型</p>
+        <h1>模型平均与堆叠</h1>
+        <p class="translation" lang="en">(Model Averaging and Stacking)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/statistical-learning-3-1.html">《统计学习》3.1 交叉验证 (cross-validation)、超参数 (hyperparameter) 与模型选择 (model selection)</a></li><li><a href="../lessons/statistical-learning-4-2.html">《统计学习》4.2 装袋 (bagging) 与随机森林 (random forest)</a></li><li><a href="../lessons/statistical-learning-4-3.html">《统计学习》4.3 提升方法 (boosting) 与梯度提升 (gradient boosting)</a></li></ul></section><p><strong>堆叠</strong>　堆叠集成（stacking）用多个基础模型的预测作为第二层模型的输入。第二层训练所在的每一行，都应由未用该行响应拟合的基础模型产生预测，以模仿部署时对新对象预测的条件。</p>
+<section class="topic" id="method"><h2>堆叠集成与折外基预测</h2><p>产生每个训练对象的折外预测，将各基模型预测作为第二层输入，拟合权重或元模型；之后在完整开发集重训基模型，独立测试最终组合。固定权重平均无需估计权重但也应独立评估。正权重和为一可简化解释，未必适合所有任务。</p>
+<p><strong>误差互补</strong>　若两模型在验证总体上均无偏、误差方差相同为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></math></span>、相关系数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi></mrow></math></span>，等权平均误差方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C3;</mi><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003C1;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>。当它们总犯相同错误时，组合几乎不改善精度。元学习器尝试根据数据寻找更合适的权重，折外预测使它看到较真实的误差关系。不过评价整套两层程序仍需新的外层留出，不能把元学习器已经用于拟合权重的数据再作为独立成绩。</p>
+</section><section class="topic" id="derivation"><h2>第二层训练矩阵的构造</h2><p>把训练集分为三折。对第一折的样本，用另外两折各拟合一个 A、B 模型，得到该折每行两列预测；轮换两次，便有覆盖全训练集的折外预测矩阵。用这些预测和对应真实标签拟合第二层权重，再用全部训练样本重训 A、B。对新输入先生成这两列新预测，再代入已拟合的第二层。如果改用 A、B 对自身训练点的预测，高容量模型容易占据过大权重。</p>
+</section><section class="topic" id="example"><h2>互补预测误差的组合</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>两个留出案例真值 2、6。模型 A 预测 1、7，B 预测 3、5。计算等权平均的误差。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>单模型的两个误差各为 ±1，MSE 均 1；平均预测 2、6，MSE 为零，原因是误差方向恰相反。仅凭两例不能推断今后仍然抵消。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>元学习器的信息边界</h2><section class="practice">
+<h3>练习</h3>
+<p>若模型 B 对两个样本的预测分别与 A 完全相同，模型平均之后每个样本的预测和总体均方误差各是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>平均仍得 1、7，MSE 为 1；共同偏差不会靠平均消失。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.4 模型平均与堆叠</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/statistical-learning-3-1.html">3.1 交叉验证、超参数与模型选择<span>统计学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-4-2.html">4.2 装袋与随机森林<span>统计学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-4-3.html">4.3 提升方法与梯度提升<span>统计学习 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>直接在训练集内预测上给堆叠模型学权重有什么隐患？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>高度灵活的基模型可能完美记住训练点，第二层会误把记忆当泛化能力，折外预测模拟了真实新样本。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.6 残差与特征方向的误差 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.6 残差与特征方向的误差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/linear-diagonalization.html">4.3 相似变换、对角化与谱定理<span>线性代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/linear-eigen-perturbation.html">7.2 特征值扰动、Weyl 界与谱间隙<span>线性代数 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/linear-algebra.html">线性代数</a></h2>
+      <details><summary>第 1 章 · 向量、矩阵与线性变换</summary><ol class="contents"><li><a href="../lessons/mathematics-3-1.html"><span class="lesson-number">1.1</span><span>向量与表示</span></a></li><li><a href="../lessons/mathematics-3-2.html"><span class="lesson-number">1.2</span><span>点积、矩阵与线性变换</span></a></li><li><a href="../lessons/mathematics-3-3.html"><span class="lesson-number">1.3</span><span>加权求和与软最大函数</span></a></li></ol></details><details><summary>第 2 章 · 方程组、空间与维数</summary><ol class="contents"><li><a href="../lessons/mathematics-3-4.html"><span class="lesson-number">2.1</span><span>线性方程组、基与秩</span></a></li><li><a href="../lessons/linear-rank-nullity.html"><span class="lesson-number">2.2</span><span>子空间、秩–零化度定理与基变换</span></a></li><li><a href="../lessons/mathematics-3-9.html"><span class="lesson-number">2.3</span><span>行列式、可逆性与体积缩放</span></a></li></ol></details><details><summary>第 3 章 · 正交与拟合</summary><ol class="contents"><li><a href="../lessons/mathematics-3-5.html"><span class="lesson-number">3.1</span><span>正交投影与最小二乘</span></a></li><li><a href="../lessons/linear-orthogonal-qr.html"><span class="lesson-number">3.2</span><span>标准正交基、Gram–Schmidt 正交化与 QR 分解</span></a></li></ol></details><details><summary>第 4 章 · 特征方向与曲率</summary><ol class="contents"><li><a href="../lessons/mathematics-3-6.html"><span class="lesson-number">4.1</span><span>特征值与特征向量</span></a></li><li><a href="../lessons/mathematics-3-8.html"><span class="lesson-number">4.2</span><span>二次型与半正定性</span></a></li><li><a href="../lessons/linear-diagonalization.html"><span class="lesson-number">4.3</span><span>相似变换、对角化与谱定理</span></a></li></ol></details><details><summary>第 5 章 · 分解、降维与数据表示</summary><ol class="contents"><li><a href="../lessons/mathematics-3-7.html"><span class="lesson-number">5.1</span><span>奇异值分解</span></a></li><li><a href="../lessons/linear-low-rank-pca.html"><span class="lesson-number">5.2</span><span>低秩逼近与主成分分析</span></a></li></ol></details><details><summary>第 6 章 · 有限维线性算子与标准形</summary><ol class="contents"><li><a href="../lessons/linear-dual-space.html"><span class="lesson-number">6.1</span><span>对偶空间、线性泛函与对偶基</span></a></li><li><a href="../lessons/linear-adjoint-operators.html"><span class="lesson-number">6.2</span><span>伴随算子、自伴算子与正规算子</span></a></li><li><a href="../lessons/linear-minimal-polynomial.html"><span class="lesson-number">6.3</span><span>极小多项式与广义特征子空间</span></a></li><li><a href="../lessons/linear-jordan-form.html"><span class="lesson-number">6.4</span><span>Jordan 标准形与 Jordan 链</span></a></li></ol></details><details open><summary>第 7 章 · 谱理论如何支撑矩阵近似</summary><ol class="contents"><li><a href="../lessons/linear-rayleigh-minmax.html"><span class="lesson-number">7.1</span><span>瑞利商与 Courant–Fischer 极小极大原理</span></a></li><li><a href="../lessons/linear-eigen-perturbation.html"><span class="lesson-number">7.2</span><span>特征值扰动、Weyl 界与谱间隙</span></a></li><li><a href="../lessons/linear-eckart-young.html"><span class="lesson-number">7.3</span><span>Eckart–Young–Mirsky 定理与截断奇异值分解</span></a></li><li><a href="../lessons/linear-generalized-spectrum.html"><span class="lesson-number">7.4</span><span>广义特征值问题与加权正交性</span></a></li><li><a href="../lessons/linear-spectral-verification.html"><span class="lesson-number">7.5</span><span>谱残差与低秩误差证书</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.6</span><span>残差与特征方向的误差</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">谱分离条件下的子空间夹角界</a></li><li><a href="#example">例题 · 近似特征向量的夹角</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.6</span> 谱理论如何支撑矩阵近似</p>
+        <h1>残差与特征方向的误差</h1>
+        <p class="translation" lang="en">(residual and eigenvector error)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/linear-diagonalization.html">《线性代数》4.3 相似变换 (similarity transformation)、对角化 (diagonalization) 与谱定理 (spectral theorem)</a></li><li><a href="../lessons/linear-eigen-perturbation.html">《线性代数》7.2 特征值扰动 (eigenvalue perturbation)、Weyl 界 (Weyl bound) 与谱间隙 (spectral gap)</a></li></ul></section><p><strong>方向误差</strong>　对实对称矩阵，目标可以是一个特征值的整组特征子空间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span>。用近似单位向量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 估计该空间的方向时，其垂直于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 的分量长度就是夹角正弦。数值特征值很接近时，需要把外部谱间隔也写入方向保证。</p>
+<section class="topic" id="method"><h2>谱分离条件下的子空间夹角界</h2><p>把 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 展成正交特征向量。残差平方和的每个非目标项至少为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003B4;</mi><mn>2</mn></msup></mrow></math></span> 乘该坐标平方，舍去目标项再开方即得界。目标是一条直线时，这个长度是与直线夹角的正弦，向量的正负号无影响。</p>
+<p><strong>夹角界的推导</strong>　设所有不属于目标的特征值都满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>&#x003BB;</mi><mi>j</mi></msub><mo>&#x02212;</mo><mi>&#x003BC;</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02265;</mo><mi>&#x003B4;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>。将 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>c</mi><mi>j</mi></msub><msub><mi>u</mi><mi>j</mi></msub></mrow></math></span> 代入残差范数恒等式，并只保留目标外部的非负项，得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>A</mi><mi>v</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><mi>v</mi><msup><mo fence="false" stretchy="false">&#x02016;</mo><mn>2</mn></msup><mo>&#x02265;</mo><msup><mi>&#x003B4;</mi><mn>2</mn></msup><msub><mo>&#x02211;</mo><mrow><msub><mi>u</mi><mi>j</mi></msub><mi>&#x027C2;</mi><mi>S</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>c</mi><mi>j</mi></msub><msup><mo stretchy="false">&#x0007C;</mo><mn>2</mn></msup></mrow></math></span>。开平方即得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>sin</mi><mo>&#x02220;</mo><mo stretchy="false">&#x00028;</mo><mi>v</mi><mo>&#x0002C;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mo fence="false" stretchy="false">&#x02016;</mo><mi>A</mi><mi>v</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><mi>v</mi><mo fence="false" stretchy="false">&#x02016;</mo><mo>&#x0002F;</mo><mi>&#x003B4;</mi></mrow></math></span>。该界只负责把方向定位到整个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 内。如果目标是重根，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 的任意单位向量都可以残差为零，因而不能再由残差决定其在该空间内的具体朝向。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>近似特征向量的夹角</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>diag</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msqrt><mrow><mn>99</mn></mrow></msqrt><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mi>T</mi></msup><mo>&#x0002F;</mo><mn>10</mn></mrow></math></span>。估算偏离第一轴的角度。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>直接乘得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>10</mn><msup><mo stretchy="false">&#x00029;</mo><mi>T</mi></msup></mrow></math></span>，另一特征值与 2 的间隔为 3。故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>sin</mi><mi>&#x003B8;</mi><mo>&#x02264;</mo><mn>0.3</mn><mo>&#x0002F;</mo><mn>3</mn><mo>&#x0003D;</mo><mn>0.1</mn></mrow></math></span>。实际第二坐标恰为 0.1，说明此界在这里精确。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若第二特征值改为 2.01，向量不动，残差会缩小到多少？方向是否更准？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>第二坐标残差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.01</mn><mo>&#x0002F;</mo><mn>10</mn><mo>&#x0003D;</mo><mn>0.001</mn></mrow></math></span>。间隔也缩至 0.01，所得角度界仍为 0.1；向量本身没有改变。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.6 残差与特征方向的误差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/linear-diagonalization.html">4.3 相似变换、对角化与谱定理<span>线性代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/linear-eigen-perturbation.html">7.2 特征值扰动、Weyl 界与谱间隙<span>线性代数 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>目标为重特征值时应比较哪个对象？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>同一特征子空间中的方向都可作为特征向量。应比较到整个目标子空间的距离，使用它与外部谱的间隔。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

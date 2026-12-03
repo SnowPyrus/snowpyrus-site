@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 两项风险资产的均值–方差优化与有效前沿 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 两项风险资产的均值–方差优化与有效前沿</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-portfolio-variance.html">1.2 投资组合、协方差与分散化<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-9.html">3.4 投影梯度、二次规划与约束求解<span>最优化 · 延伸</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-8-2.html">8.2 均值–方差、有效前沿与收缩<span>量化研究 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/investments-equilibrium.html">《投资学与资产定价》2.2 无风险资产 (risk-free asset)、资本配置线 (capital allocation line) 与切点组合 (tangency portfolio)</a></li><li><a href="../lessons/investments-active-passive.html">《投资学与资产定价》4.1 指数跟踪 (index tracking)、主动权重 (active weight) 与再平衡 (rebalancing)</a></li><li><a href="../lessons/quantitative-research-8-2.html">《量化研究》8.2 均值–方差 (mean–variance analysis)、有效前沿 (efficient frontier) 与收缩 (shrinkage)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/investments-and-asset-pricing.html">投资学与资产定价</a></h2>
+      <details><summary>第 1 章 · 收益、风险与基准</summary><ol class="contents"><li><a href="../lessons/investments-returns.html"><span class="lesson-number">1.1</span><span>持有期收益、复合收益与基准</span></a></li><li><a href="../lessons/investments-portfolio-variance.html"><span class="lesson-number">1.2</span><span>投资组合、协方差与分散化</span></a></li></ol></details><details open><summary>第 2 章 · 有效前沿与市场风险</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>两项风险资产的均值–方差优化与有效前沿</span></a></li><li><a href="../lessons/investments-equilibrium.html"><span class="lesson-number">2.2</span><span>无风险资产、资本配置线与切点组合</span></a></li><li><a href="../lessons/investments-capm.html"><span class="lesson-number">2.3</span><span>市场出清、市场组合与资本资产定价模型中的贝塔和系统性风险</span></a></li></ol></details><details><summary>第 3 章 · 多因子与市场证据</summary><ol class="contents"><li><a href="../lessons/investments-factors.html"><span class="lesson-number">3.1</span><span>套利定价理论、多因子模型与因子暴露</span></a></li><li><a href="../lessons/investments-efficiency.html"><span class="lesson-number">3.2</span><span>有效市场假说与行为金融</span></a></li></ol></details><details><summary>第 4 章 · 组合管理与绩效</summary><ol class="contents"><li><a href="../lessons/investments-active-passive.html"><span class="lesson-number">4.1</span><span>指数跟踪、主动权重与再平衡</span></a></li><li><a href="../lessons/investments-performance.html"><span class="lesson-number">4.2</span><span>风险调整绩效、跟踪误差与归因</span></a></li></ol></details><details><summary>第 5 章 · 实证资产定价的模型与检验</summary><ol class="contents"><li><a href="../lessons/investments-factor-regression.html"><span class="lesson-number">5.1</span><span>时间序列回归、因子暴露与定价误差</span></a></li><li><a href="../lessons/investments-cross-sectional-prices.html"><span class="lesson-number">5.2</span><span>Fama–MacBeth 两步回归与风险价格</span></a></li><li><a href="../lessons/investments-model-diagnosis.html"><span class="lesson-number">5.3</span><span>特征与风险暴露、联合检验与模型比较</span></a></li><li><a href="../lessons/investments-empirical-study.html"><span class="lesson-number">5.4</span><span>资产定价报告、误差归因与样本外复核</span></a></li><li><a href="../lessons/investments-empirical-study-mastery.html"><span class="lesson-number">5.5</span><span>风险价格的横截面识别</span></a></li><li><a href="../lessons/investments-sdf-moments.html"><span class="lesson-number">5.6</span><span>选读 · 定价矩条件与广义矩估计</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">均值与方差的有效前沿</a></li><li><a href="#derivation">双资产最小方差权重</a></li><li><a href="#example">前沿上的有效组合与支配关系</a></li><li><a href="#exercise">均值变化后的有效支</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 有效前沿与市场风险</p>
+        <h1>两项风险资产的均值–方差优化与有效前沿</h1>
+        <p class="translation" lang="en">(The Two-Asset Efficient Frontier)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/investments-portfolio-variance.html">《投资学与资产定价》1.2 投资组合 (portfolio)、协方差 (covariance) 与分散化 (diversification)</a></li></ul></section><p><strong>有效前沿</strong>　在给定交易限制下，如果没有其他组合能以相同或更低方差取得至少一样高的期望收益，并在一项上严格改善，这个组合称为均值–方差有效。有效前沿（efficient frontier）是这些组合在风险收益平面上的集合。</p>
+<section class="topic" id="method"><h2>均值与方差的有效前沿</h2><p>给 A 权重 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></span>，组合期望是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><msub><mi>&#x003BC;</mi><mi>A</mi></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><msub><mi>&#x003BC;</mi><mi>B</mi></msub></mrow></math></span>。把组合方差对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></span> 求导，得最小方差权重 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mo>&#x0002A;</mo></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msubsup><mi>&#x003C3;</mi><mi>B</mi><mn>2</mn></msubsup><mo>&#x02212;</mo><msub><mi>&#x003C3;</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msubsup><mi>&#x003C3;</mi><mi>A</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>&#x003C3;</mi><mi>B</mi><mn>2</mn></msubsup><mo>&#x02212;</mo><mn>2</mn><msub><mi>&#x003C3;</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，分母等于收益差方差，应为正。若禁止卖空，先将解限制在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span>；再向较高预期收益方向移动得到有效支。</p>
+<p><strong>最小方差与有效性</strong>　对每个目标收益 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span>，求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>min</mo><mi>w</mi></msub><msup><mi>w</mi><mo>&#x022A4;</mo></msup><mi>&#x003A3;</mi><mi>w</mi></mrow></math></span>，约束是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>𝟏</mn><mo>⊤</mo></msup><mi>w</mi><mo>=</mo><mn>1</mn></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003BC;</mi><mo>&#x022A4;</mo></msup><mi>w</mi><mo>&#x0003D;</mo><mi>m</mi></mrow></math></span>。这给出该目标的最低方差，却未保证每个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 都有效。若两个目标能以相同风险实现，收益较低的一点会被较高的一点支配。限制卖空时还需加 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>，最优权重可能落在端点。把允许负权重的内点解照搬为只许买入的基金持仓，会画出无法实现的前沿。<a href="https://www.nobelprize.org/uploads/2018/06/markowitz-lecture.pdf">Markowitz 对均值–方差前沿的说明</a></p>
+</section><section class="topic" id="derivation"><h2>双资产最小方差权重</h2><p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></span> 为 A 的权重，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mi>w</mi></mrow></math></span> 为 B 的权重，协方差记作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span>。方差展开为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>w</mi><mn>2</mn></msup><msubsup><mi>&#x003C3;</mi><mi>A</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><mn>2</mn><mi>w</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mi>c</mi><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>w</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><msubsup><mi>&#x003C3;</mi><mi>B</mi><mn>2</mn></msubsup></mrow></math></span>。对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></span> 求导并令其为零，得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mo>&#x0002A;</mo></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msubsup><mi>&#x003C3;</mi><mi>B</mi><mn>2</mn></msubsup><mo>&#x02212;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msubsup><mi>&#x003C3;</mi><mi>A</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>&#x003C3;</mi><mi>B</mi><mn>2</mn></msubsup><mo>&#x02212;</mo><mn>2</mn><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。分母等于两资产收益差的方差；它为正才有唯一最低点。只许做多时若解超出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span>，取最近端点。本题代入 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.04</mn><mo>&#x0002C;</mo><mn>0.04</mn><mo>&#x0002C;</mo><mn>0</mn></mrow></math></span> 得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mo>&#x0002A;</mo></msub><mo>&#x0003D;</mo><mn>0.5</mn></mrow></math></span>。</p>
+</section><section class="topic" id="example"><h2>前沿上的有效组合与支配关系</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>A、B 的预期收益为 10%、4%，波动均为 20%，两者不相关且只许做多。比较 A 的权重为 25%、50%、75% 的三个组合。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>最小方差解为 50%，对应均值 7%、波动约 14.14%。25% 和 75% 的方差同为 0.025，均值分别 5.5% 与 8.5%。所以 25% 被 75% 支配，有效支从 50% 延伸到 100%。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>均值变化后的有效支</h2><section class="practice">
+<h3>练习</h3>
+<p>若两项资产的波动率不变，A 的期望收益率降至 2%，最小方差组合是否移动？哪些 A 的权重仍在有效前沿上？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>方差和协方差均沿用例题数值，因此最小方差点仍是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>A</mi></msub><mo>&#x0003D;</mo><mn>0.5</mn></mrow></math></span>。现在 B 的期望收益高于 A，在保持只许做多的条件下，有效的 A 权重是整个区间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><msub><mi>w</mi><mi>A</mi></msub><mo>&#x02264;</mo><mn>0.5</mn></mrow></math></span>。例如 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>A</mi></msub><mo>&#x0003D;</mo><mn>0.25</mn></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>A</mi></msub><mo>&#x0003D;</mo><mn>0.75</mn></mrow></math></span> 风险相同，这次前者的期望收益更高。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 两项风险资产的均值–方差优化与有效前沿</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-portfolio-variance.html">1.2 投资组合、协方差与分散化<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-9.html">3.4 投影梯度、二次规划与约束求解<span>最优化 · 延伸</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-8-2.html">8.2 均值–方差、有效前沿与收缩<span>量化研究 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/investments-equilibrium.html">《投资学与资产定价》2.2 无风险资产 (risk-free asset)、资本配置线 (capital allocation line) 与切点组合 (tangency portfolio)</a></li><li><a href="../lessons/investments-active-passive.html">《投资学与资产定价》4.1 指数跟踪 (index tracking)、主动权重 (active weight) 与再平衡 (rebalancing)</a></li><li><a href="../lessons/quantitative-research-8-2.html">《量化研究》8.2 均值–方差 (mean–variance analysis)、有效前沿 (efficient frontier) 与收缩 (shrinkage)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>如何识别「同风险、较差收益」？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>把预期收益与标准差分别算出，用标准差作为横轴，寻找横坐标相同而纵坐标更高的点。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 实数完备性与收敛 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 实数完备性与收敛</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-1-3.html">2.1 直接证明、反证法与反例<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-1.html">1.1 极限与连续性<span>微积分 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/analysis-epsilon-delta.html">《实分析》1.2 ε–δ 定义 (epsilon–delta definition)、柯西列 (Cauchy sequence) 与连续性 (continuity)</a></li><li><a href="../lessons/mathematics-8-2.html">《实分析》2.1 度量空间 (metric space) 与紧致性 (compactness)</a></li><li><a href="../lessons/mathematics-8-3.html">《实分析》3.1 逐点收敛 (pointwise convergence) 与一致收敛 (uniform convergence)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/real-analysis.html">实分析</a></h2>
+      <details open><summary>第 1 章 · 实数、数列与极限</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>实数完备性与收敛</span></a></li><li><a href="../lessons/analysis-epsilon-delta.html"><span class="lesson-number">1.2</span><span>ε–δ 定义、柯西列与连续性</span></a></li></ol></details><details><summary>第 2 章 · 度量空间上的连续</summary><ol class="contents"><li><a href="../lessons/mathematics-8-2.html"><span class="lesson-number">2.1</span><span>度量空间与紧致性</span></a></li><li><a href="../lessons/analysis-uniform-continuity.html"><span class="lesson-number">2.2</span><span>一致连续与完备空间</span></a></li><li><a href="../lessons/analysis-contraction-mapping.html"><span class="lesson-number">2.3</span><span>压缩映射原理与误差界</span></a></li></ol></details><details><summary>第 3 章 · 函数列与极限交换</summary><ol class="contents"><li><a href="../lessons/mathematics-8-3.html"><span class="lesson-number">3.1</span><span>逐点收敛与一致收敛</span></a></li><li><a href="../lessons/analysis-series-limit-exchange.html"><span class="lesson-number">3.2</span><span>一致收敛判别与逐项积分</span></a></li></ol></details><details><summary>第 4 章 · 测度与勒贝格积分</summary><ol class="contents"><li><a href="../lessons/analysis-sigma-algebra.html"><span class="lesson-number">4.1</span><span>测度空间、σ-代数、可测函数与零测集</span></a></li><li><a href="../lessons/mathematics-8-4.html"><span class="lesson-number">4.2</span><span>黎曼积分与勒贝格积分的比较及有理数集示性函数</span></a></li><li><a href="../lessons/analysis-integral-exchange.html"><span class="lesson-number">4.3</span><span>单调收敛定理、Fatou 引理与支配收敛定理</span></a></li><li><a href="../lessons/analysis-product-measure.html"><span class="lesson-number">4.4</span><span>乘积测度的矩形构造、非负与绝对可积函数的 Fubini–Tonelli 定理</span></a></li></ol></details><details><summary>第 5 章 · 函数空间与测度分解</summary><ol class="contents"><li><a href="../lessons/analysis-lp-inequalities.html"><span class="lesson-number">5.1</span><span>Lp 空间、Hölder 不等式与 Minkowski 不等式</span></a></li><li><a href="../lessons/analysis-lp-completeness.html"><span class="lesson-number">5.2</span><span>完备性、Lp 收敛与稠密性</span></a></li><li><a href="../lessons/analysis-uniform-integrability.html"><span class="lesson-number">5.3</span><span>一致可积性与依测度收敛</span></a></li><li><a href="../lessons/analysis-radon-nikodym.html"><span class="lesson-number">5.4</span><span>绝对连续、奇异测度与 Radon–Nikodym 导数</span></a></li><li><a href="../lessons/analysis-limit-proof-mastery.html"><span class="lesson-number">5.5</span><span>尖峰函数的积分与极限</span></a></li><li><a href="../lessons/analysis-limit-proof.html"><span class="lesson-number">5.6</span><span>极限交换与反例构造</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">上确界性质与单调序列收敛</a></li><li><a href="#example">例题 · 无最大元集合的上确界</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 实数、数列与极限</p>
+        <h1>实数完备性与收敛</h1>
+        <p class="translation" lang="en">(completeness of the real numbers and convergence)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-1-3.html">《数学语言与证明》2.1 直接证明 (direct proof)、反证法 (proof by contradiction) 与反例 (counterexample)</a></li><li><a href="../lessons/mathematics-4-1.html">《微积分》1.1 极限 (limit) 与连续性 (continuity)</a></li></ul></section><p><strong>实数完备性</strong>　若实数集 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 非空且有上界，则存在它的最小上界 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mo>sup</mo><mi>S</mi></mrow></math></span>。这个实数不要求属于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span>。它由两个条件唯一确定：每个元素都不超过 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span>，且任何严格小于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 的数都不足以成为上界。</p>
+<section class="topic" id="method"><h2>上确界性质与单调序列收敛</h2><p><strong>最大元与最小上界</strong>　集合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 的每个元素仍可增大一点而留在集合内，故无最大元。数一却是其上确界，因为任意 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math></span>，若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math></span> 可取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn><mo>&#x02208;</mo><mi>S</mi></mrow></math></span> 超过它，若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003C;</mo><mn>0</mn></mrow></math></span> 则任一正元素就已超过它。因此上确界只保证可由集合内部从下方逼近，无须在集合中取得。该逼近性质正是从有界性推出数列极限时所需的依据。</p>
+<p><strong>单调有界收敛的推导</strong>　取单调递增且有上界的数列 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>n</mi></msub></mrow></math></span>，令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><msub><mo>sup</mo><mi>n</mi></msub><msub><mi>x</mi><mi>n</mi></msub></mrow></math></span>。任给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x02212;</mo><mi>&#x003F5;</mi></mrow></math></span> 不是上界，故某个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>N</mi></msub><mo>&#x0003E;</mo><mi>s</mi><mo>&#x02212;</mo><mi>&#x003F5;</mi></mrow></math></span>。此后单调性给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x02212;</mo><mi>&#x003F5;</mi><mo>&#x0003C;</mo><msub><mi>x</mi><mi>N</mi></msub><mo>&#x02264;</mo><msub><mi>x</mi><mi>n</mi></msub><mo>&#x02264;</mo><mi>s</mi></mrow></math></span>，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>n</mi></msub><mo>&#x02192;</mo><mi>s</mi></mrow></math></span>。在有理数中可用十进制逐位截断逼近 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math></span>，所得有理数序列单调有界，但极限不在有理数域内。这里缺少的正是把上界集合中的边界位置作为空间内元素的能力。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>无最大元集合的上确界</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02265;</mo><mn>1</mn></mrow></math></span>。证明 1 是上确界并给出达到误差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.01</mn></mrow></math></span> 以内的门槛。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>所有项小于 1。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math></span>，取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003E;</mo><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>&#x0003E;</mo><mi>b</mi></mrow></math></span>，所以更小的数不是上界。距离为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span>，要严格低于 0.01 可取所有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02265;</mo><mn>101</mn></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>在有理数域里，正有理数中平方小于 2 的集合有有理上确界吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>没有。作为实数其上确界是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math></span>，有理数稠密排除任何别的分界点，而 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math></span> 无理。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 实数完备性与收敛</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-1-3.html">2.1 直接证明、反证法与反例<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-1.html">1.1 极限与连续性<span>微积分 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/analysis-epsilon-delta.html">《实分析》1.2 ε–δ 定义 (epsilon–delta definition)、柯西列 (Cauchy sequence) 与连续性 (continuity)</a></li><li><a href="../lessons/mathematics-8-2.html">《实分析》2.1 度量空间 (metric space) 与紧致性 (compactness)</a></li><li><a href="../lessons/mathematics-8-3.html">《实分析》3.1 逐点收敛 (pointwise convergence) 与一致收敛 (uniform convergence)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>有界但不单调的数列一定收敛吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不一定，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></msup></mrow></math></span> 有界却在两点间交替。单调性在证明中用于使后续项始终靠近上界。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

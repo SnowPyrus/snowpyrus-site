@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.5 资源边界、误差分布与基线 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.5 资源边界、误差分布与基线</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/advanced-stream-sketch.html">8.1 频率矩、AMS 草图与相对误差<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-stream-lower-bounds.html">8.2 单向通信、Index 问题与流式空间下界<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-approx-certificate.html">8.3 可行解证书、松弛下界与近似差距<span>高级算法 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/advanced-algorithms.html">高级算法</a></h2>
+      <details><summary>第 1 章 · 进阶分析与数据结构</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>摊还分析与势能法</span></a></li><li><a href="../lessons/advanced-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>平衡搜索树与旋转</span></a></li><li><a href="../lessons/advanced-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>线段树与树状数组</span></a></li><li><a href="../lessons/advanced-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>可持久化结构与路径复制</span></a></li></ol></details><details><summary>第 2 章 · 图上的结构与优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>强连通分量与缩点</span></a></li><li><a href="../lessons/advanced-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>负边权最短路与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>最大流与最小割</span></a></li><li><a href="../lessons/advanced-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>二分图匹配与最小费用流</span></a></li><li><a href="../lessons/advanced-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>拟阵与贪心最优性</span></a></li></ol></details><details><summary>第 3 章 · 随机算法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>随机选择与期望运行时间</span></a></li><li><a href="../lessons/advanced-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>概率尾界与成功概率放大</span></a></li><li><a href="../lessons/advanced-algorithms-3-3.html"><span class="lesson-number">3.3</span><span>拉斯维加斯算法与蒙特卡罗算法</span></a></li><li><a href="../lessons/advanced-algorithms-3-4.html"><span class="lesson-number">3.4</span><span>随机散列与随机采样</span></a></li><li><a href="../lessons/advanced-algorithms-3-5.html"><span class="lesson-number">3.5</span><span>伪随机输入与随机化保证</span></a></li></ol></details><details><summary>第 4 章 · 线性与整数优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>线性规划与多面体</span></a></li><li><a href="../lessons/advanced-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>有限维线性规划的弱对偶界与最优性证书</span></a></li><li><a href="../lessons/advanced-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>整数规划与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>线性规划算法与数值校验</span></a></li></ol></details><details><summary>第 5 章 · 怎样处理难问题</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>精确指数时间算法与分支定界</span></a></li><li><a href="../lessons/advanced-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>参数化算法与固定参数可解性</span></a></li><li><a href="../lessons/advanced-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>近似算法与近似比</span></a></li><li><a href="../lessons/advanced-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>线性规划舍入与整数性差距</span></a></li><li><a href="../lessons/advanced-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>原始–对偶近似与近似证书</span></a></li></ol></details><details><summary>第 6 章 · 数据规模和机器资源受限时怎么办</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>流式算法与摘要结构</span></a></li><li><a href="../lessons/advanced-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>外存算法与块传输</span></a></li><li><a href="../lessons/advanced-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>并行算法的工作量与关键路径</span></a></li><li><a href="../lessons/advanced-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>分布式算法与通信代价</span></a></li></ol></details><details><summary>第 7 章 · 在线、几何与谱方法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-7-1.html"><span class="lesson-number">7.1</span><span>在线算法与竞争比</span></a></li><li><a href="../lessons/advanced-algorithms-7-2.html"><span class="lesson-number">7.2</span><span>计算几何与凸包</span></a></li><li><a href="../lessons/advanced-algorithms-7-3.html"><span class="lesson-number">7.3</span><span>图拉普拉斯矩阵与谱划分</span></a></li><li><a href="../lessons/advanced-algorithms-7-4.html"><span class="lesson-number">7.4</span><span>元启发式、模拟退火、遗传算法与禁忌搜索</span></a></li><li><a href="../lessons/advanced-algorithms-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与算法选型</span></a></li></ol></details><details open><summary>第 8 章 · 受限资源算法的上界和下界</summary><ol class="contents"><li><a href="../lessons/advanced-stream-sketch.html"><span class="lesson-number">8.1</span><span>频率矩、AMS 草图与相对误差</span></a></li><li><a href="../lessons/advanced-stream-lower-bounds.html"><span class="lesson-number">8.2</span><span>单向通信、Index 问题与流式空间下界</span></a></li><li><a href="../lessons/advanced-approx-certificate.html"><span class="lesson-number">8.3</span><span>可行解证书、松弛下界与近似差距</span></a></li><li><a href="../lessons/advanced-resource-evaluation-mastery.html"><span class="lesson-number">8.4</span><span>流式草图合并与随机种子</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">8.5</span><span>资源边界、误差分布与基线</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">资源边界、误差分布与基线</a></li><li><a href="#method">资源预算、误差分布与配对基准</a></li><li><a href="#mechanism">有限试验中的随机误差</a></li><li><a href="#example">例题 · 摘要误差的重复测量</a></li><li><a href="#exercise">练习 · 不同输入规模的误差比较</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>8.5</span> 受限资源算法的上界和下界</p>
+        <h1>资源边界、误差分布与基线</h1>
+        <p class="translation" lang="en">(Resource Budgets and Error Distributions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/advanced-stream-sketch.html">《高级算法》8.1 频率矩 (frequency moment)、AMS 草图 (AMS sketch) 与相对误差 (relative error)</a></li><li><a href="../lessons/advanced-stream-lower-bounds.html">《高级算法》8.2 单向通信 (one-way communication)、Index 问题 (Index problem) 与流式空间下界 (streaming space lower bound)</a></li></ul></section><p><strong>资源约束下的评价</strong>　流式和随机算法的实验需要同时固定输入语义、可用工作内存、运行时间与错误口径。准确度的变化可能来自摘要内部的随机符号，也可能来自抽取了不同的数据流。评价设计应能分别识别这两类波动，并给出能核查的精确基准。</p>
+<section class="topic" id="concept"><h2>资源边界、误差分布与基线</h2><div class="formal definition">
+<h3>定义 8.5.1</h3>
+<p>实验应给流模型、允许误差、失败概率、状态位数与通行次数。理论界规定最坏输入上的随机保证，样本误差分布通过重复种子和多个有代表性的输入族估计。</p>
+</div>
+<p>两份摘要在固定宽度和固定秒数下可能有不同评价。资源约束决定哪些比较真正回答使用者的问题。</p>
+</section><section class="topic" id="method"><h2>资源预算、误差分布与配对基准</h2><p>小流用精确计数作真值，同一流对各算法成对评测。分别记录内存（含种子、计数器位宽）、更新吞吐、查询成本及误差分位，固定预算下比准确度，固定精度下比资源。</p>
+<p>对固定流 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math></span> 和多个独立种子 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span>，从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mi>q</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>f</mi><mo>&#x0002C;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>q</mi><mo stretchy="false">&#x00028;</mo><mi>f</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 可估计在该流上的系统性偏差、平均绝对误差和尾部失败比例。再换一批输入，用同样种子方案比较不同频谱或稀疏度。若每次既换数据又换种子却只保留一个总平均，就难以判断误差是由稀有输入还是草图波动引起。</p>
+<p>同样“占一兆字节”的设计要计入计数器位宽、哈希种子、元数据和动态缓冲。若以零值为真值，相对误差不可定义，应报告绝对误差或采用事先约定的尺度。少量试验中未出现失败并不能将理论失败概率估成严格的零。</p>
+</section><section class="topic" id="mechanism"><h2>有限试验中的随机误差</h2><p>若想测“这份固定流上随机种子导致多大误差”，应固定流并换独立种子；若每轮同时换流和种子，观测到的离散会混合输入差异与算法随机性。相对误差分母取真值的绝对值，真值为零时需事先规定单独的绝对误差口径。对照精确真值、种子和参数记录逐轮留存，才能复算某个超过阈值的失败样本。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>摘要误差的重复测量</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>同一流真值 F₂=100，四独立种子估为 98、105、85、110。以相对误差超过 10% 定义失败。逐种子算相对误差及样本失败率；能否把它当成理论失败概率？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>绝对相对误差为 2%、5%、15%、10%；仅 85 失败，样本率 1/4。样本很少，不能据此声称理论失败概率恰为 25%。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 不同输入规模的误差比较</h2><section class="practice">
+<p>另一流真值为 1，误差同为 2，比较相对误差时结果如何？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>为 200%，而真值 100 时绝对误差 2 仅 2%。应按流特征分层，零真值另处理。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.5 资源边界、误差分布与基线</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/advanced-stream-sketch.html">8.1 频率矩、AMS 草图与相对误差<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-stream-lower-bounds.html">8.2 单向通信、Index 问题与流式空间下界<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-approx-certificate.html">8.3 可行解证书、松弛下界与近似差距<span>高级算法 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么用实际字节数补充渐近空间界？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>实现还有布局、计数器精度、随机种子和元数据开销，有限预算下这些可能决定能否部署。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

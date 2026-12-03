@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 订单事件、时间对齐与盘口重建 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 订单事件、时间对齐与盘口重建</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-order-book.html">2.1 限价订单簿、价格–时间优先与部分成交<span>金融市场微观结构 · 先修</span></a><a class="graph-neighbor" href="../lessons/microstructure-posttrade.html">4.2 清算、交收与交收风险<span>金融市场微观结构 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/microstructure-impact-identification.html">《金融市场微观结构》5.2 暂时冲击 (temporary impact)、持久冲击 (permanent impact) 与选择偏差 (selection bias)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/market-microstructure.html">金融市场微观结构</a></h2>
+      <details><summary>第 1 章 · 一笔交易怎样发生</summary><ol class="contents"><li><a href="../lessons/microstructure-participants.html"><span class="lesson-number">1.1</span><span>经纪商、做市商与交易场所</span></a></li><li><a href="../lessons/microstructure-orders.html"><span class="lesson-number">1.2</span><span>市价单、限价单与有效期</span></a></li></ol></details><details><summary>第 2 章 · 订单簿与市场设计</summary><ol class="contents"><li><a href="../lessons/microstructure-order-book.html"><span class="lesson-number">2.1</span><span>限价订单簿、价格–时间优先与部分成交</span></a></li><li><a href="../lessons/microstructure-venue-design.html"><span class="lesson-number">2.2</span><span>连续竞价、集合竞价与报价驱动市场</span></a></li></ol></details><details><summary>第 3 章 · 流动性与价格发现</summary><ol class="contents"><li><a href="../lessons/microstructure-liquidity.html"><span class="lesson-number">3.1</span><span>买卖价差、深度与价格冲击</span></a></li><li><a href="../lessons/microstructure-price-discovery.html"><span class="lesson-number">3.2</span><span>价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险</span></a></li></ol></details><details><summary>第 4 章 · 执行评估、清算与控制</summary><ol class="contents"><li><a href="../lessons/microstructure-execution-cost.html"><span class="lesson-number">4.1</span><span>有效价差、执行缺口与成交基准</span></a></li><li><a href="../lessons/microstructure-posttrade.html"><span class="lesson-number">4.2</span><span>清算、交收与交收风险</span></a></li><li><a href="../lessons/microstructure-venue-case.html"><span class="lesson-number">4.3</span><span>市场设计与交易质量</span></a></li></ol></details><details open><summary>第 5 章 · 订单数据与执行研究</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>订单事件、时间对齐与盘口重建</span></a></li><li><a href="../lessons/microstructure-impact-identification.html"><span class="lesson-number">5.2</span><span>暂时冲击、持久冲击与选择偏差</span></a></li><li><a href="../lessons/microstructure-cost-risk.html"><span class="lesson-number">5.3</span><span>执行成本模型、不确定性与基准敏感性</span></a></li><li><a href="../lessons/microstructure-professional-study.html"><span class="lesson-number">5.4</span><span>成交研究底稿与测量偏差复核</span></a></li><li><a href="../lessons/microstructure-professional-study-mastery.html"><span class="lesson-number">5.5</span><span>成交价差的时间分解</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">订单事件、序号与剩余数量</a></li><li><a href="#example">逐事件重建价位深度</a></li><li><a href="#exercise">消息缺口与状态不确定性</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 订单数据与执行研究</p>
+        <h1>订单事件、时间对齐与盘口重建</h1>
+        <p class="translation" lang="en">(Order Events and Book Reconstruction)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/microstructure-order-book.html">《金融市场微观结构》2.1 限价订单簿 (limit order book)、价格–时间优先 (price–time priority) 与部分成交 (partial fill)</a></li><li><a href="../lessons/microstructure-posttrade.html">《金融市场微观结构》4.2 清算 (clearing)、交收 (settlement) 与交收风险 (settlement risk)</a></li></ul></section><p><strong>订单簿重建</strong>　事件重建（event reconstruction）从一个已知初始快照出发，按来源定义的顺序应用新增、修改、撤销与成交消息，得到某一时刻各笔订单的剩余数量。这是一项状态重建任务，一张日终深度表无法确定中途的队列。</p>
+<section class="topic" id="method"><h2>订单事件、序号与剩余数量</h2><p>先取含序号的完整快照，再按官方顺序应用新增、撤减、成交和删除。逐事件核对对象存在、剩余量非负、价格档求和等于逐单合计。跨源时间戳受时钟偏差或传播延迟影响；同一通道有序号时优先用序号。遇缺序回取数据或从新快照重置，并记录缺口。</p>
+<p><strong>守恒核对</strong>　在每个价位，期末深度应等于期初深度加新增数量、加改量净额、减撤销与成交。若一笔 100 股订单成交 30、撤销余量 70，则整笔消失。若系统同时发布成交回报和已反映成交的数量更新，应依消息定义选取一种扣减路径。缺失序号时，即便最终算出的数量非负，仍可能错过一次撤单或改价。恢复时应使用可校验的快照与其后的连续消息，而不能靠补一个让总量「看起来合理」的事件。</p>
+</section><section class="topic" id="example"><h2>逐事件重建价位深度</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>快照序号 100 显示卖一仅 A 单 50。101 新增同价 B 30，102 撤 A 的 10，103 成交 A 的 25。重放每个事件并列出各时点深度。解释事件 103 时，哪个快照是成交前盘口？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>逐步深度为 80、70、45。末态 A 余 15、B 余 30。若要评估 103 的主动成交，应用事件前 102 后的 70 股盘口。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>消息缺口与状态不确定性</h2><section class="practice">
+<h3>练习</h3>
+<p>若只收到 101 和 103，能否宣布余量为 55？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能直接确认。缺少 102 使订单簿状态未知，须补齐或标记自新快照起恢复；55 是忽略事件的假设结果。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 订单事件、时间对齐与盘口重建</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-order-book.html">2.1 限价订单簿、价格–时间优先与部分成交<span>金融市场微观结构 · 先修</span></a><a class="graph-neighbor" href="../lessons/microstructure-posttrade.html">4.2 清算、交收与交收风险<span>金融市场微观结构 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/microstructure-impact-identification.html">《金融市场微观结构》5.2 暂时冲击 (temporary impact)、持久冲击 (permanent impact) 与选择偏差 (selection bias)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能只保留每秒最后一张快照做毫秒级成交成本？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>同一秒内可能成交与撤单多次，最后状态可能已包含该成交后的变化，造成时间错配。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

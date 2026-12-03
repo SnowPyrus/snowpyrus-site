@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.3 写时复制、内存映射与共享页 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 写时复制、内存映射与共享页</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/operating-systems-4-2.html">4.2 缺页、按需分配与页面置换<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-2-1.html">2.1 进程状态、创建与等待<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/os-memory-faults.html">《操作系统》7.3 转换后备缓冲区 (translation lookaside buffer, TLB)、缺页开销 (page fault overhead) 与工作集 (working set)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/operating-systems.html">操作系统</a></h2>
+      <details><summary>第 1 章 · 程序如何向内核请求服务</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-1.html"><span class="lesson-number">1.1</span><span>进程、系统调用与运行环境</span></a></li><li><a href="../lessons/operating-systems-1-2.html"><span class="lesson-number">1.2</span><span>用户态、内核态与陷入</span></a></li><li><a href="../lessons/operating-systems-1-3.html"><span class="lesson-number">1.3</span><span>内核、保护边界与内核结构</span></a></li></ol></details><details><summary>第 2 章 · 进程、调度与实时性</summary><ol class="contents"><li><a href="../lessons/operating-systems-2-1.html"><span class="lesson-number">2.1</span><span>进程状态、创建与等待</span></a></li><li><a href="../lessons/computer-systems-3-5.html"><span class="lesson-number">2.2</span><span>调度、响应时间与资源限制</span></a></li><li><a href="../lessons/computer-systems-3-7.html"><span class="lesson-number">2.3</span><span>抢占、中断与实时调度</span></a></li></ol></details><details><summary>第 3 章 · 线程与同步</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-2.html"><span class="lesson-number">3.1</span><span>线程、并发与共享状态</span></a></li><li><a href="../lessons/operating-systems-3-2.html"><span class="lesson-number">3.2</span><span>互斥锁、条件变量与信号量</span></a></li><li><a href="../lessons/operating-systems-3-3.html"><span class="lesson-number">3.3</span><span>死锁、饥饿与活性</span></a></li><li><a href="../lessons/computer-systems-3-6.html"><span class="lesson-number">3.4</span><span>内存模型、先行发生与原子操作</span></a></li></ol></details><details open><summary>第 4 章 · 虚拟内存与地址空间</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-3.html"><span class="lesson-number">4.1</span><span>虚拟内存、地址空间与分页</span></a></li><li><a href="../lessons/operating-systems-4-2.html"><span class="lesson-number">4.2</span><span>缺页、按需分配与页面置换</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>写时复制、内存映射与共享页</span></a></li></ol></details><details><summary>第 5 章 · 输入输出、文件与持久化</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-4.html"><span class="lesson-number">5.1</span><span>文件系统、文件描述符与持久化</span></a></li><li><a href="../lessons/operating-systems-5-2.html"><span class="lesson-number">5.2</span><span>阻塞、缓冲与设备完成</span></a></li><li><a href="../lessons/operating-systems-5-3.html"><span class="lesson-number">5.3</span><span>磁盘布局、页缓存与读写策略</span></a></li><li><a href="../lessons/operating-systems-5-4.html"><span class="lesson-number">5.4</span><span>日志、持久性与崩溃恢复</span></a></li></ol></details><details><summary>第 6 章 · 权限、隔离与虚拟化</summary><ol class="contents"><li><a href="../lessons/operating-systems-6-1.html"><span class="lesson-number">6.1</span><span>用户身份、访问权限与进程隔离</span></a></li><li><a href="../lessons/operating-systems-6-2.html"><span class="lesson-number">6.2</span><span>虚拟机、容器与资源配额</span></a></li><li><a href="../lessons/operating-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合练习与系统观测</span></a></li></ol></details><details><summary>第 7 章 · 内核机制的测量和验证</summary><ol class="contents"><li><a href="../lessons/os-concurrency-invariants.html"><span class="lesson-number">7.1</span><span>临界区不变式、锁顺序与内存可见性</span></a></li><li><a href="../lessons/os-scheduler-accounting.html"><span class="lesson-number">7.2</span><span>调度延迟、响应时间与公平性</span></a></li><li><a href="../lessons/os-memory-faults.html"><span class="lesson-number">7.3</span><span>转换后备缓冲区、缺页开销与工作集</span></a></li><li><a href="../lessons/os-crash-consistency.html"><span class="lesson-number">7.4</span><span>崩溃一致性、持久化顺序与日志回放</span></a></li><li><a href="../lessons/os-kernel-lab-report.html"><span class="lesson-number">7.5</span><span>内核机制实验与事件归因</span></a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html"><span class="lesson-number">7.6</span><span>持久化顺序与可重复恢复</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">写时复制、内存映射与共享页</a></li><li><a href="#method">私有映射、共享映射与首次写入</a></li><li><a href="#mechanism">页表分离、引用计数与可见性</a></li><li><a href="#example">例题 · 写时复制的页表分叉</a></li><li><a href="#exercise">练习 · 同页重复写入的复制成本</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.3</span> 虚拟内存与地址空间</p>
+        <h1>写时复制、内存映射与共享页</h1>
+        <p class="translation" lang="en">(Copy on Write and Memory Mappings)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/operating-systems-4-2.html">《操作系统》4.2 缺页 (page fault)、按需分配 (demand allocation) 与页面置换 (page replacement)</a></li><li><a href="../lessons/operating-systems-2-1.html">《操作系统》2.1 进程状态 (process state)、创建 (creation) 与等待 (wait)</a></li></ul></section><p><strong>延迟复制</strong>　写时复制（copy-on-write，COW）允许多个逻辑上独立的地址空间先引用同一份物理内容，直到其中一方要修改时才取得自己的可写副本。成立的前提是写入能被可靠地拦截，并且完成更新后其他持有者仍看见原有数据。</p>
+<section class="topic" id="concept"><h2>写时复制、内存映射与共享页</h2><div class="formal definition">
+<h3>定义 4.3.1</h3>
+<p>写时复制让多个映射先共享物理页并保护写入；发生需要私有化的写入时，内核复制页并调整映射。共享映射和私有映射对修改传播的约定不同。</p>
+</div>
+<p>创建子进程后立刻读取父进程的一大片表，没有必要在创建瞬间复制每一个字节。</p>
+</section><section class="topic" id="method"><h2>私有映射、共享映射与首次写入</h2><p>先列虚页→页框及共享引用，再逐次标记谁写哪页。私有写必须让其他映射仍看见旧值；共享文件映射的可见性与写回持久化属于不同问题。</p>
+<p>考虑父子进程各有指向同一物理页的私有映射，内核先使共享状态下的页表项不可直接写。子进程首次写时触发处理，内核在需要分离时分配新页、复制旧内容、更新子映射和权限，再让写入继续。父映射仍指向旧页。样本中两进程读取同一初值，只能解释写前内容共享，不能推断后续写入应相互可见。</p>
+<p>若显式使用共享可写映射，设计目标恰是允许各方观察针对同一对象的修改；若多个线程同时操作共享内容，仍需适当同步。COW 的空间收益取决于真正发生私有写入的页数。改动同一页的一个字节也可能需要按整页复制，许多修改集中在同一页与分散在不同页会有不同成本。</p>
+</section><section class="topic" id="mechanism"><h2>页表分离、引用计数与可见性</h2><p>父、子最初的私有映射可都指向物理框 F，并暂不允许直接写。子首次写时触发保护异常，内核核实这是合法的私有可写映射，再分配 G、把 F 拷到 G、更新子页表并重新执行原指令。若映射本来就是只读，保护异常不应自动变成可写复制。第二次由子写同一私有页通常不再需要复制 F。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>写时复制的页表分叉</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>父持有三个私有页，创建子进程后原样共享；子仅修改第二页，假定父仍保留所有页。子进程写后父子各看见哪个版本？忽略页表开销，共需几个物理页框？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>初始两者共用三个框。第二页写入触发复制，子页表第二项改向新框；父仍读旧值，其余两页继续共享。数据页框共四个，忽略页表开销。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 同页重复写入的复制成本</h2><section class="practice">
+<p>子紧接着再改同一私有页，会再增一个数据页框吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>在没有新增共享且该页已可写的条件下，直接写子自己的页，不必再复制。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 写时复制、内存映射与共享页</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/operating-systems-4-2.html">4.2 缺页、按需分配与页面置换<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-2-1.html">2.1 进程状态、创建与等待<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/os-memory-faults.html">《操作系统》7.3 转换后备缓冲区 (translation lookaside buffer, TLB)、缺页开销 (page fault overhead) 与工作集 (working set)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何共享映射上另一进程读到修改不能证明断电可恢复？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>读者可能看到内存中的缓存页；持久化还要求适用的同步与存储设备保证。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

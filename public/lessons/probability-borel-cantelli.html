@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.2 Borel–Cantelli 引理与几乎必然收敛 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 Borel–Cantelli 引理与几乎必然收敛</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/probability-convergence-modes.html">4.3 依概率收敛、依分布收敛与标准化<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/probability-independence.html">1.3 独立性与全概率公式<span>概率论 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/probability-theory.html">概率论</a></h2>
+      <details><summary>第 1 章 · 随机试验与条件概率</summary><ol class="contents"><li><a href="../lessons/probability-events.html"><span class="lesson-number">1.1</span><span>样本空间、事件与概率公理</span></a></li><li><a href="../lessons/mathematics-5-1.html"><span class="lesson-number">1.2</span><span>条件概率与贝叶斯公式</span></a></li><li><a href="../lessons/probability-independence.html"><span class="lesson-number">1.3</span><span>独立性与全概率公式</span></a></li></ol></details><details><summary>第 2 章 · 随机变量、分布与尾部</summary><ol class="contents"><li><a href="../lessons/mathematics-5-2.html"><span class="lesson-number">2.1</span><span>随机变量、期望与方差</span></a></li><li><a href="../lessons/mathematics-5-3.html"><span class="lesson-number">2.2</span><span>常见分布与概率密度</span></a></li><li><a href="../lessons/probability-distribution-functions.html"><span class="lesson-number">2.3</span><span>累积分布函数与分布变换</span></a></li><li><a href="../lessons/mathematics-5-11.html"><span class="lesson-number">2.4</span><span>分位数、尾部概率与分位数损失</span></a></li></ol></details><details><summary>第 3 章 · 联合结构与条件化</summary><ol class="contents"><li><a href="../lessons/mathematics-5-4.html"><span class="lesson-number">3.1</span><span>联合分布、条件期望与协方差</span></a></li><li><a href="../lessons/probability-covariance-projection.html"><span class="lesson-number">3.2</span><span>全期望公式与全方差公式</span></a></li><li><a href="../lessons/probability-joint-density.html"><span class="lesson-number">3.3</span><span>联合密度与独立随机变量之和</span></a></li></ol></details><details><summary>第 4 章 · 大样本规律</summary><ol class="contents"><li><a href="../lessons/probability-concentration.html"><span class="lesson-number">4.1</span><span>马尔可夫不等式与切比雪夫不等式</span></a></li><li><a href="../lessons/mathematics-5-5.html"><span class="lesson-number">4.2</span><span>大数定律与中心极限定理</span></a></li><li><a href="../lessons/probability-convergence-modes.html"><span class="lesson-number">4.3</span><span>依概率收敛、依分布收敛与标准化</span></a></li></ol></details><details open><summary>第 5 章 · 从极限定理到概率保证</summary><ol class="contents"><li><a href="../lessons/probability-moments-functions.html"><span class="lesson-number">5.1</span><span>特征函数与矩母函数</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.2</span><span>Borel–Cantelli 引理与几乎必然收敛</span></a></li><li><a href="../lessons/probability-clt-proof.html"><span class="lesson-number">5.3</span><span>Lévy 连续性定理与中心极限定理证明</span></a></li><li><a href="../lessons/probability-exponential-bounds.html"><span class="lesson-number">5.4</span><span>Chernoff 界、次高斯与 Hoeffding 不等式</span></a></li><li><a href="../lessons/probability-tail-diagnostics.html"><span class="lesson-number">5.5</span><span>尾概率保证与重尾反例</span></a></li><li><a href="../lessons/probability-tail-diagnostics-mastery.html"><span class="lesson-number">5.6</span><span>重复试验的尾概率与依赖</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">尾事件与 Borel–Cantelli 引理</a></li><li><a href="#example">例题 · 误差尖峰的无穷次发生事件</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.2</span> 从极限定理到概率保证</p>
+        <h1>Borel–Cantelli 引理与几乎必然收敛</h1>
+        <p class="translation" lang="en">(Borel–Cantelli lemmas and almost sure convergence)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/probability-convergence-modes.html">《概率论》4.3 依概率收敛 (convergence in probability)、依分布收敛 (convergence in distribution) 与标准化 (standardization)</a></li><li><a href="../lessons/probability-independence.html">《概率论》1.3 独立性 (independence) 与全概率公式 (law of total probability)</a></li></ul></section><p><strong>无穷多次事件</strong>　事件序列 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>n</mi></msub></mrow></math></span> 无穷多次发生，写作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo movablelimits="true">lim&#x02006;sup</mo><msub><mi>A</mi><mi>n</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x022C2;</mo><mi>m</mi></msub><msub><mo>&#x022C3;</mo><mrow><mi>n</mi><mo>&#x02265;</mo><mi>m</mi></mrow></msub><msub><mi>A</mi><mi>n</mi></msub></mrow></math></span>。其含义是在任意有限时刻之后仍有一次发生。Borel–Cantelli 引理把这一长期事件与各次发生概率之和联系起来。</p>
+<section class="topic" id="method"><h2>尾事件与 Borel–Cantelli 引理</h2><p><strong>可数容差与几乎必然收敛</strong>　若对每个正整数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span>，事件 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>A</mi><mi>n</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>X</mi><mi>n</mi></msub><mo>&#x02212;</mo><mi>X</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003E;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>j</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 的概率和均有限，第一引理使每一条容差只被越过有限次。对所有整数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 的满概率事件取可数交，所得仍有概率一。在交中给定任意精度，都能选一个更小的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>j</mi></mrow></math></span>，从而 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>n</mi></msub><mo>&#x02192;</mo><mi>X</mi></mrow></math></span>。这里不需要各个偏离事件相互独立。</p>
+<p><strong>两方向的条件</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>n</mi></msub><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>A</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003C;</mo><mo>&#x0221E;</mo></mrow></math></span>，并集界给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mo>&#x022C3;</mo><mrow><mi>n</mi><mo>&#x02265;</mo><mi>m</mi></mrow></msub><msub><mi>A</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><msub><mo>&#x02211;</mo><mrow><mi>n</mi><mo>&#x02265;</mo><mi>m</mi></mrow></msub><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>A</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02192;</mo><mn>0</mn></mrow></math></span>，因而无穷多次发生的概率为零。若各事件相互独立且概率和发散，对固定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span>，从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 均不发生的概率是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mo>&#x0220F;</mo><mrow><mi>n</mi><mo>&#x0003D;</mo><mi>m</mi></mrow><mi>N</mi></msubsup><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>A</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>n</mi><mo>&#x0003D;</mo><mi>m</mi></mrow><mi>N</mi></msubsup><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>A</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></msup><mo>&#x02192;</mo><mn>0</mn></mrow></math></span>。再逐个取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 得无穷多次发生的概率为一。第二方向不能任意删去独立性，若所有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>n</mi></msub></mrow></math></span> 是同一个概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 的事件，概率和发散但无穷次发生概率只为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>误差尖峰的无穷次发生事件</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>每个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 出现大小为 1 的尖峰概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></math></span>，否则误差为零。证明误差几乎必然趋零。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>各概率总和有限，所以以概率一只有有限个尖峰。在每条这样的样本路径上，过了最后一个尖峰误差恒为零。这比仅有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mtext>尖峰</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x02192;</mo><mn>0</mn></mrow></math></span> 更强，也无需跨时刻独立。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若尖峰独立且概率改成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span>，误差还会几乎必然趋零吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>概率和发散，第二引理给几乎必然无限多尖峰，所以不会几乎必然趋零，虽然依概率仍趋零。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 Borel–Cantelli 引理与几乎必然收敛</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/probability-convergence-modes.html">4.3 依概率收敛、依分布收敛与标准化<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/probability-independence.html">1.3 独立性与全概率公式<span>概率论 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>第二引理为何不能去掉独立就照抄？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>取一个均匀变量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span>，令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mi>U</mi><mo>&#x02264;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span>。概率和发散，但除零概率的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 外，每条路径最终离开这些事件。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 对抗搜索、极小极大与 α–β 剪枝 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 对抗搜索、极小极大与 α–β 剪枝</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/artificial-intelligence-1-2.html">1.2 状态空间、动作与代价<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-4-3.html">4.3 回溯与剪枝<span>数据结构与算法 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/artificial-intelligence.html">人工智能基础</a></h2>
+      <details><summary>第 1 章 · 怎样把问题写成 AI 任务</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-1-1.html"><span class="lesson-number">1.1</span><span>智能体、环境与任务目标</span></a></li><li><a href="../lessons/artificial-intelligence-1-2.html"><span class="lesson-number">1.2</span><span>状态空间、动作与代价</span></a></li><li><a href="../lessons/artificial-intelligence-1-3.html"><span class="lesson-number">1.3</span><span>基线与评估协议</span></a></li><li><a href="../lessons/artificial-intelligence-1-4.html"><span class="lesson-number">1.4</span><span>任务环境、表现指标与理性行动</span></a></li></ol></details><details open><summary>第 2 章 · 搜索与对抗决策</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-2-1.html"><span class="lesson-number">2.1</span><span>无信息搜索与一致代价搜索</span></a></li><li><a href="../lessons/artificial-intelligence-2-2.html"><span class="lesson-number">2.2</span><span>启发式搜索与 A* 算法</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>对抗搜索、极小极大与 α–β 剪枝</span></a></li><li><a href="../lessons/artificial-intelligence-2-4.html"><span class="lesson-number">2.4</span><span>局部搜索、爬山法与随机重启</span></a></li></ol></details><details><summary>第 3 章 · 约束、逻辑与知识表示</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-3-1.html"><span class="lesson-number">3.1</span><span>约束满足问题</span></a></li><li><a href="../lessons/artificial-intelligence-3-2.html"><span class="lesson-number">3.2</span><span>命题逻辑、可满足性与推理</span></a></li><li><a href="../lessons/artificial-intelligence-3-3.html"><span class="lesson-number">3.3</span><span>一阶逻辑与知识表示</span></a></li><li><a href="../lessons/ai-rule-unification.html"><span class="lesson-number">3.4</span><span>一阶规则推理中的替换、合一与前向链推</span></a></li></ol></details><details><summary>第 4 章 · 在不确定性下推理</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-4-1.html"><span class="lesson-number">4.1</span><span>贝叶斯网络与条件独立</span></a></li><li><a href="../lessons/artificial-intelligence-4-2.html"><span class="lesson-number">4.2</span><span>变量消元与近似推断</span></a></li><li><a href="../lessons/artificial-intelligence-4-3.html"><span class="lesson-number">4.3</span><span>效用、决策网络与信息价值</span></a></li></ol></details><details><summary>第 5 章 · 规划与序贯决策</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-5-1.html"><span class="lesson-number">5.1</span><span>经典规划与前置条件</span></a></li><li><a href="../lessons/artificial-intelligence-5-2.html"><span class="lesson-number">5.2</span><span>马尔可夫决策过程与贝尔曼方程</span></a></li><li><a href="../lessons/artificial-intelligence-5-3.html"><span class="lesson-number">5.3</span><span>价值迭代与策略迭代</span></a></li><li><a href="../lessons/artificial-intelligence-5-4.html"><span class="lesson-number">5.4</span><span>部分可观测决策与信念状态</span></a></li></ol></details><details><summary>第 6 章 · 怎样从交互中学习</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-6-1.html"><span class="lesson-number">6.1</span><span>多臂老虎机与探索利用权衡</span></a></li><li><a href="../lessons/artificial-intelligence-6-2.html"><span class="lesson-number">6.2</span><span>强化学习、时序差分与 Q 学习</span></a></li><li><a href="../lessons/artificial-intelligence-6-3.html"><span class="lesson-number">6.3</span><span>策略梯度与训练评估</span></a></li><li><a href="../lessons/artificial-intelligence-6-4.html"><span class="lesson-number">6.4</span><span>奖励设计与规格错设</span></a></li><li><a href="../lessons/artificial-intelligence-6-5.html"><span class="lesson-number">6.5</span><span>异策略评估与重要性加权</span></a></li><li><a href="../lessons/artificial-intelligence-6-6.html"><span class="lesson-number">6.6</span><span>离线强化学习与分布约束</span></a></li><li><a href="../lessons/artificial-intelligence-6-7.html"><span class="lesson-number">6.7</span><span>综合项目与方法选择</span></a></li></ol></details><details><summary>第 7 章 · 搜索、决策与学习的理论保证</summary><ol class="contents"><li><a href="../lessons/ai-search-guarantees.html"><span class="lesson-number">7.1</span><span>可采纳启发式、一致性与 A* 最优性</span></a></li><li><a href="../lessons/ai-bellman-contraction.html"><span class="lesson-number">7.2</span><span>Bellman 算子、收缩映射与价值迭代误差</span></a></li><li><a href="../lessons/ai-policy-improvement.html"><span class="lesson-number">7.3</span><span>策略改进、策略迭代与模型误差</span></a></li><li><a href="../lessons/ai-off-policy-coverage.html"><span class="lesson-number">7.4</span><span>行为策略覆盖、重要性权重与双重稳健估计</span></a></li><li><a href="../lessons/ai-decision-study.html"><span class="lesson-number">7.5</span><span>决策研究与反事实对照</span></a></li><li><a href="../lessons/ai-decision-study-mastery.html"><span class="lesson-number">7.6</span><span>策略价值的可识别性与覆盖缺口</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">极小极大递推与逆向归纳</a></li><li><a href="#understanding">α–β 剪枝的界与搜索顺序</a></li><li><a href="#example">例题 · 极小极大值与未展开子树的上界</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.3</span> 搜索与对抗决策</p>
+        <h1>对抗搜索、极小极大与 α–β 剪枝</h1>
+        <p class="translation" lang="en">(Adversarial search, minimax, and alpha-beta pruning)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/artificial-intelligence-1-2.html">《人工智能基础》1.2 状态空间 (state space)、动作 (action) 与代价 (cost)</a></li><li><a href="../lessons/data-structures-and-algorithms-4-3.html">《数据结构与算法》4.3 回溯 (backtracking) 与剪枝 (pruning)</a></li></ul></section><p><strong>博弈树</strong>　在确定性、完全信息的双人轮流零和博弈中，一方取得的收益恰是另一方的损失。决策者选择一个动作之后，对手仍有权回应。一项策略因此要能规定今后各个轮到自己行动的局面如何处理。单看某个动作通往的最好终局，会把「对手愿意配合」当成隐含前提。</p>
+<section class="topic" id="method"><h2>极小极大递推与逆向归纳</h2><p>把行动方分别称作 MAX 和 MIN，用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示终局 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 对 MAX 的收益。定义 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为从当前局面出发、双方各自作最优选择时 MAX 可取得的收益。终局满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>U</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是动作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 的后继，非终局的递推为</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>max</mo><mrow><mi>a</mi><mo>&#x02208;</mo><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mspace width="1em" /><mtext>（MAX）</mtext><mo>&#x0002C;</mo><mspace width="2em" /><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>min</mo><mrow><mi>a</mi><mo>&#x02208;</mo><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mspace width="1em" /><mtext>（MIN）</mtext><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>在有限博弈树上，先给叶子赋值，再逐层回到根。若所有子树的值都已确定，在 MAX 结点选择值最大的动作，可以保证对手后续任意合法应对都无法把收益压到该值以下。在 MIN 结点，同理可以把收益控制在所选子树值及以下。对剩余层数作归纳，就得到极小极大（minimax）递推的保证。遇到按已知概率抽签的机会结点，应对各后继取期望。若两人各自有不同目标且收益并非相反，仅凭 MAX 的一个标量也不足以描述两方偏好。<a href="https://artint.info/3e/html/ArtInt3e.Ch14.S3.html">完全信息博弈的逆向求解</a></p>
+</section><section class="topic" id="understanding"><h2>α–β 剪枝的界与搜索顺序</h2><p>假设 MAX 在根的某个完整分支已能保证收益至少为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math></span>。正在查看另一个由 MIN 行动的分支，其中一个应对会使 MAX 最多获得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi></mrow></math></span>。即使此分支还有许多未揭示的动作，MIN 也随时可以选择已经查明的那个，所以真实分支值至多为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi></mrow></math></span>。当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi><mo>&#x02264;</mo><mi>&#x003B1;</mi></mrow></math></span>，此分支不可能使根取得更高收益。这就是 α–β 剪枝（alpha–beta pruning）在 MIN 结点截断剩余分支的理由。对 MAX 结点交换上下界和取极值的方向，可得对称的判据。</p>
+<p>剪枝保留根的值，但被截断的局面可能只有上界或下界。若目标是列出所有并列最优动作，在等号处截断可能漏掉一个同值动作。搜索顺序也会影响工作量：先看到能给出紧界的应对，余下许多分支可以省去；不利的顺序可能几乎没有剪枝机会。若因为树太深而提前用估值函数代替终局效用，即使 α–β 完全正确，也只保证返回截断树的极小极大值。估值误差属于另外一项近似。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>极小极大值与未展开子树的上界</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>甲可选左盒或右盒，随后乙从盒中选一张给甲。左盒标 3、5，右盒第一张为 2，第二张未翻开。已完整看过左盒，能否确定甲选哪盒？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>左盒落入乙手后甲可保 3。右盒一旦看到 2，就知道其中较小者最多为 2，无论余下一张多大，都不能超过左盒的 3。甲选左盒。剪枝给出了右盒值的上界，并没有算出右盒的确切最小值。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若右盒第一张为 4，还能跳过第二张吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。第二张若为 1，右盒的值为 1；若为 8，右盒的值为 4，根结点会改选右盒。上界 4 还没有低到足以剪掉这个分支。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 对抗搜索、极小极大与 α–β 剪枝</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/artificial-intelligence-1-2.html">1.2 状态空间、动作与代价<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-4-3.html">4.3 回溯与剪枝<span>数据结构与算法 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>如果乙闭眼等概率抽牌，为什么不能照搬这个剪枝理由？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>随机结点按概率加权，右盒即使有一张 2，另一张很高仍能使均值超过 3。原论证依赖乙一定可以选取较小的分数；规则换成抽签以后，递推也得改成期望。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

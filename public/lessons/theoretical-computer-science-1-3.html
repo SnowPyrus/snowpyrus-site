@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.3 正则表达式与封闭性 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 正则表达式与封闭性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/theoretical-computer-science-1-2.html">1.2 确定有限自动机与非确定有限自动机<span>理论计算机科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/theoretical-computer-science-1-4.html">《理论计算机科学》1.4 自动机最小化 (automata minimization) 与可区分性 (distinguishability)</a></li><li><a href="../lessons/theoretical-computer-science-1-5.html">《理论计算机科学》1.5 正则语言的抽水引理 (pumping lemma)</a></li><li><a href="../lessons/theoretical-computer-science-1-6.html">《理论计算机科学》1.6 上下文无关文法 (context-free grammar, CFG) 与下推自动机 (pushdown automaton, PDA)</a></li><li><a href="../lessons/compiler-principles-2-1.html">《编译原理》2.1 词法分析 (lexical analysis)、词法单元 (token) 与正则表达式 (regular expression)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/theoretical-computer-science.html">理论计算机科学</a></h2>
+      <details open><summary>第 1 章 · 形式语言与自动机</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-1-1.html"><span class="lesson-number">1.1</span><span>字母表、字符串与形式语言</span></a></li><li><a href="../lessons/theoretical-computer-science-1-2.html"><span class="lesson-number">1.2</span><span>确定有限自动机与非确定有限自动机</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.3</span><span>正则表达式与封闭性</span></a></li><li><a href="../lessons/theoretical-computer-science-1-4.html"><span class="lesson-number">1.4</span><span>自动机最小化与可区分性</span></a></li><li><a href="../lessons/theoretical-computer-science-1-5.html"><span class="lesson-number">1.5</span><span>正则语言的抽水引理</span></a></li><li><a href="../lessons/theoretical-computer-science-1-6.html"><span class="lesson-number">1.6</span><span>上下文无关文法与下推自动机</span></a></li><li><a href="../lessons/theoretical-computer-science-1-7.html"><span class="lesson-number">1.7</span><span>上下文无关语言、封闭性质与抽水引理</span></a></li></ol></details><details><summary>第 2 章 · 可计算性</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-2-1.html"><span class="lesson-number">2.1</span><span>图灵机与通用模拟</span></a></li><li><a href="../lessons/theoretical-computer-science-2-2.html"><span class="lesson-number">2.2</span><span>可判定性与可识别性</span></a></li><li><a href="../lessons/theoretical-computer-science-2-3.html"><span class="lesson-number">2.3</span><span>停机问题与对角化</span></a></li><li><a href="../lessons/theoretical-computer-science-2-4.html"><span class="lesson-number">2.4</span><span>可计算归约</span></a></li><li><a href="../lessons/theoretical-computer-science-2-5.html"><span class="lesson-number">2.5</span><span>赖斯定理与程序语义性质</span></a></li></ol></details><details><summary>第 3 章 · 计算复杂性</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-3-1.html"><span class="lesson-number">3.1</span><span>输入编码、时间复杂度与空间复杂度</span></a></li><li><a href="../lessons/theoretical-computer-science-3-2.html"><span class="lesson-number">3.2</span><span>P、NP 与证书验证</span></a></li><li><a href="../lessons/theoretical-computer-science-3-3.html"><span class="lesson-number">3.3</span><span>多项式时间归约的方向、NP 完全性与 Cook–Levin 定理</span></a></li><li><a href="../lessons/theory-three-sat-clique.html"><span class="lesson-number">3.4</span><span>从 3-SAT 到 CLIQUE 的多项式时间构造与充要性证明</span></a></li><li><a href="../lessons/theoretical-computer-science-3-4.html"><span class="lesson-number">3.5</span><span>空间复杂性、PSPACE 与可达性</span></a></li><li><a href="../lessons/theoretical-computer-science-3-5.html"><span class="lesson-number">3.6</span><span>有界错误概率多项式时间</span></a></li><li><a href="../lessons/theoretical-computer-science-3-6.html"><span class="lesson-number">3.7</span><span>补复杂性类与时间层次定理</span></a></li><li><a href="../lessons/theoretical-computer-science-3-7.html"><span class="lesson-number">3.8</span><span>随机化复杂性类、RP、coRP 与 ZPP</span></a></li></ol></details><details><summary>第 4 章 · 程序、规范与证明</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-4-1.html"><span class="lesson-number">4.1</span><span>操作语义与求值规则</span></a></li><li><a href="../lessons/theoretical-computer-science-4-2.html"><span class="lesson-number">4.2</span><span>霍尔逻辑与程序规范</span></a></li><li><a href="../lessons/theoretical-computer-science-4-3.html"><span class="lesson-number">4.3</span><span>类型系统与类型安全</span></a></li><li><a href="../lessons/theoretical-computer-science-4-4.html"><span class="lesson-number">4.4</span><span>λ 演算、绑定与规约</span></a></li></ol></details><details><summary>第 5 章 · 形式化验证</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-5-1.html"><span class="lesson-number">5.1</span><span>状态转移系统与时序逻辑</span></a></li><li><a href="../lessons/theoretical-computer-science-5-2.html"><span class="lesson-number">5.2</span><span>模型检查与反例轨迹</span></a></li><li><a href="../lessons/theoretical-computer-science-5-3.html"><span class="lesson-number">5.3</span><span>抽象、状态空间爆炸与有界检查</span></a></li><li><a href="../lessons/theoretical-computer-science-5-4.html"><span class="lesson-number">5.4</span><span>交互式定理证明与证明核</span></a></li></ol></details><details><summary>第 6 章 · 计算模型与下界</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-6-1.html"><span class="lesson-number">6.1</span><span>布尔电路与电路复杂性</span></a></li><li><a href="../lessons/theoretical-computer-science-6-2.html"><span class="lesson-number">6.2</span><span>通信复杂性与信息下界</span></a></li><li><a href="../lessons/theoretical-computer-science-6-3.html"><span class="lesson-number">6.3</span><span>计数复杂性与 #P</span></a></li><li><a href="../lessons/theoretical-computer-science-6-4.html"><span class="lesson-number">6.4</span><span>量子查询、测量与 BQP</span></a></li><li><a href="../lessons/theoretical-computer-science-6-5.html"><span class="lesson-number">6.5</span><span>不可计算性与复杂性中的证明选择</span></a></li><li><a href="../lessons/theoretical-computer-science-6-6.html"><span class="lesson-number">6.6</span><span>综合专题与模型比较</span></a></li></ol></details><details><summary>第 7 章 · 交互式证明的能力与限制</summary><ol class="contents"><li><a href="../lessons/tcs-interactive-proofs.html"><span class="lesson-number">7.1</span><span>交互式证明、完备性与可靠性</span></a></li><li><a href="../lessons/tcs-arithmetization.html"><span class="lesson-number">7.2</span><span>算术化、有限域与多项式恒等检验</span></a></li><li><a href="../lessons/tcs-sum-check.html"><span class="lesson-number">7.3</span><span>求和检验协议与次数控制</span></a></li><li><a href="../lessons/tcs-interactive-space.html"><span class="lesson-number">7.4</span><span>IP 与 PSPACE、量化布尔公式与模拟</span></a></li><li><a href="../lessons/tcs-proof-reconstruction.html"><span class="lesson-number">7.5</span><span>资源界与证明重建</span></a></li><li><a href="../lessons/tcs-proof-reconstruction-mastery.html"><span class="lesson-number">7.6</span><span>适应性证明者与求和检验的随机挑战</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">正则表达式与封闭性</a></li><li><a href="#method">正则运算、积自动机与补集</a></li><li><a href="#mechanism">固定字母表下的封闭性构造</a></li><li><a href="#example">例题 · 两个条件的积自动机</a></li><li><a href="#exercise">练习 · 非完备自动机的补语言</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.3</span> 形式语言与自动机</p>
+        <h1>正则表达式与封闭性</h1>
+        <p class="translation" lang="en">(Regular Expressions and Closure)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/theoretical-computer-science-1-2.html">《理论计算机科学》1.2 确定有限自动机 (deterministic finite automaton, DFA) 与非确定有限自动机 (nondeterministic finite automaton, NFA)</a></li></ul></section><p><strong>正则运算</strong>　形式语言中的正则表达式由基本语言及有限次并、连接、Kleene 星组成。它刻画一个串集合，不区分程序库中捕获分组、回溯策略等匹配行为。某类语言对一种运算封闭，意味着对该类的任意合法输入语言施加运算，结果仍属于同一类。</p>
+<section class="topic" id="concept"><h2>正则表达式与封闭性</h2><div class="formal definition">
+<h3>定义 1.3.1</h3>
+<p>形式正则表达式从空语言、空串和单字符出发，经并、连接、星构造；其语言与有限自动机语言相同。正则语言还对交、补等操作封闭。</p>
+</div>
+<p>一个标记由任意多个 a 后接恰好一个 b 组成，可用表达式描述，也可用自动机检查。</p>
+</section><section class="topic" id="method"><h2>正则运算、积自动机与补集</h2><p>连接需考虑前一部分结束的位置。求交可构造两 DFA 的积状态，同时跟踪两者并仅接受双方终态；取补须在固定字母表上先确保 DFA 完备。</p>
+<p>给定同一字母表上的两个完整 DFA，可让新机同时保存它们的状态对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x0002C;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。每读一个符号，两分量分别按原机转移。若把两个分量都接受的状态对列为终态，新机识别交集；若至少一个接受即列为终态，则识别并集。正确性来自状态对对整个输入前缀一直分别模拟原机。</p>
+<p>对补集要固定全集 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003A3;</mi><mo>&#x0002A;</mo></msup></mrow></math></span>，并保证每个状态对每个字母都有后继。一个不完整的自动机若某条转移缺失，简单互换终态与非终态并不会让走不到任何状态的串得到接受。可先补一个拒绝陷阱状态并完善转移，再取终态补集。对 NFA 也不能直接交换终态，因为接受条件中还有分支的存在量词。</p>
+</section><section class="topic" id="mechanism"><h2>固定字母表下的封闭性构造</h2><p>令字母表为 {a,b}，一个只画出读 a 转移的小图在遇 b 时按拒绝处理。要取补集，先补一个非接受陷阱态，使所有缺失的 b 转移也有去向，然后交换所有状态的接受标记。若直接交换原图标记而留着缺边，含 b 的串仍会因为无转移而拒绝，错误地没有进入补集。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>两个条件的积自动机</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>在 {a,b} 上同时要求以 b 结束且 a 的个数为偶数。可接受 aab、aba、b 中哪些？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>积状态记录末字符是否 b 和当前 a 奇偶。aab 与 b 均末位 b、偶数个 a，接受；aba 虽有两个 a，却以 a 结束，拒绝。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 非完备自动机的补语言</h2><section class="practice">
+<p>若遇到 b 缺少转移，直接翻转终态能保证补语言吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。原先因缺边拒绝的输入仍会因缺边失败。先补入陷阱状态及所有缺边，再翻转终态。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 正则表达式与封闭性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/theoretical-computer-science-1-2.html">1.2 确定有限自动机与非确定有限自动机<span>理论计算机科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/theoretical-computer-science-1-4.html">《理论计算机科学》1.4 自动机最小化 (automata minimization) 与可区分性 (distinguishability)</a></li><li><a href="../lessons/theoretical-computer-science-1-5.html">《理论计算机科学》1.5 正则语言的抽水引理 (pumping lemma)</a></li><li><a href="../lessons/theoretical-computer-science-1-6.html">《理论计算机科学》1.6 上下文无关文法 (context-free grammar, CFG) 与下推自动机 (pushdown automaton, PDA)</a></li><li><a href="../lessons/compiler-principles-2-1.html">《编译原理》2.1 词法分析 (lexical analysis)、词法单元 (token) 与正则表达式 (regular expression)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>星为什么不能表达“任意多个 a 后接同样多个 b”？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>星可重复局部模式，有限自动机无法保存无界计数以跨越分隔阶段配对；可用后面的抽水论证形式化。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

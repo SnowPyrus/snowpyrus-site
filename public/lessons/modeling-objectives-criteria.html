@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1.2 评价标准与适用范围 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../styles.css?v=16">
   <link rel="stylesheet" href="../catalog.css?v=4">
   <script defer src="../catalog-navigation.js?v=3"></script>
   <script defer src="../lesson-navigation.js?v=1"></script>
@@ -24,7 +24,7 @@
       <details open><summary>第 1 章 · 从现实问题到模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-1.html"><span class="lesson-number">1.1</span><span>问题抽象与建模假设</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>评价标准与适用范围</span></a></li><li><a href="../lessons/mathematical-modeling-1-5.html"><span class="lesson-number">1.3</span><span>量纲分析与无量纲化</span></a></li></ol></details><details><summary>第 2 章 · 从基线到经验模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-2.html"><span class="lesson-number">2.1</span><span>离散时间模型</span></a></li><li><a href="../lessons/mathematical-modeling-1-3.html"><span class="lesson-number">2.2</span><span>模型拟合与残差</span></a></li><li><a href="../lessons/mathematical-modeling-1-4.html"><span class="lesson-number">2.3</span><span>实验设计与经验模型</span></a></li><li><a href="../lessons/modeling-baseline-outliers.html"><span class="lesson-number">2.4</span><span>基线模型与异常观测</span></a></li></ol></details><details><summary>第 3 章 · 怎样验证和比较</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-1.html"><span class="lesson-number">3.1</span><span>模型验证与灵敏度分析</span></a></li><li><a href="../lessons/mathematical-modeling-5-2.html"><span class="lesson-number">3.2</span><span>模型比较与建模报告</span></a></li><li><a href="../lessons/modeling-evidence-report.html"><span class="lesson-number">3.3</span><span>证据链与结果复核</span></a></li></ol></details><details><summary>第 4 章 · 从不确定性到综合项目</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-3.html"><span class="lesson-number">4.1</span><span>不确定性传播与稳健决策</span></a></li><li><a href="../lessons/mathematical-modeling-5-4.html"><span class="lesson-number">4.2</span><span>综合项目第一阶段与资源配置</span></a></li></ol></details><details><summary>第 5 章 · 校准、验证与模型外推</summary><ol class="contents"><li><a href="../lessons/modeling-calibration-design.html"><span class="lesson-number">5.1</span><span>结构可辨识性、实际可辨识性与试验设计</span></a></li><li><a href="../lessons/modeling-discrepancy.html"><span class="lesson-number">5.2</span><span>模型偏差、观测误差与校准混淆</span></a></li><li><a href="../lessons/modeling-independent-validation.html"><span class="lesson-number">5.3</span><span>外部验证、验证域与外推</span></a></li><li><a href="../lessons/modeling-decision-sensitivity.html"><span class="lesson-number">5.4</span><span>情景敏感性、决策阈值与稳健性边界</span></a></li><li><a href="../lessons/modeling-validation-dossier-mastery.html"><span class="lesson-number">5.5</span><span>服务成本与方案翻转</span></a></li><li><a href="../lessons/modeling-validation-dossier.html"><span class="lesson-number">5.6</span><span>验证论证与独立复核</span></a></li></ol></details>
       <div class="section-index" id="lesson-index">
         <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#criterion">从任务目标选评价标准</a></li><li><a href="#scope">写清结论适用于什么场景</a></li><li><a href="#example">例题 · 两种预测，哪种适合安排时间</a></li><li><a href="#exercise">分辨数据范围与使用范围</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#criterion">目标量与评价损失</a></li><li><a href="#scope">模型使用域与外推</a></li><li><a href="#example">预测误差和截止时间代价</a></li><li><a href="#exercise">评价场景的覆盖范围</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
@@ -34,8 +34,9 @@
         <p class="translation" lang="en">(evaluation criteria and scope of applicability)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-1-1.html">《建模方法与验证》1.1 问题抽象 (problem abstraction) 与建模假设 (modeling assumption)</a></li></ul></section><p>同一组打印预测可以用于两件事。一件是估计一般会用多久，另一件是决定活动开始前要预留多久。前一件关心估计离实测有多远，后一件还关心估得偏短会不会耽误活动。模型要怎样评，取决于预测会被拿去做什么。</p>
-<section class="topic" id="criterion"><h2>从任务目标选评价标准</h2><div class="formal definition">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-1-1.html">《建模方法与验证》1.1 问题抽象 (problem abstraction) 与建模假设 (modeling assumption)</a></li></ul></section><p><strong>目标与标准</strong>　建模目标规定结论将支持哪种决定，评价标准（evaluation criterion）规定如何衡量预测错误或决定失误的代价。若过早和过晚造成的影响不同，两个绝对误差相同的预测也可能有不同决策后果。</p>
+<p>同一组打印预测可以用于两件事。一件是估计一般会用多久，另一件是决定活动开始前要预留多久。前一件关心估计离实测有多远，后一件还关心估得偏短会不会耽误活动。模型要怎样评，取决于预测会被拿去做什么。</p>
+<section class="topic" id="criterion"><h2>目标量与评价损失</h2><div class="formal definition">
 <h3><span class="statement-label">定义 1.2.1</span> <button type="button" class="term" data-card="criterion-card">评价标准 (evaluation criterion)</button></h3>
 <p>评价标准规定用哪些观测来检验模型、如何计分，以及什么结果在当前用途下可以接受。计分方法与接受门槛应在比较结果之前确定。</p>
 </div>
@@ -48,13 +49,14 @@
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>m</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></munderover><mo stretchy="false">&#x0007C;</mo><msub><mi>e</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></math>
 </div>
 <p>这个量和耗时一样用秒计。若要用预测值直接安排时间，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mi>i</mi></msub></mrow></math></span> 为正意味着预留偏短。于是还可以数出多少次实际用时超过了预测，并单独报告这些任务超出了多少秒。</p>
-</section><section class="topic" id="scope"><h2>写清结论适用于什么场景</h2><div class="formal definition">
+<p><strong>非对称代价</strong>　设预留时长为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>，真实用时为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span>。每少留一分钟的损失为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>u</mi></msub></mrow></math></span>，每多留一分钟的损失为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>o</mi></msub></mrow></math></span>，可取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>T</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>c</mi><mi>u</mi></msub><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x02212;</mo><mi>a</mi><msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo></msub><mo>&#x0002B;</mo><msub><mi>c</mi><mi>o</mi></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02212;</mo><mi>T</mi><msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo></msub></mrow></math></span>。在连续分布下，稍微增加 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 能降低超时状态的损失，却会增加已充足状态的闲置成本。平衡条件给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x02264;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>c</mi><mi>u</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>c</mi><mi>u</mi></msub><mo>&#x0002B;</mo><msub><mi>c</mi><mi>o</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。超时代价较高时，预留时间自然高于中位数，说明评价标准能够直接改变应预测的量。</p>
+</section><section class="topic" id="scope"><h2>模型使用域与外推</h2><div class="formal definition">
 <h3><span class="statement-label">定义 1.2.2</span> 适用范围 (scope of applicability)</h3>
 <p>适用范围说明模型服务于什么用途，在怎样的输入、环境和测量条件下有验证依据。</p>
 </div>
 <p>对打印模型，可以写清已检验的页数、打印机、打印方式和排队状态。即使新任务也有 20 页，更换了机器或从空闲改成排队，预测依据也需要重新检查。</p>
 <p>在已有数据的输入范围内估计新值叫插值 (interpolation)，在范围外估计叫外推 (extrapolation)。如果只量过 10 页和 30 页，预测 20 页属于插值，预测 80 页属于外推。区间内部也可能出现暂停或换纸。要把一个区间写进适用范围，还要看中间的测量和模型假设能否支持结论。</p>
-</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>两种预测，哪种适合安排时间</span></h2><div class="worked-example">
+</section><section class="topic" id="example"><h2>预测误差和截止时间代价</h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -98,7 +100,7 @@
 <p>若把预测当作预留时间，方法甲三次都少留了 1 秒，方法乙三次给的时间都够。对题目的这三次任务，按时完成的要求选出 <strong>方法乙</strong>。这时还可以把多留的 2、3、4 秒报告出来，让负责人看到选这个方法会增加多少等待。</p>
 </section>
 </div>
-</section><section class="topic" id="exercise"><h2>分辨数据范围与使用范围</h2><section class="practice">
+</section><section class="topic" id="exercise"><h2>评价场景的覆盖范围</h2><section class="practice">
 <h3>练习 · 换成另一台机器还是同一个场景吗</h3>
 <p>原模型用一台空闲的机器检验过 10、20、30 页。现在有两项计划。一项是在同一台机器上估计 80 页，另一项是换成另一台机器估计 20 页。指出每项改变了哪条条件，并说出要补测什么。</p>
 <details class="answer">

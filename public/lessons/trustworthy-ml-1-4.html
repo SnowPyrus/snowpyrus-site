@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.4 模型选择、复杂度与可信性证据 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 模型选择、复杂度与可信性证据</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/trustworthy-ml-1-2.html">1.2 预测分数、决策规则与实际动作<span>可信机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/machine-learning-2-3.html">2.3 非线性、特征变换与表示能力<span>机器学习 · 延伸</span></a><a class="graph-neighbor" href="../lessons/deep-learning-2-1.html">2.1 多层感知机与激活函数<span>深度学习 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="selection-card">模型选择<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/artificial-intelligence-1-3.html">《人工智能基础》1.3 基线 (baseline) 与评估协议 (evaluation protocol)</a></li><li><a href="../lessons/machine-learning-3-1.html">《机器学习》3.1 训练集 (training set)、验证集 (validation set) 与测试集 (test set)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/trustworthy-machine-learning.html">可信机器学习</a></h2>
+      <details open><summary>第 1 章 · 使用场景与可信风险</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-1-1.html"><span class="lesson-number">1.1</span><span>使用场景、样本与目标标签</span></a></li><li><a href="../lessons/trustworthy-ml-1-2.html"><span class="lesson-number">1.2</span><span>预测分数、决策规则与实际动作</span></a></li><li><a href="../lessons/trustworthy-ml-1-3.html"><span class="lesson-number">1.3</span><span>训练目标、代理量与真实代价</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.4</span><span>模型选择、复杂度与可信性证据</span></a></li><li><a href="../lessons/trustworthy-ml-1-5.html"><span class="lesson-number">1.5</span><span>训练、推理与人工复核</span></a></li><li><a href="../lessons/trustworthy-ml-1-6.html"><span class="lesson-number">1.6</span><span>数据质量、标注者间一致性与标签噪声</span></a></li></ol></details><details><summary>第 2 章 · 模型的成绩可信吗</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-2-1.html"><span class="lesson-number">2.1</span><span>测试集、评估覆盖与样本代表性</span></a></li><li><a href="../lessons/trustworthy-ml-2-2.html"><span class="lesson-number">2.2</span><span>混淆矩阵与分类指标</span></a></li><li><a href="../lessons/trustworthy-ml-2-3.html"><span class="lesson-number">2.3</span><span>决策阈值与错误代价</span></a></li><li><a href="../lessons/trustworthy-ml-2-4.html"><span class="lesson-number">2.4</span><span>泛化证据与留出检验</span></a></li><li><a href="../lessons/trustworthy-ml-2-5.html"><span class="lesson-number">2.5</span><span>数据泄漏与测试集污染</span></a></li><li><a href="../lessons/trustworthy-ml-2-6.html"><span class="lesson-number">2.6</span><span>受试者工作特征曲线、精确率–召回率曲线与类别不平衡</span></a></li><li><a href="../lessons/trustworthy-ml-2-7.html"><span class="lesson-number">2.7</span><span>评估不确定性与配对比较</span></a></li><li><a href="../lessons/trustworthy-ml-2-8.html"><span class="lesson-number">2.8</span><span>回归评估与误差分布</span></a></li></ol></details><details><summary>第 3 章 · 模型的把握有多准</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-3-1.html"><span class="lesson-number">3.1</span><span>预测分数与预测概率</span></a></li><li><a href="../lessons/trustworthy-ml-3-2.html"><span class="lesson-number">3.2</span><span>概率校准与可靠性图</span></a></li><li><a href="../lessons/trustworthy-ml-3-3.html"><span class="lesson-number">3.3</span><span>选择性分类与拒答</span></a></li><li><a href="../lessons/trustworthy-ml-3-4.html"><span class="lesson-number">3.4</span><span>适当评分规则与校准方法</span></a></li><li><a href="../lessons/trustworthy-ml-3-5.html"><span class="lesson-number">3.5</span><span>数据不确定性与模型不确定性</span></a></li><li><a href="../lessons/trustworthy-ml-3-6.html"><span class="lesson-number">3.6</span><span>共形预测与边际覆盖率</span></a></li></ol></details><details><summary>第 4 章 · 换个环境还能用吗</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-4-1.html"><span class="lesson-number">4.1</span><span>分布偏移与目标环境</span></a></li><li><a href="../lessons/trustworthy-ml-4-2.html"><span class="lesson-number">4.2</span><span>捷径学习与伪相关</span></a></li><li><a href="../lessons/trustworthy-ml-4-3.html"><span class="lesson-number">4.3</span><span>鲁棒性与压力测试</span></a></li><li><a href="../lessons/trustworthy-ml-4-4.html"><span class="lesson-number">4.4</span><span>分布外检测与漂移监控</span></a></li><li><a href="../lessons/trustworthy-ml-4-5.html"><span class="lesson-number">4.5</span><span>域适应与重新验证</span></a></li></ol></details><details><summary>第 5 章 · 模型为什么给出这个结果</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-5-1.html"><span class="lesson-number">5.1</span><span>全局解释与局部解释</span></a></li><li><a href="../lessons/trustworthy-ml-5-2.html"><span class="lesson-number">5.2</span><span>特征归因与部分依赖</span></a></li><li><a href="../lessons/trustworthy-ml-5-3.html"><span class="lesson-number">5.3</span><span>解释忠实度与反事实解释</span></a></li></ol></details><details><summary>第 6 章 · 公平性与分组评估</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-6-1.html"><span class="lesson-number">6.1</span><span>分组评估与交叉群体</span></a></li><li><a href="../lessons/trustworthy-ml-6-2.html"><span class="lesson-number">6.2</span><span>基准率不同的两组在组内校准、给定标签的分数分布和固定阈值机会均等上的比较</span></a></li><li><a href="../lessons/trustworthy-ml-6-3.html"><span class="lesson-number">6.3</span><span>偏差来源与公平性干预</span></a></li><li><a href="../lessons/trustworthy-selective-labels.html"><span class="lesson-number">6.4</span><span>选择性标签与群体误差的可识别性</span></a></li></ol></details><details><summary>第 7 章 · 数据和模型怎样保护隐私</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-7-1.html"><span class="lesson-number">7.1</span><span>数据最小化与再识别风险</span></a></li><li><a href="../lessons/trustworthy-ml-7-2.html"><span class="lesson-number">7.2</span><span>差分隐私与隐私预算</span></a></li><li><a href="../lessons/trustworthy-ml-7-3.html"><span class="lesson-number">7.3</span><span>训练隐私与隐私评估</span></a></li><li><a href="../lessons/trustworthy-ml-7-4.html"><span class="lesson-number">7.4</span><span>联邦学习、安全聚合与隐私验证</span></a></li></ol></details><details><summary>第 8 章 · 模型安全与防御性评估</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-8-1.html"><span class="lesson-number">8.1</span><span>机器学习安全威胁与安全控制</span></a></li><li><a href="../lessons/trustworthy-ml-8-2.html"><span class="lesson-number">8.2</span><span>数据投毒与模型后门的防护</span></a></li><li><a href="../lessons/trustworthy-ml-8-3.html"><span class="lesson-number">8.3</span><span>对抗鲁棒性与防御验证</span></a></li><li><a href="../lessons/trustworthy-ml-8-4.html"><span class="lesson-number">8.4</span><span>模型供应链与完整性验证</span></a></li><li><a href="../lessons/trustworthy-ml-8-5.html"><span class="lesson-number">8.5</span><span>风险场景与防御性红队评估</span></a></li></ol></details><details><summary>第 9 章 · 怎样判断可以使用并持续复核</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-9-1.html"><span class="lesson-number">9.1</span><span>怎样读模型评估结论与适用边界</span></a></li><li><a href="../lessons/trustworthy-ml-9-2.html"><span class="lesson-number">9.2</span><span>数据说明书与模型卡</span></a></li><li><a href="../lessons/trustworthy-ml-9-3.html"><span class="lesson-number">9.3</span><span>上线监测、人工复核与退出条件</span></a></li><li><a href="../lessons/trustworthy-ml-9-4.html"><span class="lesson-number">9.4</span><span>系统卡与独立审计</span></a></li><li><a href="../lessons/trustworthy-ml-9-5.html"><span class="lesson-number">9.5</span><span>模型替换、退役与回退演练</span></a></li><li><a href="../lessons/trustworthy-ml-9-6.html"><span class="lesson-number">9.6</span><span>综合项目与可信性评估</span></a></li></ol></details><details><summary>第 10 章 · 有限样本和分布偏移下的保证</summary><ol class="contents"><li><a href="../lessons/trustworthy-conformal-proof.html"><span class="lesson-number">10.1</span><span>可交换秩、拆分共形与有限样本覆盖</span></a></li><li><a href="../lessons/trustworthy-weighted-coverage.html"><span class="lesson-number">10.2</span><span>协变量偏移、密度比与加权共形预测</span></a></li><li><a href="../lessons/trustworthy-selective-risk-bounds.html"><span class="lesson-number">10.3</span><span>选择性风险控制、同时置信界与阈值验收</span></a></li><li><a href="../lessons/trustworthy-slice-audit.html"><span class="lesson-number">10.4</span><span>切片评估、分母一致性与不确定性报告</span></a></li></ol></details><details><summary>第 11 章 · 认证、隐私与发布证据的独立复核</summary><ol class="contents"><li><a href="../lessons/trustworthy-robustness-certification.html"><span class="lesson-number">11.1</span><span>随机平滑、认证半径与认证准确率</span></a></li><li><a href="../lessons/trustworthy-privacy-accounting.html"><span class="lesson-number">11.2</span><span>Rényi 差分隐私、隐私会计与组合</span></a></li><li><a href="../lessons/trustworthy-monitoring-protocol.html"><span class="lesson-number">11.3</span><span>监测协议、重复检验与回退条件</span></a></li><li><a href="../lessons/trustworthy-independent-validation-mastery.html"><span class="lesson-number">11.4</span><span>总体覆盖与组内失盖</span></a></li><li><a href="../lessons/trustworthy-independent-validation.html"><span class="lesson-number">11.5</span><span>独立验证、保证范围与发布证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#complexity">假设空间、模型复杂度与训练误差</a></li><li><a href="#evidence">验证选择与独立测试证据</a></li><li><a href="#example">例题 · 候选模型的验证选择</a></li><li><a href="#exercise">练习 · 模型选择与性能估计</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.4</span> 使用场景与可信风险</p>
+        <h1>模型选择、复杂度与可信性证据</h1>
+        <p class="translation" lang="en">(model selection, complexity, and trustworthiness evidence)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/trustworthy-ml-1-2.html">《可信机器学习》1.2 预测分数 (prediction score)、决策规则 (decision rule) 与实际动作 (action)</a></li></ul></section><p><strong>模型选择（model selection）</strong>在一组候选模型或参数设置中，按同一验证准则确定将要使用的方案。模型越灵活，越容易降低给定样本上的最优训练误差。要进一步说明它在随后出现的预约上表现如何，需要把选择候选所用的数据与评价最终候选所用的数据区分开。</p>
+<section class="topic" id="complexity"><h2>假设空间、模型复杂度与训练误差</h2><div class="formal definition">
+<h3><span class="statement-label">定义 1.4.1</span> <button type="button" class="term" data-card="selection-card">模型选择 (model selection)</button></h3>
+<p>在候选模型或设置中，根据事先确定的规则选一个去做进一步验证。模型复杂度 (model complexity) 描述候选函数的灵活程度，例如一棵决策树允许的深度。输入列、函数形式和约束都会改变这种灵活程度。</p>
+</div>
+<div class="formal proposition">
+<h3><span class="statement-label">命题 1.4.2</span> 扩大候选集合时的训练最优值</h3>
+<p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>ℋ</mi><mn>1</mn></msub></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>ℋ</mi><mn>2</mn></msub></mrow></math></span> 为两个模型集合，第二个包含第一个的所有模型。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 表示集合中的模型，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是在同一训练数据上算出的损失。如果两个集合都能达到各自的最小损失，较大的集合能取得的最小损失至多等于较小集合的最小损失。</p>
+<p><strong>证明。</strong> 较小集合中的最佳模型仍是较大集合的候选。较大集合的最小值至多等于该候选的损失。</p>
+</div>
+<p>这条结论比较的是训练数据上的最优值。新工况的表现需要新数据。候选很多时，也要限制对验证集反复挑选的程度，并用独立测试集记录最后的表现。</p>
+<p>如果较大的假设空间包含能逐笔记住训练标签的函数，训练误差甚至可以降为零。设新预约的标签独立于输入且取 0 或 1 的概率各半，任何只依据输入的分类规则在新预约上的期望错误率仍为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>。这个反例把假设空间的包含关系与泛化证据明确区分开来。</p>
+</section><section class="topic" id="evidence"><h2>验证选择与独立测试证据</h2><p>可信性证据 (trustworthiness evidence) 要说明观察到的结果支持什么用途。可以先写下任务范围、比较对象、数据版本、评估指标和已知缺口。这里把验证结果用于选候选，独立测试结果用于描述它在规定使用范围内的表现。模型更简单也可能在某类工况上表现差，需要用分别统计的错误核查。<a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">NIST AI 风险管理框架</a></p>
+<p>假定两个候选的真实风险都为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span>，各自的验证误差估计 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Z</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>Z</mi><mn>2</mn></msub></mrow></math></span> 都无偏。由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo>&#x0002B;</mo><mi>v</mi><mo>&#x02212;</mo><mo stretchy="false">&#x0007C;</mo><mi>u</mi><mo>&#x02212;</mo><mi>v</mi><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 可得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mo>min</mo><mo stretchy="false">&#x00028;</mo><msub><mi>Z</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>Z</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi>r</mi><mo>&#x02212;</mo><mi>E</mi><mo stretchy="false">&#x0007C;</mo><msub><mi>Z</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>Z</mi><mn>2</mn></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>。只要验证分数偶尔不同，报告其中最低值就会乐观，即使每一项单独看都无偏。独立测试的作用正是评价已经选定的那个候选。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>候选模型的验证选择</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<dl class="example-facts">
+  <div><dt>已知</dt><dd>在同一批 1,000 条训练预约上，甲错 110 条，乙错 30 条。在事先划出的同一批 200 条验证预约上，甲错 24 条，乙错 34 条。选型规则是比较验证错误率。</dd></div>
+  <div><dt>问题</dt><dd>选哪一个进入独立测试？还应记录什么信息？</dd></div>
+</dl>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>验证错误率分别为 <strong>12%</strong> 和 <strong>17%</strong>，因此选 <strong>甲</strong>。记录候选、这批验证数据的覆盖范围和相同的判定规则。再锁定甲的设置，在未用于选型的数据上测试。如果将来重视漏掉超时的代价，也应在验证前明确相应的计分规则。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 模型选择与性能估计</h2><section class="practice">
+<h3>练习 · 看完测试结果又改了模型</h3>
+<p>一次独立测试表现较差，负责人据此调整参数。原来的测试集现在更适合承担什么角色？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>它已经提供了选型反馈，可以把它当作开发证据。更新后的模型需要另一份未参与这些调整的数据来独立评价。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 模型选择、复杂度与可信性证据</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/trustworthy-ml-1-2.html">1.2 预测分数、决策规则与实际动作<span>可信机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/machine-learning-2-3.html">2.3 非线性、特征变换与表示能力<span>机器学习 · 延伸</span></a><a class="graph-neighbor" href="../lessons/deep-learning-2-1.html">2.1 多层感知机与激活函数<span>深度学习 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="selection-card">模型选择<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/artificial-intelligence-1-3.html">《人工智能基础》1.3 基线 (baseline) 与评估协议 (evaluation protocol)</a></li><li><a href="../lessons/machine-learning-3-1.html">《机器学习》3.1 训练集 (training set)、验证集 (validation set) 与测试集 (test set)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>在同一批训练数据上，用同一个损失函数，扩大候选集合后，最小训练损失一定会下降吗？如果原来的最小平方损失已经是 0，扩大后是多少？该怎样检验模型在新预约上的表现？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>新集合保留了原来的最佳候选，所以最小训练损失小于或等于原来的值。平方损失的下界是 0，原来已达到 0 时，扩大后最小值仍是 0。选定模型后，再用同一使用场景中未参与训练和选型的数据检验表现。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+  <dialog class="term-dialog" id="selection-card" aria-label="模型选择 (model selection)"><div class="term-inner"><h2>模型选择 (model selection)</h2><p>事先规定验证指标，按同一套数据与规则比较候选。记录选择过程，再用独立测试评价最终设置。</p>
+<div class="term-actions"><form method="dialog"><button type="submit" autofocus>关闭卡片</button></form></div></div></dialog>
+</body>
+</html>

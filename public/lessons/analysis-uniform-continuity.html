@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 一致连续与完备空间 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 一致连续与完备空间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-8-2.html">2.1 度量空间与紧致性<span>实分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/analysis-epsilon-delta.html">1.2 ε–δ 定义、柯西列与连续性<span>实分析 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/analysis-contraction-mapping.html">《实分析》2.3 压缩映射原理 (contraction mapping theorem) 与误差界</a></li><li><a href="../lessons/analysis-lp-completeness.html">《实分析》5.2 完备性 (completeness)、Lp 收敛 (Lp convergence) 与稠密性 (density)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/real-analysis.html">实分析</a></h2>
+      <details><summary>第 1 章 · 实数、数列与极限</summary><ol class="contents"><li><a href="../lessons/mathematics-8-1.html"><span class="lesson-number">1.1</span><span>实数完备性与收敛</span></a></li><li><a href="../lessons/analysis-epsilon-delta.html"><span class="lesson-number">1.2</span><span>ε–δ 定义、柯西列与连续性</span></a></li></ol></details><details open><summary>第 2 章 · 度量空间上的连续</summary><ol class="contents"><li><a href="../lessons/mathematics-8-2.html"><span class="lesson-number">2.1</span><span>度量空间与紧致性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>一致连续与完备空间</span></a></li><li><a href="../lessons/analysis-contraction-mapping.html"><span class="lesson-number">2.3</span><span>压缩映射原理与误差界</span></a></li></ol></details><details><summary>第 3 章 · 函数列与极限交换</summary><ol class="contents"><li><a href="../lessons/mathematics-8-3.html"><span class="lesson-number">3.1</span><span>逐点收敛与一致收敛</span></a></li><li><a href="../lessons/analysis-series-limit-exchange.html"><span class="lesson-number">3.2</span><span>一致收敛判别与逐项积分</span></a></li></ol></details><details><summary>第 4 章 · 测度与勒贝格积分</summary><ol class="contents"><li><a href="../lessons/analysis-sigma-algebra.html"><span class="lesson-number">4.1</span><span>测度空间、σ-代数、可测函数与零测集</span></a></li><li><a href="../lessons/mathematics-8-4.html"><span class="lesson-number">4.2</span><span>黎曼积分与勒贝格积分的比较及有理数集示性函数</span></a></li><li><a href="../lessons/analysis-integral-exchange.html"><span class="lesson-number">4.3</span><span>单调收敛定理、Fatou 引理与支配收敛定理</span></a></li><li><a href="../lessons/analysis-product-measure.html"><span class="lesson-number">4.4</span><span>乘积测度的矩形构造、非负与绝对可积函数的 Fubini–Tonelli 定理</span></a></li></ol></details><details><summary>第 5 章 · 函数空间与测度分解</summary><ol class="contents"><li><a href="../lessons/analysis-lp-inequalities.html"><span class="lesson-number">5.1</span><span>Lp 空间、Hölder 不等式与 Minkowski 不等式</span></a></li><li><a href="../lessons/analysis-lp-completeness.html"><span class="lesson-number">5.2</span><span>完备性、Lp 收敛与稠密性</span></a></li><li><a href="../lessons/analysis-uniform-integrability.html"><span class="lesson-number">5.3</span><span>一致可积性与依测度收敛</span></a></li><li><a href="../lessons/analysis-radon-nikodym.html"><span class="lesson-number">5.4</span><span>绝对连续、奇异测度与 Radon–Nikodym 导数</span></a></li><li><a href="../lessons/analysis-limit-proof-mastery.html"><span class="lesson-number">5.5</span><span>尖峰函数的积分与极限</span></a></li><li><a href="../lessons/analysis-limit-proof.html"><span class="lesson-number">5.6</span><span>极限交换与反例构造</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">一致连续性、紧致性与完备化</a></li><li><a href="#example">例题 · 平方函数在不同定义域上的一致连续性</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 度量空间上的连续</p>
+        <h1>一致连续与完备空间</h1>
+        <p class="translation" lang="en">(uniform continuity and complete metric space)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-8-2.html">《实分析》2.1 度量空间 (metric space) 与紧致性 (compactness)</a></li><li><a href="../lessons/analysis-epsilon-delta.html">《实分析》1.2 ε–δ 定义 (epsilon–delta definition)、柯西列 (Cauchy sequence) 与连续性 (continuity)</a></li></ul></section><p><strong>统一输入尺度</strong>　一致连续（uniform continuity）要求对每个输出误差，都能为定义域内所有点对选用同一个输入容差。普通连续允许这个容差依赖所考察的基点。一个空间完备意味着每个柯西列都能在本空间中找到极限。</p>
+<section class="topic" id="method"><h2>一致连续性、紧致性与完备化</h2><p><strong>普通连续的不足</strong>　函数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x021A6;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>x</mi></mrow></math></span> 在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span> 各点连续。若可在零点补出一个实值连续延拓，则对序列 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span> 应有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 收敛到该值，但它等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>。局部连续不能保证逼近定义域缺口时的像聚到同一点。完整的延拓论证需要同时控制不同逼近点之间的像距离。</p>
+<p>取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo>=</mo><mi>ℚ</mi><mo>∩</mo><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false">]</mo></mrow></math></span>，在这个稠密子集上定义 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>q</mi><mn>2</mn></msup></mrow></math></span>，目标空间为完备的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℝ</mi></mrow></math></span>。对两有理数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo>&#x0002C;</mo><mi>r</mi><mo>&#x02208;</mo><mi>D</mi></mrow></math></span> 有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><msup><mi>q</mi><mn>2</mn></msup><mo>&#x02212;</mo><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mn>4</mn><mo stretchy="false">&#x0007C;</mo><mi>q</mi><mo>&#x02212;</mo><mi>r</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>。当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mi>n</mi></msub><mo>&#x02192;</mo><msqrt><mn>2</mn></msqrt></mrow></math></span> 时，像列因而是柯西列。若改用另一列 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>n</mi></msub><mo>&#x02192;</mo><msqrt><mn>2</mn></msqrt></mrow></math></span>，两列像之间的差至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mo stretchy="false">&#x0007C;</mo><msub><mi>q</mi><mi>n</mi></msub><mo>&#x02212;</mo><msub><mi>r</mi><mi>n</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x02192;</mo><mn>0</mn></mrow></math></span>，故其极限相同。这样定义延伸在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math></span> 的值为 2，并说明了稠密性、一致连续和目标完备性各用在哪里。</p>
+<p><strong>一致连续延拓的存在性</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>n</mi></msub></mrow></math></span> 是柯西列，给定输出误差后取统一的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi></mrow></math></span>，从某项起任意 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>n</mi></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mi>m</mi></msub></mrow></math></span> 的距离小于它，因而像序列也是柯西列。若目标空间完备，可将稠密子集上的一致连续函数延拓到闭包，把缺失点的函数值定义为任一逼近序列的像极限。两个不同的逼近序列交替合并仍为柯西列，所以定义与选择无关。仅逐点连续不能保证这点，例如 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>x</mi></mrow></math></span> 在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span> 上连续，却不能在缺失的零点连续延拓为实值函数。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>平方函数在不同定义域上的一致连续性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>证明 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math></span> 在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">]</mo></mrow></math></span> 一致连续，却在整个实线上不一致连续。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>区间内 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&#x02212;</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mn>4</mn><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo>&#x02212;</mo><mi>y</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>，故可取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi><mo>&#x0003D;</mo><mi>&#x003B5;</mi><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span>。在实线上取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mi>n</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span>，输入距离趋零，平方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002F;</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></math></span>，固定输出容差 1 无法统一满足。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn><mi>x</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span> 在全实线上是否一致连续？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>是，距离被精确乘 2，取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi><mo>&#x0003D;</mo><mi>&#x003B5;</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 即可。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 一致连续与完备空间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-8-2.html">2.1 度量空间与紧致性<span>实分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/analysis-epsilon-delta.html">1.2 ε–δ 定义、柯西列与连续性<span>实分析 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/analysis-contraction-mapping.html">《实分析》2.3 压缩映射原理 (contraction mapping theorem) 与误差界</a></li><li><a href="../lessons/analysis-lp-completeness.html">《实分析》5.2 完备性 (completeness)、Lp 收敛 (Lp convergence) 与稠密性 (density)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>目标完备性在延伸证明中负责什么？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>一致连续只保证像列是柯西列，完备性保证它在指定目标空间有极限，可作为延伸值。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

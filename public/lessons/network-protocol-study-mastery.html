@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.6 端到端测量的可识别性 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.6 端到端测量的可识别性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-networks-1-3.html">1.3 分组交换、排队与端到端时延<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/os-kernel-lab-report.html">7.5 内核机制实验与事件归因<span>操作系统 · 正文引用</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-3.html">2.3 日志、版本与时间戳<span>计算机基础与系统 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/os-kernel-lab-report.html">《操作系统》7.5 内核机制实验 (kernel mechanism experiment) 与事件归因 (event attribution)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-1.html"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="../lessons/computer-networks-1-3.html"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="../lessons/computer-networks-2-1.html"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="../lessons/computer-systems-4-3.html"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="../lessons/computer-networks-2-3.html"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="../lessons/computer-networks-4-1.html"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="../lessons/computer-networks-4-2.html"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="../lessons/computer-networks-4-3.html"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="../lessons/computer-networks-4-4.html"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="../lessons/computer-networks-5-1.html"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="../lessons/computer-networks-5-3.html"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-5.html"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="../lessons/computer-systems-4-7.html"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="../lessons/computer-systems-4-4.html"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="../lessons/computer-networks-7-1.html"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details open><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="../lessons/network-congestion-analysis.html"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="../lessons/network-end-to-end-diagnosis.html"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">端到端测量的可识别性</a></li><li><a href="#method">观测方程、自由度与可行范围</a></li><li><a href="#mechanism">往返总量中的单向时延</a></li><li><a href="#example">例题 · 同一往返时间的不同单向时延</a></li><li><a href="#exercise">练习 · 路径对称假设的作用</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>8.6</span> 协议行为与网络测量</p>
+        <h1>端到端测量的可识别性</h1>
+        <p class="translation" lang="en">(Identifiability of Network Measurements)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-networks-1-3.html">《计算机网络》1.3 分组交换 (packet switching)、排队 (queueing) 与端到端时延 (end-to-end delay)</a></li></ul></section><p><strong>可识别性</strong>　若某项未知网络量在所有与观测相容的系统中都取同一值，就称该量可由这些观测识别。若两种不同的内部解释产生完全相同的记录，即使时间戳测得十分精确，也不能仅凭这组数据区分它们。</p>
+<section class="topic" id="concept"><h2>端到端测量的可识别性</h2><div class="formal definition">
+<h3>定义 8.6.1</h3>
+<p>可识别性指在给定观测和假设下，不同待估成因能否生成相同观测。若多组分量都与数据吻合，增加同型样本可能减少噪声，却不能自动分解成因。</p>
+</div>
+<p>客户端看到首字节在 80 ms 后返回，网络慢和服务器慢都可产生这个数。能否区分是一个观测方程的问题。</p>
+</section><section class="topic" id="method"><h2>观测方程、自由度与可行范围</h2><p>列出未知分量和每条时间差所约束的和。加入同请求的服务器内部持续时长、独立路径观测或受控干预，检查它们是否新增独立约束；跨主机单向时间还受时钟偏差影响。</p>
+<p>对端点内部贡献的估计可与<a href="os-kernel-lab-report.html">内核事件归因</a>结合，补上设备完成到线程恢复这一段的观测。</p>
+<p>设客户端记录从发送到收到回复为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span>，服务端独立给出内部处理时长 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span>。去程和返程网络时长 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi></mrow></math></span> 满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo>&#x0003D;</mo><mi>T</mi><mo>&#x02212;</mo><mi>S</mi></mrow></math></span>。二者非负时，可给出各自位于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mi>T</mi><mo>&#x02212;</mo><mi>S</mi><mo stretchy="false">]</mo></mrow></math></span> 的界，却仍有许多拆分符合观测。假定对称后得到的一半只是引入新假设的推算。要识别两个分量，需要额外独立的时间或路径约束。</p>
+<p>若再取得跨机器到达时刻，但两端时钟偏移未知，该读数实际上引入了新的未知量。同步误差有已知上界时，可以将精确方程改为区间约束并求可行范围。反复重复相同的总量观测有助于估计随机波动，却不会单独消除结构性的自由度。这里与<a href="computer-systems-5-3.html">时钟误差的传播</a>有相同的计量前提。</p>
+</section><section class="topic" id="mechanism"><h2>往返总量中的单向时延</h2><p>设去程、服务、回程为 x、y、z。客户端测得 x＋y＋z=80，服务器本地量得 y=20，代回只得 x＋z=60。若再采十次完全相同的总量，只减少随机测量误差，不会多出代数上独立的限制。要拆开两个方向，需可比的单向时间证据或另有依据的路径模型；对称假设给出的 30＋30 应标明假设。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>同一往返时间的不同单向时延</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>观测客户请求发送完成至首字节 80 ms，模型仅含去程、服务、回程。举两种解释。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>(10,60,10) 与 (30,20,30) 均和为 80。若服务端同一时钟量得内部耗时 20，可推去回合计 60，仍不能确定是 10+50 还是 30+30。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 路径对称假设的作用</h2><section class="practice">
+<p>客户测得总时长 80 ms，服务端在自己的时钟上测得处理用时 20 ms。若再假设去程与回程时延相等，两段各是多少？去掉这个假设后还能确定哪个量？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>去程和回程合计 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>80</mn><mo>&#x02212;</mo><mn>20</mn><mo>&#x0003D;</mo><mn>60</mn></mrow></math></span> ms。在路径对称的假设下，两段各占一半，即 30 ms。去掉对称假设，合计 60 ms 仍然成立，但 10 ms 与 50 ms 也与观测相容，不能单独确定某一方向的时延。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.6 端到端测量的可识别性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-networks-1-3.html">1.3 分组交换、排队与端到端时延<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/os-kernel-lab-report.html">7.5 内核机制实验与事件归因<span>操作系统 · 正文引用</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-3.html">2.3 日志、版本与时间戳<span>计算机基础与系统 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/os-kernel-lab-report.html">《操作系统》7.5 内核机制实验 (kernel mechanism experiment) 与事件归因 (event attribution)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>客户端连续做一千次相同总时延测量就一定能估出单向时延吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>若观测始终仅约束同一个和，未知分量仍可互相补偿。一千次可估总时延的分布，却没有独立的分解信息。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

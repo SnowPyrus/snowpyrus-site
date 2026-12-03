@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.2 原子提交与两阶段提交 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 原子提交与两阶段提交</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-sharding.html">5.1 分片、路由与再分配<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-3.html">4.1 事务与隔离级别<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-consensus.html">3.3 Raft 共识、任期与提交索引<span>分布式系统 · 延伸</span></a><a class="graph-neighbor" href="../lessons/database-write-ahead-logging.html">5.2 预写日志、重做与撤销<span>数据库系统 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details open><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">原子提交与两阶段提交</a></li><li><a href="#method">准备状态、决定记录与恢复</a></li><li><a href="#mechanism">故障窗口中的参与者阻塞</a></li><li><a href="#example">例题 · 参与者失联时的原子提交</a></li><li><a href="#exercise">练习 · 拒绝准备时的全局决策</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.2</span> 跨分片存储与事务</p>
+        <h1>原子提交与两阶段提交</h1>
+        <p class="translation" lang="en">(Atomic Commit and Two Phase Commit)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/distributed-sharding.html">《分布式系统》5.1 分片 (sharding)、路由与再分配 (routing and rebalancing)</a></li><li><a href="../lessons/computer-systems-6-3.html">《数据库系统》4.1 事务 (transaction) 与隔离级别 (isolation level)</a></li></ul></section><p><strong>原子提交</strong>　原子提交（atomic commit）要求同一跨节点事务的所有参与者最终采纳同一提交或中止决定。两阶段提交（two-phase commit，2PC）先收集各参与者能否持久准备的投票，再传播协调者持久记录的全局决定。</p>
+<section class="topic" id="concept"><h2>原子提交与两阶段提交</h2><div class="formal definition">
+<h3>定义 5.2.1</h3>
+<p>2PC 的准备阶段让各参与者持久记录能否承诺，决策阶段由协调者在全部投同意后决定提交，否则可决定中止。已投同意者须保留能够履约的状态。</p>
+</div>
+<p>一笔划拨在两个分片分别扣款与入账，最终决定必须一致；单有每个分片的本地事务还不够。</p>
+</section><section class="topic" id="method"><h2>准备状态、决定记录与恢复</h2><p>按持久记录区分“尚未准备”“已准备未获决定”“已知最终决定”。在不确定状态下不能单方面把超时当中止；协调者重启后依据持久决定重发。</p>
+<p>单分片提交的持久性基础可在<a href="database-write-ahead-logging.html">预写日志</a>中追踪；跨分片阶段另需让参与方对同一最终决定达成一致。</p>
+<p><strong>约束推导</strong>　投赞成票之前，参与者仍可因本地约束不满足而拒绝。投票“准备”以后，它已承诺只要全局决定提交就能执行，所以必须保留恢复所需记录和相关资源。协调者只有收到全部赞成票才能承诺提交，并在通知他人之前持久化这一决定。参与者收到决定后记录并完成本地事务。</p>
+<p>若已准备的参与者只知自己投了赞成票，既可能已有别处投反对票导致中止，也可能协调者已经记录提交而消息尚未到达。它在这两种执行中的观察相同，不能只凭超时独断。原子提交约束多个参与者对同一事务的一致结局，日志共识则复制一个被选择的决定，两者解决的问题相邻但前提各异。</p>
+</section><section class="topic" id="mechanism"><h2>故障窗口中的参与者阻塞</h2><p>参与者回复“已准备”前需具备无论重启与否都能执行最终决定的持久依据。若随后失去协调者，它看到的局部记录与两个世界均相容：其他方已全赞成而协调者已持久提交，或另有参与者拒绝而协调者决定中止。准备者自行猜测任一答案都可能违背全局一致。两阶段提交换得原子结果，同时留下这一不确定窗口。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>参与者失联时的原子提交</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>两节点都投同意，协调者将提交决定持久后只通知甲就故障，乙还在等。甲应如何处理，乙能否超时自行撤销？协调者恢复后怎样使两者取得同一决定？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>甲按决定提交。乙因已准备必须查询可证实的决定或等待恢复，不能自行中止；协调者恢复后重发提交，可让两边最终一致。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 拒绝准备时的全局决策</h2><section class="practice">
+<p>乙在准备前发现余额不足并投反对，协调者还可提交吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不可以，提交要求所有相关参与者同意，应作中止决定并通知。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 原子提交与两阶段提交</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-sharding.html">5.1 分片、路由与再分配<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-3.html">4.1 事务与隔离级别<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-consensus.html">3.3 Raft 共识、任期与提交索引<span>分布式系统 · 延伸</span></a><a class="graph-neighbor" href="../lessons/database-write-ahead-logging.html">5.2 预写日志、重做与撤销<span>数据库系统 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么共识复制协调日志仍不等于所有分片自动能准备？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>共识可提高决策服务可用性，却不能替一个不可用或条件失败的参与者承诺其本地事务。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

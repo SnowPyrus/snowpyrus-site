@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.6 生存分析、右删失与 Kaplan–Meier 估计 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.6 生存分析、右删失与 Kaplan–Meier 估计</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-4-1.html">4.1 重抽样与置换检验<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-1.html">1.2 条件概率与贝叶斯公式<span>概率论 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-6-3.html">《数据科学》6.3 综合项目 (capstone project) 与分析报告 (analysis report)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-science.html">数据科学</a></h2>
+      <details><summary>第 1 章 · 从问题到可用的记录</summary><ol class="contents"><li><a href="../lessons/data-science-1-1.html"><span class="lesson-number">1.1</span><span>分析问题、观测单位与总体</span></a></li><li><a href="../lessons/data-science-1-2.html"><span class="lesson-number">1.2</span><span>抽样、覆盖偏差与非响应</span></a></li><li><a href="../lessons/data-science-1-3.html"><span class="lesson-number">1.3</span><span>数据来源、数据字典与使用许可</span></a></li><li><a href="../lessons/data-science-1-4.html"><span class="lesson-number">1.4</span><span>数据生成过程、测量有效性与观测误差</span></a></li></ol></details><details><summary>第 2 章 · 怎样整理并核对数据</summary><ol class="contents"><li><a href="../lessons/data-science-2-1.html"><span class="lesson-number">2.1</span><span>整洁数据、类型与缺失值</span></a></li><li><a href="../lessons/data-science-2-2.html"><span class="lesson-number">2.2</span><span>连接、主键与基数</span></a></li><li><a href="../lessons/data-science-2-3.html"><span class="lesson-number">2.3</span><span>分组聚合与指标口径</span></a></li><li><a href="../lessons/data-science-2-4.html"><span class="lesson-number">2.4</span><span>数据质量检查与可复现清洗</span></a></li><li><a href="../lessons/data-science-2-5.html"><span class="lesson-number">2.5</span><span>缺失机制与插补</span></a></li></ol></details><details><summary>第 3 章 · 用图和统计量读懂数据</summary><ol class="contents"><li><a href="../lessons/data-science-3-1.html"><span class="lesson-number">3.1</span><span>探索性数据分析与分布</span></a></li><li><a href="../lessons/data-science-3-2.html"><span class="lesson-number">3.2</span><span>关联、分组比较与辛普森悖论</span></a></li><li><a href="../lessons/data-science-3-3.html"><span class="lesson-number">3.3</span><span>分析图表与不确定性区间</span></a></li></ol></details><details open><summary>第 4 章 · 怎样用数据支持结论</summary><ol class="contents"><li><a href="../lessons/data-science-4-1.html"><span class="lesson-number">4.1</span><span>重抽样与置换检验</span></a></li><li><a href="../lessons/data-science-4-2.html"><span class="lesson-number">4.2</span><span>随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应</span></a></li><li><a href="../lessons/data-science-4-3.html"><span class="lesson-number">4.3</span><span>混杂、因果图与观察性研究</span></a></li><li><a href="../lessons/data-science-4-4.html"><span class="lesson-number">4.4</span><span>双重差分、面板数据与固定效应</span></a></li><li><a href="../lessons/data-science-4-5.html"><span class="lesson-number">4.5</span><span>工具变量与识别假设</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.6</span><span>生存分析、右删失与 Kaplan–Meier 估计</span></a></li></ol></details><details><summary>第 5 章 · 会变化的数据怎样比较</summary><ol class="contents"><li><a href="../lessons/data-science-5-1.html"><span class="lesson-number">5.1</span><span>时间戳、时间窗口与同期比较</span></a></li><li><a href="../lessons/data-science-5-2.html"><span class="lesson-number">5.2</span><span>队列分析、留存与分组构成</span></a></li><li><a href="../lessons/data-science-5-3.html"><span class="lesson-number">5.3</span><span>变更评估与持续分析</span></a></li><li><a href="../lessons/data-science-5-4.html"><span class="lesson-number">5.4</span><span>时点数据与信息可得时间</span></a></li><li><a href="../lessons/data-science-5-5.html"><span class="lesson-number">5.5</span><span>特征准备与预测基线</span></a></li></ol></details><details><summary>第 6 章 · 怎样交付可复查的数据分析</summary><ol class="contents"><li><a href="../lessons/data-science-6-1.html"><span class="lesson-number">6.1</span><span>可复现分析与数据版本</span></a></li><li><a href="../lessons/data-science-6-2.html"><span class="lesson-number">6.2</span><span>沟通不确定性与数据伦理</span></a></li><li><a href="../lessons/data-science-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与分析报告</span></a></li></ol></details><details><summary>第 7 章 · 从研究设计到可复核的因果结论</summary><ol class="contents"><li><a href="../lessons/data-science-estimand.html"><span class="lesson-number">7.1</span><span>潜在结果、估计目标与目标人群的界定</span></a></li><li><a href="../lessons/data-science-identification.html"><span class="lesson-number">7.2</span><span>后门调整、可交换性与正值性</span></a></li><li><a href="../lessons/data-science-doubly-robust.html"><span class="lesson-number">7.3</span><span>逆概率加权、双重稳健估计与交叉拟合</span></a></li><li><a href="../lessons/data-science-robustness-audit.html"><span class="lesson-number">7.4</span><span>未测混杂、敏感性分析与可迁移性</span></a></li><li><a href="../lessons/data-science-study-package.html"><span class="lesson-number">7.5</span><span>研究复现与独立复核</span></a></li><li><a href="../lessons/data-science-study-package-mastery.html"><span class="lesson-number">7.6</span><span>失访下的部分识别与敏感性分析</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">事件时间、右删失与风险集</a></li><li><a href="#understanding">Kaplan–Meier 乘积极限估计</a></li><li><a href="#example">例题 · 转馆失访后的借期分布</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.6</span> 怎样用数据支持结论</p>
+        <h1>生存分析、右删失与 Kaplan–Meier 估计</h1>
+        <p class="translation" lang="en">(Survival analysis, right censoring, and Kaplan–Meier estimation)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-science-4-1.html">《数据科学》4.1 重抽样 (resampling) 与置换检验 (permutation test)</a></li><li><a href="../lessons/mathematics-5-1.html">《概率论》1.2 条件概率 (conditional probability) 与贝叶斯公式 (Bayes&#x27; rule)</a></li></ul></section><p><strong>事件时间</strong>　生存分析（survival analysis）研究从规定起点到某个事件的时间。事件可以是图书首次归还，也可以是设备第一次维修。设真实事件时间为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span>，观察在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> 时终止。实际记录的是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x0003D;</mo><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x0002C;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 以及 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>δ</mi><mo>=</mo><mn>𝟏</mn><mo stretchy="false">{</mo><mi>T</mi><mo>≤</mo><mi>C</mi><mo stretchy="false">}</mo></mrow></math></span>。两本书的观察时长相同，其中一本已经归还，另一本却只是在那一天停止跟踪，这两条记录提供的信息不同。</p>
+<section class="topic" id="method"><h2>事件时间、右删失与风险集</h2><p>设事件为首次归还，生存函数表示借期超过某个时刻的概率。右删失只告诉我们直到末次观察尚未发生事件。在每个实际归还时刻，令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow></math></span> 为该刻前仍受观察且未归还的数量，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mi>j</mi></msub></mrow></math></span> 为该刻归还数；Kaplan–Meier 估计沿时间累乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>d</mi><mi>j</mi></msub><mo>&#x0002F;</mo><msub><mi>n</mi><mi>j</mi></msub></mrow></math></span>。删失会减少后续风险集，不直接造成曲线下跳。解释它需要适当的非信息性删失条件。</p>
+<p>生存函数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x0003E;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 时仍未发生事件的比例。设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>&#x0003C;</mo><mo>&#x022EF;</mo><mo>&#x0003C;</mo><msub><mi>t</mi><mi>k</mi></msub></mrow></math></span> 为已观察到的不同事件时点，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow></math></span> 为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mi>j</mi></msub></mrow></math></span> 前一刻仍在风险集中的对象数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mi>j</mi></msub></mrow></math></span> 为该时点发生的事件数。Kaplan–Meier 估计为</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mi>S</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x0220F;</mo><mrow><mi>j</mi><mi>:</mi><msub><mi>t</mi><mi>j</mi></msub><mo>&#x02264;</mo><mi>t</mi></mrow></munder><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mi>d</mi><mi>j</mi></msub></mrow><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>每个因子估计已坚持到当前时点的对象再度过这一事件时点的条件概率。乘法来自一连串条件概率的分解，无需假设相邻时点存活事件互相独立。没有删失且起点相同时，因子逐项抵消，结果等于样本中事件时间超过 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 的比例。</p>
+</section><section class="topic" id="understanding"><h2>Kaplan–Meier 乘积极限估计</h2><p>活过前一时点后，若当前风险集中有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 人，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 人在此刻发生事件，则本次条件存活比例估计为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mi>d</mi><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span>。连续存活要同时通过各事件时点，因此把这些比例相乘。删失只表明此后不知道结果；删失者此前提供的观察时间仍有效。实际数据若在同一刻既有事件又有删失，应事先说明记录精度及风险集的约定。</p>
+<p>如果越可能长期不还的书越容易转馆失去跟踪，留下的风险集就会越来越偏向短借期。仅在公式中删去离开者并不能修复这种信息性删失。若独立删失假设只在书类或馆别给定后可信，可以分层分析并按原总体权重汇总，同时明确各层在哪些时间仍有观察支持。尾部若只剩一两本书，曲线仍能计算，估计精度却与前段大不相同。最后一个可观察时点以后的确定形状，更无法由样本平台直接推出。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>转馆失访后的借期分布</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>四本书同日借出。第 2 天一本归还，第 3 天一本因转馆而失去跟踪，第 5 天一本归还，最后一本到第 6 天仍在借。估计第 5 天归还事件发生后的未归还比例。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>风险集取事件发生前仍在观察、尚未归还的书。按日把留下的比例连乘。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>天数</th>
+<th>事前风险集</th>
+<th>归还</th>
+<th>删失</th>
+<th>当日以后留在借阅状态的估计比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+<td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x000D7;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span></td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span></td>
+</tr>
+<tr>
+<td>5</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>8</mn></mrow></math></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>第 3 天的转馆没有提供归还时间。它当日不使曲线跳变，却使第 5 天的分母少一本。第 6 天仍在借也不能算第 5 天前的归还。若特别长借期的书更容易转馆，剩下的风险集就未必代表它们，非信息性删失假设需要重查。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>如果把第 3 天转馆错记成归还，曲线会怎样？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>第 3 天多乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span>，第 5 天仍乘 1/2，最后得到 1/4。人为创造的归还事件会低估未归还比例。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.6 生存分析、右删失与 Kaplan–Meier 估计</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-4-1.html">4.1 重抽样与置换检验<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-1.html">1.2 条件概率与贝叶斯公式<span>概率论 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-6-3.html">《数据科学》6.3 综合项目 (capstone project) 与分析报告 (analysis report)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>一名读者问「最后一本一定何时归还？」如何用这条曲线回答？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>数据只观察到最后一本至少借到第 6 天。曲线估计的是相应总体的借期分布，不能从末个删失时点推出某一本的确切归还时间，也不能无条件外推更远的尾部。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

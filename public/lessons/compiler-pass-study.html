@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.5 优化验证报告与性能回归 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.5 优化验证报告与性能回归</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-translation-validation.html">8.4 翻译验证与有界等价检查<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/compiler-principles-6-2.html">6.2 寄存器分配、溢出到栈与调用约定<span>编译原理 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/compiler-principles.html">编译原理</a></h2>
+      <details><summary>第 1 章 · 从程序文本到执行</summary><ol class="contents"><li><a href="../lessons/compiler-principles-1-1.html"><span class="lesson-number">1.1</span><span>编译器、解释器与程序输入输出</span></a></li><li><a href="../lessons/compiler-principles-1-2.html"><span class="lesson-number">1.2</span><span>前端、中端与后端</span></a></li><li><a href="../lessons/compiler-principles-1-3.html"><span class="lesson-number">1.3</span><span>语义保持与可观察行为</span></a></li></ol></details><details><summary>第 2 章 · 词法与语法分析</summary><ol class="contents"><li><a href="../lessons/compiler-principles-2-1.html"><span class="lesson-number">2.1</span><span>词法分析、词法单元与正则表达式</span></a></li><li><a href="../lessons/computer-systems-7-1.html"><span class="lesson-number">2.2</span><span>语法分析、上下文无关文法与抽象语法树</span></a></li><li><a href="../lessons/compiler-principles-2-3.html"><span class="lesson-number">2.3</span><span>递归下降、预测分析与移进归约</span></a></li></ol></details><details><summary>第 3 章 · 名字、类型与语义</summary><ol class="contents"><li><a href="../lessons/compiler-principles-3-1.html"><span class="lesson-number">3.1</span><span>作用域、名字绑定与符号表</span></a></li><li><a href="../lessons/computer-systems-7-5.html"><span class="lesson-number">3.2</span><span>类型系统、静态检查与语言范式</span></a></li><li><a href="../lessons/computer-systems-7-2.html"><span class="lesson-number">3.3</span><span>解释执行、求值与运行时状态</span></a></li></ol></details><details><summary>第 4 章 · 中间表示与程序分析</summary><ol class="contents"><li><a href="../lessons/computer-systems-7-3.html"><span class="lesson-number">4.1</span><span>中间表示、基本块与控制流图</span></a></li><li><a href="../lessons/compiler-principles-4-2.html"><span class="lesson-number">4.2</span><span>支配关系与静态单赋值</span></a></li><li><a href="../lessons/compiler-principles-4-3.html"><span class="lesson-number">4.3</span><span>数据流分析、活跃变量与不动点</span></a></li></ol></details><details><summary>第 5 章 · 优化与正确性</summary><ol class="contents"><li><a href="../lessons/compiler-principles-5-1.html"><span class="lesson-number">5.1</span><span>常量传播、死代码消除与优化验证</span></a></li><li><a href="../lessons/compiler-principles-5-2.html"><span class="lesson-number">5.2</span><span>别名分析与副作用</span></a></li><li><a href="../lessons/compiler-principles-5-3.html"><span class="lesson-number">5.3</span><span>循环不变代码外提与性能测量</span></a></li></ol></details><details><summary>第 6 章 · 目标代码与运行时</summary><ol class="contents"><li><a href="../lessons/compiler-principles-6-1.html"><span class="lesson-number">6.1</span><span>指令选择与目标指令集</span></a></li><li><a href="../lessons/compiler-principles-6-2.html"><span class="lesson-number">6.2</span><span>寄存器分配、溢出到栈与调用约定</span></a></li><li><a href="../lessons/computer-systems-7-4.html"><span class="lesson-number">6.3</span><span>目标代码、链接、装载与运行时</span></a></li><li><a href="../lessons/compiler-principles-6-4.html"><span class="lesson-number">6.4</span><span>堆管理与垃圾回收</span></a></li></ol></details><details><summary>第 7 章 · 综合实验</summary><ol class="contents"><li><a href="../lessons/compiler-principles-7-1.html"><span class="lesson-number">7.1</span><span>编译测试、差分测试与可复现诊断</span></a></li><li><a href="../lessons/compiler-principles-7-2.html"><span class="lesson-number">7.2</span><span>综合项目与可运行的小语言</span></a></li></ol></details><details open><summary>第 8 章 · 中间表示的优化正确性</summary><ol class="contents"><li><a href="../lessons/compiler-ssa-invariants.html"><span class="lesson-number">8.1</span><span>支配边界、φ 节点与 SSA 不变式</span></a></li><li><a href="../lessons/compiler-dataflow-fixedpoint.html"><span class="lesson-number">8.2</span><span>格、单调框架与迭代不动点</span></a></li><li><a href="../lessons/compiler-transform-safety.html"><span class="lesson-number">8.3</span><span>变换前提、副作用与已定义行为</span></a></li><li><a href="../lessons/compiler-translation-validation.html"><span class="lesson-number">8.4</span><span>翻译验证与有界等价检查</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">8.5</span><span>优化验证报告与性能回归</span></a></li><li><a href="../lessons/compiler-pass-study-mastery.html"><span class="lesson-number">8.6</span><span>位向量语义与带前提的优化</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">优化验证报告与性能回归</a></li><li><a href="#method">语义回归、配对运行与性能分布</a></li><li><a href="#mechanism">优化收益与工作负载权重</a></li><li><a href="#example">例题 · 优化前后的启动开销</a></li><li><a href="#exercise">练习 · 工作负载权重的性能汇总</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>8.5</span> 中间表示的优化正确性</p>
+        <h1>优化验证报告与性能回归</h1>
+        <p class="translation" lang="en">(Validating Passes and Performance Regressions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/compiler-translation-validation.html">《编译原理》8.4 翻译验证 (translation validation) 与有界等价检查 (bounded equivalence checking)</a></li><li><a href="../lessons/compiler-principles-6-2.html">《编译原理》6.2 寄存器分配 (register allocation)、溢出到栈 (spill) 与调用约定 (calling convention)</a></li></ul></section><p><strong>优化通道评估</strong>　一个优化通道（optimization pass）的验收同时涉及语义合法性和性能变化。语义证据需要覆盖变换的模式及前提；性能证据需要固定输入、目标机器和测量条件，并说明观察的是运行时间、代码尺寸、峰值内存还是编译时间。</p>
+<section class="topic" id="concept"><h2>优化验证报告与性能回归</h2><div class="formal definition">
+<h3>定义 8.5.1</h3>
+<p>优化报告应给规则、前提触发率、保持的可观察行为以及不同工作负载的性能。回归是同条件相对基线变差；任何正确性差异都要先独立复核。</p>
+</div>
+<p>一项优化让标准样例快了 10%，对短循环却可能因增加初始化而变慢。评估需要并列给出语义和性能证据。</p>
+</section><section class="topic" id="method"><h2>语义回归、配对运行与性能分布</h2><p>选最小语义反例集与真实负载，固定工具链、目标和运行设置，成对比较。跟踪代码大小、动态指令数、溢出及时间分布，以区分变慢来源。</p>
+<p>例如在工作负载 A 上基线 10 秒变 8 秒，在 B 上 100 秒变 99 秒。若各运行一次，总时间从 110 秒变 107 秒，整体速度比为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>110</mn><mo>&#x0002F;</mo><mn>107</mn></mrow></math></span>。若生产中 A 运行百次，权重又会不同。直接平均两个百分比，不能代表这两种总成本。</p>
+<p>采用相同输入做配对、多次交错运行以控制系统性漂移，记录慢化的个体和资源变化。即使整体更快，某个有定义程序输出不同仍是正确性反例，不能让平均收益掩盖它。反过来，合法但变慢的变换应据成本模型和适用场景分析。</p>
+</section><section class="topic" id="mechanism"><h2>优化收益与工作负载权重</h2><p>基线用时 5n，新实现 12＋3n，后者的额外固定设置开销为 12、单位节约为 2，故 n=6 时持平。输入大小只测 20 将错过 n&lt;6 时的退化。若生产分布中一半 n=2、一半 n=20，则估计平均基线 55、新版 45，还应分别保留两类输入延迟，避免平均改善掩盖小任务变慢。</p>
+<p><strong>一次交叉实验</strong>　在同一机器、同一固定数据上测量两份代码。先测 A 四次、再测 B 四次，若后半段正好温度升高或后台作业开始，版本差异与时间漂移就会混在一起。可把预热、测量时长与输出核对固定，按随机化的 A/B 顺序成对运行，逐对记录差值及一并发生的频率或缓存变化。启动成本与稳态吞吐适用于不同部署方式，若同一进程将被复用上千次，就不应把启动摊入每个请求一次。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>优化前后的启动开销</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>基线耗时 5n，新版耗时 12+3n，时间单位相同。何时新版严格获益？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>解 12+3n&lt;5n 得 n&gt;6。n=2 时基线 10、新版 18；n=20 时基线 100、新版 72，短输入是模型内预期回归。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 工作负载权重的性能汇总</h2><section class="practice">
+<p>九次 n=2、一次 n=20，合计选哪一版更快？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>基线 9×10+100=190，新版 9×18+72=234。只展示长输入会误述此混合工作负载。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.5 优化验证报告与性能回归</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-translation-validation.html">8.4 翻译验证与有界等价检查<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/compiler-principles-6-2.html">6.2 寄存器分配、溢出到栈与调用约定<span>编译原理 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何通过性能测试不能替代语义验证？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>速度只计付出的资源，一个错误地删掉工作的方法常常更快，需先说明输出与副作用满足源规范。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

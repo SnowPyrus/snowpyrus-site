@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.4 服务等级目标与线上漂移 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 服务等级目标与线上漂移</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-5-1.html">5.1 可观测性、监控与告警<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-5-3.html">5.3 服务容量、限流与尾延迟<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-4-4.html">4.4 分布外检测与漂移监控<span>可信机器学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/infra-delayed-label-retraining.html">《AI 工程基础设施》5.5 标签延迟 (label delay) 下的重训触发、影子评估与回滚条件</a></li><li><a href="../lessons/ai-infrastructure-5-5.html">《AI 工程基础设施》5.6 错误预算 (error budget) 与燃尽率 (burn rate)</a></li><li><a href="../lessons/ai-infrastructure-6-4.html">《AI 工程基础设施》6.4 综合项目 (capstone project) 与发布验收 (release acceptance)</a></li><li><a href="../lessons/ai-infrastructure-latency-reliability.html">《AI 工程基础设施》8.3 尾部延迟 (tail latency)、排队效应 (queueing effect) 与过载控制 (overload control)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/ai-infrastructure.html">AI 工程基础设施</a></h2>
+      <details><summary>第 1 章 · 数据、实验与复现</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-1-1.html"><span class="lesson-number">1.1</span><span>数据流水线与数据血缘</span></a></li><li><a href="../lessons/ai-infrastructure-1-2.html"><span class="lesson-number">1.2</span><span>随机种子与可复现性</span></a></li><li><a href="../lessons/ai-infrastructure-1-3.html"><span class="lesson-number">1.3</span><span>实验追踪、版本控制与产物</span></a></li><li><a href="../lessons/ai-infrastructure-1-4.html"><span class="lesson-number">1.4</span><span>数据契约与特征一致性</span></a></li></ol></details><details><summary>第 2 章 · 计算资源、运行环境与调度</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-2-1.html"><span class="lesson-number">2.1</span><span>中央处理器、图形处理器与显存</span></a></li><li><a href="../lessons/ai-infrastructure-2-2.html"><span class="lesson-number">2.2</span><span>容器、依赖锁定与环境隔离</span></a></li><li><a href="../lessons/ai-infrastructure-2-3.html"><span class="lesson-number">2.3</span><span>作业调度、排队与超时</span></a></li><li><a href="../lessons/ai-infrastructure-2-4.html"><span class="lesson-number">2.4</span><span>性能剖析与资源预算</span></a></li></ol></details><details><summary>第 3 章 · 规模化训练与产物管理</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-3-1.html"><span class="lesson-number">3.1</span><span>数据并行与梯度聚合</span></a></li><li><a href="../lessons/ai-infrastructure-3-2.html"><span class="lesson-number">3.2</span><span>模型并行与混合精度</span></a></li><li><a href="../lessons/ai-infrastructure-state-sharding.html"><span class="lesson-number">3.3</span><span>训练状态分片与峰值显存</span></a></li><li><a href="../lessons/ai-infrastructure-3-3.html"><span class="lesson-number">3.4</span><span>检查点与训练恢复</span></a></li><li><a href="../lessons/ai-infrastructure-3-4.html"><span class="lesson-number">3.5</span><span>流水线编排与产物验证</span></a></li></ol></details><details><summary>第 4 章 · 模型怎样上线</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-4-1.html"><span class="lesson-number">4.1</span><span>模型注册表、版本与别名</span></a></li><li><a href="../lessons/ai-infrastructure-4-2.html"><span class="lesson-number">4.2</span><span>在线推理与批量推理</span></a></li><li><a href="../lessons/ai-infrastructure-4-3.html"><span class="lesson-number">4.3</span><span>影子模式与在线评估</span></a></li><li><a href="../lessons/ai-infrastructure-4-4.html"><span class="lesson-number">4.4</span><span>灰度发布与回滚</span></a></li><li><a href="../lessons/ai-infrastructure-4-5.html"><span class="lesson-number">4.5</span><span>部署配置与模型压缩</span></a></li><li><a href="../lessons/ai-infrastructure-4-6.html"><span class="lesson-number">4.6</span><span>键值缓存、前缀缓存与失效</span></a></li><li><a href="../lessons/ai-infrastructure-4-7.html"><span class="lesson-number">4.7</span><span>在线对照实验、分配单位与效果评估</span></a></li></ol></details><details open><summary>第 5 章 · 怎样看出线上有问题</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-5-1.html"><span class="lesson-number">5.1</span><span>可观测性、监控与告警</span></a></li><li><a href="../lessons/ai-infrastructure-5-2.html"><span class="lesson-number">5.2</span><span>配置管理与配置漂移</span></a></li><li><a href="../lessons/ai-infrastructure-5-3.html"><span class="lesson-number">5.3</span><span>服务容量、限流与尾延迟</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>服务等级目标与线上漂移</span></a></li><li><a href="../lessons/infra-delayed-label-retraining.html"><span class="lesson-number">5.5</span><span>标签延迟下的重训触发、影子评估与回滚条件</span></a></li><li><a href="../lessons/ai-infrastructure-5-5.html"><span class="lesson-number">5.6</span><span>错误预算与燃尽率</span></a></li><li><a href="../lessons/ai-infrastructure-5-6.html"><span class="lesson-number">5.7</span><span>多租户、容量规划与资源配额</span></a></li><li><a href="../lessons/ai-infrastructure-5-7.html"><span class="lesson-number">5.8</span><span>分布式追踪与单位请求成本</span></a></li></ol></details><details><summary>第 6 章 · 故障恢复与发布验收</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-6-1.html"><span class="lesson-number">6.1</span><span>备份、恢复点目标与恢复时间目标</span></a></li><li><a href="../lessons/ai-infrastructure-6-2.html"><span class="lesson-number">6.2</span><span>事件响应与证据保全</span></a></li><li><a href="../lessons/ai-infrastructure-6-3.html"><span class="lesson-number">6.3</span><span>访问控制与供应链验证</span></a></li><li><a href="../lessons/ai-infrastructure-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与发布验收</span></a></li></ol></details><details><summary>第 7 章 · 检索基础设施与索引演进</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-7-1.html"><span class="lesson-number">7.1</span><span>向量索引、近似近邻搜索与召回–延迟权衡</span></a></li><li><a href="../lessons/ai-infrastructure-7-2.html"><span class="lesson-number">7.2</span><span>索引版本、数据新鲜度与删除可见性</span></a></li><li><a href="../lessons/ai-infrastructure-7-3.html"><span class="lesson-number">7.3</span><span>索引重建、并行写入与一致切换</span></a></li><li><a href="../lessons/ai-infrastructure-7-4.html"><span class="lesson-number">7.4</span><span>检索服务验收与可观测性</span></a></li></ol></details><details><summary>第 8 章 · 训练扩展与推理服务容量</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-training-scaling.html"><span class="lesson-number">8.1</span><span>扩展效率、通信重叠与瓶颈</span></a></li><li><a href="../lessons/ai-infrastructure-inference-budget.html"><span class="lesson-number">8.2</span><span>预填充、解码、连续批处理与分页缓存</span></a></li><li><a href="../lessons/ai-infrastructure-latency-reliability.html"><span class="lesson-number">8.3</span><span>尾部延迟、排队效应与过载控制</span></a></li><li><a href="../lessons/ai-infrastructure-version-protocol.html"><span class="lesson-number">8.4</span><span>跨版本兼容性与回滚验证</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report-mastery.html"><span class="lesson-number">8.5</span><span>并行扇出与相关尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report.html"><span class="lesson-number">8.6</span><span>容量验收与运行证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">服务等级指标与预测分布漂移</a></li><li><a href="#example">延迟达标与模型质量</a></li><li><a href="#exercise">输入分布和条件误差</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.4</span> 怎样看出线上有问题</p>
+        <h1>服务等级目标与线上漂移</h1>
+        <p class="translation" lang="en">(service level objective, SLO and production drift)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/ai-infrastructure-5-1.html">《AI 工程基础设施》5.1 可观测性 (observability)、监控 (monitoring) 与告警 (alerting)</a></li><li><a href="../lessons/ai-infrastructure-5-3.html">《AI 工程基础设施》5.3 服务容量 (service capacity)、限流 (rate limiting) 与尾延迟 (tail latency)</a></li></ul></section><p><strong>服务健康与预测质量</strong>　服务等级目标（SLO）规定某一窗口内延迟、成功率等服务体验应达到什么程度。分布漂移（distribution drift）关心部署请求或条件关系是否发生变化。服务能按时返回只证明计算及时完成，预测是否仍有用要靠不同证据判断。</p>
+<section class="topic" id="method"><h2>服务等级指标与预测分布漂移</h2><p>服务等级目标 SLO 应有可计算的服务指标 SLI，例如在 28 天内给定负载下 99% 的有效请求在 500 ms 内成功。边界、分母与窗口要明确定义。</p>
+<p>线上漂移可指输入分布、输出分布或真实条件关系变化。无标签时只能先凭代理指标定位变化；业务准确率需成熟标签或有代表性的审查。服务可满足延迟目标而模型质量退化。</p>
+<p><strong>条件风险</strong>　若用户由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math></span> 类请求组成，整体错误率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>g</mi></msub><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo><msub><mi>R</mi><mi>g</mi></msub></mrow></math></span>。即使每类错误率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>g</mi></msub></mrow></math></span> 不变，流量构成变化也会改变总体错误率。反之，输入均值与类别比例稳定时，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x02223;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 仍可能改变。可以先用无标签的分布和响应时间作为及时信号，再在已成熟标签上按同一群组比较误差与校准。没有回流标签的时间段应写为质量尚未评价。</p>
+<p><strong>标签的选择机制</strong>　设在线模型建议给一百个样本中的二十个做人工复核，随后只有这二十个回传真实标签。在它们中数出一例错误，只能报告已复核样本的错误率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>20</mn></mrow></math></span>。其余八十个样本可能全部正确，也可能全部错误，现有记录允许的全体错误率从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>100</mn></mrow></math></span> 到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>81</mn><mo>&#x0002F;</mo><mn>100</mn></mrow></math></span>。若要评价所有请求，可在其余样本中以已知、非零的概率抽查，并在汇总时按抽查设计加权。无标签流量的响应时间仍应进入约定的服务可用性指标。</p>
+</section><section class="topic" id="example"><h2>延迟达标与模型质量</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>一周 100000 个有效请求中有 99500 个在时限内成功，阈值为 99%。同期某少数类的标注召回从 0.8 降至 0.5。计算本周服务指标，判断它是否越过阈值。若正式 SLO 的窗口为 28 天，现有数据能下什么结论？召回的变化应该怎样单独核查？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>SLI 为 99.5%，本周该项高于阈值（若正式 SLO 为 28 天，仍需完整窗核算）。召回变化是独立质量信号，应核对标签成熟度、切片样本数、输入分布与阈值变更。不能用延迟指标解释或否定预测退化。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>输入分布和条件误差</h2><section class="practice">
+<h3>练习</h3>
+<p>若输入均值变化但所有带标签切片成绩稳定，能否直接宣布概念漂移？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。边缘输入漂移未必改变 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x02223;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，应继续监测并通过有标签数据检验条件关系。</p>
+</details>
+</section>
+<p>相关应用见<a href="trustworthy-ml-4-4.html">可信机器学习 4.4</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 服务等级目标与线上漂移</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-5-1.html">5.1 可观测性、监控与告警<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-5-3.html">5.3 服务容量、限流与尾延迟<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-4-4.html">4.4 分布外检测与漂移监控<span>可信机器学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/infra-delayed-label-retraining.html">《AI 工程基础设施》5.5 标签延迟 (label delay) 下的重训触发、影子评估与回滚条件</a></li><li><a href="../lessons/ai-infrastructure-5-5.html">《AI 工程基础设施》5.6 错误预算 (error budget) 与燃尽率 (burn rate)</a></li><li><a href="../lessons/ai-infrastructure-6-4.html">《AI 工程基础设施》6.4 综合项目 (capstone project) 与发布验收 (release acceptance)</a></li><li><a href="../lessons/ai-infrastructure-latency-reliability.html">《AI 工程基础设施》8.3 尾部延迟 (tail latency)、排队效应 (queueing effect) 与过载控制 (overload control)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何应将固定基准流量与真实流量的监控配合？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>基准帮助识别部署本身的改变，真实流量揭示用户群变化；单看一边难以判断来源。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

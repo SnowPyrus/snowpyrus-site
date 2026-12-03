@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.4 链分解、反链与 Dilworth 定理 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 链分解、反链与 Dilworth 定理</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-poset-topological.html">4.2 哈斯图、线性扩张与有向无环图的拓扑序<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/discrete-matching-proof.html">5.3 Hall 婚配定理与增广路<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-extremal-counting.html">《离散数学》5.5 极值图 (extremal graph)、平均度 (average degree) 与计数下界 (counting lower bound)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/discrete-mathematics.html">离散数学</a></h2>
+      <details><summary>第 1 章 · 怎样计数与写递推</summary><ol class="contents"><li><a href="../lessons/mathematics-2-1.html"><span class="lesson-number">1.1</span><span>组合计数</span></a></li><li><a href="../lessons/discrete-comb-exclusion.html"><span class="lesson-number">1.2</span><span>容斥原理与鸽巢原理</span></a></li><li><a href="../lessons/mathematics-2-2.html"><span class="lesson-number">1.3</span><span>递推关系</span></a></li><li><a href="../lessons/discrete-generating-functions.html"><span class="lesson-number">1.4</span><span>生成函数与系数提取</span></a></li></ol></details><details><summary>第 2 章 · 整除与有限周期</summary><ol class="contents"><li><a href="../lessons/mathematics-2-4.html"><span class="lesson-number">2.1</span><span>整除与模运算</span></a></li><li><a href="../lessons/discrete-modular-congruences.html"><span class="lesson-number">2.2</span><span>线性同余方程与中国剩余定理</span></a></li></ol></details><details><summary>第 3 章 · 图、树与匹配</summary><ol class="contents"><li><a href="../lessons/mathematics-2-3.html"><span class="lesson-number">3.1</span><span>图的路径、连通分量与树</span></a></li><li><a href="../lessons/discrete-graph-matching.html"><span class="lesson-number">3.2</span><span>二分图、匹配与 Hall 条件</span></a></li></ol></details><details><summary>第 4 章 · 关系、偏序与依赖</summary><ol class="contents"><li><a href="../lessons/mathematics-2-5.html"><span class="lesson-number">4.1</span><span>偏序与等价关系</span></a></li><li><a href="../lessons/discrete-poset-topological.html"><span class="lesson-number">4.2</span><span>哈斯图、线性扩张与有向无环图的拓扑序</span></a></li></ol></details><details open><summary>第 5 章 · 从递推公式到组合与图的定理</summary><ol class="contents"><li><a href="../lessons/discrete-counting-bijections.html"><span class="lesson-number">5.1</span><span>双射证明与双重计数</span></a></li><li><a href="../lessons/discrete-generating-recurrence.html"><span class="lesson-number">5.2</span><span>有理生成函数与线性递推</span></a></li><li><a href="../lessons/discrete-matching-proof.html"><span class="lesson-number">5.3</span><span>Hall 婚配定理与增广路</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>链分解、反链与 Dilworth 定理</span></a></li><li><a href="../lessons/discrete-extremal-counting.html"><span class="lesson-number">5.5</span><span>极值图、平均度与计数下界</span></a></li><li><a href="../lessons/discrete-extremal-counting-mastery.html"><span class="lesson-number">5.6</span><span>匹配存在性的构造证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">反链下界与最小链分解</a></li><li><a href="#example">例题 · 整除偏序的宽度</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.4</span> 从递推公式到组合与图的定理</p>
+        <h1>链分解、反链与 Dilworth 定理</h1>
+        <p class="translation" lang="en">(chain decomposition, antichain, and Dilworth&#x27;s theorem)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/discrete-poset-topological.html">《离散数学》4.2 哈斯图 (Hasse diagram)、线性扩张 (linear extension) 与有向无环图的拓扑序 (topological order)</a></li><li><a href="../lessons/discrete-matching-proof.html">《离散数学》5.3 Hall 婚配定理 (Hall&#x27;s marriage theorem) 与增广路 (augmenting path)</a></li></ul></section><p><strong>宽度</strong>　偏序中的链是其中任意两点都可比较的子集，反链则要求任意两点互不可比。有限偏序的宽度（width）是最大反链的大小。Dilworth 定理将这个局部的不可比较性指标与覆盖全部对象所需的最少链数联系起来。</p>
+<section class="topic" id="method"><h2>反链下界与最小链分解</h2><p>Dilworth 定理说明此下界能达到。计算时可做左右各一份元素，对每个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003C;</mo><mi>y</mi></mrow></math></span> 连边 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>L</mi></msub><msub><mi>y</mi><mi>R</mi></msub></mrow></math></span>，最大匹配的每条边把两段串接为链。无环保证串接形成路径，若有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 个元素、匹配含 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 边，就得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mi>m</mi></mrow></math></span> 条链；反向从每条链的相邻点可得匹配。</p>
+<p><strong>链分解与二分匹配</strong>　为每个元素制作左右各一份，对严格关系 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003C;</mo><mi>y</mi></mrow></math></span> 从左副本 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 向右副本 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 连边。选定匹配后的边表示「同一条链上的后继」。每点至多一位前驱和一位后继，严格偏序又排除了环。因此 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 个元素和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 条匹配边形成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mi>m</mi></mrow></math></span> 条链。反过来，把每条链上相邻的点相连就得到匹配。同一反链的两个元素不可能同居一条链，故若展示大小为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></span> 的反链并给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></span> 条链的分解，就已同时证明两个解都是最优。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>整除偏序的宽度</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>6</mn><mo>&#x0002C;</mo><mn>12</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 上用整除比较。构造一个最少链分解并给出不能再少的证据。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>2 与 3 互不可比，组成大小 2 的反链，故至少两条链。取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02223;</mo><mn>2</mn><mo>&#x02223;</mo><mn>6</mn><mo>&#x02223;</mo><mn>12</mn></mrow></math></span> 及单点 3，恰用两条。两个证据的数值相等，因此宽度与最少链数都是 2。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若删去 3，宽度是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>剩余所有元素排在同一条整除链上，任取一个元素给出反链下界 1，故宽度为 1。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 链分解、反链与 Dilworth 定理</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-poset-topological.html">4.2 哈斯图、线性扩张与有向无环图的拓扑序<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/discrete-matching-proof.html">5.3 Hall 婚配定理与增广路<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-extremal-counting.html">《离散数学》5.5 极值图 (extremal graph)、平均度 (average degree) 与计数下界 (counting lower bound)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何仅展示一个两条链的分解还不足以证明最优？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它只给最少链数的上界。两个互不可比的点排除了单链，才补上匹配的下界。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

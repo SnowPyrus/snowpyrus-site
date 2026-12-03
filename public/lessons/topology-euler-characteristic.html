@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.2 三角剖分与欧拉示性数 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 三角剖分与欧拉示性数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/topology-maps.html">2.1 连续映射、同胚与商拓扑<span>几何与拓扑 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-3.html">3.1 图的路径、连通分量与树<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/graphics-and-visualization-2-1.html">2.1 观察变换与投影<span>计算机图形学与可视化 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/calculus-general-stokes.html">《微积分》6.4 一般 Stokes 定理 (generalized Stokes theorem) 与边界定向 (boundary orientation)</a></li><li><a href="../lessons/topology-polygon-cells.html">《几何与拓扑》5.3 多边形粘合与胞腔分解 (cell decomposition)</a></li><li><a href="../lessons/topology-chain-complex.html">《几何与拓扑》6.1 定向单形 (oriented simplex)、边界算子 (boundary operator) 与链复形 (chain complex)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/geometry-and-topology.html">几何与拓扑</a></h2>
+      <details><summary>第 1 章 · 怎样描述一个空间</summary><ol class="contents"><li><a href="../lessons/topology-spaces.html"><span class="lesson-number">1.1</span><span>拓扑空间、开集与度量拓扑</span></a></li><li><a href="../lessons/topology-bases.html"><span class="lesson-number">1.2</span><span>拓扑基、子空间拓扑与积拓扑</span></a></li></ol></details><details><summary>第 2 章 · 连续、粘接与整体性质</summary><ol class="contents"><li><a href="../lessons/topology-maps.html"><span class="lesson-number">2.1</span><span>连续映射、同胚与商拓扑</span></a></li><li><a href="../lessons/topology-connected-compact.html"><span class="lesson-number">2.2</span><span>连通性、紧致性与 Hausdorff 性</span></a></li></ol></details><details><summary>第 3 章 · 曲线、曲面与坐标</summary><ol class="contents"><li><a href="../lessons/geometry-parametrization.html"><span class="lesson-number">3.1</span><span>参数曲线、曲面与坐标图</span></a></li><li><a href="../lessons/geometry-tangent-metric.html"><span class="lesson-number">3.2</span><span>切空间、诱导度量与弧长</span></a></li></ol></details><details><summary>第 4 章 · 曲率与最短路径</summary><ol class="contents"><li><a href="../lessons/geometry-curvature.html"><span class="lesson-number">4.1</span><span>曲率、主曲率与高斯曲率</span></a></li><li><a href="../lessons/geometry-geodesics.html"><span class="lesson-number">4.2</span><span>测地线与测地距离</span></a></li></ol></details><details open><summary>第 5 章 · 从变形到拓扑不变量</summary><ol class="contents"><li><a href="../lessons/topology-fundamental-group.html"><span class="lesson-number">5.1</span><span>同伦、闭路与基本群</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.2</span><span>三角剖分与欧拉示性数</span></a></li><li><a href="../lessons/topology-polygon-cells.html"><span class="lesson-number">5.3</span><span>多边形粘合与胞腔分解</span></a></li></ol></details><details><summary>第 6 章 · 从局部曲率到整体不变量</summary><ol class="contents"><li><a href="../lessons/topology-chain-complex.html"><span class="lesson-number">6.1</span><span>定向单形、边界算子与链复形</span></a></li><li><a href="../lessons/topology-homology.html"><span class="lesson-number">6.2</span><span>单纯同调、循环与边界</span></a></li><li><a href="../lessons/geometry-curvature-forms.html"><span class="lesson-number">6.3</span><span>曲面定向、曲率形式与测地曲率</span></a></li><li><a href="../lessons/geometry-gauss-bonnet.html"><span class="lesson-number">6.4</span><span>Gauss–Bonnet 定理与 Euler 示性数</span></a></li><li><a href="../lessons/geometry-topology-check.html"><span class="lesson-number">6.5</span><span>不变量对照与曲面验证</span></a></li><li><a href="../lessons/geometry-topology-check-mastery.html"><span class="lesson-number">6.6</span><span>同调中的定向与挠元</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">有限剖分与 Euler 示性数</a></li><li><a href="#example">例题 · 四面体表面的 Euler 示性数</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.2</span> 从变形到拓扑不变量</p>
+        <h1>三角剖分与欧拉示性数</h1>
+        <p class="translation" lang="en">(triangulation and Euler characteristic)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/topology-maps.html">《几何与拓扑》2.1 连续映射 (continuous map)、同胚 (homeomorphism) 与商拓扑 (quotient topology)</a></li><li><a href="../lessons/mathematics-2-3.html">《离散数学》3.1 图的路径 (path)、连通分量 (connected component) 与树 (tree)</a></li></ul></section><p><strong>欧拉示性数</strong>　有限三角剖分把一个空间分解成沿公共面粘合的单形。在二维，交替和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C7;</mi><mo>&#x0003D;</mo><mi>V</mi><mo>&#x02212;</mo><mi>E</mi><mo>&#x0002B;</mo><mi>F</mi></mrow></math></span> 称 Euler 示性数。更高维按单形维数交替计数。不同剖分可以产生截然不同的顶点数，却仍给出同一拓扑不变量。</p>
+<section class="topic" id="method"><h2>有限剖分与 Euler 示性数</h2><p>在一条边插入一点时，多一个顶点并增加一条边；对每个相邻三角形再连到新点时，多一条边和一个面，两组改动都互相抵消。更一般的不变性也可从同调推出。</p>
+<p><strong>局部细分的账目</strong>　将一个三角形内部加一点并连到三个原顶点，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span> 增一、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math></span> 增三、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span> 增二，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C7;</mi></mrow></math></span> 的变化为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mn>3</mn><mo>&#x0002B;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。若在内部公共边插入一点，同时将两侧三角形细分，边与面的增量也会配平。检验实际网格时必须按全局识别后的边与顶点计数，不能把两个相邻面的共享边分别算两次。结果相异可排除同胚。示性数相等一般不足以断言两个空间同胚。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>四面体表面的 Euler 示性数</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>求四面体表面的示性数，再在其中一面中央加一点并连到三顶点，核验结果。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>原有 4 顶点、6 边、4 面，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C7;</mi><mo>&#x0003D;</mo><mn>4</mn><mo>&#x02212;</mo><mn>6</mn><mo>&#x0002B;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>2</mn></mrow></math></span>。细分后顶点加 1、边加 3、面净增 2，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5</mn><mo>&#x02212;</mo><mn>9</mn><mo>&#x0002B;</mo><mn>6</mn><mo>&#x0003D;</mo><mn>2</mn></mrow></math></span>。这里只数表面，没有把立体内部当成一个三维胞腔。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若将内部也作为一个三维胞腔填进去，交替和是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>再减一个三维胞腔，得到 1，与三维球可缩一致。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 三角剖分与欧拉示性数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/topology-maps.html">2.1 连续映射、同胚与商拓扑<span>几何与拓扑 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-3.html">3.1 图的路径、连通分量与树<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/graphics-and-visualization-2-1.html">2.1 观察变换与投影<span>计算机图形学与可视化 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/calculus-general-stokes.html">《微积分》6.4 一般 Stokes 定理 (generalized Stokes theorem) 与边界定向 (boundary orientation)</a></li><li><a href="../lessons/topology-polygon-cells.html">《几何与拓扑》5.3 多边形粘合与胞腔分解 (cell decomposition)</a></li><li><a href="../lessons/topology-chain-complex.html">《几何与拓扑》6.1 定向单形 (oriented simplex)、边界算子 (boundary operator) 与链复形 (chain complex)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>两个空间的 Euler 数相同能保证同胚吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不能，交替总和只保留一个数。例如圆和环面都为零而维数不同。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>4.4 实例族、可行性诊断与求解性能 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../styles.css?v=16">
   <link rel="stylesheet" href="../catalog.css?v=4">
   <script defer src="../catalog-navigation.js?v=3"></script>
   <script defer src="../lesson-navigation.js?v=1"></script>
@@ -21,10 +21,10 @@
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
       <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
-      <details><summary>第 1 章 · 把离散选择变成约束</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details><summary>第 2 章 · 在网络上建模</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模与网络优化</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 互动决策与多目标权衡</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details open><summary>第 4 章 · 大规模离散优化的建模与证书</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
+      <details><summary>第 1 章 · 把离散选择变成约束</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details><summary>第 2 章 · 在网络上建模</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模、网络优化与分阶段决策</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 互动决策与多目标权衡</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details open><summary>第 4 章 · 大规模离散优化的建模与证书</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
       <div class="section-index" id="lesson-index">
         <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#instances">每组实例应当检验一个可解释的变化</a></li><li><a href="#diagnosis">把不可行定位到一小组约束</a></li><li><a href="#example">例题 · 总容量足够，为什么三项任务仍排不进去</a></li><li><a href="#exercise">区分算法超时和已证不可行</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#instances">实例族与压力维度</a></li><li><a href="#diagnosis">不可行核心与充分证据</a></li><li><a href="#example">容量充足下的不可分冲突</a></li><li><a href="#exercise">时间上限与可行性结论</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
@@ -34,8 +34,9 @@
         <p class="translation" lang="en">(instance families, feasibility diagnostics, and solver performance)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/discrete-modeling-cuts.html">《离散与优化建模》4.2 有效不等式 (valid inequality)、分支定界 (branch and bound) 与最优性差距 (optimality gap)</a></li><li><a href="../lessons/discrete-modeling-scheduling.html">《离散与优化建模》1.2 指派问题 (assignment problem)、容量约束 (capacity constraint) 与可行性 (feasibility)</a></li></ul></section><p>一个排班模型在三项任务上给出了正确答案。把任务增到几百项后，最容易出问题的可能是某类共享设备用光，或者同样大小的实例仍有很不同的搜索难度。用成组实例可以定位这些条件。</p>
-<section class="topic" id="instances"><h2>每组实例应当检验一个可解释的变化</h2><div class="formal definition">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/discrete-modeling-cuts.html">《离散与优化建模》4.2 有效不等式 (valid inequality)、分支定界 (branch and bound) 与最优性差距 (optimality gap)</a></li><li><a href="../lessons/discrete-modeling-scheduling.html">《离散与优化建模》1.2 指派问题 (assignment problem)、容量约束 (capacity constraint) 与可行性 (feasibility)</a></li></ul></section><p><strong>实例压力测试</strong>　离散模型压力测试有意改变规模、兼容性、容量余量或固定成本，检查表述、求解与报告对困难实例的反应。要解释性能为什么改变，每组实验最好明确哪些结构保持不变，哪些约束变紧。</p>
+<p>一个排班模型在三项任务上给出了正确答案。把任务增到几百项后，最容易出问题的可能是某类共享设备用光，或者同样大小的实例仍有很不同的搜索难度。用成组实例可以定位这些条件。</p>
+<section class="topic" id="instances"><h2>实例族与压力维度</h2><div class="formal definition">
 <h3><span class="statement-label">定义 4.4.1</span> <button type="button" class="term" data-card="instance-card">实例族 (instance family)</button></h3>
 <p>保留问题的规则，有计划地改变任务数、兼容关系、需求与容量等输入，得到的一组相关求解实例。每组变化应能告诉读者是在检验哪一种规模或限制。</p>
 </div>
@@ -66,8 +67,9 @@
 </tbody>
 </table></div>
 <p>记录同一软件版本、时限和运行条件。比较求解时间时也保留可行解、下界和差距。一个实例到时间上限才停止时，记录的时间代表测量截断，不能用它宣称已找到最优。</p>
-</section><section class="topic" id="diagnosis"><h2>把不可行定位到一小组约束</h2><p>可行性诊断 (feasibility diagnosis) 先核对输入值和最容易解释的必要条件，再定位究竟哪些限制无法同时满足。不可约不可行子系统 (irreducible infeasible subsystem, IIS) 是一组本身不可行的限制，删掉其中任意一条后这组限制就变得可行。一份报告可以保存这种证据，便于检查工作规则和数据。</p>
-</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>总容量足够，为什么三项任务仍排不进去</span></h2><div class="worked-example">
+<p><strong>证据层次</strong>　限时内没有得到方案，既可能来自问题不可行，也可能来自尚未搜索到可行点。要证明不可行，可展示一组已互相矛盾的约束或覆盖全部剩余方案的搜索证书。例如三份必须独占设备整段的任务只能放到两个位置，直接的计数矛盾已足够；删除其中一份后再有解还能说明这个核心不可再缩。它未必是全模型所有矛盾中条数最少的一组，应注明所声称的最小性含义。</p>
+</section><section class="topic" id="diagnosis"><h2>不可行核心与充分证据</h2><p>可行性诊断 (feasibility diagnosis) 先核对输入值和最容易解释的必要条件，再定位究竟哪些限制无法同时满足。不可约不可行子系统 (irreducible infeasible subsystem, IIS) 是一组本身不可行的限制，删掉其中任意一条后这组限制就变得可行。一份报告可以保存这种证据，便于检查工作规则和数据。</p>
+</section><section class="topic" id="example"><h2>容量充足下的不可分冲突</h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -80,7 +82,7 @@
 <p>总容量 4 小时，大于所需 3 小时。但三项均须分给甲，负荷必为 3 小时，超过甲的 2 小时上限。<strong>三项只能指派给甲的条件与甲的容量</strong>就解释了不可行。增加乙的班次仍无法解决这组任务的限制。</p>
 </section>
 </div>
-</section><section class="topic" id="exercise"><h2>区分算法超时和已证不可行</h2><section class="practice">
+</section><section class="topic" id="exercise"><h2>时间上限与可行性结论</h2><section class="practice">
 <h3>练习 · 相同实例一个方法没交方案</h3>
 <p>两种方法使用同样的约束。其中一个已经给出并校验了可行分配，另一个到时限没有找到解。能否说实例不可行？</p>
 <details class="answer">
@@ -89,10 +91,10 @@
 </details>
 </section>
 </section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.4 实例族、可行性诊断与求解性能</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-modeling-cuts.html">4.2 有效不等式、分支定界与最优性差距<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/discrete-modeling-scheduling.html">1.2 指派问题、容量约束与可行性<span>离散与优化建模 · 先修</span></a><button type="button" class="graph-neighbor" data-card="instance-card">实例族与可行性诊断<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-modeling-capstone-pro.html">《离散与优化建模》4.5 方案报告 (solution report) 与可复核求解证书 (reproducible solver certificate)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
-<p>若一份测试报告只把任务数从 20 改成 40，哪些信息还要保留才能解释运行时间变化？</p>
+<p>同一台机器、同一求解器、限时 60 秒。20 项任务在 12 秒时得可行成本 30、下界 30 后停止；40 项任务运行 60 秒得可行成本 58、下界 50。两次应分别怎样报告运行时间与求解质量？还能用哪些实例信息解释差别？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
-<p>保留设备、容量和兼容规则怎样生成，说明软件、时限与运行条件。再报告有没有找到可行解、下界是多少，才能结合实例结构判断。</p>
+<p>第一组可报告 12 秒证得最优值 30。第二组达到时限，当前最优成本在 [50, 58] 内，绝对差距最多 8；60 秒只表示观察到的运行时长，确证最优需要多久仍未知。还应保存设备容量、任务兼容关系和生成规则，才能区分规模增长与实例结构的影响。</p>
 </details>
 </div>
 </section>

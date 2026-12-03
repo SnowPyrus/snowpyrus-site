@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.3 信赖域、模型充分下降与停机条件 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 信赖域、模型充分下降与停机条件</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/optimization-newton-linesearch.html">2.2 线搜索、牛顿法与下降方向<span>最优化 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-rates.html">5.1 光滑性、强凸性与收敛率<span>最优化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/optimization-solver-study.html">《最优化》6.3 求解器对照 (solver comparison) 与最优性校验 (optimality verification)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/optimization.html">最优化</a></h2>
+      <details><summary>第 1 章 · 怎样写成优化问题</summary><ol class="contents"><li><a href="../lessons/mathematics-6-1.html"><span class="lesson-number">1.1</span><span>目标函数与可行域</span></a></li><li><a href="../lessons/optimization-linear-programming.html"><span class="lesson-number">1.2</span><span>线性规划与极点</span></a></li></ol></details><details><summary>第 2 章 · 无约束优化</summary><ol class="contents"><li><a href="../lessons/mathematics-6-2.html"><span class="lesson-number">2.1</span><span>梯度下降与学习率</span></a></li><li><a href="../lessons/optimization-newton-linesearch.html"><span class="lesson-number">2.2</span><span>线搜索、牛顿法与下降方向</span></a></li></ol></details><details><summary>第 3 章 · 凸性、约束与对偶</summary><ol class="contents"><li><a href="../lessons/optimization-convexity.html"><span class="lesson-number">3.1</span><span>凸集、凸函数与 Jensen 不等式</span></a></li><li><a href="../lessons/mathematics-6-3.html"><span class="lesson-number">3.2</span><span>凸优化与拉格朗日函数</span></a></li><li><a href="../lessons/optimization-duality.html"><span class="lesson-number">3.3</span><span>拉格朗日对偶、强对偶、互补松弛与 KKT 条件</span></a></li><li><a href="../lessons/mathematics-6-9.html"><span class="lesson-number">3.4</span><span>投影梯度、二次规划与约束求解</span></a></li></ol></details><details><summary>第 4 章 · 非线性、随机与不可微目标</summary><ol class="contents"><li><a href="../lessons/mathematics-6-8.html"><span class="lesson-number">4.1</span><span>非线性最小二乘与可识别性</span></a></li><li><a href="../lessons/mathematics-6-7.html"><span class="lesson-number">4.2</span><span>随机优化与收敛诊断</span></a></li><li><a href="../lessons/optimization-proximal.html"><span class="lesson-number">4.3</span><span>次梯度、近端算子与稀疏优化</span></a></li></ol></details><details open><summary>第 5 章 · 最优性与收敛性分析</summary><ol class="contents"><li><a href="../lessons/optimization-rates.html"><span class="lesson-number">5.1</span><span>光滑性、强凸性与收敛率</span></a></li><li><a href="../lessons/optimization-certificates.html"><span class="lesson-number">5.2</span><span>对偶证书、对偶间隙与残差</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>信赖域、模型充分下降与停机条件</span></a></li></ol></details><details><summary>第 6 章 · 大规模凸优化与分裂方法</summary><ol class="contents"><li><a href="../lessons/optimization-proximal-gradient.html"><span class="lesson-number">6.1</span><span>近端梯度、复合目标与软阈值</span></a></li><li><a href="../lessons/optimization-admm.html"><span class="lesson-number">6.2</span><span>交替方向乘子法与分裂残差</span></a></li><li><a href="../lessons/optimization-solver-study.html"><span class="lesson-number">6.3</span><span>求解器对照与最优性校验</span></a></li><li><a href="../lessons/optimization-solver-study-mastery.html"><span class="lesson-number">6.4</span><span>稀疏回归的可核对最优值</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">信赖域模型与实际下降比</a></li><li><a href="#example">例题 · 局部模型的预测下降与实际下降</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.3</span> 最优性与收敛性分析</p>
+        <h1>信赖域、模型充分下降与停机条件</h1>
+        <p class="translation" lang="en">(trust region, sufficient decrease, and termination criterion)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/optimization-newton-linesearch.html">《最优化》2.2 线搜索 (line search)、牛顿法 (Newton&#x27;s method) 与下降方向 (descent direction)</a></li><li><a href="../lessons/optimization-rates.html">《最优化》5.1 光滑性 (smoothness)、强凸性 (strong convexity) 与收敛率 (convergence rate)</a></li></ul></section><p><strong>受限局部模型</strong>　在当前点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 用梯度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math></span> 和对称的 Hessian 矩阵或其近似 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span>，构造试步 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 的局部模型 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msup><mi>g</mi><mi>T</mi></msup><mi>d</mi><mo>&#x0002B;</mo><msup><mi>d</mi><mi>T</mi></msup><mi>B</mi><mi>d</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>。信赖域方法（trust-region method）仅在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>d</mi><mo fence="false" stretchy="false">&#x02016;</mo><mo>&#x02264;</mo><mi>&#x00394;</mi></mrow></math></span> 内求模型的下降步，半径 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 限定模型的使用范围。称沿负梯度方向、在球内使该二次模型最小的步子为 Cauchy 步。它提供可计算的下降基准：当梯度非零时，即使不精确求解球内的最小化问题，也可以要求所得模型下降量至少达到这个基准的某个固定正比例。</p>
+<section class="topic" id="method"><h2>信赖域模型与实际下降比</h2><p>预测下降为正时，比较 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002B;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mo stretchy="false">[</mo><mi>m</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>m</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span>。实际下降差则拒绝并缩半径，吻合良好可接受，若已碰到半径边界还可扩大。停机应兼顾梯度、可行性及目标精度，单看半径小会误判。</p>
+<p><strong>半径更新的依据</strong>　记预测下降为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>m</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，实际下降为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002B;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，二者之比接近一说明模型在这一步预测可靠。若比值为负，模型预计下降但真实目标上升，应拒绝该步并重新限制范围。非凸点即使 Hessian 不定，球约束仍使连续的二次模型在有限维紧集上达到最小值。步长很小本身还不证明最优，例如半径可能因模型差而不断缩小。停机时还应核对梯度或可行临界性残差。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>局部模型的预测下降与实际下降</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>当前目标 10，模型给试步后值 6，而真实试算得 9.6。取接受阈值 0.2，如何处理？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>预测下降 4，实际下降 0.4，所以比值 0.1，低于阈值，拒绝该步并缩小半径。若缩小后的模型预报下降 0.5，实际下降 0.45，比值 0.9，可接受新步。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若模型预报下降为零，能否给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi></mrow></math></span> 赋一个很大值以自动接受？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能，比值未定义，应检查梯度、子问题求解和模型是否提供了足够下降。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 信赖域、模型充分下降与停机条件</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/optimization-newton-linesearch.html">2.2 线搜索、牛顿法与下降方向<span>最优化 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-rates.html">5.1 光滑性、强凸性与收敛率<span>最优化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/optimization-solver-study.html">《最优化》6.3 求解器对照 (solver comparison) 与最优性校验 (optimality verification)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何有时实际目标已经下降仍拒绝？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>信赖域还检验模型是否可靠。与预测相差过大会限制下一步使用该模型的范围。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

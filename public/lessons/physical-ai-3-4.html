@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.4 定位、建图与同时定位建图 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.4 定位、建图与同时定位建图</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/physical-ai-3-2.html">3.2 状态估计与部分可观测性<span>物理人工智能 · 先修</span></a><a class="graph-neighbor" href="../lessons/physical-ai-2-5.html">2.6 外参标定与坐标配准<span>物理人工智能 · 先修</span></a><a class="graph-neighbor" href="../lessons/physical-ai-2-6.html">2.7 空间表示、占据栅格与点云<span>物理人工智能 · 先修</span></a><a class="graph-neighbor" href="../lessons/physical-ai-3-6.html">3.6 图优化建图与回环约束<span>物理人工智能 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/physical-ai-3-6.html">《物理人工智能》3.6 图优化建图 (graph-based SLAM) 与回环约束 (loop closure constraint)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/physical-ai.html">物理人工智能</a></h2>
+      <details><summary>第 1 章 · 机器怎样知道外面发生了什么</summary><ol class="contents"><li><a href="../lessons/physical-ai-1-1.html"><span class="lesson-number">1.1</span><span>传感器与观测</span></a></li><li><a href="../lessons/physical-ai-1-2.html"><span class="lesson-number">1.2</span><span>时间同步与测量延迟</span></a></li><li><a href="../lessons/physical-ai-1-3.html"><span class="lesson-number">1.3</span><span>传感器标定与测量漂移</span></a></li><li><a href="../lessons/physical-ai-1-4.html"><span class="lesson-number">1.4</span><span>测量噪声与误差模型</span></a></li></ol></details><details><summary>第 2 章 · 从坐标到机器人运动</summary><ol class="contents"><li><a href="../lessons/physical-ai-2-1.html"><span class="lesson-number">2.1</span><span>坐标系、姿态与刚体变换</span></a></li><li><a href="../lessons/physical-ai-2-2.html"><span class="lesson-number">2.2</span><span>自由度、构型空间与工作空间</span></a></li><li><a href="../lessons/physical-ai-2-3.html"><span class="lesson-number">2.3</span><span>正向运动学与逆向运动学</span></a></li><li><a href="../lessons/physical-ai-2-4.html"><span class="lesson-number">2.4</span><span>速度运动学与奇异位形</span></a></li><li><a href="../lessons/robot-jacobian-statics.html"><span class="lesson-number">2.5</span><span>二关节机械臂的静力学与雅可比转置的末端力到关节力矩映射</span></a></li><li><a href="../lessons/physical-ai-2-5.html"><span class="lesson-number">2.6</span><span>外参标定与坐标配准</span></a></li><li><a href="../lessons/physical-ai-2-6.html"><span class="lesson-number">2.7</span><span>空间表示、占据栅格与点云</span></a></li></ol></details><details open><summary>第 3 章 · 感知、定位与状态估计</summary><ol class="contents"><li><a href="../lessons/physical-ai-3-1.html"><span class="lesson-number">3.1</span><span>感知与观测模型</span></a></li><li><a href="../lessons/physical-ai-3-2.html"><span class="lesson-number">3.2</span><span>状态估计与部分可观测性</span></a></li><li><a href="../lessons/physical-ai-3-3.html"><span class="lesson-number">3.3</span><span>传感器融合与卡尔曼滤波</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.4</span><span>定位、建图与同时定位建图</span></a></li><li><a href="../lessons/physical-ai-3-5.html"><span class="lesson-number">3.5</span><span>非线性状态估计、扩展与无迹卡尔曼滤波与粒子滤波</span></a></li><li><a href="../lessons/physical-ai-3-6.html"><span class="lesson-number">3.6</span><span>图优化建图与回环约束</span></a></li></ol></details><details><summary>第 4 章 · 动力学与反馈控制</summary><ol class="contents"><li><a href="../lessons/physical-ai-4-1.html"><span class="lesson-number">4.1</span><span>开环控制、闭环控制与停止距离</span></a></li><li><a href="../lessons/physical-ai-4-2.html"><span class="lesson-number">4.2</span><span>动力学、执行器与状态空间模型</span></a></li><li><a href="../lessons/physical-ai-4-3.html"><span class="lesson-number">4.3</span><span>闭环稳定性与 PID 控制</span></a></li><li><a href="../lessons/physical-ai-4-4.html"><span class="lesson-number">4.4</span><span>执行器饱和与控制延迟</span></a></li><li><a href="../lessons/physical-ai-4-5.html"><span class="lesson-number">4.5</span><span>状态反馈、可控性与可观性</span></a></li><li><a href="../lessons/physical-ai-4-6.html"><span class="lesson-number">4.6</span><span>线性二次调节与模型预测控制</span></a></li><li><a href="../lessons/physical-ai-4-7.html"><span class="lesson-number">4.7</span><span>力控制、位置–力混合控制与顺应性</span></a></li></ol></details><details><summary>第 5 章 · 从规划到行动</summary><ol class="contents"><li><a href="../lessons/physical-ai-5-1.html"><span class="lesson-number">5.1</span><span>感知–规划–行动与任务状态</span></a></li><li><a href="../lessons/physical-ai-5-2.html"><span class="lesson-number">5.2</span><span>路径规划与碰撞约束</span></a></li><li><a href="../lessons/physical-ai-sampling-planners.html"><span class="lesson-number">5.3</span><span>采样运动规划、概率完备性与渐近最优性</span></a></li><li><a href="../lessons/physical-ai-5-3.html"><span class="lesson-number">5.4</span><span>轨迹生成与时间参数化</span></a></li><li><a href="../lessons/physical-ai-5-4.html"><span class="lesson-number">5.5</span><span>多机器人协作与资源竞争</span></a></li><li><a href="../lessons/physical-ai-5-5.html"><span class="lesson-number">5.6</span><span>模仿学习与策略验证</span></a></li></ol></details><details><summary>第 6 章 · 真实环境里怎样评估</summary><ol class="contents"><li><a href="../lessons/physical-ai-6-1.html"><span class="lesson-number">6.1</span><span>仿真、软件在环与硬件在环</span></a></li><li><a href="../lessons/physical-ai-6-2.html"><span class="lesson-number">6.2</span><span>仿真到现实的差距与域随机化</span></a></li><li><a href="../lessons/physical-ai-6-3.html"><span class="lesson-number">6.3</span><span>端到端延迟与实时性</span></a></li><li><a href="../lessons/physical-ai-6-4.html"><span class="lesson-number">6.4</span><span>重复试验与场景覆盖</span></a></li></ol></details><details><summary>第 7 章 · 出现故障时怎样保持安全</summary><ol class="contents"><li><a href="../lessons/physical-ai-7-1.html"><span class="lesson-number">7.1</span><span>控制权移交与人工接管</span></a></li><li><a href="../lessons/physical-ai-7-2.html"><span class="lesson-number">7.2</span><span>失效模式、冗余与安全停机</span></a></li><li><a href="../lessons/physical-ai-7-3.html"><span class="lesson-number">7.3</span><span>重复命令与物理副作用</span></a></li><li><a href="../lessons/physical-ai-7-4.html"><span class="lesson-number">7.4</span><span>事件时间线与责任记录</span></a></li><li><a href="../lessons/physical-ai-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与安全验收</span></a></li></ol></details><details><summary>第 8 章 · 估计到控制的联合验证</summary><ol class="contents"><li><a href="../lessons/physical-ai-estimation-geometry.html"><span class="lesson-number">8.1</span><span>位姿扰动、协方差传播与观测雅可比</span></a></li><li><a href="../lessons/physical-ai-observability.html"><span class="lesson-number">8.2</span><span>可观性、规范自由度与因子图</span></a></li><li><a href="../lessons/physical-ai-mpc-feasibility.html"><span class="lesson-number">8.3</span><span>滚动时域控制、终端约束与递归可行性</span></a></li><li><a href="../lessons/physical-ai-closed-loop-uncertainty.html"><span class="lesson-number">8.4</span><span>闭环误差、不确定性界与安全停机</span></a></li><li><a href="../lessons/physical-ai-professional-report-mastery.html"><span class="lesson-number">8.5</span><span>观测可辨识性与噪声放大</span></a></li><li><a href="../lessons/physical-ai-professional-report.html"><span class="lesson-number">8.6</span><span>仿真验证、安全案例与失败复盘</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">相对观测、数据关联与联合定位建图</a></li><li><a href="#derivation">相互矛盾的位置约束与方差权重</a></li><li><a href="#example">例题 · 一维里程计与地标量测的联合估计</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.4</span> 感知、定位与状态估计</p>
+        <h1>定位、建图与同时定位建图</h1>
+        <p class="translation" lang="en">(Localization, Mapping and SLAM)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/physical-ai-3-2.html">《物理人工智能》3.2 状态估计 (state estimation) 与部分可观测性 (partial observability)</a></li><li><a href="../lessons/physical-ai-2-5.html">《物理人工智能》2.6 外参标定 (extrinsic calibration) 与坐标配准 (coordinate registration)</a></li><li><a href="../lessons/physical-ai-2-6.html">《物理人工智能》2.7 空间表示 (spatial representation)、占据栅格 (occupancy grid) 与点云 (point cloud)</a></li></ul></section><p><strong>定位与建图</strong>　定位估计装置在已知地图中的位姿。建图根据位姿和环境观测推断地标。同步定位与建图（SLAM）在两者都具有不确定性时作联合估计，因为一个有误的位姿会把相应地标放到错误位置，而地标误差又会反馈到定位。</p>
+<section class="topic" id="method"><h2>相对观测、数据关联与联合定位建图</h2><p><strong>相对性与规范</strong>　一维里程计可给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x02212;</mo><msub><mi>x</mi><mi>t</mi></msub></mrow></math></span>，地标传感器可给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>l</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>x</mi><mi>t</mi></msub></mrow></math></span>。对所有位姿和地标同时加常数，两类观测都不变，说明绝对原点无法由这些量测识别。固定首个位姿可选择坐标表达。再次看见同一地标后，跨时刻观测可约束相对漂移。若把两个相似物误认作同一地标，就会加入错误约束。评价精度需分别说明参考系、关联假设和独立真值。</p>
+</section><section class="topic" id="derivation"><h2>相互矛盾的位置约束与方差权重</h2><p>沿用下例的一维刻度。第一次地标观测精确时，里程计给出位置 3，第二次地标观测给出位置 4。若两者误差独立、高斯、均值为零，标准差分别为 2 和 1，最大似然位置最小化 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mn>3</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mn>4</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>。令导数为零，得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0002B;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>3.8</mn></mrow></math></span>，估计方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.8</mn></mrow></math></span>。若最初地标本身也有误差，就应把地标坐标也设为未知量，保留它与位姿共享的观测约束。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>一维里程计与地标量测的联合估计</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>小车位于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，看到桌上标记位于右侧 5。里程计估下一位置为 3，届时又见同一标记位于右侧 1。暂把第一次观测和锚点视为精确。由两次观测反推地标与第二时刻位置，求与里程计读数之间的差额。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>地标位于 5，第二次相对观测给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>5</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>4</mn></mrow></math></span>，与里程计差 1。若后两条测量都有噪声，应按方差在位姿与相对约束之间折中，而非直接删除里程计。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>撤去对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math></span> 的固定约束，只保留位置差的量测。哪些位置关系仍可确定，哪些位置值不能唯一确定？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>将所有位姿和地标同时平移任意常数仍满足量测，绝对原点无从识别。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.4 定位、建图与同时定位建图</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/physical-ai-3-2.html">3.2 状态估计与部分可观测性<span>物理人工智能 · 先修</span></a><a class="graph-neighbor" href="../lessons/physical-ai-2-5.html">2.6 外参标定与坐标配准<span>物理人工智能 · 先修</span></a><a class="graph-neighbor" href="../lessons/physical-ai-2-6.html">2.7 空间表示、占据栅格与点云<span>物理人工智能 · 先修</span></a><a class="graph-neighbor" href="../lessons/physical-ai-3-6.html">3.6 图优化建图与回环约束<span>物理人工智能 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/physical-ai-3-6.html">《物理人工智能》3.6 图优化建图 (graph-based SLAM) 与回环约束 (loop closure constraint)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>把早先用同一观测建出的地图当独立真值会怎样？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>地图和位姿误差相关；再次融合时忽略相关可能双计同一证据，令不确定性过小。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

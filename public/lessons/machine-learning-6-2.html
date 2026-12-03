@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.2 误差分析与学习曲线 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.2 误差分析与学习曲线</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/machine-learning-3-4.html">3.4 过拟合、泛化与数据泄漏<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/machine-learning-3-3.html">3.3 基线、评估指标与误差代价<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-4.html">3.4 学习曲线、效应量与模型诊断<span>统计学习 · 延伸</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-6-1.html">6.1 分组评估与交叉群体<span>可信机器学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/machine-learning-6-4.html">《机器学习》6.4 综合项目 (capstone project) 与模型交付 (model handoff)</a></li><li><a href="../lessons/ml-controlled-ablations.html">《机器学习》8.3 消融实验 (ablation study)、交互效应 (interaction effect) 与资源约束 (resource constraint)</a></li><li><a href="../lessons/statistical-learning-3-4.html">《统计学习》3.4 学习曲线 (learning curve)、效应量 (effect size) 与模型诊断 (model diagnostics)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/machine-learning.html">机器学习</a></h2>
+      <details><summary>第 1 章 · 从数据到学习任务</summary><ol class="contents"><li><a href="../lessons/machine-learning-1-1.html"><span class="lesson-number">1.1</span><span>样本、特征与标签</span></a></li><li><a href="../lessons/machine-learning-1-2.html"><span class="lesson-number">1.2</span><span>分类、回归与任务定义</span></a></li><li><a href="../lessons/machine-learning-1-3.html"><span class="lesson-number">1.3</span><span>模型、参数与预测分数</span></a></li><li><a href="../lessons/machine-learning-1-4.html"><span class="lesson-number">1.4</span><span>监督学习、无监督学习与强化学习</span></a></li></ol></details><details><summary>第 2 章 · 模型怎样学习</summary><ol class="contents"><li><a href="../lessons/machine-learning-2-1.html"><span class="lesson-number">2.1</span><span>损失函数、训练目标与经验风险</span></a></li><li><a href="../lessons/machine-learning-2-2.html"><span class="lesson-number">2.2</span><span>参数更新、梯度下降与学习率</span></a></li><li><a href="../lessons/machine-learning-2-3.html"><span class="lesson-number">2.3</span><span>非线性、特征变换与表示能力</span></a></li><li><a href="../lessons/machine-learning-2-4.html"><span class="lesson-number">2.4</span><span>训练、推理与批量预测</span></a></li></ol></details><details><summary>第 3 章 · 从数据准备到独立评估</summary><ol class="contents"><li><a href="../lessons/machine-learning-3-1.html"><span class="lesson-number">3.1</span><span>训练集、验证集与测试集</span></a></li><li><a href="../lessons/machine-learning-3-2.html"><span class="lesson-number">3.2</span><span>特征预处理与流水线</span></a></li><li><a href="../lessons/machine-learning-3-3.html"><span class="lesson-number">3.3</span><span>基线、评估指标与误差代价</span></a></li><li><a href="../lessons/machine-learning-3-4.html"><span class="lesson-number">3.4</span><span>过拟合、泛化与数据泄漏</span></a></li></ol></details><details><summary>第 4 章 · 常用监督模型怎样选</summary><ol class="contents"><li><a href="../lessons/machine-learning-4-1.html"><span class="lesson-number">4.1</span><span>线性回归与逻辑回归，及同一回归样本上的最小二乘、岭回归和 Lasso</span></a></li><li><a href="../lessons/machine-learning-4-2.html"><span class="lesson-number">4.2</span><span>近邻方法、距离与尺度</span></a></li><li><a href="../lessons/machine-learning-4-3.html"><span class="lesson-number">4.3</span><span>决策树、随机森林与提升</span></a></li><li><a href="../lessons/machine-learning-4-4.html"><span class="lesson-number">4.4</span><span>支持向量机、间隔与特征映射</span></a></li></ol></details><details><summary>第 5 章 · 从无标签和少标签数据学习</summary><ol class="contents"><li><a href="../lessons/machine-learning-5-1.html"><span class="lesson-number">5.1</span><span>聚类、距离度量与簇验证</span></a></li><li><a href="../lessons/machine-learning-5-2.html"><span class="lesson-number">5.2</span><span>降维与主成分分析</span></a></li><li><a href="../lessons/machine-learning-5-3.html"><span class="lesson-number">5.3</span><span>异常检测与异常分数</span></a></li><li><a href="../lessons/machine-learning-5-4.html"><span class="lesson-number">5.4</span><span>半监督学习与主动学习</span></a></li></ol></details><details open><summary>第 6 章 · 选模型并完成一次可复现实验</summary><ol class="contents"><li><a href="../lessons/machine-learning-6-1.html"><span class="lesson-number">6.1</span><span>交叉验证与超参数选择，以正则化强度为例</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.2</span><span>误差分析与学习曲线</span></a></li><li><a href="../lessons/machine-learning-6-3.html"><span class="lesson-number">6.3</span><span>实验复现与对照试验</span></a></li><li><a href="../lessons/machine-learning-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与模型交付</span></a></li></ol></details><details><summary>第 7 章 · 从经验风险到泛化保证</summary><ol class="contents"><li><a href="../lessons/machine-learning-pac.html"><span class="lesson-number">7.1</span><span>概率近似正确学习与样本复杂度</span></a></li><li><a href="../lessons/machine-learning-uniform-convergence.html"><span class="lesson-number">7.2</span><span>一致收敛与超额风险</span></a></li><li><a href="../lessons/machine-learning-vc-dimension.html"><span class="lesson-number">7.3</span><span>打散、VC 维与增长函数</span></a></li><li><a href="../lessons/machine-learning-rademacher.html"><span class="lesson-number">7.4</span><span>Rademacher 复杂度与对称化</span></a></li><li><a href="../lessons/machine-learning-risk-evidence.html"><span class="lesson-number">7.5</span><span>泛化界检验与独立测试误差</span></a></li></ol></details><details><summary>第 8 章 · 复杂数据条件下的建模证据</summary><ol class="contents"><li><a href="../lessons/ml-grouped-temporal-validation.html"><span class="lesson-number">8.1</span><span>分组验证、时序验证与嵌套评估</span></a></li><li><a href="../lessons/ml-metric-selection.html"><span class="lesson-number">8.2</span><span>成本敏感学习、类别权重与阈值选择</span></a></li><li><a href="../lessons/ml-controlled-ablations.html"><span class="lesson-number">8.3</span><span>消融实验、交互效应与资源约束</span></a></li><li><a href="../lessons/ml-uncertain-comparison.html"><span class="lesson-number">8.4</span><span>配对误差、模型选择偏差与失败分析</span></a></li><li><a href="../lessons/ml-professional-handoff.html"><span class="lesson-number">8.5</span><span>模型交付、可复跑流水线与验收指标</span></a></li><li><a href="../lessons/ml-professional-handoff-mastery.html"><span class="lesson-number">8.6</span><span>独立抽样单位与部署风险</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">学习曲线与分组误差</a></li><li><a href="#understanding">训练规模变化的可检验解释</a></li><li><a href="#example">总体改进与雨天子群</a></li><li><a href="#exercise">部署权重的风险重估</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.2</span> 选模型并完成一次可复现实验</p>
+        <h1>误差分析与学习曲线</h1>
+        <p class="translation" lang="en">(Error analysis and learning curves)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/machine-learning-3-4.html">《机器学习》3.4 过拟合 (overfitting)、泛化 (generalization) 与数据泄漏 (data leakage)</a></li><li><a href="../lessons/machine-learning-3-3.html">《机器学习》3.3 基线 (baseline)、评估指标 (evaluation metric) 与误差代价 (error cost)</a></li></ul></section><p><strong>误差分析</strong>　误差分析（error analysis）将失败按可在部署时识别的情景切分，例如站点、天气、输入质量或标签来源。学习曲线再观察随着训练样本增加，不同组的验证误差各自怎样变化。总体成绩可能被高频组主导。</p>
+<section class="topic" id="method"><h2>学习曲线与分组误差</h2><p>学习曲线以训练样本数量为横轴，记录同一协议下的训练与验证损失。要固定模型族和调参规则，使用可比较的训练子集并重复抽取，以免把数据构成变化当成规模效应。误差分析按预先定义的可观测条件分层，核对每类分母、标签质量与失败形态，再决定增数据、改表示还是修标注。</p>
+<p><strong>总体构成</strong>　若晴天占比 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>、雨天占比 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></math></span>，两组风险为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>s</mi></msub><mo>&#x0002C;</mo><msub><mi>R</mi><mi>r</mi></msub></mrow></math></span>，总体风险为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><msub><mi>R</mi><mi>s</mi></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><msub><mi>R</mi><mi>r</mi></msub></mrow></math></span>。训练规模变大时总体降低，可以来自晴天更准，也可能来自测试集恰好包含更多容易的晴天。因此应固定独立测试集合和组别定义，并同时报告各组分母。若部署环境的天气比例改变，只有在各组内错误率仍可迁移的假设下，才可通过新权重重估整体风险。</p>
+</section><section class="topic" id="understanding"><h2>训练规模变化的可检验解释</h2><p>同一分布下，100、400、1600 条训练样本的训练误差若为 2%、5%、7%，验证误差为 24%、15%、10%，间距从 22 降到 3 个百分点。小样本时训练过于乐观，增加数据有明显帮助。若两条曲线同时稳定在 25%，先检查标签、特征表示与近乎不可区分的样本。后一种形状本身不能证明不可约噪声很高，需用标签复核或更有信息的输入验证。</p>
+</section><section class="topic" id="example"><h2>总体改进与雨天子群</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>同一留出集含 90 个晴天和 10 个雨天。小模型晴天错 9、雨天错 5；大训练集模型晴天错 3、雨天仍错 5。比较整体与分组误差。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>总误差从 14% 降至 8%。晴天由 10% 降至约 3.3%，雨天仍为 50%。雨天目前仅有十例，结果波动可能很大，应补充相应条件下的独立验证和训练信息。平均改善真实存在，但不能据此宣称所有天气都改善。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>部署权重的风险重估</h2><section class="practice">
+<p>若部署时雨天占一半，在层内误差可迁移的条件下，大训练集模型的总体风险约多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>按新权重计算为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.5</mn><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>90</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>0.5</mn><mo stretchy="false">&#x00028;</mo><mn>5</mn><mo>&#x0002F;</mo><mn>10</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02248;</mo><mn>26.7</mn><mi>&#x00025;</mi></mrow></math></span>，不能继续沿用 8%。层内表现也若变化，单纯重加权就不够。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.2 误差分析与学习曲线</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/machine-learning-3-4.html">3.4 过拟合、泛化与数据泄漏<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/machine-learning-3-3.html">3.3 基线、评估指标与误差代价<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-4.html">3.4 学习曲线、效应量与模型诊断<span>统计学习 · 延伸</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-6-1.html">6.1 分组评估与交叉群体<span>可信机器学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/machine-learning-6-4.html">《机器学习》6.4 综合项目 (capstone project) 与模型交付 (model handoff)</a></li><li><a href="../lessons/ml-controlled-ablations.html">《机器学习》8.3 消融实验 (ablation study)、交互效应 (interaction effect) 与资源约束 (resource constraint)</a></li><li><a href="../lessons/statistical-learning-3-4.html">《统计学习》3.4 学习曲线 (learning curve)、效应量 (effect size) 与模型诊断 (model diagnostics)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>两条学习曲线都趋于平台，是否一定需要更深模型？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>也可能是标签噪声、错误特征、训练未收敛、固定指标的分辨率或评价集过小。先查代表性错例、输入可用性和不同模型的可达训练损失。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

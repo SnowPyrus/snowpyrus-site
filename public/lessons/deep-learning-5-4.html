@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.4 编码器、解码器与 Transformer · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 编码器、解码器与 Transformer</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/deep-learning-3-2.html">3.2 归一化与残差连接<span>深度学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/deep-learning-5-3.html">5.3 自注意力、位置编码与掩码<span>深度学习 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/deep-learning-5-5.html">《深度学习》5.5 长上下文 (long context)、位置外推 (positional extrapolation) 与注意力开销</a></li><li><a href="../lessons/deep-learning-5-6.html">《深度学习》5.6 混合专家 (mixture of experts, MoE)、稀疏路由 (sparse routing) 与负载均衡 (load balancing)</a></li><li><a href="../lessons/deep-learning-6-1.html">《深度学习》6.1 自监督学习 (self-supervised learning) 与预训练目标 (pretraining objective)</a></li><li><a href="../lessons/deep-learning-6-5.html">《深度学习》6.5 视觉语言模型 (vision-language model, VLM) 与跨模态融合 (cross-modal fusion)</a></li><li><a href="../lessons/deep-learning-7-1.html">《深度学习》7.1 自回归生成 (autoregressive generation) 与解码策略 (decoding strategy)</a></li><li><a href="../lessons/ai-infrastructure-4-6.html">《AI 工程基础设施》4.6 键值缓存 (key-value cache, KV cache)、前缀缓存 (prefix caching) 与失效</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/deep-learning.html">深度学习</a></h2>
+      <details><summary>第 1 章 · 从数据到可训练的模型</summary><ol class="contents"><li><a href="../lessons/deep-learning-1-1.html"><span class="lesson-number">1.1</span><span>张量、形状与批次</span></a></li><li><a href="../lessons/deep-learning-1-2.html"><span class="lesson-number">1.2</span><span>计算图与前向传播</span></a></li><li><a href="../lessons/deep-learning-1-3.html"><span class="lesson-number">1.3</span><span>训练循环、交叉熵与基线</span></a></li></ol></details><details><summary>第 2 章 · 从线性模型到深层网络</summary><ol class="contents"><li><a href="../lessons/deep-learning-2-1.html"><span class="lesson-number">2.1</span><span>多层感知机与激活函数</span></a></li><li><a href="../lessons/deep-learning-2-2.html"><span class="lesson-number">2.2</span><span>反向传播与自动微分</span></a></li><li><a href="../lessons/deep-learning-2-3.html"><span class="lesson-number">2.3</span><span>小批量随机梯度下降</span></a></li></ol></details><details><summary>第 3 章 · 深层网络怎样训练稳定</summary><ol class="contents"><li><a href="../lessons/deep-learning-3-1.html"><span class="lesson-number">3.1</span><span>初始化与梯度消失</span></a></li><li><a href="../lessons/deep-learning-3-2.html"><span class="lesson-number">3.2</span><span>归一化与残差连接</span></a></li><li><a href="../lessons/deep-learning-3-3.html"><span class="lesson-number">3.3</span><span>动量、自适应优化器与学习率计划</span></a></li><li><a href="../lessons/deep-learning-3-4.html"><span class="lesson-number">3.4</span><span>权重衰减、随机失活与早停</span></a></li><li><a href="../lessons/deep-learning-3-5.html"><span class="lesson-number">3.5</span><span>训练诊断、基线与学习曲线</span></a></li></ol></details><details><summary>第 4 章 · 图像与空间结构</summary><ol class="contents"><li><a href="../lessons/deep-learning-4-1.html"><span class="lesson-number">4.1</span><span>卷积、填充与感受野</span></a></li><li><a href="../lessons/deep-learning-4-2.html"><span class="lesson-number">4.2</span><span>卷积神经网络与特征层次</span></a></li><li><a href="../lessons/deep-learning-4-3.html"><span class="lesson-number">4.3</span><span>检测、分割与交并比</span></a></li></ol></details><details open><summary>第 5 章 · 序列、注意力与 Transformer</summary><ol class="contents"><li><a href="../lessons/deep-learning-5-1.html"><span class="lesson-number">5.1</span><span>词元、嵌入与序列建模</span></a></li><li><a href="../lessons/deep-learning-5-2.html"><span class="lesson-number">5.2</span><span>循环神经网络与门控</span></a></li><li><a href="../lessons/deep-learning-5-3.html"><span class="lesson-number">5.3</span><span>自注意力、位置编码与掩码</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>编码器、解码器与 Transformer</span></a></li><li><a href="../lessons/deep-learning-5-5.html"><span class="lesson-number">5.5</span><span>长上下文、位置外推与注意力开销</span></a></li><li><a href="../lessons/deep-learning-5-6.html"><span class="lesson-number">5.6</span><span>混合专家、稀疏路由与负载均衡</span></a></li></ol></details><details><summary>第 6 章 · 表示学习、预训练与适配</summary><ol class="contents"><li><a href="../lessons/deep-learning-6-1.html"><span class="lesson-number">6.1</span><span>自监督学习与预训练目标</span></a></li><li><a href="../lessons/deep-learning-6-2.html"><span class="lesson-number">6.2</span><span>对比学习与多模态表示</span></a></li><li><a href="../lessons/deep-learning-6-3.html"><span class="lesson-number">6.3</span><span>迁移学习、微调与参数高效适配</span></a></li><li><a href="../lessons/deep-learning-6-4.html"><span class="lesson-number">6.4</span><span>图神经网络与消息传递</span></a></li><li><a href="../lessons/deep-learning-6-5.html"><span class="lesson-number">6.5</span><span>视觉语言模型与跨模态融合</span></a></li><li><a href="../lessons/deep-learning-6-6.html"><span class="lesson-number">6.6</span><span>语音与音频建模、声学特征与离散编码</span></a></li><li><a href="../lessons/deep-learning-6-7.html"><span class="lesson-number">6.7</span><span>开放权重、许可证与适配复现</span></a></li></ol></details><details><summary>第 7 章 · 深度生成模型</summary><ol class="contents"><li><a href="../lessons/deep-learning-7-1.html"><span class="lesson-number">7.1</span><span>自回归生成与解码策略</span></a></li><li><a href="../lessons/deep-learning-7-2.html"><span class="lesson-number">7.2</span><span>变分自编码器与隐变量</span></a></li><li><a href="../lessons/deep-learning-7-3.html"><span class="lesson-number">7.3</span><span>生成对抗网络与模式崩塌</span></a></li><li><a href="../lessons/deep-learning-7-4.html"><span class="lesson-number">7.4</span><span>扩散模型与条件生成</span></a></li><li><a href="../lessons/deep-learning-7-5.html"><span class="lesson-number">7.5</span><span>生成评估与对照实验</span></a></li><li><a href="../lessons/deep-learning-7-6.html"><span class="lesson-number">7.6</span><span>测试时计算与推理预算</span></a></li><li><a href="../lessons/deep-learning-7-7.html"><span class="lesson-number">7.7</span><span>归一化流与似然建模</span></a></li></ol></details><details><summary>第 8 章 · 人类偏好、对齐与发布评估</summary><ol class="contents"><li><a href="../lessons/deep-learning-8-1.html"><span class="lesson-number">8.1</span><span>监督指令微调与偏好数据</span></a></li><li><a href="../lessons/deep-learning-8-2.html"><span class="lesson-number">8.2</span><span>奖励建模与奖励过度优化</span></a></li><li><a href="../lessons/deep-learning-8-3.html"><span class="lesson-number">8.3</span><span>人类反馈强化学习与近端策略优化</span></a></li><li><a href="../lessons/deep-learning-8-4.html"><span class="lesson-number">8.4</span><span>直接偏好优化与固定偏好数据</span></a></li><li><a href="../lessons/deep-learning-8-5.html"><span class="lesson-number">8.5</span><span>对齐评估、拒答质量与风险缓解</span></a></li></ol></details><details><summary>第 9 章 · 训练稳定性与尺度实验</summary><ol class="contents"><li><a href="../lessons/deep-learning-gradient-propagation.html"><span class="lesson-number">9.1</span><span>梯度传播、残差支路与激活方差</span></a></li><li><a href="../lessons/deep-learning-precision.html"><span class="lesson-number">9.2</span><span>混合精度、损失缩放与数值溢出</span></a></li><li><a href="../lessons/deep-learning-scale-design.html"><span class="lesson-number">9.3</span><span>训练尺度规律、参数规模与计算预算</span></a></li></ol></details><details><summary>第 10 章 · 参数高效适配与发布前复查</summary><ol class="contents"><li><a href="../lessons/deep-learning-lora-analysis.html"><span class="lesson-number">10.1</span><span>低秩适配与秩约束</span></a></li><li><a href="../lessons/deep-learning-adaptation-benchmark.html"><span class="lesson-number">10.2</span><span>适配基准、匹配预算与性能遗忘</span></a></li><li><a href="../lessons/deep-learning-training-report.html"><span class="lesson-number">10.3</span><span>训练复现报告与失效区间</span></a></li><li><a href="../lessons/deep-learning-training-report-mastery.html"><span class="lesson-number">10.4</span><span>输入分布下的低秩适配</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">编码器、因果解码器与交叉注意力</a></li><li><a href="#example">例题 · 翻译训练中源端与目标端的可见范围</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.4</span> 序列、注意力与 Transformer</p>
+        <h1>编码器、解码器与 Transformer</h1>
+        <p class="translation" lang="en">(encoders, decoders, and Transformers)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/deep-learning-3-2.html">《深度学习》3.2 归一化 (normalization) 与残差连接 (residual connection)</a></li><li><a href="../lessons/deep-learning-5-3.html">《深度学习》5.3 自注意力 (self-attention)、位置编码 (positional encoding) 与掩码 (mask)</a></li></ul></section><p><strong>条件序列模型</strong>　编码器（encoder）将给定源序列 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 转化为供后续计算读取的表示。自回归解码器（decoder）以源表示及已生成前缀为条件，逐项构造 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x02223;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x0220F;</mo><mi>t</mi></msub><mi>p</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>t</mi></msub><mo>&#x02223;</mo><msub><mi>y</mi><mrow><mo>&#x0003C;</mo><mi>t</mi></mrow></msub><mo>&#x0002C;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。该分解决定了训练时每个位置可以读取的证据。</p>
+<section class="topic" id="method"><h2>编码器、因果解码器与交叉注意力</h2><p><strong>层间信息流</strong>　Transformer 编码器的双向自注意力允许源词元相互读取。目标侧的因果自注意力只整合前缀，再以目标状态为查询、源表示为键和值执行交叉注意力。随后按位置处理的前馈网络不会新增位置间的读取路径。仅解码器模型也能将提示和目标串联，但应核对标签移位、损失范围和掩码，防止计算某个条件概率时已读到答案。</p>
+<p>可以沿一个<strong>解码器层</strong>跟踪张量。若目标已有两词，源有三词、隐藏宽度为 4，单头解码自注意力的查询和键各有两行，分数阵为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x000D7;</mo><mn>2</mn></mrow></math></span>，右上角要屏蔽。交叉注意力取两行目标查询和三行源键，分数阵改为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x000D7;</mo><mn>3</mn></mrow></math></span>，加权源值输出仍有两行。将输出投影回宽度 4 后才可与原目标状态做残差相加。源长度三不会把解码器输出长度改为三。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>翻译训练中源端与目标端的可见范围</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>源词元为 A、B、C，目标为甲、乙、结束。训练预测乙时列出自注意力和交叉注意力能读取什么。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>将目标输入右移为起始、甲、乙。预测乙的查询在输入甲的位置，自注意力可读取起始和甲，不能读下一位置的乙。交叉注意力可读三个源词元的全部编码，因为翻译输入已完整给定。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若改成实时流式翻译，源 C 尚未到达，可以照用全源注意力吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不可以。须按到达时间裁剪或屏蔽未来源词，并确保源编码自身也未通过双向层提前使用 C。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 编码器、解码器与 Transformer</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/deep-learning-3-2.html">3.2 归一化与残差连接<span>深度学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/deep-learning-5-3.html">5.3 自注意力、位置编码与掩码<span>深度学习 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/deep-learning-5-5.html">《深度学习》5.5 长上下文 (long context)、位置外推 (positional extrapolation) 与注意力开销</a></li><li><a href="../lessons/deep-learning-5-6.html">《深度学习》5.6 混合专家 (mixture of experts, MoE)、稀疏路由 (sparse routing) 与负载均衡 (load balancing)</a></li><li><a href="../lessons/deep-learning-6-1.html">《深度学习》6.1 自监督学习 (self-supervised learning) 与预训练目标 (pretraining objective)</a></li><li><a href="../lessons/deep-learning-6-5.html">《深度学习》6.5 视觉语言模型 (vision-language model, VLM) 与跨模态融合 (cross-modal fusion)</a></li><li><a href="../lessons/deep-learning-7-1.html">《深度学习》7.1 自回归生成 (autoregressive generation) 与解码策略 (decoding strategy)</a></li><li><a href="../lessons/ai-infrastructure-4-6.html">《AI 工程基础设施》4.6 键值缓存 (key-value cache, KV cache)、前缀缓存 (prefix caching) 与失效</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么把目标标签错移一位比换一个更大模型更值得先检查？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>若输入直接含同位置答案，训练损失可虚假地很低，部署时缺少该信息，模型能力判断失真。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

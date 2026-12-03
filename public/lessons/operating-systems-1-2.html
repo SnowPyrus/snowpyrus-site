@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 用户态、内核态与陷入 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 用户态、内核态与陷入</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-1.html">1.1 进程、系统调用与运行环境<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-6-1.html">6.1 内存映射 I/O、轮询与中断<span>计算机组成原理 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-1-4.html">《计算机基础与系统》1.4 用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</a></li><li><a href="../lessons/operating-systems-1-3.html">《操作系统》1.3 内核 (kernel)、保护边界 (protection boundary) 与内核结构 (kernel structure)</a></li><li><a href="../lessons/computer-systems-3-7.html">《操作系统》2.3 抢占 (preemption)、中断 (interrupt) 与实时调度 (real-time scheduling)</a></li><li><a href="../lessons/computer-systems-3-3.html">《操作系统》4.1 虚拟内存 (virtual memory)、地址空间 (address space) 与分页 (paging)</a></li><li><a href="../lessons/operating-systems-6-1.html">《操作系统》6.1 用户身份 (user identity)、访问权限 (access permission) 与进程隔离 (process isolation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/operating-systems.html">操作系统</a></h2>
+      <details open><summary>第 1 章 · 程序如何向内核请求服务</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-1.html"><span class="lesson-number">1.1</span><span>进程、系统调用与运行环境</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>用户态、内核态与陷入</span></a></li><li><a href="../lessons/operating-systems-1-3.html"><span class="lesson-number">1.3</span><span>内核、保护边界与内核结构</span></a></li></ol></details><details><summary>第 2 章 · 进程、调度与实时性</summary><ol class="contents"><li><a href="../lessons/operating-systems-2-1.html"><span class="lesson-number">2.1</span><span>进程状态、创建与等待</span></a></li><li><a href="../lessons/computer-systems-3-5.html"><span class="lesson-number">2.2</span><span>调度、响应时间与资源限制</span></a></li><li><a href="../lessons/computer-systems-3-7.html"><span class="lesson-number">2.3</span><span>抢占、中断与实时调度</span></a></li></ol></details><details><summary>第 3 章 · 线程与同步</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-2.html"><span class="lesson-number">3.1</span><span>线程、并发与共享状态</span></a></li><li><a href="../lessons/operating-systems-3-2.html"><span class="lesson-number">3.2</span><span>互斥锁、条件变量与信号量</span></a></li><li><a href="../lessons/operating-systems-3-3.html"><span class="lesson-number">3.3</span><span>死锁、饥饿与活性</span></a></li><li><a href="../lessons/computer-systems-3-6.html"><span class="lesson-number">3.4</span><span>内存模型、先行发生与原子操作</span></a></li></ol></details><details><summary>第 4 章 · 虚拟内存与地址空间</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-3.html"><span class="lesson-number">4.1</span><span>虚拟内存、地址空间与分页</span></a></li><li><a href="../lessons/operating-systems-4-2.html"><span class="lesson-number">4.2</span><span>缺页、按需分配与页面置换</span></a></li><li><a href="../lessons/operating-systems-4-3.html"><span class="lesson-number">4.3</span><span>写时复制、内存映射与共享页</span></a></li></ol></details><details><summary>第 5 章 · 输入输出、文件与持久化</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-4.html"><span class="lesson-number">5.1</span><span>文件系统、文件描述符与持久化</span></a></li><li><a href="../lessons/operating-systems-5-2.html"><span class="lesson-number">5.2</span><span>阻塞、缓冲与设备完成</span></a></li><li><a href="../lessons/operating-systems-5-3.html"><span class="lesson-number">5.3</span><span>磁盘布局、页缓存与读写策略</span></a></li><li><a href="../lessons/operating-systems-5-4.html"><span class="lesson-number">5.4</span><span>日志、持久性与崩溃恢复</span></a></li></ol></details><details><summary>第 6 章 · 权限、隔离与虚拟化</summary><ol class="contents"><li><a href="../lessons/operating-systems-6-1.html"><span class="lesson-number">6.1</span><span>用户身份、访问权限与进程隔离</span></a></li><li><a href="../lessons/operating-systems-6-2.html"><span class="lesson-number">6.2</span><span>虚拟机、容器与资源配额</span></a></li><li><a href="../lessons/operating-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合练习与系统观测</span></a></li></ol></details><details><summary>第 7 章 · 内核机制的测量和验证</summary><ol class="contents"><li><a href="../lessons/os-concurrency-invariants.html"><span class="lesson-number">7.1</span><span>临界区不变式、锁顺序与内存可见性</span></a></li><li><a href="../lessons/os-scheduler-accounting.html"><span class="lesson-number">7.2</span><span>调度延迟、响应时间与公平性</span></a></li><li><a href="../lessons/os-memory-faults.html"><span class="lesson-number">7.3</span><span>转换后备缓冲区、缺页开销与工作集</span></a></li><li><a href="../lessons/os-crash-consistency.html"><span class="lesson-number">7.4</span><span>崩溃一致性、持久化顺序与日志回放</span></a></li><li><a href="../lessons/os-kernel-lab-report.html"><span class="lesson-number">7.5</span><span>内核机制实验与事件归因</span></a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html"><span class="lesson-number">7.6</span><span>持久化顺序与可重复恢复</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">用户态、内核态与陷入</a></li><li><a href="#method">系统调用、异常与异步中断</a></li><li><a href="#mechanism">特权级切换与调度切换</a></li><li><a href="#example">例题 · 缓存读取与系统调用路径</a></li><li><a href="#exercise">练习 · 除零异常的控制转移</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 程序如何向内核请求服务</p>
+        <h1>用户态、内核态与陷入</h1>
+        <p class="translation" lang="en">(Privilege Modes and Traps)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-3-1.html">《操作系统》1.1 进程 (process)、系统调用 (system call) 与运行环境 (runtime environment)</a></li></ul></section><p><strong>特权与入口</strong>　用户态限制普通程序可执行的指令和可访问的内存。内核态允许操作系统管理页表、设备和调度等资源。处理器通过预先设置的入口把控制权交给受信任的内核代码，使程序能够请求服务，同时让权限检查由内核完成。</p>
+<section class="topic" id="concept"><h2>用户态、内核态与陷入</h2><div class="formal definition">
+<h3>定义 1.2.1</h3>
+<p>用户态限制特权指令和可访问页；内核态可执行受保护操作。同步陷入由当前指令触发，例如系统调用或异常；外部设备中断则与当前指令的业务含义无关。</p>
+</div>
+<p>应用可以申请读取文件，一个普通读指令却不能任意访问内核内存。处理器要把受保护的操作交给指定入口。</p>
+</section><section class="topic" id="method"><h2>系统调用、异常与异步中断</h2><p>陷入时保存可恢复的用户上下文并转至受控内核入口，内核验证参数与权限，处理后返回。在同一进程中完成的用户态与内核态切换不必伴随进程调度。</p>
+<p><strong>进入的原因</strong>　系统调用由程序主动发出，缺页等同步异常与当前指令相关，设备完成中断则可能在无关指令的执行期间到达。三者都可能触发受控的处理流程，却不能根据「进入了内核」反推出相同成因。处理器和内核需保存返回位置以及恢复用户执行所需的状态，检查参数、处理事件并选择后继执行位置。</p>
+<p><strong>两份记录</strong>　若统计系统调用开销，应记录同一线程进入、返回的时刻。若统计调度切换，还要观察运行线程标识何时改变。一次读取若立即从缓存满足，可能有两次特权级变化而没有换线程。若需要设备数据，原线程可在内核中等待，另一个线程运行，稍后再由调度器恢复。两种时间线对应不同的延迟来源。</p>
+</section><section class="topic" id="mechanism"><h2>特权级切换与调度切换</h2><p>一个读请求可沿“用户执行 → 受控入口 → 内核检查 → 同一线程返回”完成，全程仍属于同一线程。若数据未就绪，才可能在内核内把它标为等待，保存必要的调度上下文，让另一线程运行。数据到达一般先把它变为就绪；要等再次获 CPU，原来的用户代码才继续。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>缓存读取与系统调用路径</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>假定一次 read 的数据已缓存，另一次要等待磁盘。比较执行上下文。两次操作何时切换到内核态？哪一次还可能调度另一个线程？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两次都经系统调用进入内核并检查文件描述符。命中缓存可复制后返回；磁盘未完成时调用线程可能阻塞，调度器转而运行其他线程，完成后再唤醒。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 除零异常的控制转移</h2><section class="practice">
+<p>若指令发生除零异常，它与键盘输入中断的来源有什么区别？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>除零与当前指令同步且可定位；键盘输入由外部设备到达，与当时用户正在执行的算术指令无直接因果关系。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 用户态、内核态与陷入</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-1.html">1.1 进程、系统调用与运行环境<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-6-1.html">6.1 内存映射 I/O、轮询与中断<span>计算机组成原理 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-1-4.html">《计算机基础与系统》1.4 用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</a></li><li><a href="../lessons/operating-systems-1-3.html">《操作系统》1.3 内核 (kernel)、保护边界 (protection boundary) 与内核结构 (kernel structure)</a></li><li><a href="../lessons/computer-systems-3-7.html">《操作系统》2.3 抢占 (preemption)、中断 (interrupt) 与实时调度 (real-time scheduling)</a></li><li><a href="../lessons/computer-systems-3-3.html">《操作系统》4.1 虚拟内存 (virtual memory)、地址空间 (address space) 与分页 (paging)</a></li><li><a href="../lessons/operating-systems-6-1.html">《操作系统》6.1 用户身份 (user identity)、访问权限 (access permission) 与进程隔离 (process isolation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能让应用自行指定任意内核返回地址？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>受控入口与返回状态是权限边界的一部分。硬件和内核需保证返回到正确的权限级与已验证的上下文。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

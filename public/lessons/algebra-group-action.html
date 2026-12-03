@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 群作用、轨道与稳定子 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 群作用、轨道与稳定子</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-9-1.html">1.1 群、子群与对称性<span>抽象代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/algebra-cosets.html">1.2 陪集、指数与拉格朗日定理<span>抽象代数 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/algebra-sylow.html">《抽象代数》5.1 Sylow 定理 (Sylow theorems)、正规化子 (normalizer) 与共轭作用 (conjugation action)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/abstract-algebra.html">抽象代数</a></h2>
+      <details><summary>第 1 章 · 对称性、群与陪集</summary><ol class="contents"><li><a href="../lessons/mathematics-9-1.html"><span class="lesson-number">1.1</span><span>群、子群与对称性</span></a></li><li><a href="../lessons/algebra-cosets.html"><span class="lesson-number">1.2</span><span>陪集、指数与拉格朗日定理</span></a></li></ol></details><details open><summary>第 2 章 · 映射怎样保留运算</summary><ol class="contents"><li><a href="../lessons/mathematics-9-2.html"><span class="lesson-number">2.1</span><span>同态与商群</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>群作用、轨道与稳定子</span></a></li></ol></details><details><summary>第 3 章 · 从环走到域</summary><ol class="contents"><li><a href="../lessons/mathematics-9-3.html"><span class="lesson-number">3.1</span><span>环、域与素数阶有限域</span></a></li><li><a href="../lessons/algebra-quotient-fields.html"><span class="lesson-number">3.2</span><span>多项式环、理想与不可约多项式</span></a></li><li><a href="../lessons/algebra-quotient-ring.html"><span class="lesson-number">3.3</span><span>环同态、商环与四元域的构造</span></a></li></ol></details><details><summary>第 4 章 · 有限域与纠错码</summary><ol class="contents"><li><a href="../lessons/mathematics-9-4.html"><span class="lesson-number">4.1</span><span>代数编码与纠错</span></a></li><li><a href="../lessons/algebra-coding-syndromes.html"><span class="lesson-number">4.2</span><span>生成矩阵、校验矩阵与伴随式</span></a></li></ol></details><details><summary>第 5 章 · 有限群与 Galois 理论</summary><ol class="contents"><li><a href="../lessons/algebra-sylow.html"><span class="lesson-number">5.1</span><span>Sylow 定理、正规化子与共轭作用</span></a></li><li><a href="../lessons/algebra-field-extensions.html"><span class="lesson-number">5.2</span><span>域扩张、极小多项式与塔式定理</span></a></li><li><a href="../lessons/algebra-splitting-fields.html"><span class="lesson-number">5.3</span><span>分裂域、正规扩张与可分性</span></a></li><li><a href="../lessons/algebra-galois-correspondence.html"><span class="lesson-number">5.4</span><span>Galois 群与基本对应</span></a></li><li><a href="../lessons/algebra-structure-proof.html"><span class="lesson-number">5.5</span><span>根式可解性与可解群</span></a></li><li><a href="../lessons/algebra-structure-proof-mastery.html"><span class="lesson-number">5.6</span><span>双二次扩张的中间域</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">作用公理、轨道与稳定子</a></li><li><a href="#derivation-detail">轨道–稳定子定理</a></li><li><a href="#example">例题 · 正方形顶点的稳定子</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 映射怎样保留运算</p>
+        <h1>群作用、轨道与稳定子</h1>
+        <p class="translation" lang="en">(group action, orbit, and stabilizer)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-9-1.html">《抽象代数》1.1 群 (group)、子群 (subgroup) 与对称性 (symmetry)</a></li><li><a href="../lessons/algebra-cosets.html">《抽象代数》1.2 陪集 (coset)、指数 (index) 与拉格朗日定理 (Lagrange&#x27;s theorem)</a></li></ul></section><p><strong>群作用</strong>　群 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math></span> 作用在集合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 上，表示每个群元素都给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 的一个可逆变换，且复合与群乘法相容，即 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi><mo>&#x000B7;</mo><mi>x</mi><mo>&#x0003D;</mo><mi>x</mi></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x000B7;</mo><mi>x</mi><mo>&#x0003D;</mo><mi>g</mi><mo>&#x000B7;</mo><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo>&#x000B7;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。轨道由可到达的位置组成，稳定子 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>G</mi><mi>x</mi></msub></mrow></math></span> 由所有保持 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 不动的元素组成。</p>
+<section class="topic" id="method"><h2>作用公理、轨道与稳定子</h2><p>映射 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo>&#x021A6;</mo><mi>g</mi><mo>&#x000B7;</mo><mi>x</mi></mrow></math></span> 的每条纤维恰为稳定子的一个左陪集，所以有限群满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>G</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x0007C;</mo><mo>Orb</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mspace width="0.167em" /><mo stretchy="false">&#x0007C;</mo><mo>Stab</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math></span>。</p>
+</section><section class="topic" id="derivation-detail"><h2>轨道–稳定子定理</h2><p><strong>轨道作为划分</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003D;</mo><mi>g</mi><mo>&#x000B7;</mo><mi>x</mi></mrow></math></span>，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><msup><mi>g</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x000B7;</mo><mi>y</mi></mrow></math></span>，两个点能互相到达。若再有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi><mo>&#x0003D;</mo><mi>h</mi><mo>&#x000B7;</mo><mi>y</mi></mrow></math></span>，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>h</mi><mi>g</mi><mo stretchy="false">&#x00029;</mo><mo>&#x000B7;</mo><mi>x</mi></mrow></math></span>。加上单位元固定每点，属于同一轨道构成等价关系，从而把对象集合分成互不相交的对称类型。轨道–稳定子公式进一步回答每一类究竟有多少个不同对象。</p>
+<p><strong>位置与陪集的对应</strong>　定义 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi><mo>&#x0002F;</mo><msub><mi>G</mi><mi>x</mi></msub><mo>&#x02192;</mo><mi>G</mi><mi>x</mi></mrow></math></span>，将左陪集 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><msub><mi>G</mi><mi>x</mi></msub></mrow></math></span> 送到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo>&#x000B7;</mo><mi>x</mi></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo>&#x000B7;</mo><mi>x</mi><mo>&#x0003D;</mo><mi>h</mi><mo>&#x000B7;</mo><mi>x</mi></mrow></math></span>，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>h</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>g</mi></mrow></math></span> 固定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>，恰好等价于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><msub><mi>G</mi><mi>x</mi></msub><mo>&#x0003D;</mo><mi>h</mi><msub><mi>G</mi><mi>x</mi></msub></mrow></math></span>。这给出双射，有限群中于是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>G</mi><mi>x</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x0007C;</mo><mi>G</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>G</mi><mi>x</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></math></span>。它只主张两个集合一一对应，即使稳定子不正规也成立。对于正方形，作用于一个顶点和作用于一条对角线会有不同的稳定子，不能只知道群有八个元素就断定每个对象的轨道都有八个位置。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>正方形顶点的稳定子</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>正方形全体对称有 8 个，作用于四个顶点。求一个顶点的稳定子并判断中心的稳定子。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>顶点可送到四个位置，轨道大小 4，故稳定子有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>2</mn></mrow></math></span> 个，即恒等和过该顶点及对角顶点的反射。中心的轨道只有中心，故全部 8 个变换都稳定它。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>只让四个旋转动作参与，顶点稳定子变为多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>四个位置仍都可达，故稳定子大小 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，仅恒等。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 群作用、轨道与稳定子</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-9-1.html">1.1 群、子群与对称性<span>抽象代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/algebra-cosets.html">1.2 陪集、指数与拉格朗日定理<span>抽象代数 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/algebra-sylow.html">《抽象代数》5.1 Sylow 定理 (Sylow theorems)、正规化子 (normalizer) 与共轭作用 (conjugation action)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何同一轨道上的不同点稳定子大小相同？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003D;</mo><mi>g</mi><mi>x</mi></mrow></math></span>，则稳定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 的元素恰为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mspace width="0.167em" /><mo>Stab</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><msup><mi>g</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math></span>，共轭保持大小。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

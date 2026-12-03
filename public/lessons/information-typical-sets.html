@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 典型集、渐近等分性质与无记忆信源的近无损定长压缩定理 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 典型集、渐近等分性质与无记忆信源的近无损定长压缩定理</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/information-chain-rules.html">1.2 条件熵、链式法则与 Gibbs 不等式<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-5.html">4.2 大数定律与中心极限定理<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/information-prefix-codes.html">2.1 前缀码、Kraft 不等式与 Huffman 编码<span>信息论 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/information-channel-capacity.html">《信息论》3.2 信道容量 (channel capacity) 与二元对称信道 (binary symmetric channel, BSC)</a></li><li><a href="../lessons/information-dependent-sources.html">《信息论》4.2 熵率 (entropy rate) 与有记忆信源 (source with memory)</a></li><li><a href="../lessons/information-coding-achievability.html">《信息论》5.2 随机编码 (random coding)、联合典型性 (joint typicality) 与可达性 (achievability)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/information-theory.html">信息论</a></h2>
+      <details><summary>第 1 章 · 几种信息量怎样计算</summary><ol class="contents"><li><a href="../lessons/mathematics-10-3.html"><span class="lesson-number">1.1</span><span>熵、互信息与相对熵</span></a></li><li><a href="../lessons/information-chain-rules.html"><span class="lesson-number">1.2</span><span>条件熵、链式法则与 Gibbs 不等式</span></a></li></ol></details><details open><summary>第 2 章 · 无损压缩与信源编码</summary><ol class="contents"><li><a href="../lessons/information-prefix-codes.html"><span class="lesson-number">2.1</span><span>前缀码、Kraft 不等式与 Huffman 编码</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>典型集、渐近等分性质与无记忆信源的近无损定长压缩定理</span></a></li></ol></details><details><summary>第 3 章 · 噪声信道与信息边界</summary><ol class="contents"><li><a href="../lessons/information-data-processing.html"><span class="lesson-number">3.1</span><span>数据处理不等式与马尔可夫结构</span></a></li><li><a href="../lessons/information-channel-capacity.html"><span class="lesson-number">3.2</span><span>信道容量与二元对称信道</span></a></li><li><a href="../lessons/information-gaussian-channel.html"><span class="lesson-number">3.3</span><span>微分熵与高斯信道</span></a></li></ol></details><details><summary>第 4 章 · 信息论在统计中的应用</summary><ol class="contents"><li><a href="../lessons/information-cross-entropy.html"><span class="lesson-number">4.1</span><span>交叉熵、对数损失与分布拟合</span></a></li><li><a href="../lessons/information-dependent-sources.html"><span class="lesson-number">4.2</span><span>熵率与有记忆信源</span></a></li></ol></details><details><summary>第 5 章 · 通信与有损压缩的可达界</summary><ol class="contents"><li><a href="../lessons/information-fano.html"><span class="lesson-number">5.1</span><span>Fano 不等式与信道编码反定理</span></a></li><li><a href="../lessons/information-coding-achievability.html"><span class="lesson-number">5.2</span><span>随机编码、联合典型性与可达性</span></a></li><li><a href="../lessons/information-rate-distortion.html"><span class="lesson-number">5.3</span><span>率失真函数与有损压缩</span></a></li><li><a href="../lessons/information-finite-blocklength.html"><span class="lesson-number">5.4</span><span>有限码长、误码率与传输速率</span></a></li><li><a href="../lessons/information-finite-blocklength-mastery.html"><span class="lesson-number">5.5</span><span>重复码与相关信道</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">渐近等分性质与定长信源编码</a></li><li><a href="#example">例题 · 稀疏二元信源的典型集</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 无损压缩与信源编码</p>
+        <h1>典型集、渐近等分性质与无记忆信源的近无损定长压缩定理</h1>
+        <p class="translation" lang="en">(typical sets, the asymptotic equipartition property, and fixed-length source coding)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/information-chain-rules.html">《信息论》1.2 条件熵 (conditional entropy)、链式法则 (chain rule) 与 Gibbs 不等式 (Gibbs&#x27; inequality)</a></li><li><a href="../lessons/mathematics-5-5.html">《概率论》4.2 大数定律 (law of large numbers, LLN) 与中心极限定理 (central limit theorem, CLT)</a></li></ul></section><p><strong>典型集</strong>　有限字母独立同分布信源的每符号负对数概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msub><mi>log</mi><mn>2</mn></msub><mi>p</mi><mo stretchy="false">&#x00028;</mo><msup><mi>X</mi><mi>n</mi></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是独立自信息的平均，因而依概率趋近熵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span>。这称为渐近等分性质（AEP）。在典型集合内，每个长序列的概率都位于以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>n</mi><mi>H</mi></mrow></msup></mrow></math></span> 为中心的指数尺度内。</p>
+<section class="topic" id="method"><h2>渐近等分性质与定长信源编码</h2><p>典型集取上述值落在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mi>&#x000B1;</mi><mi>&#x003B4;</mi></mrow></math></span> 的序列，概率趋一且大小至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mi>n</mi><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo>&#x0002B;</mo><mi>&#x003B4;</mi><mo stretchy="false">&#x00029;</mo></mrow></msup></mrow></math></span>。用索引编码典型序列，其他宣告错误，则任意 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x0003E;</mo><mi>H</mi></mrow></math></span> 可近无损定长压缩。反之 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x0003C;</mo><mi>H</mi></mrow></math></span> 的索引只能覆盖典型集中趋零的质量，无法可靠恢复。</p>
+<p><strong>可达性与反向计数</strong>　给定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，典型串概率在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>n</mi><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo>&#x0002B;</mo><mi>&#x003B4;</mi><mo stretchy="false">&#x00029;</mo></mrow></msup></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>n</mi><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo>&#x02212;</mo><mi>&#x003B4;</mi><mo stretchy="false">&#x00029;</mo></mrow></msup></mrow></math></span> 之间，且其总概率趋一。由总质量最多一，典型串数不超过 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mi>n</mi><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo>&#x0002B;</mo><mi>&#x003B4;</mi><mo stretchy="false">&#x00029;</mo></mrow></msup></mrow></math></span>，可为每条典型串编号，对例外串允许报错。反过来，任意至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mi>n</mi><mi>R</mi></mrow></msup></mrow></math></span> 个可无误区分的典型串，总质量不超过 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mi>n</mi><mi>R</mi></mrow></msup><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>n</mi><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo>&#x02212;</mo><mi>&#x003B4;</mi><mo stretchy="false">&#x00029;</mo></mrow></msup></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x0003C;</mo><mi>H</mi><mo>&#x02212;</mo><mi>&#x003B4;</mi></mrow></math></span>，这部分概率趋零，再加上非典型串概率也趋零，无法维持低错率。结论依赖允许少量编码错误，不意味着所有长度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 的串都同时可压到该长度。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>稀疏二元信源的典型集</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>独立比特取 1 的概率 0.1，熵约 0.469 比特。比较 0.55 与 0.40 比特/符号长块编码的可达性。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>对 0.55 可选 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi><mo>&#x0003D;</mo><mn>0.04</mn></mrow></math></span>，典型数至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>0.509</mn><mi>n</mi></mrow></msup></mrow></math></span>，固定长预算约 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>0.55</mn><mi>n</mi></mrow></msup></mrow></math></span> 足够，块错误率渐近可趋零。对 0.40 选 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi><mo>&#x0003D;</mo><mn>0.02</mn></mrow></math></span>，每个典型串概率至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mn>0.449</mn><mi>n</mi></mrow></msup></mrow></math></span>，仅 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>0.40</mn><mi>n</mi></mrow></msup></mrow></math></span> 个索引覆盖的典型质量趋零。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>是否能保证所述 0.55 编码覆盖每一个可能的长度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 比特串？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。全部 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow></math></span> 个串都可能出现，固定预算较小，只承诺对模型下绝大多数质量可恢复。</p>
+</details>
+</section>
+<p>相关应用见<a href="information-prefix-codes.html">信息论 2.1</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 典型集、渐近等分性质与无记忆信源的近无损定长压缩定理</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/information-chain-rules.html">1.2 条件熵、链式法则与 Gibbs 不等式<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-5.html">4.2 大数定律与中心极限定理<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/information-prefix-codes.html">2.1 前缀码、Kraft 不等式与 Huffman 编码<span>信息论 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/information-channel-capacity.html">《信息论》3.2 信道容量 (channel capacity) 与二元对称信道 (binary symmetric channel, BSC)</a></li><li><a href="../lessons/information-dependent-sources.html">《信息论》4.2 熵率 (entropy rate) 与有记忆信源 (source with memory)</a></li><li><a href="../lessons/information-coding-achievability.html">《信息论》5.2 随机编码 (random coding)、联合典型性 (joint typicality) 与可达性 (achievability)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么每个典型序列的概率都很小，典型集总概率却很大？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>典型序列数量随 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 指数增长，单串小质量在大量序列上累加可接近一。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

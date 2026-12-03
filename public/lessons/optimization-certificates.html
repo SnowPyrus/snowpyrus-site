@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.2 对偶证书、对偶间隙与残差 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 对偶证书、对偶间隙与残差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/optimization-duality.html">3.3 拉格朗日对偶、强对偶、互补松弛与 KKT 条件<span>最优化 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-9.html">3.4 投影梯度、二次规划与约束求解<span>最优化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/optimization-admm.html">《最优化》6.2 交替方向乘子法 (alternating direction method of multipliers, ADMM) 与分裂残差 (splitting residual)</a></li><li><a href="../lessons/optimization-solver-study-mastery.html">《最优化》6.4 稀疏回归的可核对最优值 (primal and dual certificates)</a></li><li><a href="../lessons/physical-ai-mpc-feasibility.html">《物理人工智能》8.3 滚动时域控制 (receding-horizon control)、终端约束 (terminal constraint) 与递归可行性 (recursive feasibility)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/optimization.html">最优化</a></h2>
+      <details><summary>第 1 章 · 怎样写成优化问题</summary><ol class="contents"><li><a href="../lessons/mathematics-6-1.html"><span class="lesson-number">1.1</span><span>目标函数与可行域</span></a></li><li><a href="../lessons/optimization-linear-programming.html"><span class="lesson-number">1.2</span><span>线性规划与极点</span></a></li></ol></details><details><summary>第 2 章 · 无约束优化</summary><ol class="contents"><li><a href="../lessons/mathematics-6-2.html"><span class="lesson-number">2.1</span><span>梯度下降与学习率</span></a></li><li><a href="../lessons/optimization-newton-linesearch.html"><span class="lesson-number">2.2</span><span>线搜索、牛顿法与下降方向</span></a></li></ol></details><details><summary>第 3 章 · 凸性、约束与对偶</summary><ol class="contents"><li><a href="../lessons/optimization-convexity.html"><span class="lesson-number">3.1</span><span>凸集、凸函数与 Jensen 不等式</span></a></li><li><a href="../lessons/mathematics-6-3.html"><span class="lesson-number">3.2</span><span>凸优化与拉格朗日函数</span></a></li><li><a href="../lessons/optimization-duality.html"><span class="lesson-number">3.3</span><span>拉格朗日对偶、强对偶、互补松弛与 KKT 条件</span></a></li><li><a href="../lessons/mathematics-6-9.html"><span class="lesson-number">3.4</span><span>投影梯度、二次规划与约束求解</span></a></li></ol></details><details><summary>第 4 章 · 非线性、随机与不可微目标</summary><ol class="contents"><li><a href="../lessons/mathematics-6-8.html"><span class="lesson-number">4.1</span><span>非线性最小二乘与可识别性</span></a></li><li><a href="../lessons/mathematics-6-7.html"><span class="lesson-number">4.2</span><span>随机优化与收敛诊断</span></a></li><li><a href="../lessons/optimization-proximal.html"><span class="lesson-number">4.3</span><span>次梯度、近端算子与稀疏优化</span></a></li></ol></details><details open><summary>第 5 章 · 最优性与收敛性分析</summary><ol class="contents"><li><a href="../lessons/optimization-rates.html"><span class="lesson-number">5.1</span><span>光滑性、强凸性与收敛率</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.2</span><span>对偶证书、对偶间隙与残差</span></a></li><li><a href="../lessons/optimization-globalization.html"><span class="lesson-number">5.3</span><span>信赖域、模型充分下降与停机条件</span></a></li></ol></details><details><summary>第 6 章 · 大规模凸优化与分裂方法</summary><ol class="contents"><li><a href="../lessons/optimization-proximal-gradient.html"><span class="lesson-number">6.1</span><span>近端梯度、复合目标与软阈值</span></a></li><li><a href="../lessons/optimization-admm.html"><span class="lesson-number">6.2</span><span>交替方向乘子法与分裂残差</span></a></li><li><a href="../lessons/optimization-solver-study.html"><span class="lesson-number">6.3</span><span>求解器对照与最优性校验</span></a></li><li><a href="../lessons/optimization-solver-study-mastery.html"><span class="lesson-number">6.4</span><span>稀疏回归的可核对最优值</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">原对偶界与候选解的可行性</a></li><li><a href="#example">例题 · 生产线成本的最优性证书</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.2</span> 最优性与收敛性分析</p>
+        <h1>对偶证书、对偶间隙与残差</h1>
+        <p class="translation" lang="en">(dual certificate, duality gap, and residual)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/optimization-duality.html">《最优化》3.3 拉格朗日对偶、强对偶、互补松弛与 KKT 条件 (Lagrange duality, strong duality, complementary slackness, and KKT conditions)</a></li><li><a href="../lessons/mathematics-6-9.html">《最优化》3.4 投影梯度 (projected gradient)、二次规划 (quadratic programming, QP) 与约束求解</a></li></ul></section><p><strong>最优性间隙</strong>　对最小化问题，若已知原可行值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span> 与对偶可行值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span>，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo>&#x02264;</mo><msup><mi>p</mi><mo>&#x0002A;</mo></msup><mo>&#x02264;</mo><mi>U</mi></mrow></math></span>。差值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x02212;</mo><mi>D</mi></mrow></math></span> 同时上界原解的次优性与对偶解尚可改进的幅度。两端必须在各自的问题中可行，才有这一机器可复核的含义。</p>
+<section class="topic" id="method"><h2>原对偶界与候选解的可行性</h2><p>原始残差检查约束，驻点残差检查一阶条件，间隙检查目标差。不同量的单位和尺度可能不同，不能把一个小残差直接当作同样大小的目标误差。</p>
+<p><strong>残差和目标单位</strong>　设线性规划为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>min</mo><msup><mi>c</mi><mi>T</mi></msup><mi>x</mi></mrow></math></span>，约束 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>b</mi><mo>&#x0002C;</mo><mi>x</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>，其对偶约束是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>A</mi><mi>T</mi></msup><mi>y</mi><mo>&#x02264;</mo><mi>c</mi></mrow></math></span>。任意可行对满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>c</mi><mi>T</mi></msup><mi>x</mi><mo>&#x02212;</mo><msup><mi>b</mi><mi>T</mi></msup><mi>y</mi><mo>&#x0003D;</mo><msup><mi>x</mi><mi>T</mi></msup><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo>&#x02212;</mo><msup><mi>A</mi><mi>T</mi></msup><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>x</mi><mo>&#x02260;</mo><mi>b</mi></mrow></math></span>，同一计算多出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>y</mi><mi>T</mi></msup><mo stretchy="false">&#x00028;</mo><mi>A</mi><mi>x</mi><mo>&#x02212;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，符号未知，简单相减可能给负的表观间隙。因此应分别报告原可行误差、对偶约束违反量和目标间隙。将目标整体乘 100 会使间隙也乘 100，却未改变决策，比较阈值时须写明目标单位与归一化方式。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>生产线成本的最优性证书</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>最小化 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mi>x</mi><mo>&#x0002B;</mo><mn>2</mn><mi>y</mi></mrow></math></span>，约束 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo>&#x02265;</mo><mn>4</mn><mo>&#x0002C;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>。给成本下界并核验候选 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>因 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mi>x</mi><mo>&#x0002B;</mo><mn>2</mn><mi>y</mi><mo>&#x02265;</mo><mn>2</mn><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mn>8</mn></mrow></math></span>，相当于给需求约束乘子 2，它不超过两种单位成本，故对偶可行。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 成本 9，间隙 1；<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 成本 8，间隙零，证明最优。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>候选 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>3.9</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 报成本 7.8，是否推翻下界？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>没有，它违反需求约束 0.1，成本不能作原可行上界。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 对偶证书、对偶间隙与残差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/optimization-duality.html">3.3 拉格朗日对偶、强对偶、互补松弛与 KKT 条件<span>最优化 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-9.html">3.4 投影梯度、二次规划与约束求解<span>最优化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/optimization-admm.html">《最优化》6.2 交替方向乘子法 (alternating direction method of multipliers, ADMM) 与分裂残差 (splitting residual)</a></li><li><a href="../lessons/optimization-solver-study-mastery.html">《最优化》6.4 稀疏回归的可核对最优值 (primal and dual certificates)</a></li><li><a href="../lessons/physical-ai-mpc-feasibility.html">《物理人工智能》8.3 滚动时域控制 (receding-horizon control)、终端约束 (terminal constraint) 与递归可行性 (recursive feasibility)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>若原对偶可行值间隙仅为 0.03，能断言决策变量也离最优点不超 0.03 吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不能。间隙控制目标值，位置误差还需强凸等额外增长条件。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

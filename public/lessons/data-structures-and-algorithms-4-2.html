@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 动态规划与状态转移 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 动态规划与状态转移</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-3.html">1.3 递归与分治<span>数据结构与算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-3-2.html">《离散与优化建模》2.1 图建模、网络优化与分阶段决策 (graph modeling, network optimization, and multistage decisions)</a></li><li><a href="../lessons/data-structures-and-algorithms-4-4.html">《数据结构与算法》4.4 编辑距离 (edit distance) 与解的重建 (solution reconstruction)</a></li><li><a href="../lessons/advanced-algorithms-2-2.html">《高级算法》2.2 负边权最短路 (shortest paths with negative weights) 与松弛 (relaxation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-structures-and-algorithms.html">数据结构与算法</a></h2>
+      <details><summary>第 1 章 · 怎样分析一个算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>输入规模与渐近复杂度</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>循环不变式与终止性</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>递归与分治</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>递归树与主定理</span></a></li></ol></details><details><summary>第 2 章 · 线性结构与查找</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>数组与链表</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>栈与队列</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>散列表与冲突</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>双端队列与滑动窗口</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>位运算、位图与位集</span></a></li></ol></details><details><summary>第 3 章 · 树、优先级与有序数据</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>有序数组的二分查找、二叉搜索树与树遍历</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>堆与优先队列</span></a></li><li><a href="../lessons/dsa-comparison-sorts.html"><span class="lesson-number">3.3</span><span>归并排序与快速排序的稳定性、额外空间和最坏时间</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-3.html"><span class="lesson-number">3.4</span><span>比较排序的决策树与最坏情形下界</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-4.html"><span class="lesson-number">3.5</span><span>计数排序与基数排序</span></a></li></ol></details><details open><summary>第 4 章 · 经典算法设计方法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>贪心算法与交换论证</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>动态规划与状态转移</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>回溯与剪枝</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>编辑距离与解的重建</span></a></li></ol></details><details><summary>第 5 章 · 图算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>广度优先搜索与深度优先搜索</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>拓扑排序与有向无环图</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>最短路径与 Dijkstra 算法</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>并查集与最小生成树</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>二分图、割点与图结构校验</span></a></li></ol></details><details><summary>第 6 章 · 字符串、索引与综合练习</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>模式匹配与前缀函数</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>字典树与前缀索引</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>区间处理与扫描线</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与算法验证</span></a></li></ol></details><details><summary>第 7 章 · 数据结构设计与复杂度证据</summary><ol class="contents"><li><a href="../lessons/dsa-amortized-certificate.html"><span class="lesson-number">7.1</span><span>势能法、摊还复杂度与扩容策略</span></a></li><li><a href="../lessons/dsa-union-find-bounds.html"><span class="lesson-number">7.2</span><span>路径压缩、按秩合并与并查集复杂度</span></a></li><li><a href="../lessons/dsa-hash-analysis.html"><span class="lesson-number">7.3</span><span>装载因子、期望查找成本与哈希假设</span></a></li><li><a href="../lessons/dsa-order-statistics.html"><span class="lesson-number">7.4</span><span>子树大小、秩查询与选择查询</span></a></li><li><a href="../lessons/dsa-implementation-study.html"><span class="lesson-number">7.5</span><span>差分检验、最坏情形负载与性能基准</span></a></li><li><a href="../lessons/dsa-implementation-study-mastery.html"><span class="lesson-number">7.6</span><span>回滚并查集与离线动态连通性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">动态规划与状态转移</a></li><li><a href="#method">状态充分性、边界与计算次序</a></li><li><a href="#mechanism">最优值递推的双向证明</a></li><li><a href="#example">例题 · 硬币组合的状态递推</a></li><li><a href="#exercise">练习 · 库存约束下的找零</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 经典算法设计方法</p>
+        <h1>动态规划与状态转移</h1>
+        <p class="translation" lang="en">(Dynamic Programming and State Transitions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-1-3.html">《数据结构与算法》1.3 递归 (recursion) 与分治 (divide and conquer)</a></li></ul></section><p><strong>子问题状态</strong>　动态规划（dynamic programming）把重复求解的部分问题组织成状态。两个历史可以共用同一状态，前提是从此以后它们拥有相同的可行选择，且过去对目标的影响已经由状态值完整表达。状态转移列举一个最优解最后可能采取的动作，再由较小状态计算当前值。</p>
+<section class="topic" id="concept"><h2>动态规划与状态转移</h2><div class="formal definition">
+<h3>定义 4.2.1</h3>
+<p>动态规划把共享相同未来或历史信息的子问题合并为状态。递推要覆盖所有合法的最后一步，边界代表可直接判定的最小实例。</p>
+</div>
+<p>面额 1、3、4 的硬币凑 6，先拿最大的会多用一枚。枚举最后一枚的面额，却能穷尽所有方案。</p>
+</section><section class="topic" id="method"><h2>状态充分性、边界与计算次序</h2><p>无限供应且面额为正整数时，定义 D[0]=0，D[x] 为凑 x 的最少枚数。枚举 c≤x，使 D[x−c]+1 最小；不可达前驱视为无穷。由小到大填表确保依赖已知。</p>
+<p><strong>无限零钱</strong>　用正整数面值集合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> 凑出金额 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span>，目标是枚数最少。令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，不可达金额的值为无穷。对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，在所有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x02208;</mo><mi>C</mi><mo>&#x0002C;</mo><mi>c</mi><mo>&#x02264;</mo><mi>t</mi></mrow></math></span> 中取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>D</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 的最小值。每个有限候选都来自一个可行方案，因此最优解不会比它差。反过来，任一最优解删去末枚面值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 后，余下部分若还能改进，原解也就能改进。两向结论一起给出等式。</p>
+<p>若每枚硬币只允许使用一次，相同剩余金额可能对应完全不同的可用币，单独的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 已不能描述子问题。可增加「只使用前 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 枚」的状态维度，或用严格的更新方向实现等价状态。正面值还保证金额依赖指向更小数，能够按递增顺序填表。零或负面值会破坏这个顺序的论证。</p>
+</section><section class="topic" id="mechanism"><h2>最优值递推的双向证明</h2><p>对可达金额 x，任一最优方案的末枚硬币都有某种面额 c。去掉它后若剩余方案不是 x−c 的最优方案，替换得更优就会与原方案最优矛盾。反过来，任取一个可达的 x−c 的最优方案，加一枚 c 就构成 x 的可行方案。两方向合起来才得最小值等式。若面额只能各用一次，状态还得记哪些硬币已用。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>硬币组合的状态递推</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>面额为 1、3、4 的硬币都可重复使用。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示恰好凑成金额 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 所需的最少枚数。求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mn>6</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，并从表中还原一组凑成 6 的最优硬币。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>空金额不用硬币，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。对每个正金额，试着拿掉最后一枚可用硬币，然后在剩余金额的最优枚数上加一。金额从 0 到 6 的结果依次为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>2</mn></mrow></math></span>。例如，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mn>6</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mo>min</mo><mo stretchy="false">&#x0007B;</mo><mi>D</mi><mo stretchy="false">&#x00028;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>D</mi><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>D</mi><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007D;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mo>min</mo><mo stretchy="false">&#x0007B;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x0007D;</mo><mo>&#x0003D;</mo><mn>2</mn></mrow></math></span>。最小值来自 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，最后一枚是 3，剩余的 3 也用一枚 3。若只贪心地选最大的 4，余下 2 要用两枚 1，反而需三枚。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 库存约束下的找零</h2><section class="practice">
+<p>若每种面额仅一枚，为什么同一递推可能失效？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>它可反复取 3。可把“前 i 种可用”加入状态，在跳过该枚与使用该枚且转向 i−1 两种分支中选优。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 动态规划与状态转移</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-3.html">1.3 递归与分治<span>数据结构与算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-3-2.html">《离散与优化建模》2.1 图建模、网络优化与分阶段决策 (graph modeling, network optimization, and multistage decisions)</a></li><li><a href="../lessons/data-structures-and-algorithms-4-4.html">《数据结构与算法》4.4 编辑距离 (edit distance) 与解的重建 (solution reconstruction)</a></li><li><a href="../lessons/advanced-algorithms-2-2.html">《高级算法》2.2 负边权最短路 (shortest paths with negative weights) 与松弛 (relaxation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>什么情况下可以把两个前缀方案压成同一个状态？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它们必须给后续选择留下相同的可行集合和代价结构；如所剩库存不同，仅凭当前总额不能合并。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

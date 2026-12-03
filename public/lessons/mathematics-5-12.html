@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 伪随机数发生器与随机性检验 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 伪随机数发生器与随机性检验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-9.html">3.2 假设检验、检验功效与多重比较<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-4.html">2.1 整除与模运算<span>离散数学 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/statistics-bayesian-predictive.html">《数理统计》5.2 后验预测分布 (posterior predictive distribution) 与预测检验 (predictive check)</a></li><li><a href="../lessons/mathematics-10-7.html">《数理统计》5.3 马尔可夫链蒙特卡罗 (Markov chain Monte Carlo, MCMC) 与采样诊断 (sampling diagnostics)</a></li><li><a href="../lessons/mathematics-6-7.html">《最优化》4.2 随机优化 (stochastic optimization) 与收敛诊断 (convergence diagnostics)</a></li><li><a href="../lessons/mathematical-modeling-2-2.html">《随机建模与仿真》1.3 蒙特卡罗模拟 (Monte Carlo simulation) 与模拟误差 (Monte Carlo error)</a></li><li><a href="../lessons/stochastic-modeling-mc-error.html">《随机建模与仿真》1.4 模拟重复 (simulation replication)、标准误 (standard error) 与共同随机数 (common random numbers)</a></li><li><a href="../lessons/advanced-algorithms-3-5.html">《高级算法》3.5 伪随机输入 (pseudorandom input) 与随机化保证 (randomized guarantee)</a></li><li><a href="../lessons/statistical-learning-4-2.html">《统计学习》4.2 装袋 (bagging) 与随机森林 (random forest)</a></li><li><a href="../lessons/quantitative-research-5-1.html">《量化研究》5.1 随机种子 (random seed)、随机流 (random stream) 与试验复现 (experiment reproducibility)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematical-statistics.html">数理统计</a></h2>
+      <details><summary>第 1 章 · 总体、样本与估计误差</summary><ol class="contents"><li><a href="../lessons/mathematics-5-6.html"><span class="lesson-number">1.1</span><span>统计估计与抽样误差</span></a></li><li><a href="../lessons/statistics-sampling-distributions.html"><span class="lesson-number">1.2</span><span>抽样分布、标准误与枢轴量</span></a></li></ol></details><details><summary>第 2 章 · 点估计、似然与后验</summary><ol class="contents"><li><a href="../lessons/statistics-moments.html"><span class="lesson-number">2.1</span><span>矩估计、一致性与均方误差</span></a></li><li><a href="../lessons/mathematics-5-7.html"><span class="lesson-number">2.2</span><span>似然、最大似然估计与贝叶斯估计</span></a></li><li><a href="../lessons/statistics-information.html"><span class="lesson-number">2.3</span><span>充分统计量与费希尔信息</span></a></li><li><a href="../lessons/statistics-estimator-efficiency.html"><span class="lesson-number">2.4</span><span>Rao–Blackwell 改进与 Cramér–Rao 下界</span></a></li></ol></details><details><summary>第 3 章 · 区间、检验与不确定性</summary><ol class="contents"><li><a href="../lessons/mathematics-5-8.html"><span class="lesson-number">3.1</span><span>置信区间与可信区间</span></a></li><li><a href="../lessons/mathematics-5-9.html"><span class="lesson-number">3.2</span><span>假设检验、检验功效与多重比较</span></a></li><li><a href="../lessons/statistics-bootstrap.html"><span class="lesson-number">3.3</span><span>自助法与重抽样区间</span></a></li><li><a href="../lessons/statistics-most-powerful-test.html"><span class="lesson-number">3.4</span><span>Neyman–Pearson 引理与有限样本功效</span></a></li></ol></details><details><summary>第 4 章 · 回归与多元统计</summary><ol class="contents"><li><a href="../lessons/statistics-regression-inference.html"><span class="lesson-number">4.1</span><span>线性回归推断与残差诊断</span></a></li><li><a href="../lessons/mathematics-5-10.html"><span class="lesson-number">4.2</span><span>多元分布、协方差矩阵与收缩估计</span></a></li></ol></details><details open><summary>第 5 章 · 采样、近似与计算推断</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>伪随机数发生器与随机性检验</span></a></li><li><a href="../lessons/statistics-bayesian-predictive.html"><span class="lesson-number">5.2</span><span>后验预测分布与预测检验</span></a></li><li><a href="../lessons/mathematics-10-7.html"><span class="lesson-number">5.3</span><span>马尔可夫链蒙特卡罗与采样诊断</span></a></li><li><a href="../lessons/mathematics-10-8.html"><span class="lesson-number">5.4</span><span>变分推断与证据下界</span></a></li></ol></details><details><summary>第 6 章 · 估计量的极限与推断失效</summary><ol class="contents"><li><a href="../lessons/statistics-m-estimation.html"><span class="lesson-number">6.1</span><span>M 估计、一致性与渐近线性展开</span></a></li><li><a href="../lessons/statistics-delta-method.html"><span class="lesson-number">6.2</span><span>Delta 方法与渐近正态</span></a></li><li><a href="../lessons/statistics-likelihood-tests.html"><span class="lesson-number">6.3</span><span>Wald 检验、得分检验与似然比检验</span></a></li><li><a href="../lessons/statistics-sandwich.html"><span class="lesson-number">6.4</span><span>模型失配与三明治方差</span></a></li><li><a href="../lessons/statistics-inference-audit-mastery.html"><span class="lesson-number">6.5</span><span>区间覆盖率的精确枚举</span></a></li><li><a href="../lessons/statistics-inference-audit.html"><span class="lesson-number">6.6</span><span>覆盖率实验与区间有效性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">伪随机序列的周期、边际频率与序列依赖</a></li><li><a href="#example">例题 · 边缘频数与序列依赖</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 采样、近似与计算推断</p>
+        <h1>伪随机数发生器与随机性检验</h1>
+        <p class="translation" lang="en">(pseudorandom number generator, PRNG and randomness test)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-5-4.html">《概率论》3.1 联合分布 (joint distribution)、条件期望 (conditional expectation) 与协方差 (covariance)</a></li><li><a href="../lessons/mathematics-5-9.html">《数理统计》3.2 假设检验 (hypothesis testing)、检验功效 (power) 与多重比较 (multiple comparisons)</a></li></ul></section><p><strong>伪随机序列</strong>　伪随机数发生器（PRNG）用确定性状态更新和输出函数生成序列。给定算法、参数和种子，序列可复现。有限状态机终会重复某个状态，此后进入周期。周期长只限制何时重复，未说明短片段的联合分布是否适合特定模拟。</p>
+<section class="topic" id="method"><h2>伪随机序列的周期、边际频率与序列依赖</h2><p>边缘频数检验检查单次输出的分布，配对或游程检验检查序列结构。每种检验针对特定备择，需规定样本量和显著性，多次检验中偶见小 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 值也可能来自随机波动。</p>
+<p><strong>从边际到相邻对</strong>　交替输出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi></mrow></math></span> 的序列，在偶数长度样本中零与一次数完全相同。若将相邻输出作成二元组，却只有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>01</mn><mo>&#x0002C;</mo><mn>10</mn></mrow></math></span>，不会出现 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>00</mn><mo>&#x0002C;</mo><mn>11</mn></mrow></math></span>。将这个序列用于模拟两次独立投币，即使单次概率表完全平衡，同时为正面的结果仍会缺失。随机性评估因此要针对预期用途检查频数、时序依赖和多维结构，并记录重现所需的种子与版本。某一组检验未发现异常，只能说明该组统计量与所用对照模型相容。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>边缘频数与序列依赖</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>序列 01010101 循环。统计八次输出的 0、1 数目和连续七对里的 00、01、10、11 数目。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>各有四个 0、1，单项频数看似理想。邻接对依次交替，01 出现四次、10 三次、00 与 11 均为零。已知当前位就准确知道下一位，说明边缘平衡无法保证独立。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若十次独立检验各按 0.05 水平误拒，至少一次误拒概率是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>在误拒事件独立的条件下为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><msup><mn>0.95</mn><mrow><mn>10</mn></mrow></msup><mo>&#x02248;</mo><mn>0.401</mn></mrow></math></span>。现实检验若相关，不能直接套此乘积。</p>
+</details>
+</section>
+<p>相关应用见<a href="mathematics-2-4.html">离散数学 2.1</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 伪随机数发生器与随机性检验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-9.html">3.2 假设检验、检验功效与多重比较<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-4.html">2.1 整除与模运算<span>离散数学 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/statistics-bayesian-predictive.html">《数理统计》5.2 后验预测分布 (posterior predictive distribution) 与预测检验 (predictive check)</a></li><li><a href="../lessons/mathematics-10-7.html">《数理统计》5.3 马尔可夫链蒙特卡罗 (Markov chain Monte Carlo, MCMC) 与采样诊断 (sampling diagnostics)</a></li><li><a href="../lessons/mathematics-6-7.html">《最优化》4.2 随机优化 (stochastic optimization) 与收敛诊断 (convergence diagnostics)</a></li><li><a href="../lessons/mathematical-modeling-2-2.html">《随机建模与仿真》1.3 蒙特卡罗模拟 (Monte Carlo simulation) 与模拟误差 (Monte Carlo error)</a></li><li><a href="../lessons/stochastic-modeling-mc-error.html">《随机建模与仿真》1.4 模拟重复 (simulation replication)、标准误 (standard error) 与共同随机数 (common random numbers)</a></li><li><a href="../lessons/advanced-algorithms-3-5.html">《高级算法》3.5 伪随机输入 (pseudorandom input) 与随机化保证 (randomized guarantee)</a></li><li><a href="../lessons/statistical-learning-4-2.html">《统计学习》4.2 装袋 (bagging) 与随机森林 (random forest)</a></li><li><a href="../lessons/quantitative-research-5-1.html">《量化研究》5.1 随机种子 (random seed)、随机流 (random stream) 与试验复现 (experiment reproducibility)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何做模拟报告时要记种子之外还记录发生器算法？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>同一种子经不同状态转移和输出函数会产生不同序列，算法及版本也属于复现条件。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

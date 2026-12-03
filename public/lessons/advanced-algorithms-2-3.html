@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 最大流与最小割 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 最大流与最小割</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-1.html">5.1 广度优先搜索与深度优先搜索<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-1.html">1.1 目标函数与可行域<span>最优化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-matching-proof.html">《离散数学》5.3 Hall 婚配定理 (Hall&#x27;s marriage theorem) 与增广路 (augmenting path)</a></li><li><a href="../lessons/discrete-modeling-flow.html">《离散与优化建模》2.2 费用流 (min-cost flow) 与守恒约束 (flow conservation)</a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html">《离散与优化建模》4.6 运输网络的最优性证书 (optimality certificates for network flow)</a></li><li><a href="../lessons/advanced-algorithms-2-4.html">《高级算法》2.4 二分图匹配 (bipartite matching) 与最小费用流 (minimum-cost flow)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/advanced-algorithms.html">高级算法</a></h2>
+      <details><summary>第 1 章 · 进阶分析与数据结构</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>摊还分析与势能法</span></a></li><li><a href="../lessons/advanced-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>平衡搜索树与旋转</span></a></li><li><a href="../lessons/advanced-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>线段树与树状数组</span></a></li><li><a href="../lessons/advanced-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>可持久化结构与路径复制</span></a></li></ol></details><details open><summary>第 2 章 · 图上的结构与优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>强连通分量与缩点</span></a></li><li><a href="../lessons/advanced-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>负边权最短路与松弛</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>最大流与最小割</span></a></li><li><a href="../lessons/advanced-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>二分图匹配与最小费用流</span></a></li><li><a href="../lessons/advanced-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>拟阵与贪心最优性</span></a></li></ol></details><details><summary>第 3 章 · 随机算法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>随机选择与期望运行时间</span></a></li><li><a href="../lessons/advanced-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>概率尾界与成功概率放大</span></a></li><li><a href="../lessons/advanced-algorithms-3-3.html"><span class="lesson-number">3.3</span><span>拉斯维加斯算法与蒙特卡罗算法</span></a></li><li><a href="../lessons/advanced-algorithms-3-4.html"><span class="lesson-number">3.4</span><span>随机散列与随机采样</span></a></li><li><a href="../lessons/advanced-algorithms-3-5.html"><span class="lesson-number">3.5</span><span>伪随机输入与随机化保证</span></a></li></ol></details><details><summary>第 4 章 · 线性与整数优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>线性规划与多面体</span></a></li><li><a href="../lessons/advanced-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>有限维线性规划的弱对偶界与最优性证书</span></a></li><li><a href="../lessons/advanced-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>整数规划与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>线性规划算法与数值校验</span></a></li></ol></details><details><summary>第 5 章 · 怎样处理难问题</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>精确指数时间算法与分支定界</span></a></li><li><a href="../lessons/advanced-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>参数化算法与固定参数可解性</span></a></li><li><a href="../lessons/advanced-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>近似算法与近似比</span></a></li><li><a href="../lessons/advanced-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>线性规划舍入与整数性差距</span></a></li><li><a href="../lessons/advanced-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>原始–对偶近似与近似证书</span></a></li></ol></details><details><summary>第 6 章 · 数据规模和机器资源受限时怎么办</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>流式算法与摘要结构</span></a></li><li><a href="../lessons/advanced-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>外存算法与块传输</span></a></li><li><a href="../lessons/advanced-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>并行算法的工作量与关键路径</span></a></li><li><a href="../lessons/advanced-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>分布式算法与通信代价</span></a></li></ol></details><details><summary>第 7 章 · 在线、几何与谱方法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-7-1.html"><span class="lesson-number">7.1</span><span>在线算法与竞争比</span></a></li><li><a href="../lessons/advanced-algorithms-7-2.html"><span class="lesson-number">7.2</span><span>计算几何与凸包</span></a></li><li><a href="../lessons/advanced-algorithms-7-3.html"><span class="lesson-number">7.3</span><span>图拉普拉斯矩阵与谱划分</span></a></li><li><a href="../lessons/advanced-algorithms-7-4.html"><span class="lesson-number">7.4</span><span>元启发式、模拟退火、遗传算法与禁忌搜索</span></a></li><li><a href="../lessons/advanced-algorithms-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与算法选型</span></a></li></ol></details><details><summary>第 8 章 · 受限资源算法的上界和下界</summary><ol class="contents"><li><a href="../lessons/advanced-stream-sketch.html"><span class="lesson-number">8.1</span><span>频率矩、AMS 草图与相对误差</span></a></li><li><a href="../lessons/advanced-stream-lower-bounds.html"><span class="lesson-number">8.2</span><span>单向通信、Index 问题与流式空间下界</span></a></li><li><a href="../lessons/advanced-approx-certificate.html"><span class="lesson-number">8.3</span><span>可行解证书、松弛下界与近似差距</span></a></li><li><a href="../lessons/advanced-resource-evaluation-mastery.html"><span class="lesson-number">8.4</span><span>流式草图合并与随机种子</span></a></li><li><a href="../lessons/advanced-resource-evaluation.html"><span class="lesson-number">8.5</span><span>资源边界、误差分布与基线</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">最大流与最小割</a></li><li><a href="#method">残量可达性与割容量上界</a></li><li><a href="#mechanism">无增广路径的最优性证明</a></li><li><a href="#example">例题 · 四节点网络的等值流与割</a></li><li><a href="#exercise">练习 · 反向残量边的可撤销流量</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.3</span> 图上的结构与优化</p>
+        <h1>最大流与最小割</h1>
+        <p class="translation" lang="en">(Maximum Flow and Minimum Cuts)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-5-1.html">《数据结构与算法》5.1 广度优先搜索 (breadth-first search, BFS) 与深度优先搜索 (depth-first search, DFS)</a></li><li><a href="../lessons/mathematics-6-1.html">《最优化》1.1 目标函数 (objective function) 与可行域 (feasible region)</a></li></ul></section><p><strong>最大流与最小割</strong>　在有向容量网络中，流满足容量非负界和中间节点守恒。割（cut）将源点与汇点分置两侧，容量为从源侧跨到汇侧的容量总和。最大流最小割定理说明两种最优值相等，也为一次具体计算提供可直接核对的最优性证书。</p>
+<section class="topic" id="concept"><h2>最大流与最小割</h2><div class="formal definition">
+<h3>定义 2.3.1</h3>
+<p>可行流满足容量约束和内部点流守恒。残量网络含未用正向容量与可撤回流量的反向容量。最大流最小割定理给最大流值等于最小 s–t 割容量。</p>
+</div>
+<p>如何证明当前运量已最大？若能找出一组跨界管道，其总容量恰等于现有流量，就得到可检查的上下界。</p>
+</section><section class="topic" id="method"><h2>残量可达性与割容量上界</h2><p>在残量网中沿增广路增加瓶颈量，必要时经反向边修改旧分配。无增广路时令 S 为源可达集，此时由 S 到其补的边饱和、反向跨入流为零，割值等于流值。</p>
+<p>将源侧全部节点的流守恒等式相加，内部边一进一出抵消，便得流值等于跨割正向流量减反向流量，故不超过正向容量总和。反之，若残量网从源点已到不了汇点，取残量可达集为源侧。每条正向跨割原边已饱和，否则还能向外走；每条反向跨割原边流为零，否则可以沿其残量反方向走出。此时流值恰等于这条割的容量。</p>
+<p>证书由一份可行流和一条等值割组成。只列出某割的容量给出的是上界；只列出某流的值给出的是下界。若模型含下界流量或节点需求，须先按相应守恒和残量规则变换，不能直接使用零下界的检验式。</p>
+</section><section class="topic" id="mechanism"><h2>无增广路径的最优性证明</h2><p>对包含源、不包含汇的集合 S，把内部各点的流量平衡相加，所有两端都在 S 的边互相抵消，只剩源净输出等于跨出流减跨入流。前者逐边不超过容量、后者非负，任一流值不超过任一割容量。若一份可行流恰等于给出的割容量，就同时封住了可提升的空间；无需猜测是否忘记某条增广路。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>四节点网络的等值流与割</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>s→a=3，s→b=2，a→t=2，b→t=3，a→b=1。求一份最大流，列出增广轨迹，并给出同值的割作为最优性证书。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>先沿 s-a-t 送 2，再沿 s-b-t 送 2，最后 s-a-b-t 送 1，总 5。割 {s} 的出容量 3+2=5，因此该可行流最优。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 反向残量边的可撤销流量</h2><section class="practice">
+<p>若某边 u→v 容量 4 且已有流 3，仅就此边产生哪些残量？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>正向剩 1，反向有 3，可在后续增广中撤回最多 3 单位旧流。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 最大流与最小割</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-1.html">5.1 广度优先搜索与深度优先搜索<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-1.html">1.1 目标函数与可行域<span>最优化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-matching-proof.html">《离散数学》5.3 Hall 婚配定理 (Hall&#x27;s marriage theorem) 与增广路 (augmenting path)</a></li><li><a href="../lessons/discrete-modeling-flow.html">《离散与优化建模》2.2 费用流 (min-cost flow) 与守恒约束 (flow conservation)</a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html">《离散与优化建模》4.6 运输网络的最优性证书 (optimality certificates for network flow)</a></li><li><a href="../lessons/advanced-algorithms-2-4.html">《高级算法》2.4 二分图匹配 (bipartite matching) 与最小费用流 (minimum-cost flow)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么对有向割只相加从源侧指向汇侧的容量？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>流值等于跨割净流，反方向流只降低净值。任何可行流的净值都不超过源侧出边总容量。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

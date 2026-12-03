@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.4 部分可观测决策与信念状态 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 部分可观测决策与信念状态</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/artificial-intelligence-4-1.html">4.1 贝叶斯网络与条件独立<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/artificial-intelligence-5-2.html">5.2 马尔可夫决策过程与贝尔曼方程<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/physical-ai-3-3.html">3.3 传感器融合与卡尔曼滤波<span>物理人工智能 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/artificial-intelligence-1-4.html">《人工智能基础》1.4 任务环境 (task environment)、表现指标 (performance measure) 与理性行动 (rational action)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/artificial-intelligence.html">人工智能基础</a></h2>
+      <details><summary>第 1 章 · 怎样把问题写成 AI 任务</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-1-1.html"><span class="lesson-number">1.1</span><span>智能体、环境与任务目标</span></a></li><li><a href="../lessons/artificial-intelligence-1-2.html"><span class="lesson-number">1.2</span><span>状态空间、动作与代价</span></a></li><li><a href="../lessons/artificial-intelligence-1-3.html"><span class="lesson-number">1.3</span><span>基线与评估协议</span></a></li><li><a href="../lessons/artificial-intelligence-1-4.html"><span class="lesson-number">1.4</span><span>任务环境、表现指标与理性行动</span></a></li></ol></details><details><summary>第 2 章 · 搜索与对抗决策</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-2-1.html"><span class="lesson-number">2.1</span><span>无信息搜索与一致代价搜索</span></a></li><li><a href="../lessons/artificial-intelligence-2-2.html"><span class="lesson-number">2.2</span><span>启发式搜索与 A* 算法</span></a></li><li><a href="../lessons/artificial-intelligence-2-3.html"><span class="lesson-number">2.3</span><span>对抗搜索、极小极大与 α–β 剪枝</span></a></li><li><a href="../lessons/artificial-intelligence-2-4.html"><span class="lesson-number">2.4</span><span>局部搜索、爬山法与随机重启</span></a></li></ol></details><details><summary>第 3 章 · 约束、逻辑与知识表示</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-3-1.html"><span class="lesson-number">3.1</span><span>约束满足问题</span></a></li><li><a href="../lessons/artificial-intelligence-3-2.html"><span class="lesson-number">3.2</span><span>命题逻辑、可满足性与推理</span></a></li><li><a href="../lessons/artificial-intelligence-3-3.html"><span class="lesson-number">3.3</span><span>一阶逻辑与知识表示</span></a></li><li><a href="../lessons/ai-rule-unification.html"><span class="lesson-number">3.4</span><span>一阶规则推理中的替换、合一与前向链推</span></a></li></ol></details><details><summary>第 4 章 · 在不确定性下推理</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-4-1.html"><span class="lesson-number">4.1</span><span>贝叶斯网络与条件独立</span></a></li><li><a href="../lessons/artificial-intelligence-4-2.html"><span class="lesson-number">4.2</span><span>变量消元与近似推断</span></a></li><li><a href="../lessons/artificial-intelligence-4-3.html"><span class="lesson-number">4.3</span><span>效用、决策网络与信息价值</span></a></li></ol></details><details open><summary>第 5 章 · 规划与序贯决策</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-5-1.html"><span class="lesson-number">5.1</span><span>经典规划与前置条件</span></a></li><li><a href="../lessons/artificial-intelligence-5-2.html"><span class="lesson-number">5.2</span><span>马尔可夫决策过程与贝尔曼方程</span></a></li><li><a href="../lessons/artificial-intelligence-5-3.html"><span class="lesson-number">5.3</span><span>价值迭代与策略迭代</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>部分可观测决策与信念状态</span></a></li></ol></details><details><summary>第 6 章 · 怎样从交互中学习</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-6-1.html"><span class="lesson-number">6.1</span><span>多臂老虎机与探索利用权衡</span></a></li><li><a href="../lessons/artificial-intelligence-6-2.html"><span class="lesson-number">6.2</span><span>强化学习、时序差分与 Q 学习</span></a></li><li><a href="../lessons/artificial-intelligence-6-3.html"><span class="lesson-number">6.3</span><span>策略梯度与训练评估</span></a></li><li><a href="../lessons/artificial-intelligence-6-4.html"><span class="lesson-number">6.4</span><span>奖励设计与规格错设</span></a></li><li><a href="../lessons/artificial-intelligence-6-5.html"><span class="lesson-number">6.5</span><span>异策略评估与重要性加权</span></a></li><li><a href="../lessons/artificial-intelligence-6-6.html"><span class="lesson-number">6.6</span><span>离线强化学习与分布约束</span></a></li><li><a href="../lessons/artificial-intelligence-6-7.html"><span class="lesson-number">6.7</span><span>综合项目与方法选择</span></a></li></ol></details><details><summary>第 7 章 · 搜索、决策与学习的理论保证</summary><ol class="contents"><li><a href="../lessons/ai-search-guarantees.html"><span class="lesson-number">7.1</span><span>可采纳启发式、一致性与 A* 最优性</span></a></li><li><a href="../lessons/ai-bellman-contraction.html"><span class="lesson-number">7.2</span><span>Bellman 算子、收缩映射与价值迭代误差</span></a></li><li><a href="../lessons/ai-policy-improvement.html"><span class="lesson-number">7.3</span><span>策略改进、策略迭代与模型误差</span></a></li><li><a href="../lessons/ai-off-policy-coverage.html"><span class="lesson-number">7.4</span><span>行为策略覆盖、重要性权重与双重稳健估计</span></a></li><li><a href="../lessons/ai-decision-study.html"><span class="lesson-number">7.5</span><span>决策研究与反事实对照</span></a></li><li><a href="../lessons/ai-decision-study-mastery.html"><span class="lesson-number">7.6</span><span>策略价值的可识别性与覆盖缺口</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">隐状态、观测模型与信念分布</a></li><li><a href="#understanding">信念状态的充分性与信息价值</a></li><li><a href="#example">例题 · 指示灯观测下的检查决策</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.4</span> 规划与序贯决策</p>
+        <h1>部分可观测决策与信念状态</h1>
+        <p class="translation" lang="en">(Partially observable decisions and belief states)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/artificial-intelligence-4-1.html">《人工智能基础》4.1 贝叶斯网络 (Bayesian network) 与条件独立 (conditional independence)</a></li><li><a href="../lessons/artificial-intelligence-5-2.html">《人工智能基础》5.2 马尔可夫决策过程 (Markov decision process, MDP) 与贝尔曼方程 (Bellman equation)</a></li></ul></section><p><strong>部分可观测决策</strong>　部分可观测马尔可夫决策过程（partially observable Markov decision process，POMDP）允许影响决策的状态无法直接看到。维修员观察到的是指示灯，决定继续运行是否安全的却是传送带的磨损状态。同样一盏灯，在新设备和已出现多次异常的设备上可以支持不同判断，因为观察之前的证据不同。</p>
+<section class="topic" id="method"><h2>隐状态、观测模型与信念分布</h2><p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mi>t</mi></msub></mrow></math></span> 包含行动时已知的全部动作和观测历史，用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>S</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>s</mi><mo>&#x02223;</mo><msub><mi>H</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示信念状态（belief state）。它在各候选状态上的概率之和为一。这里的信念是关于环境状态的条件分布，其变化既取决于采取了什么动作，也取决于随后看到了什么。<a href="physical-ai-3-3.html">状态估计中的预测与测量融合</a></p>
+<p>采用先执行动作、再转移、最后观测的时间约定。环境模型给出转移概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mi>&#x02032;</mi></msup><mo>&#x02223;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，观测模型给出下一状态下各读数的似然 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>o</mi><mo>&#x02223;</mo><msup><mi>s</mi><mi>&#x02032;</mi></msup><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。首先根据旧信念预测动作后的状态，再利用实际观测校正。若观测具有正的模型概率，更新为</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mi>b</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>s</mi></munder><mi>P</mi><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mi>&#x02032;</mi></msup><mo>&#x02223;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><msub><mi>b</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>b</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>o</mi><mo>&#x02223;</mo><msup><mi>s</mi><mi>&#x02032;</mi></msup><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mover><mi>b</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>u</mi></msub><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>o</mi><mo>&#x02223;</mo><mi>u</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mover><mi>b</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>第一步运用全概率公式，第二步运用 Bayes 公式。分母同时也是动作后观察到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>o</mi></mrow></math></span> 的预测概率。若维修动作会消除磨损，应先通过转移模型更新状态，再解释指示灯。直接拿维修前的磨损概率乘灯的似然，会把两个不同时间点当成同一个状态。</p>
+</section><section class="topic" id="understanding"><h2>信念状态的充分性与信息价值</h2><p>若转移、观测和奖励的模型已知且满足上述条件，那么对任一给定动作，两段产生同一信念的历史将给出相同的即时收益分布和下一次观测分布。接到同一新观测以后，它们的下一信念由同一更新式得到。因而在规划未来收益时可以取信念为状态。代价是，即使真实磨损状态只有「有」和「无」，磨损概率也可以取从 0 到 1 的连续值。</p>
+<p>对一次性的检查决策，设不检查时仅在磨损状态损失 9 元，检查花 4 元并完全消除损失。若当前磨损信念为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span>，继续运行的期望损失是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9</mn><mi>b</mi></mrow></math></span>，所以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x0003E;</mo><mn>4</mn><mo>&#x0002F;</mo><mn>9</mn></mrow></math></span> 时检查更划算。同样的灯色能否使决定越过阈值，由先验和似然共同决定。若还可选择一次额外测量，测量本身可能没有即时收益，却能改变后续信念和行动，评估它要比较整个后续决策的期望收益，并扣除测量费用。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>指示灯观测下的检查决策</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>在本次测量内磨损状态不变，测量前磨损概率为 0.2。磨损时亮灯概率 0.8，完好时为 0.1。若继续运行，磨损时损失 9 元、完好时无损失；现在检查可花 4 元消除损失。看到灯亮，选哪项？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>磨损且亮的概率为 0.16，完好且亮为 0.08。归一化得到磨损后验 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.16</mn><mo>&#x0002F;</mo><mn>0.24</mn><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span>。继续的期望损失为 6 元，超过检查费 4 元，故检查。在未看灯时继续仅期望损失 1.8 元，可见信号改变了动作。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若灯未亮，磨损的后验是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>两种未亮的联合概率分别为 0.04 和 0.72。因此磨损后验为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.04</mn><mo>&#x0002F;</mo><mn>0.76</mn><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>19</mn></mrow></math></span>。继续的期望损失为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9</mn><mo>&#x0002F;</mo><mn>19</mn></mrow></math></span> 元，低于检查费。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 部分可观测决策与信念状态</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/artificial-intelligence-4-1.html">4.1 贝叶斯网络与条件独立<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/artificial-intelligence-5-2.html">5.2 马尔可夫决策过程与贝尔曼方程<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/physical-ai-3-3.html">3.3 传感器融合与卡尔曼滤波<span>物理人工智能 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/artificial-intelligence-1-4.html">《人工智能基础》1.4 任务环境 (task environment)、表现指标 (performance measure) 与理性行动 (rational action)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>可否把上次灯亮直接当作当前机器已经磨损？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>亮灯具有误报，且两次观察间可能发生磨损或维修。若直接赋值为磨损，会同时丢掉观察误差与状态转移。信念更新要分别描述这两件事。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

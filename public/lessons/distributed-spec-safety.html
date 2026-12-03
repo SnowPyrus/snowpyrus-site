@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.1 状态机规约、安全性与活性 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.1 状态机规约、安全性与活性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-replicated-log.html">3.2 复制日志与状态机复制<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-failure-models.html">1.2 消息延迟、进程崩溃与网络分区<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-raft-invariants.html">《分布式系统》7.2 日志匹配 (log matching)、领导者完备性 (leader completeness) 与提交条件 (commit condition)</a></li><li><a href="../lessons/agent-contract-state-machine.html">《智能体与安全》7.1 动作契约 (action contract)、允许的状态转移与权限不变式 (authorization invariant)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details open><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">状态机规约、安全性与活性</a></li><li><a href="#method">初始条件、转移闭包与归纳不变量</a></li><li><a href="#mechanism">活动调度与最终进展</a></li><li><a href="#example">例题 · 有限席位的状态不变量</a></li><li><a href="#exercise">练习 · 安全保证与进展要求</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.1</span> 分布式协议的正确性与故障验证</p>
+        <h1>状态机规约、安全性与活性</h1>
+        <p class="translation" lang="en">(State Machine Specifications)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/distributed-replicated-log.html">《分布式系统》3.2 复制日志 (replicated log) 与状态机复制 (state machine replication)</a></li><li><a href="../lessons/distributed-failure-models.html">《分布式系统》1.2 消息延迟 (message delay)、进程崩溃 (process crash) 与网络分区 (network partition)</a></li></ul></section><p><strong>时序规约</strong>　状态机规约（state machine specification）由初始状态、允许的转移动作和可观察行为构成。安全性（safety）表达禁止情形永不出现，活性（liveness）表达在指定调度与故障条件下进展最终发生。有限的坏前缀可以否定一项安全性，有限的等待却通常不能否定最终性。</p>
+<section class="topic" id="concept"><h2>状态机规约、安全性与活性</h2><div class="formal definition">
+<h3>定义 7.1.1</h3>
+<p>状态机规约包含初态、允许动作及其状态转移。安全性排除坏前缀，活性要求某些好事终于发生。归纳不变式须初始成立且每个允许动作都保持。</p>
+</div>
+<p>“任何时候都不能多发一张票”和“排队者最终能拿到答复”应分别形式化，因为它们对故障与调度的前提不同。</p>
+</section><section class="topic" id="method"><h2>初始条件、转移闭包与归纳不变量</h2><p>把动作写成前置条件与更新，检查失败及重复消息也保持不变式。活性另给持续可用资源、消息最终送达以及调度公平等条件。</p>
+<p><strong>归纳证明</strong>　要证明所有可达状态满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span>，先证每个初态满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span>，再对每个动作证明 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02227;</mo><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><msup><mi>s</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo><mo>&#x021D2;</mo><mi>I</mi><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>。归纳谓词有时须比用户最终关心的性质更强。例如“不超卖”只约束已发出的票，而证明同时计入待确认预留，才能覆盖确认动作。</p>
+<p>若进展依赖“有待处理请求时服务线程最终能运行”，该前提须写入调度模型。把永久崩溃的工作线程也纳入无条件完成承诺，将产生无法兑现的活性规约；相反，附加任何请求都能被无限绕过的调度器，可能遮蔽实现本来具备的进展保证。</p>
+</section><section class="topic" id="mechanism"><h2>活动调度与最终进展</h2><p>容量初始 10、空预约集时守恒成立。对新编号且余量正的动作，余量减一、集合大小加一；对重复编号，两者均不变；余量为零时拒绝，也不改状态。每个允许动作都保持两者之和且余量非负，才可归纳到任意有限执行。要论每个合法请求最终获答，还须另谈排队和消息投递的进展。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>有限席位的状态不变量</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>状态为剩余 r 与已出票集合 B，初始 r=10。对新号且 r&gt;0 时插入 B、r 减一，重复号原样答复。设初始 B 为空。给出并逐动作证明一个不变式，说明为什么不会签出第十一张不同票。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>初始 r+|B|=10。新号后一个减一一个加一，重复号无变化；且 r&gt;0 守卫使 r 非负。因此不会签发第十一张不同票。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 安全保证与进展要求</h2><section class="practice">
+<p>若系统直接永远不处理请求，是否违反该守恒式？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不违反，却可能违反每个可处理请求最终获答的活性要求。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.1 状态机规约、安全性与活性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-replicated-log.html">3.2 复制日志与状态机复制<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-failure-models.html">1.2 消息延迟、进程崩溃与网络分区<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-raft-invariants.html">《分布式系统》7.2 日志匹配 (log matching)、领导者完备性 (leader completeness) 与提交条件 (commit condition)</a></li><li><a href="../lessons/agent-contract-state-machine.html">《智能体与安全》7.1 动作契约 (action contract)、允许的状态转移与权限不变式 (authorization invariant)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何说活性前提要写明而不能默认？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>若消息可永远丢失或服务永不被调度，就有合理执行使任何等待者永不获答。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

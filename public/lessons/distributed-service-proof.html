@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.6 协议验收与证据对应 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.6 协议验收与证据对应</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-history-checks.html">7.3 历史检查、线性化点与可见状态<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-model-replay.html">7.4 模型检查、公平性条件与失败回放<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-service-lab.html">6.3 故障恢复实验与读写历史<span>分布式系统 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details open><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">协议验收与证据对应</a></li><li><a href="#method">协议规约与证据适用范围</a></li><li><a href="#mechanism">不变量、并发历史与恢复记录</a></li><li><a href="#example">例题 · 单笔扣费的协议验收</a></li><li><a href="#exercise">练习 · 故障模型变化后的保证</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.6</span> 分布式协议的正确性与故障验证</p>
+        <h1>协议验收与证据对应</h1>
+        <p class="translation" lang="en">(Protocol Acceptance Evidence)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/distributed-history-checks.html">《分布式系统》7.3 历史检查 (history checking)、线性化点 (linearization point) 与可见状态 (visible state)</a></li><li><a href="../lessons/distributed-model-replay.html">《分布式系统》7.4 模型检查 (model checking)、公平性条件 (fairness condition) 与失败回放 (failure replay)</a></li><li><a href="../lessons/distributed-service-lab.html">《分布式系统》6.3 故障恢复实验 (failure recovery experiment) 与读写历史 (read/write history)</a></li></ul></section><p><strong>协议验收</strong>　协议验收把可观察的接口承诺与实现、实验和证明逐项对应。例如“同一逻辑请求至多扣款一次”涉及标识如何产生、重复如何识别、账务与去重结果何时持久化，以及恢复期间何时允许重新接纳请求。应先以状态机语言界定“同一”和“一次”。</p>
+<section class="topic" id="concept"><h2>协议验收与证据对应</h2><div class="formal definition">
+<h3>定义 7.6.1</h3>
+<p>协议验收将每项承诺映射到模型假设、必须保持的不变式、实现位置与可核验记录。安全证据和特定环境下的恢复时限证据有不同适用范围。</p>
+</div>
+<p>上线验收要把“所有请求都不会重复生效”落到约束、确认时序和跨重启证据上，不能用一张健康度图笼统代替。</p>
+</section><section class="topic" id="method"><h2>协议规约与证据适用范围</h2><p>为主成功路径与关键故障窗口分别列调用、持久化、复制、答复与重试；把请求号贯穿各阶段。允许未知结果时明确最终查询方式，保留反例和可复跑材料。</p>
+<p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是账务账本中请求键 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 的已提交扣款条数。证明至多一次的目标可写为对所有可达状态 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mn>1</mn></mrow></math></span>。先证初态为空，随后检查正常写、冲突重试、重启重放和并发提交都保持约束。若承诺还有“成功回复一定有一次扣款”，这是另一条方向相反的蕴含，需要把成功应答与持久提交的先后联系起来。</p>
+<p>验收材料中，一条具体的重复扣款即可反驳普遍承诺；一组没有重复的实际历史只能覆盖执行过的窗口。将归纳论证的每个关键边界对应到可重放实验、日志字段与实现位置，才便于发现模型同部署环境之间的差异。</p>
+</section><section class="topic" id="mechanism"><h2>不变量、并发历史与恢复记录</h2><p>一份记录若给出“同号重试前后余额相同”，尚可能是第二次根本没到服务端。最好同时看请求接收、编号命中、返回已有结果和余额读取的同一条时间线。单条轨迹可确认该故障窗口的行为；要推广至所有崩溃点，还需检查原子事务是否排除了“扣费已存但去重未存”等每一种可持久状态。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>单笔扣费的协议验收</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>合同为同号最多扣一次，已确认结果在单节点崩溃后可查询。怎样验收“提交后回复前崩溃”？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>发同号请求，观察扣费与去重结果的可靠提交，打断回复并重启，再以同号重试。余额只减一次且回原结果。检查存储原子约束与副本确认规则才能支撑超出本次样本的论断。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 故障模型变化后的保证</h2><section class="practice">
+<p>若只测了单机重启，能否给“整个机房永久丢失也保留”签字？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。故障域与持久副本位置不同，需证明在机房级损失后仍有足够独立副本及恢复路径。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.6 协议验收与证据对应</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-history-checks.html">7.3 历史检查、线性化点与可见状态<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-model-replay.html">7.4 模型检查、公平性条件与失败回放<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-service-lab.html">6.3 故障恢复实验与读写历史<span>分布式系统 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>哪类成功率统计不足以检查至多一次？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>成功率按请求次数计，无法显示相同业务标识是否触发多个效果；必须按标识对照状态变更与结果。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

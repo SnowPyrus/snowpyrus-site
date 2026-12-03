@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 票息、本金与债券定价 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 票息、本金与债券定价</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-present-value.html">2.2 现值、折现因子与年金<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-claims.html">3.1 债权与股权的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）<span>金融学基础 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-present-value.html">《金融学基础》2.2 现值 (present value)、折现因子 (discount factor) 与年金 (annuity)</a></li><li><a href="../lessons/finance-foundations-claims.html">《金融学基础》3.1 债权 (debt claim) 与股权 (equity) 的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）</a></li><li><a href="../lessons/fixed-income-ytm.html">《固定收益与利率》1.2 到期收益率 (yield to maturity, YTM)、应计利息 (accrued interest) 与净价 (clean price)</a></li><li><a href="../lessons/fixed-income-spot-curve.html">《固定收益与利率》2.1 即期利率 (spot rate)、零息曲线 (zero-coupon yield curve) 与逐步剥离法 (bootstrapping)</a></li><li><a href="../lessons/fixed-income-repo.html">《固定收益与利率》4.2 回购协议 (repurchase agreement, repo)、质押品 (collateral) 与折扣 (haircut)</a></li><li><a href="../lessons/quantitative-research-2-3.html">《量化研究》2.3 债券头寸 (bond position)、票息入账 (coupon accounting) 与曲线情景 (yield-curve scenario)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/fixed-income.html">固定收益与利率</a></h2>
+      <details open><summary>第 1 章 · 债券现金流与报价</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>票息、本金与债券定价</span></a></li><li><a href="../lessons/fixed-income-ytm.html"><span class="lesson-number">1.2</span><span>到期收益率、应计利息与净价</span></a></li></ol></details><details><summary>第 2 章 · 利率曲线怎样构造</summary><ol class="contents"><li><a href="../lessons/fixed-income-spot-curve.html"><span class="lesson-number">2.1</span><span>即期利率、零息曲线与逐步剥离法</span></a></li><li><a href="../lessons/fixed-income-forward-rates.html"><span class="lesson-number">2.2</span><span>远期利率与期限溢价</span></a></li></ol></details><details><summary>第 3 章 · 利率变动与风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-duration.html"><span class="lesson-number">3.1</span><span>麦考利久期、修正久期与基点价值</span></a></li><li><a href="../lessons/fixed-income-curve-scenarios.html"><span class="lesson-number">3.2</span><span>凸性、关键利率久期与曲线变形</span></a></li><li><a href="../lessons/fixed-income-immunization.html"><span class="lesson-number">3.3</span><span>久期免疫与现金流匹配</span></a></li></ol></details><details><summary>第 4 章 · 信用与市场流动性</summary><ol class="contents"><li><a href="../lessons/fixed-income-credit.html"><span class="lesson-number">4.1</span><span>信用利差、违约与回收率</span></a></li><li><a href="../lessons/fixed-income-repo.html"><span class="lesson-number">4.2</span><span>回购协议、质押品与折扣</span></a></li></ol></details><details><summary>第 5 章 · 从报价校准曲线到组合风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-multicurve.html"><span class="lesson-number">5.1</span><span>多曲线估值、折现曲线与远期曲线</span></a></li><li><a href="../lessons/fixed-income-curve-calibration.html"><span class="lesson-number">5.2</span><span>曲线校准、形状限制与校准残差</span></a></li><li><a href="../lessons/fixed-income-credit-intensity.html"><span class="lesson-number">5.3</span><span>违约强度、存活概率与回收约定</span></a></li><li><a href="../lessons/fixed-income-advanced-study.html"><span class="lesson-number">5.4</span><span>曲线情景、关键期限敞口与重估验证</span></a></li><li><a href="../lessons/fixed-income-advanced-study-mastery.html"><span class="lesson-number">5.5</span><span>贴现远期与指数远期</span></a></li><li><a href="../lessons/fixed-income-callable-tree.html"><span class="lesson-number">5.6</span><span>选读 · 短利率树、可赎回债券与有效久期</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">票息现金流与债券全价</a></li><li><a href="#example">票面利率低于市场收益率的折价</a></li><li><a href="#exercise">平价票息</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 债券现金流与报价</p>
+        <h1>票息、本金与债券定价</h1>
+        <p class="translation" lang="en">(Coupons, Principal and Bond Prices)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/finance-foundations-present-value.html">《金融学基础》2.2 现值 (present value)、折现因子 (discount factor) 与年金 (annuity)</a></li><li><a href="../lessons/finance-foundations-claims.html">《金融学基础》3.1 债权 (debt claim) 与股权 (equity) 的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）</a></li></ul></section><p><strong>债券价格</strong>　债券（bond）是一组由契约规定付款日期与条件的债权。估值时应先逐日列出利息、本金以及提前还款或违约的约定。面值是本金的合同口径，价格则是今天取得这组未来支付的成本。</p>
+<section class="topic" id="method"><h2>票息现金流与债券全价</h2><p>面额 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span>、每期票息 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span>、共 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 期，若贴现因子为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>t</mi></msub></mrow></math></span>，全价是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mi>C</mi><msub><mi>D</mi><mi>t</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>D</mi><mi>n</mi></msub></mrow></math></span>。假定合同无违约且本例恰在付息后交易。年票息率乘面额给年票息，如半年付息则每期再除二；必须同步改变利率周期。</p>
+<p><strong>折价的构成</strong>　对面值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span>、年付票息 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span>、尚余 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 年且无违约的普通债券，若各期限的有效年率都为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span>，将平价票息 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mi>F</mi></mrow></math></span> 从实际票息中逐期扣除，可得</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x02212;</mo><mi>F</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo>&#x02212;</mo><mi>y</mi><mi>F</mi><mo stretchy="false">&#x00029;</mo><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>y</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mi>t</mi></mrow></msup><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>右侧折现因子为正，因此溢价或折价取决于每期票息是否高于按面值计的市场利息。若期限利率不同，平价票息应使用各日期折现因子联立确定。即使某债今天低于面值，也应先排除信用风险和契约选择权后再解释折价原因。</p>
+<p><strong>收益率曲线与单一折现率</strong>　若第一年底折现因子为 0.98，第二年底为 0.90，面额 100、每年付息 4 的无违约债券价格是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mo stretchy="false">&#x00028;</mo><mn>0.98</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>104</mn><mo stretchy="false">&#x00028;</mo><mn>0.90</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>97.52</mn></mrow></math></span>。到期收益率是让 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>104</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>y</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0003D;</mo><mn>97.52</mn></mrow></math></span> 成立的单个内含利率。把它代入该债自己的现金流可以复原价格，却不能据此断言任一年的即期利率都等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span>。另一只债券若把相同总额更多安排在第一年，就给两个折现因子分配了不同权重。</p>
+</section><section class="topic" id="example"><h2>票面利率低于市场收益率的折价</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>面额 100，年息票 3，剩余两年，市场各期年收益率 5%。画出两期支付，按年末折现求今天的全价。它为什么低于面额？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>一年末收 3，两年末收 103，全价 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>&#x0002F;</mo><mn>1.05</mn><mo>&#x0002B;</mo><mn>103</mn><mo>&#x0002F;</mo><msup><mn>1.05</mn><mn>2</mn></msup><mo>&#x02248;</mo><mn>96.28</mn></mrow></math></span>。到期只归还面额，低息票靠较低买价补偿。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>平价票息</h2><section class="practice">
+<h3>练习</h3>
+<p>若每年息票由 3 元改为 5 元，面额、期限与市场收益率都不变，债券价格是多少？它与面额有何关系？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>价为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5</mn><mo>&#x0002F;</mo><mn>1.05</mn><mo>&#x0002B;</mo><mn>105</mn><mo>&#x0002F;</mo><msup><mn>1.05</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>100</mn></mrow></math></span>，恰好等于面额，因为新票息率与市场收益率都为 5%。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 票息、本金与债券定价</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-present-value.html">2.2 现值、折现因子与年金<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-claims.html">3.1 债权与股权的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）<span>金融学基础 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-present-value.html">《金融学基础》2.2 现值 (present value)、折现因子 (discount factor) 与年金 (annuity)</a></li><li><a href="../lessons/finance-foundations-claims.html">《金融学基础》3.1 债权 (debt claim) 与股权 (equity) 的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）</a></li><li><a href="../lessons/fixed-income-ytm.html">《固定收益与利率》1.2 到期收益率 (yield to maturity, YTM)、应计利息 (accrued interest) 与净价 (clean price)</a></li><li><a href="../lessons/fixed-income-spot-curve.html">《固定收益与利率》2.1 即期利率 (spot rate)、零息曲线 (zero-coupon yield curve) 与逐步剥离法 (bootstrapping)</a></li><li><a href="../lessons/fixed-income-repo.html">《固定收益与利率》4.2 回购协议 (repurchase agreement, repo)、质押品 (collateral) 与折扣 (haircut)</a></li><li><a href="../lessons/quantitative-research-2-3.html">《量化研究》2.3 债券头寸 (bond position)、票息入账 (coupon accounting) 与曲线情景 (yield-curve scenario)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能对所有票息统一贴两年？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>第一年就能动用的现金与第二年才收到的钱机会成本不同，须逐支付日取贴现因子。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.1 操作语义与求值规则 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 操作语义与求值规则</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-1-2.html">1.5 集合、函数与关系<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-1.html">1.1 变量、控制流与函数<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/proof-structural-induction.html">《数学语言与证明》4.3 结构归纳 (structural induction)、良基关系 (well-founded relation) 与不变式 (invariant)</a></li><li><a href="../lessons/theoretical-computer-science-4-2.html">《理论计算机科学》4.2 霍尔逻辑 (Hoare logic) 与程序规范 (program specification)</a></li><li><a href="../lessons/theoretical-computer-science-4-3.html">《理论计算机科学》4.3 类型系统 (type system) 与类型安全 (type safety)</a></li><li><a href="../lessons/theoretical-computer-science-4-4.html">《理论计算机科学》4.4 λ 演算 (lambda calculus)、绑定 (binding) 与规约 (reduction)</a></li><li><a href="../lessons/theoretical-computer-science-5-1.html">《理论计算机科学》5.1 状态转移系统 (transition system) 与时序逻辑 (temporal logic)</a></li><li><a href="../lessons/compiler-principles-1-3.html">《编译原理》1.3 语义保持 (semantics preservation) 与可观察行为 (observable behavior)</a></li><li><a href="../lessons/computer-systems-7-2.html">《编译原理》3.3 解释执行 (interpretation)、求值 (evaluation) 与运行时状态 (runtime state)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/theoretical-computer-science.html">理论计算机科学</a></h2>
+      <details><summary>第 1 章 · 形式语言与自动机</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-1-1.html"><span class="lesson-number">1.1</span><span>字母表、字符串与形式语言</span></a></li><li><a href="../lessons/theoretical-computer-science-1-2.html"><span class="lesson-number">1.2</span><span>确定有限自动机与非确定有限自动机</span></a></li><li><a href="../lessons/theoretical-computer-science-1-3.html"><span class="lesson-number">1.3</span><span>正则表达式与封闭性</span></a></li><li><a href="../lessons/theoretical-computer-science-1-4.html"><span class="lesson-number">1.4</span><span>自动机最小化与可区分性</span></a></li><li><a href="../lessons/theoretical-computer-science-1-5.html"><span class="lesson-number">1.5</span><span>正则语言的抽水引理</span></a></li><li><a href="../lessons/theoretical-computer-science-1-6.html"><span class="lesson-number">1.6</span><span>上下文无关文法与下推自动机</span></a></li><li><a href="../lessons/theoretical-computer-science-1-7.html"><span class="lesson-number">1.7</span><span>上下文无关语言、封闭性质与抽水引理</span></a></li></ol></details><details><summary>第 2 章 · 可计算性</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-2-1.html"><span class="lesson-number">2.1</span><span>图灵机与通用模拟</span></a></li><li><a href="../lessons/theoretical-computer-science-2-2.html"><span class="lesson-number">2.2</span><span>可判定性与可识别性</span></a></li><li><a href="../lessons/theoretical-computer-science-2-3.html"><span class="lesson-number">2.3</span><span>停机问题与对角化</span></a></li><li><a href="../lessons/theoretical-computer-science-2-4.html"><span class="lesson-number">2.4</span><span>可计算归约</span></a></li><li><a href="../lessons/theoretical-computer-science-2-5.html"><span class="lesson-number">2.5</span><span>赖斯定理与程序语义性质</span></a></li></ol></details><details><summary>第 3 章 · 计算复杂性</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-3-1.html"><span class="lesson-number">3.1</span><span>输入编码、时间复杂度与空间复杂度</span></a></li><li><a href="../lessons/theoretical-computer-science-3-2.html"><span class="lesson-number">3.2</span><span>P、NP 与证书验证</span></a></li><li><a href="../lessons/theoretical-computer-science-3-3.html"><span class="lesson-number">3.3</span><span>多项式时间归约的方向、NP 完全性与 Cook–Levin 定理</span></a></li><li><a href="../lessons/theory-three-sat-clique.html"><span class="lesson-number">3.4</span><span>从 3-SAT 到 CLIQUE 的多项式时间构造与充要性证明</span></a></li><li><a href="../lessons/theoretical-computer-science-3-4.html"><span class="lesson-number">3.5</span><span>空间复杂性、PSPACE 与可达性</span></a></li><li><a href="../lessons/theoretical-computer-science-3-5.html"><span class="lesson-number">3.6</span><span>有界错误概率多项式时间</span></a></li><li><a href="../lessons/theoretical-computer-science-3-6.html"><span class="lesson-number">3.7</span><span>补复杂性类与时间层次定理</span></a></li><li><a href="../lessons/theoretical-computer-science-3-7.html"><span class="lesson-number">3.8</span><span>随机化复杂性类、RP、coRP 与 ZPP</span></a></li></ol></details><details open><summary>第 4 章 · 程序、规范与证明</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>操作语义与求值规则</span></a></li><li><a href="../lessons/theoretical-computer-science-4-2.html"><span class="lesson-number">4.2</span><span>霍尔逻辑与程序规范</span></a></li><li><a href="../lessons/theoretical-computer-science-4-3.html"><span class="lesson-number">4.3</span><span>类型系统与类型安全</span></a></li><li><a href="../lessons/theoretical-computer-science-4-4.html"><span class="lesson-number">4.4</span><span>λ 演算、绑定与规约</span></a></li></ol></details><details><summary>第 5 章 · 形式化验证</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-5-1.html"><span class="lesson-number">5.1</span><span>状态转移系统与时序逻辑</span></a></li><li><a href="../lessons/theoretical-computer-science-5-2.html"><span class="lesson-number">5.2</span><span>模型检查与反例轨迹</span></a></li><li><a href="../lessons/theoretical-computer-science-5-3.html"><span class="lesson-number">5.3</span><span>抽象、状态空间爆炸与有界检查</span></a></li><li><a href="../lessons/theoretical-computer-science-5-4.html"><span class="lesson-number">5.4</span><span>交互式定理证明与证明核</span></a></li></ol></details><details><summary>第 6 章 · 计算模型与下界</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-6-1.html"><span class="lesson-number">6.1</span><span>布尔电路与电路复杂性</span></a></li><li><a href="../lessons/theoretical-computer-science-6-2.html"><span class="lesson-number">6.2</span><span>通信复杂性与信息下界</span></a></li><li><a href="../lessons/theoretical-computer-science-6-3.html"><span class="lesson-number">6.3</span><span>计数复杂性与 #P</span></a></li><li><a href="../lessons/theoretical-computer-science-6-4.html"><span class="lesson-number">6.4</span><span>量子查询、测量与 BQP</span></a></li><li><a href="../lessons/theoretical-computer-science-6-5.html"><span class="lesson-number">6.5</span><span>不可计算性与复杂性中的证明选择</span></a></li><li><a href="../lessons/theoretical-computer-science-6-6.html"><span class="lesson-number">6.6</span><span>综合专题与模型比较</span></a></li></ol></details><details><summary>第 7 章 · 交互式证明的能力与限制</summary><ol class="contents"><li><a href="../lessons/tcs-interactive-proofs.html"><span class="lesson-number">7.1</span><span>交互式证明、完备性与可靠性</span></a></li><li><a href="../lessons/tcs-arithmetization.html"><span class="lesson-number">7.2</span><span>算术化、有限域与多项式恒等检验</span></a></li><li><a href="../lessons/tcs-sum-check.html"><span class="lesson-number">7.3</span><span>求和检验协议与次数控制</span></a></li><li><a href="../lessons/tcs-interactive-space.html"><span class="lesson-number">7.4</span><span>IP 与 PSPACE、量化布尔公式与模拟</span></a></li><li><a href="../lessons/tcs-proof-reconstruction.html"><span class="lesson-number">7.5</span><span>资源界与证明重建</span></a></li><li><a href="../lessons/tcs-proof-reconstruction-mastery.html"><span class="lesson-number">7.6</span><span>适应性证明者与求和检验的随机挑战</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">操作语义与求值规则</a></li><li><a href="#method">求值上下文、单步转移与确定性</a></li><li><a href="#mechanism">子表达式求值次序的可观察效果</a></li><li><a href="#example">例题 · 表达式的小步求值</a></li><li><a href="#exercise">练习 · 多个可归约子项的求值次序</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.1</span> 程序、规范与证明</p>
+        <h1>操作语义与求值规则</h1>
+        <p class="translation" lang="en">(Operational Semantics and Evaluation)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-1-2.html">《数学语言与证明》1.5 集合 (set)、函数 (function) 与关系 (relation)</a></li><li><a href="../lessons/computer-systems-1-1.html">《计算机基础与系统》1.1 变量 (variable)、控制流 (control flow) 与函数 (function)</a></li></ul></section><p><strong>操作语义</strong>　操作语义通过一套推导规则规定程序怎样执行。小步语义描述一个配置如何化到下一配置，大步语义则描述一段表达式最终得到哪个值。若程序能读写存储，配置就要同时记录表达式与状态，不能只追踪最终数字。</p>
+<section class="topic" id="concept"><h2>操作语义与求值规则</h2><div class="formal definition">
+<h3>定义 4.1.1</h3>
+<p>操作语义用规则描述程序如何执行。小步语义给单步迁移，大步语义直接关联表达式和最终值。求值顺序、值的集合与错误状态需一起规定。</p>
+</div>
+<p>表达式 1+(2+3) 的结果容易心算，但解释器要知道下一步究竟缩小哪一部分。</p>
+</section><section class="topic" id="method"><h2>求值上下文、单步转移与确定性</h2><p>对整数加法规定两个整数可相加；先规约左操作数，左已为值再规约右。用一串小步组成完整推导，检查每步是否符合所定上下文。</p>
+<p>以只含整数常量和加法的语言为例，可规定先化简左侧，左侧是值后才化简右侧，双侧均为数值后执行加法。于是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002B;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 的首步只能是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002B;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若规则允许任意一侧先化简，首步可不唯一，但在这个纯表达式中最后值仍相同。小步确定性与“最终答案唯一”因此是不同断言。</p>
+<p>加入赋值、异常或不终止后，原先看似无关的次序可能变成可观察语义。左侧先修改变量与右侧先读取变量可得到不同值。检查语义定义时，对每种表达式区分它是值、有可用计算规则、仍需在上下文内求值，还是已卡住。这样才能说明一个没有后继的配置代表正常完成还是运行错误。</p>
+</section><section class="topic" id="mechanism"><h2>子表达式求值次序的可观察效果</h2><p>表达式 (1＋2)＋(3＋4) 有两个可单独求值的子式。在左到右的按值语义中，首步只能把左式化为 3；待左边已是值才去简化右边。两种次序对纯加法算出相同结果，不代表加入打印或异常后仍等价。给求值上下文的作用，正是排除不符合语言约定的可疑一步。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>表达式的小步求值</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>用上述小步规则求 1+(2+3)，写每一步。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>左操作数 1 已为值，进入右侧，2+3→5，整式变 1+5；此时两侧均为整数，1+5→6。6 是值，无需后继。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 多个可归约子项的求值次序</h2><section class="practice">
+<p>若规定从左到右，(1+2)+(3+4) 首步可否先算 3+4？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不可以。左侧尚非值，合法首步为 3+(3+4)。在无副作用的本例中结果相同，但合法轨迹不同。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 操作语义与求值规则</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-1-2.html">1.5 集合、函数与关系<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-1.html">1.1 变量、控制流与函数<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/proof-structural-induction.html">《数学语言与证明》4.3 结构归纳 (structural induction)、良基关系 (well-founded relation) 与不变式 (invariant)</a></li><li><a href="../lessons/theoretical-computer-science-4-2.html">《理论计算机科学》4.2 霍尔逻辑 (Hoare logic) 与程序规范 (program specification)</a></li><li><a href="../lessons/theoretical-computer-science-4-3.html">《理论计算机科学》4.3 类型系统 (type system) 与类型安全 (type safety)</a></li><li><a href="../lessons/theoretical-computer-science-4-4.html">《理论计算机科学》4.4 λ 演算 (lambda calculus)、绑定 (binding) 与规约 (reduction)</a></li><li><a href="../lessons/theoretical-computer-science-5-1.html">《理论计算机科学》5.1 状态转移系统 (transition system) 与时序逻辑 (temporal logic)</a></li><li><a href="../lessons/compiler-principles-1-3.html">《编译原理》1.3 语义保持 (semantics preservation) 与可观察行为 (observable behavior)</a></li><li><a href="../lessons/computer-systems-7-2.html">《编译原理》3.3 解释执行 (interpretation)、求值 (evaluation) 与运行时状态 (runtime state)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>何以区分“停在结果”和“卡住”？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>值由语法定义；若一个闭表达式既非值又无法按任何规则迁移，才称卡住。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

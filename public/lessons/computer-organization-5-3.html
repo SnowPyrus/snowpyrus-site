@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.3 主存、存储带宽与内存控制器 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 主存、存储带宽与内存控制器</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-2-4.html">5.1 内存层次结构、局部性与缓存<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-6-2.html">《计算机组成原理》6.2 直接内存访问 (direct memory access, DMA) 与总线 (bus)</a></li><li><a href="../lessons/computer-organization-7-2.html">《计算机组成原理》7.2 单指令多数据 (single instruction, multiple data, SIMD) 与图形处理器 (graphics processing unit, GPU)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-organization.html">计算机组成原理</a></h2>
+      <details><summary>第 1 章 · 位、机器数与性能</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-1.html"><span class="lesson-number">1.1</span><span>二进制表示、补码与溢出</span></a></li><li><a href="../lessons/computer-organization-1-2.html"><span class="lesson-number">1.2</span><span>定点数、浮点数与舍入</span></a></li><li><a href="../lessons/computer-systems-2-5.html"><span class="lesson-number">1.3</span><span>执行时间、吞吐量与加速比</span></a></li></ol></details><details><summary>第 2 章 · 逻辑与时序电路</summary><ol class="contents"><li><a href="../lessons/computer-organization-2-1.html"><span class="lesson-number">2.1</span><span>逻辑门、布尔运算与组合电路</span></a></li><li><a href="../lessons/computer-systems-2-2.html"><span class="lesson-number">2.2</span><span>时序电路、寄存器与时钟</span></a></li><li><a href="../lessons/computer-organization-2-3.html"><span class="lesson-number">2.3</span><span>有限状态机与时序约束</span></a></li></ol></details><details><summary>第 3 章 · 指令集与汇编</summary><ol class="contents"><li><a href="../lessons/computer-organization-3-1.html"><span class="lesson-number">3.1</span><span>指令集架构与机器状态</span></a></li><li><a href="../lessons/computer-organization-3-2.html"><span class="lesson-number">3.2</span><span>指令编码、寻址与访存</span></a></li><li><a href="../lessons/computer-systems-2-6.html"><span class="lesson-number">3.3</span><span>汇编、栈帧与调用约定</span></a></li></ol></details><details><summary>第 4 章 · 处理器如何执行指令</summary><ol class="contents"><li><a href="../lessons/computer-organization-4-1.html"><span class="lesson-number">4.1</span><span>数据通路与控制单元</span></a></li><li><a href="../lessons/computer-systems-2-3.html"><span class="lesson-number">4.2</span><span>处理器流水线与指令吞吐</span></a></li><li><a href="../lessons/computer-organization-4-3.html"><span class="lesson-number">4.3</span><span>流水线冒险、转发与分支预测</span></a></li></ol></details><details open><summary>第 5 章 · 存储层次与地址转换</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-4.html"><span class="lesson-number">5.1</span><span>内存层次结构、局部性与缓存</span></a></li><li><a href="../lessons/computer-organization-5-2.html"><span class="lesson-number">5.2</span><span>缓存映射、替换与写策略</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>主存、存储带宽与内存控制器</span></a></li><li><a href="../lessons/computer-organization-5-4.html"><span class="lesson-number">5.4</span><span>内存管理单元与地址转换缓存</span></a></li></ol></details><details><summary>第 6 章 · 设备、输入输出与互连</summary><ol class="contents"><li><a href="../lessons/computer-organization-6-1.html"><span class="lesson-number">6.1</span><span>内存映射 I/O、轮询与中断</span></a></li><li><a href="../lessons/computer-organization-6-2.html"><span class="lesson-number">6.2</span><span>直接内存访问与总线</span></a></li><li><a href="../lessons/computer-organization-6-3.html"><span class="lesson-number">6.3</span><span>设备延迟、存储设备与互连</span></a></li></ol></details><details><summary>第 7 章 · 多核与并行处理器</summary><ol class="contents"><li><a href="../lessons/computer-organization-7-1.html"><span class="lesson-number">7.1</span><span>多核处理器、共享内存与缓存一致性</span></a></li><li><a href="../lessons/computer-organization-7-2.html"><span class="lesson-number">7.2</span><span>单指令多数据与图形处理器</span></a></li><li><a href="../lessons/computer-organization-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与性能证据</span></a></li></ol></details><details><summary>第 8 章 · 现代处理器设计与性能验证</summary><ol class="contents"><li><a href="../lessons/architecture-out-of-order.html"><span class="lesson-number">8.1</span><span>乱序执行、寄存器重命名与重排序缓冲区</span></a></li><li><a href="../lessons/architecture-cache-coherence.html"><span class="lesson-number">8.2</span><span>缓存一致性、MESI 协议与伪共享</span></a></li><li><a href="../lessons/architecture-memory-ordering.html"><span class="lesson-number">8.3</span><span>内存一致性模型、顺序一致性与内存屏障</span></a></li><li><a href="../lessons/architecture-performance-model.html"><span class="lesson-number">8.4</span><span>硬件性能计数、运算强度与 Roofline 模型</span></a></li><li><a href="../lessons/architecture-multicore-study.html"><span class="lesson-number">8.5</span><span>基准实验与归因</span></a></li><li><a href="../lessons/architecture-multicore-study-mastery.html"><span class="lesson-number">8.6</span><span>缓存行所有权与共享写入</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">主存、存储带宽与内存控制器</a></li><li><a href="#method">内存级并行与带宽限制</a></li><li><a href="#mechanism">在途数据量与可持续传输率</a></li><li><a href="#example">例题 · 访存带宽的时间下界</a></li><li><a href="#exercise">练习 · 串行读取的延迟约束</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.3</span> 存储层次与地址转换</p>
+        <h1>主存、存储带宽与内存控制器</h1>
+        <p class="translation" lang="en">(Main memory, bandwidth and memory controllers)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-2-4.html">《计算机组成原理》5.1 内存层次结构 (memory hierarchy)、局部性 (locality) 与缓存 (cache)</a></li></ul></section><p><strong>带宽与延迟</strong>　主存向处理器提供块数据。延迟是某个请求等待完成的时间，持续带宽是大量请求稳定进行时单位时间交付的数据量。即使一次读取的等待时间固定，不同请求能否重叠也会显著改变最终吞吐。</p>
+<section class="topic" id="concept"><h2>主存、存储带宽与内存控制器</h2><div class="formal definition">
+<h3>定义 5.3.1</h3>
+<p>内存带宽是单位时间可传输的字节数，延迟是单次请求从发出到结果可用的时间。内存控制器调度请求到通道、存储体与行，可能利用并发隐藏部分等待。</p>
+</div>
+<p>搬运大数组时连续传输率很重要；只追一串依赖指针时，下一个地址往往必须等前一个读回。</p>
+</section><section class="topic" id="method"><h2>内存级并行与带宽限制</h2><p>区分数据量除带宽得到的传输下界与依赖链上必须串行的等待。报告实际有效字节数，同时检查额外的缓存行搬运和写回。</p>
+<p><strong>并行需求</strong>　设每个请求提供 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span> 字节，从发出到完成平均经历 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span> 秒，平均同时在途 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 个请求。若系统处于稳定状态且计数口径一致，每秒完成请求数约为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0002F;</mo><mi>L</mi></mrow></math></span>，相应传输率约为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mi>B</mi><mo>&#x0002F;</mo><mi>L</mi></mrow></math></span>。若内存通道上限为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math></span>，达到该上限所需在途数据约为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi><mi>L</mi></mrow></math></span>。这只是必要条件，地址分布、控制器调度和共享流量仍可能限制吞吐。</p>
+<p><strong>依赖链</strong>　沿链表逐项寻找下一地址时，后一个读请求依赖前一个读出的指针，无法由同一条链制造许多并发请求。固定步长的独立数组读取则可能有多笔同时在途。即使二者总计读取同样多字节，也不能用单个峰值带宽直接预测它们的运行时间。</p>
+</section><section class="topic" id="mechanism"><h2>在途数据量与可持续传输率</h2><p>总线每秒能搬 20 GB，只给定搬运 4 GB 就能推出时间至少 0.2 秒。若有效数据只用每条 64 字节行中的 8 字节，且每次都须从主存取整行，无复用时搬运量会是有效量的八倍。用有效字节当物理流量会把下界估得过小。</p>
+<p>两次独立访问可在控制器中同时排队，部分延迟重叠；若第二个地址要从第一次返回的指针中取得，则必须串行等待。给定同样的总字节数，两类程序仍可能表现很不一样。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>访存带宽的时间下界</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>按十进制单位，连续搬运总流量 4 GB，持续带宽上限 20 GB/s。最少多久？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>理想传输时间为 4/20＝0.2 秒。这是下界，未包括启动延迟、计算、其他请求争用。若4 GB只指读入且还等量写出，总流量应重新计作8 GB。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 串行读取的延迟约束</h2><section class="practice">
+<p>100 次依赖读各需 80 纳秒，无法重叠。只算等待时间是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>100×80＝8000 纳秒，即 8 微秒。大带宽不能消除这条依赖链。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 主存、存储带宽与内存控制器</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-2-4.html">5.1 内存层次结构、局部性与缓存<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-6-2.html">《计算机组成原理》6.2 直接内存访问 (direct memory access, DMA) 与总线 (bus)</a></li><li><a href="../lessons/computer-organization-7-2.html">《计算机组成原理》7.2 单指令多数据 (single instruction, multiple data, SIMD) 与图形处理器 (graphics processing unit, GPU)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>更高内存通道数一定让单次随机读更快吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>通道数可增加可并行服务的请求；一条孤立请求的访问延迟可能变化很小。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 多曲线估值、折现曲线与远期曲线 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 多曲线估值、折现曲线与远期曲线</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-spot-curve.html">2.1 即期利率、零息曲线与逐步剥离法<span>固定收益与利率 · 先修</span></a><a class="graph-neighbor" href="../lessons/fixed-income-forward-rates.html">2.2 远期利率与期限溢价<span>固定收益与利率 · 先修</span></a><a class="graph-neighbor" href="../lessons/derivatives-swap-pricing.html">2.1 利率互换与固定端和浮动端<span>金融衍生品 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/fixed-income-curve-calibration.html">《固定收益与利率》5.2 曲线校准 (curve calibration)、形状限制 (shape constraint) 与校准残差 (calibration residual)</a></li><li><a href="../lessons/fixed-income-advanced-study-mastery.html">《固定收益与利率》5.5 贴现远期与指数远期 (discount-implied and index forward rates)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/fixed-income.html">固定收益与利率</a></h2>
+      <details><summary>第 1 章 · 债券现金流与报价</summary><ol class="contents"><li><a href="../lessons/fixed-income-bond-price.html"><span class="lesson-number">1.1</span><span>票息、本金与债券定价</span></a></li><li><a href="../lessons/fixed-income-ytm.html"><span class="lesson-number">1.2</span><span>到期收益率、应计利息与净价</span></a></li></ol></details><details><summary>第 2 章 · 利率曲线怎样构造</summary><ol class="contents"><li><a href="../lessons/fixed-income-spot-curve.html"><span class="lesson-number">2.1</span><span>即期利率、零息曲线与逐步剥离法</span></a></li><li><a href="../lessons/fixed-income-forward-rates.html"><span class="lesson-number">2.2</span><span>远期利率与期限溢价</span></a></li></ol></details><details><summary>第 3 章 · 利率变动与风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-duration.html"><span class="lesson-number">3.1</span><span>麦考利久期、修正久期与基点价值</span></a></li><li><a href="../lessons/fixed-income-curve-scenarios.html"><span class="lesson-number">3.2</span><span>凸性、关键利率久期与曲线变形</span></a></li><li><a href="../lessons/fixed-income-immunization.html"><span class="lesson-number">3.3</span><span>久期免疫与现金流匹配</span></a></li></ol></details><details><summary>第 4 章 · 信用与市场流动性</summary><ol class="contents"><li><a href="../lessons/fixed-income-credit.html"><span class="lesson-number">4.1</span><span>信用利差、违约与回收率</span></a></li><li><a href="../lessons/fixed-income-repo.html"><span class="lesson-number">4.2</span><span>回购协议、质押品与折扣</span></a></li></ol></details><details open><summary>第 5 章 · 从报价校准曲线到组合风险</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>多曲线估值、折现曲线与远期曲线</span></a></li><li><a href="../lessons/fixed-income-curve-calibration.html"><span class="lesson-number">5.2</span><span>曲线校准、形状限制与校准残差</span></a></li><li><a href="../lessons/fixed-income-credit-intensity.html"><span class="lesson-number">5.3</span><span>违约强度、存活概率与回收约定</span></a></li><li><a href="../lessons/fixed-income-advanced-study.html"><span class="lesson-number">5.4</span><span>曲线情景、关键期限敞口与重估验证</span></a></li><li><a href="../lessons/fixed-income-advanced-study-mastery.html"><span class="lesson-number">5.5</span><span>贴现远期与指数远期</span></a></li><li><a href="../lessons/fixed-income-callable-tree.html"><span class="lesson-number">5.6</span><span>选读 · 短利率树、可赎回债券与有效久期</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">浮息预测曲线与贴现曲线</a></li><li><a href="#derivation">已定盘付款与未来定盘</a></li><li><a href="#example">两期浮息现金流估值</a></li><li><a href="#exercise">预测远期变动的价值影响</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 从报价校准曲线到组合风险</p>
+        <h1>多曲线估值、折现曲线与远期曲线</h1>
+        <p class="translation" lang="en">(Multi-Curve Valuation)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/fixed-income-spot-curve.html">《固定收益与利率》2.1 即期利率 (spot rate)、零息曲线 (zero-coupon yield curve) 与逐步剥离法 (bootstrapping)</a></li><li><a href="../lessons/fixed-income-forward-rates.html">《固定收益与利率》2.2 远期利率 (forward rate) 与期限溢价 (term premium)</a></li><li><a href="../lessons/derivatives-swap-pricing.html">《金融衍生品》2.1 利率互换 (interest rate swap) 与固定端和浮动端 (fixed and floating legs)</a></li></ul></section><p><strong>多曲线估值</strong>　浮动利率合约按约定指数在指定日期定盘，支付日还可能更晚。多曲线估值（multi-curve valuation）用与合约指数相匹配的曲线预测未来定盘，用符合担保和计价约定的贴现曲线将付款换算到今天。</p>
+<section class="topic" id="method"><h2>浮息预测曲线与贴现曲线</h2><p>在给定抵押及估值约定下，简单浮息期间现金用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mi>&#x003B4;</mi><msub><mi>F</mi><mi>i</mi></msub></mrow></math></span> 预测，再乘相应支付日折现因子 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub></mrow></math></span>。平价固定利率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>D</mi><mi>i</mi></msub><msub><mi>&#x003B4;</mi><mi>i</mi></msub><msub><mi>F</mi><mi>i</mi></msub><mo>&#x0002F;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>D</mi><mi>i</mi></msub><msub><mi>&#x003B4;</mi><mi>i</mi></msub></mrow></math></span>。这用到给定工具校准的远期；并非任何指数都可由抵押贴现因子的比值推出。</p>
+<p><strong>已经定盘的例外</strong>　若名义本金为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span>、各期年数因子为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B4;</mi><mi>j</mi></msub></mrow></math></span>、支付日折现因子为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>j</mi></msub></mrow></math></span>，已定盘的利息按观察到的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">x</mi></mrow></msub></mrow></math></span> 计算，未定盘的按模型远期 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mi>j</mi></msub></mrow></math></span> 计算。预估未来第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 期利率变化一个基点、其他输入固定时，其利息现值增量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><msub><mi>D</mi><mi>k</mi></msub><msub><mi>&#x003B4;</mi><mi>k</mi></msub><mspace width="0.167em" /><mn>0.0001</mn></mrow></math></span>。对已经完成定盘的付款重复施加预测曲线冲击会虚生风险。若冲击同时改变贴现曲线，则还需加上现金流现值权重的变动。</p>
+</section><section class="topic" id="derivation"><h2>已定盘付款与未来定盘</h2><p>每个付息期先做两列。第一列给本金 100 乘半年和指数预测年率，例中预计浮息分别 1.5、2；第二列写对应支付日的抵押贴现因子 0.99、0.97，于是各期现值 1.485、1.940。若有人只把这两笔名义利息平均得到 3.5% 的年固定率，第二期较高利率得到的权重就过大。若指数另含期限或信用基差，先用两贴现因子的商重新造「指数远期」则是换了现金流的标的。</p>
+</section><section class="topic" id="example"><h2>两期浮息现金流估值</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>本金 100，两次半年，预测远期 3%、4%，贴现因子 0.99、0.97。求平价固定率。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>浮动现值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mo stretchy="false">&#x00028;</mo><mn>0.5</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>0.99</mn><mo>&#x000D7;</mo><mn>0.03</mn><mo>&#x0002B;</mo><mn>0.97</mn><mo>&#x000D7;</mo><mn>0.04</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>3.425</mn></mrow></math></span>。每单位固定年率的年金现值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mo stretchy="false">&#x00028;</mo><mn>0.5</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>0.99</mn><mo>&#x0002B;</mo><mn>0.97</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>98</mn></mrow></math></span>，故平价约 3.495%。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>预测远期变动的价值影响</h2><section class="practice">
+<h3>练习</h3>
+<p>若第二期预测远期利率提高 1 个百分点，贴现因子保持不变，浮动腿现值增加多少？新的平价固定利率是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>浮动现值增加 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mo stretchy="false">&#x00028;</mo><mn>0.5</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>0.97</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>0.01</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.485</mn></mrow></math></span>，新平价率约 3.990%。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 多曲线估值、折现曲线与远期曲线</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-spot-curve.html">2.1 即期利率、零息曲线与逐步剥离法<span>固定收益与利率 · 先修</span></a><a class="graph-neighbor" href="../lessons/fixed-income-forward-rates.html">2.2 远期利率与期限溢价<span>固定收益与利率 · 先修</span></a><a class="graph-neighbor" href="../lessons/derivatives-swap-pricing.html">2.1 利率互换与固定端和浮动端<span>金融衍生品 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/fixed-income-curve-calibration.html">《固定收益与利率》5.2 曲线校准 (curve calibration)、形状限制 (shape constraint) 与校准残差 (calibration residual)</a></li><li><a href="../lessons/fixed-income-advanced-study-mastery.html">《固定收益与利率》5.5 贴现远期与指数远期 (discount-implied and index forward rates)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何必须记录指数的重置日？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>已重置的浮息按已知值支付，未来尚未重置的才依赖预测曲线；不区分会给已确定现金引入虚假风险。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

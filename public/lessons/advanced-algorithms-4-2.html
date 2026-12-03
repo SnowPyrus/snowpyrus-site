@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 有限维线性规划的弱对偶界与最优性证书 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 有限维线性规划的弱对偶界与最优性证书</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/advanced-algorithms-4-1.html">4.1 线性规划与多面体<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-3.html">3.2 凸优化与拉格朗日函数<span>最优化 · 延伸</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-4-4.html">4.4 线性规划算法与数值校验<span>高级算法 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/optimization-duality.html">《最优化》3.3 拉格朗日对偶、强对偶、互补松弛与 KKT 条件 (Lagrange duality, strong duality, complementary slackness, and KKT conditions)</a></li><li><a href="../lessons/advanced-algorithms-4-3.html">《高级算法》4.3 整数规划 (integer programming) 与松弛 (relaxation)</a></li><li><a href="../lessons/advanced-algorithms-4-4.html">《高级算法》4.4 线性规划算法 (linear programming algorithms) 与数值校验 (numerical verification)</a></li><li><a href="../lessons/advanced-algorithms-5-5.html">《高级算法》5.5 原始–对偶近似 (primal–dual approximation) 与近似证书 (approximation certificate)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/advanced-algorithms.html">高级算法</a></h2>
+      <details><summary>第 1 章 · 进阶分析与数据结构</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>摊还分析与势能法</span></a></li><li><a href="../lessons/advanced-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>平衡搜索树与旋转</span></a></li><li><a href="../lessons/advanced-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>线段树与树状数组</span></a></li><li><a href="../lessons/advanced-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>可持久化结构与路径复制</span></a></li></ol></details><details><summary>第 2 章 · 图上的结构与优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>强连通分量与缩点</span></a></li><li><a href="../lessons/advanced-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>负边权最短路与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>最大流与最小割</span></a></li><li><a href="../lessons/advanced-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>二分图匹配与最小费用流</span></a></li><li><a href="../lessons/advanced-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>拟阵与贪心最优性</span></a></li></ol></details><details><summary>第 3 章 · 随机算法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>随机选择与期望运行时间</span></a></li><li><a href="../lessons/advanced-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>概率尾界与成功概率放大</span></a></li><li><a href="../lessons/advanced-algorithms-3-3.html"><span class="lesson-number">3.3</span><span>拉斯维加斯算法与蒙特卡罗算法</span></a></li><li><a href="../lessons/advanced-algorithms-3-4.html"><span class="lesson-number">3.4</span><span>随机散列与随机采样</span></a></li><li><a href="../lessons/advanced-algorithms-3-5.html"><span class="lesson-number">3.5</span><span>伪随机输入与随机化保证</span></a></li></ol></details><details open><summary>第 4 章 · 线性与整数优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>线性规划与多面体</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>有限维线性规划的弱对偶界与最优性证书</span></a></li><li><a href="../lessons/advanced-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>整数规划与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>线性规划算法与数值校验</span></a></li></ol></details><details><summary>第 5 章 · 怎样处理难问题</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>精确指数时间算法与分支定界</span></a></li><li><a href="../lessons/advanced-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>参数化算法与固定参数可解性</span></a></li><li><a href="../lessons/advanced-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>近似算法与近似比</span></a></li><li><a href="../lessons/advanced-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>线性规划舍入与整数性差距</span></a></li><li><a href="../lessons/advanced-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>原始–对偶近似与近似证书</span></a></li></ol></details><details><summary>第 6 章 · 数据规模和机器资源受限时怎么办</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>流式算法与摘要结构</span></a></li><li><a href="../lessons/advanced-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>外存算法与块传输</span></a></li><li><a href="../lessons/advanced-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>并行算法的工作量与关键路径</span></a></li><li><a href="../lessons/advanced-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>分布式算法与通信代价</span></a></li></ol></details><details><summary>第 7 章 · 在线、几何与谱方法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-7-1.html"><span class="lesson-number">7.1</span><span>在线算法与竞争比</span></a></li><li><a href="../lessons/advanced-algorithms-7-2.html"><span class="lesson-number">7.2</span><span>计算几何与凸包</span></a></li><li><a href="../lessons/advanced-algorithms-7-3.html"><span class="lesson-number">7.3</span><span>图拉普拉斯矩阵与谱划分</span></a></li><li><a href="../lessons/advanced-algorithms-7-4.html"><span class="lesson-number">7.4</span><span>元启发式、模拟退火、遗传算法与禁忌搜索</span></a></li><li><a href="../lessons/advanced-algorithms-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与算法选型</span></a></li></ol></details><details><summary>第 8 章 · 受限资源算法的上界和下界</summary><ol class="contents"><li><a href="../lessons/advanced-stream-sketch.html"><span class="lesson-number">8.1</span><span>频率矩、AMS 草图与相对误差</span></a></li><li><a href="../lessons/advanced-stream-lower-bounds.html"><span class="lesson-number">8.2</span><span>单向通信、Index 问题与流式空间下界</span></a></li><li><a href="../lessons/advanced-approx-certificate.html"><span class="lesson-number">8.3</span><span>可行解证书、松弛下界与近似差距</span></a></li><li><a href="../lessons/advanced-resource-evaluation-mastery.html"><span class="lesson-number">8.4</span><span>流式草图合并与随机种子</span></a></li><li><a href="../lessons/advanced-resource-evaluation.html"><span class="lesson-number">8.5</span><span>资源边界、误差分布与基线</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">有限维线性规划的弱对偶界与最优性证书</a></li><li><a href="#method">原始与对偶可行性</a></li><li><a href="#mechanism">间隙分解与互补松弛</a></li><li><a href="#example">例题 · 生产安排的对偶最优证书</a></li><li><a href="#exercise">练习 · 未闭合的原始–对偶间隙</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 线性与整数优化</p>
+        <h1>有限维线性规划的弱对偶界与最优性证书</h1>
+        <p class="translation" lang="en">(Weak Duality and Optimality Certificates)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/advanced-algorithms-4-1.html">《高级算法》4.1 线性规划 (linear programming, LP) 与多面体 (polyhedron)</a></li></ul></section><p><strong>弱对偶</strong>　弱对偶（weak duality）把约束的非负加权和转化为任一可行目标值的界。对最大化形式 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>max</mo><msup><mi>c</mi><mo>&#x022A4;</mo></msup><mi>x</mi></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>x</mi><mo>&#x02264;</mo><mi>b</mi><mo>&#x0002C;</mo><mi>x</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>，一份对偶可行向量须满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x02265;</mo><mn>0</mn><mo>&#x0002C;</mo><msup><mi>A</mi><mo>&#x022A4;</mo></msup><mi>y</mi><mo>&#x02265;</mo><mi>c</mi></mrow></math></span>。它给出上界 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>b</mi><mo>&#x022A4;</mo></msup><mi>y</mi></mrow></math></span>，可由第三方逐项核对。</p>
+<section class="topic" id="concept"><h2>有限维线性规划的弱对偶界与最优性证书</h2><div class="formal definition">
+<h3>定义 4.2.1</h3>
+<p>对于最大化 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>c</mi><mi>T</mi></msup><mi>x</mi></mrow></math></span>、满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>x</mi><mo>&#x02264;</mo><mi>b</mi><mo>&#x0002C;</mo><mi>x</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>，若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x02265;</mo><mn>0</mn><mo>&#x0002C;</mo><msup><mi>A</mi><mi>T</mi></msup><mi>y</mi><mo>&#x02265;</mo><mi>c</mi></mrow></math></span>，则每个可行 x 满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>c</mi><mi>T</mi></msup><mi>x</mi><mo>&#x02264;</mo><msup><mi>y</mi><mi>T</mi></msup><mi>A</mi><mi>x</mi><mo>&#x02264;</mo><msup><mi>y</mi><mi>T</mi></msup><mi>b</mi></mrow></math></span>。原、对偶可行且值相同即证明最优；推理只用有限维线性不等式。</p>
+</div>
+<p>证明一组排产量已经最优，可以给出一组非负乘数，把资源限制相加成任何方案都越不过的界。</p>
+</section><section class="topic" id="method"><h2>原始与对偶可行性</h2><p>对每条 ≤ 约束乘以非负权重，确保各变量系数覆盖目标。将任一可行解的值与加权上界相比，差额为可核验的绝对最优差距上界。</p>
+<p>若乘数来自浮点求解器，检查等值之前要看约束是否真可行；<a href="advanced-algorithms-4-4.html">数值残差算例</a>展示六位小数也可能越界。</p>
+<p>对可行的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi></mrow></math></span>，有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>c</mi><mo>&#x022A4;</mo></msup><mi>x</mi><mo>&#x02264;</mo><msup><mi>y</mi><mo>&#x022A4;</mo></msup><mi>A</mi><mi>x</mi><mo>&#x02264;</mo><msup><mi>y</mi><mo>&#x022A4;</mo></msup><mi>b</mi></mrow></math></span>。第一步因 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math></span> 且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>A</mi><mo>&#x022A4;</mo></msup><mi>y</mi><mo>&#x02265;</mo><mi>c</mi></mrow></math></span>，第二步因 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math></span> 且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>x</mi><mo>&#x02264;</mo><mi>b</mi></mrow></math></span>。若任一乘数符号错误，不等号就可能反向，得到的数字不能作界。对于有自由变量或等式约束的模型，须相应修改对偶条件。</p>
+<p>进一步有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>b</mi><mo>&#x022A4;</mo></msup><mi>y</mi><mo>&#x02212;</mo><msup><mi>c</mi><mo>&#x022A4;</mo></msup><mi>x</mi><mo>&#x0003D;</mo><msup><mi>y</mi><mo>&#x022A4;</mo></msup><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo>&#x02212;</mo><mi>A</mi><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msup><mi>x</mi><mo>&#x022A4;</mo></msup><mo stretchy="false">&#x00028;</mo><msup><mi>A</mi><mo>&#x022A4;</mo></msup><mi>y</mi><mo>&#x02212;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，两项均非负。若间隙为零，则每一项乘积都为零：正的资源影子价格要求该资源用尽，正的原始变量要求相应对偶约束紧。等值可行对无需调用强对偶，也足以证明双方最优。</p>
+</section><section class="topic" id="mechanism"><h2>间隙分解与互补松弛</h2><p>将两个“≤”约束分别乘非负数再相加，不等号方向不变。若合成左侧系数逐项不小于目标系数，且决策变量非负，合成左侧也逐点不小于目标。于是原始可行解给最大化问题的下界，乘数组合给全局上界，两者相等便证最优。若变量可负，不能在未拆成非负变量之前照搬逐项覆盖判断。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>生产安排的对偶最优证书</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>最大化 3x+2y，x+y≤4、x≤2、x,y≥0，候选 (2,2)。找对偶证书。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>给第一条乘 2，第二条乘 1，合得 3x+2y≤10。候选满足全部约束且目标 10，故同时达到可行下界和全局上界，最优。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 未闭合的原始–对偶间隙</h2><section class="practice">
+<p>若给第一条乘 3，第二条乘 0，所得上界是否仍有效？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>3x+3y≤12 且 y≥0，故目标≤12。候选 10 说明差距至多 2，单靠这组权重尚未证等于最优。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 有限维线性规划的弱对偶界与最优性证书</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/advanced-algorithms-4-1.html">4.1 线性规划与多面体<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-3.html">3.2 凸优化与拉格朗日函数<span>最优化 · 延伸</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-4-4.html">4.4 线性规划算法与数值校验<span>高级算法 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/optimization-duality.html">《最优化》3.3 拉格朗日对偶、强对偶、互补松弛与 KKT 条件 (Lagrange duality, strong duality, complementary slackness, and KKT conditions)</a></li><li><a href="../lessons/advanced-algorithms-4-3.html">《高级算法》4.3 整数规划 (integer programming) 与松弛 (relaxation)</a></li><li><a href="../lessons/advanced-algorithms-4-4.html">《高级算法》4.4 线性规划算法 (linear programming algorithms) 与数值校验 (numerical verification)</a></li><li><a href="../lessons/advanced-algorithms-5-5.html">《高级算法》5.5 原始–对偶近似 (primal–dual approximation) 与近似证书 (approximation certificate)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何不能自由选负乘数再沿用相同不等号？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不等式乘负会反向，组合不再保证对全部可行解给上界；符号条件正用于维护推导方向。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

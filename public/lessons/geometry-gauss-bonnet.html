@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.4 Gauss–Bonnet 定理与 Euler 示性数 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.4 Gauss–Bonnet 定理与 Euler 示性数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/geometry-curvature-forms.html">6.3 曲面定向、曲率形式与测地曲率<span>几何与拓扑 · 先修</span></a><a class="graph-neighbor" href="../lessons/calculus-general-stokes.html">6.4 一般 Stokes 定理与边界定向<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/topology-homology.html">6.2 单纯同调、循环与边界<span>几何与拓扑 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/geometry-topology-check.html">《几何与拓扑》6.5 不变量对照 (invariant comparison) 与曲面验证 (surface verification)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/geometry-and-topology.html">几何与拓扑</a></h2>
+      <details><summary>第 1 章 · 怎样描述一个空间</summary><ol class="contents"><li><a href="../lessons/topology-spaces.html"><span class="lesson-number">1.1</span><span>拓扑空间、开集与度量拓扑</span></a></li><li><a href="../lessons/topology-bases.html"><span class="lesson-number">1.2</span><span>拓扑基、子空间拓扑与积拓扑</span></a></li></ol></details><details><summary>第 2 章 · 连续、粘接与整体性质</summary><ol class="contents"><li><a href="../lessons/topology-maps.html"><span class="lesson-number">2.1</span><span>连续映射、同胚与商拓扑</span></a></li><li><a href="../lessons/topology-connected-compact.html"><span class="lesson-number">2.2</span><span>连通性、紧致性与 Hausdorff 性</span></a></li></ol></details><details><summary>第 3 章 · 曲线、曲面与坐标</summary><ol class="contents"><li><a href="../lessons/geometry-parametrization.html"><span class="lesson-number">3.1</span><span>参数曲线、曲面与坐标图</span></a></li><li><a href="../lessons/geometry-tangent-metric.html"><span class="lesson-number">3.2</span><span>切空间、诱导度量与弧长</span></a></li></ol></details><details><summary>第 4 章 · 曲率与最短路径</summary><ol class="contents"><li><a href="../lessons/geometry-curvature.html"><span class="lesson-number">4.1</span><span>曲率、主曲率与高斯曲率</span></a></li><li><a href="../lessons/geometry-geodesics.html"><span class="lesson-number">4.2</span><span>测地线与测地距离</span></a></li></ol></details><details><summary>第 5 章 · 从变形到拓扑不变量</summary><ol class="contents"><li><a href="../lessons/topology-fundamental-group.html"><span class="lesson-number">5.1</span><span>同伦、闭路与基本群</span></a></li><li><a href="../lessons/topology-euler-characteristic.html"><span class="lesson-number">5.2</span><span>三角剖分与欧拉示性数</span></a></li><li><a href="../lessons/topology-polygon-cells.html"><span class="lesson-number">5.3</span><span>多边形粘合与胞腔分解</span></a></li></ol></details><details open><summary>第 6 章 · 从局部曲率到整体不变量</summary><ol class="contents"><li><a href="../lessons/topology-chain-complex.html"><span class="lesson-number">6.1</span><span>定向单形、边界算子与链复形</span></a></li><li><a href="../lessons/topology-homology.html"><span class="lesson-number">6.2</span><span>单纯同调、循环与边界</span></a></li><li><a href="../lessons/geometry-curvature-forms.html"><span class="lesson-number">6.3</span><span>曲面定向、曲率形式与测地曲率</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.4</span><span>Gauss–Bonnet 定理与 Euler 示性数</span></a></li><li><a href="../lessons/geometry-topology-check.html"><span class="lesson-number">6.5</span><span>不变量对照与曲面验证</span></a></li><li><a href="../lessons/geometry-topology-check-mastery.html"><span class="lesson-number">6.6</span><span>同调中的定向与挠元</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">内在曲率、边界转角与 Gauss–Bonnet 公式</a></li><li><a href="#example">例题 · 球面上的三直角三角形</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.4</span> 从局部曲率到整体不变量</p>
+        <h1>Gauss–Bonnet 定理与 Euler 示性数</h1>
+        <p class="translation" lang="en">(Gauss–Bonnet theorem and Euler characteristic)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/geometry-curvature-forms.html">《几何与拓扑》6.3 曲面定向 (surface orientation)、曲率形式 (curvature form) 与测地曲率 (geodesic curvature)</a></li><li><a href="../lessons/calculus-general-stokes.html">《微积分》6.4 一般 Stokes 定理 (generalized Stokes theorem) 与边界定向 (boundary orientation)</a></li><li><a href="../lessons/topology-homology.html">《几何与拓扑》6.2 单纯同调 (simplicial homology)、循环 (cycle) 与边界 (boundary)</a></li></ul></section><p><strong>整体关系</strong>　对紧致定向曲面及其分片光滑边界，Gauss–Bonnet 定理把内部高斯曲率、边界测地曲率以及角点的有向外转角联系到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>&#x003C7;</mi><mo stretchy="false">&#x00028;</mo><mi>M</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。边界方向取曲面诱导方向，因而内圈与外圈可能相反。</p>
+<section class="topic" id="method"><h2>内在曲率、边界转角与 Gauss–Bonnet 公式</h2><p><strong>边界的符号</strong>　光滑环形平面区域的高斯曲率为零。外圈按正向逆时针走一周，切向转角为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></math></span>。内圈受诱导顺时针定向，总转角为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>2</mn><mi>&#x003C0;</mi></mrow></math></span>。二者相消，与圆环的 Euler 示性数零相符。若错误地让所有边界分支都取相同平面朝向，就会在这个最简单的例子上破坏公式。</p>
+<p><strong>测地三角形的角超额</strong>　在单连通盘状三角形上，三边都是测地线，边界曲率积分消失。三个内角 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mo>&#x0002C;</mo><mi>&#x003B2;</mi><mo>&#x0002C;</mo><mi>&#x003B3;</mi></mrow></math></span> 对应外转角 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi><mo>&#x02212;</mo><mi>&#x003B1;</mi><mo>&#x0002C;</mo><mi>&#x003C0;</mi><mo>&#x02212;</mo><mi>&#x003B2;</mi><mo>&#x0002C;</mo><mi>&#x003C0;</mi><mo>&#x02212;</mo><mi>&#x003B3;</mi></mrow></math></span>，代入公式并用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C7;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x0222B;</mo><mi>M</mi></msub><mi>K</mi><mspace width="0.167em" /><mi>d</mi><mi>A</mi><mo>&#x0003D;</mo><mi>&#x003B1;</mi><mo>&#x0002B;</mo><mi>&#x003B2;</mi><mo>&#x0002B;</mo><mi>&#x003B3;</mi><mo>&#x02212;</mo><mi>&#x003C0;</mi></mrow></math></span>。在半径 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 的球面上 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><msup><mi>R</mi><mn>2</mn></msup></mrow></math></span>，面积便等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></math></span> 乘角超额，角必须用弧度。若边界曲线不是测地线，即使顶角相同，也不能省略边界积分去估面积。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>球面上的三直角三角形</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>半径 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 的球面第一卦限由三条大圆弧围成。用 Gauss–Bonnet 求面积。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>三内角均为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，测地边上的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>k</mi><mi>g</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，曲率积分等于角盈 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x02212;</mo><mi>&#x003C0;</mi><mo>&#x0003D;</mo><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>。球面 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><msup><mi>R</mi><mn>2</mn></msup></mrow></math></span>，故面积为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi><msup><mi>R</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，恰是完整球面积的八分之一。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>半径加倍后，这个三角形的角盈会不会改变？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不会，面积增四倍，而曲率降为四分之一，积分保持 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.4 Gauss–Bonnet 定理与 Euler 示性数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/geometry-curvature-forms.html">6.3 曲面定向、曲率形式与测地曲率<span>几何与拓扑 · 先修</span></a><a class="graph-neighbor" href="../lessons/calculus-general-stokes.html">6.4 一般 Stokes 定理与边界定向<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/topology-homology.html">6.2 单纯同调、循环与边界<span>几何与拓扑 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/geometry-topology-check.html">《几何与拓扑》6.5 不变量对照 (invariant comparison) 与曲面验证 (surface verification)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>计算半球时若把赤道的空间曲率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>R</mi></mrow></math></span> 当作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>k</mi><mi>g</mi></msub></mrow></math></span>，为何会出错？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>赤道是大圆，空间弯曲全沿球面法向，测地曲率为零。公式只累加切平面内的弯曲。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

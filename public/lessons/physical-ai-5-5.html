@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.6 模仿学习与策略验证 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.6 模仿学习与策略验证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/physical-ai-5-3.html">5.4 轨迹生成与时间参数化<span>物理人工智能 · 先修</span></a><a class="graph-neighbor" href="../lessons/artificial-intelligence-6-2.html">6.2 强化学习、时序差分与 Q 学习<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-4-1.html">4.1 分布偏移与目标环境<span>可信机器学习 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/physical-ai.html">物理人工智能</a></h2>
+      <details><summary>第 1 章 · 机器怎样知道外面发生了什么</summary><ol class="contents"><li><a href="../lessons/physical-ai-1-1.html"><span class="lesson-number">1.1</span><span>传感器与观测</span></a></li><li><a href="../lessons/physical-ai-1-2.html"><span class="lesson-number">1.2</span><span>时间同步与测量延迟</span></a></li><li><a href="../lessons/physical-ai-1-3.html"><span class="lesson-number">1.3</span><span>传感器标定与测量漂移</span></a></li><li><a href="../lessons/physical-ai-1-4.html"><span class="lesson-number">1.4</span><span>测量噪声与误差模型</span></a></li></ol></details><details><summary>第 2 章 · 从坐标到机器人运动</summary><ol class="contents"><li><a href="../lessons/physical-ai-2-1.html"><span class="lesson-number">2.1</span><span>坐标系、姿态与刚体变换</span></a></li><li><a href="../lessons/physical-ai-2-2.html"><span class="lesson-number">2.2</span><span>自由度、构型空间与工作空间</span></a></li><li><a href="../lessons/physical-ai-2-3.html"><span class="lesson-number">2.3</span><span>正向运动学与逆向运动学</span></a></li><li><a href="../lessons/physical-ai-2-4.html"><span class="lesson-number">2.4</span><span>速度运动学与奇异位形</span></a></li><li><a href="../lessons/robot-jacobian-statics.html"><span class="lesson-number">2.5</span><span>二关节机械臂的静力学与雅可比转置的末端力到关节力矩映射</span></a></li><li><a href="../lessons/physical-ai-2-5.html"><span class="lesson-number">2.6</span><span>外参标定与坐标配准</span></a></li><li><a href="../lessons/physical-ai-2-6.html"><span class="lesson-number">2.7</span><span>空间表示、占据栅格与点云</span></a></li></ol></details><details><summary>第 3 章 · 感知、定位与状态估计</summary><ol class="contents"><li><a href="../lessons/physical-ai-3-1.html"><span class="lesson-number">3.1</span><span>感知与观测模型</span></a></li><li><a href="../lessons/physical-ai-3-2.html"><span class="lesson-number">3.2</span><span>状态估计与部分可观测性</span></a></li><li><a href="../lessons/physical-ai-3-3.html"><span class="lesson-number">3.3</span><span>传感器融合与卡尔曼滤波</span></a></li><li><a href="../lessons/physical-ai-3-4.html"><span class="lesson-number">3.4</span><span>定位、建图与同时定位建图</span></a></li><li><a href="../lessons/physical-ai-3-5.html"><span class="lesson-number">3.5</span><span>非线性状态估计、扩展与无迹卡尔曼滤波与粒子滤波</span></a></li><li><a href="../lessons/physical-ai-3-6.html"><span class="lesson-number">3.6</span><span>图优化建图与回环约束</span></a></li></ol></details><details><summary>第 4 章 · 动力学与反馈控制</summary><ol class="contents"><li><a href="../lessons/physical-ai-4-1.html"><span class="lesson-number">4.1</span><span>开环控制、闭环控制与停止距离</span></a></li><li><a href="../lessons/physical-ai-4-2.html"><span class="lesson-number">4.2</span><span>动力学、执行器与状态空间模型</span></a></li><li><a href="../lessons/physical-ai-4-3.html"><span class="lesson-number">4.3</span><span>闭环稳定性与 PID 控制</span></a></li><li><a href="../lessons/physical-ai-4-4.html"><span class="lesson-number">4.4</span><span>执行器饱和与控制延迟</span></a></li><li><a href="../lessons/physical-ai-4-5.html"><span class="lesson-number">4.5</span><span>状态反馈、可控性与可观性</span></a></li><li><a href="../lessons/physical-ai-4-6.html"><span class="lesson-number">4.6</span><span>线性二次调节与模型预测控制</span></a></li><li><a href="../lessons/physical-ai-4-7.html"><span class="lesson-number">4.7</span><span>力控制、位置–力混合控制与顺应性</span></a></li></ol></details><details open><summary>第 5 章 · 从规划到行动</summary><ol class="contents"><li><a href="../lessons/physical-ai-5-1.html"><span class="lesson-number">5.1</span><span>感知–规划–行动与任务状态</span></a></li><li><a href="../lessons/physical-ai-5-2.html"><span class="lesson-number">5.2</span><span>路径规划与碰撞约束</span></a></li><li><a href="../lessons/physical-ai-sampling-planners.html"><span class="lesson-number">5.3</span><span>采样运动规划、概率完备性与渐近最优性</span></a></li><li><a href="../lessons/physical-ai-5-3.html"><span class="lesson-number">5.4</span><span>轨迹生成与时间参数化</span></a></li><li><a href="../lessons/physical-ai-5-4.html"><span class="lesson-number">5.5</span><span>多机器人协作与资源竞争</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.6</span><span>模仿学习与策略验证</span></a></li></ol></details><details><summary>第 6 章 · 真实环境里怎样评估</summary><ol class="contents"><li><a href="../lessons/physical-ai-6-1.html"><span class="lesson-number">6.1</span><span>仿真、软件在环与硬件在环</span></a></li><li><a href="../lessons/physical-ai-6-2.html"><span class="lesson-number">6.2</span><span>仿真到现实的差距与域随机化</span></a></li><li><a href="../lessons/physical-ai-6-3.html"><span class="lesson-number">6.3</span><span>端到端延迟与实时性</span></a></li><li><a href="../lessons/physical-ai-6-4.html"><span class="lesson-number">6.4</span><span>重复试验与场景覆盖</span></a></li></ol></details><details><summary>第 7 章 · 出现故障时怎样保持安全</summary><ol class="contents"><li><a href="../lessons/physical-ai-7-1.html"><span class="lesson-number">7.1</span><span>控制权移交与人工接管</span></a></li><li><a href="../lessons/physical-ai-7-2.html"><span class="lesson-number">7.2</span><span>失效模式、冗余与安全停机</span></a></li><li><a href="../lessons/physical-ai-7-3.html"><span class="lesson-number">7.3</span><span>重复命令与物理副作用</span></a></li><li><a href="../lessons/physical-ai-7-4.html"><span class="lesson-number">7.4</span><span>事件时间线与责任记录</span></a></li><li><a href="../lessons/physical-ai-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与安全验收</span></a></li></ol></details><details><summary>第 8 章 · 估计到控制的联合验证</summary><ol class="contents"><li><a href="../lessons/physical-ai-estimation-geometry.html"><span class="lesson-number">8.1</span><span>位姿扰动、协方差传播与观测雅可比</span></a></li><li><a href="../lessons/physical-ai-observability.html"><span class="lesson-number">8.2</span><span>可观性、规范自由度与因子图</span></a></li><li><a href="../lessons/physical-ai-mpc-feasibility.html"><span class="lesson-number">8.3</span><span>滚动时域控制、终端约束与递归可行性</span></a></li><li><a href="../lessons/physical-ai-closed-loop-uncertainty.html"><span class="lesson-number">8.4</span><span>闭环误差、不确定性界与安全停机</span></a></li><li><a href="../lessons/physical-ai-professional-report-mastery.html"><span class="lesson-number">8.5</span><span>观测可辨识性与噪声放大</span></a></li><li><a href="../lessons/physical-ai-professional-report.html"><span class="lesson-number">8.6</span><span>仿真验证、安全案例与失败复盘</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">行为克隆、闭环分布偏移与恢复能力</a></li><li><a href="#derivation">单步模仿误差的轨迹级累积</a></li><li><a href="#example">例题 · 两步画线任务的状态偏移</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.6</span> 从规划到行动</p>
+        <h1>模仿学习与策略验证</h1>
+        <p class="translation" lang="en">(Imitation Learning and Closed-Loop Validation)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/physical-ai-5-3.html">《物理人工智能》5.4 轨迹生成 (trajectory generation) 与时间参数化 (time parameterization)</a></li><li><a href="../lessons/artificial-intelligence-6-2.html">《人工智能基础》6.2 强化学习 (reinforcement learning, RL)、时序差分 (temporal difference, TD) 与 Q 学习 (Q-learning)</a></li><li><a href="../lessons/trustworthy-ml-4-1.html">《可信机器学习》4.1 分布偏移 (distribution shift) 与目标环境 (target environment)</a></li></ul></section><p><strong>模仿学习</strong>　模仿学习（imitation learning）使用专家示范学习动作策略。行为克隆（behavior cloning）把专家状态–动作对当作监督样本，最小化专家访问状态分布下的动作误差。部署时下一状态由学习者刚执行的动作决定，其访问分布可能改变。</p>
+<section class="topic" id="method"><h2>行为克隆、闭环分布偏移与恢复能力</h2><p><strong>分布依赖</strong>　设专家与学习者在首次偏离前共享相同轨迹分布，每一步首次犯错的条件概率至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi></mrow></math></span>。并集界给出前 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span> 步发生过偏离的概率至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>T</mi><mi>&#x003F5;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若偏离后持续多步，轨迹损失还取决于恢复速度，单步准确率没有记录这种后果。可在独立低速仿真中按初态分层，保存偏离发生时刻和恢复轨迹。补充学习者可到达状态的专家标注后，重新训练并在新的轨迹上验证。</p>
+</section><section class="topic" id="derivation"><h2>单步模仿误差的轨迹级累积</h2><p>在例中的吸收偏离假设下，只要任何一步失误，后面都无法自行恢复。前 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 步仍在中心的概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.99</mn><mi>j</mi></msup></mrow></math></span>，而在第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 步首次偏离的概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.99</mn><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo stretchy="false">&#x00028;</mo><mn>0.01</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。如果训练材料只含中心附近的专家动作，偏离以后的输出便缺少直接证据。可在桌面仿真中主动把起点移开两格，用专家给出恢复动作，再把「从未离开」与「偏离后能返回」分开统计；能恢复时，上述吸收状态模型就不适用于终点成功率。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>两步画线任务的状态偏移</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>专家轨迹始终在中心线，演示只含「直走」。策略在中心状态 99% 选对，若第一次偏出后模型从未见过离线状态而必定继续偏。假设还在中心时各步正确事件独立，20 步全部保持中心的概率多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.99</mn><mrow><mn>20</mn></mrow></msup><mo>&#x02248;</mo><mn>81.8</mn><mi>&#x00025;</mi></mrow></math></span>，即使单步演示准确率高仍有累计偏离。在仿真中对起点加入可控的横向偏差，可以直接检查策略是否能纠偏。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若为两侧小偏移都补了专家恢复示范，怎样验证改进？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>冻结新策略，以独立初态偏移和随机种子测试回到中心的概率、偏差峰值与恢复时间，和同一场景下旧策略配对比较。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.6 模仿学习与策略验证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/physical-ai-5-3.html">5.4 轨迹生成与时间参数化<span>物理人工智能 · 先修</span></a><a class="graph-neighbor" href="../lessons/artificial-intelligence-6-2.html">6.2 强化学习、时序差分与 Q 学习<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-4-1.html">4.1 分布偏移与目标环境<span>可信机器学习 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么随机拆分同一条演示轨迹可能过于乐观？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>相邻状态高度相似，训练与测试可能接近重复；应按轨迹和环境分组留出。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

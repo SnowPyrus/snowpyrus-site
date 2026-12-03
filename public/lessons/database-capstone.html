@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.3 性能实验与正确性校验 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.3 性能实验与正确性校验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-partitioning.html">6.2 数据分区、分布式查询与数据局部性<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/database-write-ahead-logging.html">5.2 预写日志、重做与撤销<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-5.html">4.4 多版本并发控制与读写冲突<span>数据库系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-benchmark-design.html">《数据库系统》7.4 工作负载建模 (workload modeling)、并发基准 (concurrency benchmark) 与尾部延迟 (tail latency)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
+      <details><summary>第 1 章 · 从业务记录到关系查询</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-1.html"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="../lessons/database-relational-algebra.html"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="../lessons/computer-systems-6-7.html"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="../lessons/database-pages.html"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="../lessons/database-buffer-pool.html"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details><summary>第 3 章 · 查询怎样执行并选计划</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="../lessons/database-operators.html"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-3.html"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="../lessons/database-serializability.html"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="../lessons/database-locking.html"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="../lessons/computer-systems-6-5.html"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-4.html"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="../lessons/database-write-ahead-logging.html"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details open><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="../lessons/database-snapshot-isolation.html"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="../lessons/database-aries.html"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="../lessons/database-engine-evidence.html"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="../lessons/database-engine-evidence-mastery.html"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">性能实验与正确性校验</a></li><li><a href="#method">业务事件、参照账本与可比负载</a></li><li><a href="#mechanism">退款归属、幂等性与汇总校验</a></li><li><a href="#example">例题 · 退款业务的事务验收</a></li><li><a href="#exercise">练习 · 无排序约束的结果比较</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.3</span> 分析型存储与数据库实验</p>
+        <h1>性能实验与正确性校验</h1>
+        <p class="translation" lang="en">(Measuring Performance and Correctness)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/database-partitioning.html">《数据库系统》6.2 数据分区 (data partitioning)、分布式查询 (distributed query) 与数据局部性 (data locality)</a></li><li><a href="../lessons/database-write-ahead-logging.html">《数据库系统》5.2 预写日志 (write-ahead logging, WAL)、重做 (redo) 与撤销 (undo)</a></li><li><a href="../lessons/computer-systems-6-5.html">《数据库系统》4.4 多版本并发控制 (multiversion concurrency control, MVCC) 与读写冲突 (read/write conflict)</a></li></ul></section><p><strong>验证顺序</strong>　数据库性能实验只有在查询结果、事务约束和持久承诺达到同一标准后，时间比较才有意义。独立参考账本把一笔业务事件从哪条输入记录产生、何时生效以及怎样计入统计显式保存，使快速汇总表的输出能够被逐项核对。</p>
+<section class="topic" id="concept"><h2>性能实验与正确性校验</h2><div class="formal definition">
+<h3>定义 6.3.1</h3>
+<p>数据库实验需要同时定义结果相等、隔离与持久性要求，以及受测负载与时延指标。顺序无关查询可按多重集比较，明确 NULL、重复与数值容差。</p>
+</div>
+<p>为查询加一份汇总表能让结果早返回，但若漏计退款，任何速度提升都无法满足需求。</p>
+</section><section class="topic" id="method"><h2>业务事件、参照账本与可比负载</h2><p>准备小数据集独立手算，再扩大到可复跑工作负载。给两方案相同种子、快照及缓存分层，记录执行计划、传输行数、延迟和失败。</p>
+<p>若订单成交金额为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>，之后发生多笔退款 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>r</mi><mi>k</mi></msub></mrow></math></span>，净收入为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>r</mi><mi>j</mi></msub></mrow></math></span>。若先把订单同退款表连接，再对每一配对行累加整笔订单金额，会把 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 计 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 次。可先按订单汇总退款，再连接订单；零退款订单也应按定义保留。还需说明退款按支付日还是退款日归属，以及重复事件标识的处理。</p>
+<p>设计试验时应放入一个无退款订单、一个多次部分退款订单和一次重复投递。同一数据集上核对逐单净额及总体，而不仅是一个容易被相反误差抵消的总数。性能报告注明索引、统计信息、缓存状态和并发度，并说明测量是生成结果、完整传输还是客户端处理完成。</p>
+</section><section class="topic" id="mechanism"><h2>退款归属、幂等性与汇总校验</h2><p>列初始金额为零，按独立事件号记 +12、+8、−5，顺序扫描得到余额 12、20、15。新方案若返回 20，单查最终总额只能发现不一致；逐事件重放可检验第三笔是否进入汇总，并排除其他也会使总额多 5 的原因。待两种实现都对同一快照得 15，再讨论在相同读写混合下哪个减少开销。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>退款业务的事务验收</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>同客户三条有效记录为 +12、+8、−5，基线和新方案分别返回 15 与 20，后者耗时减半。独立复算正确总额，判断两者能否直接比较速度，并指出应先检查的记录。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>按业务规则复算，净额是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>12</mn><mo>&#x0002B;</mo><mn>8</mn><mo>&#x02212;</mo><mn>5</mn><mo>&#x0003D;</mo><mn>15</mn></mrow></math></span>。新结果 20 恰等于两笔正金额之和，所以先追查编号对应的退款，看它是否通过过滤、参与连接并计入汇总。只看总数还不能断定是漏掉了退款，其他差错也可能净增 5。用同一快照逐事件对照确认原因，修正到两种方案都通过正确性检查后，再比较同一任务的耗时。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 无排序约束的结果比较</h2><section class="practice">
+<p>两个方案返回相同多重集，顺序不同，应判错吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>若无 ORDER BY 且业务不要求次序，可按多重集判等。若合同规定次序，则需按完整排序键比较。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.3 性能实验与正确性校验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-partitioning.html">6.2 数据分区、分布式查询与数据局部性<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/database-write-ahead-logging.html">5.2 预写日志、重做与撤销<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-5.html">4.4 多版本并发控制与读写冲突<span>数据库系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-benchmark-design.html">《数据库系统》7.4 工作负载建模 (workload modeling)、并发基准 (concurrency benchmark) 与尾部延迟 (tail latency)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何要分开报缓存热与冷？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>首次读可能含页装入，重复读可直接命中缓存；混合比例改变即可改变平均值，与优化本身无关。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.4 可持久化结构与路径复制 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 可持久化结构与路径复制</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/advanced-algorithms-1-3.html">1.3 线段树与树状数组<span>高级算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/advanced-algorithms-1-1.html">《高级算法》1.1 摊还分析 (amortized analysis) 与势能法 (potential method)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/advanced-algorithms.html">高级算法</a></h2>
+      <details open><summary>第 1 章 · 进阶分析与数据结构</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>摊还分析与势能法</span></a></li><li><a href="../lessons/advanced-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>平衡搜索树与旋转</span></a></li><li><a href="../lessons/advanced-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>线段树与树状数组</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.4</span><span>可持久化结构与路径复制</span></a></li></ol></details><details><summary>第 2 章 · 图上的结构与优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>强连通分量与缩点</span></a></li><li><a href="../lessons/advanced-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>负边权最短路与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>最大流与最小割</span></a></li><li><a href="../lessons/advanced-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>二分图匹配与最小费用流</span></a></li><li><a href="../lessons/advanced-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>拟阵与贪心最优性</span></a></li></ol></details><details><summary>第 3 章 · 随机算法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>随机选择与期望运行时间</span></a></li><li><a href="../lessons/advanced-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>概率尾界与成功概率放大</span></a></li><li><a href="../lessons/advanced-algorithms-3-3.html"><span class="lesson-number">3.3</span><span>拉斯维加斯算法与蒙特卡罗算法</span></a></li><li><a href="../lessons/advanced-algorithms-3-4.html"><span class="lesson-number">3.4</span><span>随机散列与随机采样</span></a></li><li><a href="../lessons/advanced-algorithms-3-5.html"><span class="lesson-number">3.5</span><span>伪随机输入与随机化保证</span></a></li></ol></details><details><summary>第 4 章 · 线性与整数优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>线性规划与多面体</span></a></li><li><a href="../lessons/advanced-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>有限维线性规划的弱对偶界与最优性证书</span></a></li><li><a href="../lessons/advanced-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>整数规划与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>线性规划算法与数值校验</span></a></li></ol></details><details><summary>第 5 章 · 怎样处理难问题</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>精确指数时间算法与分支定界</span></a></li><li><a href="../lessons/advanced-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>参数化算法与固定参数可解性</span></a></li><li><a href="../lessons/advanced-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>近似算法与近似比</span></a></li><li><a href="../lessons/advanced-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>线性规划舍入与整数性差距</span></a></li><li><a href="../lessons/advanced-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>原始–对偶近似与近似证书</span></a></li></ol></details><details><summary>第 6 章 · 数据规模和机器资源受限时怎么办</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>流式算法与摘要结构</span></a></li><li><a href="../lessons/advanced-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>外存算法与块传输</span></a></li><li><a href="../lessons/advanced-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>并行算法的工作量与关键路径</span></a></li><li><a href="../lessons/advanced-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>分布式算法与通信代价</span></a></li></ol></details><details><summary>第 7 章 · 在线、几何与谱方法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-7-1.html"><span class="lesson-number">7.1</span><span>在线算法与竞争比</span></a></li><li><a href="../lessons/advanced-algorithms-7-2.html"><span class="lesson-number">7.2</span><span>计算几何与凸包</span></a></li><li><a href="../lessons/advanced-algorithms-7-3.html"><span class="lesson-number">7.3</span><span>图拉普拉斯矩阵与谱划分</span></a></li><li><a href="../lessons/advanced-algorithms-7-4.html"><span class="lesson-number">7.4</span><span>元启发式、模拟退火、遗传算法与禁忌搜索</span></a></li><li><a href="../lessons/advanced-algorithms-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与算法选型</span></a></li></ol></details><details><summary>第 8 章 · 受限资源算法的上界和下界</summary><ol class="contents"><li><a href="../lessons/advanced-stream-sketch.html"><span class="lesson-number">8.1</span><span>频率矩、AMS 草图与相对误差</span></a></li><li><a href="../lessons/advanced-stream-lower-bounds.html"><span class="lesson-number">8.2</span><span>单向通信、Index 问题与流式空间下界</span></a></li><li><a href="../lessons/advanced-approx-certificate.html"><span class="lesson-number">8.3</span><span>可行解证书、松弛下界与近似差距</span></a></li><li><a href="../lessons/advanced-resource-evaluation-mastery.html"><span class="lesson-number">8.4</span><span>流式草图合并与随机种子</span></a></li><li><a href="../lessons/advanced-resource-evaluation.html"><span class="lesson-number">8.5</span><span>资源边界、误差分布与基线</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">可持久化结构与路径复制</a></li><li><a href="#method">版本根与不可变子树共享</a></li><li><a href="#mechanism">单点修改的空间与时间开销</a></li><li><a href="#example">例题 · 四元素结构的版本比较</a></li><li><a href="#exercise">练习 · 从旧版本继续分叉</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.4</span> 进阶分析与数据结构</p>
+        <h1>可持久化结构与路径复制</h1>
+        <p class="translation" lang="en">(Persistence by Path Copying)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/advanced-algorithms-1-3.html">《高级算法》1.3 线段树 (segment tree) 与树状数组 (Fenwick tree)</a></li></ul></section><p><strong>结构持久化</strong>　持久化数据结构（persistent data structure）在更新后仍可访问历史版本。路径复制（path copying）为会改变的节点建立新副本，其余不可变子树由各版本共享。若也允许从任意旧版本继续修改，产生的是可分叉的版本历史。</p>
+<section class="topic" id="concept"><h2>可持久化结构与路径复制</h2><div class="formal definition">
+<h3>定义 1.4.1</h3>
+<p>可持久化数据结构允许查询旧版本。路径复制更新沿访问路径创建新结点，未变的子树在多个根之间共享；只有不可变或受严格版本管理的结点才可安全共享。</p>
+</div>
+<p>历史版本仍有人读时，修改数组的一项不应破坏旧版本。树形存储允许只复制从根到该项的路径。</p>
+</section><section class="topic" id="method"><h2>版本根与不可变子树共享</h2><p>在平衡二叉汇总树中更新一叶，同时复制其祖先并重算汇总，新根代表新版本。每次点更新增加 O(log n) 结点，查询从指定版本根开始。</p>
+<p>对平衡的区间树做单点更新，每一层只有一棵子树包含该点。沿根叶路径复制节点，把未变的一侧仍指向原节点，再从叶至根合并新摘要。对树高归纳可得：新根只在指定点与旧版本不同，从旧根读取的任一区间仍得到旧结果。</p>
+<p>若初始树占 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 个节点，连续 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 次这样的更新只增加 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>q</mi><mi>log</mi><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 个节点。结论依赖每次只修改一条对数长路径，且已经共享的节点不被原地覆盖。若用惰性区间更新，推送标记触及共享子节点时也须复制或采用保证不可变的表示。</p>
+</section><section class="topic" id="mechanism"><h2>单点修改的空间与时间开销</h2><p>把 n=8 的平衡汇总树画成三层分叉，一项变更时需创建新的叶及至根的三个祖先，共四个新结点。每个新祖先对未改的一侧直接引用旧子树，另一侧接下一层新结点。只要旧结点从不原地重写，任何旧根都能走回原数据；若把新结果写入共享子树，再多保存几份根指针也无法保住历史。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>四元素结构的版本比较</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>v0=[1,2,3,4]，将第三项改成 8 得 v1。哪些和改变？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>复制第三项叶、右半 [3,4] 结点及根。右半和由 7 变 12，总和由 10 变 15，左半子树直接共享。v0 仍能读总和 10。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 从旧版本继续分叉</h2><section class="practice">
+<p>再从 v0 将第一项改成 0，所得 v2 总和是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>为 9。起点是 v0 而非 v1，不应把第三项的修改带入新分支。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 可持久化结构与路径复制</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/advanced-algorithms-1-3.html">1.3 线段树与树状数组<span>高级算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/advanced-algorithms-1-1.html">《高级算法》1.1 摊还分析 (amortized analysis) 与势能法 (potential method)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何原地更新共享结点会破坏承诺？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>旧根仍指向同一对象，原地修改会让历史查询观察到未来状态，失去版本隔离。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

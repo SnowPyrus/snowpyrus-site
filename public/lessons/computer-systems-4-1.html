@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 请求、响应与协议 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 请求、响应与协议</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-1-2.html">1.2 数据结构与序列化<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-4-2.html">《计算机网络》1.2 分层 (layering)、封装 (encapsulation) 与网络寻址 (network addressing)</a></li><li><a href="../lessons/computer-systems-4-3.html">《计算机网络》2.2 超文本传输协议 (Hypertext Transfer Protocol, HTTP) 与传输层安全 (Transport Layer Security, TLS)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details open><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="../lessons/computer-networks-1-3.html"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="../lessons/computer-networks-2-1.html"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="../lessons/computer-systems-4-3.html"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="../lessons/computer-networks-2-3.html"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="../lessons/computer-networks-4-1.html"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="../lessons/computer-networks-4-2.html"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="../lessons/computer-networks-4-3.html"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="../lessons/computer-networks-4-4.html"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="../lessons/computer-networks-5-1.html"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="../lessons/computer-networks-5-3.html"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-5.html"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="../lessons/computer-systems-4-7.html"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="../lessons/computer-systems-4-4.html"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="../lessons/computer-networks-7-1.html"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="../lessons/network-congestion-analysis.html"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="../lessons/network-end-to-end-diagnosis.html"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="../lessons/network-protocol-study-mastery.html"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">请求、响应与协议</a></li><li><a href="#method">消息语法、状态机与请求关联</a></li><li><a href="#mechanism">传输尝试与逻辑操作的标识</a></li><li><a href="#example">例题 · 重复提交与业务幂等性</a></li><li><a href="#exercise">练习 · 只读操作的超时语义</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 从一次请求读懂网络</p>
+        <h1>请求、响应与协议</h1>
+        <p class="translation" lang="en">(Requests Responses and Protocols)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-1-2.html">《计算机基础与系统》1.2 数据结构 (data structure) 与序列化 (serialization)</a></li></ul></section><p><strong>通信契约</strong>　协议（protocol）规定参与方可以交换哪些消息、每种消息如何解释，以及收到消息后允许怎样改变状态。请求和响应是一种交互结构。一项业务操作可以经历多次传输，而一次成功传输也不意味着对方已经完成业务处理。</p>
+<section class="topic" id="concept"><h2>请求、响应与协议</h2><div class="formal definition">
+<h3>定义 1.1.1</h3>
+<p>协议约定参与者交换的消息格式、有效状态和动作。请求表达一次操作，响应报告处理结果；网络送达与业务成功属于不同的确认层。</p>
+</div>
+<p>服务收到了半条消息时应继续等待还是直接处理？通信双方必须约定消息边界、顺序以及出错后的行为。</p>
+</section><section class="topic" id="method"><h2>消息语法、状态机与请求关联</h2><p><strong>状态机（state machine）</strong>　状态机用一组状态和状态之间的转移规则描述一个参与方的行为。状态记录它目前处在哪个阶段，转移规则说明它在这个阶段遇到某个事件后可以进入哪个阶段。画图时用结点表示状态，用带事件名称的箭头表示转移。请求方和服务方各自有一张图，因为同一时刻两端掌握的信息可能不同。</p>
+<p>以提交一次预约为例。客户端从「尚未发送」开始，发送请求后进入「等待响应」。若收到了写明预约成功的响应，就转入「已确认」；若等到期限仍未收到，则转入「结果未知」。服务端从「等待请求」开始，收到完整请求后进入「处理中」，成功保存预约后进入「已登记」，随后才发出成功响应。若这条响应丢失，服务端已经登记，客户端超时后却仍只知道结果未知。这一对状态可以同时成立。</p>
+<p>设一次预约操作有标识 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span>，第一次请求发出后没有在期限内收到响应。客户端能肯定的事实只有本地等待结束。消息可能未送达，也可能已被处理、只丢失了响应。若协议允许安全重试，服务端就需要用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 识别同一业务意图，不能用本次传输连接的编号代替。若相同的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 又携带不同业务参数，契约还要规定是否拒绝冲突。</p>
+<p>还要约定每种响应在哪个状态可以发出。例如服务端一收到请求就回复「已受理」，它当时可能还没有保存预约。客户端据此只能确认受理，之后还需要查询或等待完成通知，才能转入「已确认」。协议若承诺回复「预约成功」即表示记录已经持久保存，就必须等保存完成后再发送这条响应。</p>
+</section><section class="topic" id="mechanism"><h2>传输尝试与逻辑操作的标识</h2><p>把下单请求标为 K，服务器提交时生成订单 O，随后回复。若回复丢失，客户端会停在等待状态，服务器却已到完成状态。客户端再发 K 时，只有服务器能通过与 O 一同保存的结果认出旧操作。若客户端每次重试都生成新标识，即使每个报文都合法，也无法据此把两次报文合成一次业务操作。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>重复提交与业务幂等性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>订单 17 已被服务端记入，响应在返回时遗失。客户端只见超时，再发相同标识。超时能否证明首笔失败？同号重试在有持久去重和无去重两种设计中可能产生什么结果？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>超时只说明没有按期取得响应。若服务端在同一事务中保存请求标识和结果，重复请求可返回既有结果；无去重语义则可能新增第二笔。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 只读操作的超时语义</h2><section class="practice">
+<p>查询余额后未收到结果，能否断言服务器未读取？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。请求或响应可能迟到或丢失，服务端计算也可能尚未结束。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 请求、响应与协议</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-1-2.html">1.2 数据结构与序列化<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-4-2.html">《计算机网络》1.2 分层 (layering)、封装 (encapsulation) 与网络寻址 (network addressing)</a></li><li><a href="../lessons/computer-systems-4-3.html">《计算机网络》2.2 超文本传输协议 (Hypertext Transfer Protocol, HTTP) 与传输层安全 (Transport Layer Security, TLS)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>长度前缀为何要约定单位和字节序？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>两端若分别按字符和字节、或按不同字节序解码，会对同一序列算出不同边界，后续消息无法对齐。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.3 线性一致、因果一致与最终一致允许的并发历史及副本冲突合并 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-linearizability.html">4.2 线性一致性、真实时间约束与并发历史<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-logical-clocks.html">2.2 先行发生关系与逻辑时钟<span>分布式系统 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details open><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">线性一致性、因果一致性与最终一致性</a></li><li><a href="#method">副本历史与冲突合并</a></li><li><a href="#mechanism">结合、交换与幂等的收敛条件</a></li><li><a href="#example">例题 · 并发编辑的副本合并</a></li><li><a href="#exercise">练习 · 最后写入者优先的取舍</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.3</span> 一致性与分区期间的取舍</p>
+        <h1>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</h1>
+        <p class="translation" lang="en">(Causal and Eventual Consistency)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/distributed-linearizability.html">《分布式系统》4.2 线性一致性 (linearizability)、真实时间约束 (real-time order) 与并发历史 (concurrent history)</a></li><li><a href="../lessons/distributed-logical-clocks.html">《分布式系统》2.2 先行发生关系 (happened-before relation) 与逻辑时钟 (logical clock)</a></li></ul></section><p><strong>一致性与收敛</strong>　一致性模型（consistency model）规定客户允许观察到哪些读写次序。线性一致尊重完成操作之间的真实时间，因果一致保留因果相依的更新次序，最终一致则关注停止更新、传播完成后各副本能否收敛。同一系统对不同操作可以采用不同承诺。</p>
+<section class="topic" id="concept"><h2>线性一致性、因果一致性与最终一致性</h2><div class="formal definition">
+<h3>定义 4.3.1</h3>
+<p>因果一致要求观察互有因果的操作时尊重其顺序；并发操作可有不同观察顺序。最终一致通常要求更新停止、传播等条件满足时副本最终收敛。线性一致另约束真实时间与单一串行行为。</p>
+</div>
+<p>同事先发布草稿，再发“请看刚才草稿”的通知。观察到通知却迟迟没有草稿，会破坏一种直接的因果期待。</p>
+</section><section class="topic" id="method"><h2>副本历史与冲突合并</h2><p>给历史标出进程顺序与读自边，求因果闭包。对互无因果的更新另定合并语义，如仅增长集合用并集，可交换、结合、幂等，允许重复及乱序送达。</p>
+<p><strong>因果次序</strong>　甲先写正文 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>，乙看见正文后发出引用它的评论 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span>，读者所在副本在因果一致的接口下不能先看到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 再看到它依赖的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>。两个互不知道对方的作者同时改标题，其更新则可无因果可比性。保留先行关系仍需另指定并发改动的合并语义。</p>
+<p>以只增集合为例，将各副本内容取并集。并集的交换、结合、幂等性质使到达次序、分批方式和重复投递都不改变最终集合。推论依赖每份更新最终送达。若还要让用户删除元素，只有普通并集会使旧元素复活，需定义标记、因果上下文或不同的数据类型。</p>
+</section><section class="topic" id="mechanism"><h2>结合、交换与幂等的收敛条件</h2><p>只增集合取并时，交换律使 A 先收到 B 或 B 先收到 A 最终一致；结合律容许先把若干增量打包再汇总；幂等律使同一增量重复传播不会重复计数。若允许删除，简单并集将删掉的元素重新带回，此时需另行定义并发添加与删除的语义。最终收敛还假定相关更新最终能送达且之后比较同一组更新。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>并发编辑的副本合并</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>A 添加条目 a，B 并发添加 b。两边先本地可见，后交换增量，两份集合如何变化？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>初始各见 {a}、{b}，交换后均为 {a,b}。任一增量重送不改并集。传播前各自只见一半是可能的；若后续通知依赖 a，因果读取仍应使 a 先于通知可见。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 最后写入者优先的取舍</h2><section class="practice">
+<p>两个并发文本修改以时间戳择一是否一定保留两人的内容？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不一定。确定规则可使副本收敛，但通常丢弃一方内容；以编辑意图为目标时应另设合并或冲突呈现。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-linearizability.html">4.2 线性一致性、真实时间约束与并发历史<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-logical-clocks.html">2.2 先行发生关系与逻辑时钟<span>分布式系统 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何最终收敛不足以回答“写成功后马上读到什么”？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它约束最终状态而未规定传播途中每次读的结果，也未限定具体收敛时限。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

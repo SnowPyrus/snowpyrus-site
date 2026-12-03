@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.5 并行扇出与相关尾延迟 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.5 并行扇出与相关尾延迟</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-5-7.html">5.8 分布式追踪与单位请求成本<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-latency-reliability.html">8.3 尾部延迟、排队效应与过载控制<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/probability-tail-diagnostics-mastery.html">5.6 重复试验的尾概率与依赖<span>概率论 · 正文引用</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/ai-infrastructure.html">AI 工程基础设施</a></h2>
+      <details><summary>第 1 章 · 数据、实验与复现</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-1-1.html"><span class="lesson-number">1.1</span><span>数据流水线与数据血缘</span></a></li><li><a href="../lessons/ai-infrastructure-1-2.html"><span class="lesson-number">1.2</span><span>随机种子与可复现性</span></a></li><li><a href="../lessons/ai-infrastructure-1-3.html"><span class="lesson-number">1.3</span><span>实验追踪、版本控制与产物</span></a></li><li><a href="../lessons/ai-infrastructure-1-4.html"><span class="lesson-number">1.4</span><span>数据契约与特征一致性</span></a></li></ol></details><details><summary>第 2 章 · 计算资源、运行环境与调度</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-2-1.html"><span class="lesson-number">2.1</span><span>中央处理器、图形处理器与显存</span></a></li><li><a href="../lessons/ai-infrastructure-2-2.html"><span class="lesson-number">2.2</span><span>容器、依赖锁定与环境隔离</span></a></li><li><a href="../lessons/ai-infrastructure-2-3.html"><span class="lesson-number">2.3</span><span>作业调度、排队与超时</span></a></li><li><a href="../lessons/ai-infrastructure-2-4.html"><span class="lesson-number">2.4</span><span>性能剖析与资源预算</span></a></li></ol></details><details><summary>第 3 章 · 规模化训练与产物管理</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-3-1.html"><span class="lesson-number">3.1</span><span>数据并行与梯度聚合</span></a></li><li><a href="../lessons/ai-infrastructure-3-2.html"><span class="lesson-number">3.2</span><span>模型并行与混合精度</span></a></li><li><a href="../lessons/ai-infrastructure-state-sharding.html"><span class="lesson-number">3.3</span><span>训练状态分片与峰值显存</span></a></li><li><a href="../lessons/ai-infrastructure-3-3.html"><span class="lesson-number">3.4</span><span>检查点与训练恢复</span></a></li><li><a href="../lessons/ai-infrastructure-3-4.html"><span class="lesson-number">3.5</span><span>流水线编排与产物验证</span></a></li></ol></details><details><summary>第 4 章 · 模型怎样上线</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-4-1.html"><span class="lesson-number">4.1</span><span>模型注册表、版本与别名</span></a></li><li><a href="../lessons/ai-infrastructure-4-2.html"><span class="lesson-number">4.2</span><span>在线推理与批量推理</span></a></li><li><a href="../lessons/ai-infrastructure-4-3.html"><span class="lesson-number">4.3</span><span>影子模式与在线评估</span></a></li><li><a href="../lessons/ai-infrastructure-4-4.html"><span class="lesson-number">4.4</span><span>灰度发布与回滚</span></a></li><li><a href="../lessons/ai-infrastructure-4-5.html"><span class="lesson-number">4.5</span><span>部署配置与模型压缩</span></a></li><li><a href="../lessons/ai-infrastructure-4-6.html"><span class="lesson-number">4.6</span><span>键值缓存、前缀缓存与失效</span></a></li><li><a href="../lessons/ai-infrastructure-4-7.html"><span class="lesson-number">4.7</span><span>在线对照实验、分配单位与效果评估</span></a></li></ol></details><details><summary>第 5 章 · 怎样看出线上有问题</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-5-1.html"><span class="lesson-number">5.1</span><span>可观测性、监控与告警</span></a></li><li><a href="../lessons/ai-infrastructure-5-2.html"><span class="lesson-number">5.2</span><span>配置管理与配置漂移</span></a></li><li><a href="../lessons/ai-infrastructure-5-3.html"><span class="lesson-number">5.3</span><span>服务容量、限流与尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-5-4.html"><span class="lesson-number">5.4</span><span>服务等级目标与线上漂移</span></a></li><li><a href="../lessons/infra-delayed-label-retraining.html"><span class="lesson-number">5.5</span><span>标签延迟下的重训触发、影子评估与回滚条件</span></a></li><li><a href="../lessons/ai-infrastructure-5-5.html"><span class="lesson-number">5.6</span><span>错误预算与燃尽率</span></a></li><li><a href="../lessons/ai-infrastructure-5-6.html"><span class="lesson-number">5.7</span><span>多租户、容量规划与资源配额</span></a></li><li><a href="../lessons/ai-infrastructure-5-7.html"><span class="lesson-number">5.8</span><span>分布式追踪与单位请求成本</span></a></li></ol></details><details><summary>第 6 章 · 故障恢复与发布验收</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-6-1.html"><span class="lesson-number">6.1</span><span>备份、恢复点目标与恢复时间目标</span></a></li><li><a href="../lessons/ai-infrastructure-6-2.html"><span class="lesson-number">6.2</span><span>事件响应与证据保全</span></a></li><li><a href="../lessons/ai-infrastructure-6-3.html"><span class="lesson-number">6.3</span><span>访问控制与供应链验证</span></a></li><li><a href="../lessons/ai-infrastructure-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与发布验收</span></a></li></ol></details><details><summary>第 7 章 · 检索基础设施与索引演进</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-7-1.html"><span class="lesson-number">7.1</span><span>向量索引、近似近邻搜索与召回–延迟权衡</span></a></li><li><a href="../lessons/ai-infrastructure-7-2.html"><span class="lesson-number">7.2</span><span>索引版本、数据新鲜度与删除可见性</span></a></li><li><a href="../lessons/ai-infrastructure-7-3.html"><span class="lesson-number">7.3</span><span>索引重建、并行写入与一致切换</span></a></li><li><a href="../lessons/ai-infrastructure-7-4.html"><span class="lesson-number">7.4</span><span>检索服务验收与可观测性</span></a></li></ol></details><details open><summary>第 8 章 · 训练扩展与推理服务容量</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-training-scaling.html"><span class="lesson-number">8.1</span><span>扩展效率、通信重叠与瓶颈</span></a></li><li><a href="../lessons/ai-infrastructure-inference-budget.html"><span class="lesson-number">8.2</span><span>预填充、解码、连续批处理与分页缓存</span></a></li><li><a href="../lessons/ai-infrastructure-latency-reliability.html"><span class="lesson-number">8.3</span><span>尾部延迟、排队效应与过载控制</span></a></li><li><a href="../lessons/ai-infrastructure-version-protocol.html"><span class="lesson-number">8.4</span><span>跨版本兼容性与回滚验证</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">8.5</span><span>并行扇出与相关尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report.html"><span class="lesson-number">8.6</span><span>容量验收与运行证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">并行依赖、联合尾概率与相关性</a></li><li><a href="#example">十路扇出请求的完成时延</a></li><li><a href="#exercise">整体尾指标的分支预算</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>8.5</span> 训练扩展与推理服务容量</p>
+        <h1>并行扇出与相关尾延迟</h1>
+        <p class="translation" lang="en">(fan-out and dependent tails)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/ai-infrastructure-5-7.html">《AI 工程基础设施》5.8 分布式追踪 (distributed tracing) 与单位请求成本 (cost per request)</a></li><li><a href="../lessons/ai-infrastructure-latency-reliability.html">《AI 工程基础设施》8.3 尾部延迟 (tail latency)、排队效应 (queueing effect) 与过载控制 (overload control)</a></li></ul></section><p><strong>扇出延迟</strong>　若一个用户请求需要多个并行子请求全部完成，整体延迟由最慢的必要分支决定。每个分支各自的 p99 是单变量分位数，不能直接相加或取平均得到整个请求的 p99。</p>
+<section class="topic" id="method"><h2>并行依赖、联合尾概率与相关性</h2><p>一个请求并行依赖 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 个分支且必须等全部成功，完成时间为各分支最大值。对统一门槛 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span>，若分支各自慢于门槛概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 且相互独立，则整体超时概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></msup></mrow></math></span>。</p>
+<p>若只知相同边际而不知依赖，则整体概率至少 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>，至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>n</mi><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。完全共同变慢可达到下界，互斥慢事件在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mi>p</mi><mo>&#x02264;</mo><mn>1</mn></mrow></math></span> 时可达上界。依赖也影响多个分支同时慢的概率、冗余和故障范围。<a href="probability-tail-diagnostics-mastery.html">重复试验的尾概率与依赖</a></p>
+<p>怎样用记录直接测联合尾部？给每条请求编号，把十路耗时对齐成同一行，在每列写 0（按时）或 1（越线）。若十列各有 100 个 1，记录了 10000 行，则每路边际都为 1%。若这些 1 恰好都在同一批 100 行，端到端只有 100 行越线；若行集互不重合，则有 1000 行越线。每行取最大值再求平均，就能直接估计真实的联合比例。</p>
+<p><strong>由整体预算反推</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 条必要分支在门槛 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 上独立且各自越线概率均为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>，要求整体越线概率至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi></mrow></math></span> 等价于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x02264;</mo><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003F5;</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></msup></mrow></math></span>。没有独立性证据时，可用并集上界将预算分给各分支，令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>p</mi><mi>j</mi></msub><mo>&#x02264;</mo><mi>&#x003F5;</mi></mrow></math></span> 作为保守充分条件。若慢来自共享网络或共同高负载，应按同一个请求 ID 配对子调用，直接估计至少一路越线的比例。<a href="https://research.google/pubs/the-tail-at-scale/">Dean 与 Barroso 关于大规模服务尾延迟的论文</a></p>
+</section><section class="topic" id="example"><h2>十路扇出请求的完成时延</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>一次请求须等十个分支全部返回，每个分支越过同一时延门槛的概率均为 1%。比较十个超限事件独立与十个同时发生这两种模型下，整次请求超限的概率，并判断能否直接以分支 p99 作为整次请求 p99。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>独立情形 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><msup><mn>0.99</mn><mrow><mn>10</mn></mrow></msup><mo>&#x02248;</mo><mn>0.0956</mn></mrow></math></span>，整体约 9.56% 越线。若所有慢由同一事件触发，整体为 1%。仅知边际时范围 1% 至 10%，不能直接继承分支 p99。应关联同一 trace 估联合分布。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>整体尾指标的分支预算</h2><section class="practice">
+<h3>练习</h3>
+<p>若要求独立同分布十路扇出整体越线不超过 1%，每路 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 至多多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>10</mn></mrow></msup><mo>&#x02264;</mo><mn>0.01</mn></mrow></math></span> 得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x02264;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mn>0.99</mn><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>10</mn></mrow></msup><mo>&#x02248;</mo><mn>0.001005</mn></mrow></math></span>，约 0.10%。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.5 并行扇出与相关尾延迟</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-5-7.html">5.8 分布式追踪与单位请求成本<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-latency-reliability.html">8.3 尾部延迟、排队效应与过载控制<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/probability-tail-diagnostics-mastery.html">5.6 重复试验的尾概率与依赖<span>概率论 · 正文引用</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不同时间收集的十份分支直方图还不足以还原真实尾部？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它们只保留边际，无法知道同一用户请求中慢事件重叠还是错开；必须有配对时序或独立性依据。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

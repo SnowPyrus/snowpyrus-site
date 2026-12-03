@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 用到达间隔建立输入分布，比较经验分布与参数拟合、留出检验与抽样 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 用到达间隔建立输入分布，比较经验分布与参数拟合、留出检验与抽样</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-1.html">1.1 离散概率模型<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-3.html">2.2 常见分布与概率密度<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/stochastic-modeling-calibration.html">4.4 输入模型不确定性与仿真输出误差<span>随机建模与仿真 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-calibration.html">《随机建模与仿真》4.4 输入模型不确定性 (input-model uncertainty) 与仿真输出误差 (simulation output error)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/stochastic-modeling.html">随机建模与仿真</a></h2>
+      <details open><summary>第 1 章 · 随机输入与重复模拟</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-1.html"><span class="lesson-number">1.1</span><span>离散概率模型</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>用到达间隔建立输入分布，比较经验分布与参数拟合、留出检验与抽样</span></a></li><li><a href="../lessons/mathematical-modeling-2-2.html"><span class="lesson-number">1.3</span><span>蒙特卡罗模拟与模拟误差</span></a></li><li><a href="../lessons/stochastic-modeling-mc-error.html"><span class="lesson-number">1.4</span><span>模拟重复、标准误与共同随机数</span></a></li></ol></details><details><summary>第 2 章 · 事件、队列与可靠性</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-4.html"><span class="lesson-number">2.1</span><span>随机过程与离散事件仿真</span></a></li><li><a href="../lessons/mathematical-modeling-2-5.html"><span class="lesson-number">2.2</span><span>状态转移、吸收状态与可靠性模型</span></a></li><li><a href="../lessons/stochastic-modeling-initialization.html"><span class="lesson-number">2.3</span><span>预热期与稳态输出分析</span></a></li></ol></details><details><summary>第 3 章 · 随机环境下选方案</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-3.html"><span class="lesson-number">3.1</span><span>决策论与期望损失</span></a></li><li><a href="../lessons/stochastic-modeling-scenarios.html"><span class="lesson-number">3.2</span><span>情景分析、尾部风险与方案比较</span></a></li></ol></details><details><summary>第 4 章 · 高精度仿真与输出分析</summary><ol class="contents"><li><a href="../lessons/stochastic-modeling-variance-reduction.html"><span class="lesson-number">4.1</span><span>控制变量与分层抽样</span></a></li><li><a href="../lessons/stochastic-modeling-importance.html"><span class="lesson-number">4.2</span><span>重要性采样、似然比与罕见事件</span></a></li><li><a href="../lessons/stochastic-modeling-batch-means.html"><span class="lesson-number">4.3</span><span>批均值、初值偏差与自相关</span></a></li><li><a href="../lessons/stochastic-modeling-calibration.html"><span class="lesson-number">4.4</span><span>输入模型不确定性与仿真输出误差</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study.html"><span class="lesson-number">4.5</span><span>仿真实验设计与方案比较</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study-mastery.html"><span class="lesson-number">4.6</span><span>罕见事件的加权抽样</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">到达间隔、经验分布与指数模型</a></li><li><a href="#method">输入采样与截尾记录</a></li><li><a href="#mechanism">指数速率的似然估计</a></li><li><a href="#example">四个完整间隔的输入拟合</a></li><li><a href="#exercise">观测窗口和模型诊断</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 随机输入与重复模拟</p>
+        <h1>用到达间隔建立输入分布，比较经验分布与参数拟合、留出检验与抽样</h1>
+        <p class="translation" lang="en">(Input distributions for interarrival times)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-2-1.html">《随机建模与仿真》1.1 离散概率模型 (discrete probability model)</a></li><li><a href="../lessons/mathematics-5-3.html">《概率论》2.2 常见分布 (common distributions) 与概率密度 (probability density)</a></li></ul></section><p><strong>仿真输入</strong>　输入分布（input distribution）描述模拟中到达间隔、服务时间等外生随机量。经验分布直接重抽已观察到的值，参数分布则用少数参数概括一族可能的形状。两种做法对未观察到的极短或极长间隔会给出不同预测。</p>
+<section class="topic" id="concept"><h2>到达间隔、经验分布与指数模型</h2><div class="formal definition">
+<h3>定义 1.2.1</h3>
+<p>经验分布 (empirical distribution) 给每条同权观测分配相同概率；相同数值的概率相加。参数拟合 (parametric fitting) 先指定分布族，再从数据估计其参数。对独立同分布、完整观测的指数间隔，极大似然到达率为样本平均间隔的倒数，单位是每分钟。</p>
+</div>
+<p><strong>右删失</strong>　若到达间隔服从共同速率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 的指数分布，完整观察 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 段间隔的总长度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span>，末尾还在等待且已等 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span>，末段证据是间隔大于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span>。它贡献生存概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>exp</mi><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>&#x003BB;</mi><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，完整似然因而正比于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003BB;</mi><mi>n</mi></msup><mi>exp</mi><mo stretchy="false">[</mo><mo>&#x02212;</mo><mi>&#x003BB;</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x0002B;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span>，最大似然估计为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x0002B;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。将末段当成完整到达会虚增事件数，直接丢弃会漏掉已暴露的时间。若不同班次的速率本就不同，须先分清是否在拟合同一过程。</p>
+</section><section class="topic" id="method"><h2>输入采样与截尾记录</h2><p>按完整工作日划分训练与留出数据。在相同工况内比较拟合与留出间隔的分位数、短间隔占比和相邻依赖。经验抽样从训练记录等概率有放回抽取；指数抽样可取均匀随机数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span>（严格介于 0 和 1），以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>log</mi><mi>U</mi><mo>&#x0002F;</mo><mi>&#x003BB;</mi></mrow></math></span> 生成间隔，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 为拟合到达率。跨窗口而未完整观测的间隔需单独处理。</p>
+</section><section class="topic" id="mechanism"><h2>指数速率的似然估计</h2><p>设一个间隔为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span>。经验模型可以用四张卡片实现，卡片分别写 1、1、3、3。抽到每张卡片的概率都是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span>，所以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x02264;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span>。若把两个不同数值各制成一张卡，本题恰巧得到相同结果；把训练记录换成 1、1、1、3 就会看到区别。</p>
+<p>指数模型给完整间隔 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mi>i</mi></msub></mrow></math></span> 的密度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>&#x003BB;</mi><msub><mi>t</mi><mi>i</mi></msub></mrow></msup></mrow></math></span>。四次独立观测的密度相乘，取对数后得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mi>log</mi><mi>&#x003BB;</mi><mo>&#x02212;</mo><mi>&#x003BB;</mi><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub></mrow></math></span>。对正数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 求导，令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mo>&#x0002F;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，故估计值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>3</mn><mo>&#x0002B;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.5</mn></mrow></math></span>。二阶导数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>4</mn><mo>&#x0002F;</mo><msup><mi>&#x003BB;</mi><mn>2</mn></msup></mrow></math></span>，所求驻点确实取最大值。若某天关门前已等了 4 分钟仍没有下一次到达，这一条只贡献 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x0003E;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，不能作为一个恰好 4 分钟的完整间隔乘入密度。</p>
+<p>可用同一个均匀数检查两套抽样器。以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x0003D;</mo><mn>0.25</mn></mrow></math></span> 为例，按经验累计概率分配给 1 分钟；指数抽样按上文的尾概率约定解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>0.5</mn><mi>t</mi></mrow></msup><mo>&#x0003D;</mo><mn>0.25</mn></mrow></math></span>，得到约 2.77 分钟。重复很多次时分别核对各自理论分布，再用独立日期检查模型是否贴近真实输入。</p>
+</section><section class="topic" id="example"><h2>四个完整间隔的输入拟合</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>同一时段四个训练间隔依次为 1、1、3、3 分钟。估计超过 4 分钟的概率；另一个留出日四个间隔中有一个超过 4 分钟。能据此选定分布吗？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>经验分布给 1、3 分钟各一半概率，超过 4 分钟的频率是 0。样本均值为 2，指数模型拟合速率为 0.5/分钟；生存概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>0.5</mn><mo>&#x000D7;</mo><mn>4</mn></mrow></msup><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>2</mn></mrow></msup></mrow></math></span>，约 0.135。留出频率为 1/4。经验样本未观测到长间隔并不说明真实尾概率为零；四条留出记录也过少，不能据这一项定输赢。应再核对更多留出日及时间结构。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>观测窗口和模型诊断</h2><section class="practice">
+<h3>练习 · 保持时段结构</h3>
+<p>若开门首小时观察到几乎都是 1 分钟、随后才是 3 分钟，逐个间隔从经验表独立抽样会漏掉什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>会打散连续短间隔造成的峰值压力。可按时段建模，或在同类日期按连续块保留顺序。再用完整留出日比较高峰队长和到达轨迹，不能只比全日平均。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 用到达间隔建立输入分布，比较经验分布与参数拟合、留出检验与抽样</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-1.html">1.1 离散概率模型<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-3.html">2.2 常见分布与概率密度<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/stochastic-modeling-calibration.html">4.4 输入模型不确定性与仿真输出误差<span>随机建模与仿真 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-calibration.html">《随机建模与仿真》4.4 输入模型不确定性 (input-model uncertainty) 与仿真输出误差 (simulation output error)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>同一组记录的经验模型和指数模型平均都为两分钟，为什么队列仿真仍可能给出不同等待？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>两者的离散取值、尾部与相邻结构可能不同。长服务叠加连续短到达会积累队列，均值相同不能保证这样的输入轨迹同样常见。输入估计误差的传播见<a href="stochastic-modeling-calibration.html">输入模型不确定性</a>。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

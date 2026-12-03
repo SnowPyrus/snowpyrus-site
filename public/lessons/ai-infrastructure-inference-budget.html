@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.2 预填充、解码、连续批处理与分页缓存 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.2 预填充、解码、连续批处理与分页缓存</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-4-6.html">4.6 键值缓存、前缀缓存与失效<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-5-3.html">5.3 服务容量、限流与尾延迟<span>AI 工程基础设施 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ai-infrastructure-latency-reliability.html">《AI 工程基础设施》8.3 尾部延迟 (tail latency)、排队效应 (queueing effect) 与过载控制 (overload control)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/ai-infrastructure.html">AI 工程基础设施</a></h2>
+      <details><summary>第 1 章 · 数据、实验与复现</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-1-1.html"><span class="lesson-number">1.1</span><span>数据流水线与数据血缘</span></a></li><li><a href="../lessons/ai-infrastructure-1-2.html"><span class="lesson-number">1.2</span><span>随机种子与可复现性</span></a></li><li><a href="../lessons/ai-infrastructure-1-3.html"><span class="lesson-number">1.3</span><span>实验追踪、版本控制与产物</span></a></li><li><a href="../lessons/ai-infrastructure-1-4.html"><span class="lesson-number">1.4</span><span>数据契约与特征一致性</span></a></li></ol></details><details><summary>第 2 章 · 计算资源、运行环境与调度</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-2-1.html"><span class="lesson-number">2.1</span><span>中央处理器、图形处理器与显存</span></a></li><li><a href="../lessons/ai-infrastructure-2-2.html"><span class="lesson-number">2.2</span><span>容器、依赖锁定与环境隔离</span></a></li><li><a href="../lessons/ai-infrastructure-2-3.html"><span class="lesson-number">2.3</span><span>作业调度、排队与超时</span></a></li><li><a href="../lessons/ai-infrastructure-2-4.html"><span class="lesson-number">2.4</span><span>性能剖析与资源预算</span></a></li></ol></details><details><summary>第 3 章 · 规模化训练与产物管理</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-3-1.html"><span class="lesson-number">3.1</span><span>数据并行与梯度聚合</span></a></li><li><a href="../lessons/ai-infrastructure-3-2.html"><span class="lesson-number">3.2</span><span>模型并行与混合精度</span></a></li><li><a href="../lessons/ai-infrastructure-state-sharding.html"><span class="lesson-number">3.3</span><span>训练状态分片与峰值显存</span></a></li><li><a href="../lessons/ai-infrastructure-3-3.html"><span class="lesson-number">3.4</span><span>检查点与训练恢复</span></a></li><li><a href="../lessons/ai-infrastructure-3-4.html"><span class="lesson-number">3.5</span><span>流水线编排与产物验证</span></a></li></ol></details><details><summary>第 4 章 · 模型怎样上线</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-4-1.html"><span class="lesson-number">4.1</span><span>模型注册表、版本与别名</span></a></li><li><a href="../lessons/ai-infrastructure-4-2.html"><span class="lesson-number">4.2</span><span>在线推理与批量推理</span></a></li><li><a href="../lessons/ai-infrastructure-4-3.html"><span class="lesson-number">4.3</span><span>影子模式与在线评估</span></a></li><li><a href="../lessons/ai-infrastructure-4-4.html"><span class="lesson-number">4.4</span><span>灰度发布与回滚</span></a></li><li><a href="../lessons/ai-infrastructure-4-5.html"><span class="lesson-number">4.5</span><span>部署配置与模型压缩</span></a></li><li><a href="../lessons/ai-infrastructure-4-6.html"><span class="lesson-number">4.6</span><span>键值缓存、前缀缓存与失效</span></a></li><li><a href="../lessons/ai-infrastructure-4-7.html"><span class="lesson-number">4.7</span><span>在线对照实验、分配单位与效果评估</span></a></li></ol></details><details><summary>第 5 章 · 怎样看出线上有问题</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-5-1.html"><span class="lesson-number">5.1</span><span>可观测性、监控与告警</span></a></li><li><a href="../lessons/ai-infrastructure-5-2.html"><span class="lesson-number">5.2</span><span>配置管理与配置漂移</span></a></li><li><a href="../lessons/ai-infrastructure-5-3.html"><span class="lesson-number">5.3</span><span>服务容量、限流与尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-5-4.html"><span class="lesson-number">5.4</span><span>服务等级目标与线上漂移</span></a></li><li><a href="../lessons/infra-delayed-label-retraining.html"><span class="lesson-number">5.5</span><span>标签延迟下的重训触发、影子评估与回滚条件</span></a></li><li><a href="../lessons/ai-infrastructure-5-5.html"><span class="lesson-number">5.6</span><span>错误预算与燃尽率</span></a></li><li><a href="../lessons/ai-infrastructure-5-6.html"><span class="lesson-number">5.7</span><span>多租户、容量规划与资源配额</span></a></li><li><a href="../lessons/ai-infrastructure-5-7.html"><span class="lesson-number">5.8</span><span>分布式追踪与单位请求成本</span></a></li></ol></details><details><summary>第 6 章 · 故障恢复与发布验收</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-6-1.html"><span class="lesson-number">6.1</span><span>备份、恢复点目标与恢复时间目标</span></a></li><li><a href="../lessons/ai-infrastructure-6-2.html"><span class="lesson-number">6.2</span><span>事件响应与证据保全</span></a></li><li><a href="../lessons/ai-infrastructure-6-3.html"><span class="lesson-number">6.3</span><span>访问控制与供应链验证</span></a></li><li><a href="../lessons/ai-infrastructure-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与发布验收</span></a></li></ol></details><details><summary>第 7 章 · 检索基础设施与索引演进</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-7-1.html"><span class="lesson-number">7.1</span><span>向量索引、近似近邻搜索与召回–延迟权衡</span></a></li><li><a href="../lessons/ai-infrastructure-7-2.html"><span class="lesson-number">7.2</span><span>索引版本、数据新鲜度与删除可见性</span></a></li><li><a href="../lessons/ai-infrastructure-7-3.html"><span class="lesson-number">7.3</span><span>索引重建、并行写入与一致切换</span></a></li><li><a href="../lessons/ai-infrastructure-7-4.html"><span class="lesson-number">7.4</span><span>检索服务验收与可观测性</span></a></li></ol></details><details open><summary>第 8 章 · 训练扩展与推理服务容量</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-training-scaling.html"><span class="lesson-number">8.1</span><span>扩展效率、通信重叠与瓶颈</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">8.2</span><span>预填充、解码、连续批处理与分页缓存</span></a></li><li><a href="../lessons/ai-infrastructure-latency-reliability.html"><span class="lesson-number">8.3</span><span>尾部延迟、排队效应与过载控制</span></a></li><li><a href="../lessons/ai-infrastructure-version-protocol.html"><span class="lesson-number">8.4</span><span>跨版本兼容性与回滚验证</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report-mastery.html"><span class="lesson-number">8.5</span><span>并行扇出与相关尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report.html"><span class="lesson-number">8.6</span><span>容量验收与运行证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">预填充、逐词解码与缓存页预算</a></li><li><a href="#example">分页 KV 缓存的并发上限</a></li><li><a href="#exercise">序列增长和新增页</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>8.2</span> 训练扩展与推理服务容量</p>
+        <h1>预填充、解码、连续批处理与分页缓存</h1>
+        <p class="translation" lang="en">(prefill, decoding, continuous batching, and paged cache)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/ai-infrastructure-4-6.html">《AI 工程基础设施》4.6 键值缓存 (key-value cache, KV cache)、前缀缓存 (prefix caching) 与失效</a></li><li><a href="../lessons/ai-infrastructure-5-3.html">《AI 工程基础设施》5.3 服务容量 (service capacity)、限流 (rate limiting) 与尾延迟 (tail latency)</a></li></ul></section><p><strong>生成服务</strong>　生成式推理的预填充（prefill）一次处理已知提示，逐词解码（decoding）每轮增加一个词元。用户对首词等待与后续输出速度分别敏感，服务端还需为同时处于不同长度阶段的序列保存缓存。</p>
+<section class="topic" id="method"><h2>预填充、逐词解码与缓存页预算</h2><p>预填充处理已有提示并建立各层 KV，解码则每次生成下一词并延长缓存。连续批处理允许每轮将已完成序列移出、把待服务序列加入，减少被最长请求阻塞的空位。</p>
+<p>分页 KV 把各序列逻辑位置映到物理块，无需预先申请最长连续空间，但会产生最后一页内部浪费以及页表、共享引用等开销。容量取决于当前存活长度及预留增长，而不只请求条数。<a href="https://arxiv.org/abs/2309.06180">Kwon 等，PagedAttention</a></p>
+<p>两条请求的提示都已完成预填充，A 还需生成 1 个词元，B 还需生成 3 个，每轮最多容纳两条。第一轮同时为 A、B 生成，A 随即退出。若空位等整批结束才释放，后两轮只处理 B，三个解码轮次的 6 个槽位只用 4 个；若新请求 C 已预填充且还需 2 个词元，连续批处理可令 C 在第二轮进入，后两轮都满载。这一收益取决于可用缓存及预填充安排，不能只把队列长度代作有效并发。</p>
+<p><strong>词元和页</strong>　在缓存每页能装 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 个词元、没有跨请求共享的简化设置中，长度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>l</mi><mi>i</mi></msub></mrow></math></span> 的序列需要 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x02308;</mi><msub><mi>l</mi><mi>i</mi></msub><mo>&#x0002F;</mo><mi>b</mi><mi>&#x02309;</mi></mrow></math></span> 页，总页数是各序列向上取整后求和。将全部词元数先加起来再向上取整，会虚构不同序列间可以随意填补尾页空位。下一轮所有活跃序列多一词时，只有尾页已满者立即增页。调度还需预留临时缓冲并考虑长提示对短请求首词时延的影响，因此缓存算出的并发数只是资源上界。</p>
+</section><section class="topic" id="example"><h2>分页 KV 缓存的并发上限</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>每页 16 个词元，三个活跃请求缓存长度分别为 17、32、33，序列间不共享页。求已用页数和页内闲置槽位。若此时设备只剩一个未分配页，初次写入 20 个词元的第四个请求能否入场？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>前三者分别需 2、2、3 页，共 7 页、112 槽，实际使用 82，闲置 30。第四需两整页，若设备只剩一空页，即使前三者最后页合计有 30 空槽，通常也不能跨不同序列把这些内部空槽合成两新页。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>序列增长和新增页</h2><section class="practice">
+<h3>练习</h3>
+<p>下一轮每条现有序列各生成 1 词元，前三者会新增几页？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>长度变 18、33、34，页数为 2、3、3，仅原先恰满 32 的一条需新页。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.2 预填充、解码、连续批处理与分页缓存</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-4-6.html">4.6 键值缓存、前缀缓存与失效<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-5-3.html">5.3 服务容量、限流与尾延迟<span>AI 工程基础设施 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ai-infrastructure-latency-reliability.html">《AI 工程基础设施》8.3 尾部延迟 (tail latency)、排队效应 (queueing effect) 与过载控制 (overload control)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何仅看总输出词元/秒会漏掉过长的首词延迟？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>吞吐可由长批解码贡献，而新请求等待预填充或调度时仍无首词，应另报 TTFT、逐词延迟和队列等待。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

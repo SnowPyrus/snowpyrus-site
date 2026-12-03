@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 接口演进、兼容性与契约测试 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 接口演进、兼容性与契约测试</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-5-5.html">2.5 模块化与接口契约<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-8-3.html">3.3 应用接口与会话<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/systems-compatible-release.html">《计算机基础与系统》5.3 渐进发布 (progressive delivery)、版本共存 (version coexistence) 与回滚 (rollback)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+      <details><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details open><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">接口演进、兼容性与契约测试</a></li><li><a href="#method">生产者、消费者与双向兼容矩阵</a></li><li><a href="#mechanism">字段扩展中的语法接受与含义保持</a></li><li><a href="#example">例题 · 可选字段与协议演进</a></li><li><a href="#exercise">练习 · 同名字段的计量单位</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 服务如何可靠地演进</p>
+        <h1>接口演进、兼容性与契约测试</h1>
+        <p class="translation" lang="en">(API evolution and contract testing)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-5-5.html">《计算机基础与系统》2.5 模块化 (modularity) 与接口契约 (interface contract)</a></li><li><a href="../lessons/computer-systems-8-3.html">《计算机基础与系统》3.3 应用接口 (application programming interface, API) 与会话 (session)</a></li></ul></section><p><strong>互操作性</strong>　接口兼容性描述一个版本产生的数据或调用，能否由另一版本按约定的语义处理。读者和写者的升级顺序影响结论，存储中的旧记录还可能比任何正在运行的旧客户端存活得更久。判断一次变更是否兼容，需要明确数据流的方向。</p>
+<section class="topic" id="concept"><h2>接口演进、兼容性与契约测试</h2><div class="formal definition">
+<h3>定义 5.1.1</h3>
+<p>兼容性 (compatibility) 针对特定读者、写者和历史数据定义。契约测试 (contract test) 从调用者实际依赖的格式和含义检查服务版本。</p>
+</div>
+<p>把一个字段换成更清楚的名字，可能同时影响旧客户端和仍在传输的历史消息。</p>
+</section><section class="topic" id="method"><h2>生产者、消费者与双向兼容矩阵</h2><p>列出旧读者读新数据、新读者读旧数据的矩阵。保留字段时还要核对类型、单位和缺省含义。新旧版本互通后再考虑淘汰旧字段。</p>
+<p><strong>两个条件</strong>　令旧写者可能发出的消息集合为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mi>o</mi></msub></mrow></math></span>，新读者接受的消息集合为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>n</mi></msub></mrow></math></span>。新读者可接收所有旧消息至少要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mi>o</mi></msub><mo>&#x02286;</mo><msub><mi>A</mi><mi>n</mi></msub></mrow></math></span>。此外，对每一条历史消息，两版解码出的业务含义应在承诺保留的字段上相同。数值从「分」改成「元」，若字段类型仍为整数，语法条件依然成立，金额语义却已经改变。</p>
+<p><strong>迁移顺序</strong>　若新写者可能增加字段，应先取得旧读者遇到未知字段时的实际行为。严格拒绝额外字段的读者会在扩展之后失败。若新消息确实超出旧版本的读取能力，可以先发布能读两种格式的版本，观察读者升级，再开启新的写入行为。对离线客户端或历史重放程序，升级完成的判据要把它们的生命周期也计入。</p>
+</section><section class="topic" id="mechanism"><h2>字段扩展中的语法接受与含义保持</h2><p>考虑字段从 <code>amount</code> 扩展到 <code>amount,currency</code>。旧读者收到两字段时是否忽略未知字段，是解析行为；新读者读到旧记录只含金额时是否允许缺省，是领域语义。可以用同一金额分别构造旧写新读、新写旧读两条用例，并断言读出的货币与数值。</p>
+<p>若旧系统既存人民币又存美元而未存货币，添加默认人民币会给一部分记录赋错意义。此时需要从有证据的外部账本回填，或把货币未知作为显式状态。字段语法上的可选并不能恢复丢失的信息。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>可选字段与协议演进</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>旧客户端忽略未知字段，新版本给响应增加可选 currency。旧历史记录中没有它，能直接认定兼容吗？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>旧客户端读新响应没有问题。还要让新客户端读旧记录：若之前金额只支持人民币，可有依据地用原货币；若旧记录货币不明，则不能猜，须保存或补齐依据。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 同名字段的计量单位</h2><section class="practice">
+<p>字段 timeout 从秒改成毫秒，类型仍为整数。契约测试要加什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>用明确数值和生效时长的例子校验语义。例如原数值 2 应对应两秒；仅检查整数无法察觉千倍差异。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 接口演进、兼容性与契约测试</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-5-5.html">2.5 模块化与接口契约<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-8-3.html">3.3 应用接口与会话<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/systems-compatible-release.html">《计算机基础与系统》5.3 渐进发布 (progressive delivery)、版本共存 (version coexistence) 与回滚 (rollback)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么两个新版服务之间对接成功还不足以上线？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>发布期间新旧版本会共存，历史消息也会被重读。双方同时升级成功只覆盖矩阵中的一格。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

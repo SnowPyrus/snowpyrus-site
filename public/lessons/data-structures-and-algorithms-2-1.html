@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 数组与链表 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 数组与链表</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-1.html">1.1 输入规模与渐近复杂度<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-2.html">1.2 数据结构与序列化<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-2-2.html">《数据结构与算法》2.2 栈 (stack) 与队列 (queue)</a></li><li><a href="../lessons/data-structures-and-algorithms-2-3.html">《数据结构与算法》2.3 散列表 (hash table) 与冲突 (collision)</a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html">《数据结构与算法》2.5 位运算 (bitwise operation)、位图 (bitmap) 与位集 (bitset)</a></li><li><a href="../lessons/data-structures-and-algorithms-3-1.html">《数据结构与算法》3.1 有序数组的二分查找 (binary search)、二叉搜索树 (binary search tree) 与树遍历 (tree traversal)</a></li><li><a href="../lessons/data-structures-and-algorithms-3-2.html">《数据结构与算法》3.2 堆 (heap) 与优先队列 (priority queue)</a></li><li><a href="../lessons/dsa-comparison-sorts.html">《数据结构与算法》3.3 归并排序 (mergesort) 与快速排序 (quicksort) 的稳定性、额外空间和最坏时间</a></li><li><a href="../lessons/data-structures-and-algorithms-6-1.html">《数据结构与算法》6.1 模式匹配 (pattern matching) 与前缀函数 (prefix function)</a></li><li><a href="../lessons/dsa-amortized-certificate.html">《数据结构与算法》7.1 势能法 (potential method)、摊还复杂度 (amortized complexity) 与扩容策略 (resizing policy)</a></li><li><a href="../lessons/advanced-algorithms-1-3.html">《高级算法》1.3 线段树 (segment tree) 与树状数组 (Fenwick tree)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-structures-and-algorithms.html">数据结构与算法</a></h2>
+      <details><summary>第 1 章 · 怎样分析一个算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>输入规模与渐近复杂度</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>循环不变式与终止性</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>递归与分治</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>递归树与主定理</span></a></li></ol></details><details open><summary>第 2 章 · 线性结构与查找</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>数组与链表</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>栈与队列</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>散列表与冲突</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>双端队列与滑动窗口</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>位运算、位图与位集</span></a></li></ol></details><details><summary>第 3 章 · 树、优先级与有序数据</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>有序数组的二分查找、二叉搜索树与树遍历</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>堆与优先队列</span></a></li><li><a href="../lessons/dsa-comparison-sorts.html"><span class="lesson-number">3.3</span><span>归并排序与快速排序的稳定性、额外空间和最坏时间</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-3.html"><span class="lesson-number">3.4</span><span>比较排序的决策树与最坏情形下界</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-4.html"><span class="lesson-number">3.5</span><span>计数排序与基数排序</span></a></li></ol></details><details><summary>第 4 章 · 经典算法设计方法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>贪心算法与交换论证</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>动态规划与状态转移</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>回溯与剪枝</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>编辑距离与解的重建</span></a></li></ol></details><details><summary>第 5 章 · 图算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>广度优先搜索与深度优先搜索</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>拓扑排序与有向无环图</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>最短路径与 Dijkstra 算法</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>并查集与最小生成树</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>二分图、割点与图结构校验</span></a></li></ol></details><details><summary>第 6 章 · 字符串、索引与综合练习</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>模式匹配与前缀函数</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>字典树与前缀索引</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>区间处理与扫描线</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与算法验证</span></a></li></ol></details><details><summary>第 7 章 · 数据结构设计与复杂度证据</summary><ol class="contents"><li><a href="../lessons/dsa-amortized-certificate.html"><span class="lesson-number">7.1</span><span>势能法、摊还复杂度与扩容策略</span></a></li><li><a href="../lessons/dsa-union-find-bounds.html"><span class="lesson-number">7.2</span><span>路径压缩、按秩合并与并查集复杂度</span></a></li><li><a href="../lessons/dsa-hash-analysis.html"><span class="lesson-number">7.3</span><span>装载因子、期望查找成本与哈希假设</span></a></li><li><a href="../lessons/dsa-order-statistics.html"><span class="lesson-number">7.4</span><span>子树大小、秩查询与选择查询</span></a></li><li><a href="../lessons/dsa-implementation-study.html"><span class="lesson-number">7.5</span><span>差分检验、最坏情形负载与性能基准</span></a></li><li><a href="../lessons/dsa-implementation-study-mastery.html"><span class="lesson-number">7.6</span><span>回滚并查集与离线动态连通性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">数组与链表</a></li><li><a href="#method">随机访问、定位代价与元素移动</a></li><li><a href="#mechanism">顺序存储和链式表示的插入成本</a></li><li><a href="#example">例题 · 元素插入的搬移成本</a></li><li><a href="#exercise">练习 · 表首删除的指针更新</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 线性结构与查找</p>
+        <h1>数组与链表</h1>
+        <p class="translation" lang="en">(Arrays and Linked Lists)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-1-1.html">《数据结构与算法》1.1 输入规模 (input size) 与渐近复杂度 (asymptotic complexity)</a></li><li><a href="../lessons/computer-systems-1-2.html">《计算机基础与系统》1.2 数据结构 (data structure) 与序列化 (serialization)</a></li></ul></section><p><strong>线性序列的表示</strong>　数组将固定大小的元素按连续槽位排列，链表则让一个结点保存数据和指向后继的链接。两者都能表达相同的逻辑次序，但从操作参数走到修改位置所需的工作不同。因此分析「插入」时，要先说明给定的是下标、结点引用还是已经定位的前驱。</p>
+<section class="topic" id="concept"><h2>数组与链表</h2><div class="formal definition">
+<h3>定义 2.1.1</h3>
+<p>数组元素等宽且连续，可由基址和下标算地址。单链表每个结点保存值与后继，找第 k 项通常要走 k 步；已知前驱时可常数时间接入或摘除结点。</p>
+</div>
+<p>一串数既能连续放置，也能由位置分散的结点串起来；同一次插入操作所需要的信息随表示而变。</p>
+</section><section class="topic" id="method"><h2>随机访问、定位代价与元素移动</h2><p>区分“定位”和“修改”两段代价。数组中段插入须移动后缀；链表尾插若想固定代价，需要维护并同步更新尾指针。</p>
+<p><strong>地址推导</strong>　若首元素地址为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span>，每个槽宽 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></span> 字节，则下标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 的位置为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x0002B;</mo><mi>i</mi><mi>w</mi></mrow></math></span>。固定宽度和合法下标使这一计算能在常用字模型下视作常数时间。在下标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 前插入新元素并保持顺序，最坏需移动后方的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mi>i</mi></mrow></math></span> 项。若数组容量已满，还可能需要分配新空间并复制全部原元素。</p>
+<p><strong>链表的参数</strong>　已知某结点的前驱，单链表插入只需令新结点先指向原后继，再令前驱指向新结点。按下标寻找前驱却需要沿链接走过相应数量的结点。若接口只给定待删除结点又要求保持该结点的身份语义，单向链接也未必能直接定位前驱。结构选择应从真实操作序列的总成本出发，并计入指针空间和局部性。</p>
+</section><section class="topic" id="mechanism"><h2>顺序存储和链式表示的插入成本</h2><p>数组已有 4 项、容量至少 5，在下标 2 插入会移动 2 项。若先从左往右复制，尚未搬走的原元素会被覆盖，故应反向移动。链表已给前驱指针时只改两个链接；若只给“第 2 项”，单链表还得从头走到前驱。比较复杂度时，应把入口参数写清楚。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>元素插入的搬移成本</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>在 [10,20,30,40] 中把 25 加在 20 后，比较已知位置时的操作。分别列出数组需搬动的元素和单链表需更改的链接，再说明只给键值时还要多做什么。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>数组预留一个空格，从右到左复制 40、30，再写 25。链表先使新结点指向旧 30，再令 20 的后继指向新结点。若只给值 20，链表还需先扫描。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 表首删除的指针更新</h2><section class="practice">
+<p>单链表删除唯一结点时还维护尾指针，应怎样更新？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>头指针移到空后继，尾指针也须置空；否则后续尾插会拿到已脱离表的结点。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 数组与链表</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-1.html">1.1 输入规模与渐近复杂度<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-2.html">1.2 数据结构与序列化<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-2-2.html">《数据结构与算法》2.2 栈 (stack) 与队列 (queue)</a></li><li><a href="../lessons/data-structures-and-algorithms-2-3.html">《数据结构与算法》2.3 散列表 (hash table) 与冲突 (collision)</a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html">《数据结构与算法》2.5 位运算 (bitwise operation)、位图 (bitmap) 与位集 (bitset)</a></li><li><a href="../lessons/data-structures-and-algorithms-3-1.html">《数据结构与算法》3.1 有序数组的二分查找 (binary search)、二叉搜索树 (binary search tree) 与树遍历 (tree traversal)</a></li><li><a href="../lessons/data-structures-and-algorithms-3-2.html">《数据结构与算法》3.2 堆 (heap) 与优先队列 (priority queue)</a></li><li><a href="../lessons/dsa-comparison-sorts.html">《数据结构与算法》3.3 归并排序 (mergesort) 与快速排序 (quicksort) 的稳定性、额外空间和最坏时间</a></li><li><a href="../lessons/data-structures-and-algorithms-6-1.html">《数据结构与算法》6.1 模式匹配 (pattern matching) 与前缀函数 (prefix function)</a></li><li><a href="../lessons/dsa-amortized-certificate.html">《数据结构与算法》7.1 势能法 (potential method)、摊还复杂度 (amortized complexity) 与扩容策略 (resizing policy)</a></li><li><a href="../lessons/advanced-algorithms-1-3.html">《高级算法》1.3 线段树 (segment tree) 与树状数组 (Fenwick tree)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么“链表插入恒为常数”容易误导？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它把拿到相邻结点视为前提；若只给下标或值，寻找插入点可能占线性时间。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

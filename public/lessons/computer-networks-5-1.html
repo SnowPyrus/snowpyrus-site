@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 链路帧、介质访问控制与差错检测 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 链路帧、介质访问控制与差错检测</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-2.html">1.2 分层、封装与网络寻址<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-9-4.html">4.1 代数编码与纠错<span>抽象代数 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/algebra-coding-syndromes.html">《抽象代数》4.2 生成矩阵 (generator matrix)、校验矩阵 (parity-check matrix) 与伴随式 (syndrome)</a></li><li><a href="../lessons/computer-networks-5-2.html">《计算机网络》5.2 以太网交换 (Ethernet switching)、虚拟局域网 (virtual LAN, VLAN) 与邻居发现 (neighbor discovery)</a></li><li><a href="../lessons/computer-networks-5-3.html">《计算机网络》5.3 无线局域网 (wireless local area network)、争用 (contention) 与链路重传 (link retransmission)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-1.html"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="../lessons/computer-networks-1-3.html"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="../lessons/computer-networks-2-1.html"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="../lessons/computer-systems-4-3.html"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="../lessons/computer-networks-2-3.html"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="../lessons/computer-networks-4-1.html"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="../lessons/computer-networks-4-2.html"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="../lessons/computer-networks-4-3.html"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="../lessons/computer-networks-4-4.html"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details open><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="../lessons/computer-networks-5-3.html"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-5.html"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="../lessons/computer-systems-4-7.html"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="../lessons/computer-systems-4-4.html"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="../lessons/computer-networks-7-1.html"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="../lessons/network-congestion-analysis.html"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="../lessons/network-end-to-end-diagnosis.html"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="../lessons/network-protocol-study-mastery.html"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">链路帧、介质访问控制与差错检测</a></li><li><a href="#method">帧边界、校验冗余与错误模型</a></li><li><a href="#mechanism">循环冗余检验的可检测条件</a></li><li><a href="#example">例题 · 生成多项式与 CRC 余数</a></li><li><a href="#exercise">练习 · 单比特翻转的检验</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 链路层、局域网与无线</p>
+        <h1>链路帧、介质访问控制与差错检测</h1>
+        <p class="translation" lang="en">(Frames Medium Access and Error Detection)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-4-2.html">《计算机网络》1.2 分层 (layering)、封装 (encapsulation) 与网络寻址 (network addressing)</a></li></ul></section><p><strong>链路交付</strong>　链路帧（frame）把一次局部链路传输的负载与本层寻址和检错信息组合起来。介质访问机制决定共享介质上的发送时机，差错检测则在接收后判断比特序列是否满足编码约束。两种机制处理不同的失败原因。</p>
+<section class="topic" id="concept"><h2>链路帧、介质访问控制与差错检测</h2><div class="formal definition">
+<h3>定义 5.1.1</h3>
+<p>帧是链路层的传输单元。介质访问控制规定如何共享链路及标识接口；帧校验序列用于检测一定类别的传输差错。CRC 将比特串视为二元多项式，用模二除法求余。</p>
+</div>
+<p>同一局域链路上的一次传输需要知道发给谁、数据到哪里结束以及是否在传送中损坏。</p>
+</section><section class="topic" id="method"><h2>帧边界、校验冗余与错误模型</h2><p>小例中选择生成多项式的比特表示，先补与次数相同的零，再逐位异或求余，发送数据附余数。接收方用同一多项式检查余数；某些多位差错仍可能无法检出。</p>
+<p>在二进制多项式模型中，将待发数据 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 左移 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 位，用次数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 的生成多项式 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 求余数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。发送 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>x</mi><mi>r</mi></msup><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，加减都按模二运算，于是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> 可被 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math></span> 整除。若传输错误表示为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，接收端对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0002B;</mo><mi>E</mi></mrow></math></span> 求余，所得与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math></span> 的余数相同。非零余数说明受到可检测的破坏，余数为零却仍可能有非零的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math></span> 倍数错误。</p>
+<p>检错能力需结合生成式和错误类别说明，例如突发错误的长度。检错并不自动定位错误或恢复原数据，也不能用来证明发送方身份。发现错误后是丢帧、由链路层重传，还是让上层最终恢复，要看所用链路协议。</p>
+</section><section class="topic" id="mechanism"><h2>循环冗余检验的可检测条件</h2><p>把比特串当作系数为 0 或 1 的多项式，异或对应模 2 加减。编码时让发送串 C 可被生成式 G 整除。若传输错误翻转若干位，其误差多项式为 E，接收串就是 C＋E，除 G 的余数等于 E 的余数。因此余数非零能揭出错误，若 E 碰巧也是 G 的倍数，错误就无法由该 CRC 发现。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>生成多项式与 CRC 余数</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>数据 1101，生成式 1011，末尾补 000 得 1101000。求校验余数。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>首项对齐异或 1011000 得 0110000，再异或 0101100 得 0011100，再异或 0010110 得 0001010，再异或 0001011 得 0000001。余数为 001，码字 1101001 可整除。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 单比特翻转的检验</h2><section class="practice">
+<p>接收串变为 1101000，余数多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>和上面补零串相同，余数 001 非零，检测到错误。这不能确定哪一位坏了。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 链路帧、介质访问控制与差错检测</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-2.html">1.2 分层、封装与网络寻址<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-9-4.html">4.1 代数编码与纠错<span>抽象代数 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/algebra-coding-syndromes.html">《抽象代数》4.2 生成矩阵 (generator matrix)、校验矩阵 (parity-check matrix) 与伴随式 (syndrome)</a></li><li><a href="../lessons/computer-networks-5-2.html">《计算机网络》5.2 以太网交换 (Ethernet switching)、虚拟局域网 (virtual LAN, VLAN) 与邻居发现 (neighbor discovery)</a></li><li><a href="../lessons/computer-networks-5-3.html">《计算机网络》5.3 无线局域网 (wireless local area network)、争用 (contention) 与链路重传 (link retransmission)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>CRC 能否认证发送者？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不能。CRC 的设计目标是传输差错检测，能重新计算校验值的发送者身份无法靠它验证。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

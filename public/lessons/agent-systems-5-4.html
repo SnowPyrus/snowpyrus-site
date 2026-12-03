@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.4 执行记录与事件复盘 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 执行记录与事件复盘</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-4-4.html">4.4 人工确认与审计日志<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-5-1.html">5.1 端到端验收与证据核对（是否检到证据、回答是否正确使用证据）<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-logical-clocks.html">2.2 先行发生关系与逻辑时钟<span>分布式系统 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/agent-systems-6-1.html">《智能体与安全》6.1 隔离试验 (isolated testing) 与回归评估 (regression evaluation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/agent-systems-and-security.html">智能体与安全</a></h2>
+      <details><summary>第 1 章 · 读懂语言模型的输入与输出</summary><ol class="contents"><li><a href="../lessons/agent-systems-1-1.html"><span class="lesson-number">1.1</span><span>词元、分词与嵌入</span></a></li><li><a href="../lessons/agent-systems-1-2.html"><span class="lesson-number">1.2</span><span>位置编码与上下文窗口</span></a></li><li><a href="../lessons/agent-systems-1-3.html"><span class="lesson-number">1.3</span><span>注意力与多头注意力</span></a></li><li><a href="../lessons/agent-systems-1-4.html"><span class="lesson-number">1.4</span><span>仅解码器 Transformer与自回归生成</span></a></li><li><a href="../lessons/agent-systems-1-5.html"><span class="lesson-number">1.5</span><span>预训练、指令微调与偏好信号</span></a></li><li><a href="../lessons/agent-systems-1-6.html"><span class="lesson-number">1.6</span><span>上下文学习与参数更新</span></a></li></ol></details><details><summary>第 2 章 · 智能体怎样行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-2-1.html"><span class="lesson-number">2.1</span><span>智能体的观察、行动与反馈</span></a></li><li><a href="../lessons/agent-systems-2-2.html"><span class="lesson-number">2.2</span><span>工具调用与参数模式</span></a></li><li><a href="../lessons/agent-systems-minimal-tool.html"><span class="lesson-number">2.3</span><span>最小工具调用与验收用例</span></a></li><li><a href="../lessons/agent-systems-2-3.html"><span class="lesson-number">2.4</span><span>任务状态与持久化</span></a></li><li><a href="../lessons/agent-systems-2-4.html"><span class="lesson-number">2.5</span><span>任务分解与重新规划</span></a></li><li><a href="../lessons/agent-systems-2-5.html"><span class="lesson-number">2.6</span><span>工具调用失败、重试与状态核对</span></a></li><li><a href="../lessons/agent-systems-2-7.html"><span class="lesson-number">2.7</span><span>工作流、自治程度与执行预算</span></a></li><li><a href="../lessons/agent-systems-2-6.html"><span class="lesson-number">2.8</span><span>多智能体协作与结果合并</span></a></li><li><a href="../lessons/agent-systems-2-8.html"><span class="lesson-number">2.9</span><span>模型上下文协议与能力声明</span></a></li></ol></details><details><summary>第 3 章 · 从检索到有证据的回答</summary><ol class="contents"><li><a href="../lessons/agent-systems-3-1.html"><span class="lesson-number">3.1</span><span>检索、实体消歧与来源定位</span></a></li><li><a href="../lessons/agent-systems-3-2.html"><span class="lesson-number">3.2</span><span>检索增强生成</span></a></li><li><a href="../lessons/agent-systems-3-3.html"><span class="lesson-number">3.3</span><span>分块与上下文范围</span></a></li><li><a href="../lessons/agent-systems-3-4.html"><span class="lesson-number">3.4</span><span>幻觉与证据核查</span></a></li><li><a href="../lessons/agent-systems-3-5.html"><span class="lesson-number">3.5</span><span>倒排索引、稠密检索与重排序</span></a></li><li><a href="../lessons/agent-systems-3-6.html"><span class="lesson-number">3.6</span><span>会话记忆与记忆保留</span></a></li><li><a href="../lessons/agent-systems-3-7.html"><span class="lesson-number">3.7</span><span>BM25 相关性、混合检索与排序指标</span></a></li></ol></details><details><summary>第 4 章 · 怎样约束权限和行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-4-1.html"><span class="lesson-number">4.1</span><span>外部内容的信任边界与提示注入防护</span></a></li><li><a href="../lessons/agent-systems-4-2.html"><span class="lesson-number">4.2</span><span>身份验证与授权</span></a></li><li><a href="../lessons/agent-systems-4-3.html"><span class="lesson-number">4.3</span><span>最小权限与工具隔离</span></a></li><li><a href="../lessons/agent-systems-4-4.html"><span class="lesson-number">4.4</span><span>人工确认与审计日志</span></a></li><li><a href="../lessons/agent-systems-4-5.html"><span class="lesson-number">4.5</span><span>秘密管理与数据访问控制</span></a></li></ol></details><details open><summary>第 5 章 · 怎样验收与改进系统</summary><ol class="contents"><li><a href="../lessons/agent-systems-5-1.html"><span class="lesson-number">5.1</span><span>端到端验收与证据核对（是否检到证据、回答是否正确使用证据）</span></a></li><li><a href="../lessons/agent-systems-5-2.html"><span class="lesson-number">5.2</span><span>提示敏感性与结果稳定性</span></a></li><li><a href="../lessons/agent-systems-5-3.html"><span class="lesson-number">5.3</span><span>语言模型评审与评分一致性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>执行记录与事件复盘</span></a></li><li><a href="../lessons/agent-systems-5-5.html"><span class="lesson-number">5.5</span><span>检索评估与端到端归因</span></a></li><li><a href="../lessons/agent-systems-5-6.html"><span class="lesson-number">5.6</span><span>评测基准、标注一致性与基准污染</span></a></li></ol></details><details><summary>第 6 章 · 从实验到受控发布</summary><ol class="contents"><li><a href="../lessons/agent-systems-6-1.html"><span class="lesson-number">6.1</span><span>隔离试验与回归评估</span></a></li><li><a href="../lessons/agent-systems-6-2.html"><span class="lesson-number">6.2</span><span>发布门槛与降级路径</span></a></li><li><a href="../lessons/agent-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与安全验收</span></a></li></ol></details><details><summary>第 7 章 · 可验证的执行边界与评估</summary><ol class="contents"><li><a href="../lessons/agent-contract-state-machine.html"><span class="lesson-number">7.1</span><span>动作契约、允许的状态转移与权限不变式</span></a></li><li><a href="../lessons/agent-state-replay.html"><span class="lesson-number">7.2</span><span>轨迹回放、重复调用与状态一致性</span></a></li><li><a href="../lessons/agent-repeated-evaluation.html"><span class="lesson-number">7.3</span><span>重复评估、全通过率与配对区间</span></a></li><li><a href="../lessons/agent-budgeted-evaluation.html"><span class="lesson-number">7.4</span><span>成本–可靠性权衡、预算上限与终止验证</span></a></li><li><a href="../lessons/agent-independent-review-mastery.html"><span class="lesson-number">7.5</span><span>按任务分组估计重复试验的单次成功率、连续全成功率与至少一次成功率</span></a></li><li><a href="../lessons/agent-independent-review.html"><span class="lesson-number">7.6</span><span>验收协议、回归集与发布证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">执行轨迹、关联标识与因果顺序</a></li><li><a href="#understanding">业务效果、重复投递与事件复盘</a></li><li><a href="#example">例题 · 两份回执与两次实际通知</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.4</span> 怎样验收与改进系统</p>
+        <h1>执行记录与事件复盘</h1>
+        <p class="translation" lang="en">(Execution traces and incident reconstruction)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/agent-systems-4-4.html">《智能体与安全》4.4 人工确认 (human approval) 与审计日志 (audit log)</a></li><li><a href="../lessons/agent-systems-5-1.html">《智能体与安全》5.1 端到端验收 (end-to-end evaluation) 与证据核对（是否检到证据、回答是否正确使用证据）</a></li></ul></section><p><strong>执行轨迹（execution trace）</strong>把一次任务中的请求、处理、重试、回执和状态变更连接起来。事件复盘要解释哪件事使另一件事成为可能，以及用户实际受到多少次影响。分布式记录中各机器的时间戳并不天然构成可信的全局顺序。</p>
+<section class="topic" id="method"><h2>执行轨迹、关联标识与因果顺序</h2><p>记录任务标识、单次尝试、逻辑操作键、策略与工具版本、调用时刻、确认、真实回执和最终状态。墙钟可能不同步，应借助调用关系或单调序列恢复事件顺序。把观察、推测与已证实的原因分开。记录应脱敏且限制访问，不把原始秘密存成调试文本。</p>
+<p>同一进程内的程序次序以及「发送先于对应接收」构成基本的先发生关系，取传递闭包可恢复可证的因果先后。若对两个事件既无消息对应也无共享状态证据，即使墙钟显示一前一后，也不能据此断定前者造成后者。<a href="distributed-logical-clocks.html">逻辑时钟与因果顺序</a></p>
+</section><section class="topic" id="understanding"><h2>业务效果、重复投递与事件复盘</h2><p>客户端记录「14:00 尝试、14:01 超时、14:02 重试」只证明有两次尝试。若服务端的两条日志都引用同一回执 T6，可能仅发生一次业务动作；若出现 T6、T7，才有进一步核查两个实际变更的依据。复盘应按请求键、尝试编号、回执与最终业务状态连接，保留各系统时钟可能有偏移的说明，不能只按日志相邻位置配对。</p>
+<p>请求标识标出一次尝试，稳定业务键标出用户的一份意图，服务端回执和最终状态则帮助判断实际效果。一次尝试可以生成多条日志，两次尝试也可能只产生一份订单。分别统计这些对象能把「重复记账」与「重复执行」区分开来。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>两份回执与两次实际通知</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>日志里任务 U 有两次发送尝试，都因同一超时触发。第一次 K1 返回票 T1、第二次 K2 返回票 T2，服务端确认两条通知均送达。如何区分重复记录与重复动作？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两条独立服务端回执和不同逻辑键说明真实发生两次发送，不只是同一日志行重复。结合请求内容和重试路径，可核查是否错误地为同一意图生成新键。修复后用同一超时条件重放，验收真实送达数为一。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若两条日志有相同票号和同一 K，是否就可断言读者收到两条通知？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。可能只是重复记录同一个回执。要核对权威发送方的唯一消息标识及实际投递状态，分别统计尝试数、逻辑动作数和外部送达数。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 执行记录与事件复盘</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-4-4.html">4.4 人工确认与审计日志<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-5-1.html">5.1 端到端验收与证据核对（是否检到证据、回答是否正确使用证据）<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-logical-clocks.html">2.2 先行发生关系与逻辑时钟<span>分布式系统 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/agent-systems-6-1.html">《智能体与安全》6.1 隔离试验 (isolated testing) 与回归评估 (regression evaluation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么复盘时应保留哪一环仍无法确认？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>无法定位的一段顺序或缺失回执会改变原因归属。标明缺失的事实，有助于补足下一次所需观测，避免把合理猜测写成故障根因。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

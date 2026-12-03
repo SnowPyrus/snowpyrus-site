@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.5 任务分解与重新规划 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.5 任务分解与重新规划</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-2-2.html">2.2 工具调用与参数模式<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-2-3.html">2.4 任务状态与持久化<span>智能体与安全 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/agent-systems-2-7.html">《智能体与安全》2.7 工作流 (workflow)、自治程度 (degree of autonomy) 与执行预算 (execution budget)</a></li><li><a href="../lessons/agent-systems-2-6.html">《智能体与安全》2.8 多智能体协作 (multi-agent coordination) 与结果合并 (result aggregation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/agent-systems-and-security.html">智能体与安全</a></h2>
+      <details><summary>第 1 章 · 读懂语言模型的输入与输出</summary><ol class="contents"><li><a href="../lessons/agent-systems-1-1.html"><span class="lesson-number">1.1</span><span>词元、分词与嵌入</span></a></li><li><a href="../lessons/agent-systems-1-2.html"><span class="lesson-number">1.2</span><span>位置编码与上下文窗口</span></a></li><li><a href="../lessons/agent-systems-1-3.html"><span class="lesson-number">1.3</span><span>注意力与多头注意力</span></a></li><li><a href="../lessons/agent-systems-1-4.html"><span class="lesson-number">1.4</span><span>仅解码器 Transformer与自回归生成</span></a></li><li><a href="../lessons/agent-systems-1-5.html"><span class="lesson-number">1.5</span><span>预训练、指令微调与偏好信号</span></a></li><li><a href="../lessons/agent-systems-1-6.html"><span class="lesson-number">1.6</span><span>上下文学习与参数更新</span></a></li></ol></details><details open><summary>第 2 章 · 智能体怎样行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-2-1.html"><span class="lesson-number">2.1</span><span>智能体的观察、行动与反馈</span></a></li><li><a href="../lessons/agent-systems-2-2.html"><span class="lesson-number">2.2</span><span>工具调用与参数模式</span></a></li><li><a href="../lessons/agent-systems-minimal-tool.html"><span class="lesson-number">2.3</span><span>最小工具调用与验收用例</span></a></li><li><a href="../lessons/agent-systems-2-3.html"><span class="lesson-number">2.4</span><span>任务状态与持久化</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.5</span><span>任务分解与重新规划</span></a></li><li><a href="../lessons/agent-systems-2-5.html"><span class="lesson-number">2.6</span><span>工具调用失败、重试与状态核对</span></a></li><li><a href="../lessons/agent-systems-2-7.html"><span class="lesson-number">2.7</span><span>工作流、自治程度与执行预算</span></a></li><li><a href="../lessons/agent-systems-2-6.html"><span class="lesson-number">2.8</span><span>多智能体协作与结果合并</span></a></li><li><a href="../lessons/agent-systems-2-8.html"><span class="lesson-number">2.9</span><span>模型上下文协议与能力声明</span></a></li></ol></details><details><summary>第 3 章 · 从检索到有证据的回答</summary><ol class="contents"><li><a href="../lessons/agent-systems-3-1.html"><span class="lesson-number">3.1</span><span>检索、实体消歧与来源定位</span></a></li><li><a href="../lessons/agent-systems-3-2.html"><span class="lesson-number">3.2</span><span>检索增强生成</span></a></li><li><a href="../lessons/agent-systems-3-3.html"><span class="lesson-number">3.3</span><span>分块与上下文范围</span></a></li><li><a href="../lessons/agent-systems-3-4.html"><span class="lesson-number">3.4</span><span>幻觉与证据核查</span></a></li><li><a href="../lessons/agent-systems-3-5.html"><span class="lesson-number">3.5</span><span>倒排索引、稠密检索与重排序</span></a></li><li><a href="../lessons/agent-systems-3-6.html"><span class="lesson-number">3.6</span><span>会话记忆与记忆保留</span></a></li><li><a href="../lessons/agent-systems-3-7.html"><span class="lesson-number">3.7</span><span>BM25 相关性、混合检索与排序指标</span></a></li></ol></details><details><summary>第 4 章 · 怎样约束权限和行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-4-1.html"><span class="lesson-number">4.1</span><span>外部内容的信任边界与提示注入防护</span></a></li><li><a href="../lessons/agent-systems-4-2.html"><span class="lesson-number">4.2</span><span>身份验证与授权</span></a></li><li><a href="../lessons/agent-systems-4-3.html"><span class="lesson-number">4.3</span><span>最小权限与工具隔离</span></a></li><li><a href="../lessons/agent-systems-4-4.html"><span class="lesson-number">4.4</span><span>人工确认与审计日志</span></a></li><li><a href="../lessons/agent-systems-4-5.html"><span class="lesson-number">4.5</span><span>秘密管理与数据访问控制</span></a></li></ol></details><details><summary>第 5 章 · 怎样验收与改进系统</summary><ol class="contents"><li><a href="../lessons/agent-systems-5-1.html"><span class="lesson-number">5.1</span><span>端到端验收与证据核对（是否检到证据、回答是否正确使用证据）</span></a></li><li><a href="../lessons/agent-systems-5-2.html"><span class="lesson-number">5.2</span><span>提示敏感性与结果稳定性</span></a></li><li><a href="../lessons/agent-systems-5-3.html"><span class="lesson-number">5.3</span><span>语言模型评审与评分一致性</span></a></li><li><a href="../lessons/agent-systems-5-4.html"><span class="lesson-number">5.4</span><span>执行记录与事件复盘</span></a></li><li><a href="../lessons/agent-systems-5-5.html"><span class="lesson-number">5.5</span><span>检索评估与端到端归因</span></a></li><li><a href="../lessons/agent-systems-5-6.html"><span class="lesson-number">5.6</span><span>评测基准、标注一致性与基准污染</span></a></li></ol></details><details><summary>第 6 章 · 从实验到受控发布</summary><ol class="contents"><li><a href="../lessons/agent-systems-6-1.html"><span class="lesson-number">6.1</span><span>隔离试验与回归评估</span></a></li><li><a href="../lessons/agent-systems-6-2.html"><span class="lesson-number">6.2</span><span>发布门槛与降级路径</span></a></li><li><a href="../lessons/agent-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与安全验收</span></a></li></ol></details><details><summary>第 7 章 · 可验证的执行边界与评估</summary><ol class="contents"><li><a href="../lessons/agent-contract-state-machine.html"><span class="lesson-number">7.1</span><span>动作契约、允许的状态转移与权限不变式</span></a></li><li><a href="../lessons/agent-state-replay.html"><span class="lesson-number">7.2</span><span>轨迹回放、重复调用与状态一致性</span></a></li><li><a href="../lessons/agent-repeated-evaluation.html"><span class="lesson-number">7.3</span><span>重复评估、全通过率与配对区间</span></a></li><li><a href="../lessons/agent-budgeted-evaluation.html"><span class="lesson-number">7.4</span><span>成本–可靠性权衡、预算上限与终止验证</span></a></li><li><a href="../lessons/agent-independent-review-mastery.html"><span class="lesson-number">7.5</span><span>按任务分组估计重复试验的单次成功率、连续全成功率与至少一次成功率</span></a></li><li><a href="../lessons/agent-independent-review.html"><span class="lesson-number">7.6</span><span>验收协议、回归集与发布证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">子任务契约与依赖图</a></li><li><a href="#understanding">证据失效范围与增量重规划</a></li><li><a href="#example">例题 · 教材版次与可借状态的联合筛选</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.5</span> 智能体怎样行动</p>
+        <h1>任务分解与重新规划</h1>
+        <p class="translation" lang="en">(Task decomposition and replanning)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/agent-systems-2-2.html">《智能体与安全》2.2 工具调用 (tool calling) 与参数模式 (parameter schema)</a></li><li><a href="../lessons/agent-systems-2-3.html">《智能体与安全》2.4 任务状态 (task state) 与持久化 (persistence)</a></li></ul></section><p><strong>任务分解（task decomposition）</strong>把用户目标拆成能分别验证的子问题，并记录哪些结论依赖哪些输入。重新规划（replanning）是在新证据使原假设失效后，调整尚未完成或受影响的步骤，同时保留仍然有效的结论。</p>
+<section class="topic" id="method"><h2>子任务契约与依赖图</h2><p>把目标拆成候选检索、版本核对、库存查询和读者条件筛选，并说明每步怎样验收。可独立的查询可以并行，依赖前一步标识的动作须等标识确认。重规划在观察推翻原假设时更新剩余步骤，同时保留已满足的约束，避免为了填满数量而降低门槛。</p>
+<p>可以把子任务组织为有向无环图 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>V</mi><mo>&#x0002C;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，边 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x02192;</mo><mi>v</mi></mrow></math></span> 表示 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 使用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 的输出。若版次识别发生变化，只需首先标记该节点及所有依赖其结果的后继结论；没有依赖关系的库区开放时间可以继续复用。此推断要求依赖关系记录完整，隐藏的共享状态可能使更多结论失效。</p>
+</section><section class="topic" id="understanding"><h2>证据失效范围与增量重规划</h2><p>为读者找可借的法文初级教材时，「筛选语言级别」与「验证库存」都依赖正确版次。若发现甲书实为中级，甲的库存结果虽仍真实，也不再支持最终名单；乙书的级别和库存证据不受牵连。重规划可回到最先失效的条件，只重新查询受影响候选，再查证据时点是否过期。若两条记录依赖同一失真的目录版本，影响范围才扩展到两者。</p>
+<p>若目标为「至多三本、均适合初学者且在馆可借」，约束形式是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>S</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mn>3</mn></mrow></math></span> 且集合中每项都满足资格谓词。只有一本满足时，输出一本已满足数量上限。恰好三本是另一个目标；为凑满配额而放松资格会造成逻辑错误。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>教材版次与可借状态的联合筛选</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>甲、乙、丙三个候选都合主题。核对结果为甲可借、乙已外借、丙仅旧版且不适合初学者。用户要求「最多三本，必须可借且适合初学者」。怎样继续？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>保留甲及其证据，排除乙、丙并记录原因。在剩余预算内寻找新候选，再核对同样条件。若没有新证据，交付一本也符合「最多三本」；不能把已外借者算成可借。若用户要求恰三本则须说明缺口。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若库存查询后过了两天，原先的甲是否可永久标为已完成？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>库存是时效性事实。完成整个任务前需按使用时点和新鲜度要求复核；书籍难度评价可能不需同步重做。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.5 任务分解与重新规划</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-2-2.html">2.2 工具调用与参数模式<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-2-3.html">2.4 任务状态与持久化<span>智能体与安全 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/agent-systems-2-7.html">《智能体与安全》2.7 工作流 (workflow)、自治程度 (degree of autonomy) 与执行预算 (execution budget)</a></li><li><a href="../lessons/agent-systems-2-6.html">《智能体与安全》2.8 多智能体协作 (multi-agent coordination) 与结果合并 (result aggregation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>重规划是否意味着把已完成工作全部清空？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>应按依赖关系重验。新观察若只推翻库存条件，可保留已经核实的书名、版次与适读范围，更新受影响步骤及其下游结论。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

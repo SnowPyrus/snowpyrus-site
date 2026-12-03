@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 泰勒级数与截断误差 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 泰勒级数与截断误差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-4-9.html">3.1 数项级数、幂级数与收敛半径<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-8-3.html">3.1 逐点收敛与一致收敛<span>实分析 · 延伸</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-6.html">4.1 非线性求根、二分法、牛顿法与停止判据<span>数值分析 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/calculus.html">微积分</a></h2>
+      <details><summary>第 1 章 · 极限、连续与变化率</summary><ol class="contents"><li><a href="../lessons/mathematics-4-1.html"><span class="lesson-number">1.1</span><span>极限与连续性</span></a></li><li><a href="../lessons/mathematics-4-2.html"><span class="lesson-number">1.2</span><span>导数与梯度</span></a></li><li><a href="../lessons/calculus-derivative-rules.html"><span class="lesson-number">1.3</span><span>乘积法则、链式法则与隐函数求导</span></a></li><li><a href="../lessons/calculus-mean-value.html"><span class="lesson-number">1.4</span><span>罗尔定理、中值定理与单调性</span></a></li></ol></details><details><summary>第 2 章 · 一元积分与局部近似</summary><ol class="contents"><li><a href="../lessons/mathematics-4-3.html"><span class="lesson-number">2.1</span><span>积分与微积分基本定理</span></a></li><li><a href="../lessons/calculus-integration-methods.html"><span class="lesson-number">2.2</span><span>换元积分与分部积分</span></a></li><li><a href="../lessons/mathematics-4-4.html"><span class="lesson-number">2.3</span><span>泰勒近似</span></a></li><li><a href="../lessons/calculus-improper-integrals.html"><span class="lesson-number">2.4</span><span>反常积分与绝对收敛</span></a></li></ol></details><details open><summary>第 3 章 · 数列、级数与函数近似</summary><ol class="contents"><li><a href="../lessons/mathematics-4-9.html"><span class="lesson-number">3.1</span><span>数项级数、幂级数与收敛半径</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>泰勒级数与截断误差</span></a></li></ol></details><details><summary>第 4 章 · 多元微分与曲率</summary><ol class="contents"><li><a href="../lessons/mathematics-4-5.html"><span class="lesson-number">4.1</span><span>偏导数、雅可比矩阵与链式法则</span></a></li><li><a href="../lessons/mathematics-4-6.html"><span class="lesson-number">4.2</span><span>海森矩阵与多元泰勒展开</span></a></li><li><a href="../lessons/calculus-constrained-extrema.html"><span class="lesson-number">4.3</span><span>条件极值与拉格朗日乘子</span></a></li></ol></details><details><summary>第 5 章 · 多元积分与向量微积分</summary><ol class="contents"><li><a href="../lessons/mathematics-4-7.html"><span class="lesson-number">5.1</span><span>多重积分与变量代换</span></a></li><li><a href="../lessons/calculus-line-surface.html"><span class="lesson-number">5.2</span><span>曲线积分与曲面积分</span></a></li><li><a href="../lessons/mathematics-4-8.html"><span class="lesson-number">5.3</span><span>向量微积分与通量</span></a></li><li><a href="../lessons/calculus-integral-theorems.html"><span class="lesson-number">5.4</span><span>格林公式、斯托克斯公式与散度定理</span></a></li></ol></details><details><summary>第 6 章 · 局部坐标、微分形式与积分定理</summary><ol class="contents"><li><a href="../lessons/calculus-inverse-implicit.html"><span class="lesson-number">6.1</span><span>逆函数定理、隐函数定理与正则约束</span></a></li><li><a href="../lessons/calculus-coordinates-transform.html"><span class="lesson-number">6.2</span><span>局部坐标、坐标变换与定向</span></a></li><li><a href="../lessons/calculus-forms.html"><span class="lesson-number">6.3</span><span>微分形式、外微分与拉回</span></a></li><li><a href="../lessons/calculus-general-stokes.html"><span class="lesson-number">6.4</span><span>一般 Stokes 定理与边界定向</span></a></li><li><a href="../lessons/calculus-geometry-proof.html"><span class="lesson-number">6.5</span><span>正则曲面与坐标无关积分</span></a></li><li><a href="../lessons/calculus-geometry-proof-mastery.html"><span class="lesson-number">6.6</span><span>有孔区域的定向与环量</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">泰勒级数与可验证的截断误差</a></li><li><a href="#example">例题 · 三角函数的级数近似</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.2</span> 数列、级数与函数近似</p>
+        <h1>泰勒级数与截断误差</h1>
+        <p class="translation" lang="en">(Taylor series and truncation error)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-4-9.html">《微积分》3.1 数项级数 (infinite series)、幂级数 (power series) 与收敛半径 (radius of convergence)</a></li></ul></section><p><strong>从多项式到级数</strong>　设函数在中心具有各阶导数，便可以形式地写出泰勒级数（Taylor series）。要证明这个级数等于原函数，还须证明固定点的余项随阶数趋零。若只要求某次近似达到给定精度，则一次有效的余项上界已足够。</p>
+<section class="topic" id="method"><h2>泰勒级数与可验证的截断误差</h2><p>对交错且项绝对值递减趋零的级数，截断误差不超过首个被舍弃项。对一般泰勒展开，可使用区间上高阶导数界给出的阶乘余项。选择较易核实的一种。</p>
+<p><strong>无穷可微的反例</strong>　令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x02260;</mo><mn>0</mn></mrow></math></span> 取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></mrow></math></span>。在非零点，每次求导都得到一个关于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>x</mi></mrow></math></span> 的多项式乘以同一个指数。对任意固定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 都有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>x</mi><msup><mo stretchy="false">&#x0007C;</mo><mrow><mo>&#x02212;</mo><mi>m</mi></mrow></msup><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mo>&#x02192;</mo><mn>0</mn></mrow></math></span>，用导数定义归纳可得每一阶导数在零点都为零。因此它在零点的泰勒级数恒为零，而原函数在每个非零点都为正。要证明一个给定三角函数或指数函数等于其级数，必须利用其高阶导数或其他解析性质给出余项控制。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>三角函数的级数近似</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>0.5</mn></mrow></math></span>，用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>sin</mi><mi>x</mi></mrow></math></span> 的前三个非零项估值，并说明误差是否小于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.000002</mn></mrow></math></span>。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>前三项为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x02212;</mo><msup><mi>x</mi><mn>3</mn></msup><mo>&#x0002F;</mo><mn>6</mn><mo>&#x0002B;</mo><msup><mi>x</mi><mn>5</mn></msup><mo>&#x0002F;</mo><mn>120</mn></mrow></math></span>，代入得约 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.47942708</mn></mrow></math></span>。在此点交错项绝对值递减，误差至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.5</mn><mn>7</mn></msup><mo>&#x0002F;</mo><mn>5040</mn><mo>&#x02248;</mo><mn>0.00000155</mn></mrow></math></span>，达到指标。下一项为负，当前值是上界。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若只保留头两项，误差可界到多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>首个遗漏项为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.5</mn><mn>5</mn></msup><mo>&#x0002F;</mo><mn>120</mn><mo>&#x02248;</mo><mn>0.00026042</mn></mrow></math></span>，现有界不足以保证原精度。</p>
+</details>
+</section>
+<p>相关应用见<a href="mathematics-8-3.html">实分析 3.1</a>、<a href="mathematics-6-6.html">数值分析 4.1</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 泰勒级数与截断误差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-4-9.html">3.1 数项级数、幂级数与收敛半径<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-8-3.html">3.1 逐点收敛与一致收敛<span>实分析 · 延伸</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-6.html">4.1 非线性求根、二分法、牛顿法与停止判据<span>数值分析 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>每个有限阶多项式都匹配中心导数，能保证无限和等于函数吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>还要对目标点证明余项趋零。中心处无限可微本身不足以给出这种保证。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

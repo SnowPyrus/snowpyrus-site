@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.1 信用利差、违约与回收率 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 信用利差、违约与回收率</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-forward-rates.html">2.2 远期利率与期限溢价<span>固定收益与利率 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-2.html">2.1 随机变量、期望与方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/financial-risk-credit.html">3.1 违约概率、违约损失率与违约风险敞口<span>金融风险管理 · 延伸</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-pricing-case.html">5.4 统一估值与假设比较<span>金融学基础 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/corporate-finance-capital-cost.html">《公司金融》3.1 权益成本 (cost of equity)、债务成本 (cost of debt) 与加权平均资本成本 (weighted average cost of capital, WACC)</a></li><li><a href="../lessons/fixed-income-credit-intensity.html">《固定收益与利率》5.3 违约强度 (default intensity)、存活概率 (survival probability) 与回收约定 (recovery convention)</a></li><li><a href="../lessons/financial-risk-credit.html">《金融风险管理》3.1 违约概率 (probability of default, PD)、违约损失率 (loss given default, LGD) 与违约风险敞口 (exposure at default, EAD)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/fixed-income.html">固定收益与利率</a></h2>
+      <details><summary>第 1 章 · 债券现金流与报价</summary><ol class="contents"><li><a href="../lessons/fixed-income-bond-price.html"><span class="lesson-number">1.1</span><span>票息、本金与债券定价</span></a></li><li><a href="../lessons/fixed-income-ytm.html"><span class="lesson-number">1.2</span><span>到期收益率、应计利息与净价</span></a></li></ol></details><details><summary>第 2 章 · 利率曲线怎样构造</summary><ol class="contents"><li><a href="../lessons/fixed-income-spot-curve.html"><span class="lesson-number">2.1</span><span>即期利率、零息曲线与逐步剥离法</span></a></li><li><a href="../lessons/fixed-income-forward-rates.html"><span class="lesson-number">2.2</span><span>远期利率与期限溢价</span></a></li></ol></details><details><summary>第 3 章 · 利率变动与风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-duration.html"><span class="lesson-number">3.1</span><span>麦考利久期、修正久期与基点价值</span></a></li><li><a href="../lessons/fixed-income-curve-scenarios.html"><span class="lesson-number">3.2</span><span>凸性、关键利率久期与曲线变形</span></a></li><li><a href="../lessons/fixed-income-immunization.html"><span class="lesson-number">3.3</span><span>久期免疫与现金流匹配</span></a></li></ol></details><details open><summary>第 4 章 · 信用与市场流动性</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>信用利差、违约与回收率</span></a></li><li><a href="../lessons/fixed-income-repo.html"><span class="lesson-number">4.2</span><span>回购协议、质押品与折扣</span></a></li></ol></details><details><summary>第 5 章 · 从报价校准曲线到组合风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-multicurve.html"><span class="lesson-number">5.1</span><span>多曲线估值、折现曲线与远期曲线</span></a></li><li><a href="../lessons/fixed-income-curve-calibration.html"><span class="lesson-number">5.2</span><span>曲线校准、形状限制与校准残差</span></a></li><li><a href="../lessons/fixed-income-credit-intensity.html"><span class="lesson-number">5.3</span><span>违约强度、存活概率与回收约定</span></a></li><li><a href="../lessons/fixed-income-advanced-study.html"><span class="lesson-number">5.4</span><span>曲线情景、关键期限敞口与重估验证</span></a></li><li><a href="../lessons/fixed-income-advanced-study-mastery.html"><span class="lesson-number">5.5</span><span>贴现远期与指数远期</span></a></li><li><a href="../lessons/fixed-income-callable-tree.html"><span class="lesson-number">5.6</span><span>选读 · 短利率树、可赎回债券与有效久期</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">违约支付、回收率与信用利差</a></li><li><a href="#derivation">承诺收益与预期收益</a></li><li><a href="#example">有回收风险债券的估值</a></li><li><a href="#exercise">回收顺序的敏感性</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.1</span> 信用与市场流动性</p>
+        <h1>信用利差、违约与回收率</h1>
+        <p class="translation" lang="en">(Credit Spreads and Recovery)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/fixed-income-forward-rates.html">《固定收益与利率》2.2 远期利率 (forward rate) 与期限溢价 (term premium)</a></li><li><a href="../lessons/mathematics-5-2.html">《概率论》2.1 随机变量 (random variable)、期望 (expectation) 与方差 (variance)</a></li></ul></section><p><strong>信用债</strong>　信用债的契约写明应付款项，违约时投资者实际取得的金额可能由清偿顺序、抵押物和重组决定。信用利差（credit spread）比较某债与给定基准的收益率。用一条利差同时解释违约概率、风险补偿和流动性差异须额外建模。</p>
+<section class="topic" id="method"><h2>违约支付、回收率与信用利差</h2><p>一年零息债面额 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span>，风险中性违约概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>、违约时到期回收 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mi>F</mi></mrow></math></span>，无风险利率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span>，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0003D;</mo><mi>F</mi><mo stretchy="false">[</mo><mn>1</mn><mo>&#x02212;</mo><mi>q</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>R</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。由合同面额计算的承诺收益率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x0002F;</mo><mi>P</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 与预期实际回报不同。风险中性 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 已含市场风险价格，不能直接解读为历史违约频率。</p>
+<p><strong>回收的计价概率</strong>　单期债务面值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span>，违约回收为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mi>F</mi></mrow></math></span>，简化为两种状态都在到期付款。若无风险折现因子为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span>、风险中性违约概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0003D;</mo><mi>D</mi><mi>F</mi><mo stretchy="false">[</mo><mn>1</mn><mo>&#x02212;</mo><mi>q</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>R</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span>。已知 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0002C;</mo><mi>D</mi><mo>&#x0002C;</mo><mi>F</mi></mrow></math></span> 只给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>R</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 这个组合，很难仅由一张债的价格把概率和损失率拆开。用实际违约频率代替 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>，还需说明市场给坏状态额外定价的方式。<a href="finance-foundations-pricing-case.html">状态价格与概率口径</a></p>
+</section><section class="topic" id="derivation"><h2>承诺收益与预期收益</h2><p>在例中债券收据写的是「到期付 100」，故计算通常报价的承诺到期收益率时，要用 100 除今天的买价。若违约，只能实收 40。定价先围绕这两个不同给付取风险中性期望，再按安全利率折现；用同一风险中性权重算出的加权总回报恰是 1.02。现实违约概率若和风险中性概率不同，投资人的真实预期收益还需用真实概率重算。不能把报价的承诺利差直接认成预期获利。</p>
+</section><section class="topic" id="example"><h2>有回收风险债券的估值</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>面额 100，安全利率 2%，风险中性违约概率 5%，违约回收 40。假设一年后统一结算，求债券现价、按面额承诺计算的到期收益率及相对安全利率的利差。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>风险调整后期末平均支付 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.95</mn><mo stretchy="false">&#x00028;</mo><mn>100</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>0.05</mn><mo stretchy="false">&#x00028;</mo><mn>40</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>97</mn></mrow></math></span>，价 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>97</mn><mo>&#x0002F;</mo><mn>1.02</mn><mo>&#x02248;</mo><mn>95.10</mn></mrow></math></span>。承诺收益率约 5.15%，相对安全债约多 3.15 个百分点。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>回收顺序的敏感性</h2><section class="practice">
+<h3>练习</h3>
+<p>若违约回收率提高到 80%，其他条件不变，风险中性期望支付、债券价格和承诺收益率各是多少？信用利差怎样变化？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>期末加权支付 99，价格约 97.06，承诺收益率约 3.03%，信用利差收窄。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 信用利差、违约与回收率</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-forward-rates.html">2.2 远期利率与期限溢价<span>固定收益与利率 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-2.html">2.1 随机变量、期望与方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/financial-risk-credit.html">3.1 违约概率、违约损失率与违约风险敞口<span>金融风险管理 · 延伸</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-pricing-case.html">5.4 统一估值与假设比较<span>金融学基础 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/corporate-finance-capital-cost.html">《公司金融》3.1 权益成本 (cost of equity)、债务成本 (cost of debt) 与加权平均资本成本 (weighted average cost of capital, WACC)</a></li><li><a href="../lessons/fixed-income-credit-intensity.html">《固定收益与利率》5.3 违约强度 (default intensity)、存活概率 (survival probability) 与回收约定 (recovery convention)</a></li><li><a href="../lessons/financial-risk-credit.html">《金融风险管理》3.1 违约概率 (probability of default, PD)、违约损失率 (loss given default, LGD) 与违约风险敞口 (exposure at default, EAD)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么只凭一个信用利差不能同时估出违约率与回收率？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>报价只给二者组合的一条价值约束，还可能混入流动性因素，需要额外信息或假设。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

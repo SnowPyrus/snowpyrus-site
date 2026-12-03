@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 多维数据、小多图与颜色标度 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 多维数据、小多图与颜色标度</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/graphics-and-visualization-4-1.html">4.1 数据类型、分析任务与视觉编码<span>计算机图形学与可视化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/graphics-and-visualization-5-1.html">《计算机图形学与可视化》5.1 筛选 (filtering)、缩放 (zooming) 与联动视图 (linked views)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/graphics-and-visualization.html">计算机图形学与可视化</a></h2>
+      <details><summary>第 1 章 · 几何怎样变成屏幕上的图</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-1-1.html"><span class="lesson-number">1.1</span><span>像素、矢量图形与坐标</span></a></li><li><a href="../lessons/graphics-and-visualization-1-2.html"><span class="lesson-number">1.2</span><span>仿射变换与齐次坐标</span></a></li><li><a href="../lessons/graphics-and-visualization-1-3.html"><span class="lesson-number">1.3</span><span>曲线、三角网格与插值</span></a></li></ol></details><details><summary>第 2 章 · 从三维场景到像素</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-2-1.html"><span class="lesson-number">2.1</span><span>观察变换与投影</span></a></li><li><a href="../lessons/graphics-and-visualization-2-2.html"><span class="lesson-number">2.2</span><span>裁剪、光栅化与深度测试</span></a></li><li><a href="../lessons/graphics-and-visualization-2-3.html"><span class="lesson-number">2.3</span><span>纹理映射与反走样</span></a></li><li><a href="../lessons/graphics-and-visualization-2-4.html"><span class="lesson-number">2.4</span><span>图形流水线与着色器</span></a></li></ol></details><details><summary>第 3 章 · 光、材质与运动</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-3-1.html"><span class="lesson-number">3.1</span><span>光照、材质与颜色空间</span></a></li><li><a href="../lessons/graphics-radiometry-brdf.html"><span class="lesson-number">3.2</span><span>辐亮度与双向反射分布函数</span></a></li><li><a href="../lessons/graphics-and-visualization-3-2.html"><span class="lesson-number">3.3</span><span>光线追踪中的求交、可见性与阴影</span></a></li><li><a href="../lessons/graphics-and-visualization-3-4.html"><span class="lesson-number">3.4</span><span>渲染方程中的发射、直接光照与间接光照</span></a></li><li><a href="../lessons/graphics-path-sampling.html"><span class="lesson-number">3.5</span><span>蒙特卡罗路径追踪与光照积分的采样估计</span></a></li><li><a href="../lessons/graphics-and-visualization-3-5.html"><span class="lesson-number">3.6</span><span>光线追踪加速与包围体层次</span></a></li><li><a href="../lessons/graphics-and-visualization-3-3.html"><span class="lesson-number">3.7</span><span>关键帧与动画插值</span></a></li></ol></details><details open><summary>第 4 章 · 用图回答关于数据的问题</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-4-1.html"><span class="lesson-number">4.1</span><span>数据类型、分析任务与视觉编码</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>多维数据、小多图与颜色标度</span></a></li><li><a href="../lessons/graphics-and-visualization-4-3.html"><span class="lesson-number">4.3</span><span>空间数据与地图投影</span></a></li><li><a href="../lessons/graphics-and-visualization-4-4.html"><span class="lesson-number">4.4</span><span>不确定性可视化与误差条</span></a></li><li><a href="../lessons/graphics-and-visualization-4-5.html"><span class="lesson-number">4.5</span><span>比例尺度、误导性图表与误读校验</span></a></li></ol></details><details><summary>第 5 章 · 可交互视图与知识图</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-5-1.html"><span class="lesson-number">5.1</span><span>筛选、缩放与联动视图</span></a></li><li><a href="../lessons/graphics-and-visualization-5-2.html"><span class="lesson-number">5.2</span><span>树布局、网络布局与边类型</span></a></li><li><a href="../lessons/graphics-and-visualization-5-3.html"><span class="lesson-number">5.3</span><span>焦点与上下文与渐进展开</span></a></li><li><a href="../lessons/graphics-and-visualization-5-4.html"><span class="lesson-number">5.4</span><span>人机交互、可用性测试与无障碍设计</span></a></li></ol></details><details><summary>第 6 章 · 交付可读的可视化</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-6-1.html"><span class="lesson-number">6.1</span><span>图形性能与可访问性</span></a></li><li><a href="../lessons/graphics-and-visualization-6-2.html"><span class="lesson-number">6.2</span><span>可视化验证与综合项目</span></a></li></ol></details><details><summary>第 7 章 · 物理渲染的采样与误差</summary><ol class="contents"><li><a href="../lessons/graphics-path-estimator.html"><span class="lesson-number">7.1</span><span>路径估计量的期望、偏差与方差</span></a></li><li><a href="../lessons/graphics-mis.html"><span class="lesson-number">7.2</span><span>多重重要性采样与方差比较</span></a></li><li><a href="../lessons/graphics-render-evidence.html"><span class="lesson-number">7.3</span><span>渲染基准、均方误差与计算预算</span></a></li></ol></details><details><summary>第 8 章 · 可视分析的任务设计与证据</summary><ol class="contents"><li><a href="../lessons/visualization-task-abstraction.html"><span class="lesson-number">8.1</span><span>任务抽象、视觉编码与任务适配</span></a></li><li><a href="../lessons/visualization-evaluation-design.html"><span class="lesson-number">8.2</span><span>对照评估、顺序效应与可用性</span></a></li><li><a href="../lessons/visualization-evidence-review.html"><span class="lesson-number">8.3</span><span>分层验证与适用范围</span></a></li><li><a href="../lessons/visualization-evidence-review-mastery.html"><span class="lesson-number">8.4</span><span>任务分层与视觉编码评估</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">多维数据、小多图与颜色标度</a></li><li><a href="#method">共同标尺、分面与颜色语义</a></li><li><a href="#mechanism">原单位差、相对变化与视觉斜率</a></li><li><a href="#example">例题 · 不同分面的表观斜率</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 用图回答关于数据的问题</p>
+        <h1>多维数据、小多图与颜色标度</h1>
+        <p class="translation" lang="en">(Small Multiples and Color Scales)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/graphics-and-visualization-4-1.html">《计算机图形学与可视化》4.1 数据类型 (data type)、分析任务 (analysis task) 与视觉编码 (visual encoding)</a></li></ul></section><p><strong>小多图（small multiples）</strong>用一批构图相同的面板呈现不同群体或条件。比较能否成立取决于各面板的坐标、单位、时间窗口和颜色含义是否一致。采用局部标尺有助于观察面板内部变化，也会改变跨面板位置和斜率的解释。</p>
+<section class="topic" id="concept"><h2>多维数据、小多图与颜色标度</h2><div class="formal definition">
+<h3>定义 4.2.1</h3>
+<p>小多图以相同视觉结构按类别切分数据。顺序色标用于单向大小，发散色标适合有意义的中点及两侧偏离，类别色标表达无序身份。</p>
+</div>
+</section><section class="topic" id="method"><h2>共同标尺、分面与颜色语义</h2><p>固定要比较的轴范围、单位、时间对齐与通道含义，清晰标明是否归一化。多个维度可利用分面、位置和有限类别颜色，不宜把定量属性都挤进色相。</p>
+<p>若一个面板把横轴范围 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>x</mi></mrow></math></span> 映到宽 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math></span>，纵轴范围 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>y</mi></mrow></math></span> 映到高 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span>，同一数据斜率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 对应的屏幕斜率绝对值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>m</mi><mo stretchy="false">&#x0007C;</mo><mi>H</mi><mi>&#x00394;</mi><mi>x</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>W</mi><mi>&#x00394;</mi><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。即使两个趋势的数据斜率相同，只要面板的纵轴范围或长宽比不同，屏幕上就可能看起来一个更陡。</p>
+</section><section class="topic" id="mechanism"><h2>原单位差、相对变化与视觉斜率</h2><p>甲从 100 升到 110，乙从 2 升到 4。以原单位为万元，共同纵轴给变化 10 与 2；统一改画基期=100，则甲末期为 110、乙末期为 200。两张图都可正确，但后一张不再能直接读出两者原始营收大小。若基期为零，该指数无法定义，应显示原单位变化或单列说明。</p>
+<p>颜色标度也有比较条件。连续非负数值可用明度有序的序列；偏离有意义的中心值时，发散标度才有明确的正负方向。若一个图把红色设为同比下降、另一个却设为高绝对值，应给出各图变量和图例，避免读者将颜色相同误读为数值可比。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>不同分面的表观斜率</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>A 从 100 到 110，B 从 2 到 4，两幅独立缩放的小图都画成从左下到右上。能据此说增长相同吗？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>绝对变化分别 10 与 2，百分比为 10% 与 100%。若问绝对增量需共享纵轴或显示变化值，问相对增长则按同一基期归一化并注明。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习 · 温度偏差</h3>
+<p>展示各区相对当地常年的温度差，选什么色标中心？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>零偏差有明确意义，可用以零为中心、两侧可辨的发散标度，标明范围与单位，不让不对称端点暗示对称差距。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 多维数据、小多图与颜色标度</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/graphics-and-visualization-4-1.html">4.1 数据类型、分析任务与视觉编码<span>计算机图形学与可视化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/graphics-and-visualization-5-1.html">《计算机图形学与可视化》5.1 筛选 (filtering)、缩放 (zooming) 与联动视图 (linked views)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>共享纵轴何时可能掩盖重要信息？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>量级差很大而目标是识别每条曲线内部形状时，小数值面板会被压平；可分层或归一化，但须保留尺度说明以防跨图误比。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

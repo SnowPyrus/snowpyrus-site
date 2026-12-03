@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 广度优先搜索与深度优先搜索 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 广度优先搜索与深度优先搜索</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-2.html">2.2 栈与队列<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-3.html">3.1 图的路径、连通分量与树<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-2-2.html">《数据结构与算法》2.2 栈 (stack) 与队列 (queue)</a></li><li><a href="../lessons/data-structures-and-algorithms-5-2.html">《数据结构与算法》5.2 拓扑排序 (topological sort) 与有向无环图 (directed acyclic graph, DAG)</a></li><li><a href="../lessons/data-structures-and-algorithms-5-3.html">《数据结构与算法》5.3 最短路径 (shortest path) 与 Dijkstra 算法 (Dijkstra&#x27;s algorithm)</a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html">《数据结构与算法》5.4 并查集 (disjoint-set union, DSU) 与最小生成树 (minimum spanning tree, MST)</a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html">《数据结构与算法》5.5 二分图 (bipartite graph)、割点 (articulation point) 与图结构校验</a></li><li><a href="../lessons/theoretical-computer-science-3-4.html">《理论计算机科学》3.5 空间复杂性 (space complexity)、PSPACE 与可达性 (reachability)</a></li><li><a href="../lessons/theoretical-computer-science-5-2.html">《理论计算机科学》5.2 模型检查 (model checking) 与反例轨迹 (counterexample trace)</a></li><li><a href="../lessons/compiler-principles-4-2.html">《编译原理》4.2 支配关系 (dominance) 与静态单赋值 (static single assignment, SSA)</a></li><li><a href="../lessons/compiler-principles-6-4.html">《编译原理》6.4 堆管理 (heap management) 与垃圾回收 (garbage collection)</a></li><li><a href="../lessons/advanced-algorithms-2-3.html">《高级算法》2.3 最大流 (maximum flow) 与最小割 (minimum cut)</a></li><li><a href="../lessons/artificial-intelligence-2-1.html">《人工智能基础》2.1 无信息搜索 (uninformed search) 与一致代价搜索 (uniform-cost search)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-structures-and-algorithms.html">数据结构与算法</a></h2>
+      <details><summary>第 1 章 · 怎样分析一个算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>输入规模与渐近复杂度</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>循环不变式与终止性</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>递归与分治</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>递归树与主定理</span></a></li></ol></details><details><summary>第 2 章 · 线性结构与查找</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>数组与链表</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>栈与队列</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>散列表与冲突</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>双端队列与滑动窗口</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>位运算、位图与位集</span></a></li></ol></details><details><summary>第 3 章 · 树、优先级与有序数据</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>有序数组的二分查找、二叉搜索树与树遍历</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>堆与优先队列</span></a></li><li><a href="../lessons/dsa-comparison-sorts.html"><span class="lesson-number">3.3</span><span>归并排序与快速排序的稳定性、额外空间和最坏时间</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-3.html"><span class="lesson-number">3.4</span><span>比较排序的决策树与最坏情形下界</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-4.html"><span class="lesson-number">3.5</span><span>计数排序与基数排序</span></a></li></ol></details><details><summary>第 4 章 · 经典算法设计方法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>贪心算法与交换论证</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>动态规划与状态转移</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>回溯与剪枝</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>编辑距离与解的重建</span></a></li></ol></details><details open><summary>第 5 章 · 图算法</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>广度优先搜索与深度优先搜索</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>拓扑排序与有向无环图</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>最短路径与 Dijkstra 算法</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>并查集与最小生成树</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>二分图、割点与图结构校验</span></a></li></ol></details><details><summary>第 6 章 · 字符串、索引与综合练习</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>模式匹配与前缀函数</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>字典树与前缀索引</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>区间处理与扫描线</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与算法验证</span></a></li></ol></details><details><summary>第 7 章 · 数据结构设计与复杂度证据</summary><ol class="contents"><li><a href="../lessons/dsa-amortized-certificate.html"><span class="lesson-number">7.1</span><span>势能法、摊还复杂度与扩容策略</span></a></li><li><a href="../lessons/dsa-union-find-bounds.html"><span class="lesson-number">7.2</span><span>路径压缩、按秩合并与并查集复杂度</span></a></li><li><a href="../lessons/dsa-hash-analysis.html"><span class="lesson-number">7.3</span><span>装载因子、期望查找成本与哈希假设</span></a></li><li><a href="../lessons/dsa-order-statistics.html"><span class="lesson-number">7.4</span><span>子树大小、秩查询与选择查询</span></a></li><li><a href="../lessons/dsa-implementation-study.html"><span class="lesson-number">7.5</span><span>差分检验、最坏情形负载与性能基准</span></a></li><li><a href="../lessons/dsa-implementation-study-mastery.html"><span class="lesson-number">7.6</span><span>回滚并查集与离线动态连通性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">广度优先搜索与深度优先搜索</a></li><li><a href="#method">发现次序、边扫描与遍历森林</a></li><li><a href="#mechanism">无权图最短距离的分层证明</a></li><li><a href="#example">例题 · 广度优先搜索的路径比较</a></li><li><a href="#exercise">练习 · 孤立点的可达性</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 图算法</p>
+        <h1>广度优先搜索与深度优先搜索</h1>
+        <p class="translation" lang="en">(Breadth First and Depth First Search)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-2-2.html">《数据结构与算法》2.2 栈 (stack) 与队列 (queue)</a></li><li><a href="../lessons/mathematics-2-3.html">《离散数学》3.1 图的路径 (path)、连通分量 (connected component) 与树 (tree)</a></li></ul></section><p><strong>图遍历</strong>　广度优先搜索（BFS）按距离递增的层次扩展顶点。深度优先搜索（DFS）沿尚未探索的路径前进，直到无法继续才回退。两者都可判断可达性，但它们的访问次序保存了不同结构信息。</p>
+<section class="topic" id="concept"><h2>广度优先搜索与深度优先搜索</h2><div class="formal definition">
+<h3>定义 5.1.1</h3>
+<p>广度优先用队列按与源点的边数分层，适合等权边最短步数。深度优先递归或用栈沿一支尽量深入，再回退探索余下邻居。</p>
+</div>
+<p>地铁最少换乘与迷宫能否走通，访问的都是图，但优先访问哪一层会改变所得证据。</p>
+</section><section class="topic" id="method"><h2>发现次序、边扫描与遍历森林</h2><p>记录首次发现的父结点，恢复一条源点路径；BFS 入队时标记可避免同一顶点反复排队。邻接表下两者对可达子图各点各边仅需常数次处理。</p>
+<p><strong>分层不变式</strong>　初始队列只有源点，距离为零。从距离 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 顶点第一次发现一个未标记邻点时，加上一条边构成长度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span> 的路径。若该邻点有更短路径，则更短路径中它的前驱应在更早一层被扩展，邻点也应更早被发现。这与首次发现矛盾。因此在入队时标记并保存前驱，就能重建一条边数最少的路径。边权不等时，边数最少未必总权最小。</p>
+<p><strong>访问代价</strong>　采用邻接表，遍历中每个可达顶点至多出队一次，每条相关有向边扫描一次。遍历全图需要在未访问顶点重新启动，时间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><mi>V</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x0007C;</mo><mi>E</mi><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若改用邻接矩阵，每访问一个顶点就可能扫描整行，稀疏图的代价可升至 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><mi>V</mi><msup><mo stretchy="false">&#x0007C;</mo><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>。DFS 用显式栈或递归活动记录保留回退位置，无需按距离分层。</p>
+</section><section class="topic" id="mechanism"><h2>无权图最短距离的分层证明</h2><p>设源点在第 0 层。队列先处理完所有距离 d 的点，才会轮到它们新发现的距离 d＋1 的点；若某新点还能以更少边到达，它的前驱早已出队，应当更早发现它。边权不等时这个层数证明只约束边数。例如直接边费用 10，两条各费 1 的绕路仍更便宜，需要按累计费用处理。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>广度优先搜索的路径比较</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>无向边 AB、AC、BD、DE、CE。按字母升序访问邻居，从 A 到 E。用 BFS 恢复 A 到 E 的最少边路径，再比较递归 DFS 首先找到的路径。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>BFS 从 A 发现 B,C，由 B 发现 D，由 C 发现 E，父链为 A–C–E，两条边。递归 DFS 可沿 A–B–D–E 先找到三条边的路线。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 孤立点的可达性</h2><section class="practice">
+<p>若新增无边的 F，从 A 运行一次能否报告整图的连通分量？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>一次仅得到 A 所在分量。再对每个尚未访问的顶点启动一次遍历，F 单独成为一个分量。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 广度优先搜索与深度优先搜索</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-2.html">2.2 栈与队列<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-3.html">3.1 图的路径、连通分量与树<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-2-2.html">《数据结构与算法》2.2 栈 (stack) 与队列 (queue)</a></li><li><a href="../lessons/data-structures-and-algorithms-5-2.html">《数据结构与算法》5.2 拓扑排序 (topological sort) 与有向无环图 (directed acyclic graph, DAG)</a></li><li><a href="../lessons/data-structures-and-algorithms-5-3.html">《数据结构与算法》5.3 最短路径 (shortest path) 与 Dijkstra 算法 (Dijkstra&#x27;s algorithm)</a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html">《数据结构与算法》5.4 并查集 (disjoint-set union, DSU) 与最小生成树 (minimum spanning tree, MST)</a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html">《数据结构与算法》5.5 二分图 (bipartite graph)、割点 (articulation point) 与图结构校验</a></li><li><a href="../lessons/theoretical-computer-science-3-4.html">《理论计算机科学》3.5 空间复杂性 (space complexity)、PSPACE 与可达性 (reachability)</a></li><li><a href="../lessons/theoretical-computer-science-5-2.html">《理论计算机科学》5.2 模型检查 (model checking) 与反例轨迹 (counterexample trace)</a></li><li><a href="../lessons/compiler-principles-4-2.html">《编译原理》4.2 支配关系 (dominance) 与静态单赋值 (static single assignment, SSA)</a></li><li><a href="../lessons/compiler-principles-6-4.html">《编译原理》6.4 堆管理 (heap management) 与垃圾回收 (garbage collection)</a></li><li><a href="../lessons/advanced-algorithms-2-3.html">《高级算法》2.3 最大流 (maximum flow) 与最小割 (minimum cut)</a></li><li><a href="../lessons/artificial-intelligence-2-1.html">《人工智能基础》2.1 无信息搜索 (uninformed search) 与一致代价搜索 (uniform-cost search)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何等权条件影响 BFS 的最短路结论？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>分层按边数而非代价，一条高价边可能比多条低价边更贵；一旦权重不等，需要按实际代价组织搜索。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

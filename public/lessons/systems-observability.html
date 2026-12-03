@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.2 服务水平指标、服务水平目标与调用链 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 服务水平指标、服务水平目标与调用链</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-5-3.html">2.3 日志、版本与时间戳<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-8-5.html">3.5 异步请求处理、取消与背压<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-5-1.html">5.1 可观测性、监控与告警<span>AI 工程基础设施 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/systems-service-acceptance.html">《计算机基础与系统》5.4 故障演练 (failure drill)、验收证据 (acceptance evidence) 与复盘 (postmortem)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+      <details><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details open><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">服务水平指标、服务水平目标与调用链</a></li><li><a href="#method">事件口径、误差预算与调用链归因</a></li><li><a href="#mechanism">请求达标率与并行调用的关键路径</a></li><li><a href="#example">例题 · 请求延迟的达标率</a></li><li><a href="#exercise">练习 · 并行跨度与端到端耗时</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.2</span> 服务如何可靠地演进</p>
+        <h1>服务水平指标、服务水平目标与调用链</h1>
+        <p class="translation" lang="en">(Service indicators, objectives and tracing)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-5-3.html">《计算机基础与系统》2.3 日志 (log)、版本 (version) 与时间戳 (timestamp)</a></li><li><a href="../lessons/computer-systems-8-5.html">《计算机基础与系统》3.5 异步请求处理 (asynchronous request handling)、取消 (cancellation) 与背压 (backpressure)</a></li></ul></section><p><strong>服务水平</strong>　服务水平指标（service level indicator，SLI）把用户关心的某项性质变成可以计量的数值。服务水平目标（service level objective，SLO）给定时间窗并对指标提出要求。调用链有助于定位哪些步骤造成一次失败或超时，整体服务水平仍由预先约定的事件集合决定。</p>
+<section class="topic" id="concept"><h2>服务水平指标、服务水平目标与调用链</h2><div class="formal definition">
+<h3>定义 5.2.1</h3>
+<p>服务水平指标 (SLI) 是按约定人群和窗口计算的可测量量；目标 (SLO) 是对该量的要求。调用链 (trace) 用同一请求内的跨度记录前后与并行关系。</p>
+</div>
+<p>一百个请求中只有两个很慢，却可能让恰好遇到它们的用户无法完成结算。</p>
+</section><section class="topic" id="method"><h2>事件口径、误差预算与调用链归因</h2><p>先规定哪些请求进分母、失败与超时怎样计。用请求记录算达标比例，再沿失败样本的调用链定位关键路径。不能把相互重叠的调用时长直接相加。</p>
+<p><strong>联合事件</strong>　若承诺同时要求业务成功和在期限内返回，合格事件是两者的交集。一笔已经超时的失败只能在「未达标」中计一次。若直接把错误率与迟到率相加，就会重复计算两种问题同时发生的请求。可以逐条给每次逻辑请求标记成功、及时两个布尔值，再按约定是否包含重试和取消，将同时满足条件的数量除以有效请求总数。<a href="https://sre.google/workbook/implementing-slos/">Google SRE 工作手册的指标与目标</a></p>
+<p><strong>窗口聚合</strong>　两段时间分别有 10 和 990 个请求，成功数为 9 和 990。把 90% 与 100% 直接平均会得到 95%，按请求计量的整窗成功率却为 999/1000。前者给两个时间段相同权重，后者给每个请求相同权重。两者都可以定义，但必须说明用户承诺对应哪一种。若慢请求被客户端提前放弃，还应检查入口日志是否覆盖这些事件。</p>
+</section><section class="topic" id="mechanism"><h2>请求达标率与并行调用的关键路径</h2><p>设目标是在 1000 次合格请求中有 99% 同时成功且耗时达标，允许不达标数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1000</mn><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mn>0.99</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>10</mn></mrow></math></span>。若有 25 次失败或超时，超出本窗口额度 15 次。计数应依据每个请求最终是否满足两个条件，避免把同一条既失败又超时的请求算成两条。</p>
+<p>从一个慢样本再看调用链：两个子调用若同时开始、分别耗时 40 和 60 毫秒，且都须完成，忽略调度开销时它们给父调用增加约 60 毫秒；只有串行依赖时才约为 100 毫秒。调用起止时间决定这一步解释。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>请求延迟的达标率</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>一千笔有效请求中 975 笔成功且时长不超过 300 毫秒，15 笔慢成功，10 笔失败。目标是 98% 请求成功且及时。达标率是多少？判断目标是否达到，并解释为什么失败请求也要留在分母。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>达标分母 1000，分子 975，比例 97.5%，低于目标。去掉失败再计算会改变服务契约。查慢样本的最长依赖链，再单独查看失败原因。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 并行跨度与端到端耗时</h2><section class="practice">
+<p>父请求顺序执行 5 毫秒准备，并行发起耗时 8 和 11 毫秒的调用，两者都结束后立即返回。忽略开销，总时长多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>准备 5 毫秒再等较慢支路 11 毫秒，共 16 毫秒。把两个子调用相加会把并行段算两次。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 服务水平指标、服务水平目标与调用链</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-5-3.html">2.3 日志、版本与时间戳<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-8-5.html">3.5 异步请求处理、取消与背压<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-5-1.html">5.1 可观测性、监控与告警<span>AI 工程基础设施 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/systems-service-acceptance.html">《计算机基础与系统》5.4 故障演练 (failure drill)、验收证据 (acceptance evidence) 与复盘 (postmortem)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么只报平均延迟不能证明 98% 请求达标？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>同一均值可由多数很快少量极慢或全部均匀组成，而目标对逐请求是否超过阈值计数。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

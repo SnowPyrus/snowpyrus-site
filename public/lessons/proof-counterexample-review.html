@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.4 构造性存在证明与假设独立性 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.4 构造性存在证明与假设独立性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/proof-structural-induction.html">4.3 结构归纳、良基关系与不变式<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/proof-equivalence-construction.html">4.2 等价类、良定义与商集<span>数学语言与证明 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematics.html">数学语言与证明</a></h2>
+      <details><summary>第 1 章 · 初等数学表达、命题与集合</summary><ol class="contents"><li><a href="../lessons/math-foundations-arithmetic.html"><span class="lesson-number">1.1</span><span>四则运算、分数、比例、百分数与单位</span></a></li><li><a href="../lessons/math-foundations-equations.html"><span class="lesson-number">1.2</span><span>有符号数、字母代入与一元方程</span></a></li><li><a href="../lessons/math-foundations-coordinates.html"><span class="lesson-number">1.3</span><span>平面坐标与直线斜率</span></a></li><li><a href="../lessons/mathematics-1-1.html"><span class="lesson-number">1.4</span><span>命题、量词与逻辑联结词</span></a></li><li><a href="../lessons/mathematics-1-2.html"><span class="lesson-number">1.5</span><span>集合、函数与关系</span></a></li><li><a href="../lessons/math-proof-set-operations.html"><span class="lesson-number">1.6</span><span>集合运算、像与原像</span></a></li><li><a href="../lessons/math-foundations-angles.html"><span class="lesson-number">1.7</span><span>角、弧度、正弦与余弦</span></a></li></ol></details><details><summary>第 2 章 · 证明怎样成立</summary><ol class="contents"><li><a href="../lessons/mathematics-1-3.html"><span class="lesson-number">2.1</span><span>直接证明、反证法与反例</span></a></li><li><a href="../lessons/math-proof-equivalence.html"><span class="lesson-number">2.2</span><span>逆否命题与充要条件</span></a></li><li><a href="../lessons/mathematics-1-4.html"><span class="lesson-number">2.3</span><span>数学归纳法</span></a></li></ol></details><details><summary>第 3 章 · 初等函数与复数</summary><ol class="contents"><li><a href="../lessons/mathematics-1-5.html"><span class="lesson-number">3.1</span><span>初等函数与不等式</span></a></li><li><a href="../lessons/math-proof-functions.html"><span class="lesson-number">3.2</span><span>函数复合与反函数</span></a></li><li><a href="../lessons/mathematics-1-6.html"><span class="lesson-number">3.3</span><span>复数、复平面与欧拉公式</span></a></li></ol></details><details open><summary>第 4 章 · 从读懂证明到独立构造证明</summary><ol class="contents"><li><a href="../lessons/proof-quantifier-dependence.html"><span class="lesson-number">4.1</span><span>量词顺序与见证依赖</span></a></li><li><a href="../lessons/proof-equivalence-construction.html"><span class="lesson-number">4.2</span><span>等价类、良定义与商集</span></a></li><li><a href="../lessons/proof-structural-induction.html"><span class="lesson-number">4.3</span><span>结构归纳、良基关系与不变式</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.4</span><span>构造性存在证明与假设独立性</span></a></li><li><a href="../lessons/proof-counterexample-review-mastery.html"><span class="lesson-number">4.5</span><span>商集映射的存在与唯一性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">构造性存在与定理假设的独立性</a></li><li><a href="#example">例题 · 闭区间上的零点存在性</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.4</span> 从读懂证明到独立构造证明</p>
+        <h1>构造性存在证明与假设独立性</h1>
+        <p class="translation" lang="en">(constructive existence proof and independence of assumptions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/proof-structural-induction.html">《数学语言与证明》4.3 结构归纳 (structural induction)、良基关系 (well-founded relation) 与不变式 (invariant)</a></li><li><a href="../lessons/proof-equivalence-construction.html">《数学语言与证明》4.2 等价类 (equivalence class)、良定义 (well-definedness) 与商集 (quotient set)</a></li></ul></section><p><strong>存在命题的证据</strong>　证明 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02203;</mo><mi>x</mi><mo>&#x02208;</mo><mi>S</mi><mspace width="0.167em" /><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 可以直接展示一个候选 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>，或给出能确定该对象的构造。无论哪种方式，既要证明它属于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span>，也要证明性质 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math></span>。若定理还带有假设，检验每个假设的作用需要在删去该条件时保留其他条件。</p>
+<section class="topic" id="method"><h2>构造性存在与定理假设的独立性</h2><p>寻找反例时先把每个条件改写成可检查的式子。违反两个条件的例子，无法独立判断其中任一个条件的作用。</p>
+<p><strong>零点的区间构造</strong>　设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math></span> 在闭区间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">]</mo></mrow></math></span> 连续，端点函数值一正一负。取中点，若值为零便得到见证，否则保留端点仍异号的一半。重复后产生嵌套的闭区间，长度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo>&#x02212;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msup><mn>2</mn><mi>n</mi></msup></mrow></math></span>，由实数完备性，它们有唯一公共点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，连续性保证 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 附近的函数值全正，而足够晚的每个小区间内仍有负值端点，矛盾。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003C;</mo><mn>0</mn></mrow></math></span> 同理排除。这说明构造为何需要闭区间和连续性，也说明数值上停止于第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 步时得到的是包含零点的区间。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>闭区间上的零点存在性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>定理称，连续实函数在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">]</mo></mrow></math></span> 两端取异号值时，区间内有零点。对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn><mi>x</mi><mo>&#x02212;</mo><mn>3</mn></mrow></math></span> 在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">]</mo></mrow></math></span> 构造零点，再分别检验两个假设的作用。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>解方程得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，属于区间且代入为零。若删连续性，令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003C;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 时值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>，其余为 1，端点异号却处处非零。若删异号保证，常函数 1 连续且无零点。两个反例分别保留了另一条件。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>同号端点能否仍有零点？给一个连续例子。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>平方函数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>2</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span> 在两端都为正，在中点为零。异号是足以保证存在的条件，并非每个有零点的函数都必须满足。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.4 构造性存在证明与假设独立性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/proof-structural-induction.html">4.3 结构归纳、良基关系与不变式<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/proof-equivalence-construction.html">4.2 等价类、良定义与商集<span>数学语言与证明 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>构造一个反例与构造一个存在见证，量词上有何联系？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>反驳“每个对象都满足性质”即证明存在一个违反性质的对象，两者都要展示对象并核验它的条件。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

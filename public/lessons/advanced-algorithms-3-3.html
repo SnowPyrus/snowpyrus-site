@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.3 拉斯维加斯算法与蒙特卡罗算法 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 拉斯维加斯算法与蒙特卡罗算法</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/advanced-algorithms-3-1.html">3.1 随机选择与期望运行时间<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-3-2.html">3.2 概率尾界与成功概率放大<span>高级算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/theoretical-computer-science-3-7.html">《理论计算机科学》3.8 随机化复杂性类 (randomized complexity class)、RP、coRP 与 ZPP</a></li><li><a href="../lessons/advanced-algorithms-3-5.html">《高级算法》3.5 伪随机输入 (pseudorandom input) 与随机化保证 (randomized guarantee)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/advanced-algorithms.html">高级算法</a></h2>
+      <details><summary>第 1 章 · 进阶分析与数据结构</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>摊还分析与势能法</span></a></li><li><a href="../lessons/advanced-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>平衡搜索树与旋转</span></a></li><li><a href="../lessons/advanced-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>线段树与树状数组</span></a></li><li><a href="../lessons/advanced-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>可持久化结构与路径复制</span></a></li></ol></details><details><summary>第 2 章 · 图上的结构与优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>强连通分量与缩点</span></a></li><li><a href="../lessons/advanced-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>负边权最短路与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>最大流与最小割</span></a></li><li><a href="../lessons/advanced-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>二分图匹配与最小费用流</span></a></li><li><a href="../lessons/advanced-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>拟阵与贪心最优性</span></a></li></ol></details><details open><summary>第 3 章 · 随机算法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>随机选择与期望运行时间</span></a></li><li><a href="../lessons/advanced-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>概率尾界与成功概率放大</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.3</span><span>拉斯维加斯算法与蒙特卡罗算法</span></a></li><li><a href="../lessons/advanced-algorithms-3-4.html"><span class="lesson-number">3.4</span><span>随机散列与随机采样</span></a></li><li><a href="../lessons/advanced-algorithms-3-5.html"><span class="lesson-number">3.5</span><span>伪随机输入与随机化保证</span></a></li></ol></details><details><summary>第 4 章 · 线性与整数优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>线性规划与多面体</span></a></li><li><a href="../lessons/advanced-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>有限维线性规划的弱对偶界与最优性证书</span></a></li><li><a href="../lessons/advanced-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>整数规划与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>线性规划算法与数值校验</span></a></li></ol></details><details><summary>第 5 章 · 怎样处理难问题</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>精确指数时间算法与分支定界</span></a></li><li><a href="../lessons/advanced-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>参数化算法与固定参数可解性</span></a></li><li><a href="../lessons/advanced-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>近似算法与近似比</span></a></li><li><a href="../lessons/advanced-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>线性规划舍入与整数性差距</span></a></li><li><a href="../lessons/advanced-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>原始–对偶近似与近似证书</span></a></li></ol></details><details><summary>第 6 章 · 数据规模和机器资源受限时怎么办</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>流式算法与摘要结构</span></a></li><li><a href="../lessons/advanced-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>外存算法与块传输</span></a></li><li><a href="../lessons/advanced-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>并行算法的工作量与关键路径</span></a></li><li><a href="../lessons/advanced-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>分布式算法与通信代价</span></a></li></ol></details><details><summary>第 7 章 · 在线、几何与谱方法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-7-1.html"><span class="lesson-number">7.1</span><span>在线算法与竞争比</span></a></li><li><a href="../lessons/advanced-algorithms-7-2.html"><span class="lesson-number">7.2</span><span>计算几何与凸包</span></a></li><li><a href="../lessons/advanced-algorithms-7-3.html"><span class="lesson-number">7.3</span><span>图拉普拉斯矩阵与谱划分</span></a></li><li><a href="../lessons/advanced-algorithms-7-4.html"><span class="lesson-number">7.4</span><span>元启发式、模拟退火、遗传算法与禁忌搜索</span></a></li><li><a href="../lessons/advanced-algorithms-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与算法选型</span></a></li></ol></details><details><summary>第 8 章 · 受限资源算法的上界和下界</summary><ol class="contents"><li><a href="../lessons/advanced-stream-sketch.html"><span class="lesson-number">8.1</span><span>频率矩、AMS 草图与相对误差</span></a></li><li><a href="../lessons/advanced-stream-lower-bounds.html"><span class="lesson-number">8.2</span><span>单向通信、Index 问题与流式空间下界</span></a></li><li><a href="../lessons/advanced-approx-certificate.html"><span class="lesson-number">8.3</span><span>可行解证书、松弛下界与近似差距</span></a></li><li><a href="../lessons/advanced-resource-evaluation-mastery.html"><span class="lesson-number">8.4</span><span>流式草图合并与随机种子</span></a></li><li><a href="../lessons/advanced-resource-evaluation.html"><span class="lesson-number">8.5</span><span>资源边界、误差分布与基线</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">拉斯维加斯算法与蒙特卡罗算法</a></li><li><a href="#method">可验证候选、重试次数与时间截断</a></li><li><a href="#mechanism">错误概率与停止规则</a></li><li><a href="#example">例题 · 可核验候选的期望重试次数</a></li><li><a href="#exercise">练习 · 无解输入的停止条件</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.3</span> 随机算法</p>
+        <h1>拉斯维加斯算法与蒙特卡罗算法</h1>
+        <p class="translation" lang="en">(Las Vegas and Monte Carlo Algorithms)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/advanced-algorithms-3-1.html">《高级算法》3.1 随机选择 (randomized selection) 与期望运行时间 (expected running time)</a></li><li><a href="../lessons/advanced-algorithms-3-2.html">《高级算法》3.2 概率尾界 (tail bound) 与成功概率放大 (probability amplification)</a></li></ul></section><p><strong>随机算法的正确性</strong>　拉斯维加斯算法（Las Vegas algorithm）将不确定性留在耗时，返回时答案正确；蒙特卡罗算法（Monte Carlo algorithm）在约定资源内返回，但允许受控的错误概率。两类保证都要说明对每个固定输入，概率究竟对哪些内部随机选择计算。</p>
+<section class="topic" id="concept"><h2>拉斯维加斯算法与蒙特卡罗算法</h2><div class="formal definition">
+<h3>定义 3.3.1</h3>
+<p>Las Vegas 算法一旦输出答案就正确，耗时随机并通常给期望界。Monte Carlo 算法在规定资源内给答案但可能出错，需说明单侧或双侧错误及概率。</p>
+</div>
+<p>随机性可以只改变耗时，也可以允许少量错误换来确定的预算。两者给用户的承诺不同。</p>
+</section><section class="topic" id="method"><h2>可验证候选、重试次数与时间截断</h2><p>若候选的正确性可高效验证，可重复随机生成直到通过，但要保证每种输入都有正且有界的成功概率，并且验证足以排除所有错误答案。</p>
+<p>若每次尝试独立产生可验证答案的概率至少为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，验证器总能拒绝错误答案，则首次成功前尝试次数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 的尾概率满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo movablelimits="true">Pr</mo><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo>&#x0003E;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><msup><mo stretchy="false">&#x00029;</mo><mi>j</mi></msup></mrow></math></span>。用尾和公式得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝔼</mi><mo stretchy="false">[</mo><mi>N</mi><mo stretchy="false">]</mo><mo>≤</mo><mn>1</mn><mo>/</mo><mi>p</mi></mrow></math></span>。若每轮总成本至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span>，期望耗时至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0002F;</mo><mi>p</mi></mrow></math></span>。候选是否正确如果难以验证，就不能用不断重试实现同样的零错保证。</p>
+<p>反过来，给一个具有明确期望时间上界的零错算法设截止时间，可以保证按时给出结果或报告超时。若超时后必须猜测答案，它便有可计算的失败概率。将超时直接记作“正确拒绝”会把未完成与判定结果混为一谈。</p>
+</section><section class="topic" id="mechanism"><h2>错误概率与停止规则</h2><p>若每轮针对同一输入均有 1/4 独立机会产生可验证且正确的答案，做完 t 轮仍未成功的概率为 (3/4) 的 t 次方。将 t=0,1,… 的尾概率相加得到 1/(1−3/4)=4，而不是声称第四轮一定停。若验证器会误收不正确候选，重复到“验证通过”便无法保持零错误保证。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>可核验候选的期望重试次数</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>某生成器每轮独立以 1/4 概率生成有效证书，验证器完备且可靠，输入保证存在证书。重复到验证通过时平均做几轮？若最多做三轮，尚无证书的概率是多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>重复到验证通过时，答案始终正确，期望轮数 4。若限制最多三轮，未找到的概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>4</mn><msup><mo stretchy="false">&#x00029;</mo><mn>3</mn></msup><mo>&#x0003D;</mo><mn>27</mn><mo>&#x0002F;</mo><mn>64</mn></mrow></math></span>，可返回未知。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 无解输入的停止条件</h2><section class="practice">
+<p>同样重试办法是否就成为可判定无解的 Las Vegas 算法？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>没有。无证书时成功率为零，会永不停止，需独立的否定证据或算法。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 拉斯维加斯算法与蒙特卡罗算法</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/advanced-algorithms-3-1.html">3.1 随机选择与期望运行时间<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-3-2.html">3.2 概率尾界与成功概率放大<span>高级算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/theoretical-computer-science-3-7.html">《理论计算机科学》3.8 随机化复杂性类 (randomized complexity class)、RP、coRP 与 ZPP</a></li><li><a href="../lessons/advanced-algorithms-3-5.html">《高级算法》3.5 伪随机输入 (pseudorandom input) 与随机化保证 (randomized guarantee)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何随机快排通常归到 Las Vegas 一侧？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>每个正确分区都保证最终排序正确，随机选择只影响划分形状与运行时间。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

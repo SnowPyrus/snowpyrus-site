@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 群、子群与对称性 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 群、子群与对称性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-1-3.html">2.1 直接证明、反证法与反例<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-4.html">2.1 整除与模运算<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/algebra-cosets.html">《抽象代数》1.2 陪集 (coset)、指数 (index) 与拉格朗日定理 (Lagrange&#x27;s theorem)</a></li><li><a href="../lessons/mathematics-9-2.html">《抽象代数》2.1 同态 (homomorphism) 与商群 (quotient group)</a></li><li><a href="../lessons/algebra-group-action.html">《抽象代数》2.2 群作用 (group action)、轨道 (orbit) 与稳定子 (stabilizer)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/abstract-algebra.html">抽象代数</a></h2>
+      <details open><summary>第 1 章 · 对称性、群与陪集</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>群、子群与对称性</span></a></li><li><a href="../lessons/algebra-cosets.html"><span class="lesson-number">1.2</span><span>陪集、指数与拉格朗日定理</span></a></li></ol></details><details><summary>第 2 章 · 映射怎样保留运算</summary><ol class="contents"><li><a href="../lessons/mathematics-9-2.html"><span class="lesson-number">2.1</span><span>同态与商群</span></a></li><li><a href="../lessons/algebra-group-action.html"><span class="lesson-number">2.2</span><span>群作用、轨道与稳定子</span></a></li></ol></details><details><summary>第 3 章 · 从环走到域</summary><ol class="contents"><li><a href="../lessons/mathematics-9-3.html"><span class="lesson-number">3.1</span><span>环、域与素数阶有限域</span></a></li><li><a href="../lessons/algebra-quotient-fields.html"><span class="lesson-number">3.2</span><span>多项式环、理想与不可约多项式</span></a></li><li><a href="../lessons/algebra-quotient-ring.html"><span class="lesson-number">3.3</span><span>环同态、商环与四元域的构造</span></a></li></ol></details><details><summary>第 4 章 · 有限域与纠错码</summary><ol class="contents"><li><a href="../lessons/mathematics-9-4.html"><span class="lesson-number">4.1</span><span>代数编码与纠错</span></a></li><li><a href="../lessons/algebra-coding-syndromes.html"><span class="lesson-number">4.2</span><span>生成矩阵、校验矩阵与伴随式</span></a></li></ol></details><details><summary>第 5 章 · 有限群与 Galois 理论</summary><ol class="contents"><li><a href="../lessons/algebra-sylow.html"><span class="lesson-number">5.1</span><span>Sylow 定理、正规化子与共轭作用</span></a></li><li><a href="../lessons/algebra-field-extensions.html"><span class="lesson-number">5.2</span><span>域扩张、极小多项式与塔式定理</span></a></li><li><a href="../lessons/algebra-splitting-fields.html"><span class="lesson-number">5.3</span><span>分裂域、正规扩张与可分性</span></a></li><li><a href="../lessons/algebra-galois-correspondence.html"><span class="lesson-number">5.4</span><span>Galois 群与基本对应</span></a></li><li><a href="../lessons/algebra-structure-proof.html"><span class="lesson-number">5.5</span><span>根式可解性与可解群</span></a></li><li><a href="../lessons/algebra-structure-proof-mastery.html"><span class="lesson-number">5.6</span><span>双二次扩张的中间域</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">群公理、子群与对称变换</a></li><li><a href="#example">例题 · 正方形的旋转与反射</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 对称性、群与陪集</p>
+        <h1>群、子群与对称性</h1>
+        <p class="translation" lang="en">(group, subgroup, and symmetry)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-1-3.html">《数学语言与证明》2.1 直接证明 (direct proof)、反证法 (proof by contradiction) 与反例 (counterexample)</a></li><li><a href="../lessons/mathematics-2-4.html">《离散数学》2.1 整除 (divisibility) 与模运算 (modular arithmetic)</a></li></ul></section><p><strong>群结构</strong>　群（group）是在非空集合上指定一种封闭的结合运算，具有单位元，且每个元素都有逆元。保持对象某种结构的可逆变换按复合形成群。对称性的意义取决于究竟保持哪些特征，群的运算也不要求交换。</p>
+<section class="topic" id="method"><h2>群公理、子群与对称变换</h2><p><strong>运算次序</strong>　把平面中正方形绕中心逆时针旋转九十度记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span>，关于水平轴反射记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span>。在点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 上，先 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 后 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，先 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 后 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 却得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。群公理只要求结合律，不要求交换律。因此检验一个子集是否构成群时必须保留乘法次序，尤其是两个元素乘积的逆要按反序书写。</p>
+<p><strong>子群判据</strong>　设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span> 是群 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math></span> 的非空子集。若对任意 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo>&#x02208;</mo><mi>H</mi></mrow></math></span> 均有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><msup><mi>b</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x02208;</mo><mi>H</mi></mrow></math></span>，则取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003D;</mo><mi>b</mi></mrow></math></span> 得单位元在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span>，继而取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003D;</mo><mi>e</mi></mrow></math></span> 知所有元素的逆也在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span>，再以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>b</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math></span> 替换第二个元素可知乘积封闭。于是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span> 是子群。正方形的全部旋转形成子群。只取所有反射却没有单位元，两个反射相乘还可能成为旋转。判断子结构因此需要检验运算，而不只看集合中的每个元素是否单独具有几何意义。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>正方形的旋转与反射</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 为逆时针旋转九十度，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 为关于横轴反射，复合从右往左作用。列出旋转子群并判断 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mi>s</mi><mo>&#x0003D;</mo><mi>s</mi><mi>r</mi></mrow></math></span> 吗。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>旋转子群为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mi>e</mi><mo>&#x0002C;</mo><mi>r</mi><mo>&#x0002C;</mo><msup><mi>r</mi><mn>2</mn></msup><mo>&#x0002C;</mo><msup><mi>r</mi><mn>3</mn></msup><mo stretchy="false">&#x0007D;</mo></mrow></math></span>，幂指数模 4 相加，逆元取相反指数。对点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mi>s</mi></mrow></math></span> 先反射再旋转得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mi>r</mi></mrow></math></span> 得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，两变换不同。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>仅取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mi>e</mi><mo>&#x0002C;</mo><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 是子群吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>是。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></math></span> 的平方为单位且自身即逆元，两个元素的任意积仍在其中。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 群、子群与对称性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-1-3.html">2.1 直接证明、反证法与反例<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-4.html">2.1 整除与模运算<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/algebra-cosets.html">《抽象代数》1.2 陪集 (coset)、指数 (index) 与拉格朗日定理 (Lagrange&#x27;s theorem)</a></li><li><a href="../lessons/mathematics-9-2.html">《抽象代数》2.1 同态 (homomorphism) 与商群 (quotient group)</a></li><li><a href="../lessons/algebra-group-action.html">《抽象代数》2.2 群作用 (group action)、轨道 (orbit) 与稳定子 (stabilizer)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么只列出可执行动作还不足以称为群？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>还需说明复合永远落在集合内、有单位及每个动作可撤销；不可逆压缩不满足逆元条件。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

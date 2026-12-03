@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.6 持久化顺序与可重复恢复 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.6 持久化顺序与可重复恢复</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/os-crash-consistency.html">7.4 崩溃一致性、持久化顺序与日志回放<span>操作系统 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/operating-systems.html">操作系统</a></h2>
+      <details><summary>第 1 章 · 程序如何向内核请求服务</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-1.html"><span class="lesson-number">1.1</span><span>进程、系统调用与运行环境</span></a></li><li><a href="../lessons/operating-systems-1-2.html"><span class="lesson-number">1.2</span><span>用户态、内核态与陷入</span></a></li><li><a href="../lessons/operating-systems-1-3.html"><span class="lesson-number">1.3</span><span>内核、保护边界与内核结构</span></a></li></ol></details><details><summary>第 2 章 · 进程、调度与实时性</summary><ol class="contents"><li><a href="../lessons/operating-systems-2-1.html"><span class="lesson-number">2.1</span><span>进程状态、创建与等待</span></a></li><li><a href="../lessons/computer-systems-3-5.html"><span class="lesson-number">2.2</span><span>调度、响应时间与资源限制</span></a></li><li><a href="../lessons/computer-systems-3-7.html"><span class="lesson-number">2.3</span><span>抢占、中断与实时调度</span></a></li></ol></details><details><summary>第 3 章 · 线程与同步</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-2.html"><span class="lesson-number">3.1</span><span>线程、并发与共享状态</span></a></li><li><a href="../lessons/operating-systems-3-2.html"><span class="lesson-number">3.2</span><span>互斥锁、条件变量与信号量</span></a></li><li><a href="../lessons/operating-systems-3-3.html"><span class="lesson-number">3.3</span><span>死锁、饥饿与活性</span></a></li><li><a href="../lessons/computer-systems-3-6.html"><span class="lesson-number">3.4</span><span>内存模型、先行发生与原子操作</span></a></li></ol></details><details><summary>第 4 章 · 虚拟内存与地址空间</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-3.html"><span class="lesson-number">4.1</span><span>虚拟内存、地址空间与分页</span></a></li><li><a href="../lessons/operating-systems-4-2.html"><span class="lesson-number">4.2</span><span>缺页、按需分配与页面置换</span></a></li><li><a href="../lessons/operating-systems-4-3.html"><span class="lesson-number">4.3</span><span>写时复制、内存映射与共享页</span></a></li></ol></details><details><summary>第 5 章 · 输入输出、文件与持久化</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-4.html"><span class="lesson-number">5.1</span><span>文件系统、文件描述符与持久化</span></a></li><li><a href="../lessons/operating-systems-5-2.html"><span class="lesson-number">5.2</span><span>阻塞、缓冲与设备完成</span></a></li><li><a href="../lessons/operating-systems-5-3.html"><span class="lesson-number">5.3</span><span>磁盘布局、页缓存与读写策略</span></a></li><li><a href="../lessons/operating-systems-5-4.html"><span class="lesson-number">5.4</span><span>日志、持久性与崩溃恢复</span></a></li></ol></details><details><summary>第 6 章 · 权限、隔离与虚拟化</summary><ol class="contents"><li><a href="../lessons/operating-systems-6-1.html"><span class="lesson-number">6.1</span><span>用户身份、访问权限与进程隔离</span></a></li><li><a href="../lessons/operating-systems-6-2.html"><span class="lesson-number">6.2</span><span>虚拟机、容器与资源配额</span></a></li><li><a href="../lessons/operating-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合练习与系统观测</span></a></li></ol></details><details open><summary>第 7 章 · 内核机制的测量和验证</summary><ol class="contents"><li><a href="../lessons/os-concurrency-invariants.html"><span class="lesson-number">7.1</span><span>临界区不变式、锁顺序与内存可见性</span></a></li><li><a href="../lessons/os-scheduler-accounting.html"><span class="lesson-number">7.2</span><span>调度延迟、响应时间与公平性</span></a></li><li><a href="../lessons/os-memory-faults.html"><span class="lesson-number">7.3</span><span>转换后备缓冲区、缺页开销与工作集</span></a></li><li><a href="../lessons/os-crash-consistency.html"><span class="lesson-number">7.4</span><span>崩溃一致性、持久化顺序与日志回放</span></a></li><li><a href="../lessons/os-kernel-lab-report.html"><span class="lesson-number">7.5</span><span>内核机制实验与事件归因</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.6</span><span>持久化顺序与可重复恢复</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">持久化顺序与可重复恢复</a></li><li><a href="#method">重复回放、版本标记与幂等性</a></li><li><a href="#mechanism">恢复过程中的二次崩溃</a></li><li><a href="#example">例题 · 余额日志的恢复顺序</a></li><li><a href="#exercise">练习 · 过期日志记录的识别</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.6</span> 内核机制的测量和验证</p>
+        <h1>持久化顺序与可重复恢复</h1>
+        <p class="translation" lang="en">(Repeatable Crash Recovery)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/os-crash-consistency.html">《操作系统》7.4 崩溃一致性 (crash consistency)、持久化顺序 (persistence ordering) 与日志回放 (journal replay)</a></li></ul></section><p><strong>重复恢复</strong>　系统可能在恢复过程本身再次掉电。若恢复者不知道自己此前已经执行到哪条记录，就必须能安全识别已安装的效果，或使再次重做得到同一最终状态。幂等性（idempotence）应对实际持久化操作定义，而非只对正常启动后的最终输出作猜测。</p>
+<section class="topic" id="concept"><h2>持久化顺序与可重复恢复</h2><div class="formal definition">
+<h3>定义 7.6.1</h3>
+<p>幂等回放满足 R(R(s))=R(s)。对重做记录，可记录目标值或页版本；对会产生累计效应的逻辑动作，则须依靠持久版本、事务号等机制避免重复应用。</p>
+</div>
+<p>恢复程序本身也会断电。如果重放一次正确，重放两次却改坏状态，协议只能应付一次好运。</p>
+</section><section class="topic" id="method"><h2>重复回放、版本标记与幂等性</h2><p>穷举协议允许的持久前缀，分别在正常执行和恢复期间插入崩溃。检查可见状态属于规格允许的集合，还有无悬空指针，并确保重新恢复能收敛。</p>
+<p>设恢复操作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span> 在持久状态 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 上重做一条记录。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，重复执行该条的效果相同。重放「将此页改为版本 7 的内容」可在匹配版本前提下具有这一性质，而「余额加 5」重复执行两次通常会加 10。后者可通过将操作标识或已应用日志序号与余额更新一致地持久保存，让恢复者判定是否需要执行。若分别写两个对象，则它们之间又会出现一次新的崩溃窗口。</p>
+<p>对多条日志，单条幂等仍不足以允许随意重排。版本 7 的页像若在版本 8 之后再次覆盖当前页，可能倒退状态。应同时检查日志先后、页版本和已确认的提交边界。枚举「装入一半、标记未写」「标记已写、数据是否持久」等持久切点，才能说明第二次启动仍可重建同一合法结果。</p>
+</section><section class="topic" id="mechanism"><h2>恢复过程中的二次崩溃</h2><p>从余额 10 出发，日志提交的是加 3。若回放完成写成 13 却在记录“已回放”前断电，下一轮再做加法就变成 16。若日志记目标值 13，两次把同一版本设为 13 得同一结果。跨多个事务还须尊重日志顺序，例如后续目标 20 已安装时，不能在清理旧日志时把它覆盖回 13。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>余额日志的恢复顺序</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>初值 10，已提交事务应改为 13，恢复中写入后但未标完成即断电。比较两种日志。分别采用“余额加 3”和“余额设为 13”记录，第二次回放后会得到什么？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>“加 3”若直接重放两次会得到 16；“将余额设为 13”重放仍为 13。若有后续事务，还须按日志顺序或页序号防止旧值覆盖新值。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 过期日志记录的识别</h2><section class="practice">
+<p>当前页版本 9，日志记录要把版本 8 写成 9，重启再次见到此记录该怎样？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>在版本与页内容一起可靠持久、序号可比较的模型下，页已包含该项，可跳过；若版本与数据可能撕裂，需要完整性验证或冗余。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.6 持久化顺序与可重复恢复</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/os-crash-consistency.html">7.4 崩溃一致性、持久化顺序与日志回放<span>操作系统 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么只对干净关机后的状态做测试不足？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它跳过最关键的部分持久前缀及恢复中断点。正确性必须涵盖允许的每个断电边界和重复重启。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

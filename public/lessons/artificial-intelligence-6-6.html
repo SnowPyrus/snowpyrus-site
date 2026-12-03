@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.6 离线强化学习与分布约束 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.6 离线强化学习与分布约束</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/artificial-intelligence-6-2.html">6.2 强化学习、时序差分与 Q 学习<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/artificial-intelligence-6-5.html">6.5 异策略评估与重要性加权<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-4-1.html">4.1 分布偏移与目标环境<span>可信机器学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/artificial-intelligence-6-7.html">《人工智能基础》6.7 综合项目 (capstone project) 与方法选择</a></li><li><a href="../lessons/machine-learning-1-4.html">《机器学习》1.4 监督学习 (supervised learning)、无监督学习 (unsupervised learning) 与强化学习 (reinforcement learning)</a></li><li><a href="../lessons/deep-learning-8-3.html">《深度学习》8.3 人类反馈强化学习 (reinforcement learning from human feedback, RLHF) 与近端策略优化 (proximal policy optimization, PPO)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/artificial-intelligence.html">人工智能基础</a></h2>
+      <details><summary>第 1 章 · 怎样把问题写成 AI 任务</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-1-1.html"><span class="lesson-number">1.1</span><span>智能体、环境与任务目标</span></a></li><li><a href="../lessons/artificial-intelligence-1-2.html"><span class="lesson-number">1.2</span><span>状态空间、动作与代价</span></a></li><li><a href="../lessons/artificial-intelligence-1-3.html"><span class="lesson-number">1.3</span><span>基线与评估协议</span></a></li><li><a href="../lessons/artificial-intelligence-1-4.html"><span class="lesson-number">1.4</span><span>任务环境、表现指标与理性行动</span></a></li></ol></details><details><summary>第 2 章 · 搜索与对抗决策</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-2-1.html"><span class="lesson-number">2.1</span><span>无信息搜索与一致代价搜索</span></a></li><li><a href="../lessons/artificial-intelligence-2-2.html"><span class="lesson-number">2.2</span><span>启发式搜索与 A* 算法</span></a></li><li><a href="../lessons/artificial-intelligence-2-3.html"><span class="lesson-number">2.3</span><span>对抗搜索、极小极大与 α–β 剪枝</span></a></li><li><a href="../lessons/artificial-intelligence-2-4.html"><span class="lesson-number">2.4</span><span>局部搜索、爬山法与随机重启</span></a></li></ol></details><details><summary>第 3 章 · 约束、逻辑与知识表示</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-3-1.html"><span class="lesson-number">3.1</span><span>约束满足问题</span></a></li><li><a href="../lessons/artificial-intelligence-3-2.html"><span class="lesson-number">3.2</span><span>命题逻辑、可满足性与推理</span></a></li><li><a href="../lessons/artificial-intelligence-3-3.html"><span class="lesson-number">3.3</span><span>一阶逻辑与知识表示</span></a></li><li><a href="../lessons/ai-rule-unification.html"><span class="lesson-number">3.4</span><span>一阶规则推理中的替换、合一与前向链推</span></a></li></ol></details><details><summary>第 4 章 · 在不确定性下推理</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-4-1.html"><span class="lesson-number">4.1</span><span>贝叶斯网络与条件独立</span></a></li><li><a href="../lessons/artificial-intelligence-4-2.html"><span class="lesson-number">4.2</span><span>变量消元与近似推断</span></a></li><li><a href="../lessons/artificial-intelligence-4-3.html"><span class="lesson-number">4.3</span><span>效用、决策网络与信息价值</span></a></li></ol></details><details><summary>第 5 章 · 规划与序贯决策</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-5-1.html"><span class="lesson-number">5.1</span><span>经典规划与前置条件</span></a></li><li><a href="../lessons/artificial-intelligence-5-2.html"><span class="lesson-number">5.2</span><span>马尔可夫决策过程与贝尔曼方程</span></a></li><li><a href="../lessons/artificial-intelligence-5-3.html"><span class="lesson-number">5.3</span><span>价值迭代与策略迭代</span></a></li><li><a href="../lessons/artificial-intelligence-5-4.html"><span class="lesson-number">5.4</span><span>部分可观测决策与信念状态</span></a></li></ol></details><details open><summary>第 6 章 · 怎样从交互中学习</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-6-1.html"><span class="lesson-number">6.1</span><span>多臂老虎机与探索利用权衡</span></a></li><li><a href="../lessons/artificial-intelligence-6-2.html"><span class="lesson-number">6.2</span><span>强化学习、时序差分与 Q 学习</span></a></li><li><a href="../lessons/artificial-intelligence-6-3.html"><span class="lesson-number">6.3</span><span>策略梯度与训练评估</span></a></li><li><a href="../lessons/artificial-intelligence-6-4.html"><span class="lesson-number">6.4</span><span>奖励设计与规格错设</span></a></li><li><a href="../lessons/artificial-intelligence-6-5.html"><span class="lesson-number">6.5</span><span>异策略评估与重要性加权</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.6</span><span>离线强化学习与分布约束</span></a></li><li><a href="../lessons/artificial-intelligence-6-7.html"><span class="lesson-number">6.7</span><span>综合项目与方法选择</span></a></li></ol></details><details><summary>第 7 章 · 搜索、决策与学习的理论保证</summary><ol class="contents"><li><a href="../lessons/ai-search-guarantees.html"><span class="lesson-number">7.1</span><span>可采纳启发式、一致性与 A* 最优性</span></a></li><li><a href="../lessons/ai-bellman-contraction.html"><span class="lesson-number">7.2</span><span>Bellman 算子、收缩映射与价值迭代误差</span></a></li><li><a href="../lessons/ai-policy-improvement.html"><span class="lesson-number">7.3</span><span>策略改进、策略迭代与模型误差</span></a></li><li><a href="../lessons/ai-off-policy-coverage.html"><span class="lesson-number">7.4</span><span>行为策略覆盖、重要性权重与双重稳健估计</span></a></li><li><a href="../lessons/ai-decision-study.html"><span class="lesson-number">7.5</span><span>决策研究与反事实对照</span></a></li><li><a href="../lessons/ai-decision-study-mastery.html"><span class="lesson-number">7.6</span><span>策略价值的可识别性与覆盖缺口</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">状态动作占用分布与支持条件</a></li><li><a href="#understanding">行为约束、悲观估值与可识别范围</a></li><li><a href="#example">例题 · 未观察动作下的两个相容决策模型</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.6</span> 怎样从交互中学习</p>
+        <h1>离线强化学习与分布约束</h1>
+        <p class="translation" lang="en">(Offline reinforcement learning and distribution constraints)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/artificial-intelligence-6-2.html">《人工智能基础》6.2 强化学习 (reinforcement learning, RL)、时序差分 (temporal difference, TD) 与 Q 学习 (Q-learning)</a></li><li><a href="../lessons/artificial-intelligence-6-5.html">《人工智能基础》6.5 异策略评估 (off-policy evaluation, OPE) 与重要性加权 (importance weighting)</a></li></ul></section><p><strong>离线强化学习</strong>　离线强化学习（offline reinforcement learning）只凭已经采集的一批轨迹学习新策略，训练期间不能主动尝试新动作来修正判断。这使模型质量取决于一个与拟合误差不同的问题：目标策略将来会访问的状态和动作，在历史数据里是否出现过。</p>
+<section class="topic" id="method"><h2>状态动作占用分布与支持条件</h2><p>以折扣模型为例，设初态分布固定，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>&#x003B3;</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math></span>。策略 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi></mrow></math></span> 的归一化折扣占用分布（discounted occupancy distribution）是</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>d</mi><mi>&#x003C0;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B3;</mi><mo stretchy="false">&#x00029;</mo><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mrow><mo>&#x0221E;</mo></mrow></munderover><msup><mi>&#x003B3;</mi><mi>t</mi></msup><msub><mi>P</mi><mi>&#x003C0;</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>S</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>s</mi><mo>&#x0002C;</mo><msub><mi>A</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>各状态动作对上的概率之和为一。行为策略 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi></mrow></math></span> 决定了日志重点覆盖哪里。即使一个动作在全体样本中很常见，也可能从未在目标要使用它的那个状态下出现。某个初始动作又可能把下一状态的分布引向日志只稀疏覆盖的区域。无额外模型结构时，希望从行为数据识别目标价值，通常需要目标占用分布所依赖的位置也得到行为数据支持。</p>
+<p><strong>误差传播</strong>　用日志拟合动作价值时，未观测动作的估计可以改变很多而完全不增加训练误差。Bellman 备份对下一状态取最大估值，恰可能选中这样的高估动作，再把虚高回报传回数据中十分常见的状态。仅在留出的同类旧日志上得到低预测误差，还无法验证这些行为策略从未访问的位置。<a href="https://arxiv.org/abs/2005.01643">Levine 等的离线强化学习教程</a></p>
+</section><section class="topic" id="understanding"><h2>行为约束、悲观估值与可识别范围</h2><p>一种做法是将候选动作限定在有充分历史证据的范围内，或者惩罚策略对行为分布的过大偏离。这样缩小了可比较的策略集。另一种做法是为数据稀薄处保留具有根据的不确定性集合，按集合内较不利的回报评价策略。后一种下界只有在集合实际覆盖真实机制时才有效，用任意固定常数扣分并不能提供同样的保证。</p>
+<p>一个单步任务能看清信息缺口。日志始终执行甲，收益确定为 2。若乙从未执行，两个模型对甲完全一致，对乙的奖励却可分别设为 5 和 −3。它们产生相同的任意长日志，却对「改用乙是否更好」给出相反答案。若额外知道奖励位于某个物理或业务区间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>L</mi><mo>&#x0002C;</mo><mi>U</mi><mo stretchy="false">]</mo></mrow></math></span>，且新策略以概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></span> 选乙，目标价值可限定在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mn>2</mn><mo>&#x0002B;</mo><mi>w</mi><mi>L</mi></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mn>2</mn><mo>&#x0002B;</mo><mi>w</mi><mi>U</mi></mrow></math></span> 之间。更多相同方式的日志不会改变两个端点，能缩小它们的是关于乙的新观察，或能够另行验证的机制假设。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>未观察动作下的两个相容决策模型</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>初态为表单分流台。旧策略每次都选甲，随即结束，奖励恒为 2。模型一认为选乙会得 5，模型二认为选乙会得 −3。日志能判断换用乙是否更好吗？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两模型对甲的预测完全相同，因此任意多条同样方式取得的日志都无法区分它们。选乙相对甲的改进在两模型里分别为 3、−5。若策略严格限于有记录的动作，当前可评估的确定性方案只有甲，不能据此保证甲在所有动作中最优。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若业务条件已知任一回合奖励在 0 到 4 之间，目标策略以 1/4 选乙，其余选甲，给出价值区间。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>已知部分为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>1.5</mn></mrow></math></span>，未知乙贡献介于 0 和 1，故总价值在 [1.5, 2.5]。这项范围来自真实的奖励边界，并没有从旧日志得到乙的确切价值。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.6 离线强化学习与分布约束</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/artificial-intelligence-6-2.html">6.2 强化学习、时序差分与 Q 学习<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/artificial-intelligence-6-5.html">6.5 异策略评估与重要性加权<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-4-1.html">4.1 分布偏移与目标环境<span>可信机器学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/artificial-intelligence-6-7.html">《人工智能基础》6.7 综合项目 (capstone project) 与方法选择</a></li><li><a href="../lessons/machine-learning-1-4.html">《机器学习》1.4 监督学习 (supervised learning)、无监督学习 (unsupervised learning) 与强化学习 (reinforcement learning)</a></li><li><a href="../lessons/deep-learning-8-3.html">《深度学习》8.3 人类反馈强化学习 (reinforcement learning from human feedback, RLHF) 与近端策略优化 (proximal policy optimization, PPO)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么在日志上拟合误差为零，仍不足以回答是否该选乙？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>拟合误差只约束日志实际访问到的状态动作。两个在甲上完全相同的模型已能给乙相反排序。要缩小差异，需要新证据或能接受检验的额外假设。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

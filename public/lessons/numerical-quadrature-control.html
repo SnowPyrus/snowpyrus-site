@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.3 误差估计、收敛阶与自适应积分 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 误差估计、收敛阶与自适应积分</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/numerical-composite-quadrature.html">4.2 复合梯形公式、Simpson 公式与求积误差<span>数值分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-7-3.html">3.1 时间积分与欧拉法<span>微分方程与动力系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/numerical-adaptive-verification.html">《数值分析》5.4 收敛阶检验 (order verification)、Richardson 外推 (Richardson extrapolation) 与舍入平台 (roundoff plateau)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/numerical-analysis.html">数值分析</a></h2>
+      <details><summary>第 1 章 · 误差是从哪里来的</summary><ol class="contents"><li><a href="../lessons/mathematics-6-4.html"><span class="lesson-number">1.1</span><span>浮点误差与数值稳定性</span></a></li><li><a href="../lessons/numerical-error-bounds.html"><span class="lesson-number">1.2</span><span>前向误差、后向误差与条件性</span></a></li></ol></details><details><summary>第 2 章 · 数值线性代数</summary><ol class="contents"><li><a href="../lessons/mathematics-6-5.html"><span class="lesson-number">2.1</span><span>数值线性代数与条件数</span></a></li><li><a href="../lessons/numerical-factorization.html"><span class="lesson-number">2.2</span><span>带主元的 LU 分解与 Cholesky 分解</span></a></li><li><a href="../lessons/numerical-iterative-solvers.html"><span class="lesson-number">2.3</span><span>稀疏矩阵、迭代法与共轭梯度法</span></a></li></ol></details><details><summary>第 3 章 · 插值与函数近似</summary><ol class="contents"><li><a href="../lessons/numerical-interpolation.html"><span class="lesson-number">3.1</span><span>多项式插值与样条</span></a></li><li><a href="../lessons/numerical-approximation.html"><span class="lesson-number">3.2</span><span>最小二乘逼近与逼近误差</span></a></li><li><a href="../lessons/numerical-interpolation-stability.html"><span class="lesson-number">3.3</span><span>节点选择、Runge 现象与插值稳定性</span></a></li></ol></details><details open><summary>第 4 章 · 求根、积分与收敛检查</summary><ol class="contents"><li><a href="../lessons/mathematics-6-6.html"><span class="lesson-number">4.1</span><span>非线性求根、二分法、牛顿法与停止判据</span></a></li><li><a href="../lessons/numerical-composite-quadrature.html"><span class="lesson-number">4.2</span><span>复合梯形公式、Simpson 公式与求积误差</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>误差估计、收敛阶与自适应积分</span></a></li></ol></details><details><summary>第 5 章 · 大型数值问题的求解与校验</summary><ol class="contents"><li><a href="../lessons/numerical-backward-certificate.html"><span class="lesson-number">5.1</span><span>后向稳定性、条件估计与误差证书</span></a></li><li><a href="../lessons/numerical-krylov-precondition.html"><span class="lesson-number">5.2</span><span>Krylov 子空间、预条件与共轭梯度收敛</span></a></li><li><a href="../lessons/numerical-lanczos.html"><span class="lesson-number">5.3</span><span>Lanczos 方法、Ritz 值与特征对残差</span></a></li><li><a href="../lessons/numerical-adaptive-verification.html"><span class="lesson-number">5.4</span><span>收敛阶检验、Richardson 外推与舍入平台</span></a></li><li><a href="../lessons/numerical-method-report.html"><span class="lesson-number">5.5</span><span>稀疏求解基准与误差预算</span></a></li><li><a href="../lessons/numerical-method-report-mastery.html"><span class="lesson-number">5.6</span><span>小残差能保证多大精度</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">嵌套网格与自适应误差估计</a></li><li><a href="#example">例题 · 嵌套梯形公式的外推校正</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.3</span> 求根、积分与收敛检查</p>
+        <h1>误差估计、收敛阶与自适应积分</h1>
+        <p class="translation" lang="en">(error estimation, order of convergence, and adaptive quadrature)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/numerical-composite-quadrature.html">《数值分析》4.2 复合梯形公式 (composite trapezoidal rule)、Simpson 公式 (Simpson’s rule) 与求积误差</a></li></ul></section><p><strong>误差估计</strong>　若求积近似在当前尺度满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>I</mi><mo>&#x0002B;</mo><mi>C</mi><msup><mi>h</mi><mi>p</mi></msup><mo>&#x0002B;</mo><mi>o</mi><mo stretchy="false">&#x00028;</mo><msup><mi>h</mi><mi>p</mi></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>，粗细网格之差能估计未知积分 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span> 的主导离散化误差。它提供的是依赖展开式的估计。要将其提升为严格上界，还需要余项控制或独立的函数信息。</p>
+<section class="topic" id="method"><h2>嵌套网格与自适应误差估计</h2><p>自适应求积按局部粗细差决定是否细分，并把总容差分给子区间。局部细分的目的是让每个子区间单独达到它所分得的容差。</p>
+<p>一次自适应决定可以只细分误差集中的一侧。设两个子区间各分到容差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.001</mn></mrow></math></span>，用二阶梯形法时，左侧粗细差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.012</mn></mrow></math></span>，右侧粗细差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.0015</mn></mrow></math></span>。按主误差估计分别约为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.004</mn></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.0005</mn></mrow></math></span>。接受右侧细值，左侧再平分，给两个新子区间各 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.0005</mn></mrow></math></span>。这样局部误差预算加起来仍为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.002</mn></mrow></math></span>。</p>
+<p><strong>差值的符号</strong>　细网格有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>I</mi><mo>&#x0002B;</mo><mi>C</mi><msup><mi>h</mi><mi>p</mi></msup><mo>&#x0002F;</mo><msup><mn>2</mn><mi>p</mi></msup><mo>&#x0002B;</mo><mi>o</mi><mo stretchy="false">&#x00028;</mo><msup><mi>h</mi><mi>p</mi></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>。相减并消去常数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> 可得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo>&#x02212;</mo><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02248;</mo><mo stretchy="false">[</mo><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msup><mn>2</mn><mi>p</mi></msup><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，因此应把右侧带符号地加回细值。自适应积分通常据各子区间的这项差异分配容差，若子区间具有真实绝对误差界且上界和不超预算，则整体误差也受控。两个网格都漏掉一个窄峰时，两值接近并不能发现漏积，布点和对被积函数的先验认识仍然重要。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>嵌套梯形公式的外推校正</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>同一区间的梯形近似为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1.04</mn><mo>&#x0002C;</mo><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1.01</mn></mrow></math></span>，已知误差主要为二阶。估计积分。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>细粗差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>0.03</mn></mrow></math></span>，除以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>&#x02212;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span> 得校正 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>0.01</mn></mrow></math></span>，故外推值为 1.00，细值误差估计为 0.01。若容差为 0.001，这组层次还不能单靠细值通过。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>再细一层算得 1.0025，是否支持二阶假设？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>相邻差绝对值 0.03 与 0.0075 比值为 4，符合步长减半误差缩四倍。</p>
+</details>
+</section>
+<p>相关应用见<a href="mathematics-7-3.html">微分方程与动力系统 3.1</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 误差估计、收敛阶与自适应积分</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/numerical-composite-quadrature.html">4.2 复合梯形公式、Simpson 公式与求积误差<span>数值分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-7-3.html">3.1 时间积分与欧拉法<span>微分方程与动力系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/numerical-adaptive-verification.html">《数值分析》5.4 收敛阶检验 (order verification)、Richardson 外推 (Richardson extrapolation) 与舍入平台 (roundoff plateau)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>若粗细两组节点都错过同一个窄峰，误差估计会怎样？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>两次结果可能相同，差值为零但真积分含峰面积。已知峰位置时应在其附近强制分段或改变采样。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

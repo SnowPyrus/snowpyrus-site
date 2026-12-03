@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.4 有限码长、误码率与传输速率 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 有限码长、误码率与传输速率</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/information-coding-achievability.html">5.2 随机编码、联合典型性与可达性<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-8.html">3.1 置信区间与可信区间<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/information-rate-distortion.html">5.3 率失真函数与有损压缩<span>信息论 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/information-theory.html">信息论</a></h2>
+      <details><summary>第 1 章 · 几种信息量怎样计算</summary><ol class="contents"><li><a href="../lessons/mathematics-10-3.html"><span class="lesson-number">1.1</span><span>熵、互信息与相对熵</span></a></li><li><a href="../lessons/information-chain-rules.html"><span class="lesson-number">1.2</span><span>条件熵、链式法则与 Gibbs 不等式</span></a></li></ol></details><details><summary>第 2 章 · 无损压缩与信源编码</summary><ol class="contents"><li><a href="../lessons/information-prefix-codes.html"><span class="lesson-number">2.1</span><span>前缀码、Kraft 不等式与 Huffman 编码</span></a></li><li><a href="../lessons/information-typical-sets.html"><span class="lesson-number">2.2</span><span>典型集、渐近等分性质与无记忆信源的近无损定长压缩定理</span></a></li></ol></details><details><summary>第 3 章 · 噪声信道与信息边界</summary><ol class="contents"><li><a href="../lessons/information-data-processing.html"><span class="lesson-number">3.1</span><span>数据处理不等式与马尔可夫结构</span></a></li><li><a href="../lessons/information-channel-capacity.html"><span class="lesson-number">3.2</span><span>信道容量与二元对称信道</span></a></li><li><a href="../lessons/information-gaussian-channel.html"><span class="lesson-number">3.3</span><span>微分熵与高斯信道</span></a></li></ol></details><details><summary>第 4 章 · 信息论在统计中的应用</summary><ol class="contents"><li><a href="../lessons/information-cross-entropy.html"><span class="lesson-number">4.1</span><span>交叉熵、对数损失与分布拟合</span></a></li><li><a href="../lessons/information-dependent-sources.html"><span class="lesson-number">4.2</span><span>熵率与有记忆信源</span></a></li></ol></details><details open><summary>第 5 章 · 通信与有损压缩的可达界</summary><ol class="contents"><li><a href="../lessons/information-fano.html"><span class="lesson-number">5.1</span><span>Fano 不等式与信道编码反定理</span></a></li><li><a href="../lessons/information-coding-achievability.html"><span class="lesson-number">5.2</span><span>随机编码、联合典型性与可达性</span></a></li><li><a href="../lessons/information-rate-distortion.html"><span class="lesson-number">5.3</span><span>率失真函数与有损压缩</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>有限码长、误码率与传输速率</span></a></li><li><a href="../lessons/information-finite-blocklength-mastery.html"><span class="lesson-number">5.5</span><span>重复码与相关信道</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">有限块长的速率、色散与块错率</a></li><li><a href="#example">例题 · 有限码长的速率与近似</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.4</span> 通信与有损压缩的可达界</p>
+        <h1>有限码长、误码率与传输速率</h1>
+        <p class="translation" lang="en">(finite blocklength, error probability, and coding rate)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/information-coding-achievability.html">《信息论》5.2 随机编码 (random coding)、联合典型性 (joint typicality) 与可达性 (achievability)</a></li><li><a href="../lessons/mathematics-5-8.html">《数理统计》3.1 置信区间 (confidence interval) 与可信区间 (credible interval)</a></li></ul></section><p><strong>有限长指标</strong>　一个块长 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>、含 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 个消息的码，其实际速率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>log</mi><mn>2</mn></msub><mi>M</mi><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span>。最优有限长速率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>R</mi><mo>&#x0002A;</mo></msup><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002C;</mo><mi>&#x003F5;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 还要在规定信道、输入约束与允许块错率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi></mrow></math></span> 下对所有码优化。容量只描述长码极限，短包还受到信道随机波动的影响。</p>
+<section class="topic" id="method"><h2>有限块长的速率、色散与块错率</h2><p>对许多无记忆信道的常规情形，正态近似为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>R</mi><mo>&#x022C6;</mo></msup><mo>&#x02248;</mo><mi>C</mi><mo>&#x02212;</mo><msqrt><mrow><mi>V</mi><mo>&#x0002F;</mo><mi>n</mi></mrow></msqrt><mspace width="0.167em" /><msup><mi>Q</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo stretchy="false">&#x00028;</mo><mi>&#x003B5;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span> 为信道色散，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math></span> 为标准正态上尾。此式忽略高阶项，非严格有限长证书；实际码还可能低于最优。<a href="https://people.lids.mit.edu/yp/homepage/data/finite_block.pdf">Polyanskiy、Poor 与 Verdú，有限码长信道编码</a></p>
+<p><strong>二阶项的解释</strong>　信息密度是观测输出对实际输入提供的逐次对数似然比。无记忆模型中，长块信息密度相加，典型总量随块长线性增长，随机波动常有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mi>n</mi></msqrt></mrow></math></span> 的尺度。换算成每次使用的速率后，波动量级变为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><msqrt><mi>n</mi></msqrt></mrow></math></span>，这解释了正态近似中出现的色散惩罚。当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi><mo>&#x0003C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 时，标准正态上尾分位数为正，要求越严格通常要预留越多余量。对具体短码，仍须以适当的有限长可达界、反向界或误码实验检验，其实际速率不必达到最优近似。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>有限码长的速率与近似</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>假设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>0.8</mn><mo>&#x0002C;</mo><mi>V</mi><mo>&#x0003D;</mo><mn>0.25</mn><mo>&#x0002C;</mo><mi>n</mi><mo>&#x0003D;</mo><mn>100</mn></mrow></math></span>，取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi><mo>&#x02248;</mo><mn>0.0228</mn></mrow></math></span> 使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>Q</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo stretchy="false">&#x00028;</mo><mi>&#x003B5;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02248;</mo><mn>2</mn></mrow></math></span>。求两阶近似并比较一个含 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>65</mn></mrow></msup></mrow></math></span> 消息的码。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>近似惩罚为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mn>0.25</mn><mo>&#x0002F;</mo><mn>100</mn></mrow></msqrt><mo>&#x000B7;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>0.1</mn></mrow></math></span>，故约 0.7 比特/使用。该实际码速率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>65</mn><mo>&#x0002F;</mo><mn>100</mn><mo>&#x0003D;</mo><mn>0.65</mn></mrow></math></span>。虽低于近似值，仍需测量或严格界来验证具体码的块错率。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若把块长加到 400，其余不变，近似惩罚如何变化？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><msqrt><mi>n</mi></msqrt></mrow></math></span> 缩放，变为 0.05，速率近似 0.75。</p>
+</details>
+</section>
+<p>相关应用见<a href="information-rate-distortion.html">信息论 5.3</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 有限码长、误码率与传输速率</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/information-coding-achievability.html">5.2 随机编码、联合典型性与可达性<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-8.html">3.1 置信区间与可信区间<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/information-rate-distortion.html">5.3 率失真函数与有损压缩<span>信息论 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么实测 100 个块零错误仍不能报真实块错率等于零？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>有限试验可能漏掉罕见错误。应说明独立块数并给二项概率上界或置信区间。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.1 编译测试、差分测试与可复现诊断 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.1 编译测试、差分测试与可复现诊断</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-7-2.html">3.3 解释执行、求值与运行时状态<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-7-4.html">6.3 目标代码、链接、装载与运行时<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-2.html">2.2 软件测试与调试<span>计算机基础与系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/compiler-principles-7-2.html">《编译原理》7.2 综合项目 (capstone project) 与可运行的小语言 (runnable small language)</a></li><li><a href="../lessons/compiler-translation-validation.html">《编译原理》8.4 翻译验证 (translation validation) 与有界等价检查 (bounded equivalence checking)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/compiler-principles.html">编译原理</a></h2>
+      <details><summary>第 1 章 · 从程序文本到执行</summary><ol class="contents"><li><a href="../lessons/compiler-principles-1-1.html"><span class="lesson-number">1.1</span><span>编译器、解释器与程序输入输出</span></a></li><li><a href="../lessons/compiler-principles-1-2.html"><span class="lesson-number">1.2</span><span>前端、中端与后端</span></a></li><li><a href="../lessons/compiler-principles-1-3.html"><span class="lesson-number">1.3</span><span>语义保持与可观察行为</span></a></li></ol></details><details><summary>第 2 章 · 词法与语法分析</summary><ol class="contents"><li><a href="../lessons/compiler-principles-2-1.html"><span class="lesson-number">2.1</span><span>词法分析、词法单元与正则表达式</span></a></li><li><a href="../lessons/computer-systems-7-1.html"><span class="lesson-number">2.2</span><span>语法分析、上下文无关文法与抽象语法树</span></a></li><li><a href="../lessons/compiler-principles-2-3.html"><span class="lesson-number">2.3</span><span>递归下降、预测分析与移进归约</span></a></li></ol></details><details><summary>第 3 章 · 名字、类型与语义</summary><ol class="contents"><li><a href="../lessons/compiler-principles-3-1.html"><span class="lesson-number">3.1</span><span>作用域、名字绑定与符号表</span></a></li><li><a href="../lessons/computer-systems-7-5.html"><span class="lesson-number">3.2</span><span>类型系统、静态检查与语言范式</span></a></li><li><a href="../lessons/computer-systems-7-2.html"><span class="lesson-number">3.3</span><span>解释执行、求值与运行时状态</span></a></li></ol></details><details><summary>第 4 章 · 中间表示与程序分析</summary><ol class="contents"><li><a href="../lessons/computer-systems-7-3.html"><span class="lesson-number">4.1</span><span>中间表示、基本块与控制流图</span></a></li><li><a href="../lessons/compiler-principles-4-2.html"><span class="lesson-number">4.2</span><span>支配关系与静态单赋值</span></a></li><li><a href="../lessons/compiler-principles-4-3.html"><span class="lesson-number">4.3</span><span>数据流分析、活跃变量与不动点</span></a></li></ol></details><details><summary>第 5 章 · 优化与正确性</summary><ol class="contents"><li><a href="../lessons/compiler-principles-5-1.html"><span class="lesson-number">5.1</span><span>常量传播、死代码消除与优化验证</span></a></li><li><a href="../lessons/compiler-principles-5-2.html"><span class="lesson-number">5.2</span><span>别名分析与副作用</span></a></li><li><a href="../lessons/compiler-principles-5-3.html"><span class="lesson-number">5.3</span><span>循环不变代码外提与性能测量</span></a></li></ol></details><details><summary>第 6 章 · 目标代码与运行时</summary><ol class="contents"><li><a href="../lessons/compiler-principles-6-1.html"><span class="lesson-number">6.1</span><span>指令选择与目标指令集</span></a></li><li><a href="../lessons/compiler-principles-6-2.html"><span class="lesson-number">6.2</span><span>寄存器分配、溢出到栈与调用约定</span></a></li><li><a href="../lessons/computer-systems-7-4.html"><span class="lesson-number">6.3</span><span>目标代码、链接、装载与运行时</span></a></li><li><a href="../lessons/compiler-principles-6-4.html"><span class="lesson-number">6.4</span><span>堆管理与垃圾回收</span></a></li></ol></details><details open><summary>第 7 章 · 综合实验</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">7.1</span><span>编译测试、差分测试与可复现诊断</span></a></li><li><a href="../lessons/compiler-principles-7-2.html"><span class="lesson-number">7.2</span><span>综合项目与可运行的小语言</span></a></li></ol></details><details><summary>第 8 章 · 中间表示的优化正确性</summary><ol class="contents"><li><a href="../lessons/compiler-ssa-invariants.html"><span class="lesson-number">8.1</span><span>支配边界、φ 节点与 SSA 不变式</span></a></li><li><a href="../lessons/compiler-dataflow-fixedpoint.html"><span class="lesson-number">8.2</span><span>格、单调框架与迭代不动点</span></a></li><li><a href="../lessons/compiler-transform-safety.html"><span class="lesson-number">8.3</span><span>变换前提、副作用与已定义行为</span></a></li><li><a href="../lessons/compiler-translation-validation.html"><span class="lesson-number">8.4</span><span>翻译验证与有界等价检查</span></a></li><li><a href="../lessons/compiler-pass-study.html"><span class="lesson-number">8.5</span><span>优化验证报告与性能回归</span></a></li><li><a href="../lessons/compiler-pass-study-mastery.html"><span class="lesson-number">8.6</span><span>位向量语义与带前提的优化</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">编译测试、差分测试与可复现诊断</a></li><li><a href="#method">参考解释器、观察项与输入缩减</a></li><li><a href="#mechanism">首个语义分歧的定位</a></li><li><a href="#example">例题 · 编译差异输入的缩减</a></li><li><a href="#exercise">练习 · 参考解释器的独立核验</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.1</span> 综合实验</p>
+        <h1>编译测试、差分测试与可复现诊断</h1>
+        <p class="translation" lang="en">(Compiler Testing and Differential Diagnosis)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-7-2.html">《编译原理》3.3 解释执行 (interpretation)、求值 (evaluation) 与运行时状态 (runtime state)</a></li><li><a href="../lessons/computer-systems-7-4.html">《编译原理》6.3 目标代码 (target code)、链接 (linking)、装载 (loading) 与运行时 (runtime)</a></li></ul></section><p><strong>差分测试</strong>　差分测试（differential testing）把同一程序和输入交给不同实现，对照它们的可观察行为。若语言语义确定且两次执行条件一致，出现不同结果意味着至少有一个实现或实验设定存在问题。若规范允许多种结果，差异本身还不足以断言编译错误。</p>
+<section class="topic" id="concept"><h2>编译测试、差分测试与可复现诊断</h2><div class="formal definition">
+<h3>定义 7.1.1</h3>
+<p>差分测试在相同源语义、输入和环境下比较多份执行结果。可复现诊断包含源程序、版本、优化参数、目标、随机种子与观察项目。</p>
+</div>
+<p>同一输入在解释器和编译目标上给出不同结果时，小而语义清楚的反例通常比整套应用日志更能定位故障。</p>
+</section><section class="topic" id="method"><h2>参考解释器、观察项与输入缩减</h2><p>构造只使用有定义行为的程序，以独立解释器或可信实现作参照。逐步删语句、缩输入直到差异消失前的最小形式；再定位第一份出现语义偏差的中间表示。</p>
+<p>固定源程序、语言版本、输入和外部环境后，分别记录语法树、带类型的中间表示、变换后轨迹及目标执行结果。参考解释器应依据源语言规则处理整数溢出、求值顺序等细节。如果它直接借用另一种宿主语言的语义，双方的偏差可能只来自错误的参考判断。</p>
+<p>缩减反例时，每删除一个构造都要重新确认程序仍合法、仍有定义并复现同一偏差。最短的崩溃程序可能与原来的结果错误成因不同。保留一个最小输入及最早分歧的阶段，才便于重验修正的有效范围。</p>
+</section><section class="topic" id="mechanism"><h2>首个语义分歧的定位</h2><p>若源与优化后目标打印不同数，先用同一输入核对未优化 IR 的独立执行，再逐次加入优化阶段。若到第 k 次变换之前都保持行为、第 k 次之后首次改变，可用最短保留该变化的程序检查其前提。缩减不能删掉导致源行为有定义的边界条件，否则最终“反例”可能已换成另一问题。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>编译差异输入的缩减</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>测试源“if false then print(9)；print(1)”参考输出 [1]，优化后为 [9,1]。如何核查？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>先按语言规则手算：条件为假，跳过输出 9 的分支，然后执行分支外的输出 1。再画控制流图（control-flow graph，CFG），用不同的基本块标记这两条输出。若优化后的假分支边跳到输出 9 的块，就找到了足以解释多打印 9 的错误。若边本身正确，则继续比较实际执行的基本块与其输出，避免仅凭结果就锁定原因。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 参考解释器的独立核验</h2><section class="practice">
+<p>两个结果不同时，如何避免默认一方必正确？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>直接按语言的分支与输出规则手推小例，排除未定义或未指定行为，再对照两个实现的轨迹。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.1 编译测试、差分测试与可复现诊断</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-7-2.html">3.3 解释执行、求值与运行时状态<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-7-4.html">6.3 目标代码、链接、装载与运行时<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-2.html">2.2 软件测试与调试<span>计算机基础与系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/compiler-principles-7-2.html">《编译原理》7.2 综合项目 (capstone project) 与可运行的小语言 (runnable small language)</a></li><li><a href="../lessons/compiler-translation-validation.html">《编译原理》8.4 翻译验证 (translation validation) 与有界等价检查 (bounded equivalence checking)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何只保存随机种子有时不能复现？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>生成器版本、目标 ABI、运行时与并发时序都可能参与结果，需保存实际失败源和环境。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

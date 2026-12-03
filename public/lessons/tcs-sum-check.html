@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.3 求和检验协议与次数控制 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.3 求和检验协议与次数控制</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/tcs-arithmetization.html">7.2 算术化、有限域与多项式恒等检验<span>理论计算机科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/tcs-proof-reconstruction-mastery.html">7.6 适应性证明者与求和检验的随机挑战<span>理论计算机科学 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/tcs-interactive-space.html">《理论计算机科学》7.4 IP 与 PSPACE (IP and PSPACE)、量化布尔公式 (quantified Boolean formula) 与模拟 (simulation)</a></li><li><a href="../lessons/tcs-proof-reconstruction-mastery.html">《理论计算机科学》7.6 适应性证明者 (adaptive prover) 与求和检验的随机挑战</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/theoretical-computer-science.html">理论计算机科学</a></h2>
+      <details><summary>第 1 章 · 形式语言与自动机</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-1-1.html"><span class="lesson-number">1.1</span><span>字母表、字符串与形式语言</span></a></li><li><a href="../lessons/theoretical-computer-science-1-2.html"><span class="lesson-number">1.2</span><span>确定有限自动机与非确定有限自动机</span></a></li><li><a href="../lessons/theoretical-computer-science-1-3.html"><span class="lesson-number">1.3</span><span>正则表达式与封闭性</span></a></li><li><a href="../lessons/theoretical-computer-science-1-4.html"><span class="lesson-number">1.4</span><span>自动机最小化与可区分性</span></a></li><li><a href="../lessons/theoretical-computer-science-1-5.html"><span class="lesson-number">1.5</span><span>正则语言的抽水引理</span></a></li><li><a href="../lessons/theoretical-computer-science-1-6.html"><span class="lesson-number">1.6</span><span>上下文无关文法与下推自动机</span></a></li><li><a href="../lessons/theoretical-computer-science-1-7.html"><span class="lesson-number">1.7</span><span>上下文无关语言、封闭性质与抽水引理</span></a></li></ol></details><details><summary>第 2 章 · 可计算性</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-2-1.html"><span class="lesson-number">2.1</span><span>图灵机与通用模拟</span></a></li><li><a href="../lessons/theoretical-computer-science-2-2.html"><span class="lesson-number">2.2</span><span>可判定性与可识别性</span></a></li><li><a href="../lessons/theoretical-computer-science-2-3.html"><span class="lesson-number">2.3</span><span>停机问题与对角化</span></a></li><li><a href="../lessons/theoretical-computer-science-2-4.html"><span class="lesson-number">2.4</span><span>可计算归约</span></a></li><li><a href="../lessons/theoretical-computer-science-2-5.html"><span class="lesson-number">2.5</span><span>赖斯定理与程序语义性质</span></a></li></ol></details><details><summary>第 3 章 · 计算复杂性</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-3-1.html"><span class="lesson-number">3.1</span><span>输入编码、时间复杂度与空间复杂度</span></a></li><li><a href="../lessons/theoretical-computer-science-3-2.html"><span class="lesson-number">3.2</span><span>P、NP 与证书验证</span></a></li><li><a href="../lessons/theoretical-computer-science-3-3.html"><span class="lesson-number">3.3</span><span>多项式时间归约的方向、NP 完全性与 Cook–Levin 定理</span></a></li><li><a href="../lessons/theory-three-sat-clique.html"><span class="lesson-number">3.4</span><span>从 3-SAT 到 CLIQUE 的多项式时间构造与充要性证明</span></a></li><li><a href="../lessons/theoretical-computer-science-3-4.html"><span class="lesson-number">3.5</span><span>空间复杂性、PSPACE 与可达性</span></a></li><li><a href="../lessons/theoretical-computer-science-3-5.html"><span class="lesson-number">3.6</span><span>有界错误概率多项式时间</span></a></li><li><a href="../lessons/theoretical-computer-science-3-6.html"><span class="lesson-number">3.7</span><span>补复杂性类与时间层次定理</span></a></li><li><a href="../lessons/theoretical-computer-science-3-7.html"><span class="lesson-number">3.8</span><span>随机化复杂性类、RP、coRP 与 ZPP</span></a></li></ol></details><details><summary>第 4 章 · 程序、规范与证明</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-4-1.html"><span class="lesson-number">4.1</span><span>操作语义与求值规则</span></a></li><li><a href="../lessons/theoretical-computer-science-4-2.html"><span class="lesson-number">4.2</span><span>霍尔逻辑与程序规范</span></a></li><li><a href="../lessons/theoretical-computer-science-4-3.html"><span class="lesson-number">4.3</span><span>类型系统与类型安全</span></a></li><li><a href="../lessons/theoretical-computer-science-4-4.html"><span class="lesson-number">4.4</span><span>λ 演算、绑定与规约</span></a></li></ol></details><details><summary>第 5 章 · 形式化验证</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-5-1.html"><span class="lesson-number">5.1</span><span>状态转移系统与时序逻辑</span></a></li><li><a href="../lessons/theoretical-computer-science-5-2.html"><span class="lesson-number">5.2</span><span>模型检查与反例轨迹</span></a></li><li><a href="../lessons/theoretical-computer-science-5-3.html"><span class="lesson-number">5.3</span><span>抽象、状态空间爆炸与有界检查</span></a></li><li><a href="../lessons/theoretical-computer-science-5-4.html"><span class="lesson-number">5.4</span><span>交互式定理证明与证明核</span></a></li></ol></details><details><summary>第 6 章 · 计算模型与下界</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-6-1.html"><span class="lesson-number">6.1</span><span>布尔电路与电路复杂性</span></a></li><li><a href="../lessons/theoretical-computer-science-6-2.html"><span class="lesson-number">6.2</span><span>通信复杂性与信息下界</span></a></li><li><a href="../lessons/theoretical-computer-science-6-3.html"><span class="lesson-number">6.3</span><span>计数复杂性与 #P</span></a></li><li><a href="../lessons/theoretical-computer-science-6-4.html"><span class="lesson-number">6.4</span><span>量子查询、测量与 BQP</span></a></li><li><a href="../lessons/theoretical-computer-science-6-5.html"><span class="lesson-number">6.5</span><span>不可计算性与复杂性中的证明选择</span></a></li><li><a href="../lessons/theoretical-computer-science-6-6.html"><span class="lesson-number">6.6</span><span>综合专题与模型比较</span></a></li></ol></details><details open><summary>第 7 章 · 交互式证明的能力与限制</summary><ol class="contents"><li><a href="../lessons/tcs-interactive-proofs.html"><span class="lesson-number">7.1</span><span>交互式证明、完备性与可靠性</span></a></li><li><a href="../lessons/tcs-arithmetization.html"><span class="lesson-number">7.2</span><span>算术化、有限域与多项式恒等检验</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.3</span><span>求和检验协议与次数控制</span></a></li><li><a href="../lessons/tcs-interactive-space.html"><span class="lesson-number">7.4</span><span>IP 与 PSPACE、量化布尔公式与模拟</span></a></li><li><a href="../lessons/tcs-proof-reconstruction.html"><span class="lesson-number">7.5</span><span>资源界与证明重建</span></a></li><li><a href="../lessons/tcs-proof-reconstruction-mastery.html"><span class="lesson-number">7.6</span><span>适应性证明者与求和检验的随机挑战</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">求和检验协议与次数控制</a></li><li><a href="#method">部分求和与逐轮一致性</a></li><li><a href="#mechanism">次数约束与终点校验</a></li><li><a href="#example">例题 · 两轮求和检验的消息轨迹</a></li><li><a href="#exercise">练习 · 中间和声明的错误传播</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.3</span> 交互式证明的能力与限制</p>
+        <h1>求和检验协议与次数控制</h1>
+        <p class="translation" lang="en">(Sum Check and Degree Bounds)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/tcs-arithmetization.html">《理论计算机科学》7.2 算术化 (arithmetization)、有限域 (finite field) 与多项式恒等检验 (polynomial identity testing)</a></li></ul></section><p><strong>求和检验</strong>　求和检验（sum-check protocol）把一个多变量多项式在整个布尔立方上的求和声明，逐轮化成在一个随机点上的取值声明。协议需要约定每个变量的次数上限，且验证者在最后一轮能独立求出原多项式的值，或取得受信任的评值证明。</p>
+<section class="topic" id="concept"><h2>求和检验协议与次数控制</h2><div class="formal definition">
+<h3>定义 7.3.1</h3>
+<p>sum-check 对已知各变量次数上界的多项式 g，验证 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mrow><mi>b</mi><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy="false">&#x0007D;</mo><mi>m</mi></msup></mrow></msub><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。每轮先收单变量多项式，检查次数和端点和，再发新随机挑战，最后独立评价 g。<a href="https://people.cs.georgetown.edu/jthaler/ProofsArgsAndZK.pdf">求和检验讲义</a></p>
+</div>
+<p>验证者想核对一个有指数多个项的布尔立方和，希望把全和逐轮化成一个能直接检查的随机点评值。</p>
+</section><section class="topic" id="method"><h2>部分求和与逐轮一致性</h2><p>首轮诚实消息是固定第一变量后对其余布尔变量求和的多项式。若错误多项式通过端点检查，只有在随机点碰巧与真多项式相等时才可能抹去差异；各轮误差用并集界累加。</p>
+<p>本轮多项式必须先于挑战确定；<a href="tcs-proof-reconstruction-mastery.html">适应性证明者与随机挑战</a>用一个一次式说明交换这两步会破坏哪个概率界。</p>
+<p><strong>诚实消息</strong>　设原多项式为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>x</mi><mi>m</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。前 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 次挑战取值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>r</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></span> 后，诚实证明者固定这个前缀，保留 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>t</mi></mrow></math></span>，对剩下的布尔变量求和，得到一元多项式 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。代入 0 和 1 再相加，恰好恢复上一轮声明。验证者先检验次数和这条等式，再发出新抽取的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>i</mi></msub></mrow></math></span>，将新声明置为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>r</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。</p>
+<p><strong>可靠性</strong>　若上一轮声明有误，想通过加法检验的消息就必异于诚实的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>i</mi></msub></mrow></math></span>。只在差多项式的根上，新声明才会偶然变真。设第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 个变量的次数界为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mi>i</mi></msub></mrow></math></span>，每轮使用有限域 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span> 中的新鲜均匀随机数，则整场误接受概率至多为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>d</mi><mi>i</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x0007C;</mo><mi>F</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>。若最后不核验 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><msub><mi>r</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>r</mi><mi>m</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，一致的中间数值可以一直传到终点，推导就失去了支持。</p>
+</section><section class="topic" id="mechanism"><h2>次数约束与终点校验</h2><p>固定之前抽到的前缀 r₁,…,rᵢ₋₁后，诚实证明者留下第 i 个变量作参数，对其余尚未固定的布尔变量求和，得到 hᵢ。于是上一声明必须等于 hᵢ(0)＋hᵢ(1)。验证者先查次数与端点，再抽 rᵢ，把新声明缩为 hᵢ(rᵢ)。最后不再有剩余布尔变量，必须能独立求 g(r₁,…,rₙ)。<a href="https://mit6875.github.io/LECNOTES/lec20.pdf">MIT 课程的求和检验推导</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>两轮求和检验的消息轨迹</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>在 F₇ 上 g(x,y)=xy+x，声称总和 3，取挑战 r₁=2、r₂=4。逐轮算出诚实证明者的多项式、端点和与挑战处的值，最终如何核验？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>第一轮 h₁(t)=g(t,0)+g(t,1)=3t，端点和 3，新声明 h₁(2)=6。第二轮 h₂(u)=2u+2，端点和 2+4=6，h₂(4)=10≡3。直接算 g(2,4)=10≡3，通过。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 中间和声明的错误传播</h2><section class="practice">
+<p>若首轮声称和为 4，但仍发送 3t，会在哪里被发现？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>端点和为 0+3=3，与 4 不符，验证者在发出第一挑战之前就拒绝。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.3 求和检验协议与次数控制</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/tcs-arithmetization.html">7.2 算术化、有限域与多项式恒等检验<span>理论计算机科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/tcs-proof-reconstruction-mastery.html">7.6 适应性证明者与求和检验的随机挑战<span>理论计算机科学 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/tcs-interactive-space.html">《理论计算机科学》7.4 IP 与 PSPACE (IP and PSPACE)、量化布尔公式 (quantified Boolean formula) 与模拟 (simulation)</a></li><li><a href="../lessons/tcs-proof-reconstruction-mastery.html">《理论计算机科学》7.6 适应性证明者 (adaptive prover) 与求和检验的随机挑战</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>最后为啥需要验证者自己得到 g 的值？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>此前各轮只是把声明压成新声明。若最后也完全信任证明者，链条没有独立的真值锚点。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

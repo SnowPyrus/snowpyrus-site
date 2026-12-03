@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.3 循环不变代码外提与性能测量 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 循环不变代码外提与性能测量</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-principles-4-2.html">4.2 支配关系与静态单赋值<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/compiler-principles-5-2.html">5.2 别名分析与副作用<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-2-5.html">1.3 执行时间、吞吐量与加速比<span>计算机组成原理 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/compiler-principles.html">编译原理</a></h2>
+      <details><summary>第 1 章 · 从程序文本到执行</summary><ol class="contents"><li><a href="../lessons/compiler-principles-1-1.html"><span class="lesson-number">1.1</span><span>编译器、解释器与程序输入输出</span></a></li><li><a href="../lessons/compiler-principles-1-2.html"><span class="lesson-number">1.2</span><span>前端、中端与后端</span></a></li><li><a href="../lessons/compiler-principles-1-3.html"><span class="lesson-number">1.3</span><span>语义保持与可观察行为</span></a></li></ol></details><details><summary>第 2 章 · 词法与语法分析</summary><ol class="contents"><li><a href="../lessons/compiler-principles-2-1.html"><span class="lesson-number">2.1</span><span>词法分析、词法单元与正则表达式</span></a></li><li><a href="../lessons/computer-systems-7-1.html"><span class="lesson-number">2.2</span><span>语法分析、上下文无关文法与抽象语法树</span></a></li><li><a href="../lessons/compiler-principles-2-3.html"><span class="lesson-number">2.3</span><span>递归下降、预测分析与移进归约</span></a></li></ol></details><details><summary>第 3 章 · 名字、类型与语义</summary><ol class="contents"><li><a href="../lessons/compiler-principles-3-1.html"><span class="lesson-number">3.1</span><span>作用域、名字绑定与符号表</span></a></li><li><a href="../lessons/computer-systems-7-5.html"><span class="lesson-number">3.2</span><span>类型系统、静态检查与语言范式</span></a></li><li><a href="../lessons/computer-systems-7-2.html"><span class="lesson-number">3.3</span><span>解释执行、求值与运行时状态</span></a></li></ol></details><details><summary>第 4 章 · 中间表示与程序分析</summary><ol class="contents"><li><a href="../lessons/computer-systems-7-3.html"><span class="lesson-number">4.1</span><span>中间表示、基本块与控制流图</span></a></li><li><a href="../lessons/compiler-principles-4-2.html"><span class="lesson-number">4.2</span><span>支配关系与静态单赋值</span></a></li><li><a href="../lessons/compiler-principles-4-3.html"><span class="lesson-number">4.3</span><span>数据流分析、活跃变量与不动点</span></a></li></ol></details><details open><summary>第 5 章 · 优化与正确性</summary><ol class="contents"><li><a href="../lessons/compiler-principles-5-1.html"><span class="lesson-number">5.1</span><span>常量传播、死代码消除与优化验证</span></a></li><li><a href="../lessons/compiler-principles-5-2.html"><span class="lesson-number">5.2</span><span>别名分析与副作用</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>循环不变代码外提与性能测量</span></a></li></ol></details><details><summary>第 6 章 · 目标代码与运行时</summary><ol class="contents"><li><a href="../lessons/compiler-principles-6-1.html"><span class="lesson-number">6.1</span><span>指令选择与目标指令集</span></a></li><li><a href="../lessons/compiler-principles-6-2.html"><span class="lesson-number">6.2</span><span>寄存器分配、溢出到栈与调用约定</span></a></li><li><a href="../lessons/computer-systems-7-4.html"><span class="lesson-number">6.3</span><span>目标代码、链接、装载与运行时</span></a></li><li><a href="../lessons/compiler-principles-6-4.html"><span class="lesson-number">6.4</span><span>堆管理与垃圾回收</span></a></li></ol></details><details><summary>第 7 章 · 综合实验</summary><ol class="contents"><li><a href="../lessons/compiler-principles-7-1.html"><span class="lesson-number">7.1</span><span>编译测试、差分测试与可复现诊断</span></a></li><li><a href="../lessons/compiler-principles-7-2.html"><span class="lesson-number">7.2</span><span>综合项目与可运行的小语言</span></a></li></ol></details><details><summary>第 8 章 · 中间表示的优化正确性</summary><ol class="contents"><li><a href="../lessons/compiler-ssa-invariants.html"><span class="lesson-number">8.1</span><span>支配边界、φ 节点与 SSA 不变式</span></a></li><li><a href="../lessons/compiler-dataflow-fixedpoint.html"><span class="lesson-number">8.2</span><span>格、单调框架与迭代不动点</span></a></li><li><a href="../lessons/compiler-transform-safety.html"><span class="lesson-number">8.3</span><span>变换前提、副作用与已定义行为</span></a></li><li><a href="../lessons/compiler-translation-validation.html"><span class="lesson-number">8.4</span><span>翻译验证与有界等价检查</span></a></li><li><a href="../lessons/compiler-pass-study.html"><span class="lesson-number">8.5</span><span>优化验证报告与性能回归</span></a></li><li><a href="../lessons/compiler-pass-study-mastery.html"><span class="lesson-number">8.6</span><span>位向量语义与带前提的优化</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">循环不变代码外提与性能测量</a></li><li><a href="#method">到达条件、数据不变性与推测执行</a></li><li><a href="#mechanism">零次迭代的异常反例</a></li><li><a href="#example">例题 · 零次循环的除法异常</a></li><li><a href="#exercise">练习 · 纯乘法的外提条件</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.3</span> 优化与正确性</p>
+        <h1>循环不变代码外提与性能测量</h1>
+        <p class="translation" lang="en">(Loop Invariant Code Motion)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/compiler-principles-4-2.html">《编译原理》4.2 支配关系 (dominance) 与静态单赋值 (static single assignment, SSA)</a></li><li><a href="../lessons/compiler-principles-5-2.html">《编译原理》5.2 别名分析 (alias analysis) 与副作用 (side effect)</a></li></ul></section><p><strong>循环不变代码外提</strong>　循环不变代码外提（loop-invariant code motion，LICM）把每轮取同一结果的计算移至循环之前。要证明变换合法，应分别说明操作数跨迭代不变、读取的状态不受循环内写入影响，以及提前执行该计算不会引入新的可观察行为。</p>
+<section class="topic" id="concept"><h2>循环不变代码外提与性能测量</h2><div class="formal definition">
+<h3>定义 5.3.1</h3>
+<p>循环不变表达式的操作数在循环内不变。外提还要求无不允许的副作用、内存不被别名写破坏，且外提后不改变零次迭代或条件路径上的行为。</p>
+</div>
+<p>循环里反复算一个不依赖迭代编号的表达式，外提出循环可能节省工作，也可能让原本不会发生的异常发生。</p>
+</section><section class="topic" id="method"><h2>到达条件、数据不变性与推测执行</h2><p>先标记循环外定义或已证不变的操作数，再检查执行必然性或投机执行安全性。将合法候选放前置块，使用热点与真实数据比较计时。</p>
+<p>若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo>&#x0003D;</mo><mi>a</mi><mo>&#x0002F;</mo><mi>b</mi></mrow></math></span>，即使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi></mrow></math></span> 终生不改，原程序在循环零次执行时也不会触发除零。将 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math></span> 无条件移到循环前且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，就改变了执行。可在已证明进入循环的控制条件下计算，或先证明 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x02260;</mo><mn>0</mn></mrow></math></span> 且计算没有其他相关效果。原程序中的某一分支从不执行 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math></span> 时也有同样的控制依赖。</p>
+<p>对迭代 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 次、每次都会执行的计算，理想化节省为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mi>c</mi></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 是该表达式一次成本。实际外提可能延长值的活跃区间并造成寄存器溢出。性能比较应保留完整目标代码与代表性迭代次数，和正确性论证分别报告。</p>
+</section><section class="topic" id="mechanism"><h2>零次迭代的异常反例</h2><p>在循环体里计算 1/d，即使 d 从来不变，若循环可能运行零次，把除法提到前置块会使从未发生过的异常变为可见。若 d 已证非零、计算无副作用且数值语义允许，才可考虑提前。读取内存还须证明循环中没有别名写会改变其值；单看地址表达式不变不足以证明加载结果不变。<a href="https://llvm.org/docs/LoopTerminology.html">LLVM 循环与前置块说明</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>零次循环的除法异常</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>循环 i&lt;n 时才计算 10/d，d 在循环内不改；n=0、d=0 且语言规定除零抛错。能无条件外提吗？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>原程序零次进入循环不会除法，外提会抛异常，故不合法。可在已知循环至少执行一次且该操作必执行的条件下外提，或证明 d 非零等前提。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 纯乘法的外提条件</h2><section class="practice">
+<p>若固定宽无符号乘法 a×b 按模定义、无副作用且操作数不变，可以提前求吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>在模型中该计算不会陷入，且输出仅在原使用点被读取，通常可安全提前。仍要检查实际获益和寄存器压力。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 循环不变代码外提与性能测量</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-principles-4-2.html">4.2 支配关系与静态单赋值<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/compiler-principles-5-2.html">5.2 别名分析与副作用<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-2-5.html">1.3 执行时间、吞吐量与加速比<span>计算机组成原理 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何操作次数变少实测还可能变慢？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>值的活跃区间加长可能造成溢出到栈，也可能增加冷路径工作；应同时查生成代码和分场景计时。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

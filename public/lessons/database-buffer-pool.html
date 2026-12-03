@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 缓冲池、脏页与页替换 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 缓冲池、脏页与页替换</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-pages.html">2.1 数据页、记录布局与堆文件<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-5-3.html">5.3 磁盘布局、页缓存与读写策略<span>操作系统 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-6-2.html">《数据库系统》3.1 索引 (index) 与查询计划 (query plan)</a></li><li><a href="../lessons/computer-systems-6-4.html">《数据库系统》5.1 存储引擎 (storage engine) 与故障恢复 (crash recovery)</a></li><li><a href="../lessons/database-write-ahead-logging.html">《数据库系统》5.2 预写日志 (write-ahead logging, WAL)、重做 (redo) 与撤销 (undo)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
+      <details><summary>第 1 章 · 从业务记录到关系查询</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-1.html"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="../lessons/database-relational-algebra.html"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="../lessons/computer-systems-6-7.html"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details open><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="../lessons/database-pages.html"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details><summary>第 3 章 · 查询怎样执行并选计划</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="../lessons/database-operators.html"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-3.html"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="../lessons/database-serializability.html"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="../lessons/database-locking.html"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="../lessons/computer-systems-6-5.html"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-4.html"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="../lessons/database-write-ahead-logging.html"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="../lessons/database-capstone.html"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="../lessons/database-snapshot-isolation.html"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="../lessons/database-aries.html"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="../lessons/database-engine-evidence.html"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="../lessons/database-engine-evidence-mastery.html"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">缓冲池、脏页与页替换</a></li><li><a href="#method">页框固定、脏位与替换资格</a></li><li><a href="#mechanism">命中、写回和重新装入</a></li><li><a href="#example">例题 · 双页框缓冲的命中与置换</a></li><li><a href="#exercise">练习 · 全部页框被固定的情形</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 数据页、缓冲与索引</p>
+        <h1>缓冲池、脏页与页替换</h1>
+        <p class="translation" lang="en">(Buffer Pools and Dirty Pages)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/database-pages.html">《数据库系统》2.1 数据页 (data page)、记录布局 (record layout) 与堆文件 (heap file)</a></li></ul></section><p><strong>缓冲管理</strong>　缓冲池把磁盘页暂存在内存页框中，供查询和更新重复访问。页号标识逻辑页，页框号标识当前内存位置。替换管理关心能否腾出页框，持久化关心修改是否已经写回，这两类状态必须分别记录。</p>
+<section class="topic" id="concept"><h2>缓冲池、脏页与页替换</h2><div class="formal definition">
+<h3>定义 2.2.1</h3>
+<p>缓冲池把页号映到内存框，固定计数表示当前使用者，脏标志表示内容自读入后被修改。页替换仅选择可驱逐的框，脏页在复用其框前须按协议安全写回。</p>
+</div>
+<p>内存只能容纳部分数据库页。释放一个缓冲框时，要确认没人正在使用它，还要知道它是否比磁盘版本新。</p>
+</section><section class="topic" id="method"><h2>页框固定、脏位与替换资格</h2><p>命中时增加固定计数；使用完解除固定并标记修改。未命中先找空框或未固定牺牲页；对使用 WAL 的引擎，应先满足日志先落盘的条件。</p>
+<p>操作系统也有<a href="operating-systems-5-3.html">页缓存及读写策略</a>。测数据库 I/O 时应说明观测的是引擎缓冲框、内核缓存还是设备请求。</p>
+<p>页框被一个活动算子固定时，管理器通常不能直接把它换成另一个页，否则算子手中的地址会突然指向无关数据。脏位说明内存内容比后备页新，即使页框已可替换，淘汰前仍要满足相应写回和预写日志条件。访问时间或 CLOCK 参考位只用于在可替换候选中选择对象，不能推翻固定或持久化要求。</p>
+<p>考虑一次扫描中所有页都只用一次，而另一组热点页在小循环中反复使用。同样大小的缓冲池若把单次扫描页全部提升为最近常用，可能挤出热点。比较替换策略时要报告实际引用串、可用页框、初态和写回次数。仅有命中率时，无法估算脏页写回造成的设备流量。</p>
+</section><section class="topic" id="mechanism"><h2>命中、写回和重新装入</h2><p>页面刚被算子使用时要固定，防止算子手上的引用被替换；是否改动决定脏标记，是否近期访问影响替换偏好。即使一页是最久未使用，只要固定计数非零就不可驱逐。若所有框都固定，调度器需要等待或按引擎协议报资源不足，不能强行覆盖其中一个完成新读。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>双页框缓冲的命中与置换</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>框 X 中页 A 固定数 1；框 Y 中页 B 固定数 0 且脏。现请求 C，无其他框。可以选哪个框替换？加载 C 之前必须确认哪些持久化条件？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>A 仍被使用，不能驱逐。需选择 B，确认其相关日志已持久，写回后才能用 Y 加载 C；若写回失败，不能静默丢掉 B。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 全部页框被固定的情形</h2><section class="practice">
+<p>若 B 也被固定，替换算法选最近最少使用是否能解决？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不行。尚无合格牺牲页，需等待解除固定、调整资源或报告约定错误。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 缓冲池、脏页与页替换</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-pages.html">2.1 数据页、记录布局与堆文件<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-5-3.html">5.3 磁盘布局、页缓存与读写策略<span>操作系统 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-6-2.html">《数据库系统》3.1 索引 (index) 与查询计划 (query plan)</a></li><li><a href="../lessons/computer-systems-6-4.html">《数据库系统》5.1 存储引擎 (storage engine) 与故障恢复 (crash recovery)</a></li><li><a href="../lessons/database-write-ahead-logging.html">《数据库系统》5.2 预写日志 (write-ahead logging, WAL)、重做 (redo) 与撤销 (undo)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>脏页写回是否承诺其所属事务已提交？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>使用允许未提交页写出的策略时并不承诺；崩溃恢复还需撤销未提交事务的效果。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.3 实验追踪、版本控制与产物 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 实验追踪、版本控制与产物</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-1-2.html">1.2 随机种子与可复现性<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-1.html">2.1 版本控制与代码变更<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-1.html">3.1 交叉验证、超参数与模型选择<span>统计学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/modeling-evidence-report.html">《建模方法与验证》3.3 证据链 (traceable evidence) 与结果复核 (result verification)</a></li><li><a href="../lessons/machine-learning-6-3.html">《机器学习》6.3 实验复现 (experiment reproducibility) 与对照试验 (controlled experiment)</a></li><li><a href="../lessons/ai-infrastructure-1-4.html">《AI 工程基础设施》1.4 数据契约 (data contract) 与特征一致性 (feature consistency)</a></li><li><a href="../lessons/ai-infrastructure-3-3.html">《AI 工程基础设施》3.4 检查点 (checkpoint) 与训练恢复 (training recovery)</a></li><li><a href="../lessons/ai-infrastructure-4-1.html">《AI 工程基础设施》4.1 模型注册表 (model registry)、版本 (version) 与别名 (alias)</a></li><li><a href="../lessons/ai-infrastructure-5-2.html">《AI 工程基础设施》5.2 配置管理 (configuration management) 与配置漂移 (configuration drift)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/ai-infrastructure.html">AI 工程基础设施</a></h2>
+      <details open><summary>第 1 章 · 数据、实验与复现</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-1-1.html"><span class="lesson-number">1.1</span><span>数据流水线与数据血缘</span></a></li><li><a href="../lessons/ai-infrastructure-1-2.html"><span class="lesson-number">1.2</span><span>随机种子与可复现性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.3</span><span>实验追踪、版本控制与产物</span></a></li><li><a href="../lessons/ai-infrastructure-1-4.html"><span class="lesson-number">1.4</span><span>数据契约与特征一致性</span></a></li></ol></details><details><summary>第 2 章 · 计算资源、运行环境与调度</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-2-1.html"><span class="lesson-number">2.1</span><span>中央处理器、图形处理器与显存</span></a></li><li><a href="../lessons/ai-infrastructure-2-2.html"><span class="lesson-number">2.2</span><span>容器、依赖锁定与环境隔离</span></a></li><li><a href="../lessons/ai-infrastructure-2-3.html"><span class="lesson-number">2.3</span><span>作业调度、排队与超时</span></a></li><li><a href="../lessons/ai-infrastructure-2-4.html"><span class="lesson-number">2.4</span><span>性能剖析与资源预算</span></a></li></ol></details><details><summary>第 3 章 · 规模化训练与产物管理</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-3-1.html"><span class="lesson-number">3.1</span><span>数据并行与梯度聚合</span></a></li><li><a href="../lessons/ai-infrastructure-3-2.html"><span class="lesson-number">3.2</span><span>模型并行与混合精度</span></a></li><li><a href="../lessons/ai-infrastructure-state-sharding.html"><span class="lesson-number">3.3</span><span>训练状态分片与峰值显存</span></a></li><li><a href="../lessons/ai-infrastructure-3-3.html"><span class="lesson-number">3.4</span><span>检查点与训练恢复</span></a></li><li><a href="../lessons/ai-infrastructure-3-4.html"><span class="lesson-number">3.5</span><span>流水线编排与产物验证</span></a></li></ol></details><details><summary>第 4 章 · 模型怎样上线</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-4-1.html"><span class="lesson-number">4.1</span><span>模型注册表、版本与别名</span></a></li><li><a href="../lessons/ai-infrastructure-4-2.html"><span class="lesson-number">4.2</span><span>在线推理与批量推理</span></a></li><li><a href="../lessons/ai-infrastructure-4-3.html"><span class="lesson-number">4.3</span><span>影子模式与在线评估</span></a></li><li><a href="../lessons/ai-infrastructure-4-4.html"><span class="lesson-number">4.4</span><span>灰度发布与回滚</span></a></li><li><a href="../lessons/ai-infrastructure-4-5.html"><span class="lesson-number">4.5</span><span>部署配置与模型压缩</span></a></li><li><a href="../lessons/ai-infrastructure-4-6.html"><span class="lesson-number">4.6</span><span>键值缓存、前缀缓存与失效</span></a></li><li><a href="../lessons/ai-infrastructure-4-7.html"><span class="lesson-number">4.7</span><span>在线对照实验、分配单位与效果评估</span></a></li></ol></details><details><summary>第 5 章 · 怎样看出线上有问题</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-5-1.html"><span class="lesson-number">5.1</span><span>可观测性、监控与告警</span></a></li><li><a href="../lessons/ai-infrastructure-5-2.html"><span class="lesson-number">5.2</span><span>配置管理与配置漂移</span></a></li><li><a href="../lessons/ai-infrastructure-5-3.html"><span class="lesson-number">5.3</span><span>服务容量、限流与尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-5-4.html"><span class="lesson-number">5.4</span><span>服务等级目标与线上漂移</span></a></li><li><a href="../lessons/infra-delayed-label-retraining.html"><span class="lesson-number">5.5</span><span>标签延迟下的重训触发、影子评估与回滚条件</span></a></li><li><a href="../lessons/ai-infrastructure-5-5.html"><span class="lesson-number">5.6</span><span>错误预算与燃尽率</span></a></li><li><a href="../lessons/ai-infrastructure-5-6.html"><span class="lesson-number">5.7</span><span>多租户、容量规划与资源配额</span></a></li><li><a href="../lessons/ai-infrastructure-5-7.html"><span class="lesson-number">5.8</span><span>分布式追踪与单位请求成本</span></a></li></ol></details><details><summary>第 6 章 · 故障恢复与发布验收</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-6-1.html"><span class="lesson-number">6.1</span><span>备份、恢复点目标与恢复时间目标</span></a></li><li><a href="../lessons/ai-infrastructure-6-2.html"><span class="lesson-number">6.2</span><span>事件响应与证据保全</span></a></li><li><a href="../lessons/ai-infrastructure-6-3.html"><span class="lesson-number">6.3</span><span>访问控制与供应链验证</span></a></li><li><a href="../lessons/ai-infrastructure-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与发布验收</span></a></li></ol></details><details><summary>第 7 章 · 检索基础设施与索引演进</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-7-1.html"><span class="lesson-number">7.1</span><span>向量索引、近似近邻搜索与召回–延迟权衡</span></a></li><li><a href="../lessons/ai-infrastructure-7-2.html"><span class="lesson-number">7.2</span><span>索引版本、数据新鲜度与删除可见性</span></a></li><li><a href="../lessons/ai-infrastructure-7-3.html"><span class="lesson-number">7.3</span><span>索引重建、并行写入与一致切换</span></a></li><li><a href="../lessons/ai-infrastructure-7-4.html"><span class="lesson-number">7.4</span><span>检索服务验收与可观测性</span></a></li></ol></details><details><summary>第 8 章 · 训练扩展与推理服务容量</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-training-scaling.html"><span class="lesson-number">8.1</span><span>扩展效率、通信重叠与瓶颈</span></a></li><li><a href="../lessons/ai-infrastructure-inference-budget.html"><span class="lesson-number">8.2</span><span>预填充、解码、连续批处理与分页缓存</span></a></li><li><a href="../lessons/ai-infrastructure-latency-reliability.html"><span class="lesson-number">8.3</span><span>尾部延迟、排队效应与过载控制</span></a></li><li><a href="../lessons/ai-infrastructure-version-protocol.html"><span class="lesson-number">8.4</span><span>跨版本兼容性与回滚验证</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report-mastery.html"><span class="lesson-number">8.5</span><span>并行扇出与相关尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report.html"><span class="lesson-number">8.6</span><span>容量验收与运行证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">运行身份、依赖图与不可变产物</a></li><li><a href="#example">同名模型的版本复核</a></li><li><a href="#exercise">评估集版本与可比性</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.3</span> 数据、实验与复现</p>
+        <h1>实验追踪、版本控制与产物</h1>
+        <p class="translation" lang="en">(experiment tracking, version control, and artifact)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/ai-infrastructure-1-2.html">《AI 工程基础设施》1.2 随机种子 (random seed) 与可复现性 (reproducibility)</a></li><li><a href="../lessons/computer-systems-5-1.html">《计算机基础与系统》2.1 版本控制 (version control) 与代码变更 (code change)</a></li></ul></section><p><strong>实验身份</strong>　一份实验产物（artifact）是某次运行实际产生的权重、预处理器或评估表。运行名称描述人的用意，内容摘要标识字节，实验追踪则将产物与它的输入条件及评价对象联系起来。</p>
+<section class="topic" id="method"><h2>运行身份、依赖图与不可变产物</h2><p>实验记录应把运行 ID 与代码提交、未提交补丁、数据快照、环境、超参、指标定义、随机状态和权重摘要结合。代码版本描述做法，模型产物是经过训练产生的具体字节，两者不能互相替代。</p>
+<p>选择最优运行时应保留候选集合、验证指标与选取时间。对同名权重使用不可变内容摘要，可在部署或恢复时检验是否确为同一次实验产物。</p>
+<p><strong>可重比的最低信息</strong>　比较两组验证损失时，要同时锁定评价集快照、损失函数版本、样本权重和聚合分母。若同名任务的分数从 0.34 变成 0.31，却同时将长请求从分母排除，差异不能直接归于模型。可用已保存的候选产物在同一份冻结评价集上重新推理，生成两条逐样本损失列再比较。若依赖数据无法重新取得，应以已有证据可支持的范围准确描述结果。</p>
+<p><strong>复现实验与复用产物</strong>　对已有模型文件计算内容摘要，可以在下载和部署时检查是否拿到了相同字节。若两次独立训练产生不同摘要，它只说明两份文件存在字节差异，差异可能来自包装时间戳，也可能来自权重。可先从产物中读出规定张量、形状和数值类型，再给一组固定输入比较输出与容差。相反，即使权重文件摘要相同，不同的分词规则仍可能让同一句文本得到不同输入，因此还需将预处理版本作为部署依赖一并查回。</p>
+</section><section class="topic" id="example"><h2>同名模型的版本复核</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>运行 A、B 都输出 best.bin，A 的验证损失 0.41、B 为 0.39，后来路径被覆盖。如何使部署可审计？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>按运行分别保存两个权重摘要及对应验证集快照、指标代码。发布记录指向 B 的不可变摘要而非显示名 best.bin。部署后读取实际加载内容摘要并与发布记录核对，才能区分“选对运行”和“加载了选定字节”。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>评估集版本与可比性</h2><section class="practice">
+<h3>练习</h3>
+<p>若 A、B 的验证集版本不同，能只凭 0.39 小于 0.41 决定替换吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能直接比较，应在同一冻结验证集和一致指标下重评，或报告两个不同任务的结果。</p>
+</details>
+</section>
+<p>相关应用见<a href="statistical-learning-3-1.html">统计学习 3.1</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 实验追踪、版本控制与产物</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-1-2.html">1.2 随机种子与可复现性<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-1.html">2.1 版本控制与代码变更<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-1.html">3.1 交叉验证、超参数与模型选择<span>统计学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/modeling-evidence-report.html">《建模方法与验证》3.3 证据链 (traceable evidence) 与结果复核 (result verification)</a></li><li><a href="../lessons/machine-learning-6-3.html">《机器学习》6.3 实验复现 (experiment reproducibility) 与对照试验 (controlled experiment)</a></li><li><a href="../lessons/ai-infrastructure-1-4.html">《AI 工程基础设施》1.4 数据契约 (data contract) 与特征一致性 (feature consistency)</a></li><li><a href="../lessons/ai-infrastructure-3-3.html">《AI 工程基础设施》3.4 检查点 (checkpoint) 与训练恢复 (training recovery)</a></li><li><a href="../lessons/ai-infrastructure-4-1.html">《AI 工程基础设施》4.1 模型注册表 (model registry)、版本 (version) 与别名 (alias)</a></li><li><a href="../lessons/ai-infrastructure-5-2.html">《AI 工程基础设施》5.2 配置管理 (configuration management) 与配置漂移 (configuration drift)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>输出摘要一致能证明训练过程相同吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它证明所核查字节相同，不能单靠结果反推出使用了相同数据、代码或超参，过程仍需血缘。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

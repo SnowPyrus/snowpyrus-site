@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.1 网际协议、子网与前缀 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 网际协议、子网与前缀</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-2.html">1.2 分层、封装与网络寻址<span>计算机网络 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-networks-4-2.html">《计算机网络》4.2 转发 (forwarding)、路由表 (routing table) 与最长前缀匹配 (longest prefix match)</a></li><li><a href="../lessons/computer-networks-5-2.html">《计算机网络》5.2 以太网交换 (Ethernet switching)、虚拟局域网 (virtual LAN, VLAN) 与邻居发现 (neighbor discovery)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-1.html"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="../lessons/computer-networks-1-3.html"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="../lessons/computer-networks-2-1.html"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="../lessons/computer-systems-4-3.html"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="../lessons/computer-networks-2-3.html"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details open><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="../lessons/computer-networks-4-2.html"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="../lessons/computer-networks-4-3.html"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="../lessons/computer-networks-4-4.html"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="../lessons/computer-networks-5-1.html"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="../lessons/computer-networks-5-3.html"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-5.html"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="../lessons/computer-systems-4-7.html"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="../lessons/computer-systems-4-4.html"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="../lessons/computer-networks-7-1.html"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="../lessons/network-congestion-analysis.html"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="../lessons/network-end-to-end-diagnosis.html"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="../lessons/network-protocol-study-mastery.html"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">网际协议、子网与前缀</a></li><li><a href="#method">地址掩码、前缀包含与子网划分</a></li><li><a href="#mechanism">非整字节前缀的边界</a></li><li><a href="#example">例题 · 子网划分与地址范围</a></li><li><a href="#exercise">练习 · 子网进一步等分</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.1</span> 网络层与路由</p>
+        <h1>网际协议、子网与前缀</h1>
+        <p class="translation" lang="en">(IP Prefixes and Subnets)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-4-2.html">《计算机网络》1.2 分层 (layering)、封装 (encapsulation) 与网络寻址 (network addressing)</a></li></ul></section><p><strong>地址前缀</strong>　IP 前缀由一段高位比特和它的长度共同定义，表示所有与其共享这些高位的地址。子网划分把一个较短前缀覆盖的地址集合拆成多个不重叠的较长前缀。计算时应先区分总地址数和某种部署规则下可分配的主机地址数。</p>
+<section class="topic" id="concept"><h2>网际协议、子网与前缀</h2><div class="formal definition">
+<h3>定义 4.1.1</h3>
+<p>IPv4 地址为 32 位；前缀 /p 固定最左 p 位，余下 32−p 位可组合出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>32</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow></math></span> 个地址。判断成员可对地址与掩码作按位与。</p>
+</div>
+<p>地址表中的斜线数字表示多少个高位共同指定网络，余下的位在此前缀内变化。</p>
+</section><section class="topic" id="method"><h2>地址掩码、前缀包含与子网划分</h2><p>将非字节边界的最后一段写成二进制，固定高位、枚举或屏蔽低位。地址总数与某种接口配置下可分配给普通主机的数量需分别计算。</p>
+<p>对于 32 位 IPv4 地址，长度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 的前缀固定高 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 位，余下 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>32</mn><mo>&#x02212;</mo><mi>p</mi></mrow></math></span> 位自由，故共有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>32</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow></math></span> 个地址。将前缀加长一位，自由位数减一，原集合恰分成两个等大的子集。对任意地址 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>，与前 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 位为一的掩码按位与，可得到前缀对应的网络基址。</p>
+<p>以文档地址段内的 192.0.2.128/26 为例，最后一字节高两位固定为 10，低六位自由，所以范围是 128 至 191。范围中若给定 192，虽书写时只差一，二进制前缀已经不同。子网是否预留部分地址取决于地址族和链路约定，不能把「总数减二」作为所有网络的定义。</p>
+</section><section class="topic" id="mechanism"><h2>非整字节前缀的边界</h2><p>以 IPv4 的 /26 为例，最后字节掩码为 11000000，十进制 192。地址末字节 103 写成 01100111，与掩码逐位与得 01000000 即 64，因此该块从 64 开始；低六位全取 1 得 127。块的 64 个地址来自六个自由位，并不取决于这台机器此刻连接多少邻居。</p>
+<p><strong>前缀汇总所需的对齐</strong>　192.0.2.0/26 和 192.0.2.64/26 共享高 25 位，一个覆盖最后字节 0 至 63，另一个覆盖 64 至 127。合在一起恰等于 192.0.2.0/25。但 192.0.2.64/26 和 192.0.2.128/26 尽管也有 128 个连续地址，却跨越 /25 的对齐边界；若只用一个包含它们的前缀，会连带覆盖未在两块内的地址。地址个数正确与前缀可精确表示是两个独立条件。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>子网划分与地址范围</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>192.0.2.64/26 覆盖哪些地址，192.0.2.129 属于它吗？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>最后一个字节高两位固定为 01，低六位可变，范围 64 至 127，共 64 个地址。129 的高两位为 10，不匹配。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 子网进一步等分</h2><section class="practice">
+<p>把该 /26 平分为两个等大前缀。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>多固定一位得到 192.0.2.64/27 与 192.0.2.96/27，各有 32 个地址。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 网际协议、子网与前缀</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-2.html">1.2 分层、封装与网络寻址<span>计算机网络 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-networks-4-2.html">《计算机网络》4.2 转发 (forwarding)、路由表 (routing table) 与最长前缀匹配 (longest prefix match)</a></li><li><a href="../lessons/computer-networks-5-2.html">《计算机网络》5.2 以太网交换 (Ethernet switching)、虚拟局域网 (virtual LAN, VLAN) 与邻居发现 (neighbor discovery)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能简单按点号分段比较包含关系？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>掩码可能落在某个字节内部，数值范围由具体前缀位决定，不能只看前三组十进制是否相同。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

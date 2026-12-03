@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 关系模型与结构化查询语言 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 关系模型与结构化查询语言</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-1-2.html">1.2 数据结构与序列化<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-7.html">1.4 函数依赖、规范化与无损分解<span>数据库系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-10-5.html">《计算机基础与系统》4.5 综合项目 (capstone project) 与服务验收 (service acceptance)</a></li><li><a href="../lessons/database-relational-algebra.html">《数据库系统》1.2 关系代数 (relational algebra)、连接 (join) 与聚合 (aggregation)</a></li><li><a href="../lessons/database-er-design.html">《数据库系统》1.3 多对多关系的实体–关系建模 (ER modeling) 与关联表的候选键、外键和参照完整性</a></li><li><a href="../lessons/database-pages.html">《数据库系统》2.1 数据页 (data page)、记录布局 (record layout) 与堆文件 (heap file)</a></li><li><a href="../lessons/computer-systems-6-3.html">《数据库系统》4.1 事务 (transaction) 与隔离级别 (isolation level)</a></li><li><a href="../lessons/data-science-2-2.html">《数据科学》2.2 连接 (join)、主键 (primary key) 与基数 (cardinality)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
+      <details open><summary>第 1 章 · 从业务记录到关系查询</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="../lessons/database-relational-algebra.html"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="../lessons/computer-systems-6-7.html"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="../lessons/database-pages.html"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="../lessons/database-buffer-pool.html"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details><summary>第 3 章 · 查询怎样执行并选计划</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="../lessons/database-operators.html"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-3.html"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="../lessons/database-serializability.html"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="../lessons/database-locking.html"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="../lessons/computer-systems-6-5.html"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-4.html"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="../lessons/database-write-ahead-logging.html"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="../lessons/database-capstone.html"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="../lessons/database-snapshot-isolation.html"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="../lessons/database-aries.html"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="../lessons/database-engine-evidence.html"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="../lessons/database-engine-evidence-mastery.html"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">关系模型与结构化查询语言</a></li><li><a href="#method">行粒度、键与 SQL 多重集语义</a></li><li><a href="#mechanism">投影后的重复与显式去重</a></li><li><a href="#example">例题 · 选课关系的查询投影</a></li><li><a href="#exercise">练习 · 一名学生的多条选课记录</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 从业务记录到关系查询</p>
+        <h1>关系模型与结构化查询语言</h1>
+        <p class="translation" lang="en">(Relational Models and SQL)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-1-2.html">《计算机基础与系统》1.2 数据结构 (data structure) 与序列化 (serialization)</a></li></ul></section><p><strong>关系与查询</strong>　关系模型用属性、元组和约束描述一类事实。查询说明从哪些事实中选择哪些列及行。数学关系采用集合语义，而 SQL 的许多查询在没有显式去重时保留多重性。理解结果的第一步，是说明源表的一行和结果的一行各代表什么。</p>
+<section class="topic" id="concept"><h2>关系模型与结构化查询语言</h2><div class="formal definition">
+<h3>定义 1.1.1</h3>
+<p>关系模式声明属性与取值域，元组是其中一条记录。经典关系是集合；SQL 的查询结果默认允许重复，空值也需按 SQL 语义处理。键唯一标识记录。</p>
+</div>
+<p>一项报名是一位学生选了一门课。先写清“一行代表什么”，才能决定学号能否作为这一张表的主键。</p>
+</section><section class="topic" id="method"><h2>行粒度、键与 SQL 多重集语义</h2><p>先列行粒度及唯一性约束，再用 SELECT 给出所需列，FROM 指明来源，WHERE 过滤输入行。只有 ORDER BY 显式规定结果次序。</p>
+<p>对于选课表，若一行代表「某学生在某学期选某门课」，学生编号本身可以重复。将学生编号投影到一列，普通 SQL 查询仍可能返回多行同一编号。若题目问参加过的不同学生，应在相应粒度去重；若问选课人次，去重反会丢掉事实。能唯一识别原行的键，在丢弃学期和课程后未必仍是结果的键。</p>
+<p>关系本身没有行的天然排列，SQL 在没有明确排序要求时也不能用一次观察到的输出顺序作为接口保证。若按成绩取前几名，还应约定并列时的行为和次序。可空属性的比较另受三值逻辑影响，例如筛选等于某个值不会同时包括未知值，需要把缺失值的业务含义说清。</p>
+</section><section class="topic" id="mechanism"><h2>投影后的重复与显式去重</h2><p>若 Enroll 的一行代表一位学生对一门课的选课，那么 (甲,数学) 与 (甲,历史) 是不同事实。只投影 student 就丢掉课程差异；SQL 默认保留两行甲，DISTINCT 才把相同投影折为一行。若要问“选了两门以上的学生”，应先按学生分组统计，过早去重会把作答所需的信息删去。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>选课关系的查询投影</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>Enroll(student,course) 含 (甲,数)、(甲,史)、(乙,数)。如何列出至少选一门课的不同学生？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>查询 <code>SELECT DISTINCT student FROM Enroll</code> 得甲、乙各一次。去掉 DISTINCT 会留下三个结果行；若要按学号显示需另指定排序。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 一名学生的多条选课记录</h2><section class="practice">
+<p>若同一学生同一门课最多选一次，适合的键是什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>用 (student,course) 作联合键，两人可选同一课、同一人也可选不同课；只用 student 会误拒合法记录。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 关系模型与结构化查询语言</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-1-2.html">1.2 数据结构与序列化<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-7.html">1.4 函数依赖、规范化与无损分解<span>数据库系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-10-5.html">《计算机基础与系统》4.5 综合项目 (capstone project) 与服务验收 (service acceptance)</a></li><li><a href="../lessons/database-relational-algebra.html">《数据库系统》1.2 关系代数 (relational algebra)、连接 (join) 与聚合 (aggregation)</a></li><li><a href="../lessons/database-er-design.html">《数据库系统》1.3 多对多关系的实体–关系建模 (ER modeling) 与关联表的候选键、外键和参照完整性</a></li><li><a href="../lessons/database-pages.html">《数据库系统》2.1 数据页 (data page)、记录布局 (record layout) 与堆文件 (heap file)</a></li><li><a href="../lessons/computer-systems-6-3.html">《数据库系统》4.1 事务 (transaction) 与隔离级别 (isolation level)</a></li><li><a href="../lessons/data-science-2-2.html">《数据科学》2.2 连接 (join)、主键 (primary key) 与基数 (cardinality)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何 COUNT(*) 与 COUNT(score) 可能不同？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>前者计所有符合条件的行，后者只计 score 非空的行。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

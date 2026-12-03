@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 时间序列回归、因子暴露与定价误差 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 时间序列回归、因子暴露与定价误差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-factors.html">3.1 套利定价理论、多因子模型与因子暴露<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistics-regression-inference.html">4.1 线性回归推断与残差诊断<span>数理统计 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/investments-cross-sectional-prices.html">《投资学与资产定价》5.2 Fama–MacBeth 两步回归 (Fama–MacBeth two-pass regression) 与风险价格 (price of risk)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/investments-and-asset-pricing.html">投资学与资产定价</a></h2>
+      <details><summary>第 1 章 · 收益、风险与基准</summary><ol class="contents"><li><a href="../lessons/investments-returns.html"><span class="lesson-number">1.1</span><span>持有期收益、复合收益与基准</span></a></li><li><a href="../lessons/investments-portfolio-variance.html"><span class="lesson-number">1.2</span><span>投资组合、协方差与分散化</span></a></li></ol></details><details><summary>第 2 章 · 有效前沿与市场风险</summary><ol class="contents"><li><a href="../lessons/investments-efficient-frontier.html"><span class="lesson-number">2.1</span><span>两项风险资产的均值–方差优化与有效前沿</span></a></li><li><a href="../lessons/investments-equilibrium.html"><span class="lesson-number">2.2</span><span>无风险资产、资本配置线与切点组合</span></a></li><li><a href="../lessons/investments-capm.html"><span class="lesson-number">2.3</span><span>市场出清、市场组合与资本资产定价模型中的贝塔和系统性风险</span></a></li></ol></details><details><summary>第 3 章 · 多因子与市场证据</summary><ol class="contents"><li><a href="../lessons/investments-factors.html"><span class="lesson-number">3.1</span><span>套利定价理论、多因子模型与因子暴露</span></a></li><li><a href="../lessons/investments-efficiency.html"><span class="lesson-number">3.2</span><span>有效市场假说与行为金融</span></a></li></ol></details><details><summary>第 4 章 · 组合管理与绩效</summary><ol class="contents"><li><a href="../lessons/investments-active-passive.html"><span class="lesson-number">4.1</span><span>指数跟踪、主动权重与再平衡</span></a></li><li><a href="../lessons/investments-performance.html"><span class="lesson-number">4.2</span><span>风险调整绩效、跟踪误差与归因</span></a></li></ol></details><details open><summary>第 5 章 · 实证资产定价的模型与检验</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>时间序列回归、因子暴露与定价误差</span></a></li><li><a href="../lessons/investments-cross-sectional-prices.html"><span class="lesson-number">5.2</span><span>Fama–MacBeth 两步回归与风险价格</span></a></li><li><a href="../lessons/investments-model-diagnosis.html"><span class="lesson-number">5.3</span><span>特征与风险暴露、联合检验与模型比较</span></a></li><li><a href="../lessons/investments-empirical-study.html"><span class="lesson-number">5.4</span><span>资产定价报告、误差归因与样本外复核</span></a></li><li><a href="../lessons/investments-empirical-study-mastery.html"><span class="lesson-number">5.5</span><span>风险价格的横截面识别</span></a></li><li><a href="../lessons/investments-sdf-moments.html"><span class="lesson-number">5.6</span><span>选读 · 定价矩条件与广义矩估计</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">超额收益回归与因子载荷</a></li><li><a href="#derivation">截距和斜率的识别</a></li><li><a href="#example">三期样本的市场暴露</a></li><li><a href="#exercise">常数平移与回归截距</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 实证资产定价的模型与检验</p>
+        <h1>时间序列回归、因子暴露与定价误差</h1>
+        <p class="translation" lang="en">(Time-Series Factor Regressions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/investments-factors.html">《投资学与资产定价》3.1 套利定价理论 (arbitrage pricing theory, APT)、多因子模型 (multifactor model) 与因子暴露 (factor exposure)</a></li><li><a href="../lessons/statistics-regression-inference.html">《数理统计》4.1 线性回归推断 (linear regression inference) 与残差诊断 (residual diagnostics)</a></li></ul></section><p><strong>因子回归</strong>　时间序列因子回归（time-series factor regression）对同一资产跨期的超额收益作解释，估计它如何随因子变动。若每周收益配每月因子，或只从资产端扣除无风险利率却将总市场收益当作超额因子，斜率与截距都可能失去预期含义。</p>
+<section class="topic" id="method"><h2>超额收益回归与因子载荷</h2><p>对可交易的超额收益因子拟合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>r</mi><mi>f</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003B1;</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>&#x003B2;</mi><mi>i</mi></msub><msub><mi>F</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>e</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow></math></span>，含截距时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mi>&#x003B2;</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>r</mi><mi>f</mi></msub><mo>&#x0002C;</mo><mi>F</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>F</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mi>&#x003B1;</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><msub><mover><mi>R</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover><mi>r</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>f</mi></msub><mo>&#x02212;</mo><mover accent="true"><mi>&#x003B2;</mi><mo>&#x0005E;</mo></mover><mover><mi>F</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span>。残差均值为零是拟合性质。将截距解释为定价误差需要该组可交易因子确实代表模型风险补偿；对非交易因子还需单独估价。</p>
+<p><strong>中心化推导</strong>　在含截距的一因子最小二乘回归 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>&#x003B1;</mi><mo>&#x0002B;</mo><mi>&#x003B2;</mi><msub><mi>f</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>e</mi><mi>t</mi></msub></mrow></math></span> 中，一阶条件令残差和为零，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>&#x003B1;</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><mover><mi>&#x003B2;</mi><mo>&#x0005E;</mo></mover><mover><mi>f</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span>。代回斜率条件得到</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mi>&#x003B2;</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>f</mi><mi>t</mi></msub><mo>&#x02212;</mo><mover><mi>f</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>t</mi></msub><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>f</mi><mi>t</mi></msub><mo>&#x02212;</mo><mover><mi>f</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>给每一期资产收益都加同一常数不会改变中心化后的分子，改变的是截距。若因子在整个样本内恒定，分母为零，此时延长一列完全相同的观测也无法从截距中分离暴露。</p>
+</section><section class="topic" id="derivation"><h2>截距和斜率的识别</h2><p>以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mi>t</mi></msub></mrow></math></span> 表示该月市场超额收益，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>t</mi></msub></mrow></math></span> 表示资产超额收益，回归写为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>&#x003B1;</mi><mo>&#x0002B;</mo><mi>&#x003B2;</mi><msub><mi>m</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>e</mi><mi>t</mi></msub></mrow></math></span>。若包含截距，最小平方拟合的残差和为零，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mover><mi>a</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><mi>&#x003B2;</mi><mover><mi>m</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span>；对斜率取导又得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mi>t</mi></msub><mo>&#x02212;</mo><mover><mi>m</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo><msub><mi>e</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。这说明斜率要比较每个月偏离两列各自均值多少。把所有日期的资产收益同时提高 1 个百分点，只改截距；若基本因子的定义也改了，两个系数都可能跟着变。</p>
+</section><section class="topic" id="example"><h2>三期样本的市场暴露</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>单位为百分点，市场超额收益为 −2、0、2，资产为 −2、1、4。求截距和贝塔。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>资产均值 1，市场均值零。资产离均差 −3、0、3 是因子离均差的 1.5 倍，故贝塔 1.5、截距 1 个百分点。这个刻意构造的三点例子不能给出可靠的总体定价结论。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>常数平移与回归截距</h2><section class="practice">
+<h3>练习</h3>
+<p>若资产三期的超额收益各减去 0.5 个百分点，市场数据不变，回归的截距和斜率分别怎样变化？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>斜率不变，截距变成 0.5 个百分点。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 时间序列回归、因子暴露与定价误差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-factors.html">3.1 套利定价理论、多因子模型与因子暴露<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistics-regression-inference.html">4.1 线性回归推断与残差诊断<span>数理统计 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/investments-cross-sectional-prices.html">《投资学与资产定价》5.2 Fama–MacBeth 两步回归 (Fama–MacBeth two-pass regression) 与风险价格 (price of risk)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>非零截距还能由什么产生？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>遗漏风险因子、错配收益期限、交易成本或有限样本噪声都可能造成截距。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1 输入编码、时间复杂度与空间复杂度 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 输入编码、时间复杂度与空间复杂度</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/theoretical-computer-science-2-1.html">2.1 图灵机与通用模拟<span>理论计算机科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-1.html">1.1 输入规模与渐近复杂度<span>数据结构与算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/theoretical-computer-science-3-2.html">《理论计算机科学》3.2 P、NP 与证书验证 (certificate verification)</a></li><li><a href="../lessons/theoretical-computer-science-3-4.html">《理论计算机科学》3.5 空间复杂性 (space complexity)、PSPACE 与可达性 (reachability)</a></li><li><a href="../lessons/theoretical-computer-science-6-1.html">《理论计算机科学》6.1 布尔电路 (Boolean circuit) 与电路复杂性 (circuit complexity)</a></li><li><a href="../lessons/theoretical-computer-science-6-2.html">《理论计算机科学》6.2 通信复杂性 (communication complexity) 与信息下界 (information lower bound)</a></li><li><a href="../lessons/advanced-algorithms-5-2.html">《高级算法》5.2 参数化算法 (parameterized algorithm) 与固定参数可解性 (fixed-parameter tractability, FPT)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/theoretical-computer-science.html">理论计算机科学</a></h2>
+      <details><summary>第 1 章 · 形式语言与自动机</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-1-1.html"><span class="lesson-number">1.1</span><span>字母表、字符串与形式语言</span></a></li><li><a href="../lessons/theoretical-computer-science-1-2.html"><span class="lesson-number">1.2</span><span>确定有限自动机与非确定有限自动机</span></a></li><li><a href="../lessons/theoretical-computer-science-1-3.html"><span class="lesson-number">1.3</span><span>正则表达式与封闭性</span></a></li><li><a href="../lessons/theoretical-computer-science-1-4.html"><span class="lesson-number">1.4</span><span>自动机最小化与可区分性</span></a></li><li><a href="../lessons/theoretical-computer-science-1-5.html"><span class="lesson-number">1.5</span><span>正则语言的抽水引理</span></a></li><li><a href="../lessons/theoretical-computer-science-1-6.html"><span class="lesson-number">1.6</span><span>上下文无关文法与下推自动机</span></a></li><li><a href="../lessons/theoretical-computer-science-1-7.html"><span class="lesson-number">1.7</span><span>上下文无关语言、封闭性质与抽水引理</span></a></li></ol></details><details><summary>第 2 章 · 可计算性</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-2-1.html"><span class="lesson-number">2.1</span><span>图灵机与通用模拟</span></a></li><li><a href="../lessons/theoretical-computer-science-2-2.html"><span class="lesson-number">2.2</span><span>可判定性与可识别性</span></a></li><li><a href="../lessons/theoretical-computer-science-2-3.html"><span class="lesson-number">2.3</span><span>停机问题与对角化</span></a></li><li><a href="../lessons/theoretical-computer-science-2-4.html"><span class="lesson-number">2.4</span><span>可计算归约</span></a></li><li><a href="../lessons/theoretical-computer-science-2-5.html"><span class="lesson-number">2.5</span><span>赖斯定理与程序语义性质</span></a></li></ol></details><details open><summary>第 3 章 · 计算复杂性</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">3.1</span><span>输入编码、时间复杂度与空间复杂度</span></a></li><li><a href="../lessons/theoretical-computer-science-3-2.html"><span class="lesson-number">3.2</span><span>P、NP 与证书验证</span></a></li><li><a href="../lessons/theoretical-computer-science-3-3.html"><span class="lesson-number">3.3</span><span>多项式时间归约的方向、NP 完全性与 Cook–Levin 定理</span></a></li><li><a href="../lessons/theory-three-sat-clique.html"><span class="lesson-number">3.4</span><span>从 3-SAT 到 CLIQUE 的多项式时间构造与充要性证明</span></a></li><li><a href="../lessons/theoretical-computer-science-3-4.html"><span class="lesson-number">3.5</span><span>空间复杂性、PSPACE 与可达性</span></a></li><li><a href="../lessons/theoretical-computer-science-3-5.html"><span class="lesson-number">3.6</span><span>有界错误概率多项式时间</span></a></li><li><a href="../lessons/theoretical-computer-science-3-6.html"><span class="lesson-number">3.7</span><span>补复杂性类与时间层次定理</span></a></li><li><a href="../lessons/theoretical-computer-science-3-7.html"><span class="lesson-number">3.8</span><span>随机化复杂性类、RP、coRP 与 ZPP</span></a></li></ol></details><details><summary>第 4 章 · 程序、规范与证明</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-4-1.html"><span class="lesson-number">4.1</span><span>操作语义与求值规则</span></a></li><li><a href="../lessons/theoretical-computer-science-4-2.html"><span class="lesson-number">4.2</span><span>霍尔逻辑与程序规范</span></a></li><li><a href="../lessons/theoretical-computer-science-4-3.html"><span class="lesson-number">4.3</span><span>类型系统与类型安全</span></a></li><li><a href="../lessons/theoretical-computer-science-4-4.html"><span class="lesson-number">4.4</span><span>λ 演算、绑定与规约</span></a></li></ol></details><details><summary>第 5 章 · 形式化验证</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-5-1.html"><span class="lesson-number">5.1</span><span>状态转移系统与时序逻辑</span></a></li><li><a href="../lessons/theoretical-computer-science-5-2.html"><span class="lesson-number">5.2</span><span>模型检查与反例轨迹</span></a></li><li><a href="../lessons/theoretical-computer-science-5-3.html"><span class="lesson-number">5.3</span><span>抽象、状态空间爆炸与有界检查</span></a></li><li><a href="../lessons/theoretical-computer-science-5-4.html"><span class="lesson-number">5.4</span><span>交互式定理证明与证明核</span></a></li></ol></details><details><summary>第 6 章 · 计算模型与下界</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-6-1.html"><span class="lesson-number">6.1</span><span>布尔电路与电路复杂性</span></a></li><li><a href="../lessons/theoretical-computer-science-6-2.html"><span class="lesson-number">6.2</span><span>通信复杂性与信息下界</span></a></li><li><a href="../lessons/theoretical-computer-science-6-3.html"><span class="lesson-number">6.3</span><span>计数复杂性与 #P</span></a></li><li><a href="../lessons/theoretical-computer-science-6-4.html"><span class="lesson-number">6.4</span><span>量子查询、测量与 BQP</span></a></li><li><a href="../lessons/theoretical-computer-science-6-5.html"><span class="lesson-number">6.5</span><span>不可计算性与复杂性中的证明选择</span></a></li><li><a href="../lessons/theoretical-computer-science-6-6.html"><span class="lesson-number">6.6</span><span>综合专题与模型比较</span></a></li></ol></details><details><summary>第 7 章 · 交互式证明的能力与限制</summary><ol class="contents"><li><a href="../lessons/tcs-interactive-proofs.html"><span class="lesson-number">7.1</span><span>交互式证明、完备性与可靠性</span></a></li><li><a href="../lessons/tcs-arithmetization.html"><span class="lesson-number">7.2</span><span>算术化、有限域与多项式恒等检验</span></a></li><li><a href="../lessons/tcs-sum-check.html"><span class="lesson-number">7.3</span><span>求和检验协议与次数控制</span></a></li><li><a href="../lessons/tcs-interactive-space.html"><span class="lesson-number">7.4</span><span>IP 与 PSPACE、量化布尔公式与模拟</span></a></li><li><a href="../lessons/tcs-proof-reconstruction.html"><span class="lesson-number">7.5</span><span>资源界与证明重建</span></a></li><li><a href="../lessons/tcs-proof-reconstruction-mastery.html"><span class="lesson-number">7.6</span><span>适应性证明者与求和检验的随机挑战</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">输入编码、时间复杂度与空间复杂度</a></li><li><a href="#method">二进制编码、时间界与空间复用</a></li><li><a href="#mechanism">数值迭代与位复杂度</a></li><li><a href="#example">例题 · 二进制输入的计数成本</a></li><li><a href="#exercise">练习 · 图的邻接编码与复杂度</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.1</span> 计算复杂性</p>
+        <h1>输入编码、时间复杂度与空间复杂度</h1>
+        <p class="translation" lang="en">(Input Encodings and Resource Bounds)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/theoretical-computer-science-2-1.html">《理论计算机科学》2.1 图灵机 (Turing machine) 与通用模拟 (universal simulation)</a></li><li><a href="../lessons/data-structures-and-algorithms-1-1.html">《数据结构与算法》1.1 输入规模 (input size) 与渐近复杂度 (asymptotic complexity)</a></li></ul></section><p><strong>资源度量</strong>　计算复杂性把算法在所有长度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 的输入上的时间或工作空间同 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 联系起来。这里的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 是编码长度。把对象的数值、图的顶点数或程序行数直接代入，只有在事先说明这些量与编码大小的关系后才有明确意义。</p>
+<section class="topic" id="concept"><h2>输入编码、时间复杂度与空间复杂度</h2><div class="formal definition">
+<h3>定义 3.1.1</h3>
+<p>时间复杂度计机器在编码长度 n 上的最坏步数；空间复杂度通常计工作带，而只读输入和只写输出按所用模型另记。表示变换必须计自身长度与代价。</p>
+</div>
+<p>一个整数写成 100 个二进制位，数值可能远超过 100。算法按数值循环与按位数循环有根本差别。</p>
+</section><section class="topic" id="method"><h2>二进制编码、时间界与空间复用</h2><p>先给数据的显式或简洁表示，再换算每项操作的位成本。一元与二进制编码并非多项式等长，因此按数值多项式的伪多项式算法未必对二进制长度多项式。</p>
+<p>正整数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 的二进制表示长约 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>log</mi><mn>2</mn></msub><mi>N</mi></mrow></math></span>。若程序从零逐一数到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span>，即使每次增量只计一个抽象步骤，也需 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 次，按位长衡量可能是指数级。若输入采用一元编码，串本身就有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 个符号，同一个做法的复杂度分类会变化。这一现象也是背包等算法要区分多项式与伪多项式的原因。</p>
+<p>空间可以复用。一个循环执行指数次，若只保存当前索引和固定数量的中间值，它可能只需多项式空间。声明空间界时要说明输入带是否只读、输出是否单独计量、整数寄存器是按位还是单位成本。时间上界能限制访问过的工作格数，反向则需要计算配置数量，不能把每一次循环都算成新增空间。</p>
+</section><section class="topic" id="mechanism"><h2>数值迭代与位复杂度</h2><p>存放 N 的二进制长度是向下取整的 log₂N 再加 1。长度 n 的输入可取 N=2ⁿ−1，循环 N 次就需接近 2ⁿ 步，因此没有固定多项式能对所有 n 上界这个循环。若输入改为写 N 个记号的一元表示，同一段 N 次循环对输入长度则为线性。比较归约和复杂度前必须先固定两边编码。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>二进制输入的计数成本</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>N=1024 的二进制表示长几位？循环 N 次与位长有何关系？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>1024 为 1 后十个 0，共 11 位。一般 n 位正整数可接近 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow></math></span>，所以 N 次循环在位长的最坏情形是指数级，尽管计数器只需 O(n) 位。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 图的邻接编码与复杂度</h2><section class="practice">
+<p>n 顶点无向图采用邻接矩阵，需要多少布尔单元？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>完整矩阵用 n² 个单元；邻接表随顶点和边数增长。比较算法前须统一或换算输入形式。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 输入编码、时间复杂度与空间复杂度</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/theoretical-computer-science-2-1.html">2.1 图灵机与通用模拟<span>理论计算机科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-1.html">1.1 输入规模与渐近复杂度<span>数据结构与算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/theoretical-computer-science-3-2.html">《理论计算机科学》3.2 P、NP 与证书验证 (certificate verification)</a></li><li><a href="../lessons/theoretical-computer-science-3-4.html">《理论计算机科学》3.5 空间复杂性 (space complexity)、PSPACE 与可达性 (reachability)</a></li><li><a href="../lessons/theoretical-computer-science-6-1.html">《理论计算机科学》6.1 布尔电路 (Boolean circuit) 与电路复杂性 (circuit complexity)</a></li><li><a href="../lessons/theoretical-computer-science-6-2.html">《理论计算机科学》6.2 通信复杂性 (communication complexity) 与信息下界 (information lower bound)</a></li><li><a href="../lessons/advanced-algorithms-5-2.html">《高级算法》5.2 参数化算法 (parameterized algorithm) 与固定参数可解性 (fixed-parameter tractability, FPT)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>能运行 T 步的标准图灵机为何通常最多用 O(T) 新空间？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>每步头仅能到相邻位置，新增访问的工作带格数受步数限制；反方向不成立，同一格可反复访问。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

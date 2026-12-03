@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.2 外存算法与块传输 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.2 外存算法与块传输</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/dsa-comparison-sorts.html">3.3 归并排序与快速排序的稳定性、额外空间和最坏时间<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-2-4.html">5.1 内存层次结构、局部性与缓存<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-index-structures.html">《数据库系统》2.3 B+ 树索引 (B+ tree index)、哈希索引 (hash index) 与范围查询 (range query)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/advanced-algorithms.html">高级算法</a></h2>
+      <details><summary>第 1 章 · 进阶分析与数据结构</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>摊还分析与势能法</span></a></li><li><a href="../lessons/advanced-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>平衡搜索树与旋转</span></a></li><li><a href="../lessons/advanced-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>线段树与树状数组</span></a></li><li><a href="../lessons/advanced-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>可持久化结构与路径复制</span></a></li></ol></details><details><summary>第 2 章 · 图上的结构与优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>强连通分量与缩点</span></a></li><li><a href="../lessons/advanced-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>负边权最短路与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>最大流与最小割</span></a></li><li><a href="../lessons/advanced-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>二分图匹配与最小费用流</span></a></li><li><a href="../lessons/advanced-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>拟阵与贪心最优性</span></a></li></ol></details><details><summary>第 3 章 · 随机算法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>随机选择与期望运行时间</span></a></li><li><a href="../lessons/advanced-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>概率尾界与成功概率放大</span></a></li><li><a href="../lessons/advanced-algorithms-3-3.html"><span class="lesson-number">3.3</span><span>拉斯维加斯算法与蒙特卡罗算法</span></a></li><li><a href="../lessons/advanced-algorithms-3-4.html"><span class="lesson-number">3.4</span><span>随机散列与随机采样</span></a></li><li><a href="../lessons/advanced-algorithms-3-5.html"><span class="lesson-number">3.5</span><span>伪随机输入与随机化保证</span></a></li></ol></details><details><summary>第 4 章 · 线性与整数优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>线性规划与多面体</span></a></li><li><a href="../lessons/advanced-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>有限维线性规划的弱对偶界与最优性证书</span></a></li><li><a href="../lessons/advanced-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>整数规划与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>线性规划算法与数值校验</span></a></li></ol></details><details><summary>第 5 章 · 怎样处理难问题</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>精确指数时间算法与分支定界</span></a></li><li><a href="../lessons/advanced-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>参数化算法与固定参数可解性</span></a></li><li><a href="../lessons/advanced-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>近似算法与近似比</span></a></li><li><a href="../lessons/advanced-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>线性规划舍入与整数性差距</span></a></li><li><a href="../lessons/advanced-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>原始–对偶近似与近似证书</span></a></li></ol></details><details open><summary>第 6 章 · 数据规模和机器资源受限时怎么办</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>流式算法与摘要结构</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.2</span><span>外存算法与块传输</span></a></li><li><a href="../lessons/advanced-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>并行算法的工作量与关键路径</span></a></li><li><a href="../lessons/advanced-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>分布式算法与通信代价</span></a></li></ol></details><details><summary>第 7 章 · 在线、几何与谱方法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-7-1.html"><span class="lesson-number">7.1</span><span>在线算法与竞争比</span></a></li><li><a href="../lessons/advanced-algorithms-7-2.html"><span class="lesson-number">7.2</span><span>计算几何与凸包</span></a></li><li><a href="../lessons/advanced-algorithms-7-3.html"><span class="lesson-number">7.3</span><span>图拉普拉斯矩阵与谱划分</span></a></li><li><a href="../lessons/advanced-algorithms-7-4.html"><span class="lesson-number">7.4</span><span>元启发式、模拟退火、遗传算法与禁忌搜索</span></a></li><li><a href="../lessons/advanced-algorithms-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与算法选型</span></a></li></ol></details><details><summary>第 8 章 · 受限资源算法的上界和下界</summary><ol class="contents"><li><a href="../lessons/advanced-stream-sketch.html"><span class="lesson-number">8.1</span><span>频率矩、AMS 草图与相对误差</span></a></li><li><a href="../lessons/advanced-stream-lower-bounds.html"><span class="lesson-number">8.2</span><span>单向通信、Index 问题与流式空间下界</span></a></li><li><a href="../lessons/advanced-approx-certificate.html"><span class="lesson-number">8.3</span><span>可行解证书、松弛下界与近似差距</span></a></li><li><a href="../lessons/advanced-resource-evaluation-mastery.html"><span class="lesson-number">8.4</span><span>流式草图合并与随机种子</span></a></li><li><a href="../lessons/advanced-resource-evaluation.html"><span class="lesson-number">8.5</span><span>资源边界、误差分布与基线</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">外存算法与块传输</a></li><li><a href="#method">初始有序段、归并扇入与扫描代价</a></li><li><a href="#mechanism">缓冲容量对归并层数的约束</a></li><li><a href="#example">例题 · 外部排序的多路归并</a></li><li><a href="#exercise">练习 · 内存缩小后的归并路数</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.2</span> 数据规模和机器资源受限时怎么办</p>
+        <h1>外存算法与块传输</h1>
+        <p class="translation" lang="en">(External Memory and Block Transfers)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/dsa-comparison-sorts.html">《数据结构与算法》3.3 归并排序 (mergesort) 与快速排序 (quicksort) 的稳定性、额外空间和最坏时间</a></li><li><a href="../lessons/computer-systems-2-4.html">《计算机组成原理》5.1 内存层次结构 (memory hierarchy)、局部性 (locality) 与缓存 (cache)</a></li></ul></section><p><strong>外存模型</strong>　外存模型（external-memory model）用容量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 的内存处理更大的外部数据，每次在两者之间搬运 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span> 个元素的一块。算法以块传输次数衡量资源。顺序扫描只需约 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0002F;</mo><mi>B</mi></mrow></math></span> 次传输，而对分散位置逐个随机访问可能每次都触及新块。</p>
+<section class="topic" id="concept"><h2>外存算法与块传输</h2><div class="formal definition">
+<h3>定义 6.2.1</h3>
+<p>外存模型计内存容量 M、块大小 B 和 N 个元素的块传输次数。顺序扫一次需约 N/B 个块，外部归并排序先在内存排序生成游程，再多路归并。</p>
+</div>
+<p>数据放不进内存时，比较次数相同的两种排序可能因磁盘访问模式不同而耗时迥异。</p>
+</section><section class="topic" id="method"><h2>初始有序段、归并扇入与扫描代价</h2><p>内存需为每个输入游程和输出留块缓冲。若可同时归并 k 路，则由 r 个游程降为一份约需 ⌈logₖr⌉ 轮，每完整轮读写各 N/B 块；末轮输出是否要落盘另说明。</p>
+<p>先把每个能装入内存的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 项排序写回，有序段约 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0002F;</mo><mi>M</mi></mrow></math></span> 个。多路归并中每路输入至少有一个块缓冲，输出也需一块；忽略额外元数据时最多并合约 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0002F;</mo><mi>B</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 路。每一完整归并层顺序读写全部元素，需 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo>&#x0002F;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 次传输。</p>
+<p>在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 明显大于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span> 且容得下多个输入缓冲的范围，层数随以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0002F;</mo><mi>B</mi></mrow></math></span> 为底的有序段数对数增长。若输入已能放进内存，读入与写出仍有扫描成本。运行时间还受随机寻道、并行设备和预取影响，这些要作为扩展模型另行说明。</p>
+</section><section class="topic" id="mechanism"><h2>缓冲容量对归并层数的约束</h2><p>若内存能放十个块，给每一路输入一个块并给输出留一个块，则最多同时九路合并。八个初始有序游程一次便能汇总；若有十个，则需先合出较少游程，再做下一轮。外存模型按整块读写计费，处理同一已驻留块里的多个记录不会逐条加一次 I/O；末轮若直接向下游流出，还应说明输出写盘是否计入。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>外部排序的多路归并</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>N=800、B=10、M=100，每份初始游程放 100 项，按全部输出落盘计。产生多少初始游程、需几轮归并？分别算读块、写块和总传输次数。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>先生成 8 个游程，读 80 写 80 块。内存有 10 个块缓冲，可用 8 输入加 1 输出一次合并，再读 80 写 80。共约 320 次块传输，忽略边界杂项。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 内存缩小后的归并路数</h2><section class="practice">
+<p>若只能做二路归并，8 游程还需几轮？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>8→4→2→1，三轮，每轮都要处理全部数据，初始生成游程之外约多 3×160 次传输。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.2 外存算法与块传输</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/dsa-comparison-sorts.html">3.3 归并排序与快速排序的稳定性、额外空间和最坏时间<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-2-4.html">5.1 内存层次结构、局部性与缓存<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-index-structures.html">《数据库系统》2.3 B+ 树索引 (B+ tree index)、哈希索引 (hash index) 与范围查询 (range query)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么零散的 N 次磁盘访问不能简单写成扫描成本 N/B？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>若每次只用到不同块的一项且无复用，可能要 N 次块传输；扫描界依赖连续读取并利用块内元素。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

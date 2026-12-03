@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.4 网络诊断、抓包与时延分解 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.4 网络诊断、抓包与时延分解</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-3.html">2.2 超文本传输协议与传输层安全<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-3-2.html">3.2 可靠传输、确认与重传<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-1-3.html">1.3 分组交换、排队与端到端时延<span>计算机网络 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-networks-7-3.html">《计算机网络》7.3 综合练习 (capstone exercise) 与跨层验证 (cross-layer verification)</a></li><li><a href="../lessons/network-end-to-end-diagnosis.html">《计算机网络》8.4 端到端测量 (end-to-end measurement)、握手时延 (handshake latency) 与假设驱动排障 (hypothesis-driven diagnosis)</a></li><li><a href="../lessons/distributed-failure-models.html">《分布式系统》1.2 消息延迟 (message delay)、进程崩溃 (process crash) 与网络分区 (network partition)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-1.html"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="../lessons/computer-networks-1-3.html"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="../lessons/computer-networks-2-1.html"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="../lessons/computer-systems-4-3.html"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="../lessons/computer-networks-2-3.html"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="../lessons/computer-networks-4-1.html"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="../lessons/computer-networks-4-2.html"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="../lessons/computer-networks-4-3.html"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="../lessons/computer-networks-4-4.html"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="../lessons/computer-networks-5-1.html"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="../lessons/computer-networks-5-3.html"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details open><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-5.html"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="../lessons/computer-systems-4-7.html"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="../lessons/computer-networks-7-1.html"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="../lessons/network-congestion-analysis.html"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="../lessons/network-end-to-end-diagnosis.html"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="../lessons/network-protocol-study-mastery.html"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">网络诊断、抓包与时延分解</a></li><li><a href="#method">时间戳、观测点与时延分解</a></li><li><a href="#mechanism">首字节时间中的不可分离分量</a></li><li><a href="#example">例题 · 请求时间线的四个观测点</a></li><li><a href="#exercise">练习 · 连接复用的时延变化</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.4</span> 套接字、服务与排障</p>
+        <h1>网络诊断、抓包与时延分解</h1>
+        <p class="translation" lang="en">(Packet Traces and Latency Breakdown)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-4-3.html">《计算机网络》2.2 超文本传输协议 (Hypertext Transfer Protocol, HTTP) 与传输层安全 (Transport Layer Security, TLS)</a></li><li><a href="../lessons/computer-networks-3-2.html">《计算机网络》3.2 可靠传输 (reliable transport)、确认 (acknowledgment) 与重传 (retransmission)</a></li><li><a href="../lessons/computer-networks-1-3.html">《计算机网络》1.3 分组交换 (packet switching)、排队 (queueing) 与端到端时延 (end-to-end delay)</a></li></ul></section><p><strong>被测量的路径</strong>　端到端耗时将解析、连接、服务端处理、传输和客户端调度等多段作用合并在一个数里。抓包和事件记录让部分边界可见，但观测点不同、时钟不同，能推出的分量就不同。诊断要先说明每个时间戳对应哪台机器的哪项事件。</p>
+<section class="topic" id="concept"><h2>网络诊断、抓包与时延分解</h2><div class="formal definition">
+<h3>定义 6.4.1</h3>
+<p>端到端时延包括名称解析、建连、加密协商、请求发送、服务处理及返回。分组轨迹是在某观测点按时间记录协议元数据；本地时间边界只能支持对应区间的结论。</p>
+</div>
+<p>客户说“请求用了 200 ms”，抓取到的几个时间戳可以缩小解释范围，但有些处理在观测点之外。</p>
+</section><section class="topic" id="method"><h2>时间戳、观测点与时延分解</h2><p>对已授权的测试流量以连接与请求标识关联时间戳，优先保存必要的时间和标头摘要。记录采样位置、时钟来源、丢样及是否复用连接。</p>
+<p>在客户端记录请求发完与首字节到达，两者之差可以包括去程网络、服务端排队与计算、返回路径以及某些缓冲开销。若只取得这两个时刻，观察到 80 毫秒并不能唯一分解为 20 毫秒网络和 60 毫秒服务。若服务端独立记录同一请求的进入、开始执行和开始响应时刻，可以先在同一只服务器时钟上估算内部各段，再参照客户端总量核对剩余部分。</p>
+<p>报文时间戳说明特定位置观察到了传输，不一定就是应用线程提交或消费字节的时刻。加密通道也可能使中间点无法观察应用消息边界。只在自己获准观测的测试端点记录必要的请求标识、大小和时间，通常比收集完整业务正文更适合检验时延假设。</p>
+</section><section class="topic" id="mechanism"><h2>首字节时间中的不可分离分量</h2><p>客户端记录 0 毫秒发完请求、80 毫秒读到首字节，只能直接得出这两个事件的间隔。若服务端以自己的单调时钟记录进入与离开处理器共 30 毫秒，在标识与定义匹配时可把余下 50 毫秒归为其他路径和等待的合计。没有额外观测就不能把它平均分给两个方向。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>请求时间线的四个观测点</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>同一客户时钟，t=0 发起连接、30 ms 建连、40 ms 完成发送、140 ms 首响应、150 ms 收完。列出各段与总耗时；哪些组成还不能仅靠客户端首字节观测分开？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>各段为 30、10、100、10 ms，总 150。100 ms 混含网络、排队及服务处理，仅凭客户端不能全计给服务器计算。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 连接复用的时延变化</h2><section class="practice">
+<p>复用时未记录本请求的新握手，能把之前的握手时长也加进本次墙钟吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能，本次实际区间不含该握手。可另报摊销成本或冷启动情形。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.4 网络诊断、抓包与时延分解</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-3.html">2.2 超文本传输协议与传输层安全<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-3-2.html">3.2 可靠传输、确认与重传<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-1-3.html">1.3 分组交换、排队与端到端时延<span>计算机网络 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-networks-7-3.html">《计算机网络》7.3 综合练习 (capstone exercise) 与跨层验证 (cross-layer verification)</a></li><li><a href="../lessons/network-end-to-end-diagnosis.html">《计算机网络》8.4 端到端测量 (end-to-end measurement)、握手时延 (handshake latency) 与假设驱动排障 (hypothesis-driven diagnosis)</a></li><li><a href="../lessons/distributed-failure-models.html">《分布式系统》1.2 消息延迟 (message delay)、进程崩溃 (process crash) 与网络分区 (network partition)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>两端时钟未同步时哪些量仍可算？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>每个端点自身的持续时长和客户往返可用同一时钟求差；跨端点单向时延还需要校时或误差界。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 互通类、首次到达时间与周期性对有限链分布收敛的影响 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 互通类、首次到达时间与周期性对有限链分布收敛的影响</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-10-1.html">1.1 随机过程、马尔可夫链与平稳分布<span>随机过程 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-5.html">2.2 状态转移、吸收状态与可靠性模型<span>随机建模与仿真 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematics-10-2.html">《随机过程》2.1 泊松过程 (Poisson process) 与排队模型 (queueing model)</a></li><li><a href="../lessons/stochastic-model-check-mastery.html">《随机过程》5.6 吸收边界的首次到达 (first passage to absorbing boundaries)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/stochastic-processes.html">随机过程</a></h2>
+      <details open><summary>第 1 章 · 状态转移与长期分布</summary><ol class="contents"><li><a href="../lessons/mathematics-10-1.html"><span class="lesson-number">1.1</span><span>随机过程、马尔可夫链与平稳分布</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>互通类、首次到达时间与周期性对有限链分布收敛的影响</span></a></li></ol></details><details><summary>第 2 章 · 随机到达与排队</summary><ol class="contents"><li><a href="../lessons/mathematics-10-2.html"><span class="lesson-number">2.1</span><span>泊松过程与排队模型</span></a></li><li><a href="../lessons/stochastic-birth-death.html"><span class="lesson-number">2.2</span><span>连续时间马尔可夫链、生成矩阵与生灭过程</span></a></li></ol></details><details><summary>第 3 章 · 时间序列里的依赖</summary><ol class="contents"><li><a href="../lessons/mathematics-10-6.html"><span class="lesson-number">3.1</span><span>宽平稳、自协方差与单位根</span></a></li><li><a href="../lessons/stochastic-autocorrelation.html"><span class="lesson-number">3.2</span><span>自相关函数与白噪声</span></a></li></ol></details><details><summary>第 4 章 · 信息、鞅与连续时间</summary><ol class="contents"><li><a href="../lessons/mathematics-10-4.html"><span class="lesson-number">4.1</span><span>测度概率与条件期望</span></a></li><li><a href="../lessons/stochastic-martingale.html"><span class="lesson-number">4.2</span><span>滤过、适应过程与鞅</span></a></li><li><a href="../lessons/mathematics-10-5.html"><span class="lesson-number">4.3</span><span>布朗运动、简单过程的随机积分与扩散模型</span></a></li><li><a href="../lessons/stochastic-ito.html"><span class="lesson-number">4.4</span><span>Itô 公式、二次变差与 Euler–Maruyama 方法</span></a></li></ol></details><details><summary>第 5 章 · 鞅、停时与连续时间模型</summary><ol class="contents"><li><a href="../lessons/stochastic-stopping.html"><span class="lesson-number">5.1</span><span>停时、可选停止定理与一致可积</span></a></li><li><a href="../lessons/stochastic-generator.html"><span class="lesson-number">5.2</span><span>无穷小生成元与转移半群</span></a></li><li><a href="../lessons/stochastic-ito-isometry.html"><span class="lesson-number">5.3</span><span>Itô 积分、Itô 等距与二次变差</span></a></li><li><a href="../lessons/stochastic-sde-convergence.html"><span class="lesson-number">5.4</span><span>随机微分方程、强收敛与弱收敛</span></a></li><li><a href="../lessons/stochastic-model-check.html"><span class="lesson-number">5.5</span><span>扩散验证与蒙特卡罗误差</span></a></li><li><a href="../lessons/stochastic-model-check-mastery.html"><span class="lesson-number">5.6</span><span>吸收边界的首次到达</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">互通类、周期与首次到达的方程</a></li><li><a href="#example">例题 · 停靠对往返链周期的影响</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 状态转移与长期分布</p>
+        <h1>互通类、首次到达时间与周期性对有限链分布收敛的影响</h1>
+        <p class="translation" lang="en">(communicating classes, first hitting times, and periodicity in finite-chain convergence)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-10-1.html">《随机过程》1.1 随机过程 (stochastic process)、马尔可夫链 (Markov chain) 与平稳分布 (stationary distribution)</a></li></ul></section><p><strong>状态分类</strong>　若两状态各可在有限步内以正概率到达对方，称它们互通。互通形成等价类。闭类一旦进入便不再离开。有限不可约链具有唯一平稳分布，从任何起点的逐时分布要收敛到它还需排除周期振荡。</p>
+<section class="topic" id="method"><h2>互通类、周期与首次到达的方程</h2><p><strong>返回步数的公因数</strong>　状态周期是可能正返回步数的最大公因数。两状态确定性交替时，只能在偶数步返回，故周期为二。其平稳分布仍是两点各半，但从一个固定起点出发的逐时分布一直交替，长期访问比例才收敛到各半。加入正概率的自环可使该类非周期，这也区分了时间平均与逐时分布两种极限。</p>
+<p><strong>第一步分解</strong>　对目标集 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span> 令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mi>B</mi></msub><mo>&#x0003D;</mo><mo>inf</mo><mo stretchy="false">&#x0007B;</mo><mi>n</mi><mo>&#x02265;</mo><mn>0</mn><mi>:</mi><msub><mi>X</mi><mi>n</mi></msub><mo>&#x02208;</mo><mi>B</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span>。若从有关状态到达时间可积，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>E</mi><mi>i</mi></msub><msub><mi>T</mi><mi>B</mi></msub></mrow></math></span> 在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span> 上为零，外部满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>h</mi><mi>j</mi></msub></mrow></math></span>。常数一是已经走过的首步。若有正概率先进入与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span> 隔离的闭类，期望可能无穷，直接线性求解并挑一个有限数就缺少基础。状态周期定义为可能回返步数的最大公因数，它影响逐时收敛，却不妨碍平稳方程本身有解。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>停靠对往返链周期的影响</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>两状态链中 A、B 每步必互换。从 A 起求到 B 的首达时间、A 的周期和平稳分布。若各状态改为以 0.1 留在原地、以 0.9 切换，求新的平均首达时间、周期和平稳分布。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>原链首达恒 1，两步才能回 A，周期 2，平稳为均匀却逐时振荡。加自环后周期成为 1，对称性仍给均匀平稳。A 到 B 每步成功概率 0.9，首达均值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>0.9</mn></mrow></math></span>，逐时分布也趋均匀。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若从 A 可到 B，而 B 是吸收态，二者还互通吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不互通，因为 B 不能回 A。B 自成闭类，有限链的平稳质量可集中在 B。</p>
+</details>
+</section>
+<p>相关应用见<a href="mathematical-modeling-2-5.html">随机建模与仿真 2.2</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 互通类、首次到达时间与周期性对有限链分布收敛的影响</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-10-1.html">1.1 随机过程、马尔可夫链与平稳分布<span>随机过程 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-5.html">2.2 状态转移、吸收状态与可靠性模型<span>随机建模与仿真 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematics-10-2.html">《随机过程》2.1 泊松过程 (Poisson process) 与排队模型 (queueing model)</a></li><li><a href="../lessons/stochastic-model-check-mastery.html">《随机过程》5.6 吸收边界的首次到达 (first passage to absorbing boundaries)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>求首达期望时为何把目标内状态赋值为 0？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>定义允许 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，已处目标时无需前进一步；若要求首次返回则是不同定义。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

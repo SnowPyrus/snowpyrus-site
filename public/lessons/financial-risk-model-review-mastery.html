@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.5 概率质量点与共同极端损失 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 概率质量点与共同极端损失</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/financial-risk-market-measures.html">2.1 在险价值与预期尾部损失<span>金融风险管理 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/financial-risk-market-measures.html">《金融风险管理》2.1 在险价值 (value at risk, VaR) 与预期尾部损失 (expected shortfall, ES)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/financial-risk-management.html">金融风险管理</a></h2>
+      <details><summary>第 1 章 · 识别风险敞口</summary><ol class="contents"><li><a href="../lessons/financial-risk-exposure.html"><span class="lesson-number">1.1</span><span>风险敞口、风险因子与损失分布</span></a></li><li><a href="../lessons/financial-risk-limits.html"><span class="lesson-number">1.2</span><span>风险限额、风险偏好与风险预算</span></a></li></ol></details><details><summary>第 2 章 · 市场风险与尾部</summary><ol class="contents"><li><a href="../lessons/financial-risk-market-measures.html"><span class="lesson-number">2.1</span><span>在险价值与预期尾部损失</span></a></li><li><a href="../lessons/financial-risk-valuation.html"><span class="lesson-number">2.2</span><span>全量重估、敏感度近似与历史模拟</span></a></li></ol></details><details><summary>第 3 章 · 信用与流动性</summary><ol class="contents"><li><a href="../lessons/financial-risk-credit.html"><span class="lesson-number">3.1</span><span>违约概率、违约损失率与违约风险敞口</span></a></li><li><a href="../lessons/financial-risk-credit-portfolio.html"><span class="lesson-number">3.2</span><span>信用组合损失与共同因子：比较相同边际违约概率下两笔贷款的独立违约与相关违约</span></a></li><li><a href="../lessons/financial-risk-liquidity.html"><span class="lesson-number">3.3</span><span>融资流动性、市场流动性与流动性缺口</span></a></li></ol></details><details><summary>第 4 章 · 压力测试、模型风险与治理</summary><ol class="contents"><li><a href="../lessons/financial-risk-stress.html"><span class="lesson-number">4.1</span><span>压力测试与联合情景</span></a></li><li><a href="../lessons/financial-risk-model.html"><span class="lesson-number">4.2</span><span>模型风险、风险回测与操作风险</span></a></li><li><a href="../lessons/financial-risk-report.html"><span class="lesson-number">4.3</span><span>风险归因、事件记录与风险报告</span></a></li></ol></details><details open><summary>第 5 章 · 风险模型的样本外验证</summary><ol class="contents"><li><a href="../lessons/financial-risk-extreme-value.html"><span class="lesson-number">5.1</span><span>超阈值法、广义 Pareto 分布与外推误差</span></a></li><li><a href="../lessons/financial-risk-joint-backtesting.html"><span class="lesson-number">5.2</span><span>覆盖率检验、穿越聚集与联合评分</span></a></li><li><a href="../lessons/financial-risk-dependence-stress.html"><span class="lesson-number">5.3</span><span>尾部依赖、组合集中度与流动性反馈</span></a></li><li><a href="../lessons/financial-risk-model-review.html"><span class="lesson-number">5.4</span><span>独立模型验证、模型限制与压力复核</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.5</span><span>概率质量点与共同极端损失</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">概率质量点与离散尾部分摊</a></li><li><a href="#derivation">共同违约状态的 ES 分配</a></li><li><a href="#example">联合极端与分位点并列</a></li><li><a href="#exercise">互斥违约下的组合尾部</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.5</span> 风险模型的样本外验证</p>
+        <h1>概率质量点与共同极端损失</h1>
+        <p class="translation" lang="en">(Atoms and Joint Extreme Losses)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/financial-risk-market-measures.html">《金融风险管理》2.1 在险价值 (value at risk, VaR) 与预期尾部损失 (expected shortfall, ES)</a></li><li><a href="../lessons/mathematics-5-4.html">《概率论》3.1 联合分布 (joint distribution)、条件期望 (conditional expectation) 与协方差 (covariance)</a></li></ul></section><p><strong>离散尾部归因</strong>　组合的最坏指定比例情景由组合总损失决定。若分位点处有多个并列状态，纳入多少门槛概率可以由尾部容量确定，但如何把这部分概率分到不同状态还要约定。归因结果必须能够加回同一个组合 ES。</p>
+<section class="topic" id="method"><h2>概率质量点与离散尾部分摊</h2><p>把两项资产的逐情景损失先相加，再按总损失从大到小排序，填满指定尾部概率。遇到相同门槛损失的多个状态，若按原概率同比例抽取，可得到一致的组成归因；相同合计损失下若未规定拆分，个别成分分配未必唯一。</p>
+<p><strong>质量守恒</strong>　若置信水平为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math></span>、分位点为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span>，严格超过门槛的质量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mrow><mo>&#x0003E;</mo></mrow></msub></mrow></math></span>，恰等于门槛的质量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mrow><mo>&#x0003D;</mo></mrow></msub></mrow></math></span> 且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mrow><mo>&#x0003D;</mo></mrow></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，则在每个门槛状态采用相同比例时，权重系数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B1;</mi><mo>&#x02212;</mo><msub><mi>p</mi><mrow><mo>&#x0003E;</mo></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msub><mi>p</mi><mrow><mo>&#x0003D;</mo></mrow></msub></mrow></math></span>。对总损失大于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 的状态用原概率，等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 的用上述缩放，小于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 的用零。各资产以同一组权重求尾部平均，因损失逐状态可加，其贡献就能准确复原组合 ES。分别选择每项资产最坏的状态则会破坏这种可加性。</p>
+</section><section class="topic" id="derivation"><h2>共同违约状态的 ES 分配</h2><p>将概率从最高损失往下装入一个容量为 5% 的篮子。双违约先占去 2%，篮中两笔各贡献 10；次高损失由两种单违约状态并列，要从其合计 12% 中只留下 3%。同比例抽取就等于对这两个状态都乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>&#x0002F;</mo><mn>12</mn><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span>，因此每个状态进入篮子 1.5%。此处比例分摊是为使对称状态得到对称归因的一项约定。组合 ES 唯一；若另定边界质量分配，两笔各自的贡献可能不同，但合计须能复原 14。</p>
+</section><section class="topic" id="example"><h2>联合极端与分位点并列</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>两业务损失对为 (0,0)、(10,0)、(0,10)、(10,10)，概率 86%、6%、6%、2%。求组合 95% VaR、ES 并按阈值处同比例分配归因。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>组合损失 0、10、20 的概率为 86%、12%、2%，VaR 为 10。尾部取 2% 的 20 与 3% 的 10，ES 为 14。两个边界状态各取 1.5 个百分点，每个业务的贡献为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0.02</mn><mo>&#x000D7;</mo><mn>10</mn><mo>&#x0002B;</mo><mn>0.015</mn><mo>&#x000D7;</mo><mn>10</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>0.05</mn><mo>&#x0003D;</mo><mn>7</mn></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>互斥违约下的组合尾部</h2><section class="practice">
+<h3>练习</h3>
+<p>保持每笔业务损失 10 的概率为 8%，但两笔永不同时发生损失。列新的组合损失分布，再求 95% VaR 和 ES，与原情景对照。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>无损失的概率为 84%，损失 10 的概率为 16%，没有损失 20 的情形。95% VaR 仍为 10；最坏 5% 也都只损失 10，因此 ES 从 14 降到 10。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 概率质量点与共同极端损失</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/financial-risk-market-measures.html">2.1 在险价值与预期尾部损失<span>金融风险管理 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/financial-risk-market-measures.html">《金融风险管理》2.1 在险价值 (value at risk, VaR) 与预期尾部损失 (expected shortfall, ES)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么两个 8% 的严重损失率不足以确定组合 ES？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>仍缺同时发生的概率和共同状态的损失大小，正是这些信息决定最坏 5% 中能否出现双重损失。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

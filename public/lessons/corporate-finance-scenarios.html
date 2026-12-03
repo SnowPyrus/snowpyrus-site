@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 敏感性分析与盈亏平衡点 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 敏感性分析与盈亏平衡点</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/corporate-finance-npv.html">2.2 净现值与内部收益率<span>公司金融 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-1.html">3.1 模型验证与灵敏度分析<span>建模方法与验证 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/corporate-finance-valuation.html">《公司金融》4.3 贴现现金流估值 (discounted cash flow valuation, DCF)、终值 (terminal value) 与企业价值 (enterprise value)</a></li><li><a href="../lessons/corporate-finance-professional-case.html">《公司金融》5.4 估值底稿 (valuation workbook) 与逆向压力测试 (reverse stress test)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/corporate-finance.html">公司金融</a></h2>
+      <details><summary>第 1 章 · 企业怎样取得并使用资金</summary><ol class="contents"><li><a href="../lessons/corporate-finance-statements.html"><span class="lesson-number">1.1</span><span>财务报表、资产与负债</span></a></li><li><a href="../lessons/corporate-finance-operating.html"><span class="lesson-number">1.2</span><span>经营现金流、资本性支出与自由现金流</span></a></li></ol></details><details open><summary>第 2 章 · 项目应该怎样比较</summary><ol class="contents"><li><a href="../lessons/corporate-finance-incremental.html"><span class="lesson-number">2.1</span><span>增量现金流、沉没成本与机会成本</span></a></li><li><a href="../lessons/corporate-finance-npv.html"><span class="lesson-number">2.2</span><span>净现值与内部收益率</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>敏感性分析与盈亏平衡点</span></a></li></ol></details><details><summary>第 3 章 · 贴现率与融资成本</summary><ol class="contents"><li><a href="../lessons/corporate-finance-capital-cost.html"><span class="lesson-number">3.1</span><span>权益成本、债务成本与加权平均资本成本</span></a></li><li><a href="../lessons/corporate-finance-leverage.html"><span class="lesson-number">3.2</span><span>财务杠杆、资本结构与税盾</span></a></li><li><a href="../lessons/corporate-finance-leverage-tradeoffs.html"><span class="lesson-number">3.3</span><span>从无税 MM 定理到杠杆选择：税盾、财务困境成本与债股激励冲突</span></a></li></ol></details><details><summary>第 4 章 · 资本分配、治理与估值</summary><ol class="contents"><li><a href="../lessons/corporate-finance-payout.html"><span class="lesson-number">4.1</span><span>股利、股份回购与代理问题</span></a></li><li><a href="../lessons/corporate-finance-working-capital.html"><span class="lesson-number">4.2</span><span>营运资本、应收与存货周转</span></a></li><li><a href="../lessons/corporate-finance-valuation.html"><span class="lesson-number">4.3</span><span>贴现现金流估值、终值与企业价值</span></a></li></ol></details><details><summary>第 5 章 · 不同融资政策下的公司估值</summary><ol class="contents"><li><a href="../lessons/corporate-finance-apv.html"><span class="lesson-number">5.1</span><span>调整现值、税盾与融资政策</span></a></li><li><a href="../lessons/corporate-finance-valuation-bridges.html"><span class="lesson-number">5.2</span><span>企业价值、权益价值与现金流一致性</span></a></li><li><a href="../lessons/corporate-finance-real-options.html"><span class="lesson-number">5.3</span><span>融资约束、实物期权与分阶段投资</span></a></li><li><a href="../lessons/corporate-finance-professional-case.html"><span class="lesson-number">5.4</span><span>估值底稿与逆向压力测试</span></a></li><li><a href="../lessons/corporate-finance-professional-case-mastery.html"><span class="lesson-number">5.5</span><span>延迟投资权与排他权价格</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">单位贡献与财务盈亏平衡点</a></li><li><a href="#derivation">资本回收的临界销量</a></li><li><a href="#example">新品投资的临界销量</a></li><li><a href="#exercise">售价下调后的整数销量</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.3</span> 项目应该怎样比较</p>
+        <h1>敏感性分析与盈亏平衡点</h1>
+        <p class="translation" lang="en">(Sensitivity and Break-Even Analysis)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/corporate-finance-npv.html">《公司金融》2.2 净现值 (net present value, NPV) 与内部收益率 (internal rate of return, IRR)</a></li></ul></section><p><strong>盈亏平衡</strong>　财务盈亏平衡点（financial break-even point）是使净现值恰好为零的业务规模。它把成本、价格、资本投入及其时间价值放在同一比较中。会计利润为零的销售量取决于折旧和费用确认，两者只在特定假设下巧合。</p>
+<section class="topic" id="method"><h2>单位贡献与财务盈亏平衡点</h2><p>一年期、无税、当期先投 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span>，期末单位售价 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>、单位变动成本 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span>、固定现金成本 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span>，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>I</mi><mo>&#x0002B;</mo><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02212;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo><mi>Q</mi><mo>&#x02212;</mo><mi>F</mi><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003E;</mo><mi>v</mi></mrow></math></span>，财务盈亏平衡量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>Q</mi><mo>&#x0002A;</mo></msup><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mi>I</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02212;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。单变量敏感性固定其他量，联合情景则允许价格和销量一起变。</p>
+<p><strong>正单位贡献的条件</strong>　设期初投资 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span>，次年每件售价 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>、变动支出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span>，另付固定支出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span>，期末无残值和税项。在贴现率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 下，令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>I</mi><mo>&#x0002B;</mo><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02212;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo><mi>Q</mi><mo>&#x02212;</mo><mi>F</mi><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>Q</mi><mo>&#x0002A;</mo></msup><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mi>F</mi><mo>&#x0002B;</mo><mi>I</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02212;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。只有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003E;</mo><mi>v</mi></mrow></math></span> 时，增加销量才能向这个目标靠近。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mi>v</mi></mrow></math></span> 而固定支出或投资为正，再多销量也无法弥补它们。若最多只能生产 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Q</mi><mrow><mo>max</mo></mrow></msub></mrow></math></span>，还要检查临界量能否在产能内实现。</p>
+</section><section class="topic" id="derivation"><h2>资本回收的临界销量</h2><p>每多卖一件，收入多 12、变动支出多 7，只有差额 5 可用于覆盖不随销量改变的支出。若忽略资金时间价值，覆盖经营固定成本 20 只须卖 4 件。投资人的门槛还要求一年后的现金足以替代今天 100 的投入，即至少收回 110。于是经营盈亏平衡和正净现值所需销量分别回答「今年经营是否亏钱」与「今年能否补偿资本成本」。</p>
+</section><section class="topic" id="example"><h2>新品投资的临界销量</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>初投 100，年末售价 12、单位成本 7、固定成本 20，资本成本 10%。预计卖 28 件。先估项目净现值，再求使净现值刚好为零的销量。预测销量离这条线有多远？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>期末净现金 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5</mn><mo>&#x000D7;</mo><mn>28</mn><mo>&#x02212;</mo><mn>20</mn><mo>&#x0003D;</mo><mn>120</mn></mrow></math></span>，NPV 约 9.09。平衡量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>110</mn><mo>&#x0002B;</mo><mn>20</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>5</mn><mo>&#x0003D;</mo><mn>26</mn></mrow></math></span> 件，预测余量为两件。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>售价下调后的整数销量</h2><section class="practice">
+<h3>练习</h3>
+<p>若售价降至 11，同一固定成本下需要卖多少整件？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>单位贡献变为 4，门槛 32.5 件；要使 NPV 非负至少卖 33 件。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 敏感性分析与盈亏平衡点</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/corporate-finance-npv.html">2.2 净现值与内部收益率<span>公司金融 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-1.html">3.1 模型验证与灵敏度分析<span>建模方法与验证 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/corporate-finance-valuation.html">《公司金融》4.3 贴现现金流估值 (discounted cash flow valuation, DCF)、终值 (terminal value) 与企业价值 (enterprise value)</a></li><li><a href="../lessons/corporate-finance-professional-case.html">《公司金融》5.4 估值底稿 (valuation workbook) 与逆向压力测试 (reverse stress test)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>销量和价格都受促销影响，如何解释单变量结果？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它给出固定其他输入的局部比较。促销决策需把相应售价、销量与促销费用放进同一现金流情景。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

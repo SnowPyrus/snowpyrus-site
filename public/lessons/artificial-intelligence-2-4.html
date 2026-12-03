@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.4 局部搜索、爬山法与随机重启 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.4 局部搜索、爬山法与随机重启</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/artificial-intelligence-2-2.html">2.2 启发式搜索与 A* 算法<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-7-4.html">7.4 元启发式、模拟退火、遗传算法与禁忌搜索<span>高级算法 · 延伸</span></a><a class="graph-neighbor" href="../lessons/mathematics-1-1.html">1.4 命题、量词与逻辑联结词<span>数学语言与证明 · 正文引用</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/artificial-intelligence.html">人工智能基础</a></h2>
+      <details><summary>第 1 章 · 怎样把问题写成 AI 任务</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-1-1.html"><span class="lesson-number">1.1</span><span>智能体、环境与任务目标</span></a></li><li><a href="../lessons/artificial-intelligence-1-2.html"><span class="lesson-number">1.2</span><span>状态空间、动作与代价</span></a></li><li><a href="../lessons/artificial-intelligence-1-3.html"><span class="lesson-number">1.3</span><span>基线与评估协议</span></a></li><li><a href="../lessons/artificial-intelligence-1-4.html"><span class="lesson-number">1.4</span><span>任务环境、表现指标与理性行动</span></a></li></ol></details><details open><summary>第 2 章 · 搜索与对抗决策</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-2-1.html"><span class="lesson-number">2.1</span><span>无信息搜索与一致代价搜索</span></a></li><li><a href="../lessons/artificial-intelligence-2-2.html"><span class="lesson-number">2.2</span><span>启发式搜索与 A* 算法</span></a></li><li><a href="../lessons/artificial-intelligence-2-3.html"><span class="lesson-number">2.3</span><span>对抗搜索、极小极大与 α–β 剪枝</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.4</span><span>局部搜索、爬山法与随机重启</span></a></li></ol></details><details><summary>第 3 章 · 约束、逻辑与知识表示</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-3-1.html"><span class="lesson-number">3.1</span><span>约束满足问题</span></a></li><li><a href="../lessons/artificial-intelligence-3-2.html"><span class="lesson-number">3.2</span><span>命题逻辑、可满足性与推理</span></a></li><li><a href="../lessons/artificial-intelligence-3-3.html"><span class="lesson-number">3.3</span><span>一阶逻辑与知识表示</span></a></li><li><a href="../lessons/ai-rule-unification.html"><span class="lesson-number">3.4</span><span>一阶规则推理中的替换、合一与前向链推</span></a></li></ol></details><details><summary>第 4 章 · 在不确定性下推理</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-4-1.html"><span class="lesson-number">4.1</span><span>贝叶斯网络与条件独立</span></a></li><li><a href="../lessons/artificial-intelligence-4-2.html"><span class="lesson-number">4.2</span><span>变量消元与近似推断</span></a></li><li><a href="../lessons/artificial-intelligence-4-3.html"><span class="lesson-number">4.3</span><span>效用、决策网络与信息价值</span></a></li></ol></details><details><summary>第 5 章 · 规划与序贯决策</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-5-1.html"><span class="lesson-number">5.1</span><span>经典规划与前置条件</span></a></li><li><a href="../lessons/artificial-intelligence-5-2.html"><span class="lesson-number">5.2</span><span>马尔可夫决策过程与贝尔曼方程</span></a></li><li><a href="../lessons/artificial-intelligence-5-3.html"><span class="lesson-number">5.3</span><span>价值迭代与策略迭代</span></a></li><li><a href="../lessons/artificial-intelligence-5-4.html"><span class="lesson-number">5.4</span><span>部分可观测决策与信念状态</span></a></li></ol></details><details><summary>第 6 章 · 怎样从交互中学习</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-6-1.html"><span class="lesson-number">6.1</span><span>多臂老虎机与探索利用权衡</span></a></li><li><a href="../lessons/artificial-intelligence-6-2.html"><span class="lesson-number">6.2</span><span>强化学习、时序差分与 Q 学习</span></a></li><li><a href="../lessons/artificial-intelligence-6-3.html"><span class="lesson-number">6.3</span><span>策略梯度与训练评估</span></a></li><li><a href="../lessons/artificial-intelligence-6-4.html"><span class="lesson-number">6.4</span><span>奖励设计与规格错设</span></a></li><li><a href="../lessons/artificial-intelligence-6-5.html"><span class="lesson-number">6.5</span><span>异策略评估与重要性加权</span></a></li><li><a href="../lessons/artificial-intelligence-6-6.html"><span class="lesson-number">6.6</span><span>离线强化学习与分布约束</span></a></li><li><a href="../lessons/artificial-intelligence-6-7.html"><span class="lesson-number">6.7</span><span>综合项目与方法选择</span></a></li></ol></details><details><summary>第 7 章 · 搜索、决策与学习的理论保证</summary><ol class="contents"><li><a href="../lessons/ai-search-guarantees.html"><span class="lesson-number">7.1</span><span>可采纳启发式、一致性与 A* 最优性</span></a></li><li><a href="../lessons/ai-bellman-contraction.html"><span class="lesson-number">7.2</span><span>Bellman 算子、收缩映射与价值迭代误差</span></a></li><li><a href="../lessons/ai-policy-improvement.html"><span class="lesson-number">7.3</span><span>策略改进、策略迭代与模型误差</span></a></li><li><a href="../lessons/ai-off-policy-coverage.html"><span class="lesson-number">7.4</span><span>行为策略覆盖、重要性权重与双重稳健估计</span></a></li><li><a href="../lessons/ai-decision-study.html"><span class="lesson-number">7.5</span><span>决策研究与反事实对照</span></a></li><li><a href="../lessons/ai-decision-study-mastery.html"><span class="lesson-number">7.6</span><span>策略价值的可识别性与覆盖缺口</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">邻域结构、局部最优与平台</a></li><li><a href="#understanding">吸引域与独立重启的概率保证</a></li><li><a href="#example">例题 · 吸引域与随机重启的成功概率</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.4</span> 搜索与对抗决策</p>
+        <h1>局部搜索、爬山法与随机重启</h1>
+        <p class="translation" lang="en">(Local search, hill climbing, and random restarts)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/artificial-intelligence-2-2.html">《人工智能基础》2.2 启发式搜索 (heuristic search) 与 A* 算法 (A-star search)</a></li></ul></section><p><strong>局部搜索</strong>　局部搜索（local search）从一个完整的候选解出发，通过小范围修改改善目标函数，通常只需交付最后的候选解。在教室排程中，每场课都已经分到了时段，改动可以是交换两场课的时段。对于必须交付一条合法路线的问题，移动过程本身也属于答案，两类任务因此需要保存不同的信息。</p>
+<section class="topic" id="method"><h2>邻域结构、局部最优与平台</h2><p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 是候选解集合，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是越大越好的评分，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是允许从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 一步到达的邻域（neighborhood）。爬山法（hill climbing）选择评分更高的邻居，直到不再有严格改善。停止状态 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 满足</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mspace width="1em" /><mtext>对所有&#x000A0;</mtext><mi>u</mi><mo>&#x02208;</mo><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>该不等式只量化到邻域中的解。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 有限，每次严格改善都使状态无法重复，因而算法必然终止。这个证明没有说明停点一定是全局最优。交换两次才能得到较好的排程，中间却要暂时多出一项冲突，单次交换的严格改进规则便无法越过这一步。扩大邻域可以跨过一些局部停点，同时也增加了每次选择邻居的计算成本。</p>
+<p><strong>平台</strong>　几个相邻候选解可能得分相同。如果允许等值移动，平台边缘有机会通向更好解，严格增加的终止证明却失效。若沿两条反向边来回走，分数会永远不变。是否允许等值移动、并列邻居怎样选择，都属于算法定义的一部分。同一张评分表，换一种破同分规则就可能到达另一座峰。</p>
+</section><section class="topic" id="understanding"><h2>吸引域与独立重启的概率保证</h2><p>固定邻域和并列规则，假设从每个起点都沿确定性规则走到一个停点。所有最终落到某个停点的起点构成其吸引域（basin of attraction）。令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span> 为通往任一全局最优解的起点集合，初态服从分布 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi></mrow></math></span>，则单次成功概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mrow><mi>s</mi><mo>&#x02208;</mo><mi>B</mi></mrow></msub><mi>&#x003BC;</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。只有起点等概率时，才可以把它算成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>B</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x0007C;</mo><mi>S</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>。</p>
+<p>随机重启（random restart）在一次局部搜索结束后重新抽取起点，再运行同一搜索规则。若各轮起点独立且都服从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 轮全失败的概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><msup><mo stretchy="false">&#x00029;</mo><mi>k</mi></msup></mrow></math></span>。希望失败概率至多是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi></mrow></math></span>，在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0003C;</mo><mi>p</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math></span> 时取对数可得</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>k</mi><mo>&#x02265;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x02308;</mo><mfrac><mrow><mi>log</mi><mi>&#x003B4;</mi></mrow><mrow><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x02309;</mo></mrow><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>分母为负，除法会改变不等号方向。这个结论需要一个可信的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 或其正下界。若初态生成程序从不覆盖最优解的吸引域，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，增加重启次数毫无作用。如果每次只从上次停点附近扰动出发，失败事件也可能相关。此时要分析实际转移机制，不能直接套用独立试验的乘法。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>吸引域与随机重启的成功概率</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>为看清现象，令状态为位置 0 到 4，只能走到相邻位置，分数依次为 1、4、2、3、6，越高越好。从每个位置都走向最高的严格更优邻居。哪些起点能到最高点？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>0 走到 1 后停，1 本身就停，2 的两个邻居中分数 4 更高，也走到 1。3 走到 4，4 原地停。因此均匀随机起步有 2/5 的概率到达最高点。若两次起点独立，至少一次成功的概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>5</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0003D;</mo><mn>16</mn><mo>&#x0002F;</mo><mn>25</mn></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若每次用同一个初态与相同的破同分规则，重复两次还能用上面的公式吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。确定性的重复运行两次会给相同终点。即使初始点第一次是随机抽出的，两次的成功事件也完全相同，至少一次成功的概率仍为 2/5。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.4 局部搜索、爬山法与随机重启</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/artificial-intelligence-2-2.html">2.2 启发式搜索与 A* 算法<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-7-4.html">7.4 元启发式、模拟退火、遗传算法与禁忌搜索<span>高级算法 · 延伸</span></a><a class="graph-neighbor" href="../lessons/mathematics-1-1.html">1.4 命题、量词与逻辑联结词<span>数学语言与证明 · 正文引用</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>怎样向同学证明分数 4 是局部最优，却不能用这份证明保证全局最优？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>列出位置 1 的全部邻居即可得它们的分数 1、2，均不及 4。该证明没有比较邻域以外的位置；位置 4 的分数 6 正好就是反例。<a href="mathematics-1-1.html">用反例检验命题</a></p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.1 测度空间、σ-代数、可测函数与零测集 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 测度空间、σ-代数、可测函数与零测集</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/math-proof-set-operations.html">1.6 集合运算、像与原像<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-8-2.html">2.1 度量空间与紧致性<span>实分析 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematics-8-4.html">《实分析》4.2 黎曼积分 (Riemann integral) 与勒贝格积分 (Lebesgue integral) 的比较及有理数集示性函数</a></li><li><a href="../lessons/analysis-integral-exchange.html">《实分析》4.3 单调收敛定理 (monotone convergence theorem)、Fatou 引理 (Fatou’s lemma) 与支配收敛定理 (dominated convergence theorem)</a></li><li><a href="../lessons/analysis-product-measure.html">《实分析》4.4 乘积测度 (product measure) 的矩形构造、非负与绝对可积函数的 Fubini–Tonelli 定理</a></li><li><a href="../lessons/analysis-radon-nikodym.html">《实分析》5.4 绝对连续 (absolute continuity)、奇异测度 (singular measure) 与 Radon–Nikodym 导数 (Radon–Nikodym derivative)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/real-analysis.html">实分析</a></h2>
+      <details><summary>第 1 章 · 实数、数列与极限</summary><ol class="contents"><li><a href="../lessons/mathematics-8-1.html"><span class="lesson-number">1.1</span><span>实数完备性与收敛</span></a></li><li><a href="../lessons/analysis-epsilon-delta.html"><span class="lesson-number">1.2</span><span>ε–δ 定义、柯西列与连续性</span></a></li></ol></details><details><summary>第 2 章 · 度量空间上的连续</summary><ol class="contents"><li><a href="../lessons/mathematics-8-2.html"><span class="lesson-number">2.1</span><span>度量空间与紧致性</span></a></li><li><a href="../lessons/analysis-uniform-continuity.html"><span class="lesson-number">2.2</span><span>一致连续与完备空间</span></a></li><li><a href="../lessons/analysis-contraction-mapping.html"><span class="lesson-number">2.3</span><span>压缩映射原理与误差界</span></a></li></ol></details><details><summary>第 3 章 · 函数列与极限交换</summary><ol class="contents"><li><a href="../lessons/mathematics-8-3.html"><span class="lesson-number">3.1</span><span>逐点收敛与一致收敛</span></a></li><li><a href="../lessons/analysis-series-limit-exchange.html"><span class="lesson-number">3.2</span><span>一致收敛判别与逐项积分</span></a></li></ol></details><details open><summary>第 4 章 · 测度与勒贝格积分</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>测度空间、σ-代数、可测函数与零测集</span></a></li><li><a href="../lessons/mathematics-8-4.html"><span class="lesson-number">4.2</span><span>黎曼积分与勒贝格积分的比较及有理数集示性函数</span></a></li><li><a href="../lessons/analysis-integral-exchange.html"><span class="lesson-number">4.3</span><span>单调收敛定理、Fatou 引理与支配收敛定理</span></a></li><li><a href="../lessons/analysis-product-measure.html"><span class="lesson-number">4.4</span><span>乘积测度的矩形构造、非负与绝对可积函数的 Fubini–Tonelli 定理</span></a></li></ol></details><details><summary>第 5 章 · 函数空间与测度分解</summary><ol class="contents"><li><a href="../lessons/analysis-lp-inequalities.html"><span class="lesson-number">5.1</span><span>Lp 空间、Hölder 不等式与 Minkowski 不等式</span></a></li><li><a href="../lessons/analysis-lp-completeness.html"><span class="lesson-number">5.2</span><span>完备性、Lp 收敛与稠密性</span></a></li><li><a href="../lessons/analysis-uniform-integrability.html"><span class="lesson-number">5.3</span><span>一致可积性与依测度收敛</span></a></li><li><a href="../lessons/analysis-radon-nikodym.html"><span class="lesson-number">5.4</span><span>绝对连续、奇异测度与 Radon–Nikodym 导数</span></a></li><li><a href="../lessons/analysis-limit-proof-mastery.html"><span class="lesson-number">5.5</span><span>尖峰函数的积分与极限</span></a></li><li><a href="../lessons/analysis-limit-proof.html"><span class="lesson-number">5.6</span><span>极限交换与反例构造</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">可测结构与可测函数</a></li><li><a href="#example">例题 · 粗粒度观测下的可测函数</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.1</span> 测度与勒贝格积分</p>
+        <h1>测度空间、σ-代数、可测函数与零测集</h1>
+        <p class="translation" lang="en">(measure space, sigma algebra, measurable function, and null set)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/math-proof-set-operations.html">《数学语言与证明》1.6 集合运算 (set operations)、像 (image) 与原像 (preimage)</a></li><li><a href="../lessons/mathematics-8-2.html">《实分析》2.1 度量空间 (metric space) 与紧致性 (compactness)</a></li></ul></section><p><strong>测度空间</strong>　一个测度空间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">(</mo><mi>X</mi><mo>,</mo><mi>ℱ</mi><mo>,</mo><mi>μ</mi><mo stretchy="false">)</mo></mrow></math></span> 指定对象全体、允许测量的事件族及其大小。σ-代数包含全空间，对补与可数并封闭。测度非负、空集取零且对两两不交的可数族可加。可测性要求函数不能把不可区分的输入秘密变成可观测的输出。</p>
+<section class="topic" id="method"><h2>可测结构与可测函数</h2><p>实值函数可测，当且仅当各阈值事件 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mi>x</mi><mi>:</mi><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003E;</mo><mi>t</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 可测。测度为零的集合叫零测集，性质“几乎处处”成立指失效点包含在可测零测集中。在完备测度空间里零测集的任意子集亦可测。</p>
+<p>测度和可测性承担不同工作。给四点各质量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span>，只准观察前两点作为一块、后两点作为另一块，则可测事件的概率只有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn></mrow></math></span>。单点并非这个事件族的成员，不能直接把它称为该空间的零测事件。若改用包含全部子集的事件族，并将四个点的质量分别设为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>0</mn></mrow></math></span>，其单点集才是一个非空而概率为零的事件。</p>
+<p><strong>原像判据</strong>　实值函数可测意为每个 Borel 集的原像都在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℱ</mi></mrow></math></span> 内。由于原像保持补和可数并，而半直线生成实数的 Borel σ-代数，只需检查所有阈值事件 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mi>x</mi><mi>:</mi><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mi>t</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span>，甚至只需有理阈值。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℱ</mi><mo>=</mo><mo stretchy="false">{</mo><mo>∅</mo><mo>,</mo><mi>X</mi><mo stretchy="false">}</mo></mrow></math></span>，非恒定实函数必能被某个阈值分成两个非空部分，故不可测。零测集表示测度赋值为零，是否包含它的一切子集是测度空间是否完备的额外性质。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>粗粒度观测下的可测函数</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A9;</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span>，可测事件只区分 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 两块及它们的并。按这四点的次序给出函数值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。判断二者是否可测，并为不可测的情形找一个上水平集作为反例。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math></span> 的所有上水平集均为空、全体或第二块，故可测。对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math></span> 取阈值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span>，切开第一块，不在该代数中，故不可测。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若第一块的测度为零，两函数能称为几乎处处相等吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>差异点在该零测块内，故它们在块外相等。若希望 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math></span> 也作为可测函数参与积分，可取测度空间的完备化。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 测度空间、σ-代数、可测函数与零测集</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/math-proof-set-operations.html">1.6 集合运算、像与原像<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-8-2.html">2.1 度量空间与紧致性<span>实分析 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematics-8-4.html">《实分析》4.2 黎曼积分 (Riemann integral) 与勒贝格积分 (Lebesgue integral) 的比较及有理数集示性函数</a></li><li><a href="../lessons/analysis-integral-exchange.html">《实分析》4.3 单调收敛定理 (monotone convergence theorem)、Fatou 引理 (Fatou’s lemma) 与支配收敛定理 (dominated convergence theorem)</a></li><li><a href="../lessons/analysis-product-measure.html">《实分析》4.4 乘积测度 (product measure) 的矩形构造、非负与绝对可积函数的 Fubini–Tonelli 定理</a></li><li><a href="../lessons/analysis-radon-nikodym.html">《实分析》5.4 绝对连续 (absolute continuity)、奇异测度 (singular measure) 与 Radon–Nikodym 导数 (Radon–Nikodym derivative)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>一串各自测度为零的可测集合的可数并为何仍为零？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>可数次可加性导出可数次次可加性，故并集测度不超过各零之和。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

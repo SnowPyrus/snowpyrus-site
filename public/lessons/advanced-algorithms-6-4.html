@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.4 分布式算法与通信代价 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.4 分布式算法与通信代价</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/advanced-algorithms-6-3.html">6.3 并行算法的工作量与关键路径<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-9-2.html">2.1 消息传递、超时与幂等性<span>分布式系统 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/advanced-algorithms.html">高级算法</a></h2>
+      <details><summary>第 1 章 · 进阶分析与数据结构</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>摊还分析与势能法</span></a></li><li><a href="../lessons/advanced-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>平衡搜索树与旋转</span></a></li><li><a href="../lessons/advanced-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>线段树与树状数组</span></a></li><li><a href="../lessons/advanced-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>可持久化结构与路径复制</span></a></li></ol></details><details><summary>第 2 章 · 图上的结构与优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>强连通分量与缩点</span></a></li><li><a href="../lessons/advanced-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>负边权最短路与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>最大流与最小割</span></a></li><li><a href="../lessons/advanced-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>二分图匹配与最小费用流</span></a></li><li><a href="../lessons/advanced-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>拟阵与贪心最优性</span></a></li></ol></details><details><summary>第 3 章 · 随机算法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>随机选择与期望运行时间</span></a></li><li><a href="../lessons/advanced-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>概率尾界与成功概率放大</span></a></li><li><a href="../lessons/advanced-algorithms-3-3.html"><span class="lesson-number">3.3</span><span>拉斯维加斯算法与蒙特卡罗算法</span></a></li><li><a href="../lessons/advanced-algorithms-3-4.html"><span class="lesson-number">3.4</span><span>随机散列与随机采样</span></a></li><li><a href="../lessons/advanced-algorithms-3-5.html"><span class="lesson-number">3.5</span><span>伪随机输入与随机化保证</span></a></li></ol></details><details><summary>第 4 章 · 线性与整数优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>线性规划与多面体</span></a></li><li><a href="../lessons/advanced-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>有限维线性规划的弱对偶界与最优性证书</span></a></li><li><a href="../lessons/advanced-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>整数规划与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>线性规划算法与数值校验</span></a></li></ol></details><details><summary>第 5 章 · 怎样处理难问题</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>精确指数时间算法与分支定界</span></a></li><li><a href="../lessons/advanced-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>参数化算法与固定参数可解性</span></a></li><li><a href="../lessons/advanced-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>近似算法与近似比</span></a></li><li><a href="../lessons/advanced-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>线性规划舍入与整数性差距</span></a></li><li><a href="../lessons/advanced-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>原始–对偶近似与近似证书</span></a></li></ol></details><details open><summary>第 6 章 · 数据规模和机器资源受限时怎么办</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>流式算法与摘要结构</span></a></li><li><a href="../lessons/advanced-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>外存算法与块传输</span></a></li><li><a href="../lessons/advanced-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>并行算法的工作量与关键路径</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.4</span><span>分布式算法与通信代价</span></a></li></ol></details><details><summary>第 7 章 · 在线、几何与谱方法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-7-1.html"><span class="lesson-number">7.1</span><span>在线算法与竞争比</span></a></li><li><a href="../lessons/advanced-algorithms-7-2.html"><span class="lesson-number">7.2</span><span>计算几何与凸包</span></a></li><li><a href="../lessons/advanced-algorithms-7-3.html"><span class="lesson-number">7.3</span><span>图拉普拉斯矩阵与谱划分</span></a></li><li><a href="../lessons/advanced-algorithms-7-4.html"><span class="lesson-number">7.4</span><span>元启发式、模拟退火、遗传算法与禁忌搜索</span></a></li><li><a href="../lessons/advanced-algorithms-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与算法选型</span></a></li></ol></details><details><summary>第 8 章 · 受限资源算法的上界和下界</summary><ol class="contents"><li><a href="../lessons/advanced-stream-sketch.html"><span class="lesson-number">8.1</span><span>频率矩、AMS 草图与相对误差</span></a></li><li><a href="../lessons/advanced-stream-lower-bounds.html"><span class="lesson-number">8.2</span><span>单向通信、Index 问题与流式空间下界</span></a></li><li><a href="../lessons/advanced-approx-certificate.html"><span class="lesson-number">8.3</span><span>可行解证书、松弛下界与近似差距</span></a></li><li><a href="../lessons/advanced-resource-evaluation-mastery.html"><span class="lesson-number">8.4</span><span>流式草图合并与随机种子</span></a></li><li><a href="../lessons/advanced-resource-evaluation.html"><span class="lesson-number">8.5</span><span>资源边界、误差分布与基线</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">分布式算法与通信代价</a></li><li><a href="#method">通信轮数、消息大小与拓扑</a></li><li><a href="#mechanism">树形聚合的资源账目</a></li><li><a href="#example">例题 · 七节点聚合的通信量</a></li><li><a href="#exercise">练习 · 结果广播的附加通信</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.4</span> 数据规模和机器资源受限时怎么办</p>
+        <h1>分布式算法与通信代价</h1>
+        <p class="translation" lang="en">(Communication Costs in Distributed Algorithms)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/advanced-algorithms-6-3.html">《高级算法》6.3 并行算法 (parallel algorithm) 的工作量 (work) 与关键路径 (span)</a></li><li><a href="../lessons/computer-systems-9-2.html">《分布式系统》2.1 消息传递 (message passing)、超时 (timeout) 与幂等性 (idempotency)</a></li></ul></section><p><strong>通信复杂度</strong>　分布式算法在若干节点上处理各自可见的数据，资源可分别按通信轮数、消息条数、传输位数和单节点负载计量。若没有指定消息大小或网络拓扑，仅说“只发一条消息”并不能解释要跨网络传送多少信息。</p>
+<section class="topic" id="concept"><h2>分布式算法与通信代价</h2><div class="formal definition">
+<h3>定义 6.4.1</h3>
+<p>分布式复杂度需给网络拓扑、同步模型、消息大小限制和计量指标。消息条数、总字节与关键轮数可能不同，局部 CPU 工作量不能替代它们。</p>
+</div>
+<p>各节点本地运算可以并行，但把部分结果送到同一处要花消息、字节与往返轮次。</p>
+</section><section class="topic" id="method"><h2>通信轮数、消息大小与拓扑</h2><p>对树形归约让每个非根节点先收所有子树数据，合并后向父发一个摘要。可结合的统计最适合此法；若单条摘要会随规模增长，不能只报消息数。</p>
+<p>设每个节点持有一个定长整数，需计算总和。树形向根归约在每条边上传一个部分和，共 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 条向上消息，轮数由树高控制。星形只需一轮，但根同轮接收 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 份；平衡树需要对数轮，分散了根的入站压力。若每节点输入最多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 位，精确总和还可能需 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x0002B;</mo><mi>&#x02308;</mi><msub><mi>log</mi><mn>2</mn></msub><mi>n</mi><mi>&#x02309;</mi></mrow></math></span> 位。</p>
+<p>把全部原始记录集中也能在一次交互中完成某些任务，但位成本可能随数据集规模增长。能否先做局部摘要取决于任务是否存在保持答案的合并操作；直接拼接总是可行，却不会带来实质通信节约。</p>
+</section><section class="topic" id="mechanism"><h2>树形聚合的资源账目</h2><p>一棵 n 节点树做一次向根归约，每个非根恰发一条，消息数为 n−1。若传固定宽的局部和，字节近似与节点数成正比；若要把每个原始样本一并上送，每层消息可能越来越大，同一条原始记录会沿多条边转发。轮数取决于最深叶到根的距离，还要注明链路可否并行传输。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>七节点聚合的通信量</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>完整二叉树根、两个内部点、四叶，每节点有一整数。以同步轮求总和。每轮谁向谁发送局部和？达到根需要几轮、合计几条消息？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>第 1 轮四叶各发给父，内部结点相加；第 2 轮两个内部点各向根发一条。共 6 条向上消息、2 轮，根加本地值得总和。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 结果广播的附加通信</h2><section class="practice">
+<p>根已得到总和。若每个节点每轮能同时向所有孩子发送消息，把结果沿树向下通知全部节点，还需几轮、几条消息？与向上汇总合计各是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>沿树向下广播再用 6 条消息和 2 轮，总计 12 条、4 轮，假设节点可同时向多个邻居发送。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.4 分布式算法与通信代价</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/advanced-algorithms-6-3.html">6.3 并行算法的工作量与关键路径<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-9-2.html">2.1 消息传递、超时与幂等性<span>分布式系统 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>按节点数固定字长是否总能表达总和？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>若每个值最高为 U，总和可达 nU，摘要至少需能表达该范围。字节通信界应计数值编码位长。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

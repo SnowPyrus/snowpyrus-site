@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 身份验证、授权与最小权限 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 身份验证、授权与最小权限</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-10-1.html">4.1 威胁建模与信任边界<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-7-1.html">7.1 身份验证、证书链与加密通道<span>计算机网络 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-10-3.html">《计算机基础与系统》4.3 输入验证 (input validation)、隔离 (isolation) 与纵深防御 (defense in depth)</a></li><li><a href="../lessons/operating-systems-6-1.html">《操作系统》6.1 用户身份 (user identity)、访问权限 (access permission) 与进程隔离 (process isolation)</a></li><li><a href="../lessons/computer-networks-7-1.html">《计算机网络》7.1 身份验证 (authentication)、证书链 (certificate chain) 与加密通道 (encrypted channel)</a></li><li><a href="../lessons/agent-systems-4-2.html">《智能体与安全》4.2 身份验证 (authentication) 与授权 (authorization)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+      <details><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details open><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">身份验证、授权与最小权限</a></li><li><a href="#method">主体、资源、动作与策略决策</a></li><li><a href="#mechanism">授权关系与权限撤销的生效时点</a></li><li><a href="#example">例题 · 只读角色的授权范围</a></li><li><a href="#exercise">练习 · 授权撤销的生效时点</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 系统安全与综合实践</p>
+        <h1>身份验证、授权与最小权限</h1>
+        <p class="translation" lang="en">(Authentication, authorization and least privilege)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-10-1.html">《计算机基础与系统》4.1 威胁建模 (threat modeling) 与信任边界 (trust boundary)</a></li></ul></section><p><strong>访问控制</strong>　访问控制（access control）要在一次操作产生效果前回答两个问题。服务端凭什么相信请求来自某位用户？即使身份可信，这位用户此时是否有权访问这个项目？若一位编辑要读取跨项目的报表，只凭登录成功无法得出许可结论，还需沿请求查明受保护资源和实际执行的操作。</p>
+<section class="topic" id="concept"><h2>身份验证、授权与最小权限</h2><div class="formal definition">
+<h3>定义 4.2.1</h3>
+<p>身份验证 (authentication) 核对主体是谁。授权 (authorization) 核对该主体能否对指定资源执行指定操作。最小权限 (least privilege) 要求只授予完成工作所需的权限范围与期限。</p>
+</div>
+<p>两名用户都成功登录，仍可能只有一人能改某个项目。</p>
+</section><section class="topic" id="method"><h2>主体、资源、动作与策略决策</h2><p>将授权写成主体、动作、资源、条件四项。覆盖同项目和跨项目、只读与修改、权限撤销前后；服务端在真实操作时判断。</p>
+<p>网络服务还需核实自己连接的站点身份。<a href="computer-networks-7-1.html">证书链与服务名称</a>给出签名有效、名称却不匹配的例子。</p>
+<p><strong>判定函数</strong>　设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>r</mi><mo>&#x0002C;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示主体 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 在上下文 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 中是否可对资源 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 执行动作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>。把「某人是编辑」写成单个布尔值，往往隐去了编辑属于哪个项目、操作是新增还是导出等参数。一条组织级角色规则还可能受资源所有权、项目成员关系或审批状态约束。验证时留住主体，分别更换资源和动作，才能判断授权是否区分了这些维度。</p>
+<p><strong>最小权限的推导</strong>　若一个定时报表作业只需读取已结算条目并写入指定报表目录，就可将所需能力分为两项。修改交易、读取其他目录或调整访问策略都没有参与这条数据流。部署时还要核对实际调用链中哪个组件持有哪些凭据。入口服务只读，但其依赖能使用全权账户代写，同样扩大了该操作能够产生的效果。权限复核应从可达操作推回凭据配置。</p>
+</section><section class="topic" id="mechanism"><h2>授权关系与权限撤销的生效时点</h2><p>设甲拥有 A 项目只读角色。访问请求可以写成 <code>(甲, 读取, A项目报表, 当前时刻)</code>，逐项核对主体、动作、对象和授予有效性。在表中只改动作或只改项目，每次只动一个条件，就能看出规则是否真的同时约束了这两项。</p>
+<p>一个常见边界是先打开页面、后撤销角色、再点击导出。若导出处理只相信打开页面时的判断，撤销就无法生效。验证应覆盖处理导出的服务端时点，并按契约区分已经下载的数据与此后新发起的读取。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>只读角色的授权范围</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>小林可读项目 A，不可修改，也没有项目 B 的访问权。她登录后，请求导出 A 与修改 B 的结果应怎样？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>导出若属于授予的读取范围，可通过。修改 B 在动作及资源两项都不满足，应拒绝；成功登录只回答了身份问题。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 授权撤销的生效时点</h2><section class="practice">
+<p>登录期间撤销权限，下一次敏感操作仍沿用旧权限会造成什么问题？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>撤销实质失效。可在敏感操作时重新查询授权状态，或有界地缩短所用授权凭证寿命并定义撤销传播时间。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 身份验证、授权与最小权限</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-10-1.html">4.1 威胁建模与信任边界<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-7-1.html">7.1 身份验证、证书链与加密通道<span>计算机网络 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-10-3.html">《计算机基础与系统》4.3 输入验证 (input validation)、隔离 (isolation) 与纵深防御 (defense in depth)</a></li><li><a href="../lessons/operating-systems-6-1.html">《操作系统》6.1 用户身份 (user identity)、访问权限 (access permission) 与进程隔离 (process isolation)</a></li><li><a href="../lessons/computer-networks-7-1.html">《计算机网络》7.1 身份验证 (authentication)、证书链 (certificate chain) 与加密通道 (encrypted channel)</a></li><li><a href="../lessons/agent-systems-4-2.html">《智能体与安全》4.2 身份验证 (authentication) 与授权 (authorization)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何隐藏编辑按钮不能替代服务端授权？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>按钮只控制这个页面呈现的动作。真正修改资源的服务应独立判断请求权限。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

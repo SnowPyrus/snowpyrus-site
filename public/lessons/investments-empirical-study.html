@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.4 资产定价报告、误差归因与样本外复核 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 资产定价报告、误差归因与样本外复核</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-model-diagnosis.html">5.3 特征与风险暴露、联合检验与模型比较<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/investments-performance.html">4.2 风险调整绩效、跟踪误差与归因<span>投资学与资产定价 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/investments-and-asset-pricing.html">投资学与资产定价</a></h2>
+      <details><summary>第 1 章 · 收益、风险与基准</summary><ol class="contents"><li><a href="../lessons/investments-returns.html"><span class="lesson-number">1.1</span><span>持有期收益、复合收益与基准</span></a></li><li><a href="../lessons/investments-portfolio-variance.html"><span class="lesson-number">1.2</span><span>投资组合、协方差与分散化</span></a></li></ol></details><details><summary>第 2 章 · 有效前沿与市场风险</summary><ol class="contents"><li><a href="../lessons/investments-efficient-frontier.html"><span class="lesson-number">2.1</span><span>两项风险资产的均值–方差优化与有效前沿</span></a></li><li><a href="../lessons/investments-equilibrium.html"><span class="lesson-number">2.2</span><span>无风险资产、资本配置线与切点组合</span></a></li><li><a href="../lessons/investments-capm.html"><span class="lesson-number">2.3</span><span>市场出清、市场组合与资本资产定价模型中的贝塔和系统性风险</span></a></li></ol></details><details><summary>第 3 章 · 多因子与市场证据</summary><ol class="contents"><li><a href="../lessons/investments-factors.html"><span class="lesson-number">3.1</span><span>套利定价理论、多因子模型与因子暴露</span></a></li><li><a href="../lessons/investments-efficiency.html"><span class="lesson-number">3.2</span><span>有效市场假说与行为金融</span></a></li></ol></details><details><summary>第 4 章 · 组合管理与绩效</summary><ol class="contents"><li><a href="../lessons/investments-active-passive.html"><span class="lesson-number">4.1</span><span>指数跟踪、主动权重与再平衡</span></a></li><li><a href="../lessons/investments-performance.html"><span class="lesson-number">4.2</span><span>风险调整绩效、跟踪误差与归因</span></a></li></ol></details><details open><summary>第 5 章 · 实证资产定价的模型与检验</summary><ol class="contents"><li><a href="../lessons/investments-factor-regression.html"><span class="lesson-number">5.1</span><span>时间序列回归、因子暴露与定价误差</span></a></li><li><a href="../lessons/investments-cross-sectional-prices.html"><span class="lesson-number">5.2</span><span>Fama–MacBeth 两步回归与风险价格</span></a></li><li><a href="../lessons/investments-model-diagnosis.html"><span class="lesson-number">5.3</span><span>特征与风险暴露、联合检验与模型比较</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>资产定价报告、误差归因与样本外复核</span></a></li><li><a href="../lessons/investments-empirical-study-mastery.html"><span class="lesson-number">5.5</span><span>风险价格的横截面识别</span></a></li><li><a href="../lessons/investments-sdf-moments.html"><span class="lesson-number">5.6</span><span>选读 · 定价矩条件与广义矩估计</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">样本外预测与定价误差</a></li><li><a href="#example">两个组合的冻结预测</a></li><li><a href="#exercise">相同预测基准的比较</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.4</span> 实证资产定价的模型与检验</p>
+        <h1>资产定价报告、误差归因与样本外复核</h1>
+        <p class="translation" lang="en">(An Out-of-Sample Pricing Report)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/investments-model-diagnosis.html">《投资学与资产定价》5.3 特征与风险暴露 (characteristics and risk exposures)、联合检验 (joint test) 与模型比较 (model comparison)</a></li><li><a href="../lessons/investments-performance.html">《投资学与资产定价》4.2 风险调整绩效 (risk-adjusted performance)、跟踪误差 (tracking error) 与归因 (performance attribution)</a></li></ul></section><p><strong>实证定价检验</strong>　资产定价研究可以问一个模型是否解释训练期内的平均收益，也可以问它能否预测未参与估计时期的收益差异。后一个问题需要冻结模型、资产构造方法和预测评价规则，才能给后续观测留下独立检验的作用。</p>
+<section class="topic" id="method"><h2>样本外预测与定价误差</h2><p>记录训练截止日、无风险序列、因子构造和资产筛选。用训练暴露及训练风险价格生成预测，不用测试期重估参数后再给它贴上预测标签。保存每项误差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msubsup><mover><mi>r</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>i</mi><mrow><mi>t</mi><mi>e</mi><mi>s</mi><mi>t</mi></mrow></msubsup><mo>&#x02212;</mo><msub><mover accent="true"><mi>r</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow></math></span>，报告有符号均值及均方根，并比较同口径基准。</p>
+<p><strong>误差权重</strong>　对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 个测试资产，预测 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>&#x003BC;</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow></math></span> 和检验期平均收益 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>r</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>i</mi></msub></mrow></math></span> 产生误差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover><mi>r</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover><mi>&#x003BC;</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow></math></span>。等权均方误差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>N</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>e</mi><mi>i</mi><mn>2</mn></msubsup></mrow></math></span> 会放大较大的偏差，平均有符号误差却可能让大小相同、方向相反的两项完全抵消。若测试资产分别占 90% 和 10% 的实际资本，资本加权评价回答另一项问题。权重应在看到结果前决定，并将学习规则、额外尝试和最终使用的资产样本一并记录。</p>
+</section><section class="topic" id="example"><h2>两个组合的冻结预测</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>模型预测两组年超额收益 4%、8%，留出期实现 6%、6%，两组等权。按实现减预测定义误差，比较平均误差和均方根误差。哪个指标能看出两个组的定价偏差？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>误差为 +2、−2 个百分点，平均零但均方根为 2 个百分点。检查组别暴露变化、测试期因子实现和遗漏信息，分别说明其可测证据。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>相同预测基准的比较</h2><section class="practice">
+<h3>练习</h3>
+<p>若另一个预先设定的基准预测两组收益均为 5%，它在同一留出期的均方根误差是多少？按这个指标，哪个预测更接近观测？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>基准误差均为 +1 个百分点，均方根 1，按这项指标在该留出样本优于模型。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 资产定价报告、误差归因与样本外复核</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-model-diagnosis.html">5.3 特征与风险暴露、联合检验与模型比较<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/investments-performance.html">4.2 风险调整绩效、跟踪误差与归因<span>投资学与资产定价 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么看到测试结果再改模型需要新留出段？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>该测试结果已参与选择；原段仍可用于诊断，却不能独立验证修改方案。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.6 有界错误概率多项式时间 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.6 有界错误概率多项式时间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/theoretical-computer-science-3-2.html">3.2 P、NP 与证书验证<span>理论计算机科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-3-2.html">3.2 概率尾界与成功概率放大<span>高级算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/theoretical-computer-science-3-7.html">《理论计算机科学》3.8 随机化复杂性类 (randomized complexity class)、RP、coRP 与 ZPP</a></li><li><a href="../lessons/theoretical-computer-science-6-4.html">《理论计算机科学》6.4 量子查询 (quantum query)、测量 (measurement) 与 BQP</a></li><li><a href="../lessons/tcs-interactive-proofs.html">《理论计算机科学》7.1 交互式证明 (interactive proof)、完备性 (completeness) 与可靠性 (soundness)</a></li><li><a href="../lessons/advanced-algorithms-3-2.html">《高级算法》3.2 概率尾界 (tail bound) 与成功概率放大 (probability amplification)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/theoretical-computer-science.html">理论计算机科学</a></h2>
+      <details><summary>第 1 章 · 形式语言与自动机</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-1-1.html"><span class="lesson-number">1.1</span><span>字母表、字符串与形式语言</span></a></li><li><a href="../lessons/theoretical-computer-science-1-2.html"><span class="lesson-number">1.2</span><span>确定有限自动机与非确定有限自动机</span></a></li><li><a href="../lessons/theoretical-computer-science-1-3.html"><span class="lesson-number">1.3</span><span>正则表达式与封闭性</span></a></li><li><a href="../lessons/theoretical-computer-science-1-4.html"><span class="lesson-number">1.4</span><span>自动机最小化与可区分性</span></a></li><li><a href="../lessons/theoretical-computer-science-1-5.html"><span class="lesson-number">1.5</span><span>正则语言的抽水引理</span></a></li><li><a href="../lessons/theoretical-computer-science-1-6.html"><span class="lesson-number">1.6</span><span>上下文无关文法与下推自动机</span></a></li><li><a href="../lessons/theoretical-computer-science-1-7.html"><span class="lesson-number">1.7</span><span>上下文无关语言、封闭性质与抽水引理</span></a></li></ol></details><details><summary>第 2 章 · 可计算性</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-2-1.html"><span class="lesson-number">2.1</span><span>图灵机与通用模拟</span></a></li><li><a href="../lessons/theoretical-computer-science-2-2.html"><span class="lesson-number">2.2</span><span>可判定性与可识别性</span></a></li><li><a href="../lessons/theoretical-computer-science-2-3.html"><span class="lesson-number">2.3</span><span>停机问题与对角化</span></a></li><li><a href="../lessons/theoretical-computer-science-2-4.html"><span class="lesson-number">2.4</span><span>可计算归约</span></a></li><li><a href="../lessons/theoretical-computer-science-2-5.html"><span class="lesson-number">2.5</span><span>赖斯定理与程序语义性质</span></a></li></ol></details><details open><summary>第 3 章 · 计算复杂性</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-3-1.html"><span class="lesson-number">3.1</span><span>输入编码、时间复杂度与空间复杂度</span></a></li><li><a href="../lessons/theoretical-computer-science-3-2.html"><span class="lesson-number">3.2</span><span>P、NP 与证书验证</span></a></li><li><a href="../lessons/theoretical-computer-science-3-3.html"><span class="lesson-number">3.3</span><span>多项式时间归约的方向、NP 完全性与 Cook–Levin 定理</span></a></li><li><a href="../lessons/theory-three-sat-clique.html"><span class="lesson-number">3.4</span><span>从 3-SAT 到 CLIQUE 的多项式时间构造与充要性证明</span></a></li><li><a href="../lessons/theoretical-computer-science-3-4.html"><span class="lesson-number">3.5</span><span>空间复杂性、PSPACE 与可达性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.6</span><span>有界错误概率多项式时间</span></a></li><li><a href="../lessons/theoretical-computer-science-3-6.html"><span class="lesson-number">3.7</span><span>补复杂性类与时间层次定理</span></a></li><li><a href="../lessons/theoretical-computer-science-3-7.html"><span class="lesson-number">3.8</span><span>随机化复杂性类、RP、coRP 与 ZPP</span></a></li></ol></details><details><summary>第 4 章 · 程序、规范与证明</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-4-1.html"><span class="lesson-number">4.1</span><span>操作语义与求值规则</span></a></li><li><a href="../lessons/theoretical-computer-science-4-2.html"><span class="lesson-number">4.2</span><span>霍尔逻辑与程序规范</span></a></li><li><a href="../lessons/theoretical-computer-science-4-3.html"><span class="lesson-number">4.3</span><span>类型系统与类型安全</span></a></li><li><a href="../lessons/theoretical-computer-science-4-4.html"><span class="lesson-number">4.4</span><span>λ 演算、绑定与规约</span></a></li></ol></details><details><summary>第 5 章 · 形式化验证</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-5-1.html"><span class="lesson-number">5.1</span><span>状态转移系统与时序逻辑</span></a></li><li><a href="../lessons/theoretical-computer-science-5-2.html"><span class="lesson-number">5.2</span><span>模型检查与反例轨迹</span></a></li><li><a href="../lessons/theoretical-computer-science-5-3.html"><span class="lesson-number">5.3</span><span>抽象、状态空间爆炸与有界检查</span></a></li><li><a href="../lessons/theoretical-computer-science-5-4.html"><span class="lesson-number">5.4</span><span>交互式定理证明与证明核</span></a></li></ol></details><details><summary>第 6 章 · 计算模型与下界</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-6-1.html"><span class="lesson-number">6.1</span><span>布尔电路与电路复杂性</span></a></li><li><a href="../lessons/theoretical-computer-science-6-2.html"><span class="lesson-number">6.2</span><span>通信复杂性与信息下界</span></a></li><li><a href="../lessons/theoretical-computer-science-6-3.html"><span class="lesson-number">6.3</span><span>计数复杂性与 #P</span></a></li><li><a href="../lessons/theoretical-computer-science-6-4.html"><span class="lesson-number">6.4</span><span>量子查询、测量与 BQP</span></a></li><li><a href="../lessons/theoretical-computer-science-6-5.html"><span class="lesson-number">6.5</span><span>不可计算性与复杂性中的证明选择</span></a></li><li><a href="../lessons/theoretical-computer-science-6-6.html"><span class="lesson-number">6.6</span><span>综合专题与模型比较</span></a></li></ol></details><details><summary>第 7 章 · 交互式证明的能力与限制</summary><ol class="contents"><li><a href="../lessons/tcs-interactive-proofs.html"><span class="lesson-number">7.1</span><span>交互式证明、完备性与可靠性</span></a></li><li><a href="../lessons/tcs-arithmetization.html"><span class="lesson-number">7.2</span><span>算术化、有限域与多项式恒等检验</span></a></li><li><a href="../lessons/tcs-sum-check.html"><span class="lesson-number">7.3</span><span>求和检验协议与次数控制</span></a></li><li><a href="../lessons/tcs-interactive-space.html"><span class="lesson-number">7.4</span><span>IP 与 PSPACE、量化布尔公式与模拟</span></a></li><li><a href="../lessons/tcs-proof-reconstruction.html"><span class="lesson-number">7.5</span><span>资源界与证明重建</span></a></li><li><a href="../lessons/tcs-proof-reconstruction-mastery.html"><span class="lesson-number">7.6</span><span>适应性证明者与求和检验的随机挑战</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">有界错误概率多项式时间</a></li><li><a href="#method">最坏输入、独立重复与多数放大</a></li><li><a href="#mechanism">共享随机带导致的误差相关</a></li><li><a href="#example">例题 · 三轮多数表决的可靠性</a></li><li><a href="#exercise">练习 · 重复使用随机种子的影响</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.6</span> 计算复杂性</p>
+        <h1>有界错误概率多项式时间</h1>
+        <p class="translation" lang="en">(Bounded Error Randomized Computation)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/theoretical-computer-science-3-2.html">《理论计算机科学》3.2 P、NP 与证书验证 (certificate verification)</a></li><li><a href="../lessons/advanced-algorithms-3-2.html">《高级算法》3.2 概率尾界 (tail bound) 与成功概率放大 (probability amplification)</a></li></ul></section><p><strong>有界错误</strong>　随机化判定器对一个固定输入读取随机位，其接受概率由算法自身的随机性决定。BPP 要求对每个输入都在多项式时间内结束，而且正确概率与二分之一之间有固定间隔。“是”与“否”两侧都允许小概率出错，这与对某个随机输入分布平均表现良好不同。</p>
+<section class="topic" id="concept"><h2>有界错误概率多项式时间</h2><div class="formal definition">
+<h3>定义 3.6.1</h3>
+<p>BPP 中的随机多项式时间算法对每个输入都给出正确答案的概率至少 2/3，允许双侧错误。概率针对算法随机位，运行时间对所有随机分支均有多项式界。</p>
+</div>
+<p>一次随机试验只有固定的错误概率。独立重复可以让错误罕见，但多数表决需要区分每次错误的类型与相关性。</p>
+</section><section class="topic" id="method"><h2>最坏输入、独立重复与多数放大</h2><p>采用奇数次独立运行并取多数。每次正确率显著超过一半，尾概率随重复次数指数下降；所有输入的保证不能用平均输入正确率代替。</p>
+<p>若单次失败概率至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span>，用独立随机位重复三次并多数决定。至少两次失败的概率在失败率恰为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span> 时等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn><msup><mo stretchy="false">&#x00029;</mo><mn>3</mn></msup><mo>&#x0003D;</mo><mn>7</mn><mo>&#x0002F;</mo><mn>27</mn></mrow></math></span>，比一次失败率小。更多独立重复可用二项尾界说明误差随次数指数下降。每次运行采用同一输入，重复次数与单次开销相乘后还须符合声明的资源界。</p>
+<p>若三次重用完全相同的随机带，确定性地执行同一代码，三次决定就相同。多数表决此时等于第一次结果。单次错误有界和试验之间独立是两项分别需要的条件。若算法具有单侧错误，则可用不同聚合方式保留绝不会出错的那一侧。</p>
+</section><section class="topic" id="mechanism"><h2>共享随机带导致的误差相关</h2><p>设同一输入上一次运行出错率为三分之一。用互相独立的随机带运行三次，至少两次错才使多数错，因此可按二项概率相加。若三个运行完全复用同一随机带，它们可能总给同一答案，错率仍是三分之一。重复次数的多项式界与每次运行的多项式时间还需合并，才能保持概率多项式时间。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>三轮多数表决的可靠性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>假定每次独立且错误率恰为 1/3，三次多数出错概率多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>恰错两次概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>9</mn></mrow></math></span>，三次全错为 1/27，总计 7/27，低于原来的 1/3。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 重复使用随机种子的影响</h2><section class="practice">
+<p>三次运行完全相同随机位，对确定输入会有同样增益吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不会。三次可能完全同错同对，多数表决不改变错误概率。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.6 有界错误概率多项式时间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/theoretical-computer-science-3-2.html">3.2 P、NP 与证书验证<span>理论计算机科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-3-2.html">3.2 概率尾界与成功概率放大<span>高级算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/theoretical-computer-science-3-7.html">《理论计算机科学》3.8 随机化复杂性类 (randomized complexity class)、RP、coRP 与 ZPP</a></li><li><a href="../lessons/theoretical-computer-science-6-4.html">《理论计算机科学》6.4 量子查询 (quantum query)、测量 (measurement) 与 BQP</a></li><li><a href="../lessons/tcs-interactive-proofs.html">《理论计算机科学》7.1 交互式证明 (interactive proof)、完备性 (completeness) 与可靠性 (soundness)</a></li><li><a href="../lessons/advanced-algorithms-3-2.html">《高级算法》3.2 概率尾界 (tail bound) 与成功概率放大 (probability amplification)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>写“测试集中 99% 正确”为什么不能证明属于 BPP？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它平均于某个测试集，而类定义要求每一个输入上对内部随机性的正确率都有统一下界。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

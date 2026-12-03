@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 无风险资产、资本配置线与切点组合 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 无风险资产、资本配置线与切点组合</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-efficient-frontier.html">2.1 两项风险资产的均值–方差优化与有效前沿<span>投资学与资产定价 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/investments-capm.html">《投资学与资产定价》2.3 市场出清 (market clearing)、市场组合与资本资产定价模型 (CAPM) 中的贝塔 (beta) 和系统性风险</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/investments-and-asset-pricing.html">投资学与资产定价</a></h2>
+      <details><summary>第 1 章 · 收益、风险与基准</summary><ol class="contents"><li><a href="../lessons/investments-returns.html"><span class="lesson-number">1.1</span><span>持有期收益、复合收益与基准</span></a></li><li><a href="../lessons/investments-portfolio-variance.html"><span class="lesson-number">1.2</span><span>投资组合、协方差与分散化</span></a></li></ol></details><details open><summary>第 2 章 · 有效前沿与市场风险</summary><ol class="contents"><li><a href="../lessons/investments-efficient-frontier.html"><span class="lesson-number">2.1</span><span>两项风险资产的均值–方差优化与有效前沿</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>无风险资产、资本配置线与切点组合</span></a></li><li><a href="../lessons/investments-capm.html"><span class="lesson-number">2.3</span><span>市场出清、市场组合与资本资产定价模型中的贝塔和系统性风险</span></a></li></ol></details><details><summary>第 3 章 · 多因子与市场证据</summary><ol class="contents"><li><a href="../lessons/investments-factors.html"><span class="lesson-number">3.1</span><span>套利定价理论、多因子模型与因子暴露</span></a></li><li><a href="../lessons/investments-efficiency.html"><span class="lesson-number">3.2</span><span>有效市场假说与行为金融</span></a></li></ol></details><details><summary>第 4 章 · 组合管理与绩效</summary><ol class="contents"><li><a href="../lessons/investments-active-passive.html"><span class="lesson-number">4.1</span><span>指数跟踪、主动权重与再平衡</span></a></li><li><a href="../lessons/investments-performance.html"><span class="lesson-number">4.2</span><span>风险调整绩效、跟踪误差与归因</span></a></li></ol></details><details><summary>第 5 章 · 实证资产定价的模型与检验</summary><ol class="contents"><li><a href="../lessons/investments-factor-regression.html"><span class="lesson-number">5.1</span><span>时间序列回归、因子暴露与定价误差</span></a></li><li><a href="../lessons/investments-cross-sectional-prices.html"><span class="lesson-number">5.2</span><span>Fama–MacBeth 两步回归与风险价格</span></a></li><li><a href="../lessons/investments-model-diagnosis.html"><span class="lesson-number">5.3</span><span>特征与风险暴露、联合检验与模型比较</span></a></li><li><a href="../lessons/investments-empirical-study.html"><span class="lesson-number">5.4</span><span>资产定价报告、误差归因与样本外复核</span></a></li><li><a href="../lessons/investments-empirical-study-mastery.html"><span class="lesson-number">5.5</span><span>风险价格的横截面识别</span></a></li><li><a href="../lessons/investments-sdf-moments.html"><span class="lesson-number">5.6</span><span>选读 · 定价矩条件与广义矩估计</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">资本配置线与切点组合</a></li><li><a href="#derivation">逆协方差加权的最优方向</a></li><li><a href="#example">两资产市场的切点组合</a></li><li><a href="#exercise">超额预期收益相同的情形</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 有效前沿与市场风险</p>
+        <h1>无风险资产、资本配置线与切点组合</h1>
+        <p class="translation" lang="en">(A Risk-Free Asset and the Tangency Portfolio)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/investments-efficient-frontier.html">《投资学与资产定价》2.1 两项风险资产的均值–方差优化 (mean–variance optimization) 与有效前沿 (efficient frontier)</a></li></ul></section><p><strong>切点组合</strong>　当投资者能按同一无风险利率借贷时，无风险资产与一个风险组合按不同比例混合，在均值与标准差平面上形成一条资本配置线（capital allocation line）。其中斜率最大的可行直线接触风险资产的有效前沿，接触点对应切点组合。</p>
+<section class="topic" id="method"><h2>资本配置线与切点组合</h2><p>以比例 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 投入风险组合、其余投无风险资产，则均值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>f</mi></msub><mo>&#x0002B;</mo><mi>y</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003BC;</mi><mi>P</mi></msub><mo>&#x02212;</mo><msub><mi>r</mi><mi>f</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math></span> 时波动为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><msub><mi>&#x003C3;</mi><mi>P</mi></msub></mrow></math></span>。斜率即夏普比率。若可按同一无风险利率借贷、无卖空等额外限制、协方差矩阵正定，切点风险权重与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>Σ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">(</mo><mi>μ</mi><mo>−</mo><msub><mi>r</mi><mi>f</mi></msub><mn>𝟏</mn><mo stretchy="false">)</mo></mrow></math></span> 成比例，归一化使权重和为一；以下例子归一化常数为正。</p>
+<p><strong>无风险资产的作用</strong>　令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 为投入风险组合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span> 的比例，剩余部分持有无风险资产。在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math></span> 时，组合的超额期望收益为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003BC;</mi><mi>T</mi></msub><mo>&#x02212;</mo><msub><mi>r</mi><mi>f</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，标准差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><msub><mi>&#x003C3;</mi><mi>T</mi></msub></mrow></math></span>，两者之比不随 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 改变。这解释了为何选择风险资产内部的配比与选择愿意承担的总波动可以分开。若借入资金的利率高于持有现金所得利率，杠杆区间使用另一条斜率，统一切点与直线延伸到所有投资者的结论便需要重新检查。</p>
+</section><section class="topic" id="derivation"><h2>逆协方差加权的最优方向</h2><p>记超额收益向量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>，协方差矩阵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A3;</mi></mrow></math></span> 正定。允许任意头寸时，先找以最小方差取得一个单位预期超额收益的头寸 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math></span>。约束为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>a</mi><mo>&#x022A4;</mo></msup><mi>z</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，一阶条件 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003A3;</mi><mi>z</mi><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mi>a</mi></mrow></math></span> 指出最优方向是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003A3;</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>a</mi></mrow></math></span>。这一方向上的正倍数都有同一夏普比率。若方向的权重和为正，除以该和便得到总权重为一的切点组合。做空限制生效或借贷利率不同时，须以实际约束重新求解。</p>
+</section><section class="topic" id="example"><h2>两资产市场的切点组合</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>A、B 方差均为 0.04，协方差为零，预期收益 10%、6%，无风险 2%。算切点和年波动目标 10% 对应配置。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>未归一化权重为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.08</mn><mo>&#x0002F;</mo><mn>0.04</mn><mo>&#x0003D;</mo><mn>2</mn></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.04</mn><mo>&#x0002F;</mo><mn>0.04</mn><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，故切点权重为 2/3、1/3，均值 8.67%，波动约 14.91%。投入切点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.10</mn><mo>&#x0002F;</mo><mn>0.1491</mn><mo>&#x02248;</mo><mn>67.1</mn><mi>&#x00025;</mi></mrow></math></span>，其余持无风险资产。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>超额预期收益相同的情形</h2><section class="practice">
+<h3>练习</h3>
+<p>若两项资产的期望超额收益率都变为 4%，重新求切点组合的权重和波动率。要把波动率控制在 10%，应把多少资金投入该组合？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>两项原始权重相等，切点各占一半，波动约 14.14%，目标 10% 对应约 70.7% 投入风险组合。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 无风险资产、资本配置线与切点组合</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-efficient-frontier.html">2.1 两项风险资产的均值–方差优化与有效前沿<span>投资学与资产定价 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/investments-capm.html">《投资学与资产定价》2.3 市场出清 (market clearing)、市场组合与资本资产定价模型 (CAPM) 中的贝塔 (beta) 和系统性风险</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不同风险偏好者可选择相同风险篮子？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>在共同预期和同一借贷利率下，斜率较高的线在给定正波动时提供较高均值；偏好影响线上选点。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

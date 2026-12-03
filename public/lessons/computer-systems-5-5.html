@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.5 模块化与接口契约 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.5 模块化与接口契约</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-1-4.html">1.4 用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-2.html">2.2 软件测试与调试<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-5-6.html">《计算机基础与系统》2.6 持续集成 (continuous integration, CI) 与构建 (build)</a></li><li><a href="../lessons/computer-systems-5-7.html">《计算机基础与系统》2.7 需求追踪 (requirements traceability) 与软件演进 (software evolution)</a></li><li><a href="../lessons/computer-systems-8-3.html">《计算机基础与系统》3.3 应用接口 (application programming interface, API) 与会话 (session)</a></li><li><a href="../lessons/computer-systems-10-1.html">《计算机基础与系统》4.1 威胁建模 (threat modeling) 与信任边界 (trust boundary)</a></li><li><a href="../lessons/systems-api-evolution.html">《计算机基础与系统》5.1 接口演进 (API evolution)、兼容性 (compatibility) 与契约测试 (contract testing)</a></li><li><a href="../lessons/distributed-rpc.html">《分布式系统》1.3 远程过程调用 (remote procedure call, RPC) 与失败语义 (failure semantics)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+      <details><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details open><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">模块化与接口契约</a></li><li><a href="#method">前置条件、后置条件与可观察状态</a></li><li><a href="#mechanism">库存扣减的状态转移与失败原子性</a></li><li><a href="#example">例题 · 库存扣减的失败原子性</a></li><li><a href="#exercise">练习 · 部分交付契约</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.5</span> 软件工程实践</p>
+        <h1>模块化与接口契约</h1>
+        <p class="translation" lang="en">(Modularity and interface contracts)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-1-4.html">《计算机基础与系统》1.4 用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</a></li><li><a href="../lessons/computer-systems-5-2.html">《计算机基础与系统》2.2 软件测试 (software testing) 与调试 (debugging)</a></li></ul></section><p><strong>行为替换</strong>　若库存模块从内存数组改用数据库，订单模块应当还能按原先的约定判断一笔采购是否成功。要使两种实现可替换，双方必须共享一个可以观察和验证的行为约定。接口契约（interface contract）由此把模块间的依赖限制在可见的输入、结果和状态变化上。</p>
+<section class="topic" id="concept"><h2>模块化与接口契约</h2><div class="formal definition">
+<h3>定义 2.5.1</h3>
+<p>接口契约 (interface contract) 规定可接受输入、成功后的状态、失败后状态与可观察返回值。模块化 (modularity) 让调用者依此使用功能，无须依赖内部表示。</p>
+</div>
+<p>库存模块可以更换内部数据结构，但订单模块需要知道调用成功、资源不足和重试分别意味着什么。</p>
+</section><section class="topic" id="method"><h2>前置条件、后置条件与可观察状态</h2><p>用前置条件描述允许请求，用后置条件检查结果；特别列出发生错误时哪些状态允许改变。用两个不同实现跑同一批契约用例。</p>
+<p><strong>替换原则</strong>　假设库存接口允许正整数数量，且规定库存不足时整笔失败。新实现在缺货时自动交付剩余件数，会使调用方收到三件货却仍按「操作失败」进行第二次采购。即便接口名称和返回值类型相同，这种替换也改变了可观察行为。要支持部分交付，结果还需说明实际数量，并明确剩余请求是否仍有效。</p>
+<p><strong>并发契约</strong>　两位调用者同时购买最后一件商品。若接口只保证单次读取和单次写入各自安全，两位调用者都可能先读到一件，再各自把库存写成零。最终库存非负，却有两次成功承诺。较强的契约要求每次扣减整体上可解释为在调用期间某一时刻发生的操作，因此至多一人成功。这一要求限制了操作对外的可见效果，具体实现可用合适的锁或事务来满足。</p>
+</section><section class="topic" id="mechanism"><h2>库存扣减的状态转移与失败原子性</h2><p>设调用前库存为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span>，请求数量为正整数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>。当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo>&#x02264;</mo><mi>s</mi></mrow></math></span> 时返回成功，并要求下一次观察到库存 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x02212;</mo><mi>q</mi></mrow></math></span>；当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo>&#x0003E;</mo><mi>s</mi></mrow></math></span> 时返回缺货，并要求库存仍为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span>。这两个分支同时约束返回值与外界可见的状态。零件和负数输入需要单独的前置条件，否则“减去负数”会产生补货效果。</p>
+<p>若接口没有直接查询库存的操作，可给库存 3 的对象先申请 4 件，再申请 3 件，通过第二次操作的成败检验第一次失败后的状态。这样测试无需知道模块使用数组还是数据库。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>库存扣减的失败原子性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>库存为 3。契约规定请求 4 件时报告不足且库存不变。两个实现分别返回“不足”后保留 3 和 0，哪个合规？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>失败返回相同，但失败后状态也是契约。只有保留 3 的实现合规。随后再请求 3 件，成功与否可从外部区分二者。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 部分交付契约</h2><section class="practice">
+<p>若业务允许交付已有的 3 件，接口至少应增加什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>返回实际交付量以及剩余需求，让调用方清楚还缺 1 件，并定义更新后的库存为 0。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.5 模块化与接口契约</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-1-4.html">1.4 用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-2.html">2.2 软件测试与调试<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-5-6.html">《计算机基础与系统》2.6 持续集成 (continuous integration, CI) 与构建 (build)</a></li><li><a href="../lessons/computer-systems-5-7.html">《计算机基础与系统》2.7 需求追踪 (requirements traceability) 与软件演进 (software evolution)</a></li><li><a href="../lessons/computer-systems-8-3.html">《计算机基础与系统》3.3 应用接口 (application programming interface, API) 与会话 (session)</a></li><li><a href="../lessons/computer-systems-10-1.html">《计算机基础与系统》4.1 威胁建模 (threat modeling) 与信任边界 (trust boundary)</a></li><li><a href="../lessons/systems-api-evolution.html">《计算机基础与系统》5.1 接口演进 (API evolution)、兼容性 (compatibility) 与契约测试 (contract testing)</a></li><li><a href="../lessons/distributed-rpc.html">《分布式系统》1.3 远程过程调用 (remote procedure call, RPC) 与失败语义 (failure semantics)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能让调用者直接修改模块内部的库存数组？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>调用者可能跳过容量和一致性检查，使对外承诺失效。通过规定的操作更新才能集中维护不变量。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

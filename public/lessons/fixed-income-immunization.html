@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.3 久期免疫与现金流匹配 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 久期免疫与现金流匹配</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-curve-scenarios.html">3.2 凸性、关键利率久期与曲线变形<span>固定收益与利率 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/fixed-income.html">固定收益与利率</a></h2>
+      <details><summary>第 1 章 · 债券现金流与报价</summary><ol class="contents"><li><a href="../lessons/fixed-income-bond-price.html"><span class="lesson-number">1.1</span><span>票息、本金与债券定价</span></a></li><li><a href="../lessons/fixed-income-ytm.html"><span class="lesson-number">1.2</span><span>到期收益率、应计利息与净价</span></a></li></ol></details><details><summary>第 2 章 · 利率曲线怎样构造</summary><ol class="contents"><li><a href="../lessons/fixed-income-spot-curve.html"><span class="lesson-number">2.1</span><span>即期利率、零息曲线与逐步剥离法</span></a></li><li><a href="../lessons/fixed-income-forward-rates.html"><span class="lesson-number">2.2</span><span>远期利率与期限溢价</span></a></li></ol></details><details open><summary>第 3 章 · 利率变动与风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-duration.html"><span class="lesson-number">3.1</span><span>麦考利久期、修正久期与基点价值</span></a></li><li><a href="../lessons/fixed-income-curve-scenarios.html"><span class="lesson-number">3.2</span><span>凸性、关键利率久期与曲线变形</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.3</span><span>久期免疫与现金流匹配</span></a></li></ol></details><details><summary>第 4 章 · 信用与市场流动性</summary><ol class="contents"><li><a href="../lessons/fixed-income-credit.html"><span class="lesson-number">4.1</span><span>信用利差、违约与回收率</span></a></li><li><a href="../lessons/fixed-income-repo.html"><span class="lesson-number">4.2</span><span>回购协议、质押品与折扣</span></a></li></ol></details><details><summary>第 5 章 · 从报价校准曲线到组合风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-multicurve.html"><span class="lesson-number">5.1</span><span>多曲线估值、折现曲线与远期曲线</span></a></li><li><a href="../lessons/fixed-income-curve-calibration.html"><span class="lesson-number">5.2</span><span>曲线校准、形状限制与校准残差</span></a></li><li><a href="../lessons/fixed-income-credit-intensity.html"><span class="lesson-number">5.3</span><span>违约强度、存活概率与回收约定</span></a></li><li><a href="../lessons/fixed-income-advanced-study.html"><span class="lesson-number">5.4</span><span>曲线情景、关键期限敞口与重估验证</span></a></li><li><a href="../lessons/fixed-income-advanced-study-mastery.html"><span class="lesson-number">5.5</span><span>贴现远期与指数远期</span></a></li><li><a href="../lessons/fixed-income-callable-tree.html"><span class="lesson-number">5.6</span><span>选读 · 短利率树、可赎回债券与有效久期</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">资产负债免疫与现值匹配</a></li><li><a href="#derivation">久期匹配的一阶抵消</a></li><li><a href="#example">两个期限零息债的负债对冲</a></li><li><a href="#exercise">现金流匹配与再平衡</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.3</span> 利率变动与风险</p>
+        <h1>久期免疫与现金流匹配</h1>
+        <p class="translation" lang="en">(Duration Immunization and Cash-Flow Matching)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/fixed-income-curve-scenarios.html">《固定收益与利率》3.2 凸性 (convexity)、关键利率久期 (key-rate duration) 与曲线变形 (curve shift)</a></li></ul></section><p><strong>免疫</strong>　利率免疫（immunization）是通过配置资产，使资产价值相对给定负债在规定利率变化下保持稳定。若负债以未来固定现金流表示，今天资产与负债等值只解决了当前资金缺口，未来的小幅利率变动仍可能重新打开缺口。</p>
+<section class="topic" id="method"><h2>资产负债免疫与现值匹配</h2><p>若资产负债现金流确定，收益率平行小幅变动，可使两边现值相等、货币久期也相等，使盈余一阶敏感度为零。应复核凸性与时间推移并定期再平衡。现金流匹配直接在各负债日期配足同币种、同信用条件的现金，减少未来再投资依赖。</p>
+<p><strong>盈余的导数</strong>　令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，在基准收益率下 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。平行小幅变动的一阶影响为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>S</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>A</mi><msub><mi>D</mi><mi>A</mi></msub><mo>&#x0002B;</mo><mi>L</mi><msub><mi>D</mi><mi>L</mi></msub></mrow></math></span>，因此若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>L</mi></mrow></math></span> 且修正久期相同，就有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>S</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。这项保证只针对指定的平移方向。取一笔两年负债和若干一、三年资产时，若市场只改变两年期利率，资产现金流未必产生对应变化。逐日期现金流完全匹配可消去更多定价方向，前提是能够交易到所需支付且没有信用差异。</p>
+</section><section class="topic" id="derivation"><h2>久期匹配的一阶抵消</h2><p>设资产与负债现值均为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math></span>，修正久期各为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>A</mi></msub><mo>&#x0002C;</mo><msub><mi>D</mi><mi>L</mi></msub></mrow></math></span>。对同样的平行小冲击 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>y</mi></mrow></math></span>，资产减负债的价值变化约为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>D</mi><mi>A</mi></msub><mo>&#x02212;</mo><msub><mi>D</mi><mi>L</mi></msub><mo stretchy="false">&#x00029;</mo><mi>&#x00394;</mi><mi>y</mi></mrow></math></span>。久期相等时首阶项为零，但二阶近似还留有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>C</mi><mi>A</mi></msub><mo>&#x02212;</mo><msub><mi>C</mi><mi>L</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><mi>y</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>。此外，若一年与三年利率分别移动，不同到期现金的变动就不再是共同的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>y</mi></mrow></math></span>；逐笔支付相同的组合不依赖这项平移假设。</p>
+</section><section class="topic" id="example"><h2>两个期限零息债的负债对冲</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>两年后固定负债现值 100，平坦年复利曲线。用一年、三年零息债按现值配比做局部免疫。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>设一年债现值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>，三年债 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mo>&#x02212;</mo><mi>x</mi></mrow></math></span>。共同的修正因子可约去，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo><mn>3</mn><mo stretchy="false">&#x00028;</mo><mn>100</mn><mo>&#x02212;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>200</mn></mrow></math></span>，故各配 50。资产现值和现金流平均期限均已匹配。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>现金流匹配与再平衡</h2><section class="practice">
+<h3>练习</h3>
+<p>若可买到与负债同日到期的两年期无违约零息债，应按什么金额确定面额？这种安排消除了原组合的哪种再投资风险？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>买足其到期面额等于负债，可逐笔现金流匹配；无需依赖一年债到期后的再投资来支付两年负债。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 久期免疫与现金流匹配</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-curve-scenarios.html">3.2 凸性、关键利率久期与曲线变形<span>固定收益与利率 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能用原配比应付所有曲线变形？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>短、长节点可独立移动。上例资产暴露在一年和三年，负债暴露在两年，平移下抵消不代表每个节点都抵消。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

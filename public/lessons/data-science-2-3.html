@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 分组聚合与指标口径 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 分组聚合与指标口径</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-2-2.html">2.2 连接、主键与基数<span>数据科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-2-4.html">《数据科学》2.4 数据质量检查 (data quality check) 与可复现清洗 (reproducible cleaning)</a></li><li><a href="../lessons/data-science-3-2.html">《数据科学》3.2 关联 (association)、分组比较 (group comparison) 与辛普森悖论 (Simpson&#x27;s paradox)</a></li><li><a href="../lessons/data-science-4-2.html">《数据科学》4.2 随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应 (ATE)</a></li><li><a href="../lessons/data-science-5-1.html">《数据科学》5.1 时间戳 (timestamp)、时间窗口 (time window) 与同期比较 (period comparison)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-science.html">数据科学</a></h2>
+      <details><summary>第 1 章 · 从问题到可用的记录</summary><ol class="contents"><li><a href="../lessons/data-science-1-1.html"><span class="lesson-number">1.1</span><span>分析问题、观测单位与总体</span></a></li><li><a href="../lessons/data-science-1-2.html"><span class="lesson-number">1.2</span><span>抽样、覆盖偏差与非响应</span></a></li><li><a href="../lessons/data-science-1-3.html"><span class="lesson-number">1.3</span><span>数据来源、数据字典与使用许可</span></a></li><li><a href="../lessons/data-science-1-4.html"><span class="lesson-number">1.4</span><span>数据生成过程、测量有效性与观测误差</span></a></li></ol></details><details open><summary>第 2 章 · 怎样整理并核对数据</summary><ol class="contents"><li><a href="../lessons/data-science-2-1.html"><span class="lesson-number">2.1</span><span>整洁数据、类型与缺失值</span></a></li><li><a href="../lessons/data-science-2-2.html"><span class="lesson-number">2.2</span><span>连接、主键与基数</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>分组聚合与指标口径</span></a></li><li><a href="../lessons/data-science-2-4.html"><span class="lesson-number">2.4</span><span>数据质量检查与可复现清洗</span></a></li><li><a href="../lessons/data-science-2-5.html"><span class="lesson-number">2.5</span><span>缺失机制与插补</span></a></li></ol></details><details><summary>第 3 章 · 用图和统计量读懂数据</summary><ol class="contents"><li><a href="../lessons/data-science-3-1.html"><span class="lesson-number">3.1</span><span>探索性数据分析与分布</span></a></li><li><a href="../lessons/data-science-3-2.html"><span class="lesson-number">3.2</span><span>关联、分组比较与辛普森悖论</span></a></li><li><a href="../lessons/data-science-3-3.html"><span class="lesson-number">3.3</span><span>分析图表与不确定性区间</span></a></li></ol></details><details><summary>第 4 章 · 怎样用数据支持结论</summary><ol class="contents"><li><a href="../lessons/data-science-4-1.html"><span class="lesson-number">4.1</span><span>重抽样与置换检验</span></a></li><li><a href="../lessons/data-science-4-2.html"><span class="lesson-number">4.2</span><span>随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应</span></a></li><li><a href="../lessons/data-science-4-3.html"><span class="lesson-number">4.3</span><span>混杂、因果图与观察性研究</span></a></li><li><a href="../lessons/data-science-4-4.html"><span class="lesson-number">4.4</span><span>双重差分、面板数据与固定效应</span></a></li><li><a href="../lessons/data-science-4-5.html"><span class="lesson-number">4.5</span><span>工具变量与识别假设</span></a></li><li><a href="../lessons/data-science-4-6.html"><span class="lesson-number">4.6</span><span>生存分析、右删失与 Kaplan–Meier 估计</span></a></li></ol></details><details><summary>第 5 章 · 会变化的数据怎样比较</summary><ol class="contents"><li><a href="../lessons/data-science-5-1.html"><span class="lesson-number">5.1</span><span>时间戳、时间窗口与同期比较</span></a></li><li><a href="../lessons/data-science-5-2.html"><span class="lesson-number">5.2</span><span>队列分析、留存与分组构成</span></a></li><li><a href="../lessons/data-science-5-3.html"><span class="lesson-number">5.3</span><span>变更评估与持续分析</span></a></li><li><a href="../lessons/data-science-5-4.html"><span class="lesson-number">5.4</span><span>时点数据与信息可得时间</span></a></li><li><a href="../lessons/data-science-5-5.html"><span class="lesson-number">5.5</span><span>特征准备与预测基线</span></a></li></ol></details><details><summary>第 6 章 · 怎样交付可复查的数据分析</summary><ol class="contents"><li><a href="../lessons/data-science-6-1.html"><span class="lesson-number">6.1</span><span>可复现分析与数据版本</span></a></li><li><a href="../lessons/data-science-6-2.html"><span class="lesson-number">6.2</span><span>沟通不确定性与数据伦理</span></a></li><li><a href="../lessons/data-science-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与分析报告</span></a></li></ol></details><details><summary>第 7 章 · 从研究设计到可复核的因果结论</summary><ol class="contents"><li><a href="../lessons/data-science-estimand.html"><span class="lesson-number">7.1</span><span>潜在结果、估计目标与目标人群的界定</span></a></li><li><a href="../lessons/data-science-identification.html"><span class="lesson-number">7.2</span><span>后门调整、可交换性与正值性</span></a></li><li><a href="../lessons/data-science-doubly-robust.html"><span class="lesson-number">7.3</span><span>逆概率加权、双重稳健估计与交叉拟合</span></a></li><li><a href="../lessons/data-science-robustness-audit.html"><span class="lesson-number">7.4</span><span>未测混杂、敏感性分析与可迁移性</span></a></li><li><a href="../lessons/data-science-study-package.html"><span class="lesson-number">7.5</span><span>研究复现与独立复核</span></a></li><li><a href="../lessons/data-science-study-package-mastery.html"><span class="lesson-number">7.6</span><span>失访下的部分识别与敏感性分析</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">分子事件、分母单位与汇总比率</a></li><li><a href="#understanding">分组率的加权分解</a></li><li><a href="#example">例题 · 平均日转化率与整体到访转化率</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.3</span> 怎样整理并核对数据</p>
+        <h1>分组聚合与指标口径</h1>
+        <p class="translation" lang="en">(Grouped summaries and metric definitions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-science-2-2.html">《数据科学》2.2 连接 (join)、主键 (primary key) 与基数 (cardinality)</a></li></ul></section><p><strong>比率的目标量</strong>　比率（ratio）用一个量相对于另一个量来表达强度或份额。借阅转化率若按到访计，便是发生借阅的到访数除以符合条件的到访总数；若按会员计，同一人重复来馆的权重就会改变。分类求平均之前，应先说明希望从所有到访、所有人还是所有日期中随机抽一个单位。</p>
+<section class="topic" id="method"><h2>分子事件、分母单位与汇总比率</h2><p>先定义资格、分子事件、分母单位和时间窗。汇总分组率时，若目标是所有记录上的比例，要先分别加分子、分母再相除，相当于按各组分母加权。若每组应等权，则应明确它代表的另一个目标。去重会员数也不能跨天直接相加，因为同一人可以重复出现。</p>
+<p>很多指标不能只凭分组后的百分数再次汇总。两个分馆都报 50% 和 80%，若分母规模分别为 10 和 100，总率更接近 80%；分母规模交换，总率就更接近 50%。因此向上汇总的汇总表应尽可能同时保留分子和分母。对于跨天去重人数，还必须掌握成员交集。集合恒等式 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>A</mi><mo>&#x0222A;</mo><mi>B</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x0007C;</mo><mi>A</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x0007C;</mo><mi>B</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02212;</mo><mo stretchy="false">&#x0007C;</mo><mi>A</mi><mo>&#x02229;</mo><mi>B</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span> 说明只保留两个日计数，往往无法恢复周去重数。</p>
+</section><section class="topic" id="understanding"><h2>分组率的加权分解</h2><p>设第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 天到访 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow></math></span> 次、借阅率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>j</mi></msub></mrow></math></span>。全体到访中的借阅率是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>n</mi><mi>j</mi></msub><msub><mi>r</mi><mi>j</mi></msub><mo>&#x0002F;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>n</mi><mi>j</mi></msub></mrow></math></span>，因为每次到访应有一票。把各天的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>j</mi></msub></mrow></math></span> 直接取平均，则每一天有一票。只有观察量相等或权重差异恰好抵消时，两数才一致。对零到访的日子，日借阅率没有分母，不能默认为零再参与日平均。</p>
+<p>令有到访的日期共 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi></mrow></math></span> 天，记这些日期上的平均量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>n</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>r</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span>。用分母为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi></mrow></math></span> 的经验协方差，则整体到访转化率还可以写成</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>n</mi><mi>j</mi></msub><msub><mi>r</mi><mi>j</mi></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>n</mi><mi>j</mi></msub></mrow></mfrac><mo>&#x0003D;</mo><mover><mi>r</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0002B;</mo><mfrac><mrow><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><msub><mi>n</mi><mi>j</mi></msub><mo>&#x0002C;</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mover><mi>n</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></mfrac><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>推导只用到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>n</mi><mi>r</mi></mrow><mo accent="true">&#x02015;</mo></mover><mo>&#x0003D;</mo><mover><mi>n</mi><mo stretchy="true">&#x000AF;</mo></mover><mspace width="0.167em" /><mover><mi>r</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0002B;</mo><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002C;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。这个表示能解释差距的方向。高流量日恰好转化率较低时，两者协方差为负，整体到访转化率就会低于日转化率的算术平均。若报告同时给出这两项，读者还能看出变化来自每天的服务表现，还是到访更多地集中在了某些天。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>平均日转化率与整体到访转化率</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>周一 10 次到访有 9 次借阅；周二 90 次到访有 9 次借阅。求平均日转化率与两天整体到访转化率。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两天的率分别为 90% 和 10%，各算一票得 50%。两天共 100 次到访、18 次借阅，到访等权为 18%。分母较大的周二在后一结果中权重为 90%。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若周一和周二恰有同一批 9 名会员完成借阅，可否报「18 名借阅读者」？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不可。已知的是 18 次发生借阅的到访，按会员去重后只有 9 名借阅读者。还需相同粒度的独立会员到访分母才能报会员转化率。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 分组聚合与指标口径</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-2-2.html">2.2 连接、主键与基数<span>数据科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-2-4.html">《数据科学》2.4 数据质量检查 (data quality check) 与可复现清洗 (reproducible cleaning)</a></li><li><a href="../lessons/data-science-3-2.html">《数据科学》3.2 关联 (association)、分组比较 (group comparison) 与辛普森悖论 (Simpson&#x27;s paradox)</a></li><li><a href="../lessons/data-science-4-2.html">《数据科学》4.2 随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应 (ATE)</a></li><li><a href="../lessons/data-science-5-1.html">《数据科学》5.1 时间戳 (timestamp)、时间窗口 (time window) 与同期比较 (period comparison)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>某天闭馆，0 次到访、0 次借阅，为什么不能报告当天转化率为 0%？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>该比例无定义。汇总全部到访时这天分子分母都不增加；若要算典型开馆日，应事先明确纳入条件。擅自填零会改变按天等权的结果。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

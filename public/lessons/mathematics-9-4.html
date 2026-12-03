@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.1 代数编码与纠错 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 代数编码与纠错</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-3-4.html">2.1 线性方程组、基与秩<span>线性代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-9-3.html">3.1 环、域与素数阶有限域<span>抽象代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/algebra-quotient-ring.html">3.3 环同态、商环与四元域的构造<span>抽象代数 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/algebra-coding-syndromes.html">《抽象代数》4.2 生成矩阵 (generator matrix)、校验矩阵 (parity-check matrix) 与伴随式 (syndrome)</a></li><li><a href="../lessons/information-channel-capacity.html">《信息论》3.2 信道容量 (channel capacity) 与二元对称信道 (binary symmetric channel, BSC)</a></li><li><a href="../lessons/computer-networks-5-1.html">《计算机网络》5.1 链路帧 (link frame)、介质访问控制 (medium access control, MAC) 与差错检测 (error detection)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/abstract-algebra.html">抽象代数</a></h2>
+      <details><summary>第 1 章 · 对称性、群与陪集</summary><ol class="contents"><li><a href="../lessons/mathematics-9-1.html"><span class="lesson-number">1.1</span><span>群、子群与对称性</span></a></li><li><a href="../lessons/algebra-cosets.html"><span class="lesson-number">1.2</span><span>陪集、指数与拉格朗日定理</span></a></li></ol></details><details><summary>第 2 章 · 映射怎样保留运算</summary><ol class="contents"><li><a href="../lessons/mathematics-9-2.html"><span class="lesson-number">2.1</span><span>同态与商群</span></a></li><li><a href="../lessons/algebra-group-action.html"><span class="lesson-number">2.2</span><span>群作用、轨道与稳定子</span></a></li></ol></details><details><summary>第 3 章 · 从环走到域</summary><ol class="contents"><li><a href="../lessons/mathematics-9-3.html"><span class="lesson-number">3.1</span><span>环、域与素数阶有限域</span></a></li><li><a href="../lessons/algebra-quotient-fields.html"><span class="lesson-number">3.2</span><span>多项式环、理想与不可约多项式</span></a></li><li><a href="../lessons/algebra-quotient-ring.html"><span class="lesson-number">3.3</span><span>环同态、商环与四元域的构造</span></a></li></ol></details><details open><summary>第 4 章 · 有限域与纠错码</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>代数编码与纠错</span></a></li><li><a href="../lessons/algebra-coding-syndromes.html"><span class="lesson-number">4.2</span><span>生成矩阵、校验矩阵与伴随式</span></a></li></ol></details><details><summary>第 5 章 · 有限群与 Galois 理论</summary><ol class="contents"><li><a href="../lessons/algebra-sylow.html"><span class="lesson-number">5.1</span><span>Sylow 定理、正规化子与共轭作用</span></a></li><li><a href="../lessons/algebra-field-extensions.html"><span class="lesson-number">5.2</span><span>域扩张、极小多项式与塔式定理</span></a></li><li><a href="../lessons/algebra-splitting-fields.html"><span class="lesson-number">5.3</span><span>分裂域、正规扩张与可分性</span></a></li><li><a href="../lessons/algebra-galois-correspondence.html"><span class="lesson-number">5.4</span><span>Galois 群与基本对应</span></a></li><li><a href="../lessons/algebra-structure-proof.html"><span class="lesson-number">5.5</span><span>根式可解性与可解群</span></a></li><li><a href="../lessons/algebra-structure-proof-mastery.html"><span class="lesson-number">5.6</span><span>双二次扩张的中间域</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">Hamming 距离与唯一纠错半径</a></li><li><a href="#example">例题 · 三重重复码的译码</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.1</span> 有限域与纠错码</p>
+        <h1>代数编码与纠错</h1>
+        <p class="translation" lang="en">(algebraic coding and error correction)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-3-4.html">《线性代数》2.1 线性方程组 (linear system)、基 (basis) 与秩 (rank)</a></li><li><a href="../lessons/mathematics-9-3.html">《抽象代数》3.1 环 (ring)、域 (field) 与素数阶有限域 (finite field of prime order)</a></li></ul></section><p><strong>码与距离</strong>　一个定长码是合法字串构成的集合。Hamming 距离（Hamming distance）数出两个等长串在多少坐标上不同。若错误模型为符号替换，最小码距 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 描述两个不同合法消息的编码至少会相差多少位。</p>
+<section class="topic" id="method"><h2>Hamming 距离与唯一纠错半径</h2><p>能保证检测到至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 个错误，因为它们不可能将一个合法词改成另一个。可保证纠正至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn><mi>&#x0230B;</mi></mrow></math></span> 个，因为这一半径的码球互不相交；超出保证范围可能误纠。</p>
+<p>把半径为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 的两个码球画成一个判断题。若某个接收词同时落入两个码球，它到两个码字分别最多相差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 位。凡是两个码字不同的位置，至少有一侧要与接收词不同，因此两个码字至多相差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>t</mi></mrow></math></span> 位。要排除这种歧义，只需 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>t</mi><mo>&#x0003C;</mo><mi>d</mi></mrow></math></span>。反过来，取一对相距 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 的码字，把不同位置分成大小尽可能接近的两组，逐组取两端的符号，就能造出到两端距离分别为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0230A;</mi><mi>d</mi><mo>&#x0002F;</mo><mn>2</mn><mi>&#x0230B;</mi><mo>&#x0002C;</mo><mi>&#x02308;</mi><mi>d</mi><mo>&#x0002F;</mo><mn>2</mn><mi>&#x02309;</mi></mrow></math></span> 的接收词。</p>
+<p><strong>检测与纠正的区别</strong>　若最小码距为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span>，少于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 个符号翻转无法把一个合法码字直接变成另一个，因而可检测至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 个错误。唯一纠错却要求收到的词至多邻近一个码字，故可保证的纠错半径只有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn><mi>&#x0230B;</mi></mrow></math></span>。三重重复码把 000 改成 011 时能发现发生过错误，但最近邻译码会选择 111，说明检测到不合法与准确恢复原文并非同一目标。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>三重重复码的译码</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>合法词为 000 和 111。收到 101 时，在至多一位翻转的假设下译码。若允许至多两位翻转，列出仍可能是真实发送词的码字，并判断最近邻能否保证正确。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两码字距离为 3。101 距 111 为 1、距 000 为 2，所以一位假设下唯一发送词为 111。若允许两位，000 也可翻到 101，最近邻仍选 111，却不再有必然正确保证。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>在例题仅有的两个合法词 000 和 111 末尾各加一位，使新码字中 1 的总数为偶数。列出新码字并计算最小码距。这个码能保证纠正一位翻转吗？若前三位可以取任意三位串，结论又如何？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>原三重重复码扩展后只有 0000、1111 两个码字，距离为 4，故能保证纠正一位翻转。例如收到 0111，与 1111 相距 1，与 0000 相距 3。若前三位任取，则合法词包括所有含偶数个 1 的四位串。0000 和 0011 都是码字，相距仅 2；任何一次翻转会改变奇偶性，所以最小码距正是 2。此时收到 0001 与这两者都只差一位，无法唯一纠错。</p>
+</details>
+</section>
+<p>相关应用见<a href="algebra-quotient-ring.html">抽象代数 3.3</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 代数编码与纠错</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-3-4.html">2.1 线性方程组、基与秩<span>线性代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-9-3.html">3.1 环、域与素数阶有限域<span>抽象代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/algebra-quotient-ring.html">3.3 环同态、商环与四元域的构造<span>抽象代数 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/algebra-coding-syndromes.html">《抽象代数》4.2 生成矩阵 (generator matrix)、校验矩阵 (parity-check matrix) 与伴随式 (syndrome)</a></li><li><a href="../lessons/information-channel-capacity.html">《信息论》3.2 信道容量 (channel capacity) 与二元对称信道 (binary symmetric channel, BSC)</a></li><li><a href="../lessons/computer-networks-5-1.html">《计算机网络》5.1 链路帧 (link frame)、介质访问控制 (medium access control, MAC) 与差错检测 (error detection)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么纠错保证中出现两倍的错误数？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>同一接收词若离两个码字都至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span>，两码字距离至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>t</mi></mrow></math></span>，故需 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>t</mi><mo>&#x0003C;</mo><mi>d</mi></mrow></math></span> 排除这种重叠。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

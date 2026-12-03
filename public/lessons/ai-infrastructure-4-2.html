@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 在线推理与批量推理 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 在线推理与批量推理</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-2-4.html">2.4 性能剖析与资源预算<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-4-1.html">4.1 模型注册表、版本与别名<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-4-3.html">2.2 超文本传输协议与传输层安全<span>计算机网络 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ai-infrastructure-4-3.html">《AI 工程基础设施》4.3 影子模式 (shadow mode) 与在线评估 (online evaluation)</a></li><li><a href="../lessons/ai-infrastructure-4-5.html">《AI 工程基础设施》4.5 部署配置 (deployment configuration) 与模型压缩 (model compression)</a></li><li><a href="../lessons/ai-infrastructure-4-6.html">《AI 工程基础设施》4.6 键值缓存 (key-value cache, KV cache)、前缀缓存 (prefix caching) 与失效</a></li><li><a href="../lessons/ai-infrastructure-5-1.html">《AI 工程基础设施》5.1 可观测性 (observability)、监控 (monitoring) 与告警 (alerting)</a></li><li><a href="../lessons/ai-infrastructure-5-3.html">《AI 工程基础设施》5.3 服务容量 (service capacity)、限流 (rate limiting) 与尾延迟 (tail latency)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/ai-infrastructure.html">AI 工程基础设施</a></h2>
+      <details><summary>第 1 章 · 数据、实验与复现</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-1-1.html"><span class="lesson-number">1.1</span><span>数据流水线与数据血缘</span></a></li><li><a href="../lessons/ai-infrastructure-1-2.html"><span class="lesson-number">1.2</span><span>随机种子与可复现性</span></a></li><li><a href="../lessons/ai-infrastructure-1-3.html"><span class="lesson-number">1.3</span><span>实验追踪、版本控制与产物</span></a></li><li><a href="../lessons/ai-infrastructure-1-4.html"><span class="lesson-number">1.4</span><span>数据契约与特征一致性</span></a></li></ol></details><details><summary>第 2 章 · 计算资源、运行环境与调度</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-2-1.html"><span class="lesson-number">2.1</span><span>中央处理器、图形处理器与显存</span></a></li><li><a href="../lessons/ai-infrastructure-2-2.html"><span class="lesson-number">2.2</span><span>容器、依赖锁定与环境隔离</span></a></li><li><a href="../lessons/ai-infrastructure-2-3.html"><span class="lesson-number">2.3</span><span>作业调度、排队与超时</span></a></li><li><a href="../lessons/ai-infrastructure-2-4.html"><span class="lesson-number">2.4</span><span>性能剖析与资源预算</span></a></li></ol></details><details><summary>第 3 章 · 规模化训练与产物管理</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-3-1.html"><span class="lesson-number">3.1</span><span>数据并行与梯度聚合</span></a></li><li><a href="../lessons/ai-infrastructure-3-2.html"><span class="lesson-number">3.2</span><span>模型并行与混合精度</span></a></li><li><a href="../lessons/ai-infrastructure-state-sharding.html"><span class="lesson-number">3.3</span><span>训练状态分片与峰值显存</span></a></li><li><a href="../lessons/ai-infrastructure-3-3.html"><span class="lesson-number">3.4</span><span>检查点与训练恢复</span></a></li><li><a href="../lessons/ai-infrastructure-3-4.html"><span class="lesson-number">3.5</span><span>流水线编排与产物验证</span></a></li></ol></details><details open><summary>第 4 章 · 模型怎样上线</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-4-1.html"><span class="lesson-number">4.1</span><span>模型注册表、版本与别名</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>在线推理与批量推理</span></a></li><li><a href="../lessons/ai-infrastructure-4-3.html"><span class="lesson-number">4.3</span><span>影子模式与在线评估</span></a></li><li><a href="../lessons/ai-infrastructure-4-4.html"><span class="lesson-number">4.4</span><span>灰度发布与回滚</span></a></li><li><a href="../lessons/ai-infrastructure-4-5.html"><span class="lesson-number">4.5</span><span>部署配置与模型压缩</span></a></li><li><a href="../lessons/ai-infrastructure-4-6.html"><span class="lesson-number">4.6</span><span>键值缓存、前缀缓存与失效</span></a></li><li><a href="../lessons/ai-infrastructure-4-7.html"><span class="lesson-number">4.7</span><span>在线对照实验、分配单位与效果评估</span></a></li></ol></details><details><summary>第 5 章 · 怎样看出线上有问题</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-5-1.html"><span class="lesson-number">5.1</span><span>可观测性、监控与告警</span></a></li><li><a href="../lessons/ai-infrastructure-5-2.html"><span class="lesson-number">5.2</span><span>配置管理与配置漂移</span></a></li><li><a href="../lessons/ai-infrastructure-5-3.html"><span class="lesson-number">5.3</span><span>服务容量、限流与尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-5-4.html"><span class="lesson-number">5.4</span><span>服务等级目标与线上漂移</span></a></li><li><a href="../lessons/infra-delayed-label-retraining.html"><span class="lesson-number">5.5</span><span>标签延迟下的重训触发、影子评估与回滚条件</span></a></li><li><a href="../lessons/ai-infrastructure-5-5.html"><span class="lesson-number">5.6</span><span>错误预算与燃尽率</span></a></li><li><a href="../lessons/ai-infrastructure-5-6.html"><span class="lesson-number">5.7</span><span>多租户、容量规划与资源配额</span></a></li><li><a href="../lessons/ai-infrastructure-5-7.html"><span class="lesson-number">5.8</span><span>分布式追踪与单位请求成本</span></a></li></ol></details><details><summary>第 6 章 · 故障恢复与发布验收</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-6-1.html"><span class="lesson-number">6.1</span><span>备份、恢复点目标与恢复时间目标</span></a></li><li><a href="../lessons/ai-infrastructure-6-2.html"><span class="lesson-number">6.2</span><span>事件响应与证据保全</span></a></li><li><a href="../lessons/ai-infrastructure-6-3.html"><span class="lesson-number">6.3</span><span>访问控制与供应链验证</span></a></li><li><a href="../lessons/ai-infrastructure-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与发布验收</span></a></li></ol></details><details><summary>第 7 章 · 检索基础设施与索引演进</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-7-1.html"><span class="lesson-number">7.1</span><span>向量索引、近似近邻搜索与召回–延迟权衡</span></a></li><li><a href="../lessons/ai-infrastructure-7-2.html"><span class="lesson-number">7.2</span><span>索引版本、数据新鲜度与删除可见性</span></a></li><li><a href="../lessons/ai-infrastructure-7-3.html"><span class="lesson-number">7.3</span><span>索引重建、并行写入与一致切换</span></a></li><li><a href="../lessons/ai-infrastructure-7-4.html"><span class="lesson-number">7.4</span><span>检索服务验收与可观测性</span></a></li></ol></details><details><summary>第 8 章 · 训练扩展与推理服务容量</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-training-scaling.html"><span class="lesson-number">8.1</span><span>扩展效率、通信重叠与瓶颈</span></a></li><li><a href="../lessons/ai-infrastructure-inference-budget.html"><span class="lesson-number">8.2</span><span>预填充、解码、连续批处理与分页缓存</span></a></li><li><a href="../lessons/ai-infrastructure-latency-reliability.html"><span class="lesson-number">8.3</span><span>尾部延迟、排队效应与过载控制</span></a></li><li><a href="../lessons/ai-infrastructure-version-protocol.html"><span class="lesson-number">8.4</span><span>跨版本兼容性与回滚验证</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report-mastery.html"><span class="lesson-number">8.5</span><span>并行扇出与相关尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report.html"><span class="lesson-number">8.6</span><span>容量验收与运行证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">在线截止时间与离线批吞吐</a></li><li><a href="#example">交互式服务与夜间推理作业</a></li><li><a href="#exercise">动态凑批的最大等待</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 模型怎样上线</p>
+        <h1>在线推理与批量推理</h1>
+        <p class="translation" lang="en">(online inference and batch inference)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/ai-infrastructure-2-4.html">《AI 工程基础设施》2.4 性能剖析 (profiling) 与资源预算 (resource budget)</a></li><li><a href="../lessons/ai-infrastructure-4-1.html">《AI 工程基础设施》4.1 模型注册表 (model registry)、版本 (version) 与别名 (alias)</a></li><li><a href="../lessons/computer-systems-4-3.html">《计算机网络》2.2 超文本传输协议 (Hypertext Transfer Protocol, HTTP) 与传输层安全 (Transport Layer Security, TLS)</a></li></ul></section><p><strong>服务形态</strong>　在线推理（online inference）在请求到达后产生及时可用的回应，批量推理（batch inference）对一批已知输入计算结果并在约定日期前交付。选择反映上游如何使用结果，计算相同模型并不要求使用相同排队策略。</p>
+<section class="topic" id="method"><h2>在线截止时间与离线批吞吐</h2><p>对于在线服务，应从请求一到达就开始计时，拒绝与超时也要留在服务评价的分母。离线任务可先固定样本总数及截止时间，在这段窗口内逐分区调度，核对最终成功输出的样本数。</p>
+<p>合批可摊薄固定开销，却增加等待。批任务还要维护输入与输出 ID 对齐、重试去重以及失败分区的处理记录。只用平均每条计算时间无法判断用户体验。</p>
+<p><strong>时间预算</strong>　若单请求硬截止为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span>，已消耗上游处理 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mi>u</mi></msub></mrow></math></span>，还需模型计算 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mi>m</mi></msub></mrow></math></span> 与回传 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mi>o</mi></msub></mrow></math></span>，可用于等待拼批的时间最多为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo>&#x02212;</mo><msub><mi>t</mi><mi>u</mi></msub><mo>&#x02212;</mo><msub><mi>t</mi><mi>m</mi></msub><mo>&#x02212;</mo><msub><mi>t</mi><mi>o</mi></msub></mrow></math></span>。这里的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mi>m</mi></msub><mo>&#x0002C;</mo><msub><mi>t</mi><mi>o</mi></msub></mrow></math></span> 只有在作为有效上界时才支持硬保证，平均值只适合估计。离线批次则可按总样本量、可用并行数与尾批耗时估计完工时间，失败重跑时需保存逐样本稳定标识，以区别遗漏与重复输出。</p>
+<p><strong>批次的最慢请求</strong>　若调度器必须等四条请求到齐才提交批次，而请求每 5 ms 到一条，从第一条到第四条需等 15 ms。即使四条能在设备上同时于 6 ms 内执行完，第一条从入队到拿回结果已用 21 ms，第四条却只用 6 ms。当时限为 15 ms，应在最早请求的剩余预算耗尽前发出未满的批次。以固定的四条请求全部预置后开始计时，只测到了设备吞吐，无法证实上述在线时限。</p>
+</section><section class="topic" id="example"><h2>交互式服务与夜间推理作业</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>某模型一次调用固定耗时 4 ms，另加每条输入 1 ms。在线请求单条立即处理。夜间已有 100 条，每批 20 条，五批顺序执行。忽略排队，求在线请求延迟、整个夜间任务耗时和每条均摊耗时。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>在线立即处理单条耗 5 ms。批任务每批 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mo>&#x0002B;</mo><mn>20</mn><mo>&#x0003D;</mo><mn>24</mn></mrow></math></span> ms，顺序五批共 120 ms，即每条平均 1.2 ms。若在线也等满 20 条，实际首请求延迟还要加凑批等待，不能报 1.2 ms 作为用户延迟。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>动态凑批的最大等待</h2><section class="practice">
+<h3>练习</h3>
+<p>若实时请求只能等 3 ms 凑批，应如何配置？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>设置批等待上限，到时即按当前队列发送，按到达率实测实际批大小与尾延迟。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 在线推理与批量推理</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-2-4.html">2.4 性能剖析与资源预算<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-4-1.html">4.1 模型注册表、版本与别名<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-4-3.html">2.2 超文本传输协议与传输层安全<span>计算机网络 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ai-infrastructure-4-3.html">《AI 工程基础设施》4.3 影子模式 (shadow mode) 与在线评估 (online evaluation)</a></li><li><a href="../lessons/ai-infrastructure-4-5.html">《AI 工程基础设施》4.5 部署配置 (deployment configuration) 与模型压缩 (model compression)</a></li><li><a href="../lessons/ai-infrastructure-4-6.html">《AI 工程基础设施》4.6 键值缓存 (key-value cache, KV cache)、前缀缓存 (prefix caching) 与失效</a></li><li><a href="../lessons/ai-infrastructure-5-1.html">《AI 工程基础设施》5.1 可观测性 (observability)、监控 (monitoring) 与告警 (alerting)</a></li><li><a href="../lessons/ai-infrastructure-5-3.html">《AI 工程基础设施》5.3 服务容量 (service capacity)、限流 (rate limiting) 与尾延迟 (tail latency)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么批任务重试时要用稳定输出键？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>一次失败后重算可能重复写入成功部分，输入 ID 加模型版本可标识同一预测并避免重复。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

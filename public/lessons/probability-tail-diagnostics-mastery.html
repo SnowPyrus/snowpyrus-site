@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.6 重复试验的尾概率与依赖 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.6 重复试验的尾概率与依赖</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/probability-independence.html">1.3 独立性与全概率公式<span>概率论 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ai-infrastructure-capacity-report-mastery.html">《AI 工程基础设施》8.5 并行扇出与相关尾延迟 (fan-out and dependent tails)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/probability-theory.html">概率论</a></h2>
+      <details><summary>第 1 章 · 随机试验与条件概率</summary><ol class="contents"><li><a href="../lessons/probability-events.html"><span class="lesson-number">1.1</span><span>样本空间、事件与概率公理</span></a></li><li><a href="../lessons/mathematics-5-1.html"><span class="lesson-number">1.2</span><span>条件概率与贝叶斯公式</span></a></li><li><a href="../lessons/probability-independence.html"><span class="lesson-number">1.3</span><span>独立性与全概率公式</span></a></li></ol></details><details><summary>第 2 章 · 随机变量、分布与尾部</summary><ol class="contents"><li><a href="../lessons/mathematics-5-2.html"><span class="lesson-number">2.1</span><span>随机变量、期望与方差</span></a></li><li><a href="../lessons/mathematics-5-3.html"><span class="lesson-number">2.2</span><span>常见分布与概率密度</span></a></li><li><a href="../lessons/probability-distribution-functions.html"><span class="lesson-number">2.3</span><span>累积分布函数与分布变换</span></a></li><li><a href="../lessons/mathematics-5-11.html"><span class="lesson-number">2.4</span><span>分位数、尾部概率与分位数损失</span></a></li></ol></details><details><summary>第 3 章 · 联合结构与条件化</summary><ol class="contents"><li><a href="../lessons/mathematics-5-4.html"><span class="lesson-number">3.1</span><span>联合分布、条件期望与协方差</span></a></li><li><a href="../lessons/probability-covariance-projection.html"><span class="lesson-number">3.2</span><span>全期望公式与全方差公式</span></a></li><li><a href="../lessons/probability-joint-density.html"><span class="lesson-number">3.3</span><span>联合密度与独立随机变量之和</span></a></li></ol></details><details><summary>第 4 章 · 大样本规律</summary><ol class="contents"><li><a href="../lessons/probability-concentration.html"><span class="lesson-number">4.1</span><span>马尔可夫不等式与切比雪夫不等式</span></a></li><li><a href="../lessons/mathematics-5-5.html"><span class="lesson-number">4.2</span><span>大数定律与中心极限定理</span></a></li><li><a href="../lessons/probability-convergence-modes.html"><span class="lesson-number">4.3</span><span>依概率收敛、依分布收敛与标准化</span></a></li></ol></details><details open><summary>第 5 章 · 从极限定理到概率保证</summary><ol class="contents"><li><a href="../lessons/probability-moments-functions.html"><span class="lesson-number">5.1</span><span>特征函数与矩母函数</span></a></li><li><a href="../lessons/probability-borel-cantelli.html"><span class="lesson-number">5.2</span><span>Borel–Cantelli 引理与几乎必然收敛</span></a></li><li><a href="../lessons/probability-clt-proof.html"><span class="lesson-number">5.3</span><span>Lévy 连续性定理与中心极限定理证明</span></a></li><li><a href="../lessons/probability-exponential-bounds.html"><span class="lesson-number">5.4</span><span>Chernoff 界、次高斯与 Hoeffding 不等式</span></a></li><li><a href="../lessons/probability-tail-diagnostics.html"><span class="lesson-number">5.5</span><span>尾概率保证与重尾反例</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.6</span><span>重复试验的尾概率与依赖</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">联合依赖与重复失效的概率界</a></li><li><a href="#example">例题 · 备份失效中的依赖结构</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.6</span> 从极限定理到概率保证</p>
+        <h1>重复试验的尾概率与依赖</h1>
+        <p class="translation" lang="en">(tail probabilities under dependence)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/probability-independence.html">《概率论》1.3 独立性 (independence) 与全概率公式 (law of total probability)</a></li></ul></section><p><strong>重复风险</strong>　若重复操作的各次失败概率均为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>，端点事件可以是「至少一次失败」或「全部失败」。两者都依赖联合分布。独立时前者为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></msup></mrow></math></span>，后者为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>p</mi><mi>n</mi></msup></mrow></math></span>。共享环境可能使这两个公式都失效。</p>
+<section class="topic" id="method"><h2>联合依赖与重复失效的概率界</h2><p>完全共享同一故障源时，所有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>i</mi></msub></mrow></math></span> 可是同一个事件，故至少一次与全部失败的概率都为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>。独立时全部失败为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>p</mi><mi>n</mi></msup></mrow></math></span>。应先写清报告讨论哪一个事件。</p>
+<p>只知边际概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 时，两个极端可用同一个均匀随机数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x02208;</mo><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span> 构造。若每次都在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x0003C;</mo><mi>p</mi></mrow></math></span> 时失败，所有失败重叠，联合失败概率是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mi>p</mi><mo>&#x02264;</mo><mn>1</mn></mrow></math></span>，让第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 次只在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x02208;</mo><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mi>p</mi><mo>&#x0002C;</mo><mi>j</mi><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 失败，各自仍有概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>，但“至少一次失败”的概率变为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mi>p</mi></mrow></math></span>。这两个系统单次统计完全相同，却需要不同的重复试验保证。</p>
+<p><strong>只知道边际时</strong>　对事件 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>i</mi></msub></mrow></math></span>，由于单个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>i</mi></msub></mrow></math></span> 包含于并事件，且并概率不超过概率和，至少一次失败的概率介于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>n</mi><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。对补事件取并集界，又得全部失败概率至少为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><mi>n</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span>，且显然不超过 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>。若每次都由同一个隐含开关决定成败，即 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>A</mi><mn>1</mn></msub></mrow></math></span>，则两种极端事件都具有概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>。因此冗余是否能发挥作用，必须问多份观测是否共用潜在失效原因，并据此建模依赖。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>备份失效中的依赖结构</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>三份文件的边际损坏概率均为 0.02。分别考虑三份独立损坏，以及同一硬盘故障使三份同时损坏、否则都完好。求两个模型下三份全部损坏和至少一份损坏的概率。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>独立时全部损坏为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.02</mn><mn>3</mn></msup><mo>&#x0003D;</mo><mn>0.000008</mn></mrow></math></span>，至少一份为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><msup><mn>0.98</mn><mn>3</mn></msup><mo>&#x0003D;</mo><mn>0.058808</mn></mrow></math></span>。共因模型下两者均为 0.02。冗余对全部损坏事件的好处高度依赖联合结构。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>不掌握依赖而只知边际时，至少一份损坏的上界是多少？能否达到？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>并集界为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo stretchy="false">&#x00028;</mo><mn>0.02</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.06</mn></mrow></math></span>。若三种损坏互斥，每种占 0.02，其余皆正常，便达到上界。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.6 重复试验的尾概率与依赖</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/probability-independence.html">1.3 独立性与全概率公式<span>概率论 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ai-infrastructure-capacity-report-mastery.html">《AI 工程基础设施》8.5 并行扇出与相关尾延迟 (fan-out and dependent tails)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何两两独立也不能直接把三份全损写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>p</mi><mn>3</mn></msup></mrow></math></span>？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>三事件联合乘积需要更高阶独立性。两两概率不唯一决定三重交集概率。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

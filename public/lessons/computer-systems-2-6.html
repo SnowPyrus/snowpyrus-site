@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.3 汇编、栈帧与调用约定 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 汇编、栈帧与调用约定</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-organization-3-2.html">3.2 指令编码、寻址与访存<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-1.html">1.1 变量、控制流与函数<span>计算机基础与系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/architecture-out-of-order.html">《计算机组成原理》8.1 乱序执行 (out-of-order execution)、寄存器重命名 (register renaming) 与重排序缓冲区 (reorder buffer)</a></li><li><a href="../lessons/compiler-principles-6-2.html">《编译原理》6.2 寄存器分配 (register allocation)、溢出到栈 (spill) 与调用约定 (calling convention)</a></li><li><a href="../lessons/ai-infrastructure-2-4.html">《AI 工程基础设施》2.4 性能剖析 (profiling) 与资源预算 (resource budget)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-organization.html">计算机组成原理</a></h2>
+      <details><summary>第 1 章 · 位、机器数与性能</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-1.html"><span class="lesson-number">1.1</span><span>二进制表示、补码与溢出</span></a></li><li><a href="../lessons/computer-organization-1-2.html"><span class="lesson-number">1.2</span><span>定点数、浮点数与舍入</span></a></li><li><a href="../lessons/computer-systems-2-5.html"><span class="lesson-number">1.3</span><span>执行时间、吞吐量与加速比</span></a></li></ol></details><details><summary>第 2 章 · 逻辑与时序电路</summary><ol class="contents"><li><a href="../lessons/computer-organization-2-1.html"><span class="lesson-number">2.1</span><span>逻辑门、布尔运算与组合电路</span></a></li><li><a href="../lessons/computer-systems-2-2.html"><span class="lesson-number">2.2</span><span>时序电路、寄存器与时钟</span></a></li><li><a href="../lessons/computer-organization-2-3.html"><span class="lesson-number">2.3</span><span>有限状态机与时序约束</span></a></li></ol></details><details open><summary>第 3 章 · 指令集与汇编</summary><ol class="contents"><li><a href="../lessons/computer-organization-3-1.html"><span class="lesson-number">3.1</span><span>指令集架构与机器状态</span></a></li><li><a href="../lessons/computer-organization-3-2.html"><span class="lesson-number">3.2</span><span>指令编码、寻址与访存</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.3</span><span>汇编、栈帧与调用约定</span></a></li></ol></details><details><summary>第 4 章 · 处理器如何执行指令</summary><ol class="contents"><li><a href="../lessons/computer-organization-4-1.html"><span class="lesson-number">4.1</span><span>数据通路与控制单元</span></a></li><li><a href="../lessons/computer-systems-2-3.html"><span class="lesson-number">4.2</span><span>处理器流水线与指令吞吐</span></a></li><li><a href="../lessons/computer-organization-4-3.html"><span class="lesson-number">4.3</span><span>流水线冒险、转发与分支预测</span></a></li></ol></details><details><summary>第 5 章 · 存储层次与地址转换</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-4.html"><span class="lesson-number">5.1</span><span>内存层次结构、局部性与缓存</span></a></li><li><a href="../lessons/computer-organization-5-2.html"><span class="lesson-number">5.2</span><span>缓存映射、替换与写策略</span></a></li><li><a href="../lessons/computer-organization-5-3.html"><span class="lesson-number">5.3</span><span>主存、存储带宽与内存控制器</span></a></li><li><a href="../lessons/computer-organization-5-4.html"><span class="lesson-number">5.4</span><span>内存管理单元与地址转换缓存</span></a></li></ol></details><details><summary>第 6 章 · 设备、输入输出与互连</summary><ol class="contents"><li><a href="../lessons/computer-organization-6-1.html"><span class="lesson-number">6.1</span><span>内存映射 I/O、轮询与中断</span></a></li><li><a href="../lessons/computer-organization-6-2.html"><span class="lesson-number">6.2</span><span>直接内存访问与总线</span></a></li><li><a href="../lessons/computer-organization-6-3.html"><span class="lesson-number">6.3</span><span>设备延迟、存储设备与互连</span></a></li></ol></details><details><summary>第 7 章 · 多核与并行处理器</summary><ol class="contents"><li><a href="../lessons/computer-organization-7-1.html"><span class="lesson-number">7.1</span><span>多核处理器、共享内存与缓存一致性</span></a></li><li><a href="../lessons/computer-organization-7-2.html"><span class="lesson-number">7.2</span><span>单指令多数据与图形处理器</span></a></li><li><a href="../lessons/computer-organization-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与性能证据</span></a></li></ol></details><details><summary>第 8 章 · 现代处理器设计与性能验证</summary><ol class="contents"><li><a href="../lessons/architecture-out-of-order.html"><span class="lesson-number">8.1</span><span>乱序执行、寄存器重命名与重排序缓冲区</span></a></li><li><a href="../lessons/architecture-cache-coherence.html"><span class="lesson-number">8.2</span><span>缓存一致性、MESI 协议与伪共享</span></a></li><li><a href="../lessons/architecture-memory-ordering.html"><span class="lesson-number">8.3</span><span>内存一致性模型、顺序一致性与内存屏障</span></a></li><li><a href="../lessons/architecture-performance-model.html"><span class="lesson-number">8.4</span><span>硬件性能计数、运算强度与 Roofline 模型</span></a></li><li><a href="../lessons/architecture-multicore-study.html"><span class="lesson-number">8.5</span><span>基准实验与归因</span></a></li><li><a href="../lessons/architecture-multicore-study-mastery.html"><span class="lesson-number">8.6</span><span>缓存行所有权与共享写入</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">汇编、栈帧与调用约定</a></li><li><a href="#method">调用边界的保存义务与栈帧</a></li><li><a href="#mechanism">嵌套调用的活动记录与返回地址</a></li><li><a href="#example">例题 · 函数调用的栈帧布局</a></li><li><a href="#exercise">练习 · 递归调用的独立栈帧</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.3</span> 指令集与汇编</p>
+        <h1>汇编、栈帧与调用约定</h1>
+        <p class="translation" lang="en">(Assembly, stack frames and calling conventions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-organization-3-2.html">《计算机组成原理》3.2 指令编码 (instruction encoding)、寻址 (addressing) 与访存 (memory access)</a></li></ul></section><p><strong>过程调用</strong>　汇编语言使用助记符表示机器操作。一次过程调用在控制流上要转到被调用者，并为之后返回保留位置。调用约定（calling convention）进一步规定实参和返回值如何传递、哪些寄存器由谁恢复、栈指针应满足什么约束。独立编译的两个模块正是据此互操作。</p>
+<section class="topic" id="concept"><h2>汇编、栈帧与调用约定</h2><div class="formal definition">
+<h3>定义 3.3.1</h3>
+<p>栈指针（stack pointer，SP）是记录当前栈顶位置的寄存器。每个尚在执行的函数调用可以在栈上占用一段空间，存放局部数据和要恢复的值，这段空间称为栈帧（stack frame）。平台的应用二进制接口（application binary interface，ABI）规定机器码如何协作，其中的调用约定规定参数、返回值、返回地址如何传递，以及哪些寄存器由哪一方保存。</p>
+</div>
+<p>调用函数后，原程序必须知道从何处继续，并能找回需要保留的寄存器。</p>
+</section><section class="topic" id="method"><h2>调用边界的保存义务与栈帧</h2><p>在给定约定下模拟调用前后栈指针和返回地址。区分调用者保存与被调用者保存寄存器，同名函数的递归调用有不同活动记录。</p>
+<p><strong>活跃值</strong>　假设调用者在寄存器 R 中保存了后续仍需使用的值。若 R 按约定可被被调用者改写，调用者需要在调用前将该值转存或确保之后可以重算。若 R 属于被调用者保存集合，使用它的函数要在返回前恢复进入时的值。该责任取决于接口约定，与调用者能否碰巧从某个函数实现中看出「这次没改 R」无关。</p>
+<p><strong>嵌套与递归</strong>　两个尚未结束的调用可能执行同一段指令，却拥有不同参数、返回位置和局部对象。每个需要的活动记录都必须足以还原它的后继计算。若硬件把返回地址先放在单个链接寄存器中，一个还需调用其他函数的过程必须设法保存自己的返回信息。叶函数有时不需要完整栈帧，具体寄存器集合、对齐和栈增长方向应以目标平台 ABI 为准。</p>
+</section><section class="topic" id="mechanism"><h2>嵌套调用的活动记录与返回地址</h2><p>假设每次调用都在向低地址增长的栈上为局部变量与保存区留 32 字节。外层由 1024 减到 992，内层再减到 960，两层占据不重叠的半开区间 [992,1024)、[960,992)。内层返回先恢复到 992，外层返回才恢复到 1024。</p>
+<p>寄存器保存责任也是调用约定的一部分：一个值若要活过一次调用，而它在调用者负责保存的寄存器里，调用者就须自行保存或换位置。栈帧大小本身不告诉我们哪些值需要跨调用保留。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>函数调用的栈帧布局</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>栈向低地址增长，入口 SP＝1024。函数预留 32 字节存局部数据与保存值，离开前释放。两次 SP 值各是多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>预留后 SP＝992，区域覆盖地址 992 到 1023。恢复保存值后加回 32，SP 返回 1024。返回地址放在哪里另由给定调用约定决定。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 递归调用的独立栈帧</h2><section class="practice">
+<p>忽略额外调用开销，递归层在 SP＝992 时再预留 32 字节，是否覆盖外层局部区？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>内层占 960 到 991，与外层相邻而不重叠。传出指向内层局部量的地址，在内层返回后没有对象生存期保证。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 汇编、栈帧与调用约定</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-organization-3-2.html">3.2 指令编码、寻址与访存<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-1.html">1.1 变量、控制流与函数<span>计算机基础与系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/architecture-out-of-order.html">《计算机组成原理》8.1 乱序执行 (out-of-order execution)、寄存器重命名 (register renaming) 与重排序缓冲区 (reorder buffer)</a></li><li><a href="../lessons/compiler-principles-6-2.html">《编译原理》6.2 寄存器分配 (register allocation)、溢出到栈 (spill) 与调用约定 (calling convention)</a></li><li><a href="../lessons/ai-infrastructure-2-4.html">《AI 工程基础设施》2.4 性能剖析 (profiling) 与资源预算 (resource budget)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>“函数改了寄存器”总是调用错误吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>先看 ABI 对该寄存器的保存责任。调用者保存类可被覆盖，只有调用者仍需要旧值时才应自行保护。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

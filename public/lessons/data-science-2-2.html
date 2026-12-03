@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 连接、主键与基数 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 连接、主键与基数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-2-1.html">2.1 整洁数据、类型与缺失值<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-1.html">1.1 关系模型与结构化查询语言<span>数据库系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-er-design.html">《数据库系统》1.3 多对多关系的实体–关系建模 (ER modeling) 与关联表的候选键、外键和参照完整性</a></li><li><a href="../lessons/computer-systems-6-7.html">《数据库系统》1.4 函数依赖 (functional dependency)、规范化 (normalization) 与无损分解 (lossless decomposition)</a></li><li><a href="../lessons/graphics-and-visualization-5-1.html">《计算机图形学与可视化》5.1 筛选 (filtering)、缩放 (zooming) 与联动视图 (linked views)</a></li><li><a href="../lessons/data-science-2-3.html">《数据科学》2.3 分组聚合 (grouped aggregation) 与指标口径 (metric definition)</a></li><li><a href="../lessons/data-science-5-4.html">《数据科学》5.4 时点数据 (point-in-time data) 与信息可得时间 (availability timestamp)</a></li><li><a href="../lessons/agent-systems-2-6.html">《智能体与安全》2.8 多智能体协作 (multi-agent coordination) 与结果合并 (result aggregation)</a></li><li><a href="../lessons/agent-systems-3-1.html">《智能体与安全》3.1 检索 (retrieval)、实体消歧 (entity disambiguation) 与来源定位</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-science.html">数据科学</a></h2>
+      <details><summary>第 1 章 · 从问题到可用的记录</summary><ol class="contents"><li><a href="../lessons/data-science-1-1.html"><span class="lesson-number">1.1</span><span>分析问题、观测单位与总体</span></a></li><li><a href="../lessons/data-science-1-2.html"><span class="lesson-number">1.2</span><span>抽样、覆盖偏差与非响应</span></a></li><li><a href="../lessons/data-science-1-3.html"><span class="lesson-number">1.3</span><span>数据来源、数据字典与使用许可</span></a></li><li><a href="../lessons/data-science-1-4.html"><span class="lesson-number">1.4</span><span>数据生成过程、测量有效性与观测误差</span></a></li></ol></details><details open><summary>第 2 章 · 怎样整理并核对数据</summary><ol class="contents"><li><a href="../lessons/data-science-2-1.html"><span class="lesson-number">2.1</span><span>整洁数据、类型与缺失值</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>连接、主键与基数</span></a></li><li><a href="../lessons/data-science-2-3.html"><span class="lesson-number">2.3</span><span>分组聚合与指标口径</span></a></li><li><a href="../lessons/data-science-2-4.html"><span class="lesson-number">2.4</span><span>数据质量检查与可复现清洗</span></a></li><li><a href="../lessons/data-science-2-5.html"><span class="lesson-number">2.5</span><span>缺失机制与插补</span></a></li></ol></details><details><summary>第 3 章 · 用图和统计量读懂数据</summary><ol class="contents"><li><a href="../lessons/data-science-3-1.html"><span class="lesson-number">3.1</span><span>探索性数据分析与分布</span></a></li><li><a href="../lessons/data-science-3-2.html"><span class="lesson-number">3.2</span><span>关联、分组比较与辛普森悖论</span></a></li><li><a href="../lessons/data-science-3-3.html"><span class="lesson-number">3.3</span><span>分析图表与不确定性区间</span></a></li></ol></details><details><summary>第 4 章 · 怎样用数据支持结论</summary><ol class="contents"><li><a href="../lessons/data-science-4-1.html"><span class="lesson-number">4.1</span><span>重抽样与置换检验</span></a></li><li><a href="../lessons/data-science-4-2.html"><span class="lesson-number">4.2</span><span>随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应</span></a></li><li><a href="../lessons/data-science-4-3.html"><span class="lesson-number">4.3</span><span>混杂、因果图与观察性研究</span></a></li><li><a href="../lessons/data-science-4-4.html"><span class="lesson-number">4.4</span><span>双重差分、面板数据与固定效应</span></a></li><li><a href="../lessons/data-science-4-5.html"><span class="lesson-number">4.5</span><span>工具变量与识别假设</span></a></li><li><a href="../lessons/data-science-4-6.html"><span class="lesson-number">4.6</span><span>生存分析、右删失与 Kaplan–Meier 估计</span></a></li></ol></details><details><summary>第 5 章 · 会变化的数据怎样比较</summary><ol class="contents"><li><a href="../lessons/data-science-5-1.html"><span class="lesson-number">5.1</span><span>时间戳、时间窗口与同期比较</span></a></li><li><a href="../lessons/data-science-5-2.html"><span class="lesson-number">5.2</span><span>队列分析、留存与分组构成</span></a></li><li><a href="../lessons/data-science-5-3.html"><span class="lesson-number">5.3</span><span>变更评估与持续分析</span></a></li><li><a href="../lessons/data-science-5-4.html"><span class="lesson-number">5.4</span><span>时点数据与信息可得时间</span></a></li><li><a href="../lessons/data-science-5-5.html"><span class="lesson-number">5.5</span><span>特征准备与预测基线</span></a></li></ol></details><details><summary>第 6 章 · 怎样交付可复查的数据分析</summary><ol class="contents"><li><a href="../lessons/data-science-6-1.html"><span class="lesson-number">6.1</span><span>可复现分析与数据版本</span></a></li><li><a href="../lessons/data-science-6-2.html"><span class="lesson-number">6.2</span><span>沟通不确定性与数据伦理</span></a></li><li><a href="../lessons/data-science-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与分析报告</span></a></li></ol></details><details><summary>第 7 章 · 从研究设计到可复核的因果结论</summary><ol class="contents"><li><a href="../lessons/data-science-estimand.html"><span class="lesson-number">7.1</span><span>潜在结果、估计目标与目标人群的界定</span></a></li><li><a href="../lessons/data-science-identification.html"><span class="lesson-number">7.2</span><span>后门调整、可交换性与正值性</span></a></li><li><a href="../lessons/data-science-doubly-robust.html"><span class="lesson-number">7.3</span><span>逆概率加权、双重稳健估计与交叉拟合</span></a></li><li><a href="../lessons/data-science-robustness-audit.html"><span class="lesson-number">7.4</span><span>未测混杂、敏感性分析与可迁移性</span></a></li><li><a href="../lessons/data-science-study-package.html"><span class="lesson-number">7.5</span><span>研究复现与独立复核</span></a></li><li><a href="../lessons/data-science-study-package-mastery.html"><span class="lesson-number">7.6</span><span>失访下的部分识别与敏感性分析</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">主键、外键与连接基数</a></li><li><a href="#understanding">多对多连接的行数与金额守恒</a></li><li><a href="#example">例题 · 优惠券明细与订单实付金额</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 怎样整理并核对数据</p>
+        <h1>连接、主键与基数</h1>
+        <p class="translation" lang="en">(Joins, keys, and cardinality)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-science-2-1.html">《数据科学》2.1 整洁数据 (tidy data)、类型 (data type) 与缺失值 (missing value)</a></li><li><a href="../lessons/computer-systems-6-1.html">《数据库系统》1.1 关系模型 (relational model) 与结构化查询语言 (Structured Query Language, SQL)</a></li></ul></section><p><strong>关系连接</strong>　连接（join）根据指定条件把两张表中匹配的记录组合起来。其基本操作是产生匹配对，所以一条订单与三张券相匹配时，订单就会出现在三条输出行中。要判断这是否符合分析目的，首先应区分「每行一笔订单」和「每行一组订单与券的匹配」。</p>
+<section class="topic" id="method"><h2>主键、外键与连接基数</h2><p>主键应唯一标识一张表中的一行。连接键可以不是主键；一对一、多对一或多对多由每个键在两边的重数决定。内连接中某个键左边有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 行、右边有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 行，就贡献 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mi>n</mi></mrow></math></span> 对。左连接还要为没有匹配的左记录保留一行。连接前检查键的唯一性和缺失，连接后检查分组行数、未匹配键和金额等守恒量。<a href="https://r4ds.hadley.nz/joins.html">《R for Data Science》中的连接</a></p>
+<p>对无缺失的等值连接，设键 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 在左右表的重数分别为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mi>k</mi></msub><mo>&#x0002C;</mo><msub><mi>n</mi><mi>k</mi></msub></mrow></math></span>。各键互不混合，输出行数因而满足</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>N</mi><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><msub><mi>m</mi><mi>k</mi></msub><msub><mi>n</mi><mi>k</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>N</mi><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>k</mi><mi>:</mi><msub><mi>m</mi><mi>k</mi></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></munder><msub><mi>m</mi><mi>k</mi></msub><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><msub><mi>n</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>若右表按键唯一，左连接的总行数等于左表行数，即使有些左键没有匹配也成立。由此可见，行数没变只说明行数条件通过，还需核对未匹配比例、匹配行是否属于正确版本等内容。若使用可空键，应明确引擎对空值相等性的约定，再计算预期行数。</p>
+</section><section class="topic" id="understanding"><h2>多对多连接的行数与金额守恒</h2><p>设订单 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 的原价为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow></math></span>、对应券张数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow></math></span>。左连接后直接汇总订单金额，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。正确的原价总额则为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub></mrow></math></span>，两者之差完全来自同一订单被重复计入。若先按订单汇总券面额，再以唯一订单编号连接，就能令每笔原价只进入一次。按不同金额去重不能替代按订单编号汇总，因为不同订单可能恰好同价。</p>
+<p>相反，若问题是「某一张券关联到哪笔订单」，需要保留的正是券明细，提前按订单合并会丢掉答案。选择连接前先确定输出的观测单位，然后让检查与它对应。订单级分析核对订单数与原价总额，券级分析则核对各券标识与券面额总和。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>优惠券明细与订单实付金额</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>订单表 O1 为 30 元、O2 为 10 元。券表中 O1 有两条各 2 元、O2 无券。若做左连接后对订单金额直接求和，得到什么？怎样算实付？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>把左连接的输出真的写出来，就能看见哪一笔订单被重复计入。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>订单</th>
+<th style="text-align:right">原价（元）</th>
+<th style="text-align:right">该行匹配的券额（元）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O1</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>O1</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>O2</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">无匹配</td>
+</tr>
+</tbody>
+</table></div>
+<p>原价列合计为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>30</mn><mo>&#x0002B;</mo><mn>30</mn><mo>&#x0002B;</mo><mn>10</mn><mo>&#x0003D;</mo><mn>70</mn></mrow></math></span> 元，原订单表只有 40 元。错在金额按订单记一次，连接结果却按「订单与券配对」记一行。先将两张券按 O1 合计为 4 元，再把结果接回订单表，O1 实付 26 元。已知「无券＝零抵扣」时，O2 实付 10 元，总实付 36 元。若券表有缺报，就不能把所有无匹配都填成零。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>如果 O1 原本还有两条商品明细，按订单号连接两条券将得到几行？直接去重可行吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>这一个订单会有 2×2＝4 行。两条同价商品也可能是合法不同明细，任意去重会丢事实。先选择所需粒度，分别汇总商品和券，或给出有依据的券分摊规则。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 连接、主键与基数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-2-1.html">2.1 整洁数据、类型与缺失值<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-1.html">1.1 关系模型与结构化查询语言<span>数据库系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-er-design.html">《数据库系统》1.3 多对多关系的实体–关系建模 (ER modeling) 与关联表的候选键、外键和参照完整性</a></li><li><a href="../lessons/computer-systems-6-7.html">《数据库系统》1.4 函数依赖 (functional dependency)、规范化 (normalization) 与无损分解 (lossless decomposition)</a></li><li><a href="../lessons/graphics-and-visualization-5-1.html">《计算机图形学与可视化》5.1 筛选 (filtering)、缩放 (zooming) 与联动视图 (linked views)</a></li><li><a href="../lessons/data-science-2-3.html">《数据科学》2.3 分组聚合 (grouped aggregation) 与指标口径 (metric definition)</a></li><li><a href="../lessons/data-science-5-4.html">《数据科学》5.4 时点数据 (point-in-time data) 与信息可得时间 (availability timestamp)</a></li><li><a href="../lessons/agent-systems-2-6.html">《智能体与安全》2.8 多智能体协作 (multi-agent coordination) 与结果合并 (result aggregation)</a></li><li><a href="../lessons/agent-systems-3-1.html">《智能体与安全》3.1 检索 (retrieval)、实体消歧 (entity disambiguation) 与来源定位</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么连接前后行数相等也不能证明正确？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>一次错误匹配可能抵消一次漏匹配。应同时核对预期键关系、未匹配的具体键、分组行数和业务总量。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

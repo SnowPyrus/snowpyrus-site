@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.3 从无税 MM 定理到杠杆选择：税盾、财务困境成本与债股激励冲突 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 从无税 MM 定理到杠杆选择：税盾、财务困境成本与债股激励冲突</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/corporate-finance-leverage.html">3.2 财务杠杆、资本结构与税盾<span>公司金融 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/corporate-finance-apv.html">《公司金融》5.1 调整现值 (adjusted present value, APV)、税盾 (tax shield) 与融资政策 (financing policy)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/corporate-finance.html">公司金融</a></h2>
+      <details><summary>第 1 章 · 企业怎样取得并使用资金</summary><ol class="contents"><li><a href="../lessons/corporate-finance-statements.html"><span class="lesson-number">1.1</span><span>财务报表、资产与负债</span></a></li><li><a href="../lessons/corporate-finance-operating.html"><span class="lesson-number">1.2</span><span>经营现金流、资本性支出与自由现金流</span></a></li></ol></details><details><summary>第 2 章 · 项目应该怎样比较</summary><ol class="contents"><li><a href="../lessons/corporate-finance-incremental.html"><span class="lesson-number">2.1</span><span>增量现金流、沉没成本与机会成本</span></a></li><li><a href="../lessons/corporate-finance-npv.html"><span class="lesson-number">2.2</span><span>净现值与内部收益率</span></a></li><li><a href="../lessons/corporate-finance-scenarios.html"><span class="lesson-number">2.3</span><span>敏感性分析与盈亏平衡点</span></a></li></ol></details><details open><summary>第 3 章 · 贴现率与融资成本</summary><ol class="contents"><li><a href="../lessons/corporate-finance-capital-cost.html"><span class="lesson-number">3.1</span><span>权益成本、债务成本与加权平均资本成本</span></a></li><li><a href="../lessons/corporate-finance-leverage.html"><span class="lesson-number">3.2</span><span>财务杠杆、资本结构与税盾</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.3</span><span>从无税 MM 定理到杠杆选择：税盾、财务困境成本与债股激励冲突</span></a></li></ol></details><details><summary>第 4 章 · 资本分配、治理与估值</summary><ol class="contents"><li><a href="../lessons/corporate-finance-payout.html"><span class="lesson-number">4.1</span><span>股利、股份回购与代理问题</span></a></li><li><a href="../lessons/corporate-finance-working-capital.html"><span class="lesson-number">4.2</span><span>营运资本、应收与存货周转</span></a></li><li><a href="../lessons/corporate-finance-valuation.html"><span class="lesson-number">4.3</span><span>贴现现金流估值、终值与企业价值</span></a></li></ol></details><details><summary>第 5 章 · 不同融资政策下的公司估值</summary><ol class="contents"><li><a href="../lessons/corporate-finance-apv.html"><span class="lesson-number">5.1</span><span>调整现值、税盾与融资政策</span></a></li><li><a href="../lessons/corporate-finance-valuation-bridges.html"><span class="lesson-number">5.2</span><span>企业价值、权益价值与现金流一致性</span></a></li><li><a href="../lessons/corporate-finance-real-options.html"><span class="lesson-number">5.3</span><span>融资约束、实物期权与分阶段投资</span></a></li><li><a href="../lessons/corporate-finance-professional-case.html"><span class="lesson-number">5.4</span><span>估值底稿与逆向压力测试</span></a></li><li><a href="../lessons/corporate-finance-professional-case-mastery.html"><span class="lesson-number">5.5</span><span>延迟投资权与排他权价格</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">融资税益、困境成本与代理成本</a></li><li><a href="#derivation">资产替代与债权价值转移</a></li><li><a href="#example">增量负债的价值权衡</a></li><li><a href="#exercise">风险转移对总价值的影响</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.3</span> 贴现率与融资成本</p>
+        <h1>从无税 MM 定理到杠杆选择：税盾、财务困境成本与债股激励冲突</h1>
+        <p class="translation" lang="en">(MM and the Costs of Leverage)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/corporate-finance-leverage.html">《公司金融》3.2 财务杠杆 (financial leverage)、资本结构 (capital structure) 与税盾 (tax shield)</a></li></ul></section><p><strong>资本结构权衡</strong>　资本结构权衡（capital structure trade-off）比较增加债务带来的税收收益，与债务引起的预期困境和激励成本。要看清是哪一项改变企业价值，比较时应保持经营资产和融资所得用途一致。</p>
+<section class="topic" id="method"><h2>融资税益、困境成本与代理成本</h2><p>无税、无交易或困境成本、投资政策固定、个人能按相同条件融资时，同一经营现金流可由投资者自行加杠杆复制，因此 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>&#x0003D;</mo><msub><mi>V</mi><mi>U</mi></msub></mrow></math></span>。引入公司税和困境后可写 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>&#x0003D;</mo><msub><mi>V</mi><mi>U</mi></msub><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo stretchy="false">&#x00028;</mo><mtext>税盾</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo stretchy="false">&#x00028;</mo><mtext>困境及其他增量成本</mtext><mo stretchy="false">&#x00029;</mo></mrow></math></span>。股东还可能偏好冒险项目或放弃部分利益流向旧债权人的正 NPV 项目。</p>
+<p><strong>风险转移</strong>　面值 100 的旧债尚未到期。安全项目确定产生 110，股东可得 10。另一个项目以相同概率产生 150 或 60，平均资产只有 105，却给予股东平均 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>50</mn><mo>&#x0002B;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>25</mn></mrow></math></span>。在设定两状态等价计价且无其他成本的简例中，股东可能偏好后者，因为下行损失的一部分转给了债权人。债权人的平均回收从 100 降到 80，总平均价值仍从 110 降到 105。评价融资政策时必须分清索取人之间的转移与企业整体创造的价值。</p>
+</section><section class="topic" id="derivation"><h2>资产替代与债权价值转移</h2><p>设一期无税、无风险利率为零，两种状态的风险中性权重各半，到期债务面额 80。安全项目两状态都付 100，股权值 20，债权值 80。风险项目两状态付 160、30，总价值降到 95，但股权得 80、0，值 40；债权只得 80、30，值 55。若融资已经完成且契约允许换项目，股东有动力选择它。总价值少 5 的同时，股权增加 20、旧债权减少 25，这给限制投资范围的契约一个具体经济解释。</p>
+</section><section class="topic" id="example"><h2>增量负债的价值权衡</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>无债经营价值 100，低杠杆税盾现值 6、困境成本现值 1；高杠杆对应 10、8。比较三种结构。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>无债 100，低杠杆 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mo>&#x0002B;</mo><mn>6</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>105</mn></mrow></math></span>，高杠杆 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mo>&#x0002B;</mo><mn>10</mn><mo>&#x02212;</mo><mn>8</mn><mo>&#x0003D;</mo><mn>102</mn></mrow></math></span>。从低变高额外节税 4，却多付困境成本 7。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>风险转移对总价值的影响</h2><section class="practice">
+<h3>练习</h3>
+<p>若高杠杆诱使股东另选一个使企业总现值再减少 4 的项目，且这笔损失尚未计入困境成本，重新计算高杠杆下的企业价值。哪一种资本结构的企业价值最高？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>在该损失尚未计入困境成本且确实发生时，高杠杆价值再降到 98，低杠杆的企业价值 105 仍为三种方案中最高。受益的股东与企业总价值可能有不同排序。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 从无税 MM 定理到杠杆选择：税盾、财务困境成本与债股激励冲突</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/corporate-finance-leverage.html">3.2 财务杠杆、资本结构与税盾<span>公司金融 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/corporate-finance-apv.html">《公司金融》5.1 调整现值 (adjusted present value, APV)、税盾 (tax shield) 与融资政策 (financing policy)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>怎样区分价值损失和索取权间转移？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>先加总债权与权益的状态给付或现值；总额减少才是总价值损失，彼此抵消的是再分配。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

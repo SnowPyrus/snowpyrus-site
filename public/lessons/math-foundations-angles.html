@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.7 角、弧度、正弦与余弦 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.7 角、弧度、正弦与余弦</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/math-foundations-coordinates.html">1.3 平面坐标与直线斜率<span>数学语言与证明 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematics-1-5.html">《数学语言与证明》3.1 初等函数 (elementary function) 与不等式 (inequality)</a></li><li><a href="../lessons/mathematics-1-6.html">《数学语言与证明》3.3 复数 (complex number)、复平面 (complex plane) 与欧拉公式 (Euler&#x27;s formula)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematics.html">数学语言与证明</a></h2>
+      <details open><summary>第 1 章 · 初等数学表达、命题与集合</summary><ol class="contents"><li><a href="../lessons/math-foundations-arithmetic.html"><span class="lesson-number">1.1</span><span>四则运算、分数、比例、百分数与单位</span></a></li><li><a href="../lessons/math-foundations-equations.html"><span class="lesson-number">1.2</span><span>有符号数、字母代入与一元方程</span></a></li><li><a href="../lessons/math-foundations-coordinates.html"><span class="lesson-number">1.3</span><span>平面坐标与直线斜率</span></a></li><li><a href="../lessons/mathematics-1-1.html"><span class="lesson-number">1.4</span><span>命题、量词与逻辑联结词</span></a></li><li><a href="../lessons/mathematics-1-2.html"><span class="lesson-number">1.5</span><span>集合、函数与关系</span></a></li><li><a href="../lessons/math-proof-set-operations.html"><span class="lesson-number">1.6</span><span>集合运算、像与原像</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.7</span><span>角、弧度、正弦与余弦</span></a></li></ol></details><details><summary>第 2 章 · 证明怎样成立</summary><ol class="contents"><li><a href="../lessons/mathematics-1-3.html"><span class="lesson-number">2.1</span><span>直接证明、反证法与反例</span></a></li><li><a href="../lessons/math-proof-equivalence.html"><span class="lesson-number">2.2</span><span>逆否命题与充要条件</span></a></li><li><a href="../lessons/mathematics-1-4.html"><span class="lesson-number">2.3</span><span>数学归纳法</span></a></li></ol></details><details><summary>第 3 章 · 初等函数与复数</summary><ol class="contents"><li><a href="../lessons/mathematics-1-5.html"><span class="lesson-number">3.1</span><span>初等函数与不等式</span></a></li><li><a href="../lessons/math-proof-functions.html"><span class="lesson-number">3.2</span><span>函数复合与反函数</span></a></li><li><a href="../lessons/mathematics-1-6.html"><span class="lesson-number">3.3</span><span>复数、复平面与欧拉公式</span></a></li></ol></details><details><summary>第 4 章 · 从读懂证明到独立构造证明</summary><ol class="contents"><li><a href="../lessons/proof-quantifier-dependence.html"><span class="lesson-number">4.1</span><span>量词顺序与见证依赖</span></a></li><li><a href="../lessons/proof-equivalence-construction.html"><span class="lesson-number">4.2</span><span>等价类、良定义与商集</span></a></li><li><a href="../lessons/proof-structural-induction.html"><span class="lesson-number">4.3</span><span>结构归纳、良基关系与不变式</span></a></li><li><a href="../lessons/proof-counterexample-review.html"><span class="lesson-number">4.4</span><span>构造性存在证明与假设独立性</span></a></li><li><a href="../lessons/proof-counterexample-review-mastery.html"><span class="lesson-number">4.5</span><span>商集映射的存在与唯一性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">弧度量与单位圆上的三角函数</a></li><li><a href="#example">例题 · 六分之一周旋转的坐标</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.7</span> 初等数学表达、命题与集合</p>
+        <h1>角、弧度、正弦与余弦</h1>
+        <p class="translation" lang="en">(angle, radian, sine, and cosine)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/math-foundations-coordinates.html">《数学语言与证明》1.3 平面坐标 (coordinates) 与直线斜率 (slope)</a></li></ul></section><p><strong>角的度量</strong>　以射线的正向旋转为逆时针方向。角的弧度量（radian measure）是有向弧长除以半径所得的数。余弦和正弦是单位圆上终点的横、纵坐标，这个定义也涵盖钝角、负角和大于一周的角。</p>
+<p>整周为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>360</mn><mo>&#x02218;</mo></msup></mrow></math></span>，也写作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></math></span> 弧度。</p>
+<section class="topic" id="method"><h2>弧度量与单位圆上的三角函数</h2><p>圆半径为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，有向弧长为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span>，弧度数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mi>s</mi><mo>&#x0002F;</mo><mi>r</mi></mrow></math></span>。放大圆时弧长和半径同比变化，所以它描述同一个角。在单位圆上，终点横坐标定义为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>cos</mi><mi>&#x003B8;</mi></mrow></math></span>，纵坐标定义为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>sin</mi><mi>&#x003B8;</mi></mrow></math></span>。半径放大到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 时，两坐标同乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span>。</p>
+<p><strong>尺度无关性与周期</strong>　给定圆心角，将整个圆按因子 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 放大时，弧长由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 变为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mi>s</mi></mrow></math></span>，半径由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 变为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mi>r</mi></mrow></math></span>。比值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0002F;</mo><mi>r</mi></mrow></math></span> 因此与作图所用的圆无关。一周的弧度是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>r</mi><mo>&#x0002F;</mo><mi>r</mi><mo>&#x0003D;</mo><mn>2</mn><mi>&#x003C0;</mi></mrow></math></span>，所以旋转 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi><mo>&#x0002B;</mo><mn>2</mn><mi>&#x003C0;</mi></mrow></math></span> 与旋转 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi></mrow></math></span> 的终点相同。单位圆方程又给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>cos</mi><mn>2</mn></msup><mi>&#x003B8;</mi><mo>&#x0002B;</mo><msup><mi>sin</mi><mn>2</mn></msup><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>。反过来，从一个三角函数的值恢复角一般没有唯一解，除了整周的不确定性，还要根据另一坐标或象限选符号。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>六分之一周旋转的坐标</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>半径 6 厘米的圆盘上，标记从最右端逆时针转过 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>60</mn><mo>&#x02218;</mo></msup></mrow></math></span>。求角的弧度数、弧长与终点坐标。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>一周分成六份，每份 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>6</mn><mo>&#x0003D;</mo><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span> 弧度，弧长为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>6</mn><mo stretchy="false">&#x00028;</mo><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn><mi>&#x003C0;</mi></mrow></math></span> 厘米。半径与水平轴夹 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>60</mn><mo>&#x02218;</mo></msup></mrow></math></span>，半个等边三角形给出横向比例 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>、纵向比例 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>3</mn></msqrt><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，故终点为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>3</mn><msqrt><mn>3</mn></msqrt><mo stretchy="false">&#x00029;</mo></mrow></math></span> 厘米。</p>
+<p>取圆心、标记和坐标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>6</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 作三角形。两条半径均长 6，夹角为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>60</mn><mo>&#x02218;</mo></msup></mrow></math></span>，所以第三边也长 6。标记到底边的垂线把底边平分为 3 和 3，勾股定理给高度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><msup><mn>6</mn><mn>2</mn></msup><mo>&#x02212;</mo><msup><mn>3</mn><mn>2</mn></msup></mrow></msqrt><mo>&#x0003D;</mo><mn>3</mn><msqrt><mn>3</mn></msqrt></mrow></math></span>。这一步只用了长度和角度，因此相应的坐标比例对任意半径都相同。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若从最右端顺时针转同样角度，哪些答案变号？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>有向角与有向弧长变号，实际走过的长度仍为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></math></span>。终点变成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>3</mn><msqrt><mn>3</mn></msqrt><mo stretchy="false">&#x00029;</mo></mrow></math></span>。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.7 角、弧度、正弦与余弦</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/math-foundations-coordinates.html">1.3 平面坐标与直线斜率<span>数学语言与证明 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematics-1-5.html">《数学语言与证明》3.1 初等函数 (elementary function) 与不等式 (inequality)</a></li><li><a href="../lessons/mathematics-1-6.html">《数学语言与证明》3.3 复数 (complex number)、复平面 (complex plane) 与欧拉公式 (Euler&#x27;s formula)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么把弧长写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mi>&#x003B8;</mi></mrow></math></span> 时必须先换成弧度？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>弧度的定义就是弧长与半径之比。度数按整周 360 等分，需要先乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>180</mn></mrow></math></span>。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

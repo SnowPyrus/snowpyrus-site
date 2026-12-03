@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 词法分析、词法单元与正则表达式 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 词法分析、词法单元与正则表达式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-principles-1-2.html">1.2 前端、中端与后端<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/theoretical-computer-science-1-3.html">1.3 正则表达式与封闭性<span>理论计算机科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-7-1.html">《编译原理》2.2 语法分析 (parsing)、上下文无关文法 (context-free grammar, CFG) 与抽象语法树 (abstract syntax tree, AST)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/compiler-principles.html">编译原理</a></h2>
+      <details><summary>第 1 章 · 从程序文本到执行</summary><ol class="contents"><li><a href="../lessons/compiler-principles-1-1.html"><span class="lesson-number">1.1</span><span>编译器、解释器与程序输入输出</span></a></li><li><a href="../lessons/compiler-principles-1-2.html"><span class="lesson-number">1.2</span><span>前端、中端与后端</span></a></li><li><a href="../lessons/compiler-principles-1-3.html"><span class="lesson-number">1.3</span><span>语义保持与可观察行为</span></a></li></ol></details><details open><summary>第 2 章 · 词法与语法分析</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>词法分析、词法单元与正则表达式</span></a></li><li><a href="../lessons/computer-systems-7-1.html"><span class="lesson-number">2.2</span><span>语法分析、上下文无关文法与抽象语法树</span></a></li><li><a href="../lessons/compiler-principles-2-3.html"><span class="lesson-number">2.3</span><span>递归下降、预测分析与移进归约</span></a></li></ol></details><details><summary>第 3 章 · 名字、类型与语义</summary><ol class="contents"><li><a href="../lessons/compiler-principles-3-1.html"><span class="lesson-number">3.1</span><span>作用域、名字绑定与符号表</span></a></li><li><a href="../lessons/computer-systems-7-5.html"><span class="lesson-number">3.2</span><span>类型系统、静态检查与语言范式</span></a></li><li><a href="../lessons/computer-systems-7-2.html"><span class="lesson-number">3.3</span><span>解释执行、求值与运行时状态</span></a></li></ol></details><details><summary>第 4 章 · 中间表示与程序分析</summary><ol class="contents"><li><a href="../lessons/computer-systems-7-3.html"><span class="lesson-number">4.1</span><span>中间表示、基本块与控制流图</span></a></li><li><a href="../lessons/compiler-principles-4-2.html"><span class="lesson-number">4.2</span><span>支配关系与静态单赋值</span></a></li><li><a href="../lessons/compiler-principles-4-3.html"><span class="lesson-number">4.3</span><span>数据流分析、活跃变量与不动点</span></a></li></ol></details><details><summary>第 5 章 · 优化与正确性</summary><ol class="contents"><li><a href="../lessons/compiler-principles-5-1.html"><span class="lesson-number">5.1</span><span>常量传播、死代码消除与优化验证</span></a></li><li><a href="../lessons/compiler-principles-5-2.html"><span class="lesson-number">5.2</span><span>别名分析与副作用</span></a></li><li><a href="../lessons/compiler-principles-5-3.html"><span class="lesson-number">5.3</span><span>循环不变代码外提与性能测量</span></a></li></ol></details><details><summary>第 6 章 · 目标代码与运行时</summary><ol class="contents"><li><a href="../lessons/compiler-principles-6-1.html"><span class="lesson-number">6.1</span><span>指令选择与目标指令集</span></a></li><li><a href="../lessons/compiler-principles-6-2.html"><span class="lesson-number">6.2</span><span>寄存器分配、溢出到栈与调用约定</span></a></li><li><a href="../lessons/computer-systems-7-4.html"><span class="lesson-number">6.3</span><span>目标代码、链接、装载与运行时</span></a></li><li><a href="../lessons/compiler-principles-6-4.html"><span class="lesson-number">6.4</span><span>堆管理与垃圾回收</span></a></li></ol></details><details><summary>第 7 章 · 综合实验</summary><ol class="contents"><li><a href="../lessons/compiler-principles-7-1.html"><span class="lesson-number">7.1</span><span>编译测试、差分测试与可复现诊断</span></a></li><li><a href="../lessons/compiler-principles-7-2.html"><span class="lesson-number">7.2</span><span>综合项目与可运行的小语言</span></a></li></ol></details><details><summary>第 8 章 · 中间表示的优化正确性</summary><ol class="contents"><li><a href="../lessons/compiler-ssa-invariants.html"><span class="lesson-number">8.1</span><span>支配边界、φ 节点与 SSA 不变式</span></a></li><li><a href="../lessons/compiler-dataflow-fixedpoint.html"><span class="lesson-number">8.2</span><span>格、单调框架与迭代不动点</span></a></li><li><a href="../lessons/compiler-transform-safety.html"><span class="lesson-number">8.3</span><span>变换前提、副作用与已定义行为</span></a></li><li><a href="../lessons/compiler-translation-validation.html"><span class="lesson-number">8.4</span><span>翻译验证与有界等价检查</span></a></li><li><a href="../lessons/compiler-pass-study.html"><span class="lesson-number">8.5</span><span>优化验证报告与性能回归</span></a></li><li><a href="../lessons/compiler-pass-study-mastery.html"><span class="lesson-number">8.6</span><span>位向量语义与带前提的优化</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">词法分析、词法单元与正则表达式</a></li><li><a href="#method">正则语言、接受状态与最长匹配</a></li><li><a href="#mechanism">优先规则与源位置记录</a></li><li><a href="#example">例题 · 最长匹配的词法切分</a></li><li><a href="#exercise">练习 · 无匹配字符的位置报告</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 词法与语法分析</p>
+        <h1>词法分析、词法单元与正则表达式</h1>
+        <p class="translation" lang="en">(Lexical Analysis and Tokens)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/compiler-principles-1-2.html">《编译原理》1.2 前端 (front end)、中端 (middle end) 与后端 (back end)</a></li><li><a href="../lessons/theoretical-computer-science-1-3.html">《理论计算机科学》1.3 正则表达式 (regular expression) 与封闭性 (closure)</a></li></ul></section><p><strong>词法识别</strong>　词法分析（lexical analysis）将字符流切成带类别、原文和位置的词法单元（token）。标识符和数值等类别常以正则语言描述，扫描时还需规定最长匹配以及长度相同的规则优先级，才能使各个词法单元的边界唯一。</p>
+<section class="topic" id="concept"><h2>词法分析、词法单元与正则表达式</h2><div class="formal definition">
+<h3>定义 2.1.1</h3>
+<p>词法单元包含类别、词素及位置。常见扫描器采用最长匹配，相同长度再按优先级；正则模式适合描述数字和标识符等局部形状。</p>
+</div>
+<p>字符序列 ifx 可以是一个变量名，也可能被草率地切成关键字 if 和 x。扫描器需要明确匹配规则。</p>
+</section><section class="topic" id="method"><h2>正则语言、接受状态与最长匹配</h2><p>从当前位置读入直到没有匹配可延长，回到最近接受位置，再以关键字表重分类完整标识符。保留源范围，便于错误指向原文。</p>
+<p>把词法规则编成自动机时，<a href="theoretical-computer-science-1-3.html">正则语言的封闭性</a>解释了为什么多个规则能组合识别。</p>
+<p>识别一个词时，在确定有限自动机中逐字推进，同时记下最近一次到达接受状态的位置及类别。下一字符使所有候选都失败时，输出最近接受的前缀并从其后继续。若本轮从未接受，应报告具体位置并按语言规则处理错误，不能悄悄丢弃字符。</p>
+<p>例如规则允许字母串作标识符，并把 if 作为关键字。读入 ifx 时，长度三的标识符胜过长度二的关键字。读入 if 后接空白时，两条规则都有长度二的匹配，此时才需要优先级或关键字表。词法器确定这些边界以后，语法分析才可以在 token 序列上处理组合结构。</p>
+</section><section class="topic" id="mechanism"><h2>优先规则与源位置记录</h2><p>假设识别规则同时包括 = 与 ==，看到首个等号时已可接受短词，但继续读第二个等号可延长为长词；若下一个字符是字母，则应退到上一次接受位置，先发出 = 再处理字母。关键字 if 与标识符前缀的区别同理，要在完整词素上判分类。词法单元还应记录起止偏移，才能把后续错误定位到源文本。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>最长匹配的词法切分</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>关键字 if，标识符以字母开头后接字母数字，操作符有 = 与 ==。扫描“ifx==if”。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>先读完整 ifx，分类为标识符；随后两个等号组成最长操作符 ==；末尾完整词素 if 重分类为关键字。共三个词法单元。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 无匹配字符的位置报告</h2><section class="practice">
+<p>若输入含没有任何规则覆盖的 @，扫描器如何避免停滞？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>报告其源位置，按既定恢复策略消耗字符或终止，不能在同一偏移反复返回空匹配。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 词法分析、词法单元与正则表达式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-principles-1-2.html">1.2 前端、中端与后端<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/theoretical-computer-science-1-3.html">1.3 正则表达式与封闭性<span>理论计算机科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-7-1.html">《编译原理》2.2 语法分析 (parsing)、上下文无关文法 (context-free grammar, CFG) 与抽象语法树 (abstract syntax tree, AST)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何括号任意嵌套的配对通常交给语法分析？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它要求记住无界层数，纯有限自动机只能保存有限状态，扫描器可先把每个括号分成词法单元。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

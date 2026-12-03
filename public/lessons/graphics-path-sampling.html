@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.5 蒙特卡罗路径追踪与光照积分的采样估计 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.5 蒙特卡罗路径追踪与光照积分的采样估计</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/graphics-and-visualization-3-4.html">3.4 渲染方程中的发射、直接光照与间接光照<span>计算机图形学与可视化 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-2.html">1.3 蒙特卡罗模拟与模拟误差<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/graphics-path-estimator.html">7.1 路径估计量的期望、偏差与方差<span>计算机图形学与可视化 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/graphics-path-estimator.html">《计算机图形学与可视化》7.1 路径估计量 (path estimator) 的期望、偏差与方差</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/graphics-and-visualization.html">计算机图形学与可视化</a></h2>
+      <details><summary>第 1 章 · 几何怎样变成屏幕上的图</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-1-1.html"><span class="lesson-number">1.1</span><span>像素、矢量图形与坐标</span></a></li><li><a href="../lessons/graphics-and-visualization-1-2.html"><span class="lesson-number">1.2</span><span>仿射变换与齐次坐标</span></a></li><li><a href="../lessons/graphics-and-visualization-1-3.html"><span class="lesson-number">1.3</span><span>曲线、三角网格与插值</span></a></li></ol></details><details><summary>第 2 章 · 从三维场景到像素</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-2-1.html"><span class="lesson-number">2.1</span><span>观察变换与投影</span></a></li><li><a href="../lessons/graphics-and-visualization-2-2.html"><span class="lesson-number">2.2</span><span>裁剪、光栅化与深度测试</span></a></li><li><a href="../lessons/graphics-and-visualization-2-3.html"><span class="lesson-number">2.3</span><span>纹理映射与反走样</span></a></li><li><a href="../lessons/graphics-and-visualization-2-4.html"><span class="lesson-number">2.4</span><span>图形流水线与着色器</span></a></li></ol></details><details open><summary>第 3 章 · 光、材质与运动</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-3-1.html"><span class="lesson-number">3.1</span><span>光照、材质与颜色空间</span></a></li><li><a href="../lessons/graphics-radiometry-brdf.html"><span class="lesson-number">3.2</span><span>辐亮度与双向反射分布函数</span></a></li><li><a href="../lessons/graphics-and-visualization-3-2.html"><span class="lesson-number">3.3</span><span>光线追踪中的求交、可见性与阴影</span></a></li><li><a href="../lessons/graphics-and-visualization-3-4.html"><span class="lesson-number">3.4</span><span>渲染方程中的发射、直接光照与间接光照</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.5</span><span>蒙特卡罗路径追踪与光照积分的采样估计</span></a></li><li><a href="../lessons/graphics-and-visualization-3-5.html"><span class="lesson-number">3.6</span><span>光线追踪加速与包围体层次</span></a></li><li><a href="../lessons/graphics-and-visualization-3-3.html"><span class="lesson-number">3.7</span><span>关键帧与动画插值</span></a></li></ol></details><details><summary>第 4 章 · 用图回答关于数据的问题</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-4-1.html"><span class="lesson-number">4.1</span><span>数据类型、分析任务与视觉编码</span></a></li><li><a href="../lessons/graphics-and-visualization-4-2.html"><span class="lesson-number">4.2</span><span>多维数据、小多图与颜色标度</span></a></li><li><a href="../lessons/graphics-and-visualization-4-3.html"><span class="lesson-number">4.3</span><span>空间数据与地图投影</span></a></li><li><a href="../lessons/graphics-and-visualization-4-4.html"><span class="lesson-number">4.4</span><span>不确定性可视化与误差条</span></a></li><li><a href="../lessons/graphics-and-visualization-4-5.html"><span class="lesson-number">4.5</span><span>比例尺度、误导性图表与误读校验</span></a></li></ol></details><details><summary>第 5 章 · 可交互视图与知识图</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-5-1.html"><span class="lesson-number">5.1</span><span>筛选、缩放与联动视图</span></a></li><li><a href="../lessons/graphics-and-visualization-5-2.html"><span class="lesson-number">5.2</span><span>树布局、网络布局与边类型</span></a></li><li><a href="../lessons/graphics-and-visualization-5-3.html"><span class="lesson-number">5.3</span><span>焦点与上下文与渐进展开</span></a></li><li><a href="../lessons/graphics-and-visualization-5-4.html"><span class="lesson-number">5.4</span><span>人机交互、可用性测试与无障碍设计</span></a></li></ol></details><details><summary>第 6 章 · 交付可读的可视化</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-6-1.html"><span class="lesson-number">6.1</span><span>图形性能与可访问性</span></a></li><li><a href="../lessons/graphics-and-visualization-6-2.html"><span class="lesson-number">6.2</span><span>可视化验证与综合项目</span></a></li></ol></details><details><summary>第 7 章 · 物理渲染的采样与误差</summary><ol class="contents"><li><a href="../lessons/graphics-path-estimator.html"><span class="lesson-number">7.1</span><span>路径估计量的期望、偏差与方差</span></a></li><li><a href="../lessons/graphics-mis.html"><span class="lesson-number">7.2</span><span>多重重要性采样与方差比较</span></a></li><li><a href="../lessons/graphics-render-evidence.html"><span class="lesson-number">7.3</span><span>渲染基准、均方误差与计算预算</span></a></li></ol></details><details><summary>第 8 章 · 可视分析的任务设计与证据</summary><ol class="contents"><li><a href="../lessons/visualization-task-abstraction.html"><span class="lesson-number">8.1</span><span>任务抽象、视觉编码与任务适配</span></a></li><li><a href="../lessons/visualization-evaluation-design.html"><span class="lesson-number">8.2</span><span>对照评估、顺序效应与可用性</span></a></li><li><a href="../lessons/visualization-evidence-review.html"><span class="lesson-number">8.3</span><span>分层验证与适用范围</span></a></li><li><a href="../lessons/visualization-evidence-review-mastery.html"><span class="lesson-number">8.4</span><span>任务分层与视觉编码评估</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">蒙特卡罗路径追踪与光照积分的采样估计</a></li><li><a href="#method">光照积分与方向采样密度</a></li><li><a href="#mechanism">测度变换、路径权重与随机终止</a></li><li><a href="#example">例题 · 半球入射光下的漫反射估计</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.5</span> 光、材质与运动</p>
+        <h1>蒙特卡罗路径追踪与光照积分的采样估计</h1>
+        <p class="translation" lang="en">(Monte Carlo Path Tracing)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/graphics-and-visualization-3-4.html">《计算机图形学与可视化》3.4 渲染方程 (rendering equation) 中的发射、直接光照与间接光照</a></li><li><a href="../lessons/mathematical-modeling-2-2.html">《随机建模与仿真》1.3 蒙特卡罗模拟 (Monte Carlo simulation) 与模拟误差 (Monte Carlo error)</a></li></ul></section><p><strong>蒙特卡罗路径追踪（Monte Carlo path tracing）</strong>对决定像素亮度的光传输路径进行随机采样，把路径贡献除以相应的采样密度后求平均。这个比值只有在贡献与密度针对同一种测度时才有正确的期望。</p>
+<section class="topic" id="concept"><h2>蒙特卡罗路径追踪与光照积分的采样估计</h2><div class="formal definition">
+<h3>定义 3.5.1</h3>
+<p>若要积 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo>&#x0003D;</mo><mo>&#x0222B;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C9;</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>&#x003C9;</mi></mrow></math></span>，从密度 p 抽方向且 p 在有贡献处为正，单样本 f/p 的期望为 I。路径追踪沿路径累乘 BRDF、余弦与逆采样密度，再累加遇到的发射等贡献。</p>
+</div>
+</section><section class="topic" id="method"><h2>光照积分与方向采样密度</h2><p>把积分度量与密度对齐，区分按立体角或按光源面积采样。分支随机终止时，幸存贡献需除以存活概率；硬截掉仍有贡献的路径可能造成偏差。</p>
+<p>一次稀疏采样仍可能得到很亮或很暗的值；<a href="graphics-path-estimator.html">路径估计量的期望与方差</a>把这一现象与系统性偏差分开计算。</p>
+<p>在可见的面积光源上选取面积元 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mi>A</mi></mrow></math></span>，它从表面点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 看去占据 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mi>&#x003C9;</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>n</mi><mi>y</mi></msub><mo>&#x000B7;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>&#x003C9;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mi>d</mi><mi>A</mi><mo>&#x0002F;</mo><msup><mi>r</mi><mn>2</mn></msup></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 为光源采样点、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><mo fence="false" stretchy="false">&#x02016;</mo><mi>x</mi><mo>&#x02212;</mo><mi>y</mi><mo fence="false" stretchy="false">&#x02016;</mo></mrow></math></span>。对局部一一对应且非掠射的可见表面，由概率质量守恒有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>&#x003C9;</mi></msub><mo>&#x0003D;</mo><msub><mi>p</mi><mi>A</mi></msub><msup><mi>r</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>n</mi><mi>y</mi></msub><mo>&#x000B7;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>&#x003C9;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math></span>。若多个点映到同一方向，要按采样映射合并相应密度或在路径空间处理。</p>
+</section><section class="topic" id="mechanism"><h2>测度变换、路径权重与随机终止</h2><p>若方向按立体角密度 p 采样，单样本值为 f/p，则期望积分中的 p 与分母约去，留下原所求积分。要求 f 可能非零之处有正抽样概率；若改从面积均匀抽光源点，必须用几何关系把面积密度和立体角密度对应起来。俄罗斯轮盘若以 1/4 概率保留后续贡献 C，保留时给 4C、其余为零，条件期望仍是 C，但单次波动会增加。</p>
+<p>固定材质并按余弦密度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C9;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>cos</mi><mi>&#x003B8;</mi><mo>&#x0002F;</mo><mi>&#x003C0;</mi></mrow></math></span> 在半球取样时，对于理想漫反射，方向贡献中的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>r</mi></msub><mi>cos</mi><mi>&#x003B8;</mi><mo>&#x0002F;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C9;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 化为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi></mrow></math></span>。若入射辐亮度处处相同，方向采样引入的方差为零；若只有小范围方向可见亮光源，入射辐亮度仍会剧烈变化，余弦采样本身并不能保证低方差。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>半球入射光下的漫反射估计</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>ρ=0.5、半球各方向入射辐亮度为 4。按余弦密度 p=cosθ/π 抽一个前向方向，样本是多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>被积项为 (0.5/π)×4×cosθ。对非零密度方向除以 cosθ/π 得 2，与积分真值相同，理想常量环境的本例没有方向采样方差。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习 · 半数保留</h3>
+<p>固定贡献 2，只以 1/2 概率继续，怎样保持期望？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>幸存时记 2/(1/2)=4，否则记零，期望仍为 2；若保留时只记 2，期望会降为 1。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.5 蒙特卡罗路径追踪与光照积分的采样估计</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/graphics-and-visualization-3-4.html">3.4 渲染方程中的发射、直接光照与间接光照<span>计算机图形学与可视化 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-2.html">1.3 蒙特卡罗模拟与模拟误差<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/graphics-path-estimator.html">7.1 路径估计量的期望、偏差与方差<span>计算机图形学与可视化 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/graphics-path-estimator.html">《计算机图形学与可视化》7.1 路径估计量 (path estimator) 的期望、偏差与方差</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何真实路径不能总靠余弦采样消除噪声？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>照明与材料并非常量，小光源、遮挡、尖锐反射与多次散射会使 f/p 跨方向差异很大。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

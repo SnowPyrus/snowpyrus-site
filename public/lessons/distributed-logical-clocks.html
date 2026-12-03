@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 先行发生关系与逻辑时钟 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 先行发生关系与逻辑时钟</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-rpc.html">1.3 远程过程调用与失败语义<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-5.html">4.1 偏序与等价关系<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-replicated-log.html">《分布式系统》3.2 复制日志 (replicated log) 与状态机复制 (state machine replication)</a></li><li><a href="../lessons/distributed-linearizability.html">《分布式系统》4.2 线性一致性 (linearizability)、真实时间约束 (real-time order) 与并发历史 (concurrent history)</a></li><li><a href="../lessons/distributed-replica-convergence.html">《分布式系统》4.3 线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</a></li><li><a href="../lessons/agent-systems-5-4.html">《智能体与安全》5.4 执行记录 (execution trace) 与事件复盘 (incident review)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details open><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">先行发生关系与逻辑时钟</a></li><li><a href="#method">标量时间与向量时间的序关系</a></li><li><a href="#mechanism">偏序、全序扩展与并发</a></li><li><a href="#example">例题 · 双进程的逻辑时钟</a></li><li><a href="#exercise">练习 · 标量时间与因果先后</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 事件顺序、超时与重试</p>
+        <h1>先行发生关系与逻辑时钟</h1>
+        <p class="translation" lang="en">(Happened Before and Logical Clocks)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/distributed-rpc.html">《分布式系统》1.3 远程过程调用 (remote procedure call, RPC) 与失败语义 (failure semantics)</a></li><li><a href="../lessons/mathematics-2-5.html">《离散数学》4.1 偏序 (partial order) 与等价关系 (equivalence relation)</a></li></ul></section><p><strong>因果偏序</strong>　先行发生（happened-before）由同一进程内的先后、同一消息的发送先于接收，以及传递性生成。两个事件若在此关系下互不先行，便称为并发。逻辑时钟（logical clock）用序号体现这个关系，使跨主机推理无需假定墙钟完美同步。</p>
+<section class="topic" id="concept"><h2>先行发生关系与逻辑时钟</h2><div class="formal definition">
+<h3>定义 2.2.1</h3>
+<p>先行发生关系 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02192;</mo></mrow></math></span> 是包含全部本地程序顺序和每条消息的发送–接收边的最小传递关系。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x02260;</mo><mi>b</mi></mrow></math></span> 且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mpadded width="0"><mtext>&#x029F8;</mtext></mpadded><mo>&#x02192;</mo><mi>b</mi><mo>&#x0002C;</mo><mi>b</mi><mpadded width="0"><mtext>&#x029F8;</mtext></mpadded><mo>&#x02192;</mo><mi>a</mi></mrow></math></span>，则两事件并发。标量逻辑时钟要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x02192;</mo><mi>b</mi><mo>&#x021D2;</mo><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003C;</mo><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。单有严格递增的时钟数，不能反推出这一对事件之间有因果链。</p>
+</div>
+<p>跨主机墙钟可能偏移，而一条消息一定在发送之后才被接收。用这些确定关系就能建立事件偏序。</p>
+</section><section class="topic" id="method"><h2>标量时间与向量时间的序关系</h2><p>本地或发送事件将本地值加一并随消息发送；收消息时先取本地与携带值的最大再加一。向量时钟在适当模型下可进一步区分因果与并发。</p>
+<p><strong>标量构造</strong>　发出消息时附上本地计数；接收时将本地值更新为本地与消息值的最大值再加一。每条生成因果关系的边上时间都严格递增，因此整条因果路径上也严格递增。反向结论失效，因为两个从未互发消息的进程也能各自产生计数 2 和 5。<a href="https://lamport.azurewebsites.net/pubs/time-clocks.pdf">Lamport 的逻辑时钟论文</a></p>
+<p>若固定每进程一个向量分量，事件推进自己的分量，接收合并各分量最大值再推进本地分量。在标准消息传递模型中，一个向量逐分量不大于另一个且至少一项更小时可以读出因果先后；向量互不可比则表明并发。按进程号打破标量时间的平局可产出全序，却不会凭空增加因果依赖。</p>
+</section><section class="topic" id="mechanism"><h2>偏序、全序扩展与并发</h2><p>两节点 P、Q 从 (0,0) 出发，分别完成独立本地事件得到 (1,0)、(0,1)。向量逐分量比较时二者互不小于对方，表示并发。若 P 发送后到 (2,0)，Q 取最大并增加本分量，接收后为 (2,2)。旧发送向量逐分量不大于接收向量。标量时间只保证有因果时严格增加，反过来不能仅凭两个标量大小断言传过消息。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>双进程的逻辑时钟</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>初始均 0。P 先作本地事件，再发消息；Q 已作一个本地事件，随后收此消息。按 Lamport 规则为四个事件标时，指出哪些先后关系可由消息而证。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>P 的两事件标 1、2；Q 的本地事件标 1，接收为 max(1,2)+1=3。P 的发送先于 Q 的接收；两个最初本地事件间未必有因果边。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 标量时间与因果先后</h2><section class="practice">
+<p>若一个不通信的 R 已做五个本地事件，P 的第一次事件一定先于 R 的第五次吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>标量 1&lt;5 只反映时钟值，若没有进程顺序或消息链相连，则因果上仍可并发。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 先行发生关系与逻辑时钟</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-rpc.html">1.3 远程过程调用与失败语义<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-5.html">4.1 偏序与等价关系<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-replicated-log.html">《分布式系统》3.2 复制日志 (replicated log) 与状态机复制 (state machine replication)</a></li><li><a href="../lessons/distributed-linearizability.html">《分布式系统》4.2 线性一致性 (linearizability)、真实时间约束 (real-time order) 与并发历史 (concurrent history)</a></li><li><a href="../lessons/distributed-replica-convergence.html">《分布式系统》4.3 线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</a></li><li><a href="../lessons/agent-systems-5-4.html">《智能体与安全》5.4 执行记录 (execution trace) 与事件复盘 (incident review)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>给相同逻辑时刻加进程号打破平局为何不能制造因果？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>这样可构造一致全序作排序规则，但新增顺序来自约定，不能反推信息已从一方传到另一方。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

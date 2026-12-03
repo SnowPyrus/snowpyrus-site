@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.3 贴现现金流估值、终值与企业价值 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 贴现现金流估值、终值与企业价值</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/corporate-finance-capital-cost.html">3.1 权益成本、债务成本与加权平均资本成本<span>公司金融 · 先修</span></a><a class="graph-neighbor" href="../lessons/corporate-finance-working-capital.html">4.2 营运资本、应收与存货周转<span>公司金融 · 先修</span></a><a class="graph-neighbor" href="../lessons/corporate-finance-scenarios.html">2.3 敏感性分析与盈亏平衡点<span>公司金融 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/corporate-finance-apv.html">《公司金融》5.1 调整现值 (adjusted present value, APV)、税盾 (tax shield) 与融资政策 (financing policy)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/corporate-finance.html">公司金融</a></h2>
+      <details><summary>第 1 章 · 企业怎样取得并使用资金</summary><ol class="contents"><li><a href="../lessons/corporate-finance-statements.html"><span class="lesson-number">1.1</span><span>财务报表、资产与负债</span></a></li><li><a href="../lessons/corporate-finance-operating.html"><span class="lesson-number">1.2</span><span>经营现金流、资本性支出与自由现金流</span></a></li></ol></details><details><summary>第 2 章 · 项目应该怎样比较</summary><ol class="contents"><li><a href="../lessons/corporate-finance-incremental.html"><span class="lesson-number">2.1</span><span>增量现金流、沉没成本与机会成本</span></a></li><li><a href="../lessons/corporate-finance-npv.html"><span class="lesson-number">2.2</span><span>净现值与内部收益率</span></a></li><li><a href="../lessons/corporate-finance-scenarios.html"><span class="lesson-number">2.3</span><span>敏感性分析与盈亏平衡点</span></a></li></ol></details><details><summary>第 3 章 · 贴现率与融资成本</summary><ol class="contents"><li><a href="../lessons/corporate-finance-capital-cost.html"><span class="lesson-number">3.1</span><span>权益成本、债务成本与加权平均资本成本</span></a></li><li><a href="../lessons/corporate-finance-leverage.html"><span class="lesson-number">3.2</span><span>财务杠杆、资本结构与税盾</span></a></li><li><a href="../lessons/corporate-finance-leverage-tradeoffs.html"><span class="lesson-number">3.3</span><span>从无税 MM 定理到杠杆选择：税盾、财务困境成本与债股激励冲突</span></a></li></ol></details><details open><summary>第 4 章 · 资本分配、治理与估值</summary><ol class="contents"><li><a href="../lessons/corporate-finance-payout.html"><span class="lesson-number">4.1</span><span>股利、股份回购与代理问题</span></a></li><li><a href="../lessons/corporate-finance-working-capital.html"><span class="lesson-number">4.2</span><span>营运资本、应收与存货周转</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>贴现现金流估值、终值与企业价值</span></a></li></ol></details><details><summary>第 5 章 · 不同融资政策下的公司估值</summary><ol class="contents"><li><a href="../lessons/corporate-finance-apv.html"><span class="lesson-number">5.1</span><span>调整现值、税盾与融资政策</span></a></li><li><a href="../lessons/corporate-finance-valuation-bridges.html"><span class="lesson-number">5.2</span><span>企业价值、权益价值与现金流一致性</span></a></li><li><a href="../lessons/corporate-finance-real-options.html"><span class="lesson-number">5.3</span><span>融资约束、实物期权与分阶段投资</span></a></li><li><a href="../lessons/corporate-finance-professional-case.html"><span class="lesson-number">5.4</span><span>估值底稿与逆向压力测试</span></a></li><li><a href="../lessons/corporate-finance-professional-case-mastery.html"><span class="lesson-number">5.5</span><span>延迟投资权与排他权价格</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">经营价值与永续增长终值</a></li><li><a href="#derivation">增长永续现金流的收敛条件</a></li><li><a href="#example">两阶段估值的时点</a></li><li><a href="#exercise">零增长终值</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.3</span> 资本分配、治理与估值</p>
+        <h1>贴现现金流估值、终值与企业价值</h1>
+        <p class="translation" lang="en">(DCF and Terminal Value)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/corporate-finance-capital-cost.html">《公司金融》3.1 权益成本 (cost of equity)、债务成本 (cost of debt) 与加权平均资本成本 (weighted average cost of capital, WACC)</a></li><li><a href="../lessons/corporate-finance-working-capital.html">《公司金融》4.2 营运资本 (working capital)、应收与存货周转 (receivables and inventory turnover)</a></li><li><a href="../lessons/corporate-finance-scenarios.html">《公司金融》2.3 敏感性分析 (sensitivity analysis) 与盈亏平衡点 (break-even point)</a></li></ul></section><p><strong>终值</strong>　终值（terminal value）将显式预测期结束后的一串现金流表示为该结束日的一笔价值。它仍是未来时点的价值，需要再折现回今天。区分预测期最后一笔现金流与稳定期第一笔现金流，能避免多算一年增长或漏折现一年。</p>
+<section class="topic" id="method"><h2>经营价值与永续增长终值</h2><p>稳定经营的期末终值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">V</mi></mrow><mi>T</mi></msub><mo>&#x0003D;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">F</mi><mi mathvariant="normal">F</mi></mrow><mrow><mi>T</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo>&#x02212;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003E;</mo><mi>g</mi></mrow></math></span>，资本开支、再投资和增长彼此相容。经营企业价值等于各期 FCFF 与终值的现值之和。若终值占比很大，应检验折现率、长期增长和资本回报所隐含的持续经营假设。</p>
+<p><strong>增长的经济来源</strong>　若企业年年将税后经营利润的比例 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 再投资，新增投资的资本回报率保持 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">C</mi></mrow></mrow></math></span>，一个稳定模型中的经营增长为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo>&#x0003D;</mo><mi>b</mi><mspace width="0.167em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">C</mi></mrow></mrow></math></span>。因此提高终值增长率有时也需要提高再投资、减少可分配的现金流。仅在现金流预测已包含这种资源需求时，才可独立代入 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">V</mi></mrow><mi>T</mi></msub><mo>&#x0003D;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">F</mi><mi mathvariant="normal">F</mi></mrow><mrow><mi>T</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x02212;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math></span> 接近 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi></mrow></mrow></math></span> 时，分母很小，微小调整会大幅改变估值。应报告稳定期起点与能够长期维持的经济假设。</p>
+</section><section class="topic" id="derivation"><h2>增长永续现金流的收敛条件</h2><p>估值日先移到第一年末。此时往后的现金流从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></math></span> 开始，现值项依次为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mn>2</mn></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>。每项与前一项之比是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>；在通常 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>g</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 下须有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003E;</mo><mi>g</mi></mrow></math></span> 才能求无穷和。相加得第一年末的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mn>2</mn></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x02212;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，再折回今天。若预测增长只能维持数年，就应逐年列出这几笔，到可持续的增长期才使用该式。</p>
+</section><section class="topic" id="example"><h2>两阶段估值的时点</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>第 1 年末 FCFF 为 10，此后每年增长 2%，WACC 10%。求今日经营价值。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>第 2 年 FCFF 为 10.2，第一年末终值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>10.2</mn><mo>&#x0002F;</mo><mn>0.08</mn><mo>&#x0003D;</mo><mn>127.5</mn></mrow></math></span>。把第一年现金和终值一起折现，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>10</mn><mo>&#x0002B;</mo><mn>127.5</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>1.10</mn><mo>&#x0003D;</mo><mn>125</mn></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>零增长终值</h2><section class="practice">
+<h3>练习</h3>
+<p>若第一年后的自由现金流维持在 10，其他条件不变，第一年末的终值和今天的经营价值分别是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>第 2 年仍收 10，第一年末终值 100，今日经营价值为 100。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 贴现现金流估值、终值与企业价值</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/corporate-finance-capital-cost.html">3.1 权益成本、债务成本与加权平均资本成本<span>公司金融 · 先修</span></a><a class="graph-neighbor" href="../lessons/corporate-finance-working-capital.html">4.2 营运资本、应收与存货周转<span>公司金融 · 先修</span></a><a class="graph-neighbor" href="../lessons/corporate-finance-scenarios.html">2.3 敏感性分析与盈亏平衡点<span>公司金融 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/corporate-finance-apv.html">《公司金融》5.1 调整现值 (adjusted present value, APV)、税盾 (tax shield) 与融资政策 (financing policy)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能从终值中再扣一期 FCFF？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>终值只包含第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span> 期及以后。第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span> 期现金需另列一次，并与终值按相同日期折现。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

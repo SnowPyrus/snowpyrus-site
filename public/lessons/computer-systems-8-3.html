@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.3 应用接口与会话 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 应用接口与会话</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-3.html">2.2 超文本传输协议与传输层安全<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-5.html">2.5 模块化与接口契约<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-8-2.html">3.2 文档对象模型与浏览器事件<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-rpc.html">1.3 远程过程调用与失败语义<span>分布式系统 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-8-4.html">《计算机基础与系统》3.4 静态站点 (static site)、动态服务 (dynamic service) 与发布测试 (release testing)</a></li><li><a href="../lessons/computer-systems-8-5.html">《计算机基础与系统》3.5 异步请求处理 (asynchronous request handling)、取消 (cancellation) 与背压 (backpressure)</a></li><li><a href="../lessons/systems-api-evolution.html">《计算机基础与系统》5.1 接口演进 (API evolution)、兼容性 (compatibility) 与契约测试 (contract testing)</a></li><li><a href="../lessons/computer-networks-7-3.html">《计算机网络》7.3 综合练习 (capstone exercise) 与跨层验证 (cross-layer verification)</a></li><li><a href="../lessons/quantitative-research-9-5.html">《量化研究》9.5 执行接口 (execution interface) 与程序化交易报告 (algorithmic trading reporting)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+      <details><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details open><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">应用接口与会话</a></li><li><a href="#method">会话关联与资源级授权</a></li><li><a href="#mechanism">跨请求状态的读取与失效</a></li><li><a href="#example">例题 · 跨会话数据隔离</a></li><li><a href="#exercise">练习 · 会话过期后的请求语义</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.3</span> Web 开发</p>
+        <h1>应用接口与会话</h1>
+        <p class="translation" lang="en">(APIs and sessions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-4-3.html">《计算机网络》2.2 超文本传输协议 (Hypertext Transfer Protocol, HTTP) 与传输层安全 (Transport Layer Security, TLS)</a></li><li><a href="../lessons/computer-systems-5-5.html">《计算机基础与系统》2.5 模块化 (modularity) 与接口契约 (interface contract)</a></li><li><a href="../lessons/computer-systems-8-2.html">《计算机基础与系统》3.2 文档对象模型 (Document Object Model, DOM) 与浏览器事件 (browser event)</a></li></ul></section><p><strong>应用协议</strong>　应用接口（application programming interface，API）规定客户端可提交哪些操作、怎样表达参数，以及如何解释返回结果。一次 HTTP 请求可以独立抵达服务端。如果连续多次操作都要关联到同一份购物车，就必须有明确的会话机制说明这次请求属于谁，当前有权读取或修改哪份状态。</p>
+<section class="topic" id="concept"><h2>应用接口与会话</h2><div class="formal definition">
+<h3>定义 3.3.1</h3>
+<p>应用接口 (API) 定义请求和响应的格式、状态及语义。会话 (session) 关联一串独立请求的身份与状态。会话标识只是关联凭据，权限仍由服务器验证。</p>
+</div>
+<p>同一用户分两次请求修改购物车，服务器需要识别这是哪个会话，并判断是否允许该操作。</p>
+</section><section class="topic" id="method"><h2>会话关联与资源级授权</h2><p>区分方法、资源和状态，逐项核对必需参数；对每次修改验证当前身份、对象归属与请求有效性。记录错误类别，同时避免在日志暴露会话凭据。</p>
+<p>接口一旦跨机器，超时后可能存在结果未知的调用。<a href="distributed-rpc.html">远程调用的失败语义</a>用一笔订单说明怎样区分各个状态。</p>
+<p><strong>映射关系</strong>　把一次请求的处理分成三步。先从请求携带的会话凭据查得服务端认可的主体，再按主体及资源关系判定操作权限，最后把操作施加到相应资源。若直接以客户端提交的购物车编号代替前两步，即使编号格式正确，也没有建立当前用户同这份购物车之间的授权关系。每次处理资源读写时，都要根据接口语义核验这层关系。</p>
+<p><strong>失败与重试</strong>　请求返回超时意味着客户端在期限内没有结果，业务状态可能已经发生变化。若操作是增加数量，盲目重复提交会产生两次增加。接口可以给一次逻辑操作分配标识，或把意图表达为带版本条件的目标数量。每种约定都应说明冲突和过期会话返回怎样的结果，以及客户端何时可以重新读取权威状态。<a href="https://www.rfc-editor.org/rfc/rfc9110#section-9.2">HTTP 语义中的无状态请求与方法性质</a></p>
+</section><section class="topic" id="mechanism"><h2>跨请求状态的读取与失效</h2><p>设服务器维护会话到用户的映射，<code>s1</code> 属于甲、<code>s2</code> 属于乙。处理“读取我的购物车”时先根据当前有效会话得到用户，再按用户定位购物车。客户端提交的商品编号可以指定购物车内哪件货；它单独无法证明当前人可以访问哪一辆购物车。</p>
+<p>验收时让两人各放入一个不同商品，分别重新读取，再让甲注销后重读。前两步能揭示错误共享，全过程最后一步才检验旧会话是否已失效。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>跨会话数据隔离</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>两个独立登录的测试账户各加入一个商品。页面刷新后，两人都看到两件，应该检查什么？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>先比较两个会话是否确实独立，再确认服务器查购物车时使用当前账户的标识。如果只使用全局购物车，即使登录成功也会混合两人的对象。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 会话过期后的请求语义</h2><section class="practice">
+<p>保存前会话已过期，界面不应从哪个信号判断保存成功？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>只收到 HTTP 响应并不足够，应核对状态码与业务返回，明确让用户重新认证并决定是否重新提交。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 应用接口与会话</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-3.html">2.2 超文本传输协议与传输层安全<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-5.html">2.5 模块化与接口契约<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-8-2.html">3.2 文档对象模型与浏览器事件<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-rpc.html">1.3 远程过程调用与失败语义<span>分布式系统 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-8-4.html">《计算机基础与系统》3.4 静态站点 (static site)、动态服务 (dynamic service) 与发布测试 (release testing)</a></li><li><a href="../lessons/computer-systems-8-5.html">《计算机基础与系统》3.5 异步请求处理 (asynchronous request handling)、取消 (cancellation) 与背压 (backpressure)</a></li><li><a href="../lessons/systems-api-evolution.html">《计算机基础与系统》5.1 接口演进 (API evolution)、兼容性 (compatibility) 与契约测试 (contract testing)</a></li><li><a href="../lessons/computer-networks-7-3.html">《计算机网络》7.3 综合练习 (capstone exercise) 与跨层验证 (cross-layer verification)</a></li><li><a href="../lessons/quantitative-research-9-5.html">《量化研究》9.5 执行接口 (execution interface) 与程序化交易报告 (algorithmic trading reporting)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么客户端把自己的用户名填进请求还不足以证明有权修改记录？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>请求字段由客户端提供；服务器应依据已验证的身份和目标对象的授权关系作决定。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

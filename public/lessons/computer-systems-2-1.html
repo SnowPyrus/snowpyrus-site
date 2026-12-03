@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 二进制表示、补码与溢出 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 二进制表示、补码与溢出</p><div class="graph-neighbors"></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-1-2.html">《计算机组成原理》1.2 定点数 (fixed-point number)、浮点数 (floating-point number) 与舍入 (rounding)</a></li><li><a href="../lessons/computer-organization-2-1.html">《计算机组成原理》2.1 逻辑门 (logic gate)、布尔运算 (Boolean operation) 与组合电路 (combinational circuit)</a></li><li><a href="../lessons/computer-organization-3-1.html">《计算机组成原理》3.1 指令集架构 (instruction set architecture, ISA) 与机器状态 (machine state)</a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html">《数据结构与算法》2.5 位运算 (bitwise operation)、位图 (bitmap) 与位集 (bitset)</a></li><li><a href="../lessons/compiler-pass-study-mastery.html">《编译原理》8.6 位向量语义 (bit-vector semantics) 与带前提的优化</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-organization.html">计算机组成原理</a></h2>
+      <details open><summary>第 1 章 · 位、机器数与性能</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>二进制表示、补码与溢出</span></a></li><li><a href="../lessons/computer-organization-1-2.html"><span class="lesson-number">1.2</span><span>定点数、浮点数与舍入</span></a></li><li><a href="../lessons/computer-systems-2-5.html"><span class="lesson-number">1.3</span><span>执行时间、吞吐量与加速比</span></a></li></ol></details><details><summary>第 2 章 · 逻辑与时序电路</summary><ol class="contents"><li><a href="../lessons/computer-organization-2-1.html"><span class="lesson-number">2.1</span><span>逻辑门、布尔运算与组合电路</span></a></li><li><a href="../lessons/computer-systems-2-2.html"><span class="lesson-number">2.2</span><span>时序电路、寄存器与时钟</span></a></li><li><a href="../lessons/computer-organization-2-3.html"><span class="lesson-number">2.3</span><span>有限状态机与时序约束</span></a></li></ol></details><details><summary>第 3 章 · 指令集与汇编</summary><ol class="contents"><li><a href="../lessons/computer-organization-3-1.html"><span class="lesson-number">3.1</span><span>指令集架构与机器状态</span></a></li><li><a href="../lessons/computer-organization-3-2.html"><span class="lesson-number">3.2</span><span>指令编码、寻址与访存</span></a></li><li><a href="../lessons/computer-systems-2-6.html"><span class="lesson-number">3.3</span><span>汇编、栈帧与调用约定</span></a></li></ol></details><details><summary>第 4 章 · 处理器如何执行指令</summary><ol class="contents"><li><a href="../lessons/computer-organization-4-1.html"><span class="lesson-number">4.1</span><span>数据通路与控制单元</span></a></li><li><a href="../lessons/computer-systems-2-3.html"><span class="lesson-number">4.2</span><span>处理器流水线与指令吞吐</span></a></li><li><a href="../lessons/computer-organization-4-3.html"><span class="lesson-number">4.3</span><span>流水线冒险、转发与分支预测</span></a></li></ol></details><details><summary>第 5 章 · 存储层次与地址转换</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-4.html"><span class="lesson-number">5.1</span><span>内存层次结构、局部性与缓存</span></a></li><li><a href="../lessons/computer-organization-5-2.html"><span class="lesson-number">5.2</span><span>缓存映射、替换与写策略</span></a></li><li><a href="../lessons/computer-organization-5-3.html"><span class="lesson-number">5.3</span><span>主存、存储带宽与内存控制器</span></a></li><li><a href="../lessons/computer-organization-5-4.html"><span class="lesson-number">5.4</span><span>内存管理单元与地址转换缓存</span></a></li></ol></details><details><summary>第 6 章 · 设备、输入输出与互连</summary><ol class="contents"><li><a href="../lessons/computer-organization-6-1.html"><span class="lesson-number">6.1</span><span>内存映射 I/O、轮询与中断</span></a></li><li><a href="../lessons/computer-organization-6-2.html"><span class="lesson-number">6.2</span><span>直接内存访问与总线</span></a></li><li><a href="../lessons/computer-organization-6-3.html"><span class="lesson-number">6.3</span><span>设备延迟、存储设备与互连</span></a></li></ol></details><details><summary>第 7 章 · 多核与并行处理器</summary><ol class="contents"><li><a href="../lessons/computer-organization-7-1.html"><span class="lesson-number">7.1</span><span>多核处理器、共享内存与缓存一致性</span></a></li><li><a href="../lessons/computer-organization-7-2.html"><span class="lesson-number">7.2</span><span>单指令多数据与图形处理器</span></a></li><li><a href="../lessons/computer-organization-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与性能证据</span></a></li></ol></details><details><summary>第 8 章 · 现代处理器设计与性能验证</summary><ol class="contents"><li><a href="../lessons/architecture-out-of-order.html"><span class="lesson-number">8.1</span><span>乱序执行、寄存器重命名与重排序缓冲区</span></a></li><li><a href="../lessons/architecture-cache-coherence.html"><span class="lesson-number">8.2</span><span>缓存一致性、MESI 协议与伪共享</span></a></li><li><a href="../lessons/architecture-memory-ordering.html"><span class="lesson-number">8.3</span><span>内存一致性模型、顺序一致性与内存屏障</span></a></li><li><a href="../lessons/architecture-performance-model.html"><span class="lesson-number">8.4</span><span>硬件性能计数、运算强度与 Roofline 模型</span></a></li><li><a href="../lessons/architecture-multicore-study.html"><span class="lesson-number">8.5</span><span>基准实验与归因</span></a></li><li><a href="../lessons/architecture-multicore-study-mastery.html"><span class="lesson-number">8.6</span><span>缓存行所有权与共享写入</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#concept">二进制表示、补码与溢出</a></li><li><a href="#method">位权、剩余类与补码解码</a></li><li><a href="#mechanism">固定位宽加法的进位与有符号溢出</a></li><li><a href="#example">例题 · 四位加法的有符号与无符号解释</a></li><li><a href="#exercise">练习 · 负一加一的进位与溢出</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 位、机器数与性能</p>
+        <h1>二进制表示、补码与溢出</h1>
+        <p class="translation" lang="en">(Binary representation, two’s complement and overflow)</p>
+      </div></header>
+      <div class="lesson-body">
+        <p><strong>字长与编码</strong>　计算机保存有限长度的位串。解释一个整数时，除了位串，还必须知道字长和编码规则。固定字长的加法器只产生低位结果和进位信号，结果究竟表示负数还是非负数、是否超出数值范围，都由相应的整数模型决定。</p>
+<section class="topic" id="concept"><h2>二进制表示、补码与溢出</h2><div class="formal definition">
+<h3>定义 1.1.1</h3>
+<p>位串只有在指定位宽和解释规则后才表示一个数。n 位无符号整数范围为 0 至 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>；n 位补码最高位权为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math></span>，其余位为正常二进制权。</p>
+</div>
+<p>同样四根线上读到 1111，一张规格表可能写成 15，另一张却写成 −1。</p>
+</section><section class="topic" id="method"><h2>位权、剩余类与补码解码</h2><p>逐位加法留下低 n 位。判无符号溢出要看最高位进位；有符号加法中两个同号数相加得到异号符号位才表明数学结果越界。</p>
+<p><strong>补码的范围</strong>　给定位宽 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></span>，先将位串按无符号位权读成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span>。若最高位为零，则补码解释为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span>。若最高位为一，则解释为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x02212;</mo><msup><mn>2</mn><mi>w</mi></msup></mrow></math></span>。因此可表示范围为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mo>&#x02212;</mo><msup><mn>2</mn><mrow><mi>w</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x0002C;</mo><msup><mn>2</mn><mrow><mi>w</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span>。两个解释代表模 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mi>w</mi></msup></mrow></math></span> 的同一剩余类，低 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></span> 位的加法可以共用同一条电路。对负数扩大位宽时，要复制符号位才能保持补码数值；直接在左侧补零会保持无符号解释。</p>
+<p><strong>判据</strong>　两个非负补码数相加，若截断结果最高位为一，说明精确和超过正数上限。两个负数相加却得到非负结果也表示溢出。异号数相加的精确结果在两操作数之间，因而不会溢出。无符号数的判据则是最高位之外是否产生进位。例如四位的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1111</mn><mo>&#x0002B;</mo><mn>0001</mn></mrow></math></span> 有进位，补码解释下恰好是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。</p>
+</section><section class="topic" id="mechanism"><h2>固定位宽加法的进位与有符号溢出</h2><p>四位从左到右的无符号位权是 8、4、2、1。补码把最高位权改成 −8，于是 1110 的两种读法分别是 14 和 −2。两数相差 16，因此只保留和的低四位，对两种读法都等价于模 16 相加。</p>
+<p>试算 1110＋0011 得 1 0001。无符号的 14＋3 超过 15，有进位；有符号的 −2＋3 正好是 1。反过来例题中的 7＋1 将展示没有最高位进位也能发生有符号溢出。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>四位加法的有符号与无符号解释</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>四位的 0111 与 0001 相加，解释为无符号与补码时分别发生什么？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>低四位得 1000。无符号 7＋1＝8 正好能表示；补码 7＋1 超过上界 7，低位图样被解释为 −8，发生有符号溢出。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 负一加一的进位与溢出</h2><section class="practice">
+<p>1111＋0001 会产生最高位进位，补码意义也溢出吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>低四位为零。补码 −1＋1＝0，在范围内；无符号 15＋1 超范围。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 二进制表示、补码与溢出</p><div class="graph-neighbors"></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-1-2.html">《计算机组成原理》1.2 定点数 (fixed-point number)、浮点数 (floating-point number) 与舍入 (rounding)</a></li><li><a href="../lessons/computer-organization-2-1.html">《计算机组成原理》2.1 逻辑门 (logic gate)、布尔运算 (Boolean operation) 与组合电路 (combinational circuit)</a></li><li><a href="../lessons/computer-organization-3-1.html">《计算机组成原理》3.1 指令集架构 (instruction set architecture, ISA) 与机器状态 (machine state)</a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html">《数据结构与算法》2.5 位运算 (bitwise operation)、位图 (bitmap) 与位集 (bitset)</a></li><li><a href="../lessons/compiler-pass-study-mastery.html">《编译原理》8.6 位向量语义 (bit-vector semantics) 与带前提的优化</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>最高位是 1，能直接断言数值为负吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>只有规格声明为有符号补码等相应格式才可判断；无符号的最高位只是正权值。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

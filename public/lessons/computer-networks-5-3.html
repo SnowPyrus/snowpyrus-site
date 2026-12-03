@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.3 无线局域网、争用与链路重传 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 无线局域网、争用与链路重传</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-networks-5-1.html">5.1 链路帧、介质访问控制与差错检测<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-1-3.html">1.3 分组交换、排队与端到端时延<span>计算机网络 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-1.html"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="../lessons/computer-networks-1-3.html"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="../lessons/computer-networks-2-1.html"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="../lessons/computer-systems-4-3.html"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="../lessons/computer-networks-2-3.html"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="../lessons/computer-networks-4-1.html"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="../lessons/computer-networks-4-2.html"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="../lessons/computer-networks-4-3.html"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="../lessons/computer-networks-4-4.html"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details open><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="../lessons/computer-networks-5-1.html"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-5.html"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="../lessons/computer-systems-4-7.html"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="../lessons/computer-systems-4-4.html"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="../lessons/computer-networks-7-1.html"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="../lessons/network-congestion-analysis.html"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="../lessons/network-end-to-end-diagnosis.html"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="../lessons/network-protocol-study-mastery.html"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">无线局域网、争用与链路重传</a></li><li><a href="#method">信道争用、退避与有限重试</a></li><li><a href="#mechanism">独立失败假设下的交付概率</a></li><li><a href="#example">例题 · 共享无线信道的传输竞争</a></li><li><a href="#exercise">练习 · 隐蔽站的碰撞条件</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.3</span> 链路层、局域网与无线</p>
+        <h1>无线局域网、争用与链路重传</h1>
+        <p class="translation" lang="en">(Wireless Contention and Retransmission)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-networks-5-1.html">《计算机网络》5.1 链路帧 (link frame)、介质访问控制 (medium access control, MAC) 与差错检测 (error detection)</a></li><li><a href="../lessons/computer-networks-1-3.html">《计算机网络》1.3 分组交换 (packet switching)、排队 (queueing) 与端到端时延 (end-to-end delay)</a></li></ul></section><p><strong>共享无线介质</strong>　无线端点争用同一信道时，其他发送、噪声和传播条件都会影响一帧是否被接收。侦听和退避降低同时占用信道的可能，链路确认与有限重试提高局部交付概率。一次链路成功所跨越的范围通常只有相邻两端。</p>
+<section class="topic" id="concept"><h2>无线局域网、争用与链路重传</h2><div class="formal definition">
+<h3>定义 5.3.1</h3>
+<p>无线局域网的争用机制含载波侦听与随机退避，多个站点竞争共用空口。链路确认与重传可掩盖局部丢失，但会耗用额外空口时间并增加抖动。</p>
+</div>
+<p>无线设备监听到空闲，并不能知道另一个离它较远的发送者是否也将同时发射。</p>
+</section><section class="topic" id="method"><h2>信道争用、退避与有限重试</h2><p>按一次成功传送统计尝试数、退避、传输与确认时间。区分链路重传与端到端重传；信道错误、争用与隐蔽站均可能导致未获确认。</p>
+<p>设每次尝试以概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 失败，最多发送 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 次，且各次失败独立、概率不变。只有全部失败才无法交付，成功概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><msup><mi>p</mi><mi>k</mi></msup></mrow></math></span>。期望尝试次数等于各次被实际执行的概率之和，即 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>p</mi><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msup><mi>p</mi><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math></span>。若障碍持续遮挡整个重试窗口，失败会相关，直接取幂可能高估改进。增加重试还消耗信道时间并提高成功帧的尾部等待。</p>
+<p>接入点确认收到一帧时，说明这一跳达到了相应接收条件。之后的有线转发、远端传输及业务提交仍可能失败。为区分无线与应用问题，可将成功链路重试次数、端到端重传和应用响应分别关联到同一业务窗口，而不能把层层确认都算成独立成功订单。</p>
+</section><section class="topic" id="mechanism"><h2>独立失败假设下的交付概率</h2><p>一帧在无线一跳丢失确认会引起本跳重传，即便接收方可能已取得首次发送。计算有效吞吐时分子只数最终交付的一份有效载荷，分母计入两次尝试及约定计入的开销。若后面的路由路径丢包，无线这一跳已有确认也不能代表端到端交付，传输层仍需自己的确认或恢复机制。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>共享无线信道的传输竞争</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>同一数据帧第一次占空口 1 ms 未获确认，第二次占 1 ms 成功，忽略确认与退避。发送有效载荷 8000 bit。含这两次尝试的有效吞吐是多少？若只计算一次发送，会高估多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两次共占 2 ms，按本例有效吞吐为 4 Mbit/s；仅看每次发送的物理载荷速率是 8 Mbit/s。计入退避与开销，有效吞吐还会降低。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 隐蔽站的碰撞条件</h2><section class="practice">
+<p>两个客户都听得见接入点却互相听不见，先监听能完全避免同时发送吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。两者都可能判断空闲并同时向同一接入点发送，在接收端发生干扰。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 无线局域网、争用与链路重传</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-networks-5-1.html">5.1 链路帧、介质访问控制与差错检测<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-1-3.html">1.3 分组交换、排队与端到端时延<span>计算机网络 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>看到无线重传为何不能直接判定服务器拥塞？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>无线重传反映本地链路交付，要判断服务器或广域网需结合端到端确认、队列与服务端处理时间。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

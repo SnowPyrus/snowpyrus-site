@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.4 现货敞口的期货套保、基差风险与最小方差套保比率 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 现货敞口的期货套保、基差风险与最小方差套保比率</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-futures-margin.html">1.3 期货、每日盯市与保证金<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/financial-derivatives.html">金融衍生品</a></h2>
+      <details open><summary>第 1 章 · 从合约读出到期支付</summary><ol class="contents"><li><a href="../lessons/derivatives-payoffs.html"><span class="lesson-number">1.1</span><span>标的资产、多头与空头及到期支付</span></a></li><li><a href="../lessons/derivatives-forward-pricing.html"><span class="lesson-number">1.2</span><span>远期、交割价与持有成本</span></a></li><li><a href="../lessons/derivatives-futures-margin.html"><span class="lesson-number">1.3</span><span>期货、每日盯市与保证金</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.4</span><span>现货敞口的期货套保、基差风险与最小方差套保比率</span></a></li></ol></details><details><summary>第 2 章 · 互换、期权与价格关系</summary><ol class="contents"><li><a href="../lessons/derivatives-swap-pricing.html"><span class="lesson-number">2.1</span><span>利率互换与固定端和浮动端</span></a></li><li><a href="../lessons/derivatives-option-parity.html"><span class="lesson-number">2.2</span><span>看涨期权、看跌期权与看跌–看涨平价</span></a></li><li><a href="../lessons/derivatives-binomial.html"><span class="lesson-number">2.3</span><span>二叉树定价、风险中性概率与提前行权</span></a></li></ol></details><details><summary>第 3 章 · 连续时间定价</summary><ol class="contents"><li><a href="../lessons/derivatives-continuous-hedge.html"><span class="lesson-number">3.1</span><span>几何布朗运动与动态复制</span></a></li><li><a href="../lessons/derivatives-bsm.html"><span class="lesson-number">3.2</span><span>Black–Scholes–Merton 定价与隐含波动率</span></a></li></ol></details><details><summary>第 4 章 · 敏感度、对冲与模型边界</summary><ol class="contents"><li><a href="../lessons/derivatives-greeks.html"><span class="lesson-number">4.1</span><span>希腊字母、Delta 对冲与 Gamma 风险</span></a></li><li><a href="../lessons/derivatives-vol-surface.html"><span class="lesson-number">4.2</span><span>波动率微笑、波动率曲面与模型风险</span></a></li></ol></details><details><summary>第 5 章 · 定价模型、校准与误差检验</summary><ol class="contents"><li><a href="../lessons/derivatives-static-arbitrage-check.html"><span class="lesson-number">5.1</span><span>静态无套利、行权价凸性与价差边界</span></a></li><li><a href="../lessons/derivatives-numerical-pricing.html"><span class="lesson-number">5.2</span><span>定价偏微分方程、有限差分与终端支付</span></a></li><li><a href="../lessons/derivatives-calibration-validation.html"><span class="lesson-number">5.3</span><span>波动率拟合、校准目标与留出报价</span></a></li><li><a href="../lessons/derivatives-model-comparison.html"><span class="lesson-number">5.4</span><span>模型风险、离散对冲误差与价差检验</span></a></li><li><a href="../lessons/derivatives-model-comparison-mastery.html"><span class="lesson-number">5.5</span><span>可成交报价下的蝶式价差</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">最小方差套期保值比率</a></li><li><a href="#derivation">协方差与最优合约数量</a></li><li><a href="#example">库存套保的剩余波动</a></li><li><a href="#exercise">相关性下降的对冲效果</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.4</span> 从合约读出到期支付</p>
+        <h1>现货敞口的期货套保、基差风险与最小方差套保比率</h1>
+        <p class="translation" lang="en">(Futures Hedging and Basis Risk)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/derivatives-futures-margin.html">《金融衍生品》1.3 期货 (futures)、每日盯市 (daily mark-to-market) 与保证金 (margin)</a></li><li><a href="../lessons/mathematics-5-4.html">《概率论》3.1 联合分布 (joint distribution)、条件期望 (conditional expectation) 与协方差 (covariance)</a></li></ul></section><p><strong>套期保值</strong>　套期保值（hedging）用能与原风险共同变动的合约抵消库存、采购或未来收入的波动。当现货和期货在品质、地点或到期日上不同，二者价格变化无法逐项抵消，剩余差异称为基差风险。</p>
+<section class="topic" id="method"><h2>最小方差套期保值比率</h2><p>对一单位现货多头配 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 单位期货空头，变动为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>S</mi><mo>&#x02212;</mo><mi>h</mi><mi>&#x00394;</mi><mi>F</mi></mrow></math></span>。对方差求最小得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>h</mi><mo>&#x0002A;</mo></msup><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><mi>S</mi><mo>&#x0002C;</mo><mi>&#x00394;</mi><mi>F</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><mi>F</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003C1;</mi><msub><mi>&#x003C3;</mi><mi>S</mi></msub><mo>&#x0002F;</mo><msub><mi>&#x003C3;</mi><mi>F</mi></msub></mrow></math></span>。以匹配期限、单位的价格变动估计，再以现货数量和每份合约数量换算张数；基差取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x02212;</mo><mi>F</mi></mrow></math></span>。</p>
+<p><strong>最小值与剩余风险</strong>　以同一单位衡量现货变动 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>S</mi></mrow></math></span> 和期货变动 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>F</mi></mrow></math></span>，每单位现货卖出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 单位期货后的价格变动为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>S</mi><mo>&#x02212;</mo><mi>h</mi><mi>&#x00394;</mi><mi>F</mi></mrow></math></span>。当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><mi>F</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 时，令其方差对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 的导数为零得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>h</mi><mo>&#x0002A;</mo></msup><mo>&#x0003D;</mo><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><mi>S</mi><mo>&#x0002C;</mo><mi>&#x00394;</mi><mi>F</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><mi>F</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。代回后最小方差是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><mi>S</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>&#x003C1;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>。这个比率对应指定持有期内的历史或预测协方差，换期限、换标的或面对整数合约数量时还需重算剩余敞口。</p>
+</section><section class="topic" id="derivation"><h2>协方差与最优合约数量</h2><p>同一计价单位下，每单位现货持仓卖出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 个期货标的单位，损益为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>S</mi><mo>&#x02212;</mo><mi>h</mi><mi>&#x00394;</mi><mi>F</mi></mrow></math></span>。将方差展开为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>&#x003C3;</mi><mi>S</mi><mn>2</mn></msubsup><mo>&#x02212;</mo><mn>2</mn><mi>h</mi><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><mi>S</mi><mo>&#x0002C;</mo><mi>&#x00394;</mi><mi>F</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msup><mi>h</mi><mn>2</mn></msup><msubsup><mi>&#x003C3;</mi><mi>F</mi><mn>2</mn></msubsup></mrow></math></span>。只要期货变动方差为正，抛物线最低点在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x0003D;</mo><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><mi>S</mi><mo>&#x0002C;</mo><mi>&#x00394;</mi><mi>F</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msubsup><mi>&#x003C3;</mi><mi>F</mi><mn>2</mn></msubsup></mrow></math></span>。该比率按标的单位计；从它变成合约张数，还需乘现货数量，再除以每张合约的乘数。未被对冲的风险由残差而非合约面值决定。</p>
+</section><section class="topic" id="example"><h2>库存套保的剩余波动</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>有 10,000 单位库存、每份期货 100 单位，价格变动标准差为现货 3、期货 2，相关系数 0.8。求最小方差套保所需合约数量和方向。若现货跌 2、期货跌 1.5，这组头寸净损益多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>最小方差套保比率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.8</mn><mo>&#x000D7;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>1.2</mn></mrow></math></span>，卖出 120 份。若现货跌 2、期货跌 1.5，库存亏 20,000，期货赚 18,000，合计亏 2,000。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>相关性下降的对冲效果</h2><section class="practice">
+<h3>练习</h3>
+<p>若相关系数降到 0.2，而价格变动的标准差不变，新的最小方差套保比率是多少？应卖出多少期货合约？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>新比率为 0.3，应卖 30 份。旧比率可能将期货本身的噪声引入过多。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 现货敞口的期货套保、基差风险与最小方差套保比率</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-futures-margin.html">1.3 期货、每日盯市与保证金<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么套保比率可能大于一？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>一单位现货变化对一单位期货变化的回归斜率可大于一，特别是现货波动较大时。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.3 影子模式与在线评估 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 影子模式与在线评估</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-4-2.html">4.2 在线推理与批量推理<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-2-2.html">2.2 混淆矩阵与分类指标<span>可信机器学习 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ai-infrastructure-4-4.html">《AI 工程基础设施》4.4 灰度发布 (canary release) 与回滚 (rollback)</a></li><li><a href="../lessons/ai-infrastructure-4-7.html">《AI 工程基础设施》4.7 在线对照实验 (controlled online experiment)、分配单位 (unit of assignment) 与效果评估 (impact evaluation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/ai-infrastructure.html">AI 工程基础设施</a></h2>
+      <details><summary>第 1 章 · 数据、实验与复现</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-1-1.html"><span class="lesson-number">1.1</span><span>数据流水线与数据血缘</span></a></li><li><a href="../lessons/ai-infrastructure-1-2.html"><span class="lesson-number">1.2</span><span>随机种子与可复现性</span></a></li><li><a href="../lessons/ai-infrastructure-1-3.html"><span class="lesson-number">1.3</span><span>实验追踪、版本控制与产物</span></a></li><li><a href="../lessons/ai-infrastructure-1-4.html"><span class="lesson-number">1.4</span><span>数据契约与特征一致性</span></a></li></ol></details><details><summary>第 2 章 · 计算资源、运行环境与调度</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-2-1.html"><span class="lesson-number">2.1</span><span>中央处理器、图形处理器与显存</span></a></li><li><a href="../lessons/ai-infrastructure-2-2.html"><span class="lesson-number">2.2</span><span>容器、依赖锁定与环境隔离</span></a></li><li><a href="../lessons/ai-infrastructure-2-3.html"><span class="lesson-number">2.3</span><span>作业调度、排队与超时</span></a></li><li><a href="../lessons/ai-infrastructure-2-4.html"><span class="lesson-number">2.4</span><span>性能剖析与资源预算</span></a></li></ol></details><details><summary>第 3 章 · 规模化训练与产物管理</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-3-1.html"><span class="lesson-number">3.1</span><span>数据并行与梯度聚合</span></a></li><li><a href="../lessons/ai-infrastructure-3-2.html"><span class="lesson-number">3.2</span><span>模型并行与混合精度</span></a></li><li><a href="../lessons/ai-infrastructure-state-sharding.html"><span class="lesson-number">3.3</span><span>训练状态分片与峰值显存</span></a></li><li><a href="../lessons/ai-infrastructure-3-3.html"><span class="lesson-number">3.4</span><span>检查点与训练恢复</span></a></li><li><a href="../lessons/ai-infrastructure-3-4.html"><span class="lesson-number">3.5</span><span>流水线编排与产物验证</span></a></li></ol></details><details open><summary>第 4 章 · 模型怎样上线</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-4-1.html"><span class="lesson-number">4.1</span><span>模型注册表、版本与别名</span></a></li><li><a href="../lessons/ai-infrastructure-4-2.html"><span class="lesson-number">4.2</span><span>在线推理与批量推理</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>影子模式与在线评估</span></a></li><li><a href="../lessons/ai-infrastructure-4-4.html"><span class="lesson-number">4.4</span><span>灰度发布与回滚</span></a></li><li><a href="../lessons/ai-infrastructure-4-5.html"><span class="lesson-number">4.5</span><span>部署配置与模型压缩</span></a></li><li><a href="../lessons/ai-infrastructure-4-6.html"><span class="lesson-number">4.6</span><span>键值缓存、前缀缓存与失效</span></a></li><li><a href="../lessons/ai-infrastructure-4-7.html"><span class="lesson-number">4.7</span><span>在线对照实验、分配单位与效果评估</span></a></li></ol></details><details><summary>第 5 章 · 怎样看出线上有问题</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-5-1.html"><span class="lesson-number">5.1</span><span>可观测性、监控与告警</span></a></li><li><a href="../lessons/ai-infrastructure-5-2.html"><span class="lesson-number">5.2</span><span>配置管理与配置漂移</span></a></li><li><a href="../lessons/ai-infrastructure-5-3.html"><span class="lesson-number">5.3</span><span>服务容量、限流与尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-5-4.html"><span class="lesson-number">5.4</span><span>服务等级目标与线上漂移</span></a></li><li><a href="../lessons/infra-delayed-label-retraining.html"><span class="lesson-number">5.5</span><span>标签延迟下的重训触发、影子评估与回滚条件</span></a></li><li><a href="../lessons/ai-infrastructure-5-5.html"><span class="lesson-number">5.6</span><span>错误预算与燃尽率</span></a></li><li><a href="../lessons/ai-infrastructure-5-6.html"><span class="lesson-number">5.7</span><span>多租户、容量规划与资源配额</span></a></li><li><a href="../lessons/ai-infrastructure-5-7.html"><span class="lesson-number">5.8</span><span>分布式追踪与单位请求成本</span></a></li></ol></details><details><summary>第 6 章 · 故障恢复与发布验收</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-6-1.html"><span class="lesson-number">6.1</span><span>备份、恢复点目标与恢复时间目标</span></a></li><li><a href="../lessons/ai-infrastructure-6-2.html"><span class="lesson-number">6.2</span><span>事件响应与证据保全</span></a></li><li><a href="../lessons/ai-infrastructure-6-3.html"><span class="lesson-number">6.3</span><span>访问控制与供应链验证</span></a></li><li><a href="../lessons/ai-infrastructure-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与发布验收</span></a></li></ol></details><details><summary>第 7 章 · 检索基础设施与索引演进</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-7-1.html"><span class="lesson-number">7.1</span><span>向量索引、近似近邻搜索与召回–延迟权衡</span></a></li><li><a href="../lessons/ai-infrastructure-7-2.html"><span class="lesson-number">7.2</span><span>索引版本、数据新鲜度与删除可见性</span></a></li><li><a href="../lessons/ai-infrastructure-7-3.html"><span class="lesson-number">7.3</span><span>索引重建、并行写入与一致切换</span></a></li><li><a href="../lessons/ai-infrastructure-7-4.html"><span class="lesson-number">7.4</span><span>检索服务验收与可观测性</span></a></li></ol></details><details><summary>第 8 章 · 训练扩展与推理服务容量</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-training-scaling.html"><span class="lesson-number">8.1</span><span>扩展效率、通信重叠与瓶颈</span></a></li><li><a href="../lessons/ai-infrastructure-inference-budget.html"><span class="lesson-number">8.2</span><span>预填充、解码、连续批处理与分页缓存</span></a></li><li><a href="../lessons/ai-infrastructure-latency-reliability.html"><span class="lesson-number">8.3</span><span>尾部延迟、排队效应与过载控制</span></a></li><li><a href="../lessons/ai-infrastructure-version-protocol.html"><span class="lesson-number">8.4</span><span>跨版本兼容性与回滚验证</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report-mastery.html"><span class="lesson-number">8.5</span><span>并行扇出与相关尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report.html"><span class="lesson-number">8.6</span><span>容量验收与运行证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">影子流量、配对比较与副作用隔离</a></li><li><a href="#example">同批真实请求的候选预测</a></li><li><a href="#exercise">超时样本与比较分母</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.3</span> 模型怎样上线</p>
+        <h1>影子模式与在线评估</h1>
+        <p class="translation" lang="en">(shadow mode and online evaluation)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/ai-infrastructure-4-2.html">《AI 工程基础设施》4.2 在线推理 (online inference) 与批量推理 (batch inference)</a></li><li><a href="../lessons/trustworthy-ml-2-2.html">《可信机器学习》2.2 混淆矩阵 (confusion matrix) 与分类指标 (classification metrics)</a></li></ul></section><p><strong>影子评估</strong>　影子模式（shadow mode）让候选系统接收与正式系统可比的真实输入，但用户实际看到的决定仍来自正式版本。它特别适合提前发现字段差异、负载瓶颈及两版模型在部署输入上的分歧。</p>
+<section class="topic" id="method"><h2>影子流量、配对比较与副作用隔离</h2><p>影子模式复制线上请求给候选模型，用户继续收到原版本结果。可在相同输入上比推理失败、延迟、输出差异及延迟到达的标签。候选应避免产生发通知、扣费等真实副作用。</p>
+<p>影子不改变用户暴露，所以不能直接测由候选响应引起的点击或转化。影子资源争抢也可能影响主服务，需隔离或监控，并记录匹配到的请求及版本。</p>
+<p><strong>能评价的效果</strong>　若新模型改变推荐商品，影子系统可测是否按时产生推荐，以及在已知参考标签下输出是否合理。真实用户仍看旧推荐，因此点击与购买是旧干预下的后果，不能直接证明新推荐会提高转化。若候选只在容易请求上及时返回，应把候选超时计入完整请求分母，并报告配对输出子集的范围。对会写数据库、计费或发送通知的步骤，应让影子副本的副作用指向独立受控目标。</p>
+</section><section class="topic" id="example"><h2>同批真实请求的候选预测</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>可配对的 10000 条里，候选比当前多正确 160 条、少正确 100 条，其余正确性一致。求准确率绝对改变量。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>净多 60 条，绝对差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>60</mn><mo>&#x0002F;</mo><mn>10000</mn><mo>&#x0003D;</mo><mn>0.6</mn></mrow></math></span> 个百分点。差异来自相同请求，应以 260 条不一致配对分析不确定性，而非当两份独立样本。再看是否某个子群出现集中退化。</p>
+<p>例如每条配对记录定义 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>（仅候选对）、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>（仅当前对）、其余 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。则均值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>D</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mn>0.006</mn></mrow></math></span>，平方均值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><msup><mi>D</mi><mn>2</mn></msup></mrow><mo accent="true">&#x02015;</mo></mover><mo>&#x0003D;</mo><mn>260</mn><mo>&#x0002F;</mo><mn>10000</mn><mo>&#x0003D;</mo><mn>0.026</mn></mrow></math></span>。若这些请求彼此独立且具有代表性，配对均值标准误近似 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><mn>0.026</mn><mo>&#x02212;</mo><msup><mn>0.006</mn><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>10000</mn></mrow></msqrt><mo>&#x0003D;</mo><mn>0.00161</mn></mrow></math></span>，即约 0.161 个百分点。若同一用户反复提交，则可按用户聚类，不能把同用户的所有请求都当独立单位。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>超时样本与比较分母</h2><section class="practice">
+<h3>练习</h3>
+<p>只有 7000 条候选成功返回，另外 3000 超时时，可以只在成功配对上报胜率吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>可另报成功条件下质量，但主要验收须同时报告覆盖率与 3000 次超时对真实服务的影响。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 影子模式与在线评估</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-4-2.html">4.2 在线推理与批量推理<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-2-2.html">2.2 混淆矩阵与分类指标<span>可信机器学习 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ai-infrastructure-4-4.html">《AI 工程基础设施》4.4 灰度发布 (canary release) 与回滚 (rollback)</a></li><li><a href="../lessons/ai-infrastructure-4-7.html">《AI 工程基础设施》4.7 在线对照实验 (controlled online experiment)、分配单位 (unit of assignment) 与效果评估 (impact evaluation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>影子版推荐内容看上去更相关，能直接说它提升线上转化吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>用户未实际看到该推荐，行为反馈来自原版本，因果效果需要有适当分配的真实暴露。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

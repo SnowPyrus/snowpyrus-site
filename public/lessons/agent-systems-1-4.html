@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.4 仅解码器 Transformer与自回归生成 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 仅解码器 Transformer与自回归生成</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-1-2.html">1.2 位置编码与上下文窗口<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-1-3.html">1.3 注意力与多头注意力<span>智能体与安全 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/agent-systems-1-5.html">《智能体与安全》1.5 预训练 (pretraining)、指令微调 (instruction tuning) 与偏好信号 (preference signal)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/agent-systems-and-security.html">智能体与安全</a></h2>
+      <details open><summary>第 1 章 · 读懂语言模型的输入与输出</summary><ol class="contents"><li><a href="../lessons/agent-systems-1-1.html"><span class="lesson-number">1.1</span><span>词元、分词与嵌入</span></a></li><li><a href="../lessons/agent-systems-1-2.html"><span class="lesson-number">1.2</span><span>位置编码与上下文窗口</span></a></li><li><a href="../lessons/agent-systems-1-3.html"><span class="lesson-number">1.3</span><span>注意力与多头注意力</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.4</span><span>仅解码器 Transformer与自回归生成</span></a></li><li><a href="../lessons/agent-systems-1-5.html"><span class="lesson-number">1.5</span><span>预训练、指令微调与偏好信号</span></a></li><li><a href="../lessons/agent-systems-1-6.html"><span class="lesson-number">1.6</span><span>上下文学习与参数更新</span></a></li></ol></details><details><summary>第 2 章 · 智能体怎样行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-2-1.html"><span class="lesson-number">2.1</span><span>智能体的观察、行动与反馈</span></a></li><li><a href="../lessons/agent-systems-2-2.html"><span class="lesson-number">2.2</span><span>工具调用与参数模式</span></a></li><li><a href="../lessons/agent-systems-minimal-tool.html"><span class="lesson-number">2.3</span><span>最小工具调用与验收用例</span></a></li><li><a href="../lessons/agent-systems-2-3.html"><span class="lesson-number">2.4</span><span>任务状态与持久化</span></a></li><li><a href="../lessons/agent-systems-2-4.html"><span class="lesson-number">2.5</span><span>任务分解与重新规划</span></a></li><li><a href="../lessons/agent-systems-2-5.html"><span class="lesson-number">2.6</span><span>工具调用失败、重试与状态核对</span></a></li><li><a href="../lessons/agent-systems-2-7.html"><span class="lesson-number">2.7</span><span>工作流、自治程度与执行预算</span></a></li><li><a href="../lessons/agent-systems-2-6.html"><span class="lesson-number">2.8</span><span>多智能体协作与结果合并</span></a></li><li><a href="../lessons/agent-systems-2-8.html"><span class="lesson-number">2.9</span><span>模型上下文协议与能力声明</span></a></li></ol></details><details><summary>第 3 章 · 从检索到有证据的回答</summary><ol class="contents"><li><a href="../lessons/agent-systems-3-1.html"><span class="lesson-number">3.1</span><span>检索、实体消歧与来源定位</span></a></li><li><a href="../lessons/agent-systems-3-2.html"><span class="lesson-number">3.2</span><span>检索增强生成</span></a></li><li><a href="../lessons/agent-systems-3-3.html"><span class="lesson-number">3.3</span><span>分块与上下文范围</span></a></li><li><a href="../lessons/agent-systems-3-4.html"><span class="lesson-number">3.4</span><span>幻觉与证据核查</span></a></li><li><a href="../lessons/agent-systems-3-5.html"><span class="lesson-number">3.5</span><span>倒排索引、稠密检索与重排序</span></a></li><li><a href="../lessons/agent-systems-3-6.html"><span class="lesson-number">3.6</span><span>会话记忆与记忆保留</span></a></li><li><a href="../lessons/agent-systems-3-7.html"><span class="lesson-number">3.7</span><span>BM25 相关性、混合检索与排序指标</span></a></li></ol></details><details><summary>第 4 章 · 怎样约束权限和行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-4-1.html"><span class="lesson-number">4.1</span><span>外部内容的信任边界与提示注入防护</span></a></li><li><a href="../lessons/agent-systems-4-2.html"><span class="lesson-number">4.2</span><span>身份验证与授权</span></a></li><li><a href="../lessons/agent-systems-4-3.html"><span class="lesson-number">4.3</span><span>最小权限与工具隔离</span></a></li><li><a href="../lessons/agent-systems-4-4.html"><span class="lesson-number">4.4</span><span>人工确认与审计日志</span></a></li><li><a href="../lessons/agent-systems-4-5.html"><span class="lesson-number">4.5</span><span>秘密管理与数据访问控制</span></a></li></ol></details><details><summary>第 5 章 · 怎样验收与改进系统</summary><ol class="contents"><li><a href="../lessons/agent-systems-5-1.html"><span class="lesson-number">5.1</span><span>端到端验收与证据核对（是否检到证据、回答是否正确使用证据）</span></a></li><li><a href="../lessons/agent-systems-5-2.html"><span class="lesson-number">5.2</span><span>提示敏感性与结果稳定性</span></a></li><li><a href="../lessons/agent-systems-5-3.html"><span class="lesson-number">5.3</span><span>语言模型评审与评分一致性</span></a></li><li><a href="../lessons/agent-systems-5-4.html"><span class="lesson-number">5.4</span><span>执行记录与事件复盘</span></a></li><li><a href="../lessons/agent-systems-5-5.html"><span class="lesson-number">5.5</span><span>检索评估与端到端归因</span></a></li><li><a href="../lessons/agent-systems-5-6.html"><span class="lesson-number">5.6</span><span>评测基准、标注一致性与基准污染</span></a></li></ol></details><details><summary>第 6 章 · 从实验到受控发布</summary><ol class="contents"><li><a href="../lessons/agent-systems-6-1.html"><span class="lesson-number">6.1</span><span>隔离试验与回归评估</span></a></li><li><a href="../lessons/agent-systems-6-2.html"><span class="lesson-number">6.2</span><span>发布门槛与降级路径</span></a></li><li><a href="../lessons/agent-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与安全验收</span></a></li></ol></details><details><summary>第 7 章 · 可验证的执行边界与评估</summary><ol class="contents"><li><a href="../lessons/agent-contract-state-machine.html"><span class="lesson-number">7.1</span><span>动作契约、允许的状态转移与权限不变式</span></a></li><li><a href="../lessons/agent-state-replay.html"><span class="lesson-number">7.2</span><span>轨迹回放、重复调用与状态一致性</span></a></li><li><a href="../lessons/agent-repeated-evaluation.html"><span class="lesson-number">7.3</span><span>重复评估、全通过率与配对区间</span></a></li><li><a href="../lessons/agent-budgeted-evaluation.html"><span class="lesson-number">7.4</span><span>成本–可靠性权衡、预算上限与终止验证</span></a></li><li><a href="../lessons/agent-independent-review-mastery.html"><span class="lesson-number">7.5</span><span>按任务分组估计重复试验的单次成功率、连续全成功率与至少一次成功率</span></a></li><li><a href="../lessons/agent-independent-review.html"><span class="lesson-number">7.6</span><span>验收协议、回归集与发布证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">因果掩码与自回归似然</a></li><li><a href="#understanding">教师强制、逐步生成与序列概率</a></li><li><a href="#example">例题 · 局部最优词元与完整序列的排序</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.4</span> 读懂语言模型的输入与输出</p>
+        <h1>仅解码器 Transformer与自回归生成</h1>
+        <p class="translation" lang="en">(Decoder-only Transformers and autoregressive generation)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/agent-systems-1-2.html">《智能体与安全》1.2 位置编码 (positional encoding) 与上下文窗口 (context window)</a></li><li><a href="../lessons/agent-systems-1-3.html">《智能体与安全》1.3 注意力 (attention) 与多头注意力 (multi-head attention)</a></li></ul></section><p><strong>自回归生成（autoregressive generation）</strong>把序列的联合概率分解为一连串条件概率。仅解码器 Transformer 在当前位置利用前文预测下一词元。因果掩码（causal mask）规定哪些位置可以相互读取，使训练时使用完整文本仍能模拟逐步预测的条件。</p>
+<section class="topic" id="method"><h2>因果掩码与自回归似然</h2><p>自回归模型把序列联合概率写作各位置条件概率的乘积。训练时把真实序列错开一位作为目标，因果掩码阻止位置读取未来词元，因此可并行计算各位置损失。生成时真实未来未知，必须用已经生成的前缀继续。达到终止词元或预算上限时结束。训练使用真实前缀与部署使用自己前缀的差别会使早期错误传播。</p>
+<p>若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mrow><mn>1</mn><mi>:</mi><mi>T</mi></mrow></msub></mrow></math></span> 包含结束词元，链式法则给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>&#x003B8;</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mn>1</mn><mi>:</mi><mi>T</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x0220F;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>T</mi></msubsup><msub><mi>P</mi><mi>&#x003B8;</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>t</mi></msub><mo>&#x02223;</mo><msub><mi>x</mi><mrow><mo>&#x0003C;</mo><mi>t</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。取负对数得到各位置负对数似然之和。训练时将正确前缀同时给出，每个位置可在同一批矩阵运算中求损失；推理时下一词元取决于刚生成的内容，不能预先知道每个位置的真实前缀。</p>
+</section><section class="topic" id="understanding"><h2>教师强制、逐步生成与序列概率</h2><p>对词元 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo>&#x0002C;</mo><mi>c</mi></mrow></math></span>，整串概率分解为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo>&#x02223;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo>&#x02223;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。训练时真实前缀都已给定，用因果遮罩可在一次矩阵运算中计算每个位置的下一词损失。生成时只有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 已确定，须先产生 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 才知道下一步的条件。若训练末尾还有终止符，它的条件概率也要乘入整条完整答案的概率。这样才能比较一个已结束的短答案与仍会继续生成的前缀。</p>
+<p>损失也能从序列概率逐项验算。若三步对真实词元分配的概率分别为 0.8、0.5、0.5，整段概率为 0.2，负对数似然是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>log</mi><mn>0.2</mn><mo>&#x02248;</mo><mn>1.609</mn></mrow></math></span>，也是三项负对数之和。若训练指标按词元平均，这个例子的值又要除以 3。比较两个系统时须交代终止符、分词器和归一化单位，否则「每词损失更低」并不能直接推出同一句原文更可能。</p>
+<p>逐步选条件概率最大的词元称为贪心解码。对第一词概率为 0.6 和 0.4 的两条候选，若各自最合适的后续概率分别为 0.5 和 0.9，则相应联合概率为 0.30 和 0.36，第一步的局部最优并没有带来两条完整候选中的最大值。实际比较不同长度的方案还要明确结束条件和是否采用长度归一化。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>局部最优词元与完整序列的排序</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>玩具模型的第一词可能为「可」或「须」，概率分别 0.6、0.4。「可」后最可能的指定结尾概率 0.5，「须」后最可能的指定结尾概率 0.9。比较两条两词完整候选的概率。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>「可」路线概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.6</mn><mo stretchy="false">&#x00028;</mo><mn>0.5</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.30</mn></mrow></math></span>，「须」路线为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.4</mn><mo stretchy="false">&#x00028;</mo><mn>0.9</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.36</mn></mrow></math></span>。即使第一步「可」概率大，整条候选仍可能不如「须」路线。还应明确两条候选长度、终止概率是否已经计入。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若生成第二词时系统错误地读取了真实第三词，测试损失可能怎样？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>可能人为降低，因为使用了部署时不可见的信息。核对训练掩码和错位目标，必要时用只保留真实前缀的例子逐步重算。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 仅解码器 Transformer与自回归生成</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-1-2.html">1.2 位置编码与上下文窗口<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-1-3.html">1.3 注意力与多头注意力<span>智能体与安全 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/agent-systems-1-5.html">《智能体与安全》1.5 预训练 (pretraining)、指令微调 (instruction tuning) 与偏好信号 (preference signal)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么低温或贪心解码不能保证生成的馆规是真的？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>解码规则只决定如何从模型分布选词，语言概率不等于事实真值。还需核对当前有效馆规与所问范围的原文证据。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

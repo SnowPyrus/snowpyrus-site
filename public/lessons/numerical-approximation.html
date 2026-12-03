@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 最小二乘逼近与逼近误差 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 最小二乘逼近与逼近误差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/numerical-interpolation.html">3.1 多项式插值与样条<span>数值分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/linear-orthogonal-qr.html">3.2 标准正交基、Gram–Schmidt 正交化与 QR 分解<span>线性代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-3.html">2.2 模型拟合与残差<span>建模方法与验证 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/numerical-analysis.html">数值分析</a></h2>
+      <details><summary>第 1 章 · 误差是从哪里来的</summary><ol class="contents"><li><a href="../lessons/mathematics-6-4.html"><span class="lesson-number">1.1</span><span>浮点误差与数值稳定性</span></a></li><li><a href="../lessons/numerical-error-bounds.html"><span class="lesson-number">1.2</span><span>前向误差、后向误差与条件性</span></a></li></ol></details><details><summary>第 2 章 · 数值线性代数</summary><ol class="contents"><li><a href="../lessons/mathematics-6-5.html"><span class="lesson-number">2.1</span><span>数值线性代数与条件数</span></a></li><li><a href="../lessons/numerical-factorization.html"><span class="lesson-number">2.2</span><span>带主元的 LU 分解与 Cholesky 分解</span></a></li><li><a href="../lessons/numerical-iterative-solvers.html"><span class="lesson-number">2.3</span><span>稀疏矩阵、迭代法与共轭梯度法</span></a></li></ol></details><details open><summary>第 3 章 · 插值与函数近似</summary><ol class="contents"><li><a href="../lessons/numerical-interpolation.html"><span class="lesson-number">3.1</span><span>多项式插值与样条</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>最小二乘逼近与逼近误差</span></a></li><li><a href="../lessons/numerical-interpolation-stability.html"><span class="lesson-number">3.3</span><span>节点选择、Runge 现象与插值稳定性</span></a></li></ol></details><details><summary>第 4 章 · 求根、积分与收敛检查</summary><ol class="contents"><li><a href="../lessons/mathematics-6-6.html"><span class="lesson-number">4.1</span><span>非线性求根、二分法、牛顿法与停止判据</span></a></li><li><a href="../lessons/numerical-composite-quadrature.html"><span class="lesson-number">4.2</span><span>复合梯形公式、Simpson 公式与求积误差</span></a></li><li><a href="../lessons/numerical-quadrature-control.html"><span class="lesson-number">4.3</span><span>误差估计、收敛阶与自适应积分</span></a></li></ol></details><details><summary>第 5 章 · 大型数值问题的求解与校验</summary><ol class="contents"><li><a href="../lessons/numerical-backward-certificate.html"><span class="lesson-number">5.1</span><span>后向稳定性、条件估计与误差证书</span></a></li><li><a href="../lessons/numerical-krylov-precondition.html"><span class="lesson-number">5.2</span><span>Krylov 子空间、预条件与共轭梯度收敛</span></a></li><li><a href="../lessons/numerical-lanczos.html"><span class="lesson-number">5.3</span><span>Lanczos 方法、Ritz 值与特征对残差</span></a></li><li><a href="../lessons/numerical-adaptive-verification.html"><span class="lesson-number">5.4</span><span>收敛阶检验、Richardson 外推与舍入平台</span></a></li><li><a href="../lessons/numerical-method-report.html"><span class="lesson-number">5.5</span><span>稀疏求解基准与误差预算</span></a></li><li><a href="../lessons/numerical-method-report-mastery.html"><span class="lesson-number">5.6</span><span>小残差能保证多大精度</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">最小二乘逼近与残差正交性</a></li><li><a href="#example">例题 · 连续函数的最佳常数逼近</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.2</span> 插值与函数近似</p>
+        <h1>最小二乘逼近与逼近误差</h1>
+        <p class="translation" lang="en">(least-squares approximation and approximation error)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/numerical-interpolation.html">《数值分析》3.1 多项式插值 (polynomial interpolation) 与样条 (spline)</a></li><li><a href="../lessons/linear-orthogonal-qr.html">《线性代数》3.2 标准正交基 (orthonormal basis)、Gram–Schmidt 正交化 (Gram–Schmidt orthogonalization) 与 QR 分解 (QR factorization)</a></li></ul></section><p><strong>逼近空间</strong>　给定基函数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003D5;</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>&#x003D5;</mi><mi>m</mi></msub></mrow></math></span>，用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>c</mi><mi>j</mi></msub><msub><mi>&#x003D5;</mi><mi>j</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 近似目标。最小二乘逼近只要求指定度量下的总平方误差尽可能小，允许偏离各个观测点。采样位置、权重与基函数共同决定了所求的「最佳」是什么意思。</p>
+<section class="topic" id="method"><h2>最小二乘逼近与残差正交性</h2><p>逼近误差取决于所选函数空间与误差尺度，观测噪声还会产生估计误差。设计满列秩时系数唯一；计算上可用 QR，避免形成正规方程导致条件数平方。</p>
+<h3>离散最小二乘的正交投影条件</h3>
+<p>设矩阵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span> 的第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 列是第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 个基函数在所有节点的取值。拟合权重 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 后，残差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><mi>y</mi><mo>&#x02212;</mo><mi>B</mi><mi>c</mi></mrow></math></span>。若把系数沿任意向量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 改为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0002B;</mo><mi>t</mi><mi>d</mi></mrow></math></span>，误差平方变为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>r</mi><msup><mo fence="false" stretchy="false">&#x02016;</mo><mn>2</mn></msup><mo>&#x02212;</mo><mn>2</mn><mi>t</mi><mspace width="0.167em" /><msup><mi>d</mi><mi>T</mi></msup><msup><mi>B</mi><mi>T</mi></msup><mi>r</mi><mo>&#x0002B;</mo><msup><mi>t</mi><mn>2</mn></msup><mo fence="false" stretchy="false">&#x02016;</mo><mi>B</mi><mi>d</mi><msup><mo fence="false" stretchy="false">&#x02016;</mo><mn>2</mn></msup></mrow></math></span>。对所有方向都在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 取极小，恰要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>B</mi><mi>T</mi></msup><mi>r</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。例如用常数拟合三点读数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>6</mn></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span> 是全 1 的列，条件就是三项残差和为零，得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span>。连续例子把有限求和换成对给定区间的积分。两种误差所用的权重不一定相同。</p>
+<p><strong>连续与离散准则</strong>　在区间上最小化 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0222B;</mo><mi>w</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">&#x0007C;</mo><mn>2</mn></msup><mi>d</mi><mi>x</mi></mrow></math></span>，与仅在给定节点上最小化加权平方和，是两种不同投影。若所有离散节点都在区间左半侧，右半侧的峰值可能对离散损失完全没有贡献。只有在给定求积规则能准确积分相关的基函数乘积及右端项时，离散正规方程才与连续投影方程一致。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>连续函数的最佳常数逼近</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span> 以积分平方误差拟合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>x</mi></mrow></math></span>，求最优常数，再仅在节点 0、1、1 采样比较。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>连续误差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mi>c</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mi>d</mi><mi>x</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn><mo>&#x02212;</mo><mi>c</mi><mo>&#x0002B;</mo><msup><mi>c</mi><mn>2</mn></msup></mrow></math></span>，导数为零给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，误差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>12</mn></mrow></math></span>。三个等权记录的常数最小二乘解是样本平均 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span>。重复观测改变了实际权重。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若允许线性函数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mi>x</mi></mrow></math></span>，连续问题的最优误差是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>b</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 即精确重现目标，误差为零。</p>
+</details>
+</section>
+<p>相关应用见<a href="mathematical-modeling-1-3.html">建模方法与验证 2.2</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 最小二乘逼近与逼近误差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/numerical-interpolation.html">3.1 多项式插值与样条<span>数值分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/linear-orthogonal-qr.html">3.2 标准正交基、Gram–Schmidt 正交化与 QR 分解<span>线性代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-3.html">2.2 模型拟合与残差<span>建模方法与验证 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何不能用训练误差为零证明对区间中所有点也精确？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>有限节点只约束若干位置，其他点的行为受函数空间及真实函数结构影响。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

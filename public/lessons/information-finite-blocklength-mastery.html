@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.5 重复码与相关信道 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 重复码与相关信道</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/information-channel-capacity.html">3.2 信道容量与二元对称信道<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-3.html">2.2 常见分布与概率密度<span>概率论 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/information-theory.html">信息论</a></h2>
+      <details><summary>第 1 章 · 几种信息量怎样计算</summary><ol class="contents"><li><a href="../lessons/mathematics-10-3.html"><span class="lesson-number">1.1</span><span>熵、互信息与相对熵</span></a></li><li><a href="../lessons/information-chain-rules.html"><span class="lesson-number">1.2</span><span>条件熵、链式法则与 Gibbs 不等式</span></a></li></ol></details><details><summary>第 2 章 · 无损压缩与信源编码</summary><ol class="contents"><li><a href="../lessons/information-prefix-codes.html"><span class="lesson-number">2.1</span><span>前缀码、Kraft 不等式与 Huffman 编码</span></a></li><li><a href="../lessons/information-typical-sets.html"><span class="lesson-number">2.2</span><span>典型集、渐近等分性质与无记忆信源的近无损定长压缩定理</span></a></li></ol></details><details><summary>第 3 章 · 噪声信道与信息边界</summary><ol class="contents"><li><a href="../lessons/information-data-processing.html"><span class="lesson-number">3.1</span><span>数据处理不等式与马尔可夫结构</span></a></li><li><a href="../lessons/information-channel-capacity.html"><span class="lesson-number">3.2</span><span>信道容量与二元对称信道</span></a></li><li><a href="../lessons/information-gaussian-channel.html"><span class="lesson-number">3.3</span><span>微分熵与高斯信道</span></a></li></ol></details><details><summary>第 4 章 · 信息论在统计中的应用</summary><ol class="contents"><li><a href="../lessons/information-cross-entropy.html"><span class="lesson-number">4.1</span><span>交叉熵、对数损失与分布拟合</span></a></li><li><a href="../lessons/information-dependent-sources.html"><span class="lesson-number">4.2</span><span>熵率与有记忆信源</span></a></li></ol></details><details open><summary>第 5 章 · 通信与有损压缩的可达界</summary><ol class="contents"><li><a href="../lessons/information-fano.html"><span class="lesson-number">5.1</span><span>Fano 不等式与信道编码反定理</span></a></li><li><a href="../lessons/information-coding-achievability.html"><span class="lesson-number">5.2</span><span>随机编码、联合典型性与可达性</span></a></li><li><a href="../lessons/information-rate-distortion.html"><span class="lesson-number">5.3</span><span>率失真函数与有损压缩</span></a></li><li><a href="../lessons/information-finite-blocklength.html"><span class="lesson-number">5.4</span><span>有限码长、误码率与传输速率</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.5</span><span>重复码与相关信道</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">三重复码在独立与相关翻转下的可靠度</a></li><li><a href="#example">例题 · 相关信道中的重复编码</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.5</span> 通信与有损压缩的可达界</p>
+        <h1>重复码与相关信道</h1>
+        <p class="translation" lang="en">(repetition codes on correlated channels)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/information-channel-capacity.html">《信息论》3.2 信道容量 (channel capacity) 与二元对称信道 (binary symmetric channel, BSC)</a></li><li><a href="../lessons/mathematics-5-3.html">《概率论》2.2 常见分布 (common distributions) 与概率密度 (probability density)</a></li></ul></section><p><strong>冗余的条件</strong>　三重复码将一位信息发送三次，以多数票译码，实际信息速率为三分之一。错误取决于一个码块中至少两位同时翻转的概率，因此决定冗余效果的是翻转的联合规律，不能仅由每一位的边际误码率推断。</p>
+<section class="topic" id="method"><h2>三重复码在独立与相关翻转下的可靠度</h2><p>若三次翻转完全共享同一个噪声位，收到的三位会一起正确或一起出错，块错率就是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>。两种机制的逐位质量相同，但多数译码收益不同，因此有限长报告要交代噪声相关。</p>
+<p><strong>固定边际的两种模型</strong>　在独立翻转率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 的模型中，块错概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msup><mi>p</mi><mn>3</mn></msup><mo>&#x0003D;</mo><mn>3</mn><msup><mi>p</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>2</mn><msup><mi>p</mi><mn>3</mn></msup></mrow></math></span>。与单次误码比较，差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>p</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，可见 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0003C;</mo><mi>p</mi><mo>&#x0003C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 时多数译码改进可靠度。若三个位置共用同一个翻转开关，每一位仍以概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 出错，但要么全部正确、要么全部翻转，多数译码的块错率仍是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>。重复实验中应以独立码块为统计单位。把同块三个有关联的接收位置当成三次独立块试验会低估不确定性。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>相关信道中的重复编码</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>将一个消息位重复发送三次，以多数票译码。每一位的翻转概率都是 0.1。在三位独立翻转、三位同时翻转或同时正确这两个模型下，分别求译码块错率与每块平均被翻转的发送位数。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>独立时多数失败率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo stretchy="false">&#x00028;</mo><mn>0.1</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>0.9</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msup><mn>0.1</mn><mn>3</mn></msup><mo>&#x0003D;</mo><mn>0.028</mn></mrow></math></span>，全相关时为 0.1。平均错误发送位数都为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo stretchy="false">&#x00028;</mo><mn>0.1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.3</mn></mrow></math></span>，因为期望可加不需独立。相同均值无法区分两票同时错的概率。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若每块以 0.2 概率使用全相关机制、其余块用独立机制，同一边际率不变，块错率多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>按机制条件化给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.2</mn><mo stretchy="false">&#x00028;</mo><mn>0.1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>0.8</mn><mo stretchy="false">&#x00028;</mo><mn>0.028</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.0424</mn></mrow></math></span>。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 重复码与相关信道</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/information-channel-capacity.html">3.2 信道容量与二元对称信道<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-3.html">2.2 常见分布与概率密度<span>概率论 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>只报告译码后误码下降，为何还不足以比较这套码与直接发送？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>三重复同时牺牲速率至三分之一，比较要明确相同信道使用预算、消息量和目标错误定义。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

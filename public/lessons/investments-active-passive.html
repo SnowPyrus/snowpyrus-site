@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.1 指数跟踪、主动权重与再平衡 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 指数跟踪、主动权重与再平衡</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-returns.html">1.1 持有期收益、复合收益与基准<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/investments-efficient-frontier.html">2.1 两项风险资产的均值–方差优化与有效前沿<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/microstructure-execution-cost.html">4.1 有效价差、执行缺口与成交基准<span>金融市场微观结构 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/investments-performance.html">《投资学与资产定价》4.2 风险调整绩效 (risk-adjusted performance)、跟踪误差 (tracking error) 与归因 (performance attribution)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/investments-and-asset-pricing.html">投资学与资产定价</a></h2>
+      <details><summary>第 1 章 · 收益、风险与基准</summary><ol class="contents"><li><a href="../lessons/investments-returns.html"><span class="lesson-number">1.1</span><span>持有期收益、复合收益与基准</span></a></li><li><a href="../lessons/investments-portfolio-variance.html"><span class="lesson-number">1.2</span><span>投资组合、协方差与分散化</span></a></li></ol></details><details><summary>第 2 章 · 有效前沿与市场风险</summary><ol class="contents"><li><a href="../lessons/investments-efficient-frontier.html"><span class="lesson-number">2.1</span><span>两项风险资产的均值–方差优化与有效前沿</span></a></li><li><a href="../lessons/investments-equilibrium.html"><span class="lesson-number">2.2</span><span>无风险资产、资本配置线与切点组合</span></a></li><li><a href="../lessons/investments-capm.html"><span class="lesson-number">2.3</span><span>市场出清、市场组合与资本资产定价模型中的贝塔和系统性风险</span></a></li></ol></details><details><summary>第 3 章 · 多因子与市场证据</summary><ol class="contents"><li><a href="../lessons/investments-factors.html"><span class="lesson-number">3.1</span><span>套利定价理论、多因子模型与因子暴露</span></a></li><li><a href="../lessons/investments-efficiency.html"><span class="lesson-number">3.2</span><span>有效市场假说与行为金融</span></a></li></ol></details><details open><summary>第 4 章 · 组合管理与绩效</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>指数跟踪、主动权重与再平衡</span></a></li><li><a href="../lessons/investments-performance.html"><span class="lesson-number">4.2</span><span>风险调整绩效、跟踪误差与归因</span></a></li></ol></details><details><summary>第 5 章 · 实证资产定价的模型与检验</summary><ol class="contents"><li><a href="../lessons/investments-factor-regression.html"><span class="lesson-number">5.1</span><span>时间序列回归、因子暴露与定价误差</span></a></li><li><a href="../lessons/investments-cross-sectional-prices.html"><span class="lesson-number">5.2</span><span>Fama–MacBeth 两步回归与风险价格</span></a></li><li><a href="../lessons/investments-model-diagnosis.html"><span class="lesson-number">5.3</span><span>特征与风险暴露、联合检验与模型比较</span></a></li><li><a href="../lessons/investments-empirical-study.html"><span class="lesson-number">5.4</span><span>资产定价报告、误差归因与样本外复核</span></a></li><li><a href="../lessons/investments-empirical-study-mastery.html"><span class="lesson-number">5.5</span><span>风险价格的横截面识别</span></a></li><li><a href="../lessons/investments-sdf-moments.html"><span class="lesson-number">5.6</span><span>选读 · 定价矩条件与广义矩估计</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">基准构成与再平衡换手</a></li><li><a href="#example">等权与市值权重的再平衡</a></li><li><a href="#exercise">目标权重调整</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.1</span> 组合管理与绩效</p>
+        <h1>指数跟踪、主动权重与再平衡</h1>
+        <p class="translation" lang="en">(Index Tracking and Rebalancing)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/investments-returns.html">《投资学与资产定价》1.1 持有期收益 (holding-period return)、复合收益 (geometric return) 与基准 (benchmark)</a></li><li><a href="../lessons/investments-efficient-frontier.html">《投资学与资产定价》2.1 两项风险资产的均值–方差优化 (mean–variance optimization) 与有效前沿 (efficient frontier)</a></li></ul></section><p><strong>主动与被动</strong>　被动管理（passive management）依照事先确定的指数规则形成持仓。主动管理（active management）有意偏离基准，承担相对收益的不确定性。是否被动取决于投资决策与基准的关系，定期按等权指数再平衡同样可能有较大的交易量。</p>
+<section class="topic" id="method"><h2>基准构成与再平衡换手</h2><p>指数跟踪的参照是基准在同一时点的成分与权重。固定份额的资产经价格变化后，组合的市值占比会自然漂移。若基准本身采用市值加权且成分、流通股数均未变化，这种漂移可能恰与基准同步；等权基准则需要在规定日期重新买卖以恢复目标权重。</p>
+<p><strong>漂移权重</strong>　在无分红、无外部申赎的简化期间，期初权重 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>i</mi></msub></mrow></math></span> 经过资产收益 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>i</mi></msub></mrow></math></span> 后，交易前的权重为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>w</mi><mo>&#x0007E;</mo></mover><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>r</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>w</mi><mi>j</mi></msub><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。从它调到目标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>w</mi><mi>i</mi><mo>&#x0002A;</mo></msubsup></mrow></math></span> 时，在总投资额不变、两组权重都加总为一的条件下，买入额占比等于卖出额占比，单边换手为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msubsup><mi>w</mi><mi>i</mi><mo>&#x0002A;</mo></msubsup><mo>&#x02212;</mo><msub><mover><mi>w</mi><mo>&#x0007E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></math></span>。直接用两个目标权重相减，会漏掉价格变化本身造成的再平衡需求。</p>
+<p><strong>跟踪误差</strong>　在同一持有期内，若组合与基准面对同一组资产收益 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span>，交易前已经确定权重 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0002C;</mo><msub><mi>w</mi><mi>B</mi></msub></mrow></math></span>，则主动收益为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo>&#x02212;</mo><msub><mi>w</mi><mi>B</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mo>&#x022A4;</mo></msup><mi>r</mi></mrow></math></span>。令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003D;</mo><mi>w</mi><mo>&#x02212;</mo><msub><mi>w</mi><mi>B</mi></msub></mrow></math></span>，给定收益协方差矩阵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A3;</mi></mrow></math></span>，主动收益的标准差即跟踪误差（tracking error）<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><msup><mi>a</mi><mo>&#x022A4;</mo></msup><mi>&#x003A3;</mi><mi>a</mi></mrow></msqrt></mrow></math></span>。权重偏离很大但两项资产收益高度同步时，跟踪误差仍可能很小。反过来，即使交易后完全跟踪基准，交易费也会拉低净回报，因此应区分主动收益的平均值与波动。</p>
+</section><section class="topic" id="example"><h2>等权与市值权重的再平衡</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>初始各 50 元，A 涨 20%，B 不变。求回到等权的交易，并比较无成分调整的市值加权基准。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>期末 A 为 60，B 为 50，总额 110。等权要求各 55，卖 A 买 B 各 5，单边换手 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5</mn><mo>&#x0002F;</mo><mn>110</mn><mo>&#x0003D;</mo><mn>4.55</mn><mi>&#x00025;</mi></mrow></math></span>。若起初正好按市值持有，股数与流通数量不变，市值基准已同步变为 60∶50，无须为这次涨跌交易。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>目标权重调整</h2><section class="practice">
+<h3>练习</h3>
+<p>若调仓目标改成 A 占 60%、B 占 40%，按当时的组合市值，各应买卖多少金额？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>目标 66 与 44，买入 A、卖出 B 各 6。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 指数跟踪、主动权重与再平衡</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-returns.html">1.1 持有期收益、复合收益与基准<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/investments-efficient-frontier.html">2.1 两项风险资产的均值–方差优化与有效前沿<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/microstructure-execution-cost.html">4.1 有效价差、执行缺口与成交基准<span>金融市场微观结构 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/investments-performance.html">《投资学与资产定价》4.2 风险调整绩效 (risk-adjusted performance)、跟踪误差 (tracking error) 与归因 (performance attribution)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>如何分辨跟踪误差来自主动判断还是指数维护？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>把指数成分与生效时刻、权重定义、费用和成交价格分别对齐，再解释剩余的权重差。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

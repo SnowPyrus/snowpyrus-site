@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 转发、路由表与最长前缀匹配 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 转发、路由表与最长前缀匹配</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-networks-4-1.html">4.1 网际协议、子网与前缀<span>计算机网络 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-networks-4-3.html">《计算机网络》4.3 路由 (routing)、自治系统 (autonomous system, AS) 与路由策略 (routing policy)</a></li><li><a href="../lessons/computer-networks-4-4.html">《计算机网络》4.4 网络地址转换 (network address translation, NAT) 与网络边界 (network boundary)</a></li><li><a href="../lessons/computer-networks-7-2.html">《计算机网络》7.2 网络隔离 (network segmentation)、访问控制 (access control) 与日志 (log)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-1.html"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="../lessons/computer-networks-1-3.html"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="../lessons/computer-networks-2-1.html"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="../lessons/computer-systems-4-3.html"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="../lessons/computer-networks-2-3.html"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details open><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="../lessons/computer-networks-4-1.html"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="../lessons/computer-networks-4-3.html"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="../lessons/computer-networks-4-4.html"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="../lessons/computer-networks-5-1.html"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="../lessons/computer-networks-5-3.html"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-5.html"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="../lessons/computer-systems-4-7.html"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="../lessons/computer-systems-4-4.html"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="../lessons/computer-networks-7-1.html"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="../lessons/network-congestion-analysis.html"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="../lessons/network-end-to-end-diagnosis.html"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="../lessons/network-protocol-study-mastery.html"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">转发、路由表与最长前缀匹配</a></li><li><a href="#method">最长前缀匹配与默认路由</a></li><li><a href="#mechanism">聚合前缀下的局部例外</a></li><li><a href="#example">例题 · 多出口的最长前缀匹配</a></li><li><a href="#exercise">练习 · 移除专用路由后的转发</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 网络层与路由</p>
+        <h1>转发、路由表与最长前缀匹配</h1>
+        <p class="translation" lang="en">(Forwarding and Longest Prefix Match)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-networks-4-1.html">《计算机网络》4.1 网际协议 (Internet Protocol, IP)、子网 (subnet) 与前缀 (prefix)</a></li></ul></section><p><strong>数据平面</strong>　转发（forwarding）是在已有表项下，为到达的分组选择下一跳或本地处置。若多条目的前缀都能匹配目的地址，常见目的地址转发表采用最长前缀匹配，让更具体的范围覆盖较宽的默认行为。建立这些条目的过程属于控制平面。</p>
+<section class="topic" id="concept"><h2>转发、路由表与最长前缀匹配</h2><div class="formal definition">
+<h3>定义 4.2.1</h3>
+<p>转发是根据目的地址及当前转发表选择下一跳。最长前缀匹配在全部匹配项中选择前缀位数最长的一项；默认路由 /0 可匹配所有目的。</p>
+</div>
+<p>路由表既有去所有目的地的默认出口，也有去某个小网段的专门出口。逐包转发时应选更具体的匹配。</p>
+</section><section class="topic" id="method"><h2>最长前缀匹配与默认路由</h2><p>先判定每项的前缀成员关系，再比较长度。同长同目的出现多个候选时还需路由选择或等价多路径规则，而非继续比地址数值大小。</p>
+<p>前缀 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow></math></span> 若比 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mn>1</mn></msub></mrow></math></span> 长且前 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>P</mi><mn>1</mn></msub><mo stretchy="false">&#x0007C;</mo></mrow></math></span> 位相同，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow></math></span> 的地址集合是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mn>1</mn></msub></mrow></math></span> 的子集。对同时属于二者的地址采用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow></math></span>，可以在保留总体聚合路由的同时，为一个小网段设不同下一跳。长度为零的默认项匹配全部地址，只有在没有更具体匹配时生效。若多个候选长度相同，优先级和等价多路径等规则属另一个决策层次。</p>
+<p>转发表给出的下一跳还须在相应链路可达。最长匹配正确并不保证邻居解析成功、出口链路可用，或远端还有完整返回路径。一次分组走错时，应分别记录目的地址、当时表项和最终链路动作，不能只查配置文件中的预期路由。</p>
+</section><section class="topic" id="mechanism"><h2>聚合前缀下的局部例外</h2><p>默认 /0 提供最后出路，192.0.2.0/24 提供一个更具体出口，而 192.0.2.128/25 只改变后半块的选择。目的末字节 127 的最高位为 0，不属后半块；128 的最高位为 1，刚好落入例外。删除 /25 后，128 仍匹配 /24 并回到父前缀出口。查找不是把所匹配前缀的下一跳依次走一遍。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>多出口的最长前缀匹配</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>0.0.0.0/0→R0，192.0.2.0/24→R1，192.0.2.128/25→R2。目的 192.0.2.130 如何转发？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>130 在 /25 的 128–255 范围内，三项全匹配，选择最长的 /25，送 R2。目的 192.0.2.4 只匹配前两项，送 R1。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 移除专用路由后的转发</h2><section class="practice">
+<p>删除 /25 后，原目的 130 是否必然不可达？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>仍匹配 /24，转发改送 R1；端到端可达性取决于后续路径是否能转交。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 转发、路由表与最长前缀匹配</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-networks-4-1.html">4.1 网际协议、子网与前缀<span>计算机网络 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-networks-4-3.html">《计算机网络》4.3 路由 (routing)、自治系统 (autonomous system, AS) 与路由策略 (routing policy)</a></li><li><a href="../lessons/computer-networks-4-4.html">《计算机网络》4.4 网络地址转换 (network address translation, NAT) 与网络边界 (network boundary)</a></li><li><a href="../lessons/computer-networks-7-2.html">《计算机网络》7.2 网络隔离 (network segmentation)、访问控制 (access control) 与日志 (log)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>最长前缀匹配为何不等于挑选最少跳数？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它在已装入的转发表中比较地址范围特异性。计算并挑选路由是控制平面的另一过程。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

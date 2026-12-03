@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.3 流水线冒险、转发与分支预测 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 流水线冒险、转发与分支预测</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-2-3.html">4.2 处理器流水线与指令吞吐<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-7-1.html">《计算机组成原理》7.1 多核处理器 (multicore processor)、共享内存 (shared memory) 与缓存一致性 (cache coherence)</a></li><li><a href="../lessons/computer-organization-7-3.html">《计算机组成原理》7.3 综合练习 (capstone exercise) 与性能证据 (performance evidence)</a></li><li><a href="../lessons/architecture-out-of-order.html">《计算机组成原理》8.1 乱序执行 (out-of-order execution)、寄存器重命名 (register renaming) 与重排序缓冲区 (reorder buffer)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-organization.html">计算机组成原理</a></h2>
+      <details><summary>第 1 章 · 位、机器数与性能</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-1.html"><span class="lesson-number">1.1</span><span>二进制表示、补码与溢出</span></a></li><li><a href="../lessons/computer-organization-1-2.html"><span class="lesson-number">1.2</span><span>定点数、浮点数与舍入</span></a></li><li><a href="../lessons/computer-systems-2-5.html"><span class="lesson-number">1.3</span><span>执行时间、吞吐量与加速比</span></a></li></ol></details><details><summary>第 2 章 · 逻辑与时序电路</summary><ol class="contents"><li><a href="../lessons/computer-organization-2-1.html"><span class="lesson-number">2.1</span><span>逻辑门、布尔运算与组合电路</span></a></li><li><a href="../lessons/computer-systems-2-2.html"><span class="lesson-number">2.2</span><span>时序电路、寄存器与时钟</span></a></li><li><a href="../lessons/computer-organization-2-3.html"><span class="lesson-number">2.3</span><span>有限状态机与时序约束</span></a></li></ol></details><details><summary>第 3 章 · 指令集与汇编</summary><ol class="contents"><li><a href="../lessons/computer-organization-3-1.html"><span class="lesson-number">3.1</span><span>指令集架构与机器状态</span></a></li><li><a href="../lessons/computer-organization-3-2.html"><span class="lesson-number">3.2</span><span>指令编码、寻址与访存</span></a></li><li><a href="../lessons/computer-systems-2-6.html"><span class="lesson-number">3.3</span><span>汇编、栈帧与调用约定</span></a></li></ol></details><details open><summary>第 4 章 · 处理器如何执行指令</summary><ol class="contents"><li><a href="../lessons/computer-organization-4-1.html"><span class="lesson-number">4.1</span><span>数据通路与控制单元</span></a></li><li><a href="../lessons/computer-systems-2-3.html"><span class="lesson-number">4.2</span><span>处理器流水线与指令吞吐</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>流水线冒险、转发与分支预测</span></a></li></ol></details><details><summary>第 5 章 · 存储层次与地址转换</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-4.html"><span class="lesson-number">5.1</span><span>内存层次结构、局部性与缓存</span></a></li><li><a href="../lessons/computer-organization-5-2.html"><span class="lesson-number">5.2</span><span>缓存映射、替换与写策略</span></a></li><li><a href="../lessons/computer-organization-5-3.html"><span class="lesson-number">5.3</span><span>主存、存储带宽与内存控制器</span></a></li><li><a href="../lessons/computer-organization-5-4.html"><span class="lesson-number">5.4</span><span>内存管理单元与地址转换缓存</span></a></li></ol></details><details><summary>第 6 章 · 设备、输入输出与互连</summary><ol class="contents"><li><a href="../lessons/computer-organization-6-1.html"><span class="lesson-number">6.1</span><span>内存映射 I/O、轮询与中断</span></a></li><li><a href="../lessons/computer-organization-6-2.html"><span class="lesson-number">6.2</span><span>直接内存访问与总线</span></a></li><li><a href="../lessons/computer-organization-6-3.html"><span class="lesson-number">6.3</span><span>设备延迟、存储设备与互连</span></a></li></ol></details><details><summary>第 7 章 · 多核与并行处理器</summary><ol class="contents"><li><a href="../lessons/computer-organization-7-1.html"><span class="lesson-number">7.1</span><span>多核处理器、共享内存与缓存一致性</span></a></li><li><a href="../lessons/computer-organization-7-2.html"><span class="lesson-number">7.2</span><span>单指令多数据与图形处理器</span></a></li><li><a href="../lessons/computer-organization-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与性能证据</span></a></li></ol></details><details><summary>第 8 章 · 现代处理器设计与性能验证</summary><ol class="contents"><li><a href="../lessons/architecture-out-of-order.html"><span class="lesson-number">8.1</span><span>乱序执行、寄存器重命名与重排序缓冲区</span></a></li><li><a href="../lessons/architecture-cache-coherence.html"><span class="lesson-number">8.2</span><span>缓存一致性、MESI 协议与伪共享</span></a></li><li><a href="../lessons/architecture-memory-ordering.html"><span class="lesson-number">8.3</span><span>内存一致性模型、顺序一致性与内存屏障</span></a></li><li><a href="../lessons/architecture-performance-model.html"><span class="lesson-number">8.4</span><span>硬件性能计数、运算强度与 Roofline 模型</span></a></li><li><a href="../lessons/architecture-multicore-study.html"><span class="lesson-number">8.5</span><span>基准实验与归因</span></a></li><li><a href="../lessons/architecture-multicore-study-mastery.html"><span class="lesson-number">8.6</span><span>缓存行所有权与共享写入</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">流水线冒险、转发与分支预测</a></li><li><a href="#method">生产时刻、消费时刻与数据转发</a></li><li><a href="#mechanism">加载依赖的停顿与分支恢复</a></li><li><a href="#example">例题 · 加载后使用的数据冒险</a></li><li><a href="#exercise">练习 · 算术结果的前递</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.3</span> 处理器如何执行指令</p>
+        <h1>流水线冒险、转发与分支预测</h1>
+        <p class="translation" lang="en">(Pipeline hazards, forwarding and branch prediction)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-2-3.html">《计算机组成原理》4.2 处理器流水线 (processor pipeline) 与指令吞吐 (instruction throughput)</a></li></ul></section><p><strong>指令间约束</strong>　流水线冒险（pipeline hazard）是使下一条指令无法按理想时刻推进的约束。结构冒险来自同时争用部件，数据冒险来自所需数值尚不可用，控制冒险来自后继指令地址尚未确定。三者的解决办法取决于被争用的资源或信息最早何时能得到。</p>
+<section class="topic" id="concept"><h2>流水线冒险、转发与分支预测</h2><div class="formal definition">
+<h3>定义 4.3.1</h3>
+<p>数据冒险源于值依赖，控制冒险源于下一取指地址不确定，结构冒险源于争用部件。转发 (forwarding) 将已有结果直接传给消费者；分支预测允许先走一条候选路径。</p>
+</div>
+<p>后一条指令可能在前一条写回之前就需要它的结果；算术逻辑相同，执行时机却发生冲突。</p>
+</section><section class="topic" id="method"><h2>生产时刻、消费时刻与数据转发</h2><p>标明结果最早可用的周期和消费者最晚需要的周期。若转发仍来不及，就要停顿。预测错误的年轻指令需要撤销其未提交影响。</p>
+<p><strong>时序判定</strong>　设生产者的结果在时刻 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mi>p</mi></msub></mrow></math></span> 才稳定，传到消费者所需的延迟为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span>，消费者必须在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mi>c</mi></msub></mrow></math></span> 前采样。只有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mi>p</mi></msub><mo>&#x0002B;</mo><mi>d</mi><mo>&#x02264;</mo><msub><mi>t</mi><mi>c</mi></msub></mrow></math></span>，转发路径才能消除这个依赖引起的停顿。例如算术结果在执行级末已知，可以赶上后一条指令下一拍的执行输入；加载的数据要到访存级末才有，同一调度便可能需要插入一拍。不同流水线的级划分会改变结论。</p>
+<p><strong>错误预测的代价</strong>　预测只决定先沿哪条路径取指。若预测错误，已经进入流水线的错误路径指令应在造成架构可见效果前被撤销。假设动态指令中分支占比为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span>，预测错误率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span>，每次错误独立额外耗费 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 拍且不与其他等待重叠，那么平均每条指令的额外周期为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mi>m</mi><mi>p</mi></mrow></math></span>。缺少任一前提时，应转而检查实际提交和恢复时间线。</p>
+</section><section class="topic" id="mechanism"><h2>加载依赖的停顿与分支恢复</h2><p>给相邻两条指令安排时序。加载在第 3 拍 EX 求地址，第 4 拍 MEM 末尾才取得数据；消费者按原计划在第 4 拍 EX 开头就需要操作数。数据从同一拍末尾送不到开头。把消费者推到第 5 拍后，这条转发线才有可供选择的值。</p>
+<p>分支预测处理的是另一类不确定性。若到第 3 拍才知是否跳转，前一拍取来的顺序后继可能属于错误路径。撤销它的写使能可以让猜错路径没有架构可见的写入。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>加载后使用的数据冒险</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>采用单发射五级流水线，每拍推进一级。两条相邻指令中，第一条从内存加载数值，直到访存阶段（MEM）结束才可转发。第二条要用这个结果做加法，在执行阶段（EX）开始时就要把它送给算术逻辑单元（ALU）。若第二条紧跟第一条进入流水线，需要插入几个停顿周期？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>加载处于 MEM 的同一周期，消费者已到 EX，开始时值还未产生。按此时序需暂停消费者一周期，然后再将该值转入 EX。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 算术结果的前递</h2><section class="practice">
+<p>若前一条在 EX 末就得出结果，下一条在下一周期 EX 才使用，且硬件有相应转发路径呢？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>值在下一周期开始可用，通常无需为这条 RAW 依赖插入气泡。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 流水线冒险、转发与分支预测</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-2-3.html">4.2 处理器流水线与指令吞吐<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-7-1.html">《计算机组成原理》7.1 多核处理器 (multicore processor)、共享内存 (shared memory) 与缓存一致性 (cache coherence)</a></li><li><a href="../lessons/computer-organization-7-3.html">《计算机组成原理》7.3 综合练习 (capstone exercise) 与性能证据 (performance evidence)</a></li><li><a href="../lessons/architecture-out-of-order.html">《计算机组成原理》8.1 乱序执行 (out-of-order execution)、寄存器重命名 (register renaming) 与重排序缓冲区 (reorder buffer)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>预测正确率高，为什么仍须定义预测错误的处理？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>预测不是 ISA 保证。任何错误路径都不能提交可见写入，必须能从已确认状态恢复正确取指。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

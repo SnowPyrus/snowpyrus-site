@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 有担保利率平价与汇率风险 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 有担保利率平价与汇率风险</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/money-banking-fx.html">4.1 汇率、即期与远期<span>货币银行学 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-no-arbitrage.html">4.2 一价定律、套利与复制<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-interest.html">2.1 单利、复利与有效利率<span>金融学基础 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-forward-pricing.html">《金融衍生品》1.2 远期 (forward)、交割价 (delivery price) 与持有成本 (cost of carry)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/money-and-banking.html">货币银行学</a></h2>
+      <details><summary>第 1 章 · 货币与银行账本</summary><ol class="contents"><li><a href="../lessons/money-banking-money.html"><span class="lesson-number">1.1</span><span>货币职能、现金与存款</span></a></li><li><a href="../lessons/money-banking-balances.html"><span class="lesson-number">1.2</span><span>资产负债表、银行贷款与存款创造</span></a></li><li><a href="../lessons/money-banking-payments.html"><span class="lesson-number">1.3</span><span>银行准备金、支付系统与最终交收</span></a></li></ol></details><details><summary>第 2 章 · 信贷、中介与银行风险</summary><ol class="contents"><li><a href="../lessons/money-banking-transformation.html"><span class="lesson-number">2.1</span><span>期限转换与流动性转换</span></a></li><li><a href="../lessons/money-banking-information.html"><span class="lesson-number">2.2</span><span>逆向选择、道德风险与抵押品</span></a></li><li><a href="../lessons/money-banking-runs.html"><span class="lesson-number">2.3</span><span>挤兑、存款保险与最后贷款人</span></a></li></ol></details><details><summary>第 3 章 · 中央银行与货币政策</summary><ol class="contents"><li><a href="../lessons/money-banking-policy.html"><span class="lesson-number">3.1</span><span>中央银行资产负债表、政策利率与公开市场操作</span></a></li><li><a href="../lessons/money-banking-money-demand.html"><span class="lesson-number">3.2</span><span>货币需求、流动性偏好与持币的利息机会成本</span></a></li><li><a href="../lessons/money-banking-output-inflation.html"><span class="lesson-number">3.3</span><span>产品市场均衡、政策反应规则与菲利普斯曲线下的利率、产出和通胀</span></a></li><li><a href="../lessons/money-banking-transmission.html"><span class="lesson-number">3.4</span><span>货币政策传导、信贷渠道与通胀预期</span></a></li></ol></details><details open><summary>第 4 章 · 外汇与跨境金融</summary><ol class="contents"><li><a href="../lessons/money-banking-fx.html"><span class="lesson-number">4.1</span><span>汇率、即期与远期</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>有担保利率平价与汇率风险</span></a></li><li><a href="../lessons/money-banking-external.html"><span class="lesson-number">4.3</span><span>国际收支与汇率制度</span></a></li></ol></details><details><summary>第 5 章 · 银行压力与政策传导的证据</summary><ol class="contents"><li><a href="../lessons/money-banking-balance-sheet-constraints.html"><span class="lesson-number">5.1</span><span>资本与流动性约束、再定价缺口与期限结构</span></a></li><li><a href="../lessons/money-banking-shock-identification.html"><span class="lesson-number">5.2</span><span>货币政策冲击、内生反应与识别假设</span></a></li><li><a href="../lessons/money-banking-local-projections.html"><span class="lesson-number">5.3</span><span>局部投影、脉冲响应与时间依赖推断</span></a></li><li><a href="../lessons/money-banking-stress-study.html"><span class="lesson-number">5.4</span><span>政策事件分析与资产负债压力复核</span></a></li><li><a href="../lessons/money-banking-stress-study-mastery.html"><span class="lesson-number">5.5</span><span>政策反应与冲击的识别</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">同币种终值与有担保利率平价</a></li><li><a href="#derivation">无风险复制与理论远期汇率</a></li><li><a href="#example">远期偏离的交易方向</a></li><li><a href="#exercise">融资价差与交易费用</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 外汇与跨境金融</p>
+        <h1>有担保利率平价与汇率风险</h1>
+        <p class="translation" lang="en">(Covered interest parity and exchange rate risk)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/money-banking-fx.html">《货币银行学》4.1 汇率 (exchange rate)、即期 (spot) 与远期 (forward)</a></li><li><a href="../lessons/finance-foundations-no-arbitrage.html">《金融学基础》4.2 一价定律 (law of one price)、套利 (arbitrage) 与复制 (replication)</a></li></ul></section><p><strong>有担保利率平价</strong>　有担保利率平价（covered interest parity）比较同一笔本金的两条投资路线。一条持有本币资产到期，另一条换成外币投资并在今天锁定换回本币的远期汇率。「有担保」在这里指汇率风险由远期合约覆盖，两条路线还须具有相容的信用风险和交割条件。</p>
+<section class="topic" id="method"><h2>同币种终值与有担保利率平价</h2><p>设即期和远期 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x0002C;</mo><mi>F</mi></mrow></math></span> 都用本币/外币报价，一期本币、外币有效利率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>i</mi><mi>d</mi></msub><mo>&#x0002C;</mo><msub><mi>i</mi><mi>f</mi></msub></mrow></math></span>。本币持有到期总额为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>i</mi><mi>d</mi></msub></mrow></math></span>，先换外币存款再远期换回的本币总额为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>i</mi><mi>f</mi></msub><mo stretchy="false">&#x00029;</mo><mi>F</mi><mo>&#x0002F;</mo><mi>S</mi></mrow></math></span>。在可按相应价格借贷、交割且无费用等条件下，两者相等，即有担保利率平价。实际要用借贷两边的可成交价格并计入资金与资产负债表成本。<a href="https://www.bis.org/publ/qtrpdf/r_qt1609e.htm">BIS 对跨币种基差的分析</a></p>
+<p><strong>利率口径</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 表示本币/外币，今天一元本币可换 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>S</mi></mrow></math></span> 外币，外币本金按该期限利率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>i</mi><mi>f</mi></msub></mrow></math></span> 累积，再用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span> 换回本币，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>i</mi><mi>f</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>S</mi></mrow></math></span>。本币路径得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>i</mi><mi>d</mi></msub></mrow></math></span>，两者相等给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x0002F;</mo><mi>S</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>i</mi><mi>d</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>i</mi><mi>f</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。这个式子的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>i</mi><mi>d</mi></msub><mo>&#x0002C;</mo><msub><mi>i</mi><mi>f</mi></msub></mrow></math></span> 都是合约期限的有效利率。三个月合约直接代入整年有效收益会夸大远期差。交易者分别面对借入价、贷出价和外汇买卖价时，须用相应的可成交价格计算两个方向的终值。<a href="finance-foundations-interest.html">有效利率与计息期限</a></p>
+</section><section class="topic" id="derivation"><h2>无风险复制与理论远期汇率</h2><p>今天借入 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 元本币并按即期价换 1 单位外币。外币存款到期变成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>i</mi><mi>f</mi></msub></mrow></math></span>，若今天约好在到期按远期价 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span> 换回本币，收入是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>i</mi><mi>f</mi></msub><mo stretchy="false">&#x00029;</mo><mi>F</mi></mrow></math></span>；另一边偿还本币借款要 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>i</mi><mi>d</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。无摩擦、能按相同利率双向交易且合约无违约时，两项到期金额应相同。这直接给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x0003D;</mo><mi>S</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>i</mi><mi>d</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>i</mi><mi>f</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若汇率改报外币/本币，应从交易单位重画两条路径，不能沿用原分子分母。</p>
+</section><section class="topic" id="example"><h2>远期偏离的交易方向</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>即期 7 元/美元，元年利率 4%，美元年利率 2%。一年远期实际可按 7.20 卖出美元。假设借贷同价，取 7 元本金作比较。先求理论远期汇率，再写出借入、兑换、投资和交割各笔现金，检验 7.20 的报价。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>理论远期为 7×1.04/1.02≈7.1373。借 7 元，到期欠 7.28 元；换 1 美元存一年得 1.02 美元，远期卖出获 7.344 元。理想条件下可锁定 0.064 元差额，方向是借元、持美元并卖美元远期。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>融资价差与交易费用</h2><section class="practice">
+<h3>练习</h3>
+<p>若每一套上述交易的到期等值成本为 0.08 元，还值得称为套利吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>锁定差额不足以覆盖成本，净额为 −0.016 元。报价偏离教科书平价不自动意味着能在真实条件下盈利。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 有担保利率平价与汇率风险</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/money-banking-fx.html">4.1 汇率、即期与远期<span>货币银行学 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-no-arbitrage.html">4.2 一价定律、套利与复制<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-interest.html">2.1 单利、复利与有效利率<span>金融学基础 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-forward-pricing.html">《金融衍生品》1.2 远期 (forward)、交割价 (delivery price) 与持有成本 (cost of carry)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>这里「有担保」由什么操作保证，又有哪些风险仍须核查？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它指外汇兑换价由远期锁定。对手方违约、融资能否续作、交易规模和保证金等仍要另外核查；不能把汇率锁定理解为一切风险都消失。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

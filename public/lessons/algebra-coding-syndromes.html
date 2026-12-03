@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 生成矩阵、校验矩阵与伴随式 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 生成矩阵、校验矩阵与伴随式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-9-4.html">4.1 代数编码与纠错<span>抽象代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-5-1.html">5.1 链路帧、介质访问控制与差错检测<span>计算机网络 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/abstract-algebra.html">抽象代数</a></h2>
+      <details><summary>第 1 章 · 对称性、群与陪集</summary><ol class="contents"><li><a href="../lessons/mathematics-9-1.html"><span class="lesson-number">1.1</span><span>群、子群与对称性</span></a></li><li><a href="../lessons/algebra-cosets.html"><span class="lesson-number">1.2</span><span>陪集、指数与拉格朗日定理</span></a></li></ol></details><details><summary>第 2 章 · 映射怎样保留运算</summary><ol class="contents"><li><a href="../lessons/mathematics-9-2.html"><span class="lesson-number">2.1</span><span>同态与商群</span></a></li><li><a href="../lessons/algebra-group-action.html"><span class="lesson-number">2.2</span><span>群作用、轨道与稳定子</span></a></li></ol></details><details><summary>第 3 章 · 从环走到域</summary><ol class="contents"><li><a href="../lessons/mathematics-9-3.html"><span class="lesson-number">3.1</span><span>环、域与素数阶有限域</span></a></li><li><a href="../lessons/algebra-quotient-fields.html"><span class="lesson-number">3.2</span><span>多项式环、理想与不可约多项式</span></a></li><li><a href="../lessons/algebra-quotient-ring.html"><span class="lesson-number">3.3</span><span>环同态、商环与四元域的构造</span></a></li></ol></details><details open><summary>第 4 章 · 有限域与纠错码</summary><ol class="contents"><li><a href="../lessons/mathematics-9-4.html"><span class="lesson-number">4.1</span><span>代数编码与纠错</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>生成矩阵、校验矩阵与伴随式</span></a></li></ol></details><details><summary>第 5 章 · 有限群与 Galois 理论</summary><ol class="contents"><li><a href="../lessons/algebra-sylow.html"><span class="lesson-number">5.1</span><span>Sylow 定理、正规化子与共轭作用</span></a></li><li><a href="../lessons/algebra-field-extensions.html"><span class="lesson-number">5.2</span><span>域扩张、极小多项式与塔式定理</span></a></li><li><a href="../lessons/algebra-splitting-fields.html"><span class="lesson-number">5.3</span><span>分裂域、正规扩张与可分性</span></a></li><li><a href="../lessons/algebra-galois-correspondence.html"><span class="lesson-number">5.4</span><span>Galois 群与基本对应</span></a></li><li><a href="../lessons/algebra-structure-proof.html"><span class="lesson-number">5.5</span><span>根式可解性与可解群</span></a></li><li><a href="../lessons/algebra-structure-proof-mastery.html"><span class="lesson-number">5.6</span><span>双二次扩张的中间域</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">线性码的对偶约束与伴随式</a></li><li><a href="#example">例题 · 三重重复码的伴随式</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 有限域与纠错码</p>
+        <h1>生成矩阵、校验矩阵与伴随式</h1>
+        <p class="translation" lang="en">(generator matrix, parity-check matrix, and syndrome)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-9-4.html">《抽象代数》4.1 代数编码 (algebraic coding) 与纠错 (error correction)</a></li></ul></section><p><strong>生成与检验</strong>　对二元线性码，行向量消息 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 经生成矩阵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math></span> 变成码字 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003D;</mo><mi>m</mi><mi>G</mi></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span> 的零空间恰为码，则每个码字都满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><msup><mi>c</mi><mi>T</mi></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。对接收串 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span>，向量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><msup><mi>r</mi><mi>T</mi></msup></mrow></math></span> 称为伴随式（syndrome），反映校验约束被违反的方式。</p>
+<section class="topic" id="method"><h2>线性码的对偶约束与伴随式</h2><p>收到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><mi>c</mi><mo>&#x0002B;</mo><mi>e</mi></mrow></math></span> 时，伴随式 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mi>H</mi><msup><mi>r</mi><mi>T</mi></msup><mo>&#x0003D;</mo><mi>H</mi><msup><mi>e</mi><mi>T</mi></msup></mrow></math></span> 仅由错误决定。一位错误的伴随式是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span> 对应列。若这些列非零且互异，就能识别所有单错，但多错可能仿冒相同伴随式。</p>
+<p><strong>解码的可辨性</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><mi>c</mi><mo>&#x0002B;</mo><mi>e</mi></mrow></math></span>，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><msup><mi>r</mi><mi>T</mi></msup><mo>&#x0003D;</mo><mi>H</mi><msup><mi>e</mi><mi>T</mi></msup></mrow></math></span>，因此结果与发送的是哪一个码字无关。单个第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 位翻转时，伴随式恰为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span> 的第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 列。要区分所有单错，各列必须非零且彼此不同。更一般地，两种误差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>e</mi><mn>2</mn></msub></mrow></math></span> 有相同伴随式，恰当且仅当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>e</mi><mn>2</mn></msub></mrow></math></span> 是码字。伴随式只能确定误差所在的陪集，若多个等可能误差共享同一陪集，还须额外的错误模型或择优准则才能选择具体修正。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>三重重复码的伴随式</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span> 两行为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。收到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，按单错译码。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>模 2 相加，每行与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math></span> 点乘为零。所得伴随式 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mi>T</mi></msup></mrow></math></span> 等于第二列，故翻回第二位得 111。两条独立校验使核维数为 1，确实只有重复码字。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>收到 011 时，求伴随式和单错译码器给出的码字。若实际发送的是 000，指出发生了几位错误，并说明译码结果能否恢复原消息。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>伴随式为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy="false">&#x00029;</mo><mi>T</mi></msup></mrow></math></span>，等于校验矩阵的第一列。翻转第一位得到 111。若实际发 000，后两位双错，超过单错保证而误纠。</p>
+</details>
+</section>
+<p>相关应用见<a href="computer-networks-5-1.html">计算机网络 5.1</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 生成矩阵、校验矩阵与伴随式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-9-4.html">4.1 代数编码与纠错<span>抽象代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-5-1.html">5.1 链路帧、介质访问控制与差错检测<span>计算机网络 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>伴随式为零能证明没有任何错误吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不能，任一非零码字型错误也落在核内，可把一个合法码字送到另一个。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

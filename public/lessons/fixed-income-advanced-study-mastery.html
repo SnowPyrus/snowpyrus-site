@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.5 贴现远期与指数远期 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 贴现远期与指数远期</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-multicurve.html">5.1 多曲线估值、折现曲线与远期曲线<span>固定收益与利率 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/fixed-income.html">固定收益与利率</a></h2>
+      <details><summary>第 1 章 · 债券现金流与报价</summary><ol class="contents"><li><a href="../lessons/fixed-income-bond-price.html"><span class="lesson-number">1.1</span><span>票息、本金与债券定价</span></a></li><li><a href="../lessons/fixed-income-ytm.html"><span class="lesson-number">1.2</span><span>到期收益率、应计利息与净价</span></a></li></ol></details><details><summary>第 2 章 · 利率曲线怎样构造</summary><ol class="contents"><li><a href="../lessons/fixed-income-spot-curve.html"><span class="lesson-number">2.1</span><span>即期利率、零息曲线与逐步剥离法</span></a></li><li><a href="../lessons/fixed-income-forward-rates.html"><span class="lesson-number">2.2</span><span>远期利率与期限溢价</span></a></li></ol></details><details><summary>第 3 章 · 利率变动与风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-duration.html"><span class="lesson-number">3.1</span><span>麦考利久期、修正久期与基点价值</span></a></li><li><a href="../lessons/fixed-income-curve-scenarios.html"><span class="lesson-number">3.2</span><span>凸性、关键利率久期与曲线变形</span></a></li><li><a href="../lessons/fixed-income-immunization.html"><span class="lesson-number">3.3</span><span>久期免疫与现金流匹配</span></a></li></ol></details><details><summary>第 4 章 · 信用与市场流动性</summary><ol class="contents"><li><a href="../lessons/fixed-income-credit.html"><span class="lesson-number">4.1</span><span>信用利差、违约与回收率</span></a></li><li><a href="../lessons/fixed-income-repo.html"><span class="lesson-number">4.2</span><span>回购协议、质押品与折扣</span></a></li></ol></details><details open><summary>第 5 章 · 从报价校准曲线到组合风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-multicurve.html"><span class="lesson-number">5.1</span><span>多曲线估值、折现曲线与远期曲线</span></a></li><li><a href="../lessons/fixed-income-curve-calibration.html"><span class="lesson-number">5.2</span><span>曲线校准、形状限制与校准残差</span></a></li><li><a href="../lessons/fixed-income-credit-intensity.html"><span class="lesson-number">5.3</span><span>违约强度、存活概率与回收约定</span></a></li><li><a href="../lessons/fixed-income-advanced-study.html"><span class="lesson-number">5.4</span><span>曲线情景、关键期限敞口与重估验证</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.5</span><span>贴现远期与指数远期</span></a></li><li><a href="../lessons/fixed-income-callable-tree.html"><span class="lesson-number">5.6</span><span>选读 · 短利率树、可赎回债券与有效久期</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">指数基差与预测远期</a></li><li><a href="#derivation">基差现金流的估值一致性</a></li><li><a href="#example">同期限不同基准的远期</a></li><li><a href="#exercise">指数与贴现基准一致的情形</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.5</span> 从报价校准曲线到组合风险</p>
+        <h1>贴现远期与指数远期</h1>
+        <p class="translation" lang="en">(Discount-Implied and Index Forward Rates)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/fixed-income-multicurve.html">《固定收益与利率》5.1 多曲线估值 (multi-curve valuation)、折现曲线 (discount curve) 与远期曲线 (forward curve)</a></li></ul></section><p><strong>基差</strong>　期限相同并不保证两项浮动利率合约支付相同。参考指数、担保条款、定盘日和年数因子都可能造成差异。基差（basis）是使两种不同现金流在给定定价框架下等值所需要的利率调整。</p>
+<section class="topic" id="method"><h2>指数基差与预测远期</h2><p>简单计息的贴现隐含远期 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>F</mi><mi>d</mi></msup><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>D</mi><mi>s</mi></msub><mo>&#x0002F;</mo><msub><mi>D</mi><mi>t</mi></msub><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>&#x003B4;</mi></mrow></math></span>。合约指定指数的远期 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>F</mi><mi>I</mi></msup></mrow></math></span> 则由该指数的 FRA、互换等报价配合一致贴现校准。对期末支付的一期收指数、付固定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 合约，现值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><msub><mi>D</mi><mi>t</mi></msub><mi>&#x003B4;</mi><mo stretchy="false">&#x00028;</mo><msup><mi>F</mi><mi>I</mi></msup><mo>&#x02212;</mo><mi>K</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>；若在期初结算，须按合同处理结算调整。</p>
+<p><strong>平价基差的权重</strong>　若两腿本金、付款日及年数因子一致，指数 A、B 的未来定盘分别按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>F</mi><mi>j</mi><mi>A</mi></msubsup><mo>&#x0002C;</mo><msubsup><mi>F</mi><mi>j</mi><mi>B</mi></msubsup></mrow></math></span> 预测，给 B 腿增加常数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 并以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>j</mi></msub></mrow></math></span> 贴现。两腿等值时有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>D</mi><mi>j</mi></msub><msub><mi>&#x003B4;</mi><mi>j</mi></msub><mo stretchy="false">&#x00028;</mo><msubsup><mi>F</mi><mi>j</mi><mi>A</mi></msubsup><mo>&#x02212;</mo><msubsup><mi>F</mi><mi>j</mi><mi>B</mi></msubsup><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>D</mi><mi>j</mi></msub><msub><mi>&#x003B4;</mi><mi>j</mi></msub></mrow></math></span>。所以多期基差通常是多个指数差的年金权重平均。将同一折现曲线隐含的远期代入两个指数，会把正要计量的差异设成零。若付款日、重设频率不同，须回到两腿各自的现金流日期逐项估值。</p>
+</section><section class="topic" id="derivation"><h2>基差现金流的估值一致性</h2><p>两种一期合约期限、固定率和本金相同，一份收指数远期、一份收贴现隐含远期。买前一份、卖后一份时，两项固定付款抵消。在本例合同口径下，该差额现值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mo stretchy="false">&#x00028;</mo><mn>0.98</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>0.5</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>0.03</mn><mo>&#x02212;</mo><mn>0.02040816</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02248;</mo><mn>0.47</mn></mrow></math></span>。也可用两份估值之差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.245</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>0.225</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.47</mn></mrow></math></span> 复核。两边得出同数只是估值账本一致；合约的真实指数浮息仍在未来定盘，不能把 0.47 当作零初始成本的确定利润。</p>
+</section><section class="topic" id="example"><h2>同期限不同基准的远期</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mn>0.99</mn><mo>&#x0002C;</mo><msub><mi>D</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mn>0.98</mn><mo>&#x0002C;</mo><mi>&#x003B4;</mi><mo>&#x0003D;</mo><mn>0.5</mn></mrow></math></span>，指数远期报价 3%。求贴现隐含远期，并估值名义本金 100、期末收指数付 2.5% 的合约。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>隐含远期为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0.99</mn><mo>&#x0002F;</mo><mn>0.98</mn><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>0.5</mn><mo>&#x02248;</mo><mn>2.041</mn><mi>&#x00025;</mi></mrow></math></span>。合同跟踪该指定指数，价值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mo stretchy="false">&#x00028;</mo><mn>0.98</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>0.5</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>0.03</mn><mo>&#x02212;</mo><mn>0.025</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.245</mn></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>指数与贴现基准一致的情形</h2><section class="practice">
+<h3>练习</h3>
+<p>若合约改为收取由贴现曲线隐含的远期利率，仍付固定 2.5%，收付时点和名义本金均不变，合约现值是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>价值约 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mo stretchy="false">&#x00028;</mo><mn>0.98</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>0.5</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>0.020408</mn><mo>&#x02212;</mo><mn>0.025</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>0.225</mn></mrow></math></span>，改变了标的现金流。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 贴现远期与指数远期</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-multicurve.html">5.1 多曲线估值、折现曲线与远期曲线<span>固定收益与利率 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>两远期的差能否直接锁为无风险收益？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>两者对应的融资、指数或抵押条款不同。构建可执行套利需复制每笔状态给付，而不只是相减两个利率。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

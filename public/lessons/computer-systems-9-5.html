@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.1 分布式作业与背压 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.1 分布式作业与背压</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-5.html">2.2 调度、响应时间与资源限制<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-9-2.html">2.1 消息传递、超时与幂等性<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-networks-1-3.html">《计算机网络》1.3 分组交换 (packet switching)、排队 (queueing) 与端到端时延 (end-to-end delay)</a></li><li><a href="../lessons/distributed-batch-data.html">《分布式系统》6.2 数据并行 (data parallelism)、MapReduce 与失败重跑 (task re-execution)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details open><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">分布式作业与背压</a></li><li><a href="#method">有界缓冲、流量守恒与等待</a></li><li><a href="#mechanism">系统边界对排队指标的影响</a></li><li><a href="#example">例题 · 有界缓冲的填满时间</a></li><li><a href="#exercise">练习 · 扩大缓冲后的稳态吞吐量</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.1</span> 分布式作业与验证</p>
+        <h1>分布式作业与背压</h1>
+        <p class="translation" lang="en">(Distributed Jobs and Backpressure)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-3-5.html">《操作系统》2.2 调度 (scheduling)、响应时间 (response time) 与资源限制 (resource limit)</a></li><li><a href="../lessons/computer-systems-9-2.html">《分布式系统》2.1 消息传递 (message passing)、超时 (timeout) 与幂等性 (idempotency)</a></li></ul></section><p><strong>背压</strong>　背压（backpressure）由处理较慢的下游限制上游接纳或发送工作的速度，使暂时积压与内存上限相容。系统可以通过有界队列、流量许可或逐级等待把约束向源头传播。它改变到达节奏，不能提高瓶颈本身的服务能力。</p>
+<section class="topic" id="concept"><h2>分布式作业与背压</h2><div class="formal definition">
+<h3>定义 6.1.1</h3>
+<p>背压把下游容量信息传回上游以控制在途任务。队列上限、信用额度和阻塞发送都能实现部分约束；背压不增加瓶颈本身的长期服务能力。</p>
+</div>
+<p>流水线前段每秒送来 200 项，后段只能处理 120 项。若不限制上游，队列会不断增长。</p>
+</section><section class="topic" id="method"><h2>有界缓冲、流量守恒与等待</h2><p>按阶段记录到达率、有效完成率、在途上限与等待时长。对不可丢的工作使用持久队列或入口限速，明确断点续传和重试身份。</p>
+<p><strong>积压方程</strong>　在忽略离散取整、没有丢弃且正积压的区间，队列增长量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><mo stretchy="false">&#x00029;</mo><mi>t</mi></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 是实际到达率，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi></mrow></math></span> 是实际服务率。容量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span>、初始积压 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi><mo>&#x0003E;</mo><mi>&#x003BC;</mi></mrow></math></span> 时，经 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>B</mi><mo>&#x02212;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 时间填满。若处理项大小差异很大，按项计数的容量还不能代表字节上限。</p>
+<p>下游队列缩短后，等待也可能转移到客户端或上游调度器。报告“处理延迟”应说明是从提交、入队还是获准执行开始，并同时记录未接纳、超时和完成的请求量；否则缩短测量区间就会制造虚假的低延迟。</p>
+</section><section class="topic" id="mechanism"><h2>系统边界对排队指标的影响</h2><p>到达 200 项/秒、下游能完成 120 项/秒，空的 400 槽缓冲 5 秒后满。之后若入口阻塞，上游观察到的提交延迟上升；若入口拒绝，则成功率下降。只统计已进入队列的吞吐，会看见“稳定在 120”而错过外部仍有 80 项/秒需求。验收需同时观察进入前等待、缓冲深度及已完成工作。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>有界缓冲的填满时间</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>队列初空，可容 400 项，持续到达 200/s，处理 120/s，不丢不阻塞。多久首次填满？若满后准入降至处理速率，每秒未准入的需求会去哪里？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>净增长 80/s，约 5 秒满。若满后把准入限制在 120/s，队列不再持续增长，但外部需求仍有每秒 80 项等待或需明确拒绝。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 扩大缓冲后的稳态吞吐量</h2><section class="practice">
+<p>容量加倍为什么不解决长期问题？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>填满时间延到 10 秒，净增长率没变，积压造成的等待还可能增长。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.1 分布式作业与背压</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-5.html">2.2 调度、响应时间与资源限制<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-9-2.html">2.1 消息传递、超时与幂等性<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-networks-1-3.html">《计算机网络》1.3 分组交换 (packet switching)、排队 (queueing) 与端到端时延 (end-to-end delay)</a></li><li><a href="../lessons/distributed-batch-data.html">《分布式系统》6.2 数据并行 (data parallelism)、MapReduce 与失败重跑 (task re-execution)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>某阶段 CPU 不满为何仍会背压？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>瓶颈可在磁盘、网络、数据库配额或下游排队，线程阻塞时 CPU 利用率甚至可能下降。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

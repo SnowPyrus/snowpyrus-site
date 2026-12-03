@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 关系代数、连接与聚合 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 关系代数、连接与聚合</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-6-1.html">1.1 关系模型与结构化查询语言<span>数据库系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-operators.html">《数据库系统》3.2 查询算子 (query operator)、哈希连接 (hash join) 与排序归并连接 (sort–merge join)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
+      <details open><summary>第 1 章 · 从业务记录到关系查询</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-1.html"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="../lessons/computer-systems-6-7.html"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="../lessons/database-pages.html"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="../lessons/database-buffer-pool.html"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details><summary>第 3 章 · 查询怎样执行并选计划</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="../lessons/database-operators.html"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-3.html"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="../lessons/database-serializability.html"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="../lessons/database-locking.html"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="../lessons/computer-systems-6-5.html"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-4.html"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="../lessons/database-write-ahead-logging.html"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="../lessons/database-capstone.html"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="../lessons/database-snapshot-isolation.html"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="../lessons/database-aries.html"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="../lessons/database-engine-evidence.html"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="../lessons/database-engine-evidence-mastery.html"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">关系代数、连接与聚合</a></li><li><a href="#method">连接多重性与分组计数</a></li><li><a href="#mechanism">左外连接中的空扩展行</a></li><li><a href="#example">例题 · 外连接保留未选课实体</a></li><li><a href="#exercise">练习 · 加入分类表后的结果粒度</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 从业务记录到关系查询</p>
+        <h1>关系代数、连接与聚合</h1>
+        <p class="translation" lang="en">(Relational Algebra Joins and Grouping)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-6-1.html">《数据库系统》1.1 关系模型 (relational model) 与结构化查询语言 (Structured Query Language, SQL)</a></li></ul></section><p><strong>运算语义</strong>　关系代数通过选择、投影、连接等运算从已有关系导出新关系。连接以匹配条件配对来自两侧的行，聚合则把一组输入压成一个统计结果。先弄清输出行的来源，再做计数，能避免把行复制或空值扩展误当成真实业务事件。</p>
+<section class="topic" id="concept"><h2>关系代数、连接与聚合</h2><div class="formal definition">
+<h3>定义 1.2.1</h3>
+<p>选择按谓词保留行，投影保留属性，连接按条件组合行。分组聚合把具有同一分组键的行汇总；SQL 的袋语义、NULL 和外连接都可能改变计数。</p>
+</div>
+<p>把学生清单与选课清单接起来以后，人数与选课次数有不同的计数口径。</p>
+</section><section class="topic" id="method"><h2>连接多重性与分组计数</h2><p>先确定连接键及一对一还是一对多，写出中间行，再聚合。要保留无匹配左行使用左外连接，对右表的非空标识计数可正确计零。</p>
+<p>在 SQL 的多重集语义下，键 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 在左右输入中出现 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>k</mi></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mi>k</mi></msub></mrow></math></span> 次，等值内连接对该键产生 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>k</mi></msub><msub><mi>b</mi><mi>k</mi></msub></mrow></math></span> 个配对行。若左外连接的右侧没有匹配，一个左行仍贡献一行，右列补为空。因此按左主键分组时，<code>COUNT(*)</code> 可能在零项时仍为一，统计右表保证非空的键才能得到实际匹配数。</p>
+<p>筛选条件放在连接条件中或放在外连接后并不总能互换。若想保留所有学生并统计本学期课程，应只允许本学期的右侧记录参与匹配。若先做外连接，再用右侧学期必须相等的条件过滤，原本右侧为空的学生也会被排除。应先写下零匹配时预期保留的结果，再选择表达式。</p>
+</section><section class="topic" id="mechanism"><h2>左外连接中的空扩展行</h2><p>甲匹配两个非空课程号，乙无匹配。内连接遍历匹配对只产生甲的两行；左外连接还会给乙补一行，右侧字段全为空。分组后 COUNT(课程号) 只数非空值，COUNT(*) 数生成的行。若把对右表课程状态的筛选写在 WHERE，补出的空值还可能被滤掉，要按业务区分筛选匹配条件与筛选最终结果。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>外连接保留未选课实体</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>学生为甲、乙，选课记录仅有甲的数、史两条。求每人选课数。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>从学生左连接选课，连接结果为 (甲,数)、(甲,史)、(乙,NULL)。按学生分组并计非空课程号，得到甲 2、乙 0。若计 COUNT(*)，乙会是 1。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 加入分类表后的结果粒度</h2><section class="practice">
+<p>每门课又关联两个标签，继续连接后直接计课程号会怎样？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>每门课出现两次，甲会计为 4；可先按选课粒度聚合或按业务上唯一的选课键去重。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 关系代数、连接与聚合</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-6-1.html">1.1 关系模型与结构化查询语言<span>数据库系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-operators.html">《数据库系统》3.2 查询算子 (query operator)、哈希连接 (hash join) 与排序归并连接 (sort–merge join)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么外连接后在 WHERE 中限制右侧课程号会改变零选课结果？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>无匹配行的右侧是 NULL，比较谓词通常不为真，WHERE 会滤去这行。保留未匹配行时应把匹配范围约束放在恰当的连接条件中。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

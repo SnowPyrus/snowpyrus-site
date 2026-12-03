@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.2 数据并行、MapReduce 与失败重跑 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.2 数据并行、MapReduce 与失败重跑</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-9-5.html">6.1 分布式作业与背压<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-9-1.html">1.1 并行计算、任务依赖与加速上限<span>分布式系统 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details open><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">数据并行、MapReduce 与失败重跑</a></li><li><a href="#method">分区输出与重执行语义</a></li><li><a href="#mechanism">可合并摘要的代数条件</a></li><li><a href="#example">例题 · 双分区作业的局部归并</a></li><li><a href="#exercise">练习 · 分区均值的正确合并</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.2</span> 分布式作业与验证</p>
+        <h1>数据并行、MapReduce 与失败重跑</h1>
+        <p class="translation" lang="en">(MapReduce and Task Reexecution)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-9-5.html">《分布式系统》6.1 分布式作业 (distributed job) 与背压 (backpressure)</a></li><li><a href="../lessons/computer-systems-9-1.html">《分布式系统》1.1 并行计算 (parallel computing)、任务依赖 (task dependency) 与加速上限 (speedup limit)</a></li></ul></section><p><strong>数据并行作业</strong>　MapReduce 将映射（map）、分区交换（shuffle）和归约（reduce）分开。相同键的中间值被送到同一归约逻辑。故障恢复通常允许重新执行任务，所以必须说明计算是否确定、哪些临时结果可见，以及多个成功尝试如何只发布一份结果。</p>
+<section class="topic" id="concept"><h2>数据并行、MapReduce 与失败重跑</h2><div class="formal definition">
+<h3>定义 6.2.1</h3>
+<p>Map 把输入记录转为中间键值，shuffle 按键聚组，reduce 汇总。任务可重执行，结果一致需要稳定输入、适当的确定性以及每个逻辑分区只发布被选中的输出。</p>
+</div>
+<p>分布式词频统计重跑一个失败任务时，不能把同一分区输出永久合并两次。</p>
+</section><section class="topic" id="method"><h2>分区输出与重执行语义</h2><p>按输入分区执行 map，临时结果以尝试号隔离；协调机制只采用一个成功尝试。对有结合律、交换律的汇总可局部预聚合，外部副作用须另有提交或去重协议。</p>
+<p><strong>局部归约</strong>　若每项数据能映成摘要，且不同分区的摘要可用结合运算拼成整体，则可先做局部合并，减少网络中的记录。输入到达次序不受保证时还要能容许重新排序。例如全局平均可传 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mtext>总和</mtext><mo>&#x0002C;</mo><mtext>计数</mtext><mo stretchy="false">&#x00029;</mo></mrow></math></span>，逐分量相加后再相除；直接平均各分区均值会给小分区过高权重。<a href="https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/">Dean 与 Ghemawat 的 MapReduce 论文</a></p>
+<p>重试可能在两台机器上产出同一逻辑分区的两个物理文件，可让协调者只承认一个完成尝试。若任务还直接向独立系统发信，文件提交规则不会撤回已发送的信；须另给这些外部效果定义去重或提交语义。</p>
+</section><section class="topic" id="mechanism"><h2>可合并摘要的代数条件</h2><p>词频可在每个分区先做局部计数，因为加法可结合、可交换。若计算平均值，局部应传 (总和,计数)，归并时分别相加，直接平均两个分区的均值会给小分区过大权重。任务重做时即使局部算法完全确定，同一逻辑分区的两份结果也不能都采用；确认哪次尝试被选中是另一个步骤。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>双分区作业的局部归并</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>分区一为“红 蓝 红”，分区二为“蓝 红”。若一号分区因超时执行两次，最终正确词频多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>一号合法贡献红 2 蓝 1，二号红 1 蓝 1；按逻辑分区各取一份，合为红 3 蓝 2。若合入两个一号尝试则错为红 5 蓝 3。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 分区均值的正确合并</h2><section class="practice">
+<p>各分区大小不等时，用每片均值作下游的等权输入可行吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不可。局部保留 (总和,计数)，reduce 分别相加后再相除，才能保留原记录权重。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.2 数据并行、MapReduce 与失败重跑</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-9-5.html">6.1 分布式作业与背压<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-9-1.html">1.1 并行计算、任务依赖与加速上限<span>分布式系统 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么“任务最终只成功一次”不够描述副作用？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>另一个尝试即使没被选为成功输出，也可能已产生邮件或外部写入，不受框架内部结果选择自动控制。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

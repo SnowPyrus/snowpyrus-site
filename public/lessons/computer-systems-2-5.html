@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.3 执行时间、吞吐量与加速比 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 执行时间、吞吐量与加速比</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-1-1.html">1.1 变量、控制流与函数<span>计算机基础与系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-2-3.html">《计算机组成原理》4.2 处理器流水线 (processor pipeline) 与指令吞吐 (instruction throughput)</a></li><li><a href="../lessons/computer-systems-2-4.html">《计算机组成原理》5.1 内存层次结构 (memory hierarchy)、局部性 (locality) 与缓存 (cache)</a></li><li><a href="../lessons/architecture-performance-model.html">《计算机组成原理》8.4 硬件性能计数 (hardware performance counter)、运算强度 (operational intensity) 与 Roofline 模型 (Roofline model)</a></li><li><a href="../lessons/computer-networks-1-3.html">《计算机网络》1.3 分组交换 (packet switching)、排队 (queueing) 与端到端时延 (end-to-end delay)</a></li><li><a href="../lessons/computer-systems-9-1.html">《分布式系统》1.1 并行计算 (parallel computing)、任务依赖 (task dependency) 与加速上限 (speedup limit)</a></li><li><a href="../lessons/compiler-principles-5-3.html">《编译原理》5.3 循环不变代码外提 (loop-invariant code motion) 与性能测量 (performance measurement)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-organization.html">计算机组成原理</a></h2>
+      <details open><summary>第 1 章 · 位、机器数与性能</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-1.html"><span class="lesson-number">1.1</span><span>二进制表示、补码与溢出</span></a></li><li><a href="../lessons/computer-organization-1-2.html"><span class="lesson-number">1.2</span><span>定点数、浮点数与舍入</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.3</span><span>执行时间、吞吐量与加速比</span></a></li></ol></details><details><summary>第 2 章 · 逻辑与时序电路</summary><ol class="contents"><li><a href="../lessons/computer-organization-2-1.html"><span class="lesson-number">2.1</span><span>逻辑门、布尔运算与组合电路</span></a></li><li><a href="../lessons/computer-systems-2-2.html"><span class="lesson-number">2.2</span><span>时序电路、寄存器与时钟</span></a></li><li><a href="../lessons/computer-organization-2-3.html"><span class="lesson-number">2.3</span><span>有限状态机与时序约束</span></a></li></ol></details><details><summary>第 3 章 · 指令集与汇编</summary><ol class="contents"><li><a href="../lessons/computer-organization-3-1.html"><span class="lesson-number">3.1</span><span>指令集架构与机器状态</span></a></li><li><a href="../lessons/computer-organization-3-2.html"><span class="lesson-number">3.2</span><span>指令编码、寻址与访存</span></a></li><li><a href="../lessons/computer-systems-2-6.html"><span class="lesson-number">3.3</span><span>汇编、栈帧与调用约定</span></a></li></ol></details><details><summary>第 4 章 · 处理器如何执行指令</summary><ol class="contents"><li><a href="../lessons/computer-organization-4-1.html"><span class="lesson-number">4.1</span><span>数据通路与控制单元</span></a></li><li><a href="../lessons/computer-systems-2-3.html"><span class="lesson-number">4.2</span><span>处理器流水线与指令吞吐</span></a></li><li><a href="../lessons/computer-organization-4-3.html"><span class="lesson-number">4.3</span><span>流水线冒险、转发与分支预测</span></a></li></ol></details><details><summary>第 5 章 · 存储层次与地址转换</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-4.html"><span class="lesson-number">5.1</span><span>内存层次结构、局部性与缓存</span></a></li><li><a href="../lessons/computer-organization-5-2.html"><span class="lesson-number">5.2</span><span>缓存映射、替换与写策略</span></a></li><li><a href="../lessons/computer-organization-5-3.html"><span class="lesson-number">5.3</span><span>主存、存储带宽与内存控制器</span></a></li><li><a href="../lessons/computer-organization-5-4.html"><span class="lesson-number">5.4</span><span>内存管理单元与地址转换缓存</span></a></li></ol></details><details><summary>第 6 章 · 设备、输入输出与互连</summary><ol class="contents"><li><a href="../lessons/computer-organization-6-1.html"><span class="lesson-number">6.1</span><span>内存映射 I/O、轮询与中断</span></a></li><li><a href="../lessons/computer-organization-6-2.html"><span class="lesson-number">6.2</span><span>直接内存访问与总线</span></a></li><li><a href="../lessons/computer-organization-6-3.html"><span class="lesson-number">6.3</span><span>设备延迟、存储设备与互连</span></a></li></ol></details><details><summary>第 7 章 · 多核与并行处理器</summary><ol class="contents"><li><a href="../lessons/computer-organization-7-1.html"><span class="lesson-number">7.1</span><span>多核处理器、共享内存与缓存一致性</span></a></li><li><a href="../lessons/computer-organization-7-2.html"><span class="lesson-number">7.2</span><span>单指令多数据与图形处理器</span></a></li><li><a href="../lessons/computer-organization-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与性能证据</span></a></li></ol></details><details><summary>第 8 章 · 现代处理器设计与性能验证</summary><ol class="contents"><li><a href="../lessons/architecture-out-of-order.html"><span class="lesson-number">8.1</span><span>乱序执行、寄存器重命名与重排序缓冲区</span></a></li><li><a href="../lessons/architecture-cache-coherence.html"><span class="lesson-number">8.2</span><span>缓存一致性、MESI 协议与伪共享</span></a></li><li><a href="../lessons/architecture-memory-ordering.html"><span class="lesson-number">8.3</span><span>内存一致性模型、顺序一致性与内存屏障</span></a></li><li><a href="../lessons/architecture-performance-model.html"><span class="lesson-number">8.4</span><span>硬件性能计数、运算强度与 Roofline 模型</span></a></li><li><a href="../lessons/architecture-multicore-study.html"><span class="lesson-number">8.5</span><span>基准实验与归因</span></a></li><li><a href="../lessons/architecture-multicore-study-mastery.html"><span class="lesson-number">8.6</span><span>缓存行所有权与共享写入</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#concept">执行时间、吞吐量与加速比</a></li><li><a href="#method">处理器时间分解与固定工作量加速比</a></li><li><a href="#mechanism">串行部分对整体加速的限制</a></li><li><a href="#example">例题 · 固定工作量下的加速上限</a></li><li><a href="#exercise">练习 · 不同工作量的性能比较</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.3</span> 位、机器数与性能</p>
+        <h1>执行时间、吞吐量与加速比</h1>
+        <p class="translation" lang="en">(Execution time, throughput and speedup)</p>
+      </div></header>
+      <div class="lesson-body">
+        <p><strong>性能测量</strong>　给生产线增加一道并行工位，可以使稳定运行时每秒完成更多订单，同时让第一件订单经过更多步骤。评价计算机也面对这个区别。若关心一次交互，计时从请求到结果；若关心整夜的批处理，则应清点固定时段完成的有效工作，并保持输入和正确性要求一致。</p>
+<section class="topic" id="concept"><h2>执行时间、吞吐量与加速比</h2><div class="formal definition">
+<h3>定义 1.3.1</h3>
+<p>执行时间 (execution time) 是规定工作从开始到结束的时长。吞吐量是单位时间完成数。加速比是同一工作和正确性标准下旧时间除以新时间。</p>
+</div>
+<p>两台机器每秒完成的任务数相同，并不表示单个任务的等待时间相同。</p>
+</section><section class="topic" id="method"><h2>处理器时间分解与固定工作量加速比</h2><p>拆解被改进部分占比，保留未改进部分。批量流水能提高稳态吞吐，首项延迟和排队时间要另测。</p>
+<p><strong>时间恒等式</strong>　设程序实际退休 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span> 条指令，平均每条消耗 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> 个时钟周期，平均周期长度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span>，则相应 CPU 时间为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mi>C</mi><mi>t</mi></mrow></math></span>。一条复杂指令可能代替数条简单指令，同时提高平均周期数。因此只比较指令数或只比较频率都不能确定总时间。若测量口径包含磁盘等待和队列延迟，这个 CPU 时间还不是用户看到的全部经过时间。</p>
+<p><strong>固定工作量与加速上限</strong>　把原始时间归一为一，若其中占比 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 的部分加速 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 倍，其余耗时固定，则新时间为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>p</mi><mo>&#x0002F;</mo><mi>s</mi></mrow></math></span>，总体加速比是该数的倒数。这里 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 是旧程序时间中的比例。若重新用优化后占比代回公式，就会人为缩小原可优化部分。扩展到更多处理器时，额外通信和同步也会改变新时间，需要显式计入。</p>
+</section><section class="topic" id="mechanism"><h2>串行部分对整体加速的限制</h2><p>若旧时间有 60% 可改善，局部加速三倍会把这部分缩为旧总时间的 20%，整项工作还需 60%，速度比约为 1.67。即使这一部分完全消失，剩余 40% 也把速度比限制在 2.5。若目标是整体加速三倍，单独改善这一部分在这个模型下无法达到。</p>
+<p>另看一个两级流水工位，每级各需 5 毫秒。第一件完成要 10 毫秒，供料充足时随后每 5 毫秒完成一件。报告单件响应时间和批量完成率应明确不同的计时端点。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>固定工作量下的加速上限</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>一个任务原用 100 毫秒，60 毫秒用于可加速计算，40 毫秒固定。计算部分快 3 倍，总加速比是多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>计算用时变为 20，总用时 60 毫秒，加速比 100/60≈1.67。若计算耗时趋于 0，总加速比最多 2.5。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 不同工作量的性能比较</h2><section class="practice">
+<p>改版每次处理两份输入需 120 毫秒，旧版每份需 100 毫秒。持续满批时吞吐增多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>旧版每秒 10 份，新版约 16.67 份，吞吐约为原来的 1.67 倍。单份是否等待凑批仍需另看。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 执行时间、吞吐量与加速比</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-1-1.html">1.1 变量、控制流与函数<span>计算机基础与系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-2-3.html">《计算机组成原理》4.2 处理器流水线 (processor pipeline) 与指令吞吐 (instruction throughput)</a></li><li><a href="../lessons/computer-systems-2-4.html">《计算机组成原理》5.1 内存层次结构 (memory hierarchy)、局部性 (locality) 与缓存 (cache)</a></li><li><a href="../lessons/architecture-performance-model.html">《计算机组成原理》8.4 硬件性能计数 (hardware performance counter)、运算强度 (operational intensity) 与 Roofline 模型 (Roofline model)</a></li><li><a href="../lessons/computer-networks-1-3.html">《计算机网络》1.3 分组交换 (packet switching)、排队 (queueing) 与端到端时延 (end-to-end delay)</a></li><li><a href="../lessons/computer-systems-9-1.html">《分布式系统》1.1 并行计算 (parallel computing)、任务依赖 (task dependency) 与加速上限 (speedup limit)</a></li><li><a href="../lessons/compiler-principles-5-3.html">《编译原理》5.3 循环不变代码外提 (loop-invariant code motion) 与性能测量 (performance measurement)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么只报告芯片主频不能给出程序加速比？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>执行时间还取决于指令数、每条有效周期、缓存及等待，频率不是同一工作总耗时。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

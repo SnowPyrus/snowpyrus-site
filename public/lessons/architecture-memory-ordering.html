@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.3 内存一致性模型、顺序一致性与内存屏障 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.3 内存一致性模型、顺序一致性与内存屏障</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/architecture-cache-coherence.html">8.2 缓存一致性、MESI 协议与伪共享<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-6.html">3.4 内存模型、先行发生与原子操作<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-7-1.html">《计算机组成原理》7.1 多核处理器 (multicore processor)、共享内存 (shared memory) 与缓存一致性 (cache coherence)</a></li><li><a href="../lessons/architecture-multicore-study.html">《计算机组成原理》8.5 基准实验 (benchmarking experiment) 与归因 (performance attribution)</a></li><li><a href="../lessons/computer-systems-3-6.html">《操作系统》3.4 内存模型 (memory model)、先行发生 (happens-before) 与原子操作 (atomic operation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-organization.html">计算机组成原理</a></h2>
+      <details><summary>第 1 章 · 位、机器数与性能</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-1.html"><span class="lesson-number">1.1</span><span>二进制表示、补码与溢出</span></a></li><li><a href="../lessons/computer-organization-1-2.html"><span class="lesson-number">1.2</span><span>定点数、浮点数与舍入</span></a></li><li><a href="../lessons/computer-systems-2-5.html"><span class="lesson-number">1.3</span><span>执行时间、吞吐量与加速比</span></a></li></ol></details><details><summary>第 2 章 · 逻辑与时序电路</summary><ol class="contents"><li><a href="../lessons/computer-organization-2-1.html"><span class="lesson-number">2.1</span><span>逻辑门、布尔运算与组合电路</span></a></li><li><a href="../lessons/computer-systems-2-2.html"><span class="lesson-number">2.2</span><span>时序电路、寄存器与时钟</span></a></li><li><a href="../lessons/computer-organization-2-3.html"><span class="lesson-number">2.3</span><span>有限状态机与时序约束</span></a></li></ol></details><details><summary>第 3 章 · 指令集与汇编</summary><ol class="contents"><li><a href="../lessons/computer-organization-3-1.html"><span class="lesson-number">3.1</span><span>指令集架构与机器状态</span></a></li><li><a href="../lessons/computer-organization-3-2.html"><span class="lesson-number">3.2</span><span>指令编码、寻址与访存</span></a></li><li><a href="../lessons/computer-systems-2-6.html"><span class="lesson-number">3.3</span><span>汇编、栈帧与调用约定</span></a></li></ol></details><details><summary>第 4 章 · 处理器如何执行指令</summary><ol class="contents"><li><a href="../lessons/computer-organization-4-1.html"><span class="lesson-number">4.1</span><span>数据通路与控制单元</span></a></li><li><a href="../lessons/computer-systems-2-3.html"><span class="lesson-number">4.2</span><span>处理器流水线与指令吞吐</span></a></li><li><a href="../lessons/computer-organization-4-3.html"><span class="lesson-number">4.3</span><span>流水线冒险、转发与分支预测</span></a></li></ol></details><details><summary>第 5 章 · 存储层次与地址转换</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-4.html"><span class="lesson-number">5.1</span><span>内存层次结构、局部性与缓存</span></a></li><li><a href="../lessons/computer-organization-5-2.html"><span class="lesson-number">5.2</span><span>缓存映射、替换与写策略</span></a></li><li><a href="../lessons/computer-organization-5-3.html"><span class="lesson-number">5.3</span><span>主存、存储带宽与内存控制器</span></a></li><li><a href="../lessons/computer-organization-5-4.html"><span class="lesson-number">5.4</span><span>内存管理单元与地址转换缓存</span></a></li></ol></details><details><summary>第 6 章 · 设备、输入输出与互连</summary><ol class="contents"><li><a href="../lessons/computer-organization-6-1.html"><span class="lesson-number">6.1</span><span>内存映射 I/O、轮询与中断</span></a></li><li><a href="../lessons/computer-organization-6-2.html"><span class="lesson-number">6.2</span><span>直接内存访问与总线</span></a></li><li><a href="../lessons/computer-organization-6-3.html"><span class="lesson-number">6.3</span><span>设备延迟、存储设备与互连</span></a></li></ol></details><details><summary>第 7 章 · 多核与并行处理器</summary><ol class="contents"><li><a href="../lessons/computer-organization-7-1.html"><span class="lesson-number">7.1</span><span>多核处理器、共享内存与缓存一致性</span></a></li><li><a href="../lessons/computer-organization-7-2.html"><span class="lesson-number">7.2</span><span>单指令多数据与图形处理器</span></a></li><li><a href="../lessons/computer-organization-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与性能证据</span></a></li></ol></details><details open><summary>第 8 章 · 现代处理器设计与性能验证</summary><ol class="contents"><li><a href="../lessons/architecture-out-of-order.html"><span class="lesson-number">8.1</span><span>乱序执行、寄存器重命名与重排序缓冲区</span></a></li><li><a href="../lessons/architecture-cache-coherence.html"><span class="lesson-number">8.2</span><span>缓存一致性、MESI 协议与伪共享</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">8.3</span><span>内存一致性模型、顺序一致性与内存屏障</span></a></li><li><a href="../lessons/architecture-performance-model.html"><span class="lesson-number">8.4</span><span>硬件性能计数、运算强度与 Roofline 模型</span></a></li><li><a href="../lessons/architecture-multicore-study.html"><span class="lesson-number">8.5</span><span>基准实验与归因</span></a></li><li><a href="../lessons/architecture-multicore-study-mastery.html"><span class="lesson-number">8.6</span><span>缓存行所有权与共享写入</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">内存一致性模型、顺序一致性与内存屏障</a></li><li><a href="#method">顺序一致性与先行发生关系</a></li><li><a href="#mechanism">双地址观察的顺序约束</a></li><li><a href="#example">例题 · 发布–获取的可见性</a></li><li><a href="#exercise">练习 · 未观察到发布操作时的读值</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>8.3</span> 现代处理器设计与性能验证</p>
+        <h1>内存一致性模型、顺序一致性与内存屏障</h1>
+        <p class="translation" lang="en">(Memory consistency, sequential consistency and fences)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/architecture-cache-coherence.html">《计算机组成原理》8.2 缓存一致性 (cache coherence)、MESI 协议 (MESI protocol) 与伪共享 (false sharing)</a></li><li><a href="../lessons/computer-systems-3-6.html">《操作系统》3.4 内存模型 (memory model)、先行发生 (happens-before) 与原子操作 (atomic operation)</a></li></ul></section><p><strong>可观察历史</strong>　内存一致性模型（memory consistency model）规定多个核心的读写可以产生哪些观察结果。顺序一致性要求存在一个尊重各线程程序顺序的全序，使每次读都读取同一地址在此序中最近的写。较弱模型可能允许更多结果，因此跨核发布数据需要使用与目标语言和硬件契约匹配的同步原语。</p>
+<section class="topic" id="concept"><h2>内存一致性模型、顺序一致性与内存屏障</h2><div class="formal definition">
+<h3>定义 8.3.1</h3>
+<p>设每个线程的内存操作带有程序次序。一次顺序一致（sequentially consistent，SC）的执行存在覆盖所有操作的全序，保持各线程内的先后，并让每一次读返回该位置在全序中最近一次写入的值；若此前尚无写，则取初值。可见它不只要求存有一条全序，还要求该序能解释实际读值。</p>
+</div>
+<p>在一个核上先写数据再置就绪标志，另一个核看到标志时是否一定看到新数据，要看同步约定。</p>
+</section><section class="topic" id="method"><h2>顺序一致性与先行发生关系</h2><p>把待解释的读写事件写成有向先后关系。检查结果能否嵌入允许的全序或是否建立语言层面的先行发生关系。硬件允许的行为还受编程语言数据竞争规则限制。</p>
+<p>程序中的数据发布还需要语言级同步。<a href="computer-systems-3-6.html">原子操作与先行发生</a>用一个标志和一份负载说明该对应关系。</p>
+<p><strong>全序反证</strong>　初始 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mi>y</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。线程一先写 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 再读 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span>，线程二先写 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 再读 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>。若两个读都得到零，在一个顺序一致的抽象中，读 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 必须早于写 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span>，读 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 必须早于写 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>。把这两条边与两线程自己的程序顺序连起来会形成环，因此不存在这样的全序。此处假定使用具有所讨论语义的访问，并且没有第三方写入。</p>
+<p><strong>发布条件</strong>　若线程一先写入数据，再对就绪标志执行释放写，线程二以获取读观察到该释放写所发布的值，则发布前的写入和获取后的使用才获得相应的同步约束。若读到旧标志或读到来自无关写者的值，就不能仅凭变量名字相同套用该论证。语言层数据竞争的语义、编译器变换及硬件顺序也不能脱离所用编程模型混为一谈。</p>
+</section><section class="topic" id="mechanism"><h2>双地址观察的顺序约束</h2><p>若改为只有一方读到零，例如线程 A 读得 0、B 读得 1，就可以把 A 的写和读都排在 B 的写和读之前；B 随后看到 A 写入的 1。这给出了合法全序的见证，也说明不能因为某个读取观察到旧值就一概断言违反顺序一致。</p>
+<p>这个反证使用的是顺序一致假设；较弱内存模型应按具体原子操作的规则重判。发布一份普通数据则须有相应同步，尤其要检查 acquire 读到的是哪个 release 发布的值。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>发布–获取的可见性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>线程 A 先写普通数据 D＝9，再对原子标志执行 release 写 1。B 的 acquire 读确实读到该次写出的 1，再读 D。两线程外无其他写。B 可安全观察到哪个数据值？用程序顺序和同步边说明。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>A 的数据写早于 release；匹配的 acquire 与该 release 同步，B 读 D 在 acquire 后。因此数据写先行发生于数据读，B 可安全读到 9。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 未观察到发布操作时的读值</h2><section class="practice">
+<p>B 若在标志中读到初值 0，能凭这次 acquire 确认 D 就绪吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。读取初值没有与 A 的发布建立此次同步，不能据此访问依赖它发布的数据。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.3 内存一致性模型、顺序一致性与内存屏障</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/architecture-cache-coherence.html">8.2 缓存一致性、MESI 协议与伪共享<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-6.html">3.4 内存模型、先行发生与原子操作<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-7-1.html">《计算机组成原理》7.1 多核处理器 (multicore processor)、共享内存 (shared memory) 与缓存一致性 (cache coherence)</a></li><li><a href="../lessons/architecture-multicore-study.html">《计算机组成原理》8.5 基准实验 (benchmarking experiment) 与归因 (performance attribution)</a></li><li><a href="../lessons/computer-systems-3-6.html">《操作系统》3.4 内存模型 (memory model)、先行发生 (happens-before) 与原子操作 (atomic operation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么只知道每个地址的写顺序仍不够解释这例？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>数据与标志是不同地址，关键是从数据写跨到标志发布，再跨线程到数据读的顺序关系。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

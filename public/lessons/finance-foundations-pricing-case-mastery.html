@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.5 三个状态中的无套利价格界 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 三个状态中的无套利价格界</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-market-completeness.html">5.2 市场完备性、套利分离与价格区间<span>金融学基础 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/finance-foundations.html">金融学基础</a></h2>
+      <details><summary>第 1 章 · 金融问题怎样描述</summary><ol class="contents"><li><a href="../lessons/finance-foundations-decisions.html"><span class="lesson-number">1.1</span><span>金融决策、机会成本与资金约束</span></a></li><li><a href="../lessons/finance-foundations-cash-flows.html"><span class="lesson-number">1.2</span><span>现金流与现金流时间线</span></a></li></ol></details><details><summary>第 2 章 · 复利、现值与购买力</summary><ol class="contents"><li><a href="../lessons/finance-foundations-interest.html"><span class="lesson-number">2.1</span><span>单利、复利与有效利率</span></a></li><li><a href="../lessons/finance-foundations-present-value.html"><span class="lesson-number">2.2</span><span>现值、折现因子与年金</span></a></li><li><a href="../lessons/finance-foundations-real-rate.html"><span class="lesson-number">2.3</span><span>名义利率、实际利率与通货膨胀</span></a></li></ol></details><details><summary>第 3 章 · 金融工具与机构</summary><ol class="contents"><li><a href="../lessons/finance-foundations-claims.html"><span class="lesson-number">3.1</span><span>债权与股权的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）</span></a></li><li><a href="../lessons/finance-foundations-markets.html"><span class="lesson-number">3.2</span><span>一级市场、二级市场与金融中介</span></a></li></ol></details><details><summary>第 4 章 · 风险、定价与合同选择</summary><ol class="contents"><li><a href="../lessons/finance-foundations-risk-premium.html"><span class="lesson-number">4.1</span><span>风险溢价与风险分担</span></a></li><li><a href="../lessons/finance-foundations-no-arbitrage.html"><span class="lesson-number">4.2</span><span>一价定律、套利与复制</span></a></li><li><a href="../lessons/finance-foundations-case.html"><span class="lesson-number">4.3</span><span>情景估值与敏感性分析</span></a></li></ol></details><details open><summary>第 5 章 · 从无套利推导一般定价关系</summary><ol class="contents"><li><a href="../lessons/finance-foundations-state-prices.html"><span class="lesson-number">5.1</span><span>状态价格、支付矩阵与可复制支付</span></a></li><li><a href="../lessons/finance-foundations-market-completeness.html"><span class="lesson-number">5.2</span><span>市场完备性、套利分离与价格区间</span></a></li><li><a href="../lessons/finance-foundations-stochastic-discount.html"><span class="lesson-number">5.3</span><span>随机折现因子、Euler 方程与风险溢价</span></a></li><li><a href="../lessons/finance-foundations-pricing-case.html"><span class="lesson-number">5.4</span><span>统一估值与假设比较</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.5</span><span>三个状态中的无套利价格界</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">三状态模型的严格正状态价格</a></li><li><a href="#derivation">未定价方向与支付曲率</a></li><li><a href="#example">中间状态保险的无套利界</a></li><li><a href="#exercise">端点报价的套利检验</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.5</span> 从无套利推导一般定价关系</p>
+        <h1>三个状态中的无套利价格界</h1>
+        <p class="translation" lang="en">(No-arbitrage bounds with three states)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/finance-foundations-market-completeness.html">《金融学基础》5.2 市场完备性 (market completeness)、套利分离 (no-arbitrage separation) 与价格区间 (price interval)</a></li></ul></section><p><strong>价格界</strong>　在不完备市场中，已有合约的报价有时只能约束一项新权利的估值区间。要得到无套利价格界（no-arbitrage bounds），先列出与原市场相容的全部严格正状态价格，再确定新权利在这些价格下可能值多少钱。仅报告极小值和极大值会遗漏端点能否真正取得的问题。</p>
+<section class="topic" id="method"><h2>三状态模型的严格正状态价格</h2><p>设好、中、差三个状态都可能出现，各一元状态支付的今日价格为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>q</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>q</mi><mn>3</mn></msub></mrow></math></span>。用每种交易资产的状态给付乘上对应状态价格并求和，等于其今日价格。先解线性等式，再用三个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 必须严格正的条件确定参数区间。新合约在这一区间中的线性估值就是无套利价格集合。</p>
+<p><strong>端点与自由度</strong>　确定支付的价格只固定三项状态价格之和，另一项独立证券通常再固定一个线性组合。令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>q</mi><mn>0</mn></msup></mrow></math></span> 是某个相容解，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 是改变这三个数字而保持两条价格约束成立的方向。新证券 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 的价格沿参数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 变化为</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>P</mi><mi>x</mi></msub><mo stretchy="false">&#x00028;</mo><mi>&#x003BB;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>q</mi><mn>0</mn></msup><msup><mo stretchy="false">&#x00029;</mo><mo>&#x022A4;</mo></msup><mi>x</mi><mo>&#x0002B;</mo><mi>&#x003BB;</mi><msup><mi>v</mi><mo>&#x022A4;</mo></msup><mi>x</mi><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>v</mi><mo>&#x022A4;</mo></msup><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 时，新证券的估值固定，即使市场整体并不完备。当斜率非零时，允许参数的每个端点都需要检查。若到端点时某个可能状态的价格恰好为零，不能把该向量当作严格正的无套利定价依据。例题将通过具体交易进一步核实这一点。<a href="finance-foundations-market-completeness.html">价格分离与市场完备性</a></p>
+</section><section class="topic" id="derivation"><h2>未定价方向与支付曲率</h2><p>考虑一张各状态都付 1 元的债券，以及一张按好、中、差分别付 2、1、0 元的证券，两者现价均为 0.90 元。债券给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>q</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>q</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mn>0.90</mn></mrow></math></span>，第二张证券给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><msub><mi>q</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>q</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0.90</mn></mrow></math></span>。将第二式减去第一式，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>q</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。令两者都等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span>，则中间状态的价格为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.90</mn><mo>&#x02212;</mo><mn>2</mn><mi>u</mi></mrow></math></span>。对于好、中、差支付为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo>&#x0002C;</mo><mi>c</mi></mrow></math></span> 的任意合同，相容价格是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>u</mi><mo>&#x0002B;</mo><mi>b</mi><mo stretchy="false">&#x00028;</mo><mn>0.90</mn><mo>&#x02212;</mo><mn>2</mn><mi>u</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>c</mi><mi>u</mi><mo>&#x0003D;</mo><mn>0.90</mn><mi>b</mi><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02212;</mo><mn>2</mn><mi>b</mi><mo>&#x0002B;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mi>u</mi></mrow></math></span>。只要 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002B;</mo><mi>c</mi><mo>&#x0003D;</mo><mn>2</mn><mi>b</mi></mrow></math></span>，与未定参数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 有关的项就消失，所有相容的价格向量给出同一估值。例如支付 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 恰好是债券加第二张交易证券，价格为 1.80。只在中等状态支付的合同取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，其系数为 −2，改变 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 仍会改变报价。</p>
+</section><section class="topic" id="example"><h2>中间状态保险的无套利界</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>确定付 1 元的债券现价 0.90 元；第二张证券在好、中、差状态支付 2、1、0 元，现价也是 0.90 元。新权利只在中等状态付 1 元。求它的可能价格，并检验 0.30 元是否可行。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>中间状态保险的现价就是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mn>2</mn></msub></mrow></math></span>。债券与第二张证券价格相同，后者却在好状态多付 1 元、在差状态少付 1 元，因此这两个状态的价格相等。记它们为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span>，从债券价格中扣除这两项便得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0.90</mn><mo>&#x02212;</mo><mn>2</mn><mi>u</mi></mrow></math></span>。严格正要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0003C;</mo><mi>u</mi><mo>&#x0003C;</mo><mn>0.45</mn></mrow></math></span>，故新权利价格严格介于 0 与 0.90 之间。报价 0.30 对应三个状态价格各 0.30，它们都为正且可以复原两个原报价。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>端点报价的套利检验</h2><section class="practice">
+<h3>练习</h3>
+<p>若要求新证券报价为 0.90 元，写出可直接执行的套利组合。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>买债券并卖空一张新权利，初始花费为零。好、差状态都净收 1 元，中等状态收付抵销。好和差都具有正概率，因此边界报价不符无套利。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 三个状态中的无套利价格界</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-market-completeness.html">5.2 市场完备性、套利分离与价格区间<span>金融学基础 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何一份不能唯一估值的权利也能对明显报价错误做出判断？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>已有报价仍限制可接受的状态价格，不确定性只存在于满足约束的范围内。若没有任何严格正的状态价格能复原所有报价，价差就不再只是合理意见不同。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

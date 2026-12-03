@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.5 尖峰函数的积分与极限 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 尖峰函数的积分与极限</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/analysis-lp-inequalities.html">5.1 Lp 空间、Hölder 不等式与 Minkowski 不等式<span>实分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-8-4.html">4.2 黎曼积分与勒贝格积分的比较及有理数集示性函数<span>实分析 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/real-analysis.html">实分析</a></h2>
+      <details><summary>第 1 章 · 实数、数列与极限</summary><ol class="contents"><li><a href="../lessons/mathematics-8-1.html"><span class="lesson-number">1.1</span><span>实数完备性与收敛</span></a></li><li><a href="../lessons/analysis-epsilon-delta.html"><span class="lesson-number">1.2</span><span>ε–δ 定义、柯西列与连续性</span></a></li></ol></details><details><summary>第 2 章 · 度量空间上的连续</summary><ol class="contents"><li><a href="../lessons/mathematics-8-2.html"><span class="lesson-number">2.1</span><span>度量空间与紧致性</span></a></li><li><a href="../lessons/analysis-uniform-continuity.html"><span class="lesson-number">2.2</span><span>一致连续与完备空间</span></a></li><li><a href="../lessons/analysis-contraction-mapping.html"><span class="lesson-number">2.3</span><span>压缩映射原理与误差界</span></a></li></ol></details><details><summary>第 3 章 · 函数列与极限交换</summary><ol class="contents"><li><a href="../lessons/mathematics-8-3.html"><span class="lesson-number">3.1</span><span>逐点收敛与一致收敛</span></a></li><li><a href="../lessons/analysis-series-limit-exchange.html"><span class="lesson-number">3.2</span><span>一致收敛判别与逐项积分</span></a></li></ol></details><details><summary>第 4 章 · 测度与勒贝格积分</summary><ol class="contents"><li><a href="../lessons/analysis-sigma-algebra.html"><span class="lesson-number">4.1</span><span>测度空间、σ-代数、可测函数与零测集</span></a></li><li><a href="../lessons/mathematics-8-4.html"><span class="lesson-number">4.2</span><span>黎曼积分与勒贝格积分的比较及有理数集示性函数</span></a></li><li><a href="../lessons/analysis-integral-exchange.html"><span class="lesson-number">4.3</span><span>单调收敛定理、Fatou 引理与支配收敛定理</span></a></li><li><a href="../lessons/analysis-product-measure.html"><span class="lesson-number">4.4</span><span>乘积测度的矩形构造、非负与绝对可积函数的 Fubini–Tonelli 定理</span></a></li></ol></details><details open><summary>第 5 章 · 函数空间与测度分解</summary><ol class="contents"><li><a href="../lessons/analysis-lp-inequalities.html"><span class="lesson-number">5.1</span><span>Lp 空间、Hölder 不等式与 Minkowski 不等式</span></a></li><li><a href="../lessons/analysis-lp-completeness.html"><span class="lesson-number">5.2</span><span>完备性、Lp 收敛与稠密性</span></a></li><li><a href="../lessons/analysis-uniform-integrability.html"><span class="lesson-number">5.3</span><span>一致可积性与依测度收敛</span></a></li><li><a href="../lessons/analysis-radon-nikodym.html"><span class="lesson-number">5.4</span><span>绝对连续、奇异测度与 Radon–Nikodym 导数</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.5</span><span>尖峰函数的积分与极限</span></a></li><li><a href="../lessons/analysis-limit-proof.html"><span class="lesson-number">5.6</span><span>极限交换与反例构造</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">尖峰支撑与高度的尺度</a></li><li><a href="#derivation-detail">积分收敛与能量收敛</a></li><li><a href="#example">例题 · 尖峰序列的一阶与二阶范数</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.5</span> 函数空间与测度分解</p>
+        <h1>尖峰函数的积分与极限</h1>
+        <p class="translation" lang="en">(limits of concentrating functions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/analysis-lp-inequalities.html">《实分析》5.1 Lp 空间 (Lp space)、Hölder 不等式 (Hölder&#x27;s inequality) 与 Minkowski 不等式 (Minkowski&#x27;s inequality)</a></li><li><a href="../lessons/mathematics-8-4.html">《实分析》4.2 黎曼积分 (Riemann integral) 与勒贝格积分 (Lebesgue integral) 的比较及有理数集示性函数</a></li></ul></section><p><strong>尖峰序列</strong>　取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mi>n</mi></msub><msub><mn>𝟏</mn><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><msub><mi>b</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow></msub></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>n</mi></msub><mo>&#x02193;</mo><mn>0</mn></mrow></math></span>。对固定正点，最终它不在支撑内，所以逐点趋零。但 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>L</mi><mi>p</mi></msup></mrow></math></span> 收敛与否则取决于高度和支撑长度如何共同缩放。</p>
+<section class="topic" id="method"><h2>尖峰支撑与高度的尺度</h2><p>同样，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><msub><mi>f</mi><mi>n</mi></msub><msub><mo fence="false" stretchy="false">&#x02016;</mo><mi>p</mi></msub><mo>&#x0003D;</mo><msub><mi>a</mi><mi>n</mi></msub><msubsup><mi>b</mi><mi>n</mi><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>p</mi></mrow></msubsup></mrow></math></span>（<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>&#x02265;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02264;</mo><mi>p</mi><mo>&#x0003C;</mo><mo>&#x0221E;</mo></mrow></math></span>）。比较这些量即可设计逐点、依测度、不同 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>L</mi><mi>p</mi></msup></mrow></math></span> 收敛之间的反例，而无需猜测极限交换是否合法。</p>
+</section><section class="topic" id="derivation-detail"><h2>积分收敛与能量收敛</h2><p>对任意固定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，误差超过 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi></mrow></math></span> 的点要么没有，要么全落在长度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>n</mi></msub></mrow></math></span> 的区间中，故超差集合的测度至多为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>n</mi></msub><mo>&#x02192;</mo><mn>0</mn></mrow></math></span>。这个结论不依赖峰有多高。取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><msub><mi>b</mi><mi>n</mi></msub></mrow></math></span>，则峰的面积始终为 1，已给出依测度收敛却不在一范数中收敛的反例。如果再要求积分能与极限交换，就需要支配或一致可积之类能控制尖峰质量的额外条件。</p>
+<p><strong>临界指数</strong>　令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>&#x0003D;</mo><msup><mi>n</mi><mi>&#x003B1;</mi></msup><mo>&#x0002C;</mo><msub><mi>b</mi><mi>n</mi></msub><mo>&#x0003D;</mo><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mi>&#x003B2;</mi></mrow></msup></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>。直接积分得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><msub><mi>f</mi><mi>n</mi></msub><msubsup><mo fence="false" stretchy="false">&#x02016;</mo><mi>p</mi><mi>p</mi></msubsup><mo>&#x0003D;</mo><msup><mi>n</mi><mrow><mi>p</mi><mi>&#x003B1;</mi><mo>&#x02212;</mo><mi>&#x003B2;</mi></mrow></msup></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mi>&#x003B1;</mi><mo>&#x0003C;</mo><mi>&#x003B2;</mi></mrow></math></span>，误差趋零。等号时保持一。大于时发散。当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mi>&#x003B2;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>L</mi><mn>1</mn></msup></mrow></math></span> 误差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></msup></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>L</mi><mn>2</mn></msup></mrow></math></span> 能量恒为一。这不是两种计算冲突，而是平方损失更重地计入了尖峰高度。若以一致范数评价，误差直接等于高度，所以即使没有积分贡献，最大局部偏差仍可能巨大。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>尖峰序列的一阶与二阶范数</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span> 上取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>n</mi><msub><mn>𝟏</mn><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><msup><mi>n</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo stretchy="false">)</mo></mrow></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math></span>，即区间内高度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>，其余处为零。判断它是否逐点收敛到零，再分别计算一范数和二范数，判断相应的范数收敛。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>每一正点最终不在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mn>2</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>，原点始终取零，故逐点趋零。一范数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0002F;</mo><msup><mi>n</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi><mo>&#x02192;</mo><mn>0</mn></mrow></math></span>。二范数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><msqrt><mrow><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mn>2</mn></mrow></msup></mrow></msqrt><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，不在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>L</mi><mn>2</mn></msup></mrow></math></span> 趋零。平方后的面积保留了尖峰的能量。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>固定相同宽度，若希望每个峰面积恰为 3，高度须取多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></math></span>，这时仍逐点趋零，但积分一直为 3。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 尖峰函数的积分与极限</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/analysis-lp-inequalities.html">5.1 Lp 空间、Hölder 不等式与 Minkowski 不等式<span>实分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-8-4.html">4.2 黎曼积分与勒贝格积分的比较及有理数集示性函数<span>实分析 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>仅通过越来越密的固定抽样网格观察为什么可能漏掉该现象？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>若每层峰比当层网格还窄，采样可能完全错过非零区域，积分判断须同时掌握峰的高度与支撑宽度。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

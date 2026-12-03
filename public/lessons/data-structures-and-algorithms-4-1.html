@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.1 贪心算法与交换论证 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 贪心算法与交换论证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-2.html">1.2 循环不变式与终止性<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-1-3.html">2.1 直接证明、反证法与反例<span>数学语言与证明 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-5-3.html">《数据结构与算法》5.3 最短路径 (shortest path) 与 Dijkstra 算法 (Dijkstra&#x27;s algorithm)</a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html">《数据结构与算法》5.4 并查集 (disjoint-set union, DSU) 与最小生成树 (minimum spanning tree, MST)</a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html">《数据结构与算法》6.3 区间处理 (interval processing) 与扫描线 (sweep line)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-structures-and-algorithms.html">数据结构与算法</a></h2>
+      <details><summary>第 1 章 · 怎样分析一个算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>输入规模与渐近复杂度</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>循环不变式与终止性</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>递归与分治</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>递归树与主定理</span></a></li></ol></details><details><summary>第 2 章 · 线性结构与查找</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>数组与链表</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>栈与队列</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>散列表与冲突</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>双端队列与滑动窗口</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>位运算、位图与位集</span></a></li></ol></details><details><summary>第 3 章 · 树、优先级与有序数据</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>有序数组的二分查找、二叉搜索树与树遍历</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>堆与优先队列</span></a></li><li><a href="../lessons/dsa-comparison-sorts.html"><span class="lesson-number">3.3</span><span>归并排序与快速排序的稳定性、额外空间和最坏时间</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-3.html"><span class="lesson-number">3.4</span><span>比较排序的决策树与最坏情形下界</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-4.html"><span class="lesson-number">3.5</span><span>计数排序与基数排序</span></a></li></ol></details><details open><summary>第 4 章 · 经典算法设计方法</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>贪心算法与交换论证</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>动态规划与状态转移</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>回溯与剪枝</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>编辑距离与解的重建</span></a></li></ol></details><details><summary>第 5 章 · 图算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>广度优先搜索与深度优先搜索</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>拓扑排序与有向无环图</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>最短路径与 Dijkstra 算法</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>并查集与最小生成树</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>二分图、割点与图结构校验</span></a></li></ol></details><details><summary>第 6 章 · 字符串、索引与综合练习</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>模式匹配与前缀函数</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>字典树与前缀索引</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>区间处理与扫描线</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与算法验证</span></a></li></ol></details><details><summary>第 7 章 · 数据结构设计与复杂度证据</summary><ol class="contents"><li><a href="../lessons/dsa-amortized-certificate.html"><span class="lesson-number">7.1</span><span>势能法、摊还复杂度与扩容策略</span></a></li><li><a href="../lessons/dsa-union-find-bounds.html"><span class="lesson-number">7.2</span><span>路径压缩、按秩合并与并查集复杂度</span></a></li><li><a href="../lessons/dsa-hash-analysis.html"><span class="lesson-number">7.3</span><span>装载因子、期望查找成本与哈希假设</span></a></li><li><a href="../lessons/dsa-order-statistics.html"><span class="lesson-number">7.4</span><span>子树大小、秩查询与选择查询</span></a></li><li><a href="../lessons/dsa-implementation-study.html"><span class="lesson-number">7.5</span><span>差分检验、最坏情形负载与性能基准</span></a></li><li><a href="../lessons/dsa-implementation-study-mastery.html"><span class="lesson-number">7.6</span><span>回滚并查集与离线动态连通性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">贪心算法与交换论证</a></li><li><a href="#method">区间调度的可交换选择</a></li><li><a href="#mechanism">可行性保持与最优子结构</a></li><li><a href="#example">例题 · 区间预约的贪心选择</a></li><li><a href="#exercise">练习 · 带权预约的反例</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.1</span> 经典算法设计方法</p>
+        <h1>贪心算法与交换论证</h1>
+        <p class="translation" lang="en">(Greedy Algorithms and Exchange Arguments)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-1-2.html">《数据结构与算法》1.2 循环不变式 (loop invariant) 与终止性 (termination)</a></li><li><a href="../lessons/mathematics-1-3.html">《数学语言与证明》2.1 直接证明 (direct proof)、反证法 (proof by contradiction) 与反例 (counterexample)</a></li></ul></section><p><strong>局部选择</strong>　贪心算法在当前状态下选择一个看起来最合适的元素，并且之后不再撤销该决定。局部选择能否得到全局最优，需要证明某个最优解总能改造成包含该选择的最优解。交换论证（exchange argument）为这一主张提供可逐步验证的理由。</p>
+<section class="topic" id="concept"><h2>贪心算法与交换论证</h2><div class="formal definition">
+<h3>定义 4.1.1</h3>
+<p>贪心算法在每步固定一个选择。交换论证从某个最优解出发，把它的首项换为贪心首项，证明可行性与目标值不变，再缩小剩余实例。</p>
+</div>
+<p>会议室一天能容纳多少场不重叠会议？先选结束最早的一场，是一个可以严格论证的局部决策。</p>
+</section><section class="topic" id="method"><h2>区间调度的可交换选择</h2><p>对等价值、同一会议室、时间为半开区间的最多会议问题，按结束时间排序。若首项比某最优解的首项更早结束，则替换后仍不妨碍后续会议。</p>
+<p>对目标为「选择最多个互不重叠区间」的问题，设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math></span> 是可选区间中结束最早者，将一个最优方案按结束时刻排列，首项记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>o</mi></mrow></math></span>。由于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math></span> 结束不晚于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>o</mi></mrow></math></span>，凡是原来能排在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>o</mi></mrow></math></span> 之后的区间，也能排在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math></span> 之后。把 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>o</mi></mrow></math></span> 换成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math></span> 不减少区间数且仍可行。接下来仅处理起点在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math></span> 结束之后或恰好衔接的区间，原问题在更小实例上重现。端点能否相接要与区间定义一致。</p>
+<p><strong>目标改变</strong>　若每项另带收益而目标变为总收益，替换操作虽然保留可行性和项数，却可能丢掉一个很高的收益。较早结束的短区间收益 1、与之相交的长区间收益 100 就足以破坏这份交换证明。算法选择取决于被保持的目标，不能从这项无权结论直接推广到加权问题。</p>
+</section><section class="topic" id="mechanism"><h2>可行性保持与最优子结构</h2><p>令最早结束的会议为 g，取某个最优安排的第一场 o。因结束(g)≤结束(o)，用 g 替换 o 后，所有原在 o 后的会议仍可开始，场数没少。现在只剩开始时间不早于结束(g)的子问题；对它重复同一论证即可。若权重不同，“场数没少”已不足以推出“总价值没少”，例如一场价值 10 可以胜过两场价值各 1 的短会。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>区间预约的贪心选择</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>候选 [0,4)、[1,2)、[2,3)、[3,5)，最多接几场？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>先取结束于 2 的第二场，再取 [2,3) 和 [3,5)，共三场。第一场和前两场冲突，不能全选四场，三场即最优。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 带权预约的反例</h2><section class="practice">
+<p>若 [0,4) 收入 100，其余各 1，原规则还能最大化收入吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>贪心三场只收 3；选 [0,4) 可收 100。等权目标中的交换会改变收入，改用加权区间调度的动态规划。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 贪心算法与交换论证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-2.html">1.2 循环不变式与终止性<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-1-3.html">2.1 直接证明、反证法与反例<span>数学语言与证明 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-5-3.html">《数据结构与算法》5.3 最短路径 (shortest path) 与 Dijkstra 算法 (Dijkstra&#x27;s algorithm)</a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html">《数据结构与算法》5.4 并查集 (disjoint-set union, DSU) 与最小生成树 (minimum spanning tree, MST)</a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html">《数据结构与算法》6.3 区间处理 (interval processing) 与扫描线 (sweep line)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么“每步看起来最好”不是正确性证明？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>必须说明当前选择能出现在某个全局最优解中，还要保证余下问题的最优解与固定选择组合后仍最优。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

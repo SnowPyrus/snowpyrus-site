@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1 有序数组的二分查找、二叉搜索树与树遍历 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 有序数组的二分查找、二叉搜索树与树遍历</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-1.html">2.1 数组与链表<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-2.html">2.2 栈与队列<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-3.html">3.1 图的路径、连通分量与树<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-1-2.html">1.2 平衡搜索树与旋转<span>高级算法 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-3-2.html">《数据结构与算法》3.2 堆 (heap) 与优先队列 (priority queue)</a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html">《数据结构与算法》6.2 字典树 (trie) 与前缀索引 (prefix index)</a></li><li><a href="../lessons/dsa-order-statistics.html">《数据结构与算法》7.4 子树大小 (subtree size)、秩查询 (rank query) 与选择查询 (select query)</a></li><li><a href="../lessons/database-index-structures.html">《数据库系统》2.3 B+ 树索引 (B+ tree index)、哈希索引 (hash index) 与范围查询 (range query)</a></li><li><a href="../lessons/advanced-algorithms-1-2.html">《高级算法》1.2 平衡搜索树 (balanced search tree) 与旋转 (rotation)</a></li><li><a href="../lessons/graphics-and-visualization-3-5.html">《计算机图形学与可视化》3.6 光线追踪加速 (ray-tracing acceleration) 与包围体层次 (bounding volume hierarchy, BVH)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-structures-and-algorithms.html">数据结构与算法</a></h2>
+      <details><summary>第 1 章 · 怎样分析一个算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>输入规模与渐近复杂度</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>循环不变式与终止性</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>递归与分治</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>递归树与主定理</span></a></li></ol></details><details><summary>第 2 章 · 线性结构与查找</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>数组与链表</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>栈与队列</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>散列表与冲突</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>双端队列与滑动窗口</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>位运算、位图与位集</span></a></li></ol></details><details open><summary>第 3 章 · 树、优先级与有序数据</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">3.1</span><span>有序数组的二分查找、二叉搜索树与树遍历</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>堆与优先队列</span></a></li><li><a href="../lessons/dsa-comparison-sorts.html"><span class="lesson-number">3.3</span><span>归并排序与快速排序的稳定性、额外空间和最坏时间</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-3.html"><span class="lesson-number">3.4</span><span>比较排序的决策树与最坏情形下界</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-4.html"><span class="lesson-number">3.5</span><span>计数排序与基数排序</span></a></li></ol></details><details><summary>第 4 章 · 经典算法设计方法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>贪心算法与交换论证</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>动态规划与状态转移</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>回溯与剪枝</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>编辑距离与解的重建</span></a></li></ol></details><details><summary>第 5 章 · 图算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>广度优先搜索与深度优先搜索</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>拓扑排序与有向无环图</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>最短路径与 Dijkstra 算法</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>并查集与最小生成树</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>二分图、割点与图结构校验</span></a></li></ol></details><details><summary>第 6 章 · 字符串、索引与综合练习</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>模式匹配与前缀函数</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>字典树与前缀索引</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>区间处理与扫描线</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与算法验证</span></a></li></ol></details><details><summary>第 7 章 · 数据结构设计与复杂度证据</summary><ol class="contents"><li><a href="../lessons/dsa-amortized-certificate.html"><span class="lesson-number">7.1</span><span>势能法、摊还复杂度与扩容策略</span></a></li><li><a href="../lessons/dsa-union-find-bounds.html"><span class="lesson-number">7.2</span><span>路径压缩、按秩合并与并查集复杂度</span></a></li><li><a href="../lessons/dsa-hash-analysis.html"><span class="lesson-number">7.3</span><span>装载因子、期望查找成本与哈希假设</span></a></li><li><a href="../lessons/dsa-order-statistics.html"><span class="lesson-number">7.4</span><span>子树大小、秩查询与选择查询</span></a></li><li><a href="../lessons/dsa-implementation-study.html"><span class="lesson-number">7.5</span><span>差分检验、最坏情形负载与性能基准</span></a></li><li><a href="../lessons/dsa-implementation-study-mastery.html"><span class="lesson-number">7.6</span><span>回滚并查集与离线动态连通性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">有序数组的二分查找、二叉搜索树与树遍历</a></li><li><a href="#method">半开区间不变式与搜索树次序</a></li><li><a href="#mechanism">中序遍历与重复键的左边界</a></li><li><a href="#example">例题 · 重复键的二分左界</a></li><li><a href="#exercise">练习 · 查找边界超出数组的情形</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.1</span> 树、优先级与有序数据</p>
+        <h1>有序数组的二分查找、二叉搜索树与树遍历</h1>
+        <p class="translation" lang="en">(Binary Search and Search Trees)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-2-1.html">《数据结构与算法》2.1 数组 (array) 与链表 (linked list)</a></li><li><a href="../lessons/data-structures-and-algorithms-2-2.html">《数据结构与算法》2.2 栈 (stack) 与队列 (queue)</a></li><li><a href="../lessons/mathematics-2-3.html">《离散数学》3.1 图的路径 (path)、连通分量 (connected component) 与树 (tree)</a></li></ul></section><p><strong>有序性</strong>　在有序数组中，两端之间的比较结果随位置单调，二分查找利用一次比较排除半个搜索区间。二叉搜索树把类似的次序约束存储在每个结点的左右子树中。两者的比较次数分别由区间缩小速度和树的高度决定。</p>
+<section class="topic" id="concept"><h2>有序数组的二分查找、二叉搜索树与树遍历</h2><div class="formal definition">
+<h3>定义 3.1.1</h3>
+<p>二分查找要求按同一比较关系排好序。二叉搜索树满足左子树键小于根、右子树键大于根；重复键需另定规则。中序遍历以左、根、右的次序产生有序键。</p>
+</div>
+<p>同一组有序键可以存入一段连续数组，也可以记录成有序的树。两种查找都借助比较排除一部分候选。</p>
+</section><section class="topic" id="method"><h2>半开区间不变式与搜索树次序</h2><p>求首个大于等于 x 的位置时，维护 [0,l) 全部小于 x、[r,n) 全部不小于 x。中点小于 x 就令 l=m+1，否则令 r=m。树查找则沿比较选择一个子树，时间与树高有关。</p>
+<p><strong>左边界</strong>　要寻找第一个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>&#x02265;</mo><mi>x</mi></mrow></math></span> 的位置，令候选范围两端为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi><mo>&#x0002C;</mo><mi>r</mi></mrow></math></span>，开始取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0002C;</mo><mi>n</mi></mrow></math></span>。维持 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi></mrow></math></span> 以前全小于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 及以后全不小于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>。取中点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 后，若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>m</mi></msub><mo>&#x0003C;</mo><mi>x</mi></mrow></math></span> 则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi><mo>&#x0003D;</mo><mi>m</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span>，否则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><mi>m</mi></mrow></math></span>。每次使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x02212;</mo><mi>l</mi></mrow></math></span> 严格减小，到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi><mo>&#x0003D;</mo><mi>r</mi></mrow></math></span> 时两侧事实给出唯一边界。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 大于所有元素，返回 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 仍满足该定义。</p>
+<p><strong>树高</strong>　对有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 层的搜索树，根到目标只经过一条分支，查找耗时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若按递增顺序向无平衡机制的树插入，树可能退化成链，故搜索树本身不能保证对数时间。重复键的放置策略也应先确定，例如每个不同键只存一个结点并另存出现次数，以使后续的删除和秩查询有确定语义。</p>
+</section><section class="topic" id="mechanism"><h2>中序遍历与重复键的左边界</h2><p>对根 4、左子 2（带右子 3）、右子 6，中序先走左树得到 2、3，再输出 4，最后 6。前序是 4、2、3、6，后序是 3、2、6、4。中序有序依赖搜索树的左右分界性质；普通二叉树也可中序遍历，结果未必有序。若树退化为单链，查找深度可达 n，不能直接套数组二分的时间界。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>重复键的二分左界</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>对 [1,3,3,6,8] 找首个不小于 3 的位置，再解释树的有序输出。树部分取根 3、左子 1、右子 6，写出其中序序列。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>初值 [0,5)，中点 2 的值为 3，令 r=2；中点 1 仍为 3，令 r=1；下标 0 的值为 1，令 l=1，答案是 1。树根 3、左子 1、右子 6 的中序输出为 1,3,6。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 查找边界超出数组的情形</h2><section class="practice">
+<p>在同一数组找首个不小于 9 的位置，结果应如何解释？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>循环终于 l=r=5，这是尾后插入位置，使用它读取元素前需要先确认小于数组长度。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 有序数组的二分查找、二叉搜索树与树遍历</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-1.html">2.1 数组与链表<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-2.html">2.2 栈与队列<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-3.html">3.1 图的路径、连通分量与树<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-1-2.html">1.2 平衡搜索树与旋转<span>高级算法 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-3-2.html">《数据结构与算法》3.2 堆 (heap) 与优先队列 (priority queue)</a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html">《数据结构与算法》6.2 字典树 (trie) 与前缀索引 (prefix index)</a></li><li><a href="../lessons/dsa-order-statistics.html">《数据结构与算法》7.4 子树大小 (subtree size)、秩查询 (rank query) 与选择查询 (select query)</a></li><li><a href="../lessons/database-index-structures.html">《数据库系统》2.3 B+ 树索引 (B+ tree index)、哈希索引 (hash index) 与范围查询 (range query)</a></li><li><a href="../lessons/advanced-algorithms-1-2.html">《高级算法》1.2 平衡搜索树 (balanced search tree) 与旋转 (rotation)</a></li><li><a href="../lessons/graphics-and-visualization-3-5.html">《计算机图形学与可视化》3.6 光线追踪加速 (ray-tracing acceleration) 与包围体层次 (bounding volume hierarchy, BVH)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>搜索树是否永远能像数组二分一样每次减半？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>树的左右子树可以很不均衡。按升序插入普通搜索树可能形成链，查找时间退化为线性。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

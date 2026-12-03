@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 回购协议、质押品与折扣 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 回购协议、质押品与折扣</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-bond-price.html">1.1 票息、本金与债券定价<span>固定收益与利率 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-interest.html">2.1 单利、复利与有效利率<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/financial-risk-liquidity.html">3.3 融资流动性、市场流动性与流动性缺口<span>金融风险管理 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/fixed-income.html">固定收益与利率</a></h2>
+      <details><summary>第 1 章 · 债券现金流与报价</summary><ol class="contents"><li><a href="../lessons/fixed-income-bond-price.html"><span class="lesson-number">1.1</span><span>票息、本金与债券定价</span></a></li><li><a href="../lessons/fixed-income-ytm.html"><span class="lesson-number">1.2</span><span>到期收益率、应计利息与净价</span></a></li></ol></details><details><summary>第 2 章 · 利率曲线怎样构造</summary><ol class="contents"><li><a href="../lessons/fixed-income-spot-curve.html"><span class="lesson-number">2.1</span><span>即期利率、零息曲线与逐步剥离法</span></a></li><li><a href="../lessons/fixed-income-forward-rates.html"><span class="lesson-number">2.2</span><span>远期利率与期限溢价</span></a></li></ol></details><details><summary>第 3 章 · 利率变动与风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-duration.html"><span class="lesson-number">3.1</span><span>麦考利久期、修正久期与基点价值</span></a></li><li><a href="../lessons/fixed-income-curve-scenarios.html"><span class="lesson-number">3.2</span><span>凸性、关键利率久期与曲线变形</span></a></li><li><a href="../lessons/fixed-income-immunization.html"><span class="lesson-number">3.3</span><span>久期免疫与现金流匹配</span></a></li></ol></details><details open><summary>第 4 章 · 信用与市场流动性</summary><ol class="contents"><li><a href="../lessons/fixed-income-credit.html"><span class="lesson-number">4.1</span><span>信用利差、违约与回收率</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>回购协议、质押品与折扣</span></a></li></ol></details><details><summary>第 5 章 · 从报价校准曲线到组合风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-multicurve.html"><span class="lesson-number">5.1</span><span>多曲线估值、折现曲线与远期曲线</span></a></li><li><a href="../lessons/fixed-income-curve-calibration.html"><span class="lesson-number">5.2</span><span>曲线校准、形状限制与校准残差</span></a></li><li><a href="../lessons/fixed-income-credit-intensity.html"><span class="lesson-number">5.3</span><span>违约强度、存活概率与回收约定</span></a></li><li><a href="../lessons/fixed-income-advanced-study.html"><span class="lesson-number">5.4</span><span>曲线情景、关键期限敞口与重估验证</span></a></li><li><a href="../lessons/fixed-income-advanced-study-mastery.html"><span class="lesson-number">5.5</span><span>贴现远期与指数远期</span></a></li><li><a href="../lessons/fixed-income-callable-tree.html"><span class="lesson-number">5.6</span><span>选读 · 短利率树、可赎回债券与有效久期</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">回购利率与抵押折扣</a></li><li><a href="#example">抵押品贬值的追缴金额</a></li><li><a href="#exercise">折扣上调后的融资缺口</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 信用与市场流动性</p>
+        <h1>回购协议、质押品与折扣</h1>
+        <p class="translation" lang="en">(Repos, Collateral and Haircuts)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/fixed-income-bond-price.html">《固定收益与利率》1.1 票息 (coupon)、本金 (principal) 与债券定价 (bond pricing)</a></li><li><a href="../lessons/finance-foundations-interest.html">《金融学基础》2.1 单利 (simple interest)、复利 (compound interest) 与有效利率 (effective interest rate)</a></li></ul></section><p><strong>回购</strong>　回购协议（repurchase agreement, repo）通常约定先出售证券取得现金，再于指定日期按约定价格购回。经济上它形成以证券支持的融资。回购利率规定借用现金的成本，折扣（haircut）则规定一定市值抵押品可支持多少本金。</p>
+<section class="topic" id="method"><h2>回购利率与抵押折扣</h2><p>按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mi>L</mi><mo>&#x0002F;</mo><mi>V</mi></mrow></math></span> 的定义，市值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span> 的证券可融现金 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mi>V</mi></mrow></math></span>。按简单计息，到期回购现金为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><mi>&#x003B4;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。重估后若维持原折扣，现金未偿额与允许融资额之差可用偿现金额或追加足值抵押品弥补；合同可能另规定门槛和计息。</p>
+<p><strong>追加抵押</strong>　简化为折扣 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 直接作用于抵押品当前市值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span>，本金上限为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mi>V</mi></mrow></math></span>。若原融资额 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span> 不变，重新估值后融资短缺为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>max</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>B</mi><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mi>V</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span>。可用现金归还这部分本金；若改用相同折扣的额外证券补足，新增证券市值须达到缺口除以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mi>h</mi></mrow></math></span>。两种补缴方式数字不同，原因是新交的证券本身也要折价。合同若规定不同的保证金计价方式，应先按契约调整公式。</p>
+<p><strong>融资缓冲</strong>　在不考虑应计利息、阈值或额外折扣变更的单期模型中，适用折扣为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span>、初始市值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow></math></span> 时，融资上限为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><msub><mi>V</mi><mn>0</mn></msub></mrow></math></span>。若已借足该上限，市值下跌比例 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 后，按原折扣维持融资所需归还现金为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mi>d</mi><msub><mi>V</mi><mn>0</mn></msub></mrow></math></span>。这项追缴是维持原担保比例的要求；证券市值是否已低于未偿本金，则要比较 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span>。例如折扣 5%、市值下跌 2% 时已有追缴需要，证券市值仍高于本金。</p>
+</section><section class="topic" id="example"><h2>抵押品贬值的追缴金额</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>市值 100、折扣 5%，融 95，30 天、以 360 天年基准计、利率 6%。忽略期间已计利息求市值跌到 94 的追加要求。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>到期买回价为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>95</mn><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>0.06</mn><mo>&#x000D7;</mo><mn>30</mn><mo>&#x0002F;</mo><mn>360</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>95.475</mn></mrow></math></span>。跌价后仅支持 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>94</mn><mo>&#x000D7;</mo><mn>0.95</mn><mo>&#x0003D;</mo><mn>89.30</mn></mrow></math></span> 现金，需还 5.70，或增加市值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5.70</mn><mo>&#x0002F;</mo><mn>0.95</mn><mo>&#x0003D;</mo><mn>6</mn></mrow></math></span> 的同折扣抵押品。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>折扣上调后的融资缺口</h2><section class="practice">
+<h3>练习</h3>
+<p>若债券跌到 94 时回购折扣也升至 10%，新抵押品价值最多支持多少融资？分别求以现金偿还和以同类债券补押时的追加金额。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>允许融资为 84.60，需偿现金 10.40，或追加市值约 11.56 的抵押品。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 回购协议、质押品与折扣</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-bond-price.html">1.1 票息、本金与债券定价<span>固定收益与利率 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-interest.html">2.1 单利、复利与有效利率<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/financial-risk-liquidity.html">3.3 融资流动性、市场流动性与流动性缺口<span>金融风险管理 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>折扣为何与融资利息分别报价？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>利率给出借用现金的价格，折扣限定同一市值可借多少并为处置时间与价格波动留出空间。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

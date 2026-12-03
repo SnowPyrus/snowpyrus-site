@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1 随机选择与期望运行时间 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 随机选择与期望运行时间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-4.html">1.4 递归树与主定理<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-2.html">2.1 随机变量、期望与方差<span>概率论 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/advanced-algorithms-3-2.html">《高级算法》3.2 概率尾界 (tail bound) 与成功概率放大 (probability amplification)</a></li><li><a href="../lessons/advanced-algorithms-3-3.html">《高级算法》3.3 拉斯维加斯算法 (Las Vegas algorithm) 与蒙特卡罗算法 (Monte Carlo algorithm)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/advanced-algorithms.html">高级算法</a></h2>
+      <details><summary>第 1 章 · 进阶分析与数据结构</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>摊还分析与势能法</span></a></li><li><a href="../lessons/advanced-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>平衡搜索树与旋转</span></a></li><li><a href="../lessons/advanced-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>线段树与树状数组</span></a></li><li><a href="../lessons/advanced-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>可持久化结构与路径复制</span></a></li></ol></details><details><summary>第 2 章 · 图上的结构与优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>强连通分量与缩点</span></a></li><li><a href="../lessons/advanced-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>负边权最短路与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>最大流与最小割</span></a></li><li><a href="../lessons/advanced-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>二分图匹配与最小费用流</span></a></li><li><a href="../lessons/advanced-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>拟阵与贪心最优性</span></a></li></ol></details><details open><summary>第 3 章 · 随机算法</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">3.1</span><span>随机选择与期望运行时间</span></a></li><li><a href="../lessons/advanced-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>概率尾界与成功概率放大</span></a></li><li><a href="../lessons/advanced-algorithms-3-3.html"><span class="lesson-number">3.3</span><span>拉斯维加斯算法与蒙特卡罗算法</span></a></li><li><a href="../lessons/advanced-algorithms-3-4.html"><span class="lesson-number">3.4</span><span>随机散列与随机采样</span></a></li><li><a href="../lessons/advanced-algorithms-3-5.html"><span class="lesson-number">3.5</span><span>伪随机输入与随机化保证</span></a></li></ol></details><details><summary>第 4 章 · 线性与整数优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>线性规划与多面体</span></a></li><li><a href="../lessons/advanced-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>有限维线性规划的弱对偶界与最优性证书</span></a></li><li><a href="../lessons/advanced-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>整数规划与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>线性规划算法与数值校验</span></a></li></ol></details><details><summary>第 5 章 · 怎样处理难问题</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>精确指数时间算法与分支定界</span></a></li><li><a href="../lessons/advanced-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>参数化算法与固定参数可解性</span></a></li><li><a href="../lessons/advanced-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>近似算法与近似比</span></a></li><li><a href="../lessons/advanced-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>线性规划舍入与整数性差距</span></a></li><li><a href="../lessons/advanced-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>原始–对偶近似与近似证书</span></a></li></ol></details><details><summary>第 6 章 · 数据规模和机器资源受限时怎么办</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>流式算法与摘要结构</span></a></li><li><a href="../lessons/advanced-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>外存算法与块传输</span></a></li><li><a href="../lessons/advanced-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>并行算法的工作量与关键路径</span></a></li><li><a href="../lessons/advanced-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>分布式算法与通信代价</span></a></li></ol></details><details><summary>第 7 章 · 在线、几何与谱方法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-7-1.html"><span class="lesson-number">7.1</span><span>在线算法与竞争比</span></a></li><li><a href="../lessons/advanced-algorithms-7-2.html"><span class="lesson-number">7.2</span><span>计算几何与凸包</span></a></li><li><a href="../lessons/advanced-algorithms-7-3.html"><span class="lesson-number">7.3</span><span>图拉普拉斯矩阵与谱划分</span></a></li><li><a href="../lessons/advanced-algorithms-7-4.html"><span class="lesson-number">7.4</span><span>元启发式、模拟退火、遗传算法与禁忌搜索</span></a></li><li><a href="../lessons/advanced-algorithms-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与算法选型</span></a></li></ol></details><details><summary>第 8 章 · 受限资源算法的上界和下界</summary><ol class="contents"><li><a href="../lessons/advanced-stream-sketch.html"><span class="lesson-number">8.1</span><span>频率矩、AMS 草图与相对误差</span></a></li><li><a href="../lessons/advanced-stream-lower-bounds.html"><span class="lesson-number">8.2</span><span>单向通信、Index 问题与流式空间下界</span></a></li><li><a href="../lessons/advanced-approx-certificate.html"><span class="lesson-number">8.3</span><span>可行解证书、松弛下界与近似差距</span></a></li><li><a href="../lessons/advanced-resource-evaluation-mastery.html"><span class="lesson-number">8.4</span><span>流式草图合并与随机种子</span></a></li><li><a href="../lessons/advanced-resource-evaluation.html"><span class="lesson-number">8.5</span><span>资源边界、误差分布与基线</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">随机选择与期望运行时间</a></li><li><a href="#method">秩区间、好枢轴与期望工作量</a></li><li><a href="#mechanism">分区递归的几何级数</a></li><li><a href="#example">例题 · 第四顺序统计量的选择</a></li><li><a href="#exercise">练习 · 目标秩变化后的子问题</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.1</span> 随机算法</p>
+        <h1>随机选择与期望运行时间</h1>
+        <p class="translation" lang="en">(Randomized Selection)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-1-4.html">《数据结构与算法》1.4 递归树 (recursion tree) 与主定理 (master theorem)</a></li><li><a href="../lessons/mathematics-5-2.html">《概率论》2.1 随机变量 (random variable)、期望 (expectation) 与方差 (variance)</a></li></ul></section><p><strong>随机选择</strong>　随机选择（randomized selection）寻找第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 小元素，用随机枢轴分区后只在包含目标秩的一侧递归。对每个已经固定的输入，将随机性取在枢轴选择上，可以证明期望比较次数为线性；最坏一次执行仍可能连续选到极端枢轴。</p>
+<section class="topic" id="concept"><h2>随机选择与期望运行时间</h2><div class="formal definition">
+<h3>定义 3.1.1</h3>
+<p>随机选择在当前子数组均匀抽枢轴，将小于、等于、大于三组分开。比较模型中结果始终正确，对固定输入按内部随机性取期望，标准算法为线性期望时间。</p>
+</div>
+<p>只求中位数时不必排好两边次序。随机选一个枢轴，划分后只有含目标秩的一侧还需递归。</p>
+</section><section class="topic" id="method"><h2>秩区间、好枢轴与期望工作量</h2><p>若秩 k 落在小组就只递归该组，落在相等段直接返回，否则减去前两组大小。至少约半数枢轴落中间两四分位，此“好步”把后续规模最多缩至约 3/4，阶段工作成几何和。</p>
+<p>在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 个键互异、枢轴均匀的子问题里，落在中间一半秩范围的概率至少约为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，这时下一子问题至多约为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mi>m</mi><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span>。其余轮次仍会缩小问题。把规模按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo><mi>m</mi><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>4</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mi>m</mi></mrow></math></span> 分阶段，每阶段等到好枢轴的轮数期望为常数，每轮工作至多与阶段初始规模成正比，总量由收敛几何级数限定。取整和常数大小子问题不影响阶。</p>
+<p>键可重复时，可划成小于、等于和大于三段。若目标秩落在中段就返回，无须递归。若算法把所有等值元素挤进同一侧，可能在全相等输入上反复扫描同一数量级的元素，不能直接套用互异秩的分析。</p>
+</section><section class="topic" id="mechanism"><h2>分区递归的几何级数</h2><p>对互异键，秩落在中间一半的枢轴能保证递归保留部分至多原规模约四分之三。每一步独立均匀抽当前枢轴，得到一次好收缩前的期望尝试数至多约 2；每次坏尝试的扫描也不超过本阶段起始规模。把各阶段费用按 n、3n/4、(3/4)²n 等相加即为线性。这一结论没有给每次运行确定线性上界。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>第四顺序统计量的选择</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>数组 [8,2,5,1,9,3]，第一枢轴 5，求第四小。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>小于组为 2,1,3，共三项；等于组只有 5，占第四位。立即得 5，两侧都无需完整排序。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 目标秩变化后的子问题</h2><section class="practice">
+<p>同一划分若求第六小，下一问题是什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>在大于组 [8,9] 中找第 6−3−1=2 小，即 9。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 随机选择与期望运行时间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-4.html">1.4 递归树与主定理<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-2.html">2.1 随机变量、期望与方差<span>概率论 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/advanced-algorithms-3-2.html">《高级算法》3.2 概率尾界 (tail bound) 与成功概率放大 (probability amplification)</a></li><li><a href="../lessons/advanced-algorithms-3-3.html">《高级算法》3.3 拉斯维加斯算法 (Las Vegas algorithm) 与蒙特卡罗算法 (Monte Carlo algorithm)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何随机枢轴不保证每一次运行都线性？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>连续抽到极端枢轴可反复只缩一个元素，某些随机轨迹耗二次时间，期望界不排除它们。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

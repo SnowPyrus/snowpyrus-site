@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.5 拟阵与贪心最优性 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.5 拟阵与贪心最优性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-4.html">5.4 并查集与最小生成树<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-1-3.html">2.1 直接证明、反证法与反例<span>数学语言与证明 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-5-4.html">《数据结构与算法》5.4 并查集 (disjoint-set union, DSU) 与最小生成树 (minimum spanning tree, MST)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/advanced-algorithms.html">高级算法</a></h2>
+      <details><summary>第 1 章 · 进阶分析与数据结构</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>摊还分析与势能法</span></a></li><li><a href="../lessons/advanced-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>平衡搜索树与旋转</span></a></li><li><a href="../lessons/advanced-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>线段树与树状数组</span></a></li><li><a href="../lessons/advanced-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>可持久化结构与路径复制</span></a></li></ol></details><details open><summary>第 2 章 · 图上的结构与优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>强连通分量与缩点</span></a></li><li><a href="../lessons/advanced-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>负边权最短路与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>最大流与最小割</span></a></li><li><a href="../lessons/advanced-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>二分图匹配与最小费用流</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.5</span><span>拟阵与贪心最优性</span></a></li></ol></details><details><summary>第 3 章 · 随机算法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>随机选择与期望运行时间</span></a></li><li><a href="../lessons/advanced-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>概率尾界与成功概率放大</span></a></li><li><a href="../lessons/advanced-algorithms-3-3.html"><span class="lesson-number">3.3</span><span>拉斯维加斯算法与蒙特卡罗算法</span></a></li><li><a href="../lessons/advanced-algorithms-3-4.html"><span class="lesson-number">3.4</span><span>随机散列与随机采样</span></a></li><li><a href="../lessons/advanced-algorithms-3-5.html"><span class="lesson-number">3.5</span><span>伪随机输入与随机化保证</span></a></li></ol></details><details><summary>第 4 章 · 线性与整数优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>线性规划与多面体</span></a></li><li><a href="../lessons/advanced-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>有限维线性规划的弱对偶界与最优性证书</span></a></li><li><a href="../lessons/advanced-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>整数规划与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>线性规划算法与数值校验</span></a></li></ol></details><details><summary>第 5 章 · 怎样处理难问题</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>精确指数时间算法与分支定界</span></a></li><li><a href="../lessons/advanced-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>参数化算法与固定参数可解性</span></a></li><li><a href="../lessons/advanced-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>近似算法与近似比</span></a></li><li><a href="../lessons/advanced-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>线性规划舍入与整数性差距</span></a></li><li><a href="../lessons/advanced-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>原始–对偶近似与近似证书</span></a></li></ol></details><details><summary>第 6 章 · 数据规模和机器资源受限时怎么办</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>流式算法与摘要结构</span></a></li><li><a href="../lessons/advanced-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>外存算法与块传输</span></a></li><li><a href="../lessons/advanced-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>并行算法的工作量与关键路径</span></a></li><li><a href="../lessons/advanced-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>分布式算法与通信代价</span></a></li></ol></details><details><summary>第 7 章 · 在线、几何与谱方法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-7-1.html"><span class="lesson-number">7.1</span><span>在线算法与竞争比</span></a></li><li><a href="../lessons/advanced-algorithms-7-2.html"><span class="lesson-number">7.2</span><span>计算几何与凸包</span></a></li><li><a href="../lessons/advanced-algorithms-7-3.html"><span class="lesson-number">7.3</span><span>图拉普拉斯矩阵与谱划分</span></a></li><li><a href="../lessons/advanced-algorithms-7-4.html"><span class="lesson-number">7.4</span><span>元启发式、模拟退火、遗传算法与禁忌搜索</span></a></li><li><a href="../lessons/advanced-algorithms-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与算法选型</span></a></li></ol></details><details><summary>第 8 章 · 受限资源算法的上界和下界</summary><ol class="contents"><li><a href="../lessons/advanced-stream-sketch.html"><span class="lesson-number">8.1</span><span>频率矩、AMS 草图与相对误差</span></a></li><li><a href="../lessons/advanced-stream-lower-bounds.html"><span class="lesson-number">8.2</span><span>单向通信、Index 问题与流式空间下界</span></a></li><li><a href="../lessons/advanced-approx-certificate.html"><span class="lesson-number">8.3</span><span>可行解证书、松弛下界与近似差距</span></a></li><li><a href="../lessons/advanced-resource-evaluation-mastery.html"><span class="lesson-number">8.4</span><span>流式草图合并与随机种子</span></a></li><li><a href="../lessons/advanced-resource-evaluation.html"><span class="lesson-number">8.5</span><span>资源边界、误差分布与基线</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">拟阵与贪心最优性</a></li><li><a href="#method">独立集增广与贪心前缀</a></li><li><a href="#mechanism">分划拟阵的交换证明</a></li><li><a href="#example">例题 · 分组配额的拟阵贪心</a></li><li><a href="#exercise">练习 · 背包约束的交换反例</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.5</span> 图上的结构与优化</p>
+        <h1>拟阵与贪心最优性</h1>
+        <p class="translation" lang="en">(Matroids and Greedy Optimality)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-5-4.html">《数据结构与算法》5.4 并查集 (disjoint-set union, DSU) 与最小生成树 (minimum spanning tree, MST)</a></li><li><a href="../lessons/mathematics-1-3.html">《数学语言与证明》2.1 直接证明 (direct proof)、反证法 (proof by contradiction) 与反例 (counterexample)</a></li></ul></section><p><strong>拟阵</strong>　拟阵（matroid）用有限底集和一族独立集刻画可行选择。独立集族含空集、对子集封闭，并满足增广交换公理。交换性使按权重递减选入仍可行元素的贪心算法能构造最大权基，也解释了同样的选择规则在普通背包等约束下为何失效。</p>
+<section class="topic" id="concept"><h2>拟阵与贪心最优性</h2><div class="formal definition">
+<h3>定义 2.5.1</h3>
+<p>拟阵的独立集族含空集、向下封闭，且任意独立 A,B 若 |A|&lt;|B|，总有 B 中一项可加入 A 仍独立。给元素非负权，按权递减依次加入仍独立的项可得到最大权独立集。</p>
+</div>
+<p>有的“尽量先拿最重项”规则总会最优，有的会卡在局部。拟阵用可交换性刻画一大类有保证的约束。</p>
+</section><section class="topic" id="method"><h2>独立集增广与贪心前缀</h2><p>证明时将某个最优基逐步交换为含贪心前缀的基，用交换性质保证能换且权重不下降。图中无环边集构成图拟阵；不同约束须检查交换公理。</p>
+<p>将全部元素按权重由高到低排列。扫描任一前缀后，贪心已选集合是该前缀的极大独立集：被拒的元素与当时集合已不独立，之后更大的集合也不能接纳它。由交换公理，极大独立集的大小相同，故贪心在每个权重阈值以上已选的数目达到允许上限。</p>
+<p>对非负权，可将每个元素的权重拆成相邻权重层级之差，乘以它在各层被计入的次数。既然贪心在每个前缀的计数都最大，加权总和也最大。若权重有负值且只要求独立，停在非负权元素即可；若要求一组基，仍需达到其完整秩。</p>
+</section><section class="topic" id="mechanism"><h2>分划拟阵的交换证明</h2><p>分划拟阵要求每个组至多选给定数目。若独立集 A 的元素少于独立集 B，至少有一组中 A 的数量少于 B，故从该组的 B 中挑 A 没有的元素加到 A，仍不超组上限。这是交换公理在本例中的直接证明。对一般独立约束若找不到这样的扩张，就不能仅凭按权重排序且每步可行声称最优。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>分组配额的拟阵贪心</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>组一 {a:9,b:7} 至多一项，组二 {c:5,d:4} 至多一项。贪心输出什么？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>先取 a，再因组一已满跳 b，取 c，跳 d，总 14。每组上界分别 9 与 5，可验证最优；这是分划拟阵的特例。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 背包约束的交换反例</h2><section class="practice">
+<p>容量 2，项 a 重2、b,c 各重1。可行集合是否满足交换？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>A={a}、B={b,c} 均可行且 B 更大，但 b 或 c 均不能加入 A，交换失效，不能套拟阵定理。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.5 拟阵与贪心最优性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-4.html">5.4 并查集与最小生成树<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-1-3.html">2.1 直接证明、反证法与反例<span>数学语言与证明 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-5-4.html">《数据结构与算法》5.4 并查集 (disjoint-set union, DSU) 与最小生成树 (minimum spanning tree, MST)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>存在负权时为何要区分最大权基与最大权独立集？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>基需达到满秩，可能被迫收负权项；独立集可停在更小集合。递减加入所有可行项适合基，独立集目标可跳负权。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 全量重估、敏感度近似与历史模拟 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 全量重估、敏感度近似与历史模拟</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/financial-risk-market-measures.html">2.1 在险价值与预期尾部损失<span>金融风险管理 · 先修</span></a><a class="graph-neighbor" href="../lessons/fixed-income-curve-scenarios.html">3.2 凸性、关键利率久期与曲线变形<span>固定收益与利率 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/financial-risk-stress.html">《金融风险管理》4.1 压力测试 (stress testing) 与联合情景 (joint scenario)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/financial-risk-management.html">金融风险管理</a></h2>
+      <details><summary>第 1 章 · 识别风险敞口</summary><ol class="contents"><li><a href="../lessons/financial-risk-exposure.html"><span class="lesson-number">1.1</span><span>风险敞口、风险因子与损失分布</span></a></li><li><a href="../lessons/financial-risk-limits.html"><span class="lesson-number">1.2</span><span>风险限额、风险偏好与风险预算</span></a></li></ol></details><details open><summary>第 2 章 · 市场风险与尾部</summary><ol class="contents"><li><a href="../lessons/financial-risk-market-measures.html"><span class="lesson-number">2.1</span><span>在险价值与预期尾部损失</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>全量重估、敏感度近似与历史模拟</span></a></li></ol></details><details><summary>第 3 章 · 信用与流动性</summary><ol class="contents"><li><a href="../lessons/financial-risk-credit.html"><span class="lesson-number">3.1</span><span>违约概率、违约损失率与违约风险敞口</span></a></li><li><a href="../lessons/financial-risk-credit-portfolio.html"><span class="lesson-number">3.2</span><span>信用组合损失与共同因子：比较相同边际违约概率下两笔贷款的独立违约与相关违约</span></a></li><li><a href="../lessons/financial-risk-liquidity.html"><span class="lesson-number">3.3</span><span>融资流动性、市场流动性与流动性缺口</span></a></li></ol></details><details><summary>第 4 章 · 压力测试、模型风险与治理</summary><ol class="contents"><li><a href="../lessons/financial-risk-stress.html"><span class="lesson-number">4.1</span><span>压力测试与联合情景</span></a></li><li><a href="../lessons/financial-risk-model.html"><span class="lesson-number">4.2</span><span>模型风险、风险回测与操作风险</span></a></li><li><a href="../lessons/financial-risk-report.html"><span class="lesson-number">4.3</span><span>风险归因、事件记录与风险报告</span></a></li></ol></details><details><summary>第 5 章 · 风险模型的样本外验证</summary><ol class="contents"><li><a href="../lessons/financial-risk-extreme-value.html"><span class="lesson-number">5.1</span><span>超阈值法、广义 Pareto 分布与外推误差</span></a></li><li><a href="../lessons/financial-risk-joint-backtesting.html"><span class="lesson-number">5.2</span><span>覆盖率检验、穿越聚集与联合评分</span></a></li><li><a href="../lessons/financial-risk-dependence-stress.html"><span class="lesson-number">5.3</span><span>尾部依赖、组合集中度与流动性反馈</span></a></li><li><a href="../lessons/financial-risk-model-review.html"><span class="lesson-number">5.4</span><span>独立模型验证、模型限制与压力复核</span></a></li><li><a href="../lessons/financial-risk-model-review-mastery.html"><span class="lesson-number">5.5</span><span>概率质量点与共同极端损失</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">因子历史重放与全量重估</a></li><li><a href="#derivation">非线性损益的二阶项</a></li><li><a href="#example">线性近似与精确定价</a></li><li><a href="#exercise">冲击缩小时的误差阶</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 市场风险与尾部</p>
+        <h1>全量重估、敏感度近似与历史模拟</h1>
+        <p class="translation" lang="en">(Full Revaluation and Historical Simulation)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/financial-risk-market-measures.html">《金融风险管理》2.1 在险价值 (value at risk, VaR) 与预期尾部损失 (expected shortfall, ES)</a></li><li><a href="../lessons/fixed-income-curve-scenarios.html">《固定收益与利率》3.2 凸性 (convexity)、关键利率久期 (key-rate duration) 与曲线变形 (curve shift)</a></li></ul></section><p><strong>风险重估</strong>　风险因子历史重放（historical simulation）把过去同一时点的一组因子变动作用于今天的冻结持仓，借助定价模型计算假想损益。保持跨因子同日配对，可保留样本中共同经历过的冲击组合。</p>
+<section class="topic" id="method"><h2>因子历史重放与全量重估</h2><p>选择同一持有期、同一交易日对齐的风险因子变动，对利率常用绝对变动，对资产价格常用相对或对数变动。对当前组合逐情景全量重估，或用事先计算的 Delta、Gamma 等近似，再排序估分位数；价格曲率、行权和跨因子项都会影响大冲击。</p>
+<p><strong>线性误差的方向</strong>　若头寸价值为光滑函数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，一阶损益为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>V</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mi>&#x00394;</mi><mi>x</mi></mrow></math></span>，精确变动还包含 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>V</mi><mi>&#x02033;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><mi>x</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span> 和更高阶项。局部凸性为正时，小幅上行和下行的一阶误差都可能呈相同方向。对多个因子，还会出现 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02202;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>V</mi><mspace width="0.167em" /><mi>&#x00394;</mi><msub><mi>x</mi><mi>i</mi></msub><mi>&#x00394;</mi><msub><mi>x</mi><mi>j</mi></msub></mrow></math></span>，分别重估每个因子再相加可能漏掉交叉影响。若合同含触发阈值或提前行权，跨过边界后局部导数解释力减弱，应在相同冲击下直接核对全量重估。</p>
+</section><section class="topic" id="derivation"><h2>非线性损益的二阶项</h2><p>此处估值为二次函数，所以对任意 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>S</mi></mrow></math></span> 都有精确恒等式 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo>&#x0002B;</mo><mi>&#x00394;</mi><mi>S</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.02</mn><mi>S</mi><mi>&#x00394;</mi><mi>S</mi><mo>&#x0002B;</mo><mn>0.01</mn><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><mi>S</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>。第一项系数 0.02S 为 Delta，二阶导为 0.02，乘半再乘冲击平方得到第二项。正负冲击的线性项相反，二次项始终为正，冲击减半时遗漏量降到四分之一。在一般有行权边界的合同上，这种二项表示只是局部近似；历史重估要对现持仓逐日重演整套支付。</p>
+</section><section class="topic" id="example"><h2>线性近似与精确定价</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>估值函数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.01</mn><msup><mi>S</mi><mn>2</mn></msup></mrow></math></span>，当前 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x0003D;</mo><mn>100</mn></mrow></math></span>；两日历史相对冲击为 −10%、+10%。按今天的持仓比较线性与全量重估。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>当前价值 100，Delta 为 2。一阶损益为 −20、+20；全量重估为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>81</mn><mo>&#x02212;</mo><mn>100</mn><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>19</mn></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>121</mn><mo>&#x02212;</mo><mn>100</mn><mo>&#x0003D;</mo><mn>21</mn></mrow></math></span>。两侧均多出 1 来自正曲率。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>冲击缩小时的误差阶</h2><section class="practice">
+<h3>练习</h3>
+<p>若两次价格冲击都缩小一半，分别求一阶估值和完整重估的损益。近似误差变成原来的几分之几？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>线性损益为 −10、+10，完整损益为 −9.75、+10.25，两种方向下的绝对误差均由 1 降至 0.25。误差来自价格冲击的平方项，所以冲击减半，误差降为原来的四分之一。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 全量重估、敏感度近似与历史模拟</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/financial-risk-market-measures.html">2.1 在险价值与预期尾部损失<span>金融风险管理 · 先修</span></a><a class="graph-neighbor" href="../lessons/fixed-income-curve-scenarios.html">3.2 凸性、关键利率久期与曲线变形<span>固定收益与利率 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/financial-risk-stress.html">《金融风险管理》4.1 压力测试 (stress testing) 与联合情景 (joint scenario)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>跨资产历史冲击为何要用同一天？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>危机中相关变化会共同出现。错开日期会人为打散或制造联合变化，扭曲组合尾部。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

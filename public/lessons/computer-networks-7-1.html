@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.1 身份验证、证书链与加密通道 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.1 身份验证、证书链与加密通道</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-3.html">2.2 超文本传输协议与传输层安全<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-2.html">4.2 身份验证、授权与最小权限<span>计算机基础与系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-10-2.html">《计算机基础与系统》4.2 身份验证 (authentication)、授权 (authorization) 与最小权限 (least privilege)</a></li><li><a href="../lessons/computer-systems-4-3.html">《计算机网络》2.2 超文本传输协议 (Hypertext Transfer Protocol, HTTP) 与传输层安全 (Transport Layer Security, TLS)</a></li><li><a href="../lessons/computer-networks-7-2.html">《计算机网络》7.2 网络隔离 (network segmentation)、访问控制 (access control) 与日志 (log)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-1.html"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="../lessons/computer-networks-1-3.html"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="../lessons/computer-networks-2-1.html"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="../lessons/computer-systems-4-3.html"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="../lessons/computer-networks-2-3.html"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="../lessons/computer-networks-4-1.html"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="../lessons/computer-networks-4-2.html"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="../lessons/computer-networks-4-3.html"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="../lessons/computer-networks-4-4.html"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="../lessons/computer-networks-5-1.html"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="../lessons/computer-networks-5-3.html"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-5.html"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="../lessons/computer-systems-4-7.html"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="../lessons/computer-systems-4-4.html"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details open><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="../lessons/network-congestion-analysis.html"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="../lessons/network-end-to-end-diagnosis.html"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="../lessons/network-protocol-study-mastery.html"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">身份验证、证书链与加密通道</a></li><li><a href="#method">信任路径、名称匹配与密钥持有证明</a></li><li><a href="#mechanism">证书验证结果与应用授权</a></li><li><a href="#example">例题 · 证书名称与目标服务不匹配</a></li><li><a href="#exercise">练习 · 身份认证中的私钥持有证明</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.1</span> 网络安全与综合实验</p>
+        <h1>身份验证、证书链与加密通道</h1>
+        <p class="translation" lang="en">(Authentication and Certificate Chains)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-4-3.html">《计算机网络》2.2 超文本传输协议 (Hypertext Transfer Protocol, HTTP) 与传输层安全 (Transport Layer Security, TLS)</a></li></ul></section><p><strong>服务身份</strong>　加密通道保护传输中的内容，还需要确认通信另一端是否是预期服务。证书链把公钥及其约束同受信的签发关系关联起来。连接的主机名、信任根、有效期和握手中的密钥证明都参与判断，单看连接使用了加密算法无法完成身份核验。</p>
+<section class="topic" id="concept"><h2>身份验证、证书链与加密通道</h2><div class="formal definition">
+<h3>定义 7.1.1</h3>
+<p>证书链把终端公钥与受信任根联系起来。通道认证综合链验证、服务身份匹配、有效期等策略以及握手中的密钥持有证明；加密仅保护在既定端点间的消息。</p>
+</div>
+<p>收到一张证书只说明对端传来一份声明，验证者还要核实它由谁签发、是否适用于此名称以及对端是否掌握对应私钥。</p>
+</section><section class="topic" id="method"><h2>信任路径、名称匹配与密钥持有证明</h2><p>从用户请求的名称出发核对证书的服务身份，验证中间证书的签名与约束，到本地信任锚结束，依据实现检查时间及吊销策略。随后使用协商的会话密钥保护通信。</p>
+<p>链验证成功表示在当前信任策略下，相关证书的签发关系和约束可被接受。客户端还须核对证书所标识的服务身份是否与本次连接的预期标识相符。另一个组织完全可以拥有自己的有效证书，该证书不能仅凭名称相近就用于本服务。握手还应把通道同对应的密钥凭证绑定，以避免只展示一份公开可得证书就声称拥有该身份。</p>
+<p>即使服务器身份已经确认，用户是否被允许读取某份记录仍由应用授权决定。相反，一个经过用户登录的页面也不能为错误的服务器身份提供网络层补证。验收可以分别观察正确名称的合法服务、有证书但名称不符的测试服务以及成功建连后的无权业务请求，各自有不同的拒绝边界。</p>
+</section><section class="topic" id="mechanism"><h2>证书验证结果与应用授权</h2><p>例如请求的 URL 为 course.example，本地信任库提供根证书，服务器递交站点与中间证书。沿链验证签名与用途，说明签发关系符合信任策略；再将证书服务名同 URL 中的参考身份匹配，才回答是否连接到所需服务。随后加密的记录保护传输中数据，无法替业务决定当前账户能否查看某项成绩。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>证书名称与目标服务不匹配</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>用户访问 course.example，服务器证书仅授权 files.example，签发链和时间均有效。是否能据此确认连接到所访问的服务？指出具体失败的验证条件。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>链验证只绑定相应公钥到 files.example 的声明。访问名不匹配，不能把该连接当作已认证的 course.example；应配置覆盖正确名称的证书。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 身份认证中的私钥持有证明</h2><section class="practice">
+<p>有人只有公网站点公开的证书文件，是否能因此完成该站点通常的服务器认证？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>证书可公开传播。握手需要证明控制相应私钥或相应恢复凭据，单独持有公开证书不足。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.1 身份验证、证书链与加密通道</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-3.html">2.2 超文本传输协议与传输层安全<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-2.html">4.2 身份验证、授权与最小权限<span>计算机基础与系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-10-2.html">《计算机基础与系统》4.2 身份验证 (authentication)、授权 (authorization) 与最小权限 (least privilege)</a></li><li><a href="../lessons/computer-systems-4-3.html">《计算机网络》2.2 超文本传输协议 (Hypertext Transfer Protocol, HTTP) 与传输层安全 (Transport Layer Security, TLS)</a></li><li><a href="../lessons/computer-networks-7-2.html">《计算机网络》7.2 网络隔离 (network segmentation)、访问控制 (access control) 与日志 (log)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>通道中握手成功是否授权读所有账户数据？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>握手确认通道和相应身份，应用还必须以用户身份和资源访问策略判定每次操作。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

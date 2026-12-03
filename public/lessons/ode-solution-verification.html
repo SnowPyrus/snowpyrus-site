@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.4 弱解验证与离散收敛 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.4 弱解验证与离散收敛</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ode-galerkin-error.html">6.3 Galerkin 逼近、能量范数与 Céa 引理<span>微分方程与动力系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/numerical-adaptive-verification.html">5.4 收敛阶检验、Richardson 外推与舍入平台<span>数值分析 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/differential-equations.html">微分方程与动力系统</a></h2>
+      <details><summary>第 1 章 · 从变化率到常微分方程</summary><ol class="contents"><li><a href="../lessons/mathematics-7-1.html"><span class="lesson-number">1.1</span><span>常微分方程与初值问题</span></a></li><li><a href="../lessons/ode-linear-equations.html"><span class="lesson-number">1.2</span><span>线性常微分方程、积分因子与初值条件</span></a></li><li><a href="../lessons/ode-existence-uniqueness.html"><span class="lesson-number">1.3</span><span>存在唯一性与 Lipschitz 条件</span></a></li></ol></details><details><summary>第 2 章 · 方程组、相图与稳定性</summary><ol class="contents"><li><a href="../lessons/mathematics-7-2.html"><span class="lesson-number">2.1</span><span>方程组与平衡点</span></a></li><li><a href="../lessons/ode-linear-system-response.html"><span class="lesson-number">2.2</span><span>线性系统、矩阵指数与受迫振子的变参数公式</span></a></li><li><a href="../lessons/ode-stability.html"><span class="lesson-number">2.3</span><span>稳定性、相轨线与李雅普诺夫函数</span></a></li></ol></details><details><summary>第 3 章 · 时间离散与数值稳定性</summary><ol class="contents"><li><a href="../lessons/mathematics-7-3.html"><span class="lesson-number">3.1</span><span>时间积分与欧拉法</span></a></li><li><a href="../lessons/ode-stiffness.html"><span class="lesson-number">3.2</span><span>刚性、显式方法与隐式方法</span></a></li></ol></details><details><summary>第 4 章 · 傅里叶方法与边界条件</summary><ol class="contents"><li><a href="../lessons/mathematics-7-4.html"><span class="lesson-number">4.1</span><span>傅里叶级数与偏微分方程</span></a></li><li><a href="../lessons/mathematics-7-5.html"><span class="lesson-number">4.2</span><span>边值问题与偏微分方程分类</span></a></li><li><a href="../lessons/ode-pde-discretization.html"><span class="lesson-number">4.3</span><span>有限差分与网格收敛</span></a></li></ol></details><details><summary>第 5 章 · 非线性动力系统与分岔</summary><ol class="contents"><li><a href="../lessons/ode-linearization-proof.html"><span class="lesson-number">5.1</span><span>双曲平衡点与线性化</span></a></li><li><a href="../lessons/ode-bifurcations.html"><span class="lesson-number">5.2</span><span>分岔、鞍结分岔与稳定分支</span></a></li><li><a href="../lessons/ode-lyapunov-analysis.html"><span class="lesson-number">5.3</span><span>Lyapunov 直接法与吸引域</span></a></li></ol></details><details open><summary>第 6 章 · 弱形式与离散误差</summary><ol class="contents"><li><a href="../lessons/ode-sobolev-weak.html"><span class="lesson-number">6.1</span><span>弱导数、Sobolev 空间与边界条件</span></a></li><li><a href="../lessons/ode-elliptic-existence.html"><span class="lesson-number">6.2</span><span>弱形式、强制性与 Lax–Milgram 定理</span></a></li><li><a href="../lessons/ode-galerkin-error.html"><span class="lesson-number">6.3</span><span>Galerkin 逼近、能量范数与 Céa 引理</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.4</span><span>弱解验证与离散收敛</span></a></li><li><a href="../lessons/ode-solution-verification-mastery.html"><span class="lesson-number">6.5</span><span>弱解的能量误差</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">弱残差、边界条件与离散验证</a></li><li><a href="#example">例题 · 分段线性函数的界面通量</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.4</span> 弱形式与离散误差</p>
+        <h1>弱解验证与离散收敛</h1>
+        <p class="translation" lang="en">(weak-solution verification and discretization convergence)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/ode-galerkin-error.html">《微分方程与动力系统》6.3 Galerkin 逼近 (Galerkin approximation)、能量范数 (energy norm) 与 Céa 引理 (Céa&#x27;s lemma)</a></li><li><a href="../lessons/numerical-adaptive-verification.html">《数值分析》5.4 收敛阶检验 (order verification)、Richardson 外推 (Richardson extrapolation) 与舍入平台 (roundoff plateau)</a></li></ul></section><p><strong>弱解验证</strong>　一个候选弱解必须先属于正确函数空间并满足给定边界条件，再对任意允许测试函数满足变分恒等式。仅对选定的有限元测试基成立，只能确认它解出了该离散问题。</p>
+<section class="topic" id="method"><h2>弱残差、边界条件与离散验证</h2><p>制造解时先选光滑 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span>，代回生成源和边界，再用独立实现比较函数值、能量误差或输出量。测得阶数只描述所测序列，结合理论正规性和离散稳定性才可推广。</p>
+<p><strong>单元界面的贡献</strong>　以一维 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><msup><mi>u</mi><mi>&#x02033;</mi></msup><mo>&#x0003D;</mo><mi>f</mi></mrow></math></span> 为例，若候选 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mi>h</mi></msub></mrow></math></span> 在网格上连续且逐段线性，它的导数逐段常数，单元内二阶经典导数为零。但将 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0222B;</mo><msubsup><mi>u</mi><mi>h</mi><mi>&#x02032;</mi></msubsup><msup><mi>v</mi><mi>&#x02032;</mi></msup></mrow></math></span> 逐段分部积分，相邻单元端点会留下由左右斜率差乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 构成的项。它们在分布意义下代表界面点力，解释了为什么「每段直线二阶导为零」不足以检验全域方程。网格加密需同时控制单元内失配和界面贡献，并将离散化误差与求线性方程的迭代残差分开。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>分段线性函数的界面通量</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><msup><mi>u</mi><mi>&#x02033;</mi></msup><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，端点零。候选 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mi>h</mi></msub></mrow></math></span> 是中点高 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>8</mn></mrow></math></span> 的帽形折线。说明它满足一维离散方程，却不满足所有测试。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>帽函数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003D5;</mi></mrow></math></span> 的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0222B;</mo><msup><mi>&#x003D5;</mi><mrow><mi>&#x02032;</mi><mn>2</mn></mrow></msup><mo>&#x0003D;</mo><mn>4</mn></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0222B;</mo><mi>&#x003D5;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，代 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mi>h</mi></msub><mo>&#x0003D;</mo><mi>&#x003D5;</mi><mo>&#x0002F;</mo><mn>8</mn></mrow></math></span> 对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0003D;</mo><mi>&#x003D5;</mi></mrow></math></span> 正好成立。现取非负非零、支撑在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 的光滑测试 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span>，该段 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>u</mi><mi>h</mi><mi>&#x02032;</mi></msubsup></mrow></math></span> 常数，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0222B;</mo><msubsup><mi>u</mi><mi>h</mi><mi>&#x02032;</mi></msubsup><msup><mi>v</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，而 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0222B;</mo><mi>v</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>。所以它不是真弱解。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>对相同源项，怎样选一个可直接验证的真解？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0003D;</mo><mi>x</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，端点为零且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><msup><mi>u</mi><mi>&#x02033;</mi></msup><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，分部积分即对全部零迹测试成立。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.4 弱解验证与离散收敛</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ode-galerkin-error.html">6.3 Galerkin 逼近、能量范数与 Céa 引理<span>微分方程与动力系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/numerical-adaptive-verification.html">5.4 收敛阶检验、Richardson 外推与舍入平台<span>数值分析 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>网格细化时为什么应同时记录代数求解容差？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>若线性解误差超过离散误差，测得的网格收敛率会混入迭代误差，无法识别离散方法表现。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

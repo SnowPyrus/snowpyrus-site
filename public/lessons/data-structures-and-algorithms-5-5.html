@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.5 二分图、割点与图结构校验 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 二分图、割点与图结构校验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-1.html">5.1 广度优先搜索与深度优先搜索<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-2.html">1.2 循环不变式与终止性<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-2-4.html">2.4 二分图匹配与最小费用流<span>高级算法 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-structures-and-algorithms.html">数据结构与算法</a></h2>
+      <details><summary>第 1 章 · 怎样分析一个算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>输入规模与渐近复杂度</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>循环不变式与终止性</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>递归与分治</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>递归树与主定理</span></a></li></ol></details><details><summary>第 2 章 · 线性结构与查找</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>数组与链表</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>栈与队列</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>散列表与冲突</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>双端队列与滑动窗口</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>位运算、位图与位集</span></a></li></ol></details><details><summary>第 3 章 · 树、优先级与有序数据</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>有序数组的二分查找、二叉搜索树与树遍历</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>堆与优先队列</span></a></li><li><a href="../lessons/dsa-comparison-sorts.html"><span class="lesson-number">3.3</span><span>归并排序与快速排序的稳定性、额外空间和最坏时间</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-3.html"><span class="lesson-number">3.4</span><span>比较排序的决策树与最坏情形下界</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-4.html"><span class="lesson-number">3.5</span><span>计数排序与基数排序</span></a></li></ol></details><details><summary>第 4 章 · 经典算法设计方法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>贪心算法与交换论证</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>动态规划与状态转移</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>回溯与剪枝</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>编辑距离与解的重建</span></a></li></ol></details><details open><summary>第 5 章 · 图算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>广度优先搜索与深度优先搜索</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>拓扑排序与有向无环图</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>最短路径与 Dijkstra 算法</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>并查集与最小生成树</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.5</span><span>二分图、割点与图结构校验</span></a></li></ol></details><details><summary>第 6 章 · 字符串、索引与综合练习</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>模式匹配与前缀函数</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>字典树与前缀索引</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>区间处理与扫描线</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与算法验证</span></a></li></ol></details><details><summary>第 7 章 · 数据结构设计与复杂度证据</summary><ol class="contents"><li><a href="../lessons/dsa-amortized-certificate.html"><span class="lesson-number">7.1</span><span>势能法、摊还复杂度与扩容策略</span></a></li><li><a href="../lessons/dsa-union-find-bounds.html"><span class="lesson-number">7.2</span><span>路径压缩、按秩合并与并查集复杂度</span></a></li><li><a href="../lessons/dsa-hash-analysis.html"><span class="lesson-number">7.3</span><span>装载因子、期望查找成本与哈希假设</span></a></li><li><a href="../lessons/dsa-order-statistics.html"><span class="lesson-number">7.4</span><span>子树大小、秩查询与选择查询</span></a></li><li><a href="../lessons/dsa-implementation-study.html"><span class="lesson-number">7.5</span><span>差分检验、最坏情形负载与性能基准</span></a></li><li><a href="../lessons/dsa-implementation-study-mastery.html"><span class="lesson-number">7.6</span><span>回滚并查集与离线动态连通性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">二分图、割点与图结构校验</a></li><li><a href="#method">二着色证据与深度优先搜索树</a></li><li><a href="#mechanism">返回边、low 值与割点判据</a></li><li><a href="#example">例题 · 割点与桥的深度优先编号</a></li><li><a href="#exercise">练习 · 删除一条回边后的判别</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.5</span> 图算法</p>
+        <h1>二分图、割点与图结构校验</h1>
+        <p class="translation" lang="en">(Bipartiteness and Articulation Points)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-5-1.html">《数据结构与算法》5.1 广度优先搜索 (breadth-first search, BFS) 与深度优先搜索 (depth-first search, DFS)</a></li><li><a href="../lessons/data-structures-and-algorithms-1-2.html">《数据结构与算法》1.2 循环不变式 (loop invariant) 与终止性 (termination)</a></li></ul></section><p><strong>结构性质</strong>　二分图要求顶点能够分成两个集合，每条边都连接不同集合。割点则是在无向图中移除它及其关联边后会使连通分量数增加的顶点。前者关心路径长度的奇偶约束，后者关心备用路径是否能绕过某个顶点。两项检查依赖不同的图遍历信息。</p>
+<section class="topic" id="concept"><h2>二分图、割点与图结构校验</h2><div class="formal definition">
+<h3>定义 5.5.1</h3>
+<p>二分图可将顶点分两色使每条边端点异色，等价于不存在奇环。无向图的割点在删除该点及其关联边后使连通分量数增加。</p>
+</div>
+<p>检验两个工种能否交替排班，与找出断开后会使网络分裂的站点，是两种不同的结构问题。</p>
+</section><section class="topic" id="method"><h2>二着色证据与深度优先搜索树</h2><p>对每个分量 BFS 染色并检查同色边。找割点用 DFS 发现时间 tin 与 low，后者是子树经树边及至多一条向祖先的回边可达的最早时间；非根 u 有子 v 满足 low[v]≥tin[u] 即为割点，根需至少两个 DFS 子树。</p>
+<p><strong>奇环证据</strong>　沿 BFS 或 DFS 树把相邻顶点交替着色，同色顶点间若出现一条边，它们到共同祖先的两段树路长度之和为偶数，再加这条边即成奇环。任意二着色沿奇环走一圈都会要求起点异于自己的颜色。因此冲突可以给出具体反证，孤立顶点则可置于任一颜色组。</p>
+<p><strong>割点判据</strong>　以简单无向图为例，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mi>i</mi><mi>n</mi><mo stretchy="false">[</mo><mi>u</mi><mo stretchy="false">]</mo></mrow></math></span> 是首次访问时刻，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi><mi>o</mi><mi>w</mi><mo stretchy="false">[</mo><mi>v</mi><mo stretchy="false">]</mo></mrow></math></span> 是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 的子树经树边再至多一条返祖边能达到的最早时刻。非根 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 有子结点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi><mi>o</mi><mi>w</mi><mo stretchy="false">[</mo><mi>v</mi><mo stretchy="false">]</mo><mo>&#x02265;</mo><mi>t</mi><mi>i</mi><mi>n</mi><mo stretchy="false">[</mo><mi>u</mi><mo stretchy="false">]</mo></mrow></math></span> 时，删除 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 后该子树就失去通往 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 祖先的路径。等号也成立，因为仅能回到将被删除的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span>。根结点另行判断，它至少有两棵 DFS 子树才是割点。多重边实现需要按边的身份跳过父边。</p>
+</section><section class="topic" id="mechanism"><h2>返回边、low 值与割点判据</h2><p>从三角形 A、B、C 加叶 D（仅接 C）按 A→B→C→D 访问，发现序号为 1、2、3、4。D 无回边，low[D]=4；C 有回边到 A，low[C]=1。因此删 C 会隔开 D，删 B 则 C 子树仍能经 A 绕回。根 A 只有一个 DFS 孩子，不能照搬非根的判定。此处按简单无向图处理，反向看到通向父节点的树边不计作回边。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>割点与桥的深度优先编号</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>无向边 AB、BC、CA、CD。判断是否二分并找割点。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>A 取白色则 B、C 都须黑色，而 BC 两端同色，因此非二分。删 C 后 D 孤立而 A、B 相连，分量增多。删 A 或 B，剩余仍连通；删 D 后三角仍连通。仅 C 为割点。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 删除一条回边后的判别</h2><section class="practice">
+<p>从例题的图中删去边 CA，保留无向边 AB、BC、CD。剩下的图能否二分？删除哪些单个顶点会使连通分量数增加？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>沿链交替着色即可，删 B 或 C 都会把链分成两段，端点不是割点。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 二分图、割点与图结构校验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-1.html">5.1 广度优先搜索与深度优先搜索<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-2.html">1.2 循环不变式与终止性<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-2-4.html">2.4 二分图匹配与最小费用流<span>高级算法 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能套普通子树判据判断 DFS 根？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>根没有祖先，单子树的 low 也不会小于根的发现时间，但删根后该唯一子树可仍然连通，必须独立数根的 DFS 子树。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.6 光线追踪加速与包围体层次 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.6 光线追踪加速与包围体层次</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/graphics-and-visualization-3-2.html">3.3 光线追踪中的求交、可见性与阴影<span>计算机图形学与可视化 · 先修</span></a><a class="graph-neighbor" href="../lessons/graphics-and-visualization-2-1.html">2.1 观察变换与投影<span>计算机图形学与可视化 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-3-1.html">3.1 有序数组的二分查找、二叉搜索树与树遍历<span>数据结构与算法 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/graphics-and-visualization.html">计算机图形学与可视化</a></h2>
+      <details><summary>第 1 章 · 几何怎样变成屏幕上的图</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-1-1.html"><span class="lesson-number">1.1</span><span>像素、矢量图形与坐标</span></a></li><li><a href="../lessons/graphics-and-visualization-1-2.html"><span class="lesson-number">1.2</span><span>仿射变换与齐次坐标</span></a></li><li><a href="../lessons/graphics-and-visualization-1-3.html"><span class="lesson-number">1.3</span><span>曲线、三角网格与插值</span></a></li></ol></details><details><summary>第 2 章 · 从三维场景到像素</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-2-1.html"><span class="lesson-number">2.1</span><span>观察变换与投影</span></a></li><li><a href="../lessons/graphics-and-visualization-2-2.html"><span class="lesson-number">2.2</span><span>裁剪、光栅化与深度测试</span></a></li><li><a href="../lessons/graphics-and-visualization-2-3.html"><span class="lesson-number">2.3</span><span>纹理映射与反走样</span></a></li><li><a href="../lessons/graphics-and-visualization-2-4.html"><span class="lesson-number">2.4</span><span>图形流水线与着色器</span></a></li></ol></details><details open><summary>第 3 章 · 光、材质与运动</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-3-1.html"><span class="lesson-number">3.1</span><span>光照、材质与颜色空间</span></a></li><li><a href="../lessons/graphics-radiometry-brdf.html"><span class="lesson-number">3.2</span><span>辐亮度与双向反射分布函数</span></a></li><li><a href="../lessons/graphics-and-visualization-3-2.html"><span class="lesson-number">3.3</span><span>光线追踪中的求交、可见性与阴影</span></a></li><li><a href="../lessons/graphics-and-visualization-3-4.html"><span class="lesson-number">3.4</span><span>渲染方程中的发射、直接光照与间接光照</span></a></li><li><a href="../lessons/graphics-path-sampling.html"><span class="lesson-number">3.5</span><span>蒙特卡罗路径追踪与光照积分的采样估计</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.6</span><span>光线追踪加速与包围体层次</span></a></li><li><a href="../lessons/graphics-and-visualization-3-3.html"><span class="lesson-number">3.7</span><span>关键帧与动画插值</span></a></li></ol></details><details><summary>第 4 章 · 用图回答关于数据的问题</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-4-1.html"><span class="lesson-number">4.1</span><span>数据类型、分析任务与视觉编码</span></a></li><li><a href="../lessons/graphics-and-visualization-4-2.html"><span class="lesson-number">4.2</span><span>多维数据、小多图与颜色标度</span></a></li><li><a href="../lessons/graphics-and-visualization-4-3.html"><span class="lesson-number">4.3</span><span>空间数据与地图投影</span></a></li><li><a href="../lessons/graphics-and-visualization-4-4.html"><span class="lesson-number">4.4</span><span>不确定性可视化与误差条</span></a></li><li><a href="../lessons/graphics-and-visualization-4-5.html"><span class="lesson-number">4.5</span><span>比例尺度、误导性图表与误读校验</span></a></li></ol></details><details><summary>第 5 章 · 可交互视图与知识图</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-5-1.html"><span class="lesson-number">5.1</span><span>筛选、缩放与联动视图</span></a></li><li><a href="../lessons/graphics-and-visualization-5-2.html"><span class="lesson-number">5.2</span><span>树布局、网络布局与边类型</span></a></li><li><a href="../lessons/graphics-and-visualization-5-3.html"><span class="lesson-number">5.3</span><span>焦点与上下文与渐进展开</span></a></li><li><a href="../lessons/graphics-and-visualization-5-4.html"><span class="lesson-number">5.4</span><span>人机交互、可用性测试与无障碍设计</span></a></li></ol></details><details><summary>第 6 章 · 交付可读的可视化</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-6-1.html"><span class="lesson-number">6.1</span><span>图形性能与可访问性</span></a></li><li><a href="../lessons/graphics-and-visualization-6-2.html"><span class="lesson-number">6.2</span><span>可视化验证与综合项目</span></a></li></ol></details><details><summary>第 7 章 · 物理渲染的采样与误差</summary><ol class="contents"><li><a href="../lessons/graphics-path-estimator.html"><span class="lesson-number">7.1</span><span>路径估计量的期望、偏差与方差</span></a></li><li><a href="../lessons/graphics-mis.html"><span class="lesson-number">7.2</span><span>多重重要性采样与方差比较</span></a></li><li><a href="../lessons/graphics-render-evidence.html"><span class="lesson-number">7.3</span><span>渲染基准、均方误差与计算预算</span></a></li></ol></details><details><summary>第 8 章 · 可视分析的任务设计与证据</summary><ol class="contents"><li><a href="../lessons/visualization-task-abstraction.html"><span class="lesson-number">8.1</span><span>任务抽象、视觉编码与任务适配</span></a></li><li><a href="../lessons/visualization-evaluation-design.html"><span class="lesson-number">8.2</span><span>对照评估、顺序效应与可用性</span></a></li><li><a href="../lessons/visualization-evidence-review.html"><span class="lesson-number">8.3</span><span>分层验证与适用范围</span></a></li><li><a href="../lessons/visualization-evidence-review-mastery.html"><span class="lesson-number">8.4</span><span>任务分层与视觉编码评估</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">光线追踪加速与包围体层次</a></li><li><a href="#method">包围体层次与射线区间求交</a></li><li><a href="#mechanism">子树剪枝、遍历代价与几何精确性</a></li><li><a href="#example">例题 · 轴对齐包围盒的可交参数区间</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.6</span> 光、材质与运动</p>
+        <h1>光线追踪加速与包围体层次</h1>
+        <p class="translation" lang="en">(Bounding Volume Hierarchies)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/graphics-and-visualization-3-2.html">《计算机图形学与可视化》3.3 光线追踪 (ray tracing) 中的求交、可见性与阴影</a></li><li><a href="../lessons/graphics-and-visualization-2-1.html">《计算机图形学与可视化》2.1 观察变换 (view transformation) 与投影 (projection)</a></li></ul></section><p><strong>包围体层次（bounding volume hierarchy，BVH）</strong>用树把几何图元按空间范围组织起来。每个内部节点的包围体包含其子树内所有图元。射线若与节点的包围体没有公共点，就可以一次排除整棵子树；相交则表示仍有候选，尚需做更细的测试。</p>
+<section class="topic" id="concept"><h2>光线追踪加速与包围体层次</h2><div class="formal definition">
+<h3>定义 3.6.1</h3>
+<p>BVH 以层级包围体覆盖图元。内部结点盒须包住所有后代，叶子作精确求交。常见轴对齐盒可逐轴求射线在两个平面间的参数区间，并取三轴区间交集。</p>
+</div>
+</section><section class="topic" id="method"><h2>包围体层次与射线区间求交</h2><p>从根测试，盒子不交或最近可入参数已大于当前命中距离即剪枝。优先遍历较近子盒可更早缩短上限；射线方向在某轴上的分量为零时，直接检查起点的该轴坐标是否落在条带内。</p>
+<p>对轴对齐盒，每个坐标轴的两个边界给出射线可能位于该轴范围内的一个参数区间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><msubsup><mi>t</mi><mi>j</mi><mo>&#x02212;</mo></msubsup><mo>&#x0002C;</mo><msubsup><mi>t</mi><mi>j</mi><mo>&#x0002B;</mo></msubsup><mo stretchy="false">]</mo></mrow></math></span>。与射线合法区间一并取交，若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>max</mo><mi>j</mi></msub><msubsup><mi>t</mi><mi>j</mi><mo>&#x02212;</mo></msubsup><mo>&#x0003E;</mo><msub><mo>min</mo><mi>j</mi></msub><msubsup><mi>t</mi><mi>j</mi><mo>&#x0002B;</mo></msubsup></mrow></math></span> 则无法命中盒。若方向在某轴上为零，射线在该轴的坐标恒定，该轴或者不限制参数，或者直接排除整个盒。</p>
+</section><section class="topic" id="mechanism"><h2>子树剪枝、遍历代价与几何精确性</h2><p>若射线与盒子完全不交，盒内所有三角形也不交，可安全剪枝；若盒子相交，仍可能穿过三角形之间的空隙，不能立刻宣布命中。将每轴允许的 t 区间与正向射线区间相交，再同当前最近命中的参数上限求交。若方向某分量为零，其坐标在条带外就全不可能，在条带内则该轴不进一步限制 t。</p>
+<p>将树分得更细会减少叶中的图元测试，却增加节点遍历及存储。若相邻子盒重叠严重，一条射线可能访问两个子树，遍历无法保证总是对数复杂度。数值上应让包围体保守覆盖真实几何：稍宽的盒增加工作量，漏掉几何的盒却会造成错误的可见性结论。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>轴对齐包围盒的可交参数区间</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>盒 x∈[1,3]、y∈[2,4]、z∈[0,1]，射线 o=(0,0,0.5)，d=(1,1,0)，t≥0。按轴求可行参数区间。射线是否与盒相交，是否还须检验盒内图元？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>x 允许 t∈[1,3]，y 允许 [2,4]，z 方向为零且 0.5 在条带内，无额外限制。交集 [2,3] 非空，须继续测试盒内图元。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习 · 平行却在外</h3>
+<p>保持盒子的范围和射线方向不变，只把起点的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math></span> 坐标改为 2。此时射线还有机会进入盒子吗？利用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math></span> 方向分量为零的条件说明理由。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>z 恒为 2，永不进入 [0,1]，整盒可跳过，无需做除零计算。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.6 光线追踪加速与包围体层次</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/graphics-and-visualization-3-2.html">3.3 光线追踪中的求交、可见性与阴影<span>计算机图形学与可视化 · 先修</span></a><a class="graph-neighbor" href="../lessons/graphics-and-visualization-2-1.html">2.1 观察变换与投影<span>计算机图形学与可视化 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-3-1.html">3.1 有序数组的二分查找、二叉搜索树与树遍历<span>数据结构与算法 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>命中盒为何不能直接返回命中物体？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>盒通常含空空间，只提供必要条件。叶内仍需与真实三角形或曲面求精确交点。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

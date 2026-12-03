@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.3 故障恢复实验与读写历史 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.3 故障恢复实验与读写历史</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-linearizability.html">4.2 线性一致性、真实时间约束与并发历史<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-deduplication.html">2.3 请求标识、去重记录与重试语义<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-consensus.html">3.3 Raft 共识、任期与提交索引<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-service-proof.html">《分布式系统》7.6 协议验收 (protocol acceptance) 与证据对应 (evidence traceability)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details open><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">故障恢复实验与读写历史</a></li><li><a href="#method">实验窗口、操作标识与可观测历史</a></li><li><a href="#mechanism">断连调用的多种合法结局</a></li><li><a href="#example">例题 · 连接中断后的操作历史</a></li><li><a href="#exercise">练习 · 已确认写入丢失的安全性</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.3</span> 分布式作业与验证</p>
+        <h1>故障恢复实验与读写历史</h1>
+        <p class="translation" lang="en">(Fault Experiments and Histories)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/distributed-linearizability.html">《分布式系统》4.2 线性一致性 (linearizability)、真实时间约束 (real-time order) 与并发历史 (concurrent history)</a></li><li><a href="../lessons/distributed-deduplication.html">《分布式系统》2.3 请求标识 (request identifier)、去重记录 (deduplication record) 与重试语义 (retry semantics)</a></li><li><a href="../lessons/distributed-consensus.html">《分布式系统》3.3 Raft 共识 (Raft consensus)、任期 (term) 与提交索引 (commit index)</a></li></ul></section><p><strong>故障实验</strong>　故障实验（fault experiment）在指定系统模型中安排进程或信道在可观测边界失效，记录故障前后的调用、应答及恢复状态。实验的判断标准应来自对象规约，否则“服务恢复”这个观察无法区分已确认写丢失、重复生效或暂时读取旧值。</p>
+<section class="topic" id="concept"><h2>故障恢复实验与读写历史</h2><div class="formal definition">
+<h3>定义 6.3.1</h3>
+<p>故障实验按明确模型安排暂停、延迟或重启，采集每个操作的调用、响应、参数、返回值及客户端身份。结果未知的调用与明确失败不可合并。</p>
+</div>
+<p>“关掉一台机器后仍可用”需要说明关的是谁、客户知道哪些操作完成，以及重启后读到了什么。</p>
+</section><section class="topic" id="method"><h2>实验窗口、操作标识与可观测历史</h2><p>先为单一对象写串行规格，再用确定的事件边界安排故障。保留完整历史、随机种子及已确认持久位置，按安全性与恢复时间分别判断。</p>
+<p>固定一笔带唯一标识的写入，在它持久提交后、应答送达前断开实验连接。客户端可能只看到超时。恢复后分别检查业务效果是否只发生一次、同号重试是否返回相容结果，以及已经向其他客户确认的读是否仍能解释。若提交边界看不到，应将该调用标为结局未知，并在检查时保留所有可能的完成方式。</p>
+<p><strong>可复验条件</strong>　记录模型版本、启动状态、操作输入、故障触发条件和事件顺序。只保留墙钟截图容易混淆来自不同节点的极近事件。可利用调用号和消息因果边恢复必须满足的次序，同时给真正并发的事件留出多种排列。</p>
+</section><section class="topic" id="mechanism"><h2>断连调用的多种合法结局</h2><p>以计数器初值 0、操作 K 加一为例，在服务端持久提交后而回复前切断响应，再重启并读取。观察到 1 说明 K 可能已经生效，但只凭这个读还不能推断去重表是否健全。再次用同号 K 提交并检查结果及计数仍为 1，才直接覆盖“未知结果后的同号重试”这部分承诺。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>连接中断后的操作历史</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>计数初值 0，增一请求发出后无回复；重连读到 1。随后客户用新号再加，读到 2。两次读取能否证明同一请求被重复执行？如何区别首次未知与第二个逻辑操作？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>第一笔可能已执行，读到 1 提供证据。第二笔用新号是另一逻辑操作；仅凭首次无回复不能声称系统多执行一次。同号重试的约定应另验。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 已确认写入丢失的安全性</h2><section class="practice">
+<p>系统承诺，在约定的故障恢复后仍保留已确认的写，并提供线性一致的读。一次写 7 已获持久确认，随后发生约定范围内的故障。恢复后才发起的读返回初值 0，期间无其他写。这段历史符合承诺吗？哪两个事件的先后关系决定结论？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>若承诺持久且线性一致，并且故障在约定范围内，这条历史直接反例，保留写确认与读起点的时间关系。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.3 故障恢复实验与读写历史</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-linearizability.html">4.2 线性一致性、真实时间约束与并发历史<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-deduplication.html">2.3 请求标识、去重记录与重试语义<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-consensus.html">3.3 Raft 共识、任期与提交索引<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-service-proof.html">《分布式系统》7.6 协议验收 (protocol acceptance) 与证据对应 (evidence traceability)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>实验过了三次能否证明任意消息顺序下安全？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>样本只覆盖有限调度。安全论断还需协议不变式、模型检查范围或其他普适证明。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

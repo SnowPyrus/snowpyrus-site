@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.2 综合项目与可运行的小语言 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.2 综合项目与可运行的小语言</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-principles-7-1.html">7.1 编译测试、差分测试与可复现诊断<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/compiler-principles-5-1.html">5.1 常量传播、死代码消除与优化验证<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-7-5.html">3.2 类型系统、静态检查与语言范式<span>编译原理 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/compiler-principles.html">编译原理</a></h2>
+      <details><summary>第 1 章 · 从程序文本到执行</summary><ol class="contents"><li><a href="../lessons/compiler-principles-1-1.html"><span class="lesson-number">1.1</span><span>编译器、解释器与程序输入输出</span></a></li><li><a href="../lessons/compiler-principles-1-2.html"><span class="lesson-number">1.2</span><span>前端、中端与后端</span></a></li><li><a href="../lessons/compiler-principles-1-3.html"><span class="lesson-number">1.3</span><span>语义保持与可观察行为</span></a></li></ol></details><details><summary>第 2 章 · 词法与语法分析</summary><ol class="contents"><li><a href="../lessons/compiler-principles-2-1.html"><span class="lesson-number">2.1</span><span>词法分析、词法单元与正则表达式</span></a></li><li><a href="../lessons/computer-systems-7-1.html"><span class="lesson-number">2.2</span><span>语法分析、上下文无关文法与抽象语法树</span></a></li><li><a href="../lessons/compiler-principles-2-3.html"><span class="lesson-number">2.3</span><span>递归下降、预测分析与移进归约</span></a></li></ol></details><details><summary>第 3 章 · 名字、类型与语义</summary><ol class="contents"><li><a href="../lessons/compiler-principles-3-1.html"><span class="lesson-number">3.1</span><span>作用域、名字绑定与符号表</span></a></li><li><a href="../lessons/computer-systems-7-5.html"><span class="lesson-number">3.2</span><span>类型系统、静态检查与语言范式</span></a></li><li><a href="../lessons/computer-systems-7-2.html"><span class="lesson-number">3.3</span><span>解释执行、求值与运行时状态</span></a></li></ol></details><details><summary>第 4 章 · 中间表示与程序分析</summary><ol class="contents"><li><a href="../lessons/computer-systems-7-3.html"><span class="lesson-number">4.1</span><span>中间表示、基本块与控制流图</span></a></li><li><a href="../lessons/compiler-principles-4-2.html"><span class="lesson-number">4.2</span><span>支配关系与静态单赋值</span></a></li><li><a href="../lessons/compiler-principles-4-3.html"><span class="lesson-number">4.3</span><span>数据流分析、活跃变量与不动点</span></a></li></ol></details><details><summary>第 5 章 · 优化与正确性</summary><ol class="contents"><li><a href="../lessons/compiler-principles-5-1.html"><span class="lesson-number">5.1</span><span>常量传播、死代码消除与优化验证</span></a></li><li><a href="../lessons/compiler-principles-5-2.html"><span class="lesson-number">5.2</span><span>别名分析与副作用</span></a></li><li><a href="../lessons/compiler-principles-5-3.html"><span class="lesson-number">5.3</span><span>循环不变代码外提与性能测量</span></a></li></ol></details><details><summary>第 6 章 · 目标代码与运行时</summary><ol class="contents"><li><a href="../lessons/compiler-principles-6-1.html"><span class="lesson-number">6.1</span><span>指令选择与目标指令集</span></a></li><li><a href="../lessons/compiler-principles-6-2.html"><span class="lesson-number">6.2</span><span>寄存器分配、溢出到栈与调用约定</span></a></li><li><a href="../lessons/computer-systems-7-4.html"><span class="lesson-number">6.3</span><span>目标代码、链接、装载与运行时</span></a></li><li><a href="../lessons/compiler-principles-6-4.html"><span class="lesson-number">6.4</span><span>堆管理与垃圾回收</span></a></li></ol></details><details open><summary>第 7 章 · 综合实验</summary><ol class="contents"><li><a href="../lessons/compiler-principles-7-1.html"><span class="lesson-number">7.1</span><span>编译测试、差分测试与可复现诊断</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.2</span><span>综合项目与可运行的小语言</span></a></li></ol></details><details><summary>第 8 章 · 中间表示的优化正确性</summary><ol class="contents"><li><a href="../lessons/compiler-ssa-invariants.html"><span class="lesson-number">8.1</span><span>支配边界、φ 节点与 SSA 不变式</span></a></li><li><a href="../lessons/compiler-dataflow-fixedpoint.html"><span class="lesson-number">8.2</span><span>格、单调框架与迭代不动点</span></a></li><li><a href="../lessons/compiler-transform-safety.html"><span class="lesson-number">8.3</span><span>变换前提、副作用与已定义行为</span></a></li><li><a href="../lessons/compiler-translation-validation.html"><span class="lesson-number">8.4</span><span>翻译验证与有界等价检查</span></a></li><li><a href="../lessons/compiler-pass-study.html"><span class="lesson-number">8.5</span><span>优化验证报告与性能回归</span></a></li><li><a href="../lessons/compiler-pass-study-mastery.html"><span class="lesson-number">8.6</span><span>位向量语义与带前提的优化</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">综合项目与可运行的小语言</a></li><li><a href="#method">抽象语法、栈机指令与编译契约</a></li><li><a href="#mechanism">表达式翻译的结构归纳</a></li><li><a href="#example">例题 · 小语言编译的端到端运行</a></li><li><a href="#implementation">小语言的解释与执行实现</a></li><li><a href="#exercise">练习 · 未声明名字的诊断位置</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.2</span> 综合实验</p>
+        <h1>综合项目与可运行的小语言</h1>
+        <p class="translation" lang="en">(A Runnable Small Language)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/compiler-principles-7-1.html">《编译原理》7.1 编译测试 (compiler testing)、差分测试 (differential testing) 与可复现诊断</a></li><li><a href="../lessons/compiler-principles-5-1.html">《编译原理》5.1 常量传播 (constant propagation)、死代码消除 (dead-code elimination) 与优化验证 (optimization validation)</a></li><li><a href="../lessons/computer-systems-7-5.html">《编译原理》3.2 类型系统 (type system)、静态检查 (static checking) 与语言范式 (programming paradigm)</a></li></ul></section><p><strong>小语言的语义链</strong>　一门可运行的小语言至少需要语法、静态约束、运行语义和目标机模型。端到端编译把源文本一路映到可执行表示。若先写一个按抽象语法树求值的参考解释器，就能为后续栈机后端提供可逐个表达式比较的参照。</p>
+<section class="topic" id="concept"><h2>综合项目与可运行的小语言</h2><div class="formal definition">
+<h3>定义 7.2.1</h3>
+<p>语言规格至少定义词法、产生式、词法作用域、值域、错误和可观察输出。实现可为解析器加解释器，亦可再编到栈式代码，二者可互为对照。</p>
+</div>
+<p>做一门可运行的小语言，最先应交付的是一条可以从文本一路检查到输出的最小语义链。</p>
+</section><section class="topic" id="method"><h2>抽象语法、栈机指令与编译契约</h2><p>取整数、let、加乘和 print 作为子集。把 AST 编为后缀栈指令，二元运算弹两个数并压结果；验证每个表达式净增加一格，每个打印语句消费一格。</p>
+<p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为表达式 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi></mrow></math></span> 的栈机代码，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 为任意已有栈。需要证明执行 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 会保留 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 的全部内容，并在其顶端增加 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi></mrow></math></span> 的值。常量编译为压栈，直接满足命题。对于减法，先编译左项再编译右项，归纳假设得到两个顺序明确的操作数，再按“先弹出的是右操作数”执行减法。</p>
+<p>只验证空栈上的正确性不足以支持递归组合，因为右项运行时栈上还保留着左项。将命题加强到“对每个初始栈”后，归纳便可直接应用。加入变量或副作用后，还要把环境、存储和输出轨迹的关系写入契约。</p>
+</section><section class="topic" id="mechanism"><h2>表达式翻译的结构归纳</h2><p>一个整数字面量生成 PUSH，在任意入口栈高度 h 上离开时为 h＋1，且只追加它的值。对加法先编左式，高度 h＋1；再编右式，高度 h＋2；ADD 弹两个且压一个，回到 h＋1。乘法同理。这同时说明编译出的纯表达式不会从调用者原栈偷取操作数。再检验 STORE 和 PRINT 消耗一项，每条完整语句可回到入口高度。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>小语言编译的端到端运行</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>源程序 let x=2+3；print(x×4)。给出栈指令与输出。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>依次执行 PUSH 2、PUSH 3、ADD、STORE x，环境 x=5。再 LOAD x、PUSH 4、MUL、PRINT，打印 20，栈回空。解释器按同一 AST 同样得 20。</p>
+</section>
+</div>
+</section><section class="topic" id="implementation"><h2>小语言的解释与执行实现</h2><p>以下代码可直接用 Python 3 执行。源文本用半角分号分隔语句，以星号写乘法，变量名从小写字母开始。程序复用 Python 对整数表达式的解析，只接受指定 AST 节点，然后自行生成并执行栈指令。全部语句通过前端检查后才开始输出，整数按任意精度计算。</p>
+<pre><code class="language-python">import ast
+import re
+
+def compile_program(source):
+    instructions = []
+    declared = set()
+
+    def expression(node):
+        if isinstance(node, ast.Constant) and type(node.value) is int:
+            instructions.append((&quot;PUSH&quot;, node.value))
+        elif isinstance(node, ast.Name):
+            if node.id not in declared:
+                raise ValueError(f&quot;未声明的名字 {node.id}&quot;)
+            instructions.append((&quot;LOAD&quot;, node.id))
+        elif isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Mult)):
+            expression(node.left)
+            expression(node.right)
+            instructions.append((&quot;ADD&quot; if isinstance(node.op, ast.Add) else &quot;MUL&quot;, None))
+        else:
+            raise ValueError(&quot;本语言只支持整数、变量、加法和乘法&quot;)
+
+    for statement in source.split(&quot;;&quot;):
+        statement = statement.strip()
+        if not statement:
+            continue
+        binding = re.fullmatch(r&quot;let\s+([a-z][a-z0-9]*)\s*=\s*(.+)&quot;, statement)
+        output = re.fullmatch(r&quot;print\s*\((.+)\)&quot;, statement)
+        if binding:
+            name, text = binding.groups()
+            if name in declared or name in {&quot;let&quot;, &quot;print&quot;}:
+                raise ValueError(f&quot;不能声明 {name}&quot;)
+            expression(ast.parse(text, mode=&quot;eval&quot;).body)
+            instructions.append((&quot;STORE&quot;, name))
+            declared.add(name)
+        elif output:
+            expression(ast.parse(output[1], mode=&quot;eval&quot;).body)
+            instructions.append((&quot;PRINT&quot;, None))
+        else:
+            raise ValueError(f&quot;无效语句 {statement}&quot;)
+    return instructions
+
+def run(instructions):
+    stack, memory, output = [], {}, []
+    for op, arg in instructions:
+        if op == &quot;PUSH&quot;:
+            stack.append(arg)
+        elif op == &quot;LOAD&quot;:
+            stack.append(memory[arg])
+        elif op == &quot;STORE&quot;:
+            memory[arg] = stack.pop()
+        elif op == &quot;PRINT&quot;:
+            output.append(stack.pop())
+        elif op in {&quot;ADD&quot;, &quot;MUL&quot;}:
+            right, left = stack.pop(), stack.pop()
+            stack.append(left + right if op == &quot;ADD&quot; else left * right)
+        else:
+            raise ValueError(f&quot;未知指令 {op}&quot;)
+    assert not stack
+    return output
+
+program = &quot;let x=2+3; print(x*4); print(2+3*4)&quot;
+assert run(compile_program(program)) == [20, 14]
+print(run(compile_program(program)))
+</code></pre>
+<p>运行得到 [20, 14]。把最后一项改为 print((2+3)*4) 会得到 [20, 20]。若将源文本换成 print(y)，前端会在生成完整指令序列之前指出 y 未声明。</p>
+</section><section class="topic" id="exercise"><h2>练习 · 未声明名字的诊断位置</h2><section class="practice">
+<p>程序 print(y) 中 y 从未声明，规格规定须静态诊断，能用运行时默认零吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。应在名字解析阶段报告 y 的位置，阻止按有效程序继续执行，否则改变语言合同。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.2 综合项目与可运行的小语言</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-principles-7-1.html">7.1 编译测试、差分测试与可复现诊断<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/compiler-principles-5-1.html">5.1 常量传播、死代码消除与优化验证<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-7-5.html">3.2 类型系统、静态检查与语言范式<span>编译原理 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>怎样检验“乘法优先于加法”跨过所有实现阶段仍成立？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>对 print(2+3×4) 检查语法树根为加，再查字节码先乘后加，最后输出 14，并与加括号的对照比较。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.3 Wald 检验、得分检验与似然比检验 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.3 Wald 检验、得分检验与似然比检验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/statistics-delta-method.html">6.2 Delta 方法与渐近正态<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-9.html">3.2 假设检验、检验功效与多重比较<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistics-most-powerful-test.html">3.4 Neyman–Pearson 引理与有限样本功效<span>数理统计 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/statistics-inference-audit-mastery.html">《数理统计》6.5 区间覆盖率的精确枚举 (exact coverage enumeration)</a></li><li><a href="../lessons/statistics-inference-audit.html">《数理统计》6.6 覆盖率实验 (coverage experiment) 与区间有效性 (interval validity)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematical-statistics.html">数理统计</a></h2>
+      <details><summary>第 1 章 · 总体、样本与估计误差</summary><ol class="contents"><li><a href="../lessons/mathematics-5-6.html"><span class="lesson-number">1.1</span><span>统计估计与抽样误差</span></a></li><li><a href="../lessons/statistics-sampling-distributions.html"><span class="lesson-number">1.2</span><span>抽样分布、标准误与枢轴量</span></a></li></ol></details><details><summary>第 2 章 · 点估计、似然与后验</summary><ol class="contents"><li><a href="../lessons/statistics-moments.html"><span class="lesson-number">2.1</span><span>矩估计、一致性与均方误差</span></a></li><li><a href="../lessons/mathematics-5-7.html"><span class="lesson-number">2.2</span><span>似然、最大似然估计与贝叶斯估计</span></a></li><li><a href="../lessons/statistics-information.html"><span class="lesson-number">2.3</span><span>充分统计量与费希尔信息</span></a></li><li><a href="../lessons/statistics-estimator-efficiency.html"><span class="lesson-number">2.4</span><span>Rao–Blackwell 改进与 Cramér–Rao 下界</span></a></li></ol></details><details><summary>第 3 章 · 区间、检验与不确定性</summary><ol class="contents"><li><a href="../lessons/mathematics-5-8.html"><span class="lesson-number">3.1</span><span>置信区间与可信区间</span></a></li><li><a href="../lessons/mathematics-5-9.html"><span class="lesson-number">3.2</span><span>假设检验、检验功效与多重比较</span></a></li><li><a href="../lessons/statistics-bootstrap.html"><span class="lesson-number">3.3</span><span>自助法与重抽样区间</span></a></li><li><a href="../lessons/statistics-most-powerful-test.html"><span class="lesson-number">3.4</span><span>Neyman–Pearson 引理与有限样本功效</span></a></li></ol></details><details><summary>第 4 章 · 回归与多元统计</summary><ol class="contents"><li><a href="../lessons/statistics-regression-inference.html"><span class="lesson-number">4.1</span><span>线性回归推断与残差诊断</span></a></li><li><a href="../lessons/mathematics-5-10.html"><span class="lesson-number">4.2</span><span>多元分布、协方差矩阵与收缩估计</span></a></li></ol></details><details><summary>第 5 章 · 采样、近似与计算推断</summary><ol class="contents"><li><a href="../lessons/mathematics-5-12.html"><span class="lesson-number">5.1</span><span>伪随机数发生器与随机性检验</span></a></li><li><a href="../lessons/statistics-bayesian-predictive.html"><span class="lesson-number">5.2</span><span>后验预测分布与预测检验</span></a></li><li><a href="../lessons/mathematics-10-7.html"><span class="lesson-number">5.3</span><span>马尔可夫链蒙特卡罗与采样诊断</span></a></li><li><a href="../lessons/mathematics-10-8.html"><span class="lesson-number">5.4</span><span>变分推断与证据下界</span></a></li></ol></details><details open><summary>第 6 章 · 估计量的极限与推断失效</summary><ol class="contents"><li><a href="../lessons/statistics-m-estimation.html"><span class="lesson-number">6.1</span><span>M 估计、一致性与渐近线性展开</span></a></li><li><a href="../lessons/statistics-delta-method.html"><span class="lesson-number">6.2</span><span>Delta 方法与渐近正态</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.3</span><span>Wald 检验、得分检验与似然比检验</span></a></li><li><a href="../lessons/statistics-sandwich.html"><span class="lesson-number">6.4</span><span>模型失配与三明治方差</span></a></li><li><a href="../lessons/statistics-inference-audit-mastery.html"><span class="lesson-number">6.5</span><span>区间覆盖率的精确枚举</span></a></li><li><a href="../lessons/statistics-inference-audit.html"><span class="lesson-number">6.6</span><span>覆盖率实验与区间有效性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">Wald、得分与似然比统计量的局部等价</a></li><li><a href="#example">例题 · 已知方差的正态均值检验</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.3</span> 估计量的极限与推断失效</p>
+        <h1>Wald 检验、得分检验与似然比检验</h1>
+        <p class="translation" lang="en">(Wald test, score test, and likelihood ratio test)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/statistics-delta-method.html">《数理统计》6.2 Delta 方法 (delta method) 与渐近正态 (asymptotic normality)</a></li><li><a href="../lessons/mathematics-5-9.html">《数理统计》3.2 假设检验 (hypothesis testing)、检验功效 (power) 与多重比较 (multiple comparisons)</a></li><li><a href="../lessons/statistics-most-powerful-test.html">《数理统计》3.4 Neyman–Pearson 引理与有限样本功效</a></li></ul></section><p><strong>三种证据</strong>　Wald 检验量化无约束估计与零假设之间的标准化距离，得分检验检查零假设处对数似然的斜率，似然比检验比较约束与无约束最大对数似然。它们在常规内部参数的光滑模型中具有一致的局部二阶解释。</p>
+<section class="topic" id="method"><h2>Wald、得分与似然比统计量的局部等价</h2><p><strong>原假设的位置</strong>　若参数限制在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mo>&#x0221E;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span> 而零假设处于端点，即使无约束拟合希望取负数，受约束估计也会停在零。这会改变局部似然比的参考分布。使用通常的卡方近似前，应检查真值在参数空间内部、信息矩阵非奇异及模型局部可识别等条件。有限样本中三项检验给不同结果并不构成逻辑矛盾。</p>
+<p><strong>二次近似</strong>　在单参数模型中，记零值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B8;</mi><mn>0</mn></msub></mrow></math></span> 的得分为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span>、正信息量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span>。若对数似然局部近似 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x02113;</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003B8;</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02248;</mo><mi>&#x02113;</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003B8;</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>U</mi><mi>h</mi><mo>&#x02212;</mo><mi>I</mi><msup><mi>h</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，最优增量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x02248;</mo><mi>U</mi><mo>&#x0002F;</mo><mi>I</mi></mrow></math></span>。似然比的二倍增益约为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>U</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mi>I</mi></mrow></math></span>，也等于得分统计量，并近似于 Wald 的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>&#x003B8;</mi><mo>&#x0005E;</mo></mover><mo>&#x02212;</mo><msub><mi>&#x003B8;</mi><mn>0</mn></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>。在可识别、信息非奇异及其余正则条件下，零假设下极限为一自由度卡方。参数位于边界或模型不可识别时，这一局部图景和参考分布都要重新论证。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>已知方差的正态均值检验</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>独立正态观测 25 个，已知标准差 2，样本均值 0.8，检验总体均值为 0。分别计算 Wald 平方、得分检验统计量及两倍对数似然比，比较三者。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>标准误为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002F;</mo><mn>5</mn><mo>&#x0003D;</mo><mn>0.4</mn></mrow></math></span>，Wald 平方为 4。零值得分 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>25</mn><mo stretchy="false">&#x00028;</mo><mn>0.8</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>5</mn></mrow></math></span>，信息 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>25</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>6.25</mn></mrow></math></span>，得分平方除信息也为 4。对数似然对均值恰为二次，两倍极值差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>25</mn><mo stretchy="false">&#x00028;</mo><mn>0.8</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>4</mn></mrow></math></span>。本例三者精确一致。</p>
+<p>可以在同一条抛物线上定位三个量。忽略与均值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 无关的常数，对数似然为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x02113;</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>25</mn><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo>&#x02212;</mo><mn>0.8</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002F;</mo><mn>8</mn></mrow></math></span>。峰顶距零点的横向距离是 0.8，Wald 用其标准误作单位；零点处的切线斜率为 5，得分检验用信息量给斜率归一；似然比则读两处的纵向落差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x02113;</mi><mo stretchy="false">&#x00028;</mo><mn>0.8</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>&#x02113;</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn></mrow></math></span> 再乘二。三种读法能在此例精确换算，靠的是抛物线曲率恒定。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若参数模型有许多干扰参数，只愿拟合零假设模型，三种方法哪一种最合适？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>得分检验可在受限拟合处计算，并用已调整干扰参数的有效信息校准。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.3 Wald 检验、得分检验与似然比检验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/statistics-delta-method.html">6.2 Delta 方法与渐近正态<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-9.html">3.2 假设检验、检验功效与多重比较<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistics-most-powerful-test.html">3.4 Neyman–Pearson 引理与有限样本功效<span>数理统计 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/statistics-inference-audit-mastery.html">《数理统计》6.5 区间覆盖率的精确枚举 (exact coverage enumeration)</a></li><li><a href="../lessons/statistics-inference-audit.html">《数理统计》6.6 覆盖率实验 (coverage experiment) 与区间有效性 (interval validity)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>似然比为什么乘以 2？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>二次展开的对数似然差带 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，乘 2 后与标准正态变量的平方对应。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

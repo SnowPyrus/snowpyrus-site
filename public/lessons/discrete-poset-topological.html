@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 哈斯图、线性扩张与有向无环图的拓扑序 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 哈斯图、线性扩张与有向无环图的拓扑序</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-2-5.html">4.1 偏序与等价关系<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-2.html">5.2 拓扑排序与有向无环图<span>数据结构与算法 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-posets-width.html">《离散数学》5.4 链分解 (chain decomposition)、反链 (antichain) 与 Dilworth 定理 (Dilworth&#x27;s theorem)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/discrete-mathematics.html">离散数学</a></h2>
+      <details><summary>第 1 章 · 怎样计数与写递推</summary><ol class="contents"><li><a href="../lessons/mathematics-2-1.html"><span class="lesson-number">1.1</span><span>组合计数</span></a></li><li><a href="../lessons/discrete-comb-exclusion.html"><span class="lesson-number">1.2</span><span>容斥原理与鸽巢原理</span></a></li><li><a href="../lessons/mathematics-2-2.html"><span class="lesson-number">1.3</span><span>递推关系</span></a></li><li><a href="../lessons/discrete-generating-functions.html"><span class="lesson-number">1.4</span><span>生成函数与系数提取</span></a></li></ol></details><details><summary>第 2 章 · 整除与有限周期</summary><ol class="contents"><li><a href="../lessons/mathematics-2-4.html"><span class="lesson-number">2.1</span><span>整除与模运算</span></a></li><li><a href="../lessons/discrete-modular-congruences.html"><span class="lesson-number">2.2</span><span>线性同余方程与中国剩余定理</span></a></li></ol></details><details><summary>第 3 章 · 图、树与匹配</summary><ol class="contents"><li><a href="../lessons/mathematics-2-3.html"><span class="lesson-number">3.1</span><span>图的路径、连通分量与树</span></a></li><li><a href="../lessons/discrete-graph-matching.html"><span class="lesson-number">3.2</span><span>二分图、匹配与 Hall 条件</span></a></li></ol></details><details open><summary>第 4 章 · 关系、偏序与依赖</summary><ol class="contents"><li><a href="../lessons/mathematics-2-5.html"><span class="lesson-number">4.1</span><span>偏序与等价关系</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>哈斯图、线性扩张与有向无环图的拓扑序</span></a></li></ol></details><details><summary>第 5 章 · 从递推公式到组合与图的定理</summary><ol class="contents"><li><a href="../lessons/discrete-counting-bijections.html"><span class="lesson-number">5.1</span><span>双射证明与双重计数</span></a></li><li><a href="../lessons/discrete-generating-recurrence.html"><span class="lesson-number">5.2</span><span>有理生成函数与线性递推</span></a></li><li><a href="../lessons/discrete-matching-proof.html"><span class="lesson-number">5.3</span><span>Hall 婚配定理与增广路</span></a></li><li><a href="../lessons/discrete-posets-width.html"><span class="lesson-number">5.4</span><span>链分解、反链与 Dilworth 定理</span></a></li><li><a href="../lessons/discrete-extremal-counting.html"><span class="lesson-number">5.5</span><span>极值图、平均度与计数下界</span></a></li><li><a href="../lessons/discrete-extremal-counting-mastery.html"><span class="lesson-number">5.6</span><span>匹配存在性的构造证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">覆盖关系与拓扑排序</a></li><li><a href="#example">例题 · 工序依赖的拓扑序</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 关系、偏序与依赖</p>
+        <h1>哈斯图、线性扩张与有向无环图的拓扑序</h1>
+        <p class="translation" lang="en">(Hasse diagram, linear extension, and topological order)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-2-5.html">《离散数学》4.1 偏序 (partial order) 与等价关系 (equivalence relation)</a></li></ul></section><p><strong>从局部约束到全序</strong>　偏序的线性扩张（linear extension）是一个与全部既有先后关系相容的全序。哈斯图只保留覆盖关系，省略的传递边仍可由有向路径推回。对有限有向无环图，同一问题称为拓扑排序（topological ordering）。</p>
+<p>覆盖关系是最小的严格先后约束。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003C;</mo><mi>b</mi></mrow></math></span> 且不存在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003C;</mo><mi>c</mi><mo>&#x0003C;</mo><mi>b</mi></mrow></math></span>，就称 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 覆盖 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>。</p>
+<section class="topic" id="method"><h2>覆盖关系与拓扑排序</h2><p>对一般有向无环图也可给出拓扑序。反复取入度为零的顶点、输出它并删除其出边。有限无环图必有此点，否则从任一点一直逆向追踪最终会重复顶点，形成环。</p>
+<p><strong>源点存在性</strong>　若有限有向图中的每个点都有前驱，从任一顶点不断逆向追踪，有限性迫使某个顶点再次出现，从而得到有向环。无环图因此至少有一个入度为零的点。将它放在序列最前，删除它和发出的边，剩余子图仍无环，对顶点数归纳便得到拓扑序。若某一步出现两个可选源点，它们之间当前没有先后约束，两种选择都能延续成合法排序。反过来，任何有向环都要求某点在自己之前出现，因而仅一条环就足以证实约束不相容。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>工序依赖的拓扑序</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>要求 A 先于 B 和 C，B、C 都先于 D。列出所有线性扩张，并说明哈斯图中是否画 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x02192;</mo><mi>D</mi></mrow></math></span>。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>起初只有 A 入度零，删 A 后 B、C 同时可选。先 B 后 C 或先 C 后 B，末尾都只能 D，故为 ABCD、ACBD。A 小于 D 可经中间点推出，哈斯图省略该边。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>补充 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo>&#x02192;</mo><mi>B</mi></mrow></math></span> 后，取点算法在哪一步停住？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>可取 A、C，随后 B 等 D、D 又等 B，剩余子图无入度零顶点。新增边与原边构成环。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 哈斯图、线性扩张与有向无环图的拓扑序</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-2-5.html">4.1 偏序与等价关系<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-2.html">5.2 拓扑排序与有向无环图<span>数据结构与算法 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-posets-width.html">《离散数学》5.4 链分解 (chain decomposition)、反链 (antichain) 与 Dilworth 定理 (Dilworth&#x27;s theorem)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>互不可比的 B、C 在一个拓扑序中仍有先后，能据此推断依赖吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不能。线性扩张必须选出一种次序，只有原关系或所有线性扩张共同强制的比较才反映必要先后。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

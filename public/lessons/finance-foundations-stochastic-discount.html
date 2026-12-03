@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.3 随机折现因子、Euler 方程与风险溢价 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 随机折现因子、Euler 方程与风险溢价</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-state-prices.html">5.1 状态价格、支付矩阵与可复制支付<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-risk-premium.html">《金融学基础》4.1 风险溢价 (risk premium) 与风险分担 (risk sharing)</a></li><li><a href="../lessons/finance-foundations-pricing-case.html">《金融学基础》5.4 统一估值 (consistent valuation) 与假设比较 (assumption comparison)</a></li><li><a href="../lessons/investments-sdf-moments.html">《投资学与资产定价》5.6 选读 · 定价矩条件 (pricing moment conditions) 与广义矩估计 (GMM)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/finance-foundations.html">金融学基础</a></h2>
+      <details><summary>第 1 章 · 金融问题怎样描述</summary><ol class="contents"><li><a href="../lessons/finance-foundations-decisions.html"><span class="lesson-number">1.1</span><span>金融决策、机会成本与资金约束</span></a></li><li><a href="../lessons/finance-foundations-cash-flows.html"><span class="lesson-number">1.2</span><span>现金流与现金流时间线</span></a></li></ol></details><details><summary>第 2 章 · 复利、现值与购买力</summary><ol class="contents"><li><a href="../lessons/finance-foundations-interest.html"><span class="lesson-number">2.1</span><span>单利、复利与有效利率</span></a></li><li><a href="../lessons/finance-foundations-present-value.html"><span class="lesson-number">2.2</span><span>现值、折现因子与年金</span></a></li><li><a href="../lessons/finance-foundations-real-rate.html"><span class="lesson-number">2.3</span><span>名义利率、实际利率与通货膨胀</span></a></li></ol></details><details><summary>第 3 章 · 金融工具与机构</summary><ol class="contents"><li><a href="../lessons/finance-foundations-claims.html"><span class="lesson-number">3.1</span><span>债权与股权的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）</span></a></li><li><a href="../lessons/finance-foundations-markets.html"><span class="lesson-number">3.2</span><span>一级市场、二级市场与金融中介</span></a></li></ol></details><details><summary>第 4 章 · 风险、定价与合同选择</summary><ol class="contents"><li><a href="../lessons/finance-foundations-risk-premium.html"><span class="lesson-number">4.1</span><span>风险溢价与风险分担</span></a></li><li><a href="../lessons/finance-foundations-no-arbitrage.html"><span class="lesson-number">4.2</span><span>一价定律、套利与复制</span></a></li><li><a href="../lessons/finance-foundations-case.html"><span class="lesson-number">4.3</span><span>情景估值与敏感性分析</span></a></li></ol></details><details open><summary>第 5 章 · 从无套利推导一般定价关系</summary><ol class="contents"><li><a href="../lessons/finance-foundations-state-prices.html"><span class="lesson-number">5.1</span><span>状态价格、支付矩阵与可复制支付</span></a></li><li><a href="../lessons/finance-foundations-market-completeness.html"><span class="lesson-number">5.2</span><span>市场完备性、套利分离与价格区间</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>随机折现因子、Euler 方程与风险溢价</span></a></li><li><a href="../lessons/finance-foundations-pricing-case.html"><span class="lesson-number">5.4</span><span>统一估值与假设比较</span></a></li><li><a href="../lessons/finance-foundations-pricing-case-mastery.html"><span class="lesson-number">5.5</span><span>三个状态中的无套利价格界</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">随机折现因子与 Euler 方程</a></li><li><a href="#derivation">期望收益与折现因子的协方差</a></li><li><a href="#example">同均值项目的状态定价</a></li><li><a href="#exercise">折现因子恒定的情形</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.3</span> 从无套利推导一般定价关系</p>
+        <h1>随机折现因子、Euler 方程与风险溢价</h1>
+        <p class="translation" lang="en">(Stochastic discount factors, Euler equations, and risk premiums)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/finance-foundations-state-prices.html">《金融学基础》5.1 状态价格 (state price)、支付矩阵 (payoff matrix) 与可复制支付 (replicable payoff)</a></li><li><a href="../lessons/mathematics-5-4.html">《概率论》3.1 联合分布 (joint distribution)、条件期望 (conditional expectation) 与协方差 (covariance)</a></li></ul></section><p><strong>随机折现</strong>　随机折现因子（stochastic discount factor）刻画不同状态的一元未来收入各自相当于多少今日价值。它使定价可以写成按实际概率求一次期望，同时保留收入发生在好状态还是坏状态的信息。</p>
+<section class="topic" id="method"><h2>随机折现因子与 Euler 方程</h2><p>设每种状态的真实概率为正，随机折现因子 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 为状态价格除以该状态概率。一项未来支付 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 的价格为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>m</mi><mi>X</mi><mo stretchy="false">]</mo></mrow></math></span>。若今天投入 1 元获得总回报 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span>，定价条件也称 Euler 方程，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>m</mi><mi>R</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>。无风险总回报 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>f</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>m</mi><mo stretchy="false">]</mo></mrow></math></span>；展开乘积期望得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>R</mi><mo stretchy="false">]</mo><mo>&#x02212;</mo><msub><mi>R</mi><mi>f</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo>&#x0002C;</mo><mi>R</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>m</mi><mo stretchy="false">]</mo></mrow></math></span>，这里用的是总回报而非百分比净收益。</p>
+<p><strong>与边际效用的联系</strong>　在两期消费模型中，投资者最大化 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo stretchy="false">&#x00028;</mo><msub><mi>c</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>&#x003B2;</mi><mi>E</mi><mo stretchy="false">[</mo><mi>u</mi><mo stretchy="false">&#x00028;</mo><msub><mi>c</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span>，可按现价 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 自由小幅增减一份终值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 的头寸。多买少量证券，今天少消费 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 对应的效用损失，交换明天不同状态中的额外消费。若最优选择在内部、效用可微且期望有限，一阶条件为</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>p</mi><mspace width="0.167em" /><msup><mi>u</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><msub><mi>c</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003B2;</mi><mi>E</mi><mo stretchy="false">[</mo><msup><mi>u</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><msub><mi>c</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mi>X</mi><mo stretchy="false">]</mo><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>因此可以用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x0003D;</mo><mi>&#x003B2;</mi><msup><mi>u</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><msub><mi>c</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msup><mi>u</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><msub><mi>c</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 定价。在边际效用递减时，消费困难的状态具有较高的边际效用，一笔在该状态支付的收入就更有价值。这是折现因子的一种经济来源。仅凭证券报价，无套利未必能唯一识别投资者的效用函数。<a href="https://home.uchicago.edu/~lhansen/Hansen-Renault4.pdf">Hansen 与 Renault，Pricing Kernels and Stochastic Discount Factors</a></p>
+</section><section class="topic" id="derivation"><h2>期望收益与折现因子的协方差</h2><p>单位投资的现价为 1，因此 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0003D;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>m</mi><mi>R</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>m</mi><mo stretchy="false">]</mo><mi>E</mi><mo stretchy="false">[</mo><mi>R</mi><mo stretchy="false">]</mo><mo>&#x0002B;</mo><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo>&#x0002C;</mo><mi>R</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。将风险资产换成确定回报 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>f</mi></msub></mrow></math></span> 时，协方差为零，得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0003D;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>m</mi><mo stretchy="false">]</mo><msub><mi>R</mi><mi>f</mi></msub></mrow></math></span>。两式相减并除以正数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>m</mi><mo stretchy="false">]</mo></mrow></math></span>，得到本节的风险溢价公式。若一个合约在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 大的状态恰好也支付得多，协方差为正；合同能在更有价值的状态提供收入，买方因而可以接受较低的平均回报。</p>
+</section><section class="topic" id="example"><h2>同均值项目的状态定价</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>景气、衰退各半。因子分别为 0.8 和 1.1。项目甲在两状态分别付 140 和 60 元，乙反过来付 60 和 140 元。求各自现价。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>甲价为 (0.8×140+1.1×60)/2=89 元，乙价为 (0.8×60+1.1×140)/2=101 元。两者期望给付同为 100 元，但乙在折现因子高的衰退状态多付，价值更高。甲的预期总回报约为 1.124，高于无风险总回报 1/0.95≈1.053。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>折现因子恒定的情形</h2><section class="practice">
+<h3>练习</h3>
+<p>如果两状态因子均改为 0.95，两个项目如何定价？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>各自都是 0.95×100=95 元。在这个模型中因子不随状态改变，与任何给付的协方差均为零。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 随机折现因子、Euler 方程与风险溢价</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-state-prices.html">5.1 状态价格、支付矩阵与可复制支付<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-risk-premium.html">《金融学基础》4.1 风险溢价 (risk premium) 与风险分担 (risk sharing)</a></li><li><a href="../lessons/finance-foundations-pricing-case.html">《金融学基础》5.4 统一估值 (consistent valuation) 与假设比较 (assumption comparison)</a></li><li><a href="../lessons/investments-sdf-moments.html">《投资学与资产定价》5.6 选读 · 定价矩条件 (pricing moment conditions) 与广义矩估计 (GMM)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么折现因子为 1.1 的衰退状态不构成确定套利？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>1.1 是只在该状态适用的折算权重，买到确定的 1 元还要对所有状态取期望。这里确定支付的今天价格为 0.95 元，不能无成本锁定衰退状态发生。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

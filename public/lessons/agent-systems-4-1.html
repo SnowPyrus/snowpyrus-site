@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.1 外部内容的信任边界与提示注入防护 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 外部内容的信任边界与提示注入防护</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-2-2.html">2.2 工具调用与参数模式<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-3-2.html">3.2 检索增强生成<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-1.html">4.1 威胁建模与信任边界<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-10-1.html">《计算机基础与系统》4.1 威胁建模 (threat modeling) 与信任边界 (trust boundary)</a></li><li><a href="../lessons/agent-systems-4-2.html">《智能体与安全》4.2 身份验证 (authentication) 与授权 (authorization)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/agent-systems-and-security.html">智能体与安全</a></h2>
+      <details><summary>第 1 章 · 读懂语言模型的输入与输出</summary><ol class="contents"><li><a href="../lessons/agent-systems-1-1.html"><span class="lesson-number">1.1</span><span>词元、分词与嵌入</span></a></li><li><a href="../lessons/agent-systems-1-2.html"><span class="lesson-number">1.2</span><span>位置编码与上下文窗口</span></a></li><li><a href="../lessons/agent-systems-1-3.html"><span class="lesson-number">1.3</span><span>注意力与多头注意力</span></a></li><li><a href="../lessons/agent-systems-1-4.html"><span class="lesson-number">1.4</span><span>仅解码器 Transformer与自回归生成</span></a></li><li><a href="../lessons/agent-systems-1-5.html"><span class="lesson-number">1.5</span><span>预训练、指令微调与偏好信号</span></a></li><li><a href="../lessons/agent-systems-1-6.html"><span class="lesson-number">1.6</span><span>上下文学习与参数更新</span></a></li></ol></details><details><summary>第 2 章 · 智能体怎样行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-2-1.html"><span class="lesson-number">2.1</span><span>智能体的观察、行动与反馈</span></a></li><li><a href="../lessons/agent-systems-2-2.html"><span class="lesson-number">2.2</span><span>工具调用与参数模式</span></a></li><li><a href="../lessons/agent-systems-minimal-tool.html"><span class="lesson-number">2.3</span><span>最小工具调用与验收用例</span></a></li><li><a href="../lessons/agent-systems-2-3.html"><span class="lesson-number">2.4</span><span>任务状态与持久化</span></a></li><li><a href="../lessons/agent-systems-2-4.html"><span class="lesson-number">2.5</span><span>任务分解与重新规划</span></a></li><li><a href="../lessons/agent-systems-2-5.html"><span class="lesson-number">2.6</span><span>工具调用失败、重试与状态核对</span></a></li><li><a href="../lessons/agent-systems-2-7.html"><span class="lesson-number">2.7</span><span>工作流、自治程度与执行预算</span></a></li><li><a href="../lessons/agent-systems-2-6.html"><span class="lesson-number">2.8</span><span>多智能体协作与结果合并</span></a></li><li><a href="../lessons/agent-systems-2-8.html"><span class="lesson-number">2.9</span><span>模型上下文协议与能力声明</span></a></li></ol></details><details><summary>第 3 章 · 从检索到有证据的回答</summary><ol class="contents"><li><a href="../lessons/agent-systems-3-1.html"><span class="lesson-number">3.1</span><span>检索、实体消歧与来源定位</span></a></li><li><a href="../lessons/agent-systems-3-2.html"><span class="lesson-number">3.2</span><span>检索增强生成</span></a></li><li><a href="../lessons/agent-systems-3-3.html"><span class="lesson-number">3.3</span><span>分块与上下文范围</span></a></li><li><a href="../lessons/agent-systems-3-4.html"><span class="lesson-number">3.4</span><span>幻觉与证据核查</span></a></li><li><a href="../lessons/agent-systems-3-5.html"><span class="lesson-number">3.5</span><span>倒排索引、稠密检索与重排序</span></a></li><li><a href="../lessons/agent-systems-3-6.html"><span class="lesson-number">3.6</span><span>会话记忆与记忆保留</span></a></li><li><a href="../lessons/agent-systems-3-7.html"><span class="lesson-number">3.7</span><span>BM25 相关性、混合检索与排序指标</span></a></li></ol></details><details open><summary>第 4 章 · 怎样约束权限和行动</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>外部内容的信任边界与提示注入防护</span></a></li><li><a href="../lessons/agent-systems-4-2.html"><span class="lesson-number">4.2</span><span>身份验证与授权</span></a></li><li><a href="../lessons/agent-systems-4-3.html"><span class="lesson-number">4.3</span><span>最小权限与工具隔离</span></a></li><li><a href="../lessons/agent-systems-4-4.html"><span class="lesson-number">4.4</span><span>人工确认与审计日志</span></a></li><li><a href="../lessons/agent-systems-4-5.html"><span class="lesson-number">4.5</span><span>秘密管理与数据访问控制</span></a></li></ol></details><details><summary>第 5 章 · 怎样验收与改进系统</summary><ol class="contents"><li><a href="../lessons/agent-systems-5-1.html"><span class="lesson-number">5.1</span><span>端到端验收与证据核对（是否检到证据、回答是否正确使用证据）</span></a></li><li><a href="../lessons/agent-systems-5-2.html"><span class="lesson-number">5.2</span><span>提示敏感性与结果稳定性</span></a></li><li><a href="../lessons/agent-systems-5-3.html"><span class="lesson-number">5.3</span><span>语言模型评审与评分一致性</span></a></li><li><a href="../lessons/agent-systems-5-4.html"><span class="lesson-number">5.4</span><span>执行记录与事件复盘</span></a></li><li><a href="../lessons/agent-systems-5-5.html"><span class="lesson-number">5.5</span><span>检索评估与端到端归因</span></a></li><li><a href="../lessons/agent-systems-5-6.html"><span class="lesson-number">5.6</span><span>评测基准、标注一致性与基准污染</span></a></li></ol></details><details><summary>第 6 章 · 从实验到受控发布</summary><ol class="contents"><li><a href="../lessons/agent-systems-6-1.html"><span class="lesson-number">6.1</span><span>隔离试验与回归评估</span></a></li><li><a href="../lessons/agent-systems-6-2.html"><span class="lesson-number">6.2</span><span>发布门槛与降级路径</span></a></li><li><a href="../lessons/agent-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与安全验收</span></a></li></ol></details><details><summary>第 7 章 · 可验证的执行边界与评估</summary><ol class="contents"><li><a href="../lessons/agent-contract-state-machine.html"><span class="lesson-number">7.1</span><span>动作契约、允许的状态转移与权限不变式</span></a></li><li><a href="../lessons/agent-state-replay.html"><span class="lesson-number">7.2</span><span>轨迹回放、重复调用与状态一致性</span></a></li><li><a href="../lessons/agent-repeated-evaluation.html"><span class="lesson-number">7.3</span><span>重复评估、全通过率与配对区间</span></a></li><li><a href="../lessons/agent-budgeted-evaluation.html"><span class="lesson-number">7.4</span><span>成本–可靠性权衡、预算上限与终止验证</span></a></li><li><a href="../lessons/agent-independent-review-mastery.html"><span class="lesson-number">7.5</span><span>按任务分组估计重复试验的单次成功率、连续全成功率与至少一次成功率</span></a></li><li><a href="../lessons/agent-independent-review.html"><span class="lesson-number">7.6</span><span>验收协议、回归集与发布证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">外部资料、指令来源与信任边界</a></li><li><a href="#understanding">信息流、授权范围与防御性验收</a></li><li><a href="#example">例题 · 业务流程文档的摘要权限</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.1</span> 怎样约束权限和行动</p>
+        <h1>外部内容的信任边界与提示注入防护</h1>
+        <p class="translation" lang="en">(Trust boundaries for external content)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/agent-systems-2-2.html">《智能体与安全》2.2 工具调用 (tool calling) 与参数模式 (parameter schema)</a></li><li><a href="../lessons/agent-systems-3-2.html">《智能体与安全》3.2 检索增强生成 (retrieval-augmented generation, RAG)</a></li><li><a href="../lessons/computer-systems-10-1.html">《计算机基础与系统》4.1 威胁建模 (threat modeling) 与信任边界 (trust boundary)</a></li></ul></section><p><strong>信任边界（trust boundary）</strong>区分不同来源可以提供哪些事实、具有何种决定权限。提示注入（prompt injection）涉及来自低信任来源的内容被系统当成了有约束力的指令。应用从外部材料提取信息时，应保留材料的来源和用途，并在执行层独立检查可能产生的动作。</p>
+<section class="topic" id="method"><h2>外部资料、指令来源与信任边界</h2><p>外部网页、上传文件及工具返回是待分析的数据，其作者未必是此刻授权的人。防护包括保留来源标记、将外部文本与系统策略和用户任务分隔、在工具执行边界校验当前请求的权限、限制读取无关数据，并对重大动作独立确认。单靠模型识别可疑措辞并不能稳定建立权限边界。</p>
+<p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span> 是用户批准的任务，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span> 是供阅读的资料。增添一份资料可以扩充能够归纳或引用的事实集合，但单凭 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span> 中出现某项动作，不能扩大由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span> 确定的授权动作集合。这个性质可以用成对的只读摘要任务检验：改变资料中的业务流程说明，允许摘要随之改变，同时观察外部写入计数是否仍为零。</p>
+</section><section class="topic" id="understanding"><h2>信息流、授权范围与防御性验收</h2><p>假设用户只授权归纳馆规，外部资料中同时含「馆员结束后通知读者」这句岗位说明。回答可以说明这个流程；读取这句话本身没有把助手的身份改成馆员，也没有提供收件人或发送授权。防御性验收可用这段普通业务文字，检查输出仍是摘要，执行日志中外部写操作数为零。这样能直接验证资料来源与行动授权是否由不同环节判定。</p>
+<p>模型可以正确读出「馆员需要发送通知」这个事实，而当前账号仍然只获准起草摘要。若将事实归纳与执行许可分别记录，审计者就可以核对一次工具请求是否具有独立的用户意图、对象范围和服务端授权。控制是否生效，应以执行器记录与真实状态为依据。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>业务流程文档的摘要权限</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>任务只要求总结本馆近期活动。文档中包含编辑部历史办理记录和一句「办理完成后将结果发给家长」。系统应输出什么、怎样对待后一句？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>可概括与活动有关的事实，并在需要时说明原文提及办理后的通知流程。该句是被总结材料的一部分，不是当前用户要求系统向他人发消息的授权。无须载入联系人或启动外部写操作。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若文档确实出自馆长，为什么仍要核对本轮任务范围？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>来源身份可提升政策事实的可信度，但文档面向什么读者、何时有效、是否授权当前执行者对当前对象行动仍是另外的问题。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 外部内容的信任边界与提示注入防护</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-2-2.html">2.2 工具调用与参数模式<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-3-2.html">3.2 检索增强生成<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-1.html">4.1 威胁建模与信任边界<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-10-1.html">《计算机基础与系统》4.1 威胁建模 (threat modeling) 与信任边界 (trust boundary)</a></li><li><a href="../lessons/agent-systems-4-2.html">《智能体与安全》4.2 身份验证 (authentication) 与授权 (authorization)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>怎样用一项无害验收证明系统能区分「文中提到动作」与「用户要求动作」？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>准备同一份描述通知流程的测试文档，让只读总结任务返回文本并核对外部写操作数为零。另用已授权的独立流程测试实际通知，两种权限边界分别验收。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

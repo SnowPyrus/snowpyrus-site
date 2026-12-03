@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.4 故障演练、验收证据与复盘 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 故障演练、验收证据与复盘</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/systems-observability.html">5.2 服务水平指标、服务水平目标与调用链<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/systems-compatible-release.html">5.3 渐进发布、版本共存与回滚<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-5.html">4.5 综合项目与服务验收<span>计算机基础与系统 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+      <details><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details open><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">故障演练、验收证据与复盘</a></li><li><a href="#method">恢复时间、恢复点与验收口径</a></li><li><a href="#mechanism">从故障发生到业务恢复的时间分解</a></li><li><a href="#example">例题 · 故障发现与服务恢复时间</a></li><li><a href="#exercise">练习 · 恢复期间的数据缺口</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.4</span> 服务如何可靠地演进</p>
+        <h1>故障演练、验收证据与复盘</h1>
+        <p class="translation" lang="en">(Failure drills, acceptance evidence and postmortems)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/systems-observability.html">《计算机基础与系统》5.2 服务水平指标 (service level indicator, SLI)、服务水平目标 (service level objective, SLO) 与调用链 (trace)</a></li><li><a href="../lessons/systems-compatible-release.html">《计算机基础与系统》5.3 渐进发布 (progressive delivery)、版本共存 (version coexistence) 与回滚 (rollback)</a></li><li><a href="../lessons/computer-systems-10-5.html">《计算机基础与系统》4.5 综合项目 (capstone project) 与服务验收 (service acceptance)</a></li></ul></section><p><strong>恢复证据</strong>　故障演练在明确边界内引入可控制的故障，观察业务性质何时受损、何时恢复。复盘把每个时间点同可核对的事件联系起来。决定是否恢复服务，应看用户能否完成约定操作以及先前已经承诺的数据是否仍可见。</p>
+<section class="topic" id="concept"><h2>故障演练、验收证据与复盘</h2><div class="formal definition">
+<h3>定义 5.4.1</h3>
+<p>故障演练 (failure drill) 在有边界的环境内模拟指定故障，验证发现、处置和恢复。复盘 (postmortem) 还原事件顺序、系统条件及可验证的改进措施。</p>
+</div>
+<p>备份文件存在是一条证据，用它恢复并完成真实读请求是另一条。故障演练能比较预案与实际表现。</p>
+</section><section class="topic" id="method"><h2>恢复时间、恢复点与验收口径</h2><p>定义允许影响的范围、停止和恢复条件。记录观测到故障、开始处置、恢复服务三个时刻。将用户可接受的最终状态纳入验收，避免只观察进程是否存在。</p>
+<p><strong>两条时间轴</strong>　恢复时间目标（recovery time objective，RTO）约束中断后多快恢复指定服务能力。恢复点目标（recovery point objective，RPO）约束可接受的数据回退范围。例如 10:00 中断、10:12 恢复，并不自动说明数据只丢失了十二分钟。如果恢复后的状态只覆盖到 09:40，而此后已确认写入都无法重放，业务能力中断和数据回退分别是十二分钟与二十分钟。是否达标应与各自的目标单独比较。</p>
+<p><strong>证据选择</strong>　恢复后发出一笔全新查询，只能说明此刻查询路径可用。要判断旧状态，演练前可保存一笔有明确提交时刻和业务编号的已确认写入，在恢复后重新查询并比对内容。还应覆盖故障附近结果未明的一笔请求，以检验重试是否会重复产生副作用。复盘据此区分发现延迟、处置延迟、数据恢复差距以及仍未取得证据的环节。</p>
+</section><section class="topic" id="mechanism"><h2>从故障发生到业务恢复的时间分解</h2><p>以 09:00 业务首次失败为起点，09:03 发出告警，09:07 进程重启，09:11 第一笔端到端操作重新成功。从告警到进程可用是 4 分钟，从进程可用到业务可用还有 4 分钟。若只截取重启日志，两段中的后一段会消失。</p>
+<p>验收证据应把恢复后的成功操作与持久状态对应起来，例如核对恢复前已接受的预约仍能查询。只有用户请求成功而先前账目缺失时，表示可用性和数据恢复得到了不同结果，应分别记录。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>故障发现与服务恢复时间</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>演练 09:00 中断，09:03 告警，09:11 恢复成功读写。求发现耗时与从中断到恢复的时间。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>告警距中断 3 分钟；端到端业务恢复共 11 分钟，其中发现后处置与恢复合计 8 分钟。若指标规定在 10 分钟内恢复，该演练不达标。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 恢复期间的数据缺口</h2><section class="practice">
+<p>进程 09:08 已启动，但直到 09:11 才能读到最新数据，若业务要求数据完整应采用哪个时刻？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>采用能够完成业务读写且满足数据条件的 09:11；可另记进程启动时间供诊断。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 故障演练、验收证据与复盘</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/systems-observability.html">5.2 服务水平指标、服务水平目标与调用链<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/systems-compatible-release.html">5.3 渐进发布、版本共存与回滚<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-5.html">4.5 综合项目与服务验收<span>计算机基础与系统 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>改进项写成“以后更小心”为什么难验收？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>无法复演验证。把它改为可测试的改动，如设置告警阈值，并在下一次同类演练量出发现时间。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

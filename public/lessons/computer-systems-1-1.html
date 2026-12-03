@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 变量、控制流与函数 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 变量、控制流与函数</p><div class="graph-neighbors"></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-1-2.html">《计算机基础与系统》1.2 数据结构 (data structure) 与序列化 (serialization)</a></li><li><a href="../lessons/computer-systems-1-3.html">《计算机基础与系统》1.3 文件 (file)、输入输出 (input/output, I/O) 与异常 (exception)</a></li><li><a href="../lessons/computer-systems-1-4.html">《计算机基础与系统》1.4 用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</a></li><li><a href="../lessons/computer-systems-8-2.html">《计算机基础与系统》3.2 文档对象模型 (Document Object Model, DOM) 与浏览器事件 (browser event)</a></li><li><a href="../lessons/computer-systems-2-5.html">《计算机组成原理》1.3 执行时间 (execution time)、吞吐量 (throughput) 与加速比 (speedup)</a></li><li><a href="../lessons/computer-organization-3-1.html">《计算机组成原理》3.1 指令集架构 (instruction set architecture, ISA) 与机器状态 (machine state)</a></li><li><a href="../lessons/computer-systems-2-6.html">《计算机组成原理》3.3 汇编 (assembly)、栈帧 (stack frame) 与调用约定 (calling convention)</a></li><li><a href="../lessons/data-structures-and-algorithms-1-1.html">《数据结构与算法》1.1 输入规模 (input size) 与渐近复杂度 (asymptotic complexity)</a></li><li><a href="../lessons/theoretical-computer-science-4-1.html">《理论计算机科学》4.1 操作语义 (operational semantics) 与求值规则 (evaluation rule)</a></li><li><a href="../lessons/compiler-principles-1-1.html">《编译原理》1.1 编译器 (compiler)、解释器 (interpreter) 与程序输入输出 (program input and output)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+      <details open><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#concept">变量、控制流与函数</a></li><li><a href="#method">名字绑定、控制转移与循环不变式</a></li><li><a href="#mechanism">阈值计数的状态递推</a></li><li><a href="#example">例题 · 条件计数的执行轨迹</a></li><li><a href="#exercise">练习 · 边界值对计数的影响</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 编程入门与工具</p>
+        <h1>变量、控制流与函数</h1>
+        <p class="translation" lang="en">(Variables, control flow and functions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <p><strong>程序状态</strong>　读一段程序，要同时追踪两件事：当前有哪些值可供使用，下一条要执行哪条指令。赋值改变前者，分支和循环改变后者。函数把若干这样的步骤封装起来，使调用者只用说明输入、可以观察到的结果以及可能的副作用。用这三个概念，可以在运行代码之前说明计数程序为什么会返回正确的总数。</p>
+<section class="topic" id="concept"><h2>变量、控制流与函数</h2><div class="formal definition">
+<h3>定义 1.1.1</h3>
+<p>变量 (variable) 为当前值取名。赋值会改变名字所指的值。控制流 (control flow) 决定指令执行的次序，条件决定是否进入分支，循环决定是否处理下一项。函数 (function) 把输入参数与一段可调用的计算联系起来，返回值是调用者接到的结果。</p>
+</div>
+<p>要数一批温度读数中有几次达到警戒值，可以先用纸笔模拟程序。写下读过多少项、其中有几项达标，就能知道每条指令应改变什么。</p>
+</section><section class="topic" id="method"><h2>名字绑定、控制转移与循环不变式</h2><p>将计数器从零开始。每读到一项，先与阈值比较，再决定要不要递增。循环中始终维持一句话：计数器等于已经读过的部分中达标的项数。循环结束时，已读部分恰好是全部输入。这同时解释为什么空输入应返回零。</p>
+<p><strong>赋值与作用域</strong>　在 Python 中，执行 <code>c = c + 1</code> 时，先查找右侧名字所绑定的值并计算加一，再让左侧名字指向所得整数。若执行前没有适当的绑定，右侧求值就会失败。函数参数同样是名字，每次调用有自己的局部绑定。两个调用都使用局部名字 <code>c</code>，并不意味着它们共享同一个计数器。一旦把可修改的列表作为参数传入，对列表内容的修改却可能被调用者观察到。因此要分别追踪名字重新绑定与对象自身的修改。<a href="https://docs.python.org/3/reference/executionmodel.html">Python 语言参考中的名字绑定和执行帧</a></p>
+<p><strong>正确性与终止</strong>　设阈值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span>，用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><msub><mi>x</mi><mi>j</mi></msub><mo>&#x02265;</mo><mi>t</mi><mo stretchy="false">]</mo></mrow></math></span> 表示达标取 1，否则取 0。处理完前 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 项时所要求的性质是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>i</mi></mrow></msubsup><mo stretchy="false">[</mo><msub><mi>x</mi><mi>j</mi></msub><mo>&#x02265;</mo><mi>t</mi><mo stretchy="false">]</mo></mrow></math></span>。它在开始时成立，因为空和为零。若前 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 项满足性质，处理第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span> 项时只需加上该项的指示值，等式便继续成立。这给出了循环不变式的归纳证明。对于有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 项的有限输入，尚未处理的项数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mi>i</mi></mrow></math></span> 每步减少一，最终为零。前一个论证说明算对了什么，后一个论证说明何时一定能返回。</p>
+</section><section class="topic" id="mechanism"><h2>阈值计数的状态递推</h2><p>把四个温度记成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>x</mi><mn>4</mn></msub></mrow></math></span>，用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>i</mi></msub></mrow></math></span> 表示处理前 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 项后的值。初始化 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。若第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 项达标就令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>c</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span>，否则复制 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></span>。例如 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 时，第 3 项 19 未达标，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>。这个递推把每个新输入的作用和此前累计的作用分开。</p>
+<p>函数收到空列表时一次递推也不执行，直接返回 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mn>0</mn></msub></mrow></math></span>。若函数先读取第一个温度再设初值，它在空列表上的行为就发生了变化，即使两个版本在四项示例中输出相同。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>条件计数的执行轨迹</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>温度依次为 16、20、19、22 摄氏度，规则是达到或超过 20 即计一次。函数返回什么？如果把返回语句放在循环体内会怎样？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>开始为 0。16 未达标仍为 0，20 达标变成 1，19 不变，22 达标变成 2，因此返回 2。若每处理一项便无条件返回，第一项 16 已使函数以 0 结束，后三项根本不会接受检查。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 边界值对计数的影响</h2><section class="practice">
+<p>把规则换成“严格超过 20”。同一组读数的结果是多少？哪一项测试最能区分两个版本？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>只有 22 符合，所以结果为 1。单独输入一个 20，原规则返回 1，新规则返回 0，这个测试直接针对等号。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 变量、控制流与函数</p><div class="graph-neighbors"></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-1-2.html">《计算机基础与系统》1.2 数据结构 (data structure) 与序列化 (serialization)</a></li><li><a href="../lessons/computer-systems-1-3.html">《计算机基础与系统》1.3 文件 (file)、输入输出 (input/output, I/O) 与异常 (exception)</a></li><li><a href="../lessons/computer-systems-1-4.html">《计算机基础与系统》1.4 用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</a></li><li><a href="../lessons/computer-systems-8-2.html">《计算机基础与系统》3.2 文档对象模型 (Document Object Model, DOM) 与浏览器事件 (browser event)</a></li><li><a href="../lessons/computer-systems-2-5.html">《计算机组成原理》1.3 执行时间 (execution time)、吞吐量 (throughput) 与加速比 (speedup)</a></li><li><a href="../lessons/computer-organization-3-1.html">《计算机组成原理》3.1 指令集架构 (instruction set architecture, ISA) 与机器状态 (machine state)</a></li><li><a href="../lessons/computer-systems-2-6.html">《计算机组成原理》3.3 汇编 (assembly)、栈帧 (stack frame) 与调用约定 (calling convention)</a></li><li><a href="../lessons/data-structures-and-algorithms-1-1.html">《数据结构与算法》1.1 输入规模 (input size) 与渐近复杂度 (asymptotic complexity)</a></li><li><a href="../lessons/theoretical-computer-science-4-1.html">《理论计算机科学》4.1 操作语义 (operational semantics) 与求值规则 (evaluation rule)</a></li><li><a href="../lessons/compiler-principles-1-1.html">《编译原理》1.1 编译器 (compiler)、解释器 (interpreter) 与程序输入输出 (program input and output)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么计数器应在循环外设为零？如果每轮都清零，还能解释最终数值吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>循环外清零表示读过零项时计数为零。每轮清零会丢掉以前的达标次数，最终只能说明最后一项有没有达标。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

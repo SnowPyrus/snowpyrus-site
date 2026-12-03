@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.6 极限交换与反例构造 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.6 极限交换与反例构造</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/analysis-uniform-integrability.html">5.3 一致可积性与依测度收敛<span>实分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/analysis-radon-nikodym.html">5.4 绝对连续、奇异测度与 Radon–Nikodym 导数<span>实分析 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/real-analysis.html">实分析</a></h2>
+      <details><summary>第 1 章 · 实数、数列与极限</summary><ol class="contents"><li><a href="../lessons/mathematics-8-1.html"><span class="lesson-number">1.1</span><span>实数完备性与收敛</span></a></li><li><a href="../lessons/analysis-epsilon-delta.html"><span class="lesson-number">1.2</span><span>ε–δ 定义、柯西列与连续性</span></a></li></ol></details><details><summary>第 2 章 · 度量空间上的连续</summary><ol class="contents"><li><a href="../lessons/mathematics-8-2.html"><span class="lesson-number">2.1</span><span>度量空间与紧致性</span></a></li><li><a href="../lessons/analysis-uniform-continuity.html"><span class="lesson-number">2.2</span><span>一致连续与完备空间</span></a></li><li><a href="../lessons/analysis-contraction-mapping.html"><span class="lesson-number">2.3</span><span>压缩映射原理与误差界</span></a></li></ol></details><details><summary>第 3 章 · 函数列与极限交换</summary><ol class="contents"><li><a href="../lessons/mathematics-8-3.html"><span class="lesson-number">3.1</span><span>逐点收敛与一致收敛</span></a></li><li><a href="../lessons/analysis-series-limit-exchange.html"><span class="lesson-number">3.2</span><span>一致收敛判别与逐项积分</span></a></li></ol></details><details><summary>第 4 章 · 测度与勒贝格积分</summary><ol class="contents"><li><a href="../lessons/analysis-sigma-algebra.html"><span class="lesson-number">4.1</span><span>测度空间、σ-代数、可测函数与零测集</span></a></li><li><a href="../lessons/mathematics-8-4.html"><span class="lesson-number">4.2</span><span>黎曼积分与勒贝格积分的比较及有理数集示性函数</span></a></li><li><a href="../lessons/analysis-integral-exchange.html"><span class="lesson-number">4.3</span><span>单调收敛定理、Fatou 引理与支配收敛定理</span></a></li><li><a href="../lessons/analysis-product-measure.html"><span class="lesson-number">4.4</span><span>乘积测度的矩形构造、非负与绝对可积函数的 Fubini–Tonelli 定理</span></a></li></ol></details><details open><summary>第 5 章 · 函数空间与测度分解</summary><ol class="contents"><li><a href="../lessons/analysis-lp-inequalities.html"><span class="lesson-number">5.1</span><span>Lp 空间、Hölder 不等式与 Minkowski 不等式</span></a></li><li><a href="../lessons/analysis-lp-completeness.html"><span class="lesson-number">5.2</span><span>完备性、Lp 收敛与稠密性</span></a></li><li><a href="../lessons/analysis-uniform-integrability.html"><span class="lesson-number">5.3</span><span>一致可积性与依测度收敛</span></a></li><li><a href="../lessons/analysis-radon-nikodym.html"><span class="lesson-number">5.4</span><span>绝对连续、奇异测度与 Radon–Nikodym 导数</span></a></li><li><a href="../lessons/analysis-limit-proof-mastery.html"><span class="lesson-number">5.5</span><span>尖峰函数的积分与极限</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.6</span><span>极限交换与反例构造</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">极限交换的充分条件与质量逃逸</a></li><li><a href="#example">例题 · 平移窗口的积分极限</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.6</span> 函数空间与测度分解</p>
+        <h1>极限交换与反例构造</h1>
+        <p class="translation" lang="en">(interchange of limits and counterexample construction)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/analysis-uniform-integrability.html">《实分析》5.3 一致可积性 (uniform integrability) 与依测度收敛 (convergence in measure)</a></li><li><a href="../lessons/analysis-radon-nikodym.html">《实分析》5.4 绝对连续 (absolute continuity)、奇异测度 (singular measure) 与 Radon–Nikodym 导数 (Radon–Nikodym derivative)</a></li></ul></section><p><strong>极限交换</strong>　从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>n</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02192;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 推出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0222B;</mo><msub><mi>f</mi><mi>n</mi></msub><mo>&#x02192;</mo><mo>&#x0222B;</mo><mi>f</mi></mrow></math></span> 需要关于整个函数族的控制。单调性、可积支配或有限测度上的一致可积分别给出适用范围不同的充分条件。某一判别法不适用时，应分析积分本身，而不能据此认定交换必然失败。</p>
+<section class="topic" id="method"><h2>极限交换的充分条件与质量逃逸</h2><p>构造反例可把质量推向无穷，使固定点看不见却总积分不变。这与有限区间上升高并缩窄的尖峰机制不同，甚至可保持函数一致有界。</p>
+<p><strong>局部收敛与远处质量</strong>　在实线上取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>n</mi></msub><mo>=</mo><msub><mn>𝟏</mn><mrow><mo stretchy="false">[</mo><mi>n</mi><mo>,</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></msub></mrow></math></span>。每个固定有界区间上它最终恒为零，函数值始终不超过一，但全空间积分恒为一。共同常数上界一在实线上不可积，质量不断移出任何指定窗口。若要从局部积分收敛推广到整个实线，一种足够的额外条件是对任意 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，能取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 使所有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003E;</mo><mi>R</mi></mrow></math></span> 上的绝对积分都小于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi></mrow></math></span>。将积分拆成内外两段即可分别控制。这与固定区间内高度增加的尖峰是两种不同的失效机制。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>平移窗口的积分极限</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>在实线上取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>n</mi></msub><mo>=</mo><msub><mn>𝟏</mn><mrow><mo stretchy="false">[</mo><mi>n</mi><mo>,</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msub></mrow></math></span>。分别求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>∫</mo><mrow><mi>ℝ</mi></mrow></msub><msub><mo>lim</mo><mrow><mi>n</mi><mo>→</mo><mo>∞</mo></mrow></msub><msub><mi>f</mi><mi>n</mi></msub></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>lim</mo><mrow><mi>n</mi><mo>→</mo><mo>∞</mo></mrow></msub><msub><mo>∫</mo><mrow><mi>ℝ</mi></mrow></msub><msub><mi>f</mi><mi>n</mi></msub></mrow></math></span>，并检验是否存在对所有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 共同适用的可积上界。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>固定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 最终落在窗口外，极限为零，其积分为零。每个窗口长度 1，积分恒为 1，极限为 1。任何共同上界几乎处处在所有这些区间至少为 1，它们的并有无限长度，故该上界不可积。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若窗口高度同时改为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span>，积分交换是否恢复？有共同可积上界吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>积分为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi><mo>&#x02192;</mo><mn>0</mn></mrow></math></span>，所以交换成立。但各区间互不相交，任何共同上界的积分至少为调和级数，仍无可积上界。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.6 极限交换与反例构造</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/analysis-uniform-integrability.html">5.3 一致可积性与依测度收敛<span>实分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/analysis-radon-nikodym.html">5.4 绝对连续、奇异测度与 Radon–Nikodym 导数<span>实分析 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>这个变式怎样说明充分条件并非必要条件？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>支配收敛的包络不存在，却可直接算出积分趋零。缺条件只阻止引用该定理，不能单凭此断定结论错误。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

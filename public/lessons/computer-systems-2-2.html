@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 时序电路、寄存器与时钟 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 时序电路、寄存器与时钟</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-organization-2-1.html">2.1 逻辑门、布尔运算与组合电路<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-2-3.html">《计算机组成原理》2.3 有限状态机 (finite-state machine) 与时序约束 (timing constraint)</a></li><li><a href="../lessons/computer-organization-4-1.html">《计算机组成原理》4.1 数据通路 (datapath) 与控制单元 (control unit)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-organization.html">计算机组成原理</a></h2>
+      <details><summary>第 1 章 · 位、机器数与性能</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-1.html"><span class="lesson-number">1.1</span><span>二进制表示、补码与溢出</span></a></li><li><a href="../lessons/computer-organization-1-2.html"><span class="lesson-number">1.2</span><span>定点数、浮点数与舍入</span></a></li><li><a href="../lessons/computer-systems-2-5.html"><span class="lesson-number">1.3</span><span>执行时间、吞吐量与加速比</span></a></li></ol></details><details open><summary>第 2 章 · 逻辑与时序电路</summary><ol class="contents"><li><a href="../lessons/computer-organization-2-1.html"><span class="lesson-number">2.1</span><span>逻辑门、布尔运算与组合电路</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>时序电路、寄存器与时钟</span></a></li><li><a href="../lessons/computer-organization-2-3.html"><span class="lesson-number">2.3</span><span>有限状态机与时序约束</span></a></li></ol></details><details><summary>第 3 章 · 指令集与汇编</summary><ol class="contents"><li><a href="../lessons/computer-organization-3-1.html"><span class="lesson-number">3.1</span><span>指令集架构与机器状态</span></a></li><li><a href="../lessons/computer-organization-3-2.html"><span class="lesson-number">3.2</span><span>指令编码、寻址与访存</span></a></li><li><a href="../lessons/computer-systems-2-6.html"><span class="lesson-number">3.3</span><span>汇编、栈帧与调用约定</span></a></li></ol></details><details><summary>第 4 章 · 处理器如何执行指令</summary><ol class="contents"><li><a href="../lessons/computer-organization-4-1.html"><span class="lesson-number">4.1</span><span>数据通路与控制单元</span></a></li><li><a href="../lessons/computer-systems-2-3.html"><span class="lesson-number">4.2</span><span>处理器流水线与指令吞吐</span></a></li><li><a href="../lessons/computer-organization-4-3.html"><span class="lesson-number">4.3</span><span>流水线冒险、转发与分支预测</span></a></li></ol></details><details><summary>第 5 章 · 存储层次与地址转换</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-4.html"><span class="lesson-number">5.1</span><span>内存层次结构、局部性与缓存</span></a></li><li><a href="../lessons/computer-organization-5-2.html"><span class="lesson-number">5.2</span><span>缓存映射、替换与写策略</span></a></li><li><a href="../lessons/computer-organization-5-3.html"><span class="lesson-number">5.3</span><span>主存、存储带宽与内存控制器</span></a></li><li><a href="../lessons/computer-organization-5-4.html"><span class="lesson-number">5.4</span><span>内存管理单元与地址转换缓存</span></a></li></ol></details><details><summary>第 6 章 · 设备、输入输出与互连</summary><ol class="contents"><li><a href="../lessons/computer-organization-6-1.html"><span class="lesson-number">6.1</span><span>内存映射 I/O、轮询与中断</span></a></li><li><a href="../lessons/computer-organization-6-2.html"><span class="lesson-number">6.2</span><span>直接内存访问与总线</span></a></li><li><a href="../lessons/computer-organization-6-3.html"><span class="lesson-number">6.3</span><span>设备延迟、存储设备与互连</span></a></li></ol></details><details><summary>第 7 章 · 多核与并行处理器</summary><ol class="contents"><li><a href="../lessons/computer-organization-7-1.html"><span class="lesson-number">7.1</span><span>多核处理器、共享内存与缓存一致性</span></a></li><li><a href="../lessons/computer-organization-7-2.html"><span class="lesson-number">7.2</span><span>单指令多数据与图形处理器</span></a></li><li><a href="../lessons/computer-organization-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与性能证据</span></a></li></ol></details><details><summary>第 8 章 · 现代处理器设计与性能验证</summary><ol class="contents"><li><a href="../lessons/architecture-out-of-order.html"><span class="lesson-number">8.1</span><span>乱序执行、寄存器重命名与重排序缓冲区</span></a></li><li><a href="../lessons/architecture-cache-coherence.html"><span class="lesson-number">8.2</span><span>缓存一致性、MESI 协议与伪共享</span></a></li><li><a href="../lessons/architecture-memory-ordering.html"><span class="lesson-number">8.3</span><span>内存一致性模型、顺序一致性与内存屏障</span></a></li><li><a href="../lessons/architecture-performance-model.html"><span class="lesson-number">8.4</span><span>硬件性能计数、运算强度与 Roofline 模型</span></a></li><li><a href="../lessons/architecture-multicore-study.html"><span class="lesson-number">8.5</span><span>基准实验与归因</span></a></li><li><a href="../lessons/architecture-multicore-study-mastery.html"><span class="lesson-number">8.6</span><span>缓存行所有权与共享写入</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">时序电路、寄存器与时钟</a></li><li><a href="#method">下一状态函数与采样时序</a></li><li><a href="#mechanism">寄存器间路径的建立时间和保持时间</a></li><li><a href="#example">例题 · 交叉寄存器的同步交换</a></li><li><a href="#exercise">练习 · 寄存器使能条件</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 逻辑与时序电路</p>
+        <h1>时序电路、寄存器与时钟</h1>
+        <p class="translation" lang="en">(Sequential circuits, registers and clocks)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-organization-2-1.html">《计算机组成原理》2.1 逻辑门 (logic gate)、布尔运算 (Boolean operation) 与组合电路 (combinational circuit)</a></li></ul></section><p><strong>状态与时间</strong>　两台计数器当前都收到一个加一信号，却可能分别显示 3 和 17。要解释它们的输出，除了当前输入，还要知道上一个时钟周期保存了什么。时序电路（sequential circuit）用这种可保存并更新的内部状态，把连续的电路行为分成可以逐拍分析的转移。</p>
+<section class="topic" id="concept"><h2>时序电路、寄存器与时钟</h2><div class="formal definition">
+<h3>定义 2.2.1</h3>
+<p>时序电路 (sequential circuit) 包含保存历史的状态。边沿触发寄存器在有效时钟沿采样输入；组合逻辑根据当前状态和输入计算下一状态。</p>
+</div>
+<p>一个计数器按一下时钟就加一次，它的输出不只取决于“加一”这个当前控制信号。</p>
+</section><section class="topic" id="method"><h2>下一状态函数与采样时序</h2><p>分清沿前的旧状态、送到数据端的值、沿后的新状态。同步触发的一组寄存器同时采样沿前的输入，不能按书写顺序串行更新。</p>
+<p><strong>同步更新</strong>　将寄存器向量记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Q</mi><mi>k</mi></msub></mrow></math></span>，一拍内有效的外部输入记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>U</mi><mi>k</mi></msub></mrow></math></span>，理想模型写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Q</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><msub><mi>Q</mi><mi>k</mi></msub><mo>&#x0002C;</mo><msub><mi>U</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。右侧每个寄存器都取同一个旧时刻。若目标是交换 A、B，方程为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>B</mi><mi>k</mi></msub></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>A</mi><mi>k</mi></msub></mrow></math></span>。在纸上先覆盖 A，再用新 A 计算 B，会把同步采样误写为顺序赋值。</p>
+<p><strong>物理前提</strong>　忽略时钟偏斜时，时钟周期至少容纳触发器输出延迟、组合路径的最大延迟和目标寄存器的建立时间。另一方面，最短路径也不能让新数据在保持窗口未结束前过早抵达。降低频率可以增加建立裕量，却通常不能修复同一边沿后的保持时间违例。异步外部输入若无同步处理，离散状态方程的稳定采样假设也可能失效。</p>
+</section><section class="topic" id="mechanism"><h2>寄存器间路径的建立时间和保持时间</h2><p>设两寄存器之间的最大组合路径延迟为 6 ns，发端输出的最大延迟为 1 ns，收端建立时间为 2 ns；忽略偏斜，则该路径的时钟周期下界为 9 ns。即使最短路径只有 0.1 ns，也不能用这个更小的数字放宽建立条件，它决定的是另一端的保持检查。</p>
+<p>若输入在采样沿附近仍变化，建立或保持要求可能得不到满足。纸笔模拟两寄存器互换隐含的正是这些时序要求均已满足，再应用离散状态转移。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>交叉寄存器的同步交换</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>时钟沿前 A＝1、B＝0，两个寄存器分别接对方输出。一次上升沿后是什么？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>沿前 A 的输入为 0、B 的输入为 1。二者同时采样，输出更新为 A＝0、B＝1。下一沿又回到 1、0。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 寄存器使能条件</h2><section class="practice">
+<p>若这次 B 的使能为 0、A 仍使能，会怎样？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>A 采样旧 B 得 0；B 保持旧值 0。沿后均为 0。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 时序电路、寄存器与时钟</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-organization-2-1.html">2.1 逻辑门、布尔运算与组合电路<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-2-3.html">《计算机组成原理》2.3 有限状态机 (finite-state machine) 与时序约束 (timing constraint)</a></li><li><a href="../lessons/computer-organization-4-1.html">《计算机组成原理》4.1 数据通路 (datapath) 与控制单元 (control unit)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么加快时钟可能使逻辑给出错误结果？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>若组合逻辑结果来不及在下一沿前稳定并满足建立时间，寄存器可能采到错误值。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 测地线与测地距离 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 测地线与测地距离</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/geometry-tangent-metric.html">3.2 切空间、诱导度量与弧长<span>几何与拓扑 · 先修</span></a><a class="graph-neighbor" href="../lessons/geometry-curvature.html">4.1 曲率、主曲率与高斯曲率<span>几何与拓扑 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-7-1.html">1.1 常微分方程与初值问题<span>微分方程与动力系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/geometry-curvature-forms.html">《几何与拓扑》6.3 曲面定向 (surface orientation)、曲率形式 (curvature form) 与测地曲率 (geodesic curvature)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/geometry-and-topology.html">几何与拓扑</a></h2>
+      <details><summary>第 1 章 · 怎样描述一个空间</summary><ol class="contents"><li><a href="../lessons/topology-spaces.html"><span class="lesson-number">1.1</span><span>拓扑空间、开集与度量拓扑</span></a></li><li><a href="../lessons/topology-bases.html"><span class="lesson-number">1.2</span><span>拓扑基、子空间拓扑与积拓扑</span></a></li></ol></details><details><summary>第 2 章 · 连续、粘接与整体性质</summary><ol class="contents"><li><a href="../lessons/topology-maps.html"><span class="lesson-number">2.1</span><span>连续映射、同胚与商拓扑</span></a></li><li><a href="../lessons/topology-connected-compact.html"><span class="lesson-number">2.2</span><span>连通性、紧致性与 Hausdorff 性</span></a></li></ol></details><details><summary>第 3 章 · 曲线、曲面与坐标</summary><ol class="contents"><li><a href="../lessons/geometry-parametrization.html"><span class="lesson-number">3.1</span><span>参数曲线、曲面与坐标图</span></a></li><li><a href="../lessons/geometry-tangent-metric.html"><span class="lesson-number">3.2</span><span>切空间、诱导度量与弧长</span></a></li></ol></details><details open><summary>第 4 章 · 曲率与最短路径</summary><ol class="contents"><li><a href="../lessons/geometry-curvature.html"><span class="lesson-number">4.1</span><span>曲率、主曲率与高斯曲率</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>测地线与测地距离</span></a></li></ol></details><details><summary>第 5 章 · 从变形到拓扑不变量</summary><ol class="contents"><li><a href="../lessons/topology-fundamental-group.html"><span class="lesson-number">5.1</span><span>同伦、闭路与基本群</span></a></li><li><a href="../lessons/topology-euler-characteristic.html"><span class="lesson-number">5.2</span><span>三角剖分与欧拉示性数</span></a></li><li><a href="../lessons/topology-polygon-cells.html"><span class="lesson-number">5.3</span><span>多边形粘合与胞腔分解</span></a></li></ol></details><details><summary>第 6 章 · 从局部曲率到整体不变量</summary><ol class="contents"><li><a href="../lessons/topology-chain-complex.html"><span class="lesson-number">6.1</span><span>定向单形、边界算子与链复形</span></a></li><li><a href="../lessons/topology-homology.html"><span class="lesson-number">6.2</span><span>单纯同调、循环与边界</span></a></li><li><a href="../lessons/geometry-curvature-forms.html"><span class="lesson-number">6.3</span><span>曲面定向、曲率形式与测地曲率</span></a></li><li><a href="../lessons/geometry-gauss-bonnet.html"><span class="lesson-number">6.4</span><span>Gauss–Bonnet 定理与 Euler 示性数</span></a></li><li><a href="../lessons/geometry-topology-check.html"><span class="lesson-number">6.5</span><span>不变量对照与曲面验证</span></a></li><li><a href="../lessons/geometry-topology-check-mastery.html"><span class="lesson-number">6.6</span><span>同调中的定向与挠元</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">切向加速度与测地距离</a></li><li><a href="#example">例题 · 圆柱上的最短测地线</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 曲率与最短路径</p>
+        <h1>测地线与测地距离</h1>
+        <p class="translation" lang="en">(geodesic and geodesic distance)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/geometry-tangent-metric.html">《几何与拓扑》3.2 切空间 (tangent space)、诱导度量 (induced metric) 与弧长 (arc length)</a></li><li><a href="../lessons/geometry-curvature.html">《几何与拓扑》4.1 曲率 (curvature)、主曲率 (principal curvature) 与高斯曲率 (Gaussian curvature)</a></li></ul></section><p><strong>测地线</strong>　在定向曲面的度量下，测地线（geodesic）是满足内在加速度为零的曲线。对嵌入欧氏空间的曲面，取常速参数时意味着空间加速度完全沿法向。测地距离则取连接给定两点的全部曲线长度的下确界。</p>
+<section class="topic" id="method"><h2>切向加速度与测地距离</h2><p>测地距离是曲面内连接两点的分段光滑路径长度下确界。可把可展曲面局部展开成平面，用直线找候选，再对不同绕行数对应候选长度取最小。</p>
+<p><strong>局部与全局最短</strong>　平面直线段是两点间最短路径，把圆柱沿母线展开后，内在度量变成平面欧氏度量。圆柱同一点在展开平面中有无数个横向相差周长的代表元，因此每个绕行次数都给一条直线投影，其长度可直接计算。全局距离取这些候选长度的最小值。球面上大圆过半周后仍满足测地线方程，却可由另一条较短大圆弧连接相同端点。这说明局部驻长方程不直接给出任意长度段的全局最优性。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>圆柱上的最短测地线</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>半径 1 圆柱两点的角差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>、高度差为 2。求测地距离。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>展开为平面坐标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo>&#x0002C;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，度量是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><msup><mi>&#x003B8;</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>d</mi><msup><mi>z</mi><mn>2</mn></msup></mrow></math></span>。同一终点的所有提升角差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002B;</mo><mn>2</mn><mi>&#x003C0;</mi><mi>k</mi></mrow></math></span>。连接各提升的最短线段长度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002B;</mo><mn>2</mn><mi>&#x003C0;</mi><mi>k</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mn>4</mn></mrow></msqrt></mrow></math></span>，取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 最小。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若圆柱两点同高而角差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi></mrow></math></span>，最短路唯一吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不唯一。向两侧各绕半圈都有长度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi></mrow></math></span>，其余绕行更长。</p>
+</details>
+</section>
+<p>相关应用见<a href="mathematics-7-1.html">微分方程与动力系统 1.1</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 测地线与测地距离</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/geometry-tangent-metric.html">3.2 切空间、诱导度量与弧长<span>几何与拓扑 · 先修</span></a><a class="graph-neighbor" href="../lessons/geometry-curvature.html">4.1 曲率、主曲率与高斯曲率<span>几何与拓扑 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-7-1.html">1.1 常微分方程与初值问题<span>微分方程与动力系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/geometry-curvature-forms.html">《几何与拓扑》6.3 曲面定向 (surface orientation)、曲率形式 (curvature form) 与测地曲率 (geodesic curvature)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>球面大圆可以一直延长，是否每段仍最短？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不是。跨越对跖点后存在同一大圆上的较短反向弧，局部测地性并不保证无限延长的全局最小性。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.4 用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释） · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-1-1.html">1.1 变量、控制流与函数<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-3.html">1.3 文件、输入输出与异常<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-3-1.html">3.1 指令集架构与机器状态<span>计算机组成原理 · 延伸</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-1.html">1.1 进程、系统调用与运行环境<span>操作系统 · 延伸</span></a><a class="graph-neighbor" href="../lessons/operating-systems-1-2.html">1.2 用户态、内核态与陷入<span>操作系统 · 延伸</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-3.html">4.1 虚拟内存、地址空间与分页<span>操作系统 · 延伸</span></a><a class="graph-neighbor" href="../lessons/operating-systems-2-1.html">2.1 进程状态、创建与等待<span>操作系统 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-5-1.html">《计算机基础与系统》2.1 版本控制 (version control) 与代码变更 (code change)</a></li><li><a href="../lessons/computer-systems-5-5.html">《计算机基础与系统》2.5 模块化 (modularity) 与接口契约 (interface contract)</a></li><li><a href="../lessons/computer-systems-8-1.html">《计算机基础与系统》3.1 语义化页面 (semantic HTML)、样式 (CSS) 与可访问性 (accessibility)</a></li><li><a href="../lessons/computer-systems-3-1.html">《操作系统》1.1 进程 (process)、系统调用 (system call) 与运行环境 (runtime environment)</a></li><li><a href="../lessons/ai-infrastructure-1-2.html">《AI 工程基础设施》1.2 随机种子 (random seed) 与可复现性 (reproducibility)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+      <details open><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">命令行、代码模块与进程</a></li><li><a href="#method">源程序装入与进程输入输出</a></li><li><a href="#mechanism">命令名、模块名与数据路径的解析</a></li><li><a href="#example">例题 · 脚本与数据的路径解析</a></li><li><a href="#implementation">可直接运行的计数脚本</a></li><li><a href="#exercise">练习 · 模块加载失败的阶段</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.4</span> 编程入门与工具</p>
+        <h1>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</h1>
+        <p class="translation" lang="en">(Tracing a program from source to file I/O)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-1-1.html">《计算机基础与系统》1.1 变量 (variable)、控制流 (control flow) 与函数 (function)</a></li><li><a href="../lessons/computer-systems-1-3.html">《计算机基础与系统》1.3 文件 (file)、输入输出 (input/output, I/O) 与异常 (exception)</a></li></ul></section><p><strong>程序的执行环境</strong>　源文件保存指令的文字形式，运行时系统负责装入并执行它们，操作系统用进程记录一次执行所占用的资源。同一份源文件可以同时有多个运行实例。要从命令行解释一个结果，需要分清程序从哪里取得代码、从哪里取得输入，以及输出交给了谁。</p>
+<section class="topic" id="concept"><h2>命令行、代码模块与进程</h2><div class="formal definition">
+<h3>定义 1.4.1</h3>
+<p>命令行 (command line) 把命令名及参数交给运行环境。模块 (module) 是可引用的代码单元，依赖 (dependency) 是运行它所需的其他模块或工具。源文件可以先被编译为可执行程序，或交给解释器运行。进程 (process) 是操作系统安排执行的实例，有自己的运行状态和打开文件。</p>
+</div>
+<p>从终端执行一个计算行数的小程序时，至少涉及命令行、运行中的进程和磁盘上的文件。沿一次真实执行按时间记录事件，可以分辨错误在哪一层发生。</p>
+</section><section class="topic" id="method"><h2>源程序装入与进程输入输出</h2><p>以 <code>python3 count.py readings.txt</code> 为例，终端先启动解释器进程，解释器装入源文件、解析并执行代码，程序再打开参数指定的数据文件。若改用提前编译的实现，则先编译源文件，再启动生成的可执行文件。两条路径都能在运行时请求操作系统读写文件。</p>
+<p>要把“启动了程序”继续分解为创建、执行和等待三个事件，可跟踪<a href="operating-systems-2-1.html">父进程与子进程的等待轨迹</a>。</p>
+<p><strong>命令边界</strong>　在常见的命令行环境中，命令解释器先整理命令名、参数和重定向，再启动目标程序。若把标准输出重定向到文件，计数脚本可以仍然只向标准输出写数字，接收这些字节的对象已经改变。标准错误通常使用另一个通道，便于将诊断信息同可被下一个程序处理的结果区分开。只看到输出文件存在，并不能说明程序成功写入了完整结果。</p>
+<p><strong>依赖与工作目录</strong>　可复现的命令还应指明解释器版本、所需模块和运行时工作目录。同一脚本在目录 A 能找到相对路径的样本文件，切换到目录 B 后失败，并不意味着脚本文字发生过变化。预先编译的程序也可能在运行时装入库或打开配置。应记录每种依赖在什么时候查找，才能根据错误信息区分装载、执行与读取输入三个阶段。</p>
+</section><section class="topic" id="mechanism"><h2>命令名、模块名与数据路径的解析</h2><p>命令中的 <code>python3</code> 是要启动的程序，<code>count.py</code> 和 <code>data/readings.txt</code> 是传给它的参数。解释器负责读脚本，脚本负责按约定打开数据；操作系统只在相应请求发生时解析路径。若脚本与终端的工作目录不同，脚本所在目录不会自动变成所有相对路径的起点。</p>
+<p>在纸上列出查找顺序：找到解释器，找到脚本，打开数据，遍历行，写标准输出。把数据文件替换为空文件，前面三步仍可成功，输出应为 0；若连脚本也找不到，就达不到检查数据这一阶段。用可观察的最后成功步骤缩小问题范围。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>脚本与数据的路径解析</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>当前目录含 <code>count.py</code> 和子目录 <code>data</code>，输入在 <code>data/readings.txt</code>。程序按收到的相对路径打开文件。执行 <code>python3 count.py readings.txt</code> 为什么可能失败，怎样验证修正？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>解释器能在当前目录找到脚本，因此可以开始执行。打开 <code>readings.txt</code> 时按工作目录解析，此处没有该文件。改传 <code>data/readings.txt</code>；准备内容为两行的测试文件，确认程序输出 2、退出成功，再用不存在的路径检查是否明确报告打开失败。</p>
+</section>
+</div>
+</section><section class="topic" id="implementation"><h2>可直接运行的计数脚本</h2><p>将下面四行存为 <code>count.py</code>。这里按文本迭代器给出的行计数，包括最后一行没有换行符的情况；用 UTF-8 打开文件。</p>
+<pre><code class="language-python">import sys
+
+with open(sys.argv[1], encoding=&quot;utf-8&quot;) as source:
+    print(sum(1 for _ in source))
+</code></pre>
+<p>在同一工作目录的 <code>data/readings.txt</code> 写入两行内容后运行 <code>python3 count.py data/readings.txt</code>。输出应为 2。将第二个参数改为不存在的路径会在打开数据文件时收到文件不存在错误；若改错脚本路径，解释器连上述四行都没有开始执行。</p>
+</section><section class="topic" id="exercise"><h2>练习 · 模块加载失败的阶段</h2><section class="practice">
+<p>若脚本第一行导入缺失的第三方模块，修改命令末尾的数据路径能解决吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。解释器已经启动，但执行导入时就中断，还没有运行到打开数据文件的指令。需要核对当前解释器及其安装依赖的环境。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-1-1.html">1.1 变量、控制流与函数<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-3.html">1.3 文件、输入输出与异常<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-3-1.html">3.1 指令集架构与机器状态<span>计算机组成原理 · 延伸</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-1.html">1.1 进程、系统调用与运行环境<span>操作系统 · 延伸</span></a><a class="graph-neighbor" href="../lessons/operating-systems-1-2.html">1.2 用户态、内核态与陷入<span>操作系统 · 延伸</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-3.html">4.1 虚拟内存、地址空间与分页<span>操作系统 · 延伸</span></a><a class="graph-neighbor" href="../lessons/operating-systems-2-1.html">2.1 进程状态、创建与等待<span>操作系统 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-5-1.html">《计算机基础与系统》2.1 版本控制 (version control) 与代码变更 (code change)</a></li><li><a href="../lessons/computer-systems-5-5.html">《计算机基础与系统》2.5 模块化 (modularity) 与接口契约 (interface contract)</a></li><li><a href="../lessons/computer-systems-8-1.html">《计算机基础与系统》3.1 语义化页面 (semantic HTML)、样式 (CSS) 与可访问性 (accessibility)</a></li><li><a href="../lessons/computer-systems-3-1.html">《操作系统》1.1 进程 (process)、系统调用 (system call) 与运行环境 (runtime environment)</a></li><li><a href="../lessons/ai-infrastructure-1-2.html">《AI 工程基础设施》1.2 随机种子 (random seed) 与可复现性 (reproducibility)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么同一个脚本能同时有两个正在运行的实例，而磁盘上的源文件仍只有一份？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>两次启动产生两个进程，各自持有参数、当前工作目录和打开的文件。源文件表示要执行的程序，一份代码可以被多个实例读取执行。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

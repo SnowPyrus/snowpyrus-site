@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.4 成交研究底稿与测量偏差复核 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 成交研究底稿与测量偏差复核</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-cost-risk.html">5.3 执行成本模型、不确定性与基准敏感性<span>金融市场微观结构 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-7-5.html">7.5 执行缺口、市场参与率与容量<span>量化研究 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/market-microstructure.html">金融市场微观结构</a></h2>
+      <details><summary>第 1 章 · 一笔交易怎样发生</summary><ol class="contents"><li><a href="../lessons/microstructure-participants.html"><span class="lesson-number">1.1</span><span>经纪商、做市商与交易场所</span></a></li><li><a href="../lessons/microstructure-orders.html"><span class="lesson-number">1.2</span><span>市价单、限价单与有效期</span></a></li></ol></details><details><summary>第 2 章 · 订单簿与市场设计</summary><ol class="contents"><li><a href="../lessons/microstructure-order-book.html"><span class="lesson-number">2.1</span><span>限价订单簿、价格–时间优先与部分成交</span></a></li><li><a href="../lessons/microstructure-venue-design.html"><span class="lesson-number">2.2</span><span>连续竞价、集合竞价与报价驱动市场</span></a></li></ol></details><details><summary>第 3 章 · 流动性与价格发现</summary><ol class="contents"><li><a href="../lessons/microstructure-liquidity.html"><span class="lesson-number">3.1</span><span>买卖价差、深度与价格冲击</span></a></li><li><a href="../lessons/microstructure-price-discovery.html"><span class="lesson-number">3.2</span><span>价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险</span></a></li></ol></details><details><summary>第 4 章 · 执行评估、清算与控制</summary><ol class="contents"><li><a href="../lessons/microstructure-execution-cost.html"><span class="lesson-number">4.1</span><span>有效价差、执行缺口与成交基准</span></a></li><li><a href="../lessons/microstructure-posttrade.html"><span class="lesson-number">4.2</span><span>清算、交收与交收风险</span></a></li><li><a href="../lessons/microstructure-venue-case.html"><span class="lesson-number">4.3</span><span>市场设计与交易质量</span></a></li></ol></details><details open><summary>第 5 章 · 订单数据与执行研究</summary><ol class="contents"><li><a href="../lessons/microstructure-event-reconstruction.html"><span class="lesson-number">5.1</span><span>订单事件、时间对齐与盘口重建</span></a></li><li><a href="../lessons/microstructure-impact-identification.html"><span class="lesson-number">5.2</span><span>暂时冲击、持久冲击与选择偏差</span></a></li><li><a href="../lessons/microstructure-cost-risk.html"><span class="lesson-number">5.3</span><span>执行成本模型、不确定性与基准敏感性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>成交研究底稿与测量偏差复核</span></a></li><li><a href="../lessons/microstructure-professional-study-mastery.html"><span class="lesson-number">5.5</span><span>成交价差的时间分解</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">母单口径、权重与执行成本</a></li><li><a href="#example">等单与等金额汇总</a></li><li><a href="#exercise">费用重复计量的复核</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.4</span> 订单数据与执行研究</p>
+        <h1>成交研究底稿与测量偏差复核</h1>
+        <p class="translation" lang="en">(Auditing an Execution Study)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/microstructure-cost-risk.html">《金融市场微观结构》5.3 执行成本模型 (execution-cost model)、不确定性 (uncertainty) 与基准敏感性 (benchmark sensitivity)</a></li></ul></section><p><strong>执行研究</strong>　比较执行机构或策略时，应以母单而非成交碎片来界定研究单位。一份母单可被拆成许多子单和成交，按回报条数平均会让拆单更多的策略得到不相称的权重。</p>
+<section class="topic" id="method"><h2>母单口径、权重与执行成本</h2><p>以母订单为研究总体，连接子单、每笔成交、同一时间口径的前置基准、期末价及费用。核对成交不重计、撤单不算成交、未成交量仍在分母。用订单等权与目标金额加权各算一次，说明哪个回答典型订单、哪个回答每单位成交计划的成本。</p>
+<p><strong>金额加权</strong>　设母单 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 的计划金额为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，按同一基准核出的现金缺口为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>i</mi></msub></mrow></math></span>。简单平均基点成本描述随机抽一份母单的典型结果，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>C</mi><mi>i</mi></msub><mo>&#x0002F;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>V</mi><mi>i</mi></msub></mrow></math></span> 则衡量整笔受托资本的成本率。若一份大单成本高、许多小单成本低，两个平均数可以差别很大。还应核对未成交母单是否保留、费用是否已包含在净成交价，以及同一母单是否因多个经纪商回报被重复计数。</p>
+</section><section class="topic" id="example"><h2>等单与等金额汇总</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>两张买单都全成。甲目标金额 1,000 元，成本 1 元；乙目标金额 9,000 元，成本 27 元。比较等订单与金额加权的基点成本。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两单分别为 10、30 基点。等订单平均 20 基点；池化金额为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>28</mn><mo>&#x0002F;</mo><mn>10000</mn><mo>&#x0003D;</mo><mn>28</mn></mrow></math></span> 基点，反映每计划投资一元的平均成本。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>费用重复计量的复核</h2><section class="practice">
+<h3>练习</h3>
+<p>若发现乙的费用 9 元已同时计入成交净价和费用列，要怎样改？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>去掉重复计入的 9，乙成本降至 18，即 20 基点；等订单平均 15 基点，金额加权 19 基点，底稿保留修订原因。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 成交研究底稿与测量偏差复核</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-cost-risk.html">5.3 执行成本模型、不确定性与基准敏感性<span>金融市场微观结构 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-7-5.html">7.5 执行缺口、市场参与率与容量<span>量化研究 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能只删除极端高成本日期再报告均值？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它们可能正是交易在压力下的真实表现。应核原始事件，区分数据错误与真实尾部，并披露排除对结果的影响。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

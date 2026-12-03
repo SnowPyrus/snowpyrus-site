@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 时间戳、时间窗口与同期比较 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 时间戳、时间窗口与同期比较</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-2-3.html">2.3 分组聚合与指标口径<span>数据科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-4-4.html">《数据科学》4.4 双重差分 (difference-in-differences, DiD)、面板数据 (panel data) 与固定效应 (fixed effects)</a></li><li><a href="../lessons/data-science-5-2.html">《数据科学》5.2 队列分析 (cohort analysis)、留存 (retention) 与分组构成 (group composition)</a></li><li><a href="../lessons/data-science-5-4.html">《数据科学》5.4 时点数据 (point-in-time data) 与信息可得时间 (availability timestamp)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-science.html">数据科学</a></h2>
+      <details><summary>第 1 章 · 从问题到可用的记录</summary><ol class="contents"><li><a href="../lessons/data-science-1-1.html"><span class="lesson-number">1.1</span><span>分析问题、观测单位与总体</span></a></li><li><a href="../lessons/data-science-1-2.html"><span class="lesson-number">1.2</span><span>抽样、覆盖偏差与非响应</span></a></li><li><a href="../lessons/data-science-1-3.html"><span class="lesson-number">1.3</span><span>数据来源、数据字典与使用许可</span></a></li><li><a href="../lessons/data-science-1-4.html"><span class="lesson-number">1.4</span><span>数据生成过程、测量有效性与观测误差</span></a></li></ol></details><details><summary>第 2 章 · 怎样整理并核对数据</summary><ol class="contents"><li><a href="../lessons/data-science-2-1.html"><span class="lesson-number">2.1</span><span>整洁数据、类型与缺失值</span></a></li><li><a href="../lessons/data-science-2-2.html"><span class="lesson-number">2.2</span><span>连接、主键与基数</span></a></li><li><a href="../lessons/data-science-2-3.html"><span class="lesson-number">2.3</span><span>分组聚合与指标口径</span></a></li><li><a href="../lessons/data-science-2-4.html"><span class="lesson-number">2.4</span><span>数据质量检查与可复现清洗</span></a></li><li><a href="../lessons/data-science-2-5.html"><span class="lesson-number">2.5</span><span>缺失机制与插补</span></a></li></ol></details><details><summary>第 3 章 · 用图和统计量读懂数据</summary><ol class="contents"><li><a href="../lessons/data-science-3-1.html"><span class="lesson-number">3.1</span><span>探索性数据分析与分布</span></a></li><li><a href="../lessons/data-science-3-2.html"><span class="lesson-number">3.2</span><span>关联、分组比较与辛普森悖论</span></a></li><li><a href="../lessons/data-science-3-3.html"><span class="lesson-number">3.3</span><span>分析图表与不确定性区间</span></a></li></ol></details><details><summary>第 4 章 · 怎样用数据支持结论</summary><ol class="contents"><li><a href="../lessons/data-science-4-1.html"><span class="lesson-number">4.1</span><span>重抽样与置换检验</span></a></li><li><a href="../lessons/data-science-4-2.html"><span class="lesson-number">4.2</span><span>随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应</span></a></li><li><a href="../lessons/data-science-4-3.html"><span class="lesson-number">4.3</span><span>混杂、因果图与观察性研究</span></a></li><li><a href="../lessons/data-science-4-4.html"><span class="lesson-number">4.4</span><span>双重差分、面板数据与固定效应</span></a></li><li><a href="../lessons/data-science-4-5.html"><span class="lesson-number">4.5</span><span>工具变量与识别假设</span></a></li><li><a href="../lessons/data-science-4-6.html"><span class="lesson-number">4.6</span><span>生存分析、右删失与 Kaplan–Meier 估计</span></a></li></ol></details><details open><summary>第 5 章 · 会变化的数据怎样比较</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>时间戳、时间窗口与同期比较</span></a></li><li><a href="../lessons/data-science-5-2.html"><span class="lesson-number">5.2</span><span>队列分析、留存与分组构成</span></a></li><li><a href="../lessons/data-science-5-3.html"><span class="lesson-number">5.3</span><span>变更评估与持续分析</span></a></li><li><a href="../lessons/data-science-5-4.html"><span class="lesson-number">5.4</span><span>时点数据与信息可得时间</span></a></li><li><a href="../lessons/data-science-5-5.html"><span class="lesson-number">5.5</span><span>特征准备与预测基线</span></a></li></ol></details><details><summary>第 6 章 · 怎样交付可复查的数据分析</summary><ol class="contents"><li><a href="../lessons/data-science-6-1.html"><span class="lesson-number">6.1</span><span>可复现分析与数据版本</span></a></li><li><a href="../lessons/data-science-6-2.html"><span class="lesson-number">6.2</span><span>沟通不确定性与数据伦理</span></a></li><li><a href="../lessons/data-science-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与分析报告</span></a></li></ol></details><details><summary>第 7 章 · 从研究设计到可复核的因果结论</summary><ol class="contents"><li><a href="../lessons/data-science-estimand.html"><span class="lesson-number">7.1</span><span>潜在结果、估计目标与目标人群的界定</span></a></li><li><a href="../lessons/data-science-identification.html"><span class="lesson-number">7.2</span><span>后门调整、可交换性与正值性</span></a></li><li><a href="../lessons/data-science-doubly-robust.html"><span class="lesson-number">7.3</span><span>逆概率加权、双重稳健估计与交叉拟合</span></a></li><li><a href="../lessons/data-science-robustness-audit.html"><span class="lesson-number">7.4</span><span>未测混杂、敏感性分析与可迁移性</span></a></li><li><a href="../lessons/data-science-study-package.html"><span class="lesson-number">7.5</span><span>研究复现与独立复核</span></a></li><li><a href="../lessons/data-science-study-package-mastery.html"><span class="lesson-number">7.6</span><span>失访下的部分识别与敏感性分析</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">事件时间、入库时间与业务窗口</a></li><li><a href="#understanding">暴露时长与单位时间强度</a></li><li><a href="#example">例题 · 节假日开馆时长的标准化</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 会变化的数据怎样比较</p>
+        <h1>时间戳、时间窗口与同期比较</h1>
+        <p class="translation" lang="en">(Timestamps, windows, and like-for-like comparisons)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-science-2-3.html">《数据科学》2.3 分组聚合 (grouped aggregation) 与指标口径 (metric definition)</a></li></ul></section><p><strong>时间窗口</strong>　按日或按周比较数据，先要定义一条记录属于哪段时间。借阅发生的时刻、记录到达分析系统的时刻、月底生成账单的时刻可以各不相同。一个周报如果用事件时间计本周、却用入库时间计上周，差异中就混入了数据到达的快慢。</p>
+<section class="topic" id="method"><h2>事件时间、入库时间与业务窗口</h2><p>事件时间描述业务发生时刻，入库时间描述记录被系统获得的时刻。用统一时区或当地业务时区定义起止，采用左闭右开区间避免边界重复。同期比较要对齐星期、节假日、开馆天数及数据是否已完整回补。汇总计数前检查每个窗口的暴露量，例如开放小时。</p>
+<p>设业务窗口为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi><mo>&#x0003D;</mo><mo stretchy="false">[</mo><msub><mi>t</mi><mn>0</mn></msub><mo>&#x0002C;</mo><msub><mi>t</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，事件发生时刻为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mi>i</mi></msub></mrow></math></span>、入库时刻为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mi>i</mi></msub></mrow></math></span>。截至报表时间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 可见的事件数是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>W</mi><mo>,</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mn>𝟏</mn><mo stretchy="false">{</mo><msub><mi>e</mi><mi>i</mi></msub><mo>∈</mo><mi>W</mi><mo>,</mo><mtext> </mtext><msub><mi>u</mi><mi>i</mi></msub><mo>≤</mo><mi>c</mi><mo stretchy="false">}</mo></mrow></math></span>。同一笔恰在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mn>1</mn></msub></mrow></math></span> 发生的事件会进入下一个窗口。即使窗口已经结束，迟到记录仍可使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>W</mi><mo>&#x0002C;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 随 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 改变。若允许冲销或改写历史，还要保存记录版本，才能解释下次重算为何减少。</p>
+</section><section class="topic" id="understanding"><h2>暴露时长与单位时间强度</h2><p>若上月开馆 50 小时、每小时服务 10 人，本月只开 30 小时，即使服务强度完全一样，预计也只服务 300 人。将本月实际服务数与 300 比较，可以看出开放时长之外的变化。这个换算隐含各小时具有可比构成；若减少的全是冷清早班，仍需在相同时段内比较。</p>
+<p>若总量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>j</mi></msub></mrow></math></span> 等于可比较的开放时长 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mi>j</mi></msub></mrow></math></span> 乘单位时间强度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mi>j</mi></msub></mrow></math></span>，两个周期之比可分解为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mn>1</mn></msub><mo>&#x0002F;</mo><msub><mi>N</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>H</mi><mn>1</mn></msub><mo>&#x0002F;</mo><msub><mi>H</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mo>&#x0002F;</mo><msub><mi>&#x003BB;</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，前提是分母为正。据此可以区分少开几小时与每小时服务量改变。若缩短的全是低峰时段，一个简单的每小时平均也会因时段构成而上升。更细的比较可在星期、小时层内分别计算强度，再对两期使用相同的时段权重。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>节假日开馆时长的标准化</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>上周开馆 50 小时、借出 500 本，本周因节假日只开 30 小时、借出 360 本。分别算总量与每开放小时强度的变化。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>总量下降 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>360</mn><mo>&#x02212;</mo><mn>500</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>500</mn><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>28</mn><mi>&#x00025;</mi></mrow></math></span>。每小时由 10 本升至 12 本，增幅为 20%。总量回答实际工作负荷，强度回答单位开放时间内活动有多密集。两者都应注明节假日造成的暴露差异。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>时间戳正好为下周一 00:00，用 [本周一,下周一) 时算在哪一周？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>它落在下一周的左端点。本周右端点排除它，因此相邻窗口不会重复计数。若不同馆按当地周报，先转换到各自当地时区。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 时间戳、时间窗口与同期比较</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-2-3.html">2.3 分组聚合与指标口径<span>数据科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-4-4.html">《数据科学》4.4 双重差分 (difference-in-differences, DiD)、面板数据 (panel data) 与固定效应 (fixed effects)</a></li><li><a href="../lessons/data-science-5-2.html">《数据科学》5.2 队列分析 (cohort analysis)、留存 (retention) 与分组构成 (group composition)</a></li><li><a href="../lessons/data-science-5-4.html">《数据科学》5.4 时点数据 (point-in-time data) 与信息可得时间 (availability timestamp)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么当前周只过去三天时，把其总数和上一个完整周相除容易误导？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>观察时长不同且星期构成不同。应比较到同一周内时刻的累计曲线，注明尚未回补的记录，或等两个窗口都完整后再比较。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

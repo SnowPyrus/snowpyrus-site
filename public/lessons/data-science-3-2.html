@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 关联、分组比较与辛普森悖论 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 关联、分组比较与辛普森悖论</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-2-3.html">2.3 分组聚合与指标口径<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-3-1.html">3.1 探索性数据分析与分布<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-decision-study.html">7.5 决策研究与反事实对照<span>人工智能基础 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-cost-planning.html">《数据库系统》3.3 基数估计 (cardinality estimation)、代价模型 (cost model) 与连接顺序 (join order)</a></li><li><a href="../lessons/visualization-evidence-review-mastery.html">《计算机图形学与可视化》8.4 任务分层 (task stratification) 与视觉编码评估</a></li><li><a href="../lessons/data-science-4-3.html">《数据科学》4.3 混杂 (confounding)、因果图 (causal graph) 与观察性研究 (observational study)</a></li><li><a href="../lessons/data-science-5-2.html">《数据科学》5.2 队列分析 (cohort analysis)、留存 (retention) 与分组构成 (group composition)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-science.html">数据科学</a></h2>
+      <details><summary>第 1 章 · 从问题到可用的记录</summary><ol class="contents"><li><a href="../lessons/data-science-1-1.html"><span class="lesson-number">1.1</span><span>分析问题、观测单位与总体</span></a></li><li><a href="../lessons/data-science-1-2.html"><span class="lesson-number">1.2</span><span>抽样、覆盖偏差与非响应</span></a></li><li><a href="../lessons/data-science-1-3.html"><span class="lesson-number">1.3</span><span>数据来源、数据字典与使用许可</span></a></li><li><a href="../lessons/data-science-1-4.html"><span class="lesson-number">1.4</span><span>数据生成过程、测量有效性与观测误差</span></a></li></ol></details><details><summary>第 2 章 · 怎样整理并核对数据</summary><ol class="contents"><li><a href="../lessons/data-science-2-1.html"><span class="lesson-number">2.1</span><span>整洁数据、类型与缺失值</span></a></li><li><a href="../lessons/data-science-2-2.html"><span class="lesson-number">2.2</span><span>连接、主键与基数</span></a></li><li><a href="../lessons/data-science-2-3.html"><span class="lesson-number">2.3</span><span>分组聚合与指标口径</span></a></li><li><a href="../lessons/data-science-2-4.html"><span class="lesson-number">2.4</span><span>数据质量检查与可复现清洗</span></a></li><li><a href="../lessons/data-science-2-5.html"><span class="lesson-number">2.5</span><span>缺失机制与插补</span></a></li></ol></details><details open><summary>第 3 章 · 用图和统计量读懂数据</summary><ol class="contents"><li><a href="../lessons/data-science-3-1.html"><span class="lesson-number">3.1</span><span>探索性数据分析与分布</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>关联、分组比较与辛普森悖论</span></a></li><li><a href="../lessons/data-science-3-3.html"><span class="lesson-number">3.3</span><span>分析图表与不确定性区间</span></a></li></ol></details><details><summary>第 4 章 · 怎样用数据支持结论</summary><ol class="contents"><li><a href="../lessons/data-science-4-1.html"><span class="lesson-number">4.1</span><span>重抽样与置换检验</span></a></li><li><a href="../lessons/data-science-4-2.html"><span class="lesson-number">4.2</span><span>随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应</span></a></li><li><a href="../lessons/data-science-4-3.html"><span class="lesson-number">4.3</span><span>混杂、因果图与观察性研究</span></a></li><li><a href="../lessons/data-science-4-4.html"><span class="lesson-number">4.4</span><span>双重差分、面板数据与固定效应</span></a></li><li><a href="../lessons/data-science-4-5.html"><span class="lesson-number">4.5</span><span>工具变量与识别假设</span></a></li><li><a href="../lessons/data-science-4-6.html"><span class="lesson-number">4.6</span><span>生存分析、右删失与 Kaplan–Meier 估计</span></a></li></ol></details><details><summary>第 5 章 · 会变化的数据怎样比较</summary><ol class="contents"><li><a href="../lessons/data-science-5-1.html"><span class="lesson-number">5.1</span><span>时间戳、时间窗口与同期比较</span></a></li><li><a href="../lessons/data-science-5-2.html"><span class="lesson-number">5.2</span><span>队列分析、留存与分组构成</span></a></li><li><a href="../lessons/data-science-5-3.html"><span class="lesson-number">5.3</span><span>变更评估与持续分析</span></a></li><li><a href="../lessons/data-science-5-4.html"><span class="lesson-number">5.4</span><span>时点数据与信息可得时间</span></a></li><li><a href="../lessons/data-science-5-5.html"><span class="lesson-number">5.5</span><span>特征准备与预测基线</span></a></li></ol></details><details><summary>第 6 章 · 怎样交付可复查的数据分析</summary><ol class="contents"><li><a href="../lessons/data-science-6-1.html"><span class="lesson-number">6.1</span><span>可复现分析与数据版本</span></a></li><li><a href="../lessons/data-science-6-2.html"><span class="lesson-number">6.2</span><span>沟通不确定性与数据伦理</span></a></li><li><a href="../lessons/data-science-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与分析报告</span></a></li></ol></details><details><summary>第 7 章 · 从研究设计到可复核的因果结论</summary><ol class="contents"><li><a href="../lessons/data-science-estimand.html"><span class="lesson-number">7.1</span><span>潜在结果、估计目标与目标人群的界定</span></a></li><li><a href="../lessons/data-science-identification.html"><span class="lesson-number">7.2</span><span>后门调整、可交换性与正值性</span></a></li><li><a href="../lessons/data-science-doubly-robust.html"><span class="lesson-number">7.3</span><span>逆概率加权、双重稳健估计与交叉拟合</span></a></li><li><a href="../lessons/data-science-robustness-audit.html"><span class="lesson-number">7.4</span><span>未测混杂、敏感性分析与可迁移性</span></a></li><li><a href="../lessons/data-science-study-package.html"><span class="lesson-number">7.5</span><span>研究复现与独立复核</span></a></li><li><a href="../lessons/data-science-study-package-mastery.html"><span class="lesson-number">7.6</span><span>失访下的部分识别与敏感性分析</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">分层关联与边际关联</a></li><li><a href="#understanding">总率差的构成分解与标准化</a></li><li><a href="#example">例题 · 两类图书的预约兑现率</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.2</span> 用图和统计量读懂数据</p>
+        <h1>关联、分组比较与辛普森悖论</h1>
+        <p class="translation" lang="en">(Association, stratification, and Simpson&#x27;s paradox)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-science-2-3.html">《数据科学》2.3 分组聚合 (grouped aggregation) 与指标口径 (metric definition)</a></li><li><a href="../lessons/data-science-3-1.html">《数据科学》3.1 探索性数据分析 (exploratory data analysis, EDA) 与分布 (distribution)</a></li><li><a href="../lessons/mathematics-5-4.html">《概率论》3.1 联合分布 (joint distribution)、条件期望 (conditional expectation) 与协方差 (covariance)</a></li></ul></section><p><strong>辛普森悖论</strong>　辛普森悖论（Simpson’s paradox）描述这样一种现象：在各个可比的子群中比较，关联方向一致，汇总后却可能反向。常见原因是两组在不同难度子群中的份额不同。它提醒我们，比较「这两组实际服务了谁」与比较「让两组服务相同构成的人群」会产生不同但各有含义的数字。</p>
+<section class="topic" id="method"><h2>分层关联与边际关联</h2><p>在同一分层内比较率，可以固定一个已知背景。总体率以本组各层分母作为权重。若两组的层内难度和样本构成不同，两层均占优也不保证合并后占优，这称为辛普森悖论。要比较相同构成，可把两组的层率放到同一组预先指定的权重上；是否应当调整某变量，还需要问题和因果结构来决定。</p>
+<p>设一个目标人群中，第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 类图书的份额固定为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>k</mi></msub></mrow></math></span>，满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>k</mi></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math></span> 且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>w</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>。把两馆各自的层内兑现率都乘同一组权重，得到直接标准化（direct standardization）的比较量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>w</mi><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>r</mi><mrow><mi>A</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>r</mi><mrow><mi>B</mi><mi>k</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若所有层内差都严格为正，则这项加权平均也严格为正。粗合并可以反向，正说明它使用的两套权重不同。若某馆从未接过某类书的预约，目标权重又不为零，标准化所需的那一格便缺少可用数据。</p>
+</section><section class="topic" id="understanding"><h2>总率差的构成分解与标准化</h2><p>对组 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi></mrow></math></span>，记书类 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 的占比为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mrow><mi>A</mi><mi>k</mi></mrow></msub><mo>&#x0002C;</mo><msub><mi>w</mi><mrow><mi>B</mi><mi>k</mi></mrow></msub></mrow></math></span>，其成功率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mrow><mi>A</mi><mi>k</mi></mrow></msub><mo>&#x0002C;</mo><msub><mi>r</mi><mrow><mi>B</mi><mi>k</mi></mrow></msub></mrow></math></span>。在总差中加减 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>w</mi><mrow><mi>A</mi><mi>k</mi></mrow></msub><msub><mi>r</mi><mrow><mi>B</mi><mi>k</mi></mrow></msub></mrow></math></span>，便得到两部分：<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>w</mi><mrow><mi>A</mi><mi>k</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>r</mi><mrow><mi>A</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>r</mi><mrow><mi>B</mi><mi>k</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mi>A</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>w</mi><mrow><mi>B</mi><mi>k</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>r</mi><mrow><mi>B</mi><mi>k</mi></mrow></msub></mrow></math></span>。第一项固定构成，第二项只换构成。即使第一项为正，第二项也可能使粗差转负。</p>
+<p>「构成变化」和「层内变化」的分解要说明参照选择。若改为加减 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>w</mi><mrow><mi>B</mi><mi>k</mi></mrow></msub><msub><mi>r</mi><mrow><mi>A</mi><mi>k</mi></mrow></msub></mrow></math></span>，计算所得总差相同，各部分的份额却可能改变。因此不能仅把某种分解的第一项称为分馆改革带来的因果效应。若稀缺书分类是预先确定的，按其调整可以建立一个共同的比较总体。若分类规则本身已被分馆改动，直接调整这个结果变量可能去掉本想研究的变化。<a href="ai-decision-study.html">决策研究中的反事实比较</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>两类图书的预约兑现率</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>普通书甲馆 9/10、乙馆 64/80；稀缺书甲馆 30/60、乙馆 4/10。分别按层、合并、再按两类各半作比较。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>先让两馆在同一类书内比较，再看这类书本来占了多少请求。下表中的分数均为「兑现预约数 / 请求数」。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>书类</th>
+<th>甲馆</th>
+<th>乙馆</th>
+<th>甲减乙</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通</td>
+<td>9/10＝90%</td>
+<td>64/80＝80%</td>
+<td>+10 个百分点</td>
+</tr>
+<tr>
+<td>稀缺</td>
+<td>30/60＝50%</td>
+<td>4/10＝40%</td>
+<td>+10 个百分点</td>
+</tr>
+<tr>
+<td>直接合并</td>
+<td>39/70≈55.7%</td>
+<td>68/90≈75.6%</td>
+<td>约 −19.8 个百分点</td>
+</tr>
+</tbody>
+</table></div>
+<p>乙馆较容易兑现的普通书占 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>80</mn><mo>&#x0002F;</mo><mn>90</mn></mrow></math></span>，甲馆仅占 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>10</mn><mo>&#x0002F;</mo><mn>70</mn></mrow></math></span>。改用两类各半的共同权重后，甲为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0.9</mn><mo>&#x0002B;</mo><mn>0.5</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>70</mn><mi>&#x00025;</mi></mrow></math></span>，乙为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0.8</mn><mo>&#x0002B;</mo><mn>0.4</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>60</mn><mi>&#x00025;</mi></mrow></math></span>。这回答了把同样的请求组合交给两馆时谁更常兑现。<a href="ai-decision-study.html">策略比较中的标准化</a></p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若来年两馆都按稀缺书占 80% 服务，且层内率可迁移，预计总率各是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>甲为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.2</mn><mo stretchy="false">&#x00028;</mo><mn>0.9</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>0.8</mn><mo stretchy="false">&#x00028;</mo><mn>0.5</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.58</mn></mrow></math></span>，乙为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.2</mn><mo stretchy="false">&#x00028;</mo><mn>0.8</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>0.8</mn><mo stretchy="false">&#x00028;</mo><mn>0.4</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.48</mn></mrow></math></span>。两馆共享权重时仍相差 10 个百分点。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 关联、分组比较与辛普森悖论</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-2-3.html">2.3 分组聚合与指标口径<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-3-1.html">3.1 探索性数据分析与分布<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-decision-study.html">7.5 决策研究与反事实对照<span>人工智能基础 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-cost-planning.html">《数据库系统》3.3 基数估计 (cardinality estimation)、代价模型 (cost model) 与连接顺序 (join order)</a></li><li><a href="../lessons/visualization-evidence-review-mastery.html">《计算机图形学与可视化》8.4 任务分层 (task stratification) 与视觉编码评估</a></li><li><a href="../lessons/data-science-4-3.html">《数据科学》4.3 混杂 (confounding)、因果图 (causal graph) 与观察性研究 (observational study)</a></li><li><a href="../lessons/data-science-5-2.html">《数据科学》5.2 队列分析 (cohort analysis)、留存 (retention) 与分组构成 (group composition)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>怎样向馆长说明合并率和标准化率各自回答的运营问题？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>合并率描述本馆实际服务构成下的兑现情况。标准化率描述假定服务构成相同时的比较。若要判断改变某个流程是否有因果效果，还要处理选择、可比性及其他差异。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

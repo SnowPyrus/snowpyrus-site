@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 递归下降、预测分析与移进归约 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 递归下降、预测分析与移进归约</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-7-1.html">2.2 语法分析、上下文无关文法与抽象语法树<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-2.html">2.2 栈与队列<span>数据结构与算法 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/compiler-principles.html">编译原理</a></h2>
+      <details><summary>第 1 章 · 从程序文本到执行</summary><ol class="contents"><li><a href="../lessons/compiler-principles-1-1.html"><span class="lesson-number">1.1</span><span>编译器、解释器与程序输入输出</span></a></li><li><a href="../lessons/compiler-principles-1-2.html"><span class="lesson-number">1.2</span><span>前端、中端与后端</span></a></li><li><a href="../lessons/compiler-principles-1-3.html"><span class="lesson-number">1.3</span><span>语义保持与可观察行为</span></a></li></ol></details><details open><summary>第 2 章 · 词法与语法分析</summary><ol class="contents"><li><a href="../lessons/compiler-principles-2-1.html"><span class="lesson-number">2.1</span><span>词法分析、词法单元与正则表达式</span></a></li><li><a href="../lessons/computer-systems-7-1.html"><span class="lesson-number">2.2</span><span>语法分析、上下文无关文法与抽象语法树</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>递归下降、预测分析与移进归约</span></a></li></ol></details><details><summary>第 3 章 · 名字、类型与语义</summary><ol class="contents"><li><a href="../lessons/compiler-principles-3-1.html"><span class="lesson-number">3.1</span><span>作用域、名字绑定与符号表</span></a></li><li><a href="../lessons/computer-systems-7-5.html"><span class="lesson-number">3.2</span><span>类型系统、静态检查与语言范式</span></a></li><li><a href="../lessons/computer-systems-7-2.html"><span class="lesson-number">3.3</span><span>解释执行、求值与运行时状态</span></a></li></ol></details><details><summary>第 4 章 · 中间表示与程序分析</summary><ol class="contents"><li><a href="../lessons/computer-systems-7-3.html"><span class="lesson-number">4.1</span><span>中间表示、基本块与控制流图</span></a></li><li><a href="../lessons/compiler-principles-4-2.html"><span class="lesson-number">4.2</span><span>支配关系与静态单赋值</span></a></li><li><a href="../lessons/compiler-principles-4-3.html"><span class="lesson-number">4.3</span><span>数据流分析、活跃变量与不动点</span></a></li></ol></details><details><summary>第 5 章 · 优化与正确性</summary><ol class="contents"><li><a href="../lessons/compiler-principles-5-1.html"><span class="lesson-number">5.1</span><span>常量传播、死代码消除与优化验证</span></a></li><li><a href="../lessons/compiler-principles-5-2.html"><span class="lesson-number">5.2</span><span>别名分析与副作用</span></a></li><li><a href="../lessons/compiler-principles-5-3.html"><span class="lesson-number">5.3</span><span>循环不变代码外提与性能测量</span></a></li></ol></details><details><summary>第 6 章 · 目标代码与运行时</summary><ol class="contents"><li><a href="../lessons/compiler-principles-6-1.html"><span class="lesson-number">6.1</span><span>指令选择与目标指令集</span></a></li><li><a href="../lessons/compiler-principles-6-2.html"><span class="lesson-number">6.2</span><span>寄存器分配、溢出到栈与调用约定</span></a></li><li><a href="../lessons/computer-systems-7-4.html"><span class="lesson-number">6.3</span><span>目标代码、链接、装载与运行时</span></a></li><li><a href="../lessons/compiler-principles-6-4.html"><span class="lesson-number">6.4</span><span>堆管理与垃圾回收</span></a></li></ol></details><details><summary>第 7 章 · 综合实验</summary><ol class="contents"><li><a href="../lessons/compiler-principles-7-1.html"><span class="lesson-number">7.1</span><span>编译测试、差分测试与可复现诊断</span></a></li><li><a href="../lessons/compiler-principles-7-2.html"><span class="lesson-number">7.2</span><span>综合项目与可运行的小语言</span></a></li></ol></details><details><summary>第 8 章 · 中间表示的优化正确性</summary><ol class="contents"><li><a href="../lessons/compiler-ssa-invariants.html"><span class="lesson-number">8.1</span><span>支配边界、φ 节点与 SSA 不变式</span></a></li><li><a href="../lessons/compiler-dataflow-fixedpoint.html"><span class="lesson-number">8.2</span><span>格、单调框架与迭代不动点</span></a></li><li><a href="../lessons/compiler-transform-safety.html"><span class="lesson-number">8.3</span><span>变换前提、副作用与已定义行为</span></a></li><li><a href="../lessons/compiler-translation-validation.html"><span class="lesson-number">8.4</span><span>翻译验证与有界等价检查</span></a></li><li><a href="../lessons/compiler-pass-study.html"><span class="lesson-number">8.5</span><span>优化验证报告与性能回归</span></a></li><li><a href="../lessons/compiler-pass-study-mastery.html"><span class="lesson-number">8.6</span><span>位向量语义与带前提的优化</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">递归下降、预测分析与移进归约</a></li><li><a href="#method">预测集合与移进归约状态</a></li><li><a href="#mechanism">左递归、冲突与结合性</a></li><li><a href="#example">例题 · 加法表达式的移进归约</a></li><li><a href="#exercise">练习 · 产生式的预测冲突</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.3</span> 词法与语法分析</p>
+        <h1>递归下降、预测分析与移进归约</h1>
+        <p class="translation" lang="en">(Predictive and Shift Reduce Parsing)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-7-1.html">《编译原理》2.2 语法分析 (parsing)、上下文无关文法 (context-free grammar, CFG) 与抽象语法树 (abstract syntax tree, AST)</a></li><li><a href="../lessons/data-structures-and-algorithms-2-2.html">《数据结构与算法》2.2 栈 (stack) 与队列 (queue)</a></li></ul></section><p><strong>语法分析策略</strong>　预测分析（predictive parsing）由待识别的非终结符和向前看的词法单元选择产生式，移进归约分析（shift-reduce parsing）则从已读前缀逐步恢复产生式。两种方法都构造文法允许的结构，但它们对文法形状和可用上下文的要求不同。</p>
+<section class="topic" id="concept"><h2>递归下降、预测分析与移进归约</h2><div class="formal definition">
+<h3>定义 2.3.1</h3>
+<p>递归下降用函数表示非终结符，预测分析据向前看符号选择产生式。移进归约把输入压栈，识别句柄后按产生式右部归为左部。LL 与 LR 的决策信息和可处理文法不同。</p>
+</div>
+<p>识别“表达式加一项”时，可以从目标结构向下预测，也可以从已读符号向上归约。</p>
+</section><section class="topic" id="method"><h2>预测集合与移进归约状态</h2><p>对朴素自顶向下分析，先消除直接左递归，如 E→E+T 或 T 可改为读取 T 后循环读取 +T，并用左折叠保留语义。自底向上则按解析表决定移进或归约。</p>
+<p>若某非终结符有多个候选式，单符号预测分析要使它们的预测集合互不相交。非空起始符号来自 FIRST；若候选可导出空串，还要把能够跟在该非终结符后面的 FOLLOW 符号纳入选择。直接对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo>&#x02192;</mo><mi>E</mi><mo>&#x0002B;</mo><mi>T</mi></mrow></math></span> 写递归下降会在消费输入前再次调用自己，故需改写或采用能处理左递归的解析方法。</p>
+<p>移进把下一个 token 放入栈，归约把某产生式右部替成左部。栈顶恰好拼成右部并不总说明此刻就应归约，还要看解析状态及向前看符号。若对表达式同时允许移进与归约，须由文法、优先级或结合性消除冲突，否则会得到不同的树。</p>
+</section><section class="topic" id="mechanism"><h2>左递归、冲突与结合性</h2><p>对简化文法 E→E＋n 或 n，输入 n＋n。先移进 n 并归约为 E，再移进＋与第二个 n，栈顶 E＋n 匹配右部后归约为 E，最后在输入结束时接受。递归下降则从期望 E 开始决定读什么；直接照抄左递归规则会不消费输入便再次调用自己。两种方向可以生成同样的最终抽象语法树。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>加法表达式的移进归约</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>输入为 2+3+4。递归下降的加法层先读一项，之后循环读取加号与下一项。依次写出累积语法树，检验结果是否左结合。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>先读 2 作累积树；见 +3 后变 Add(2,3)；见 +4 后变 Add(Add(2,3),4)。读到输入末尾退出。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 产生式的预测冲突</h2><section class="practice">
+<p>规则 S→id '=' E 或 id '(' ')'，仅看一个首词 id 可决定吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。可提取共同前缀，先读 id，再由 '=' 与 '(' 选择后半部分；或选更合适的分析方法。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 递归下降、预测分析与移进归约</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-7-1.html">2.2 语法分析、上下文无关文法与抽象语法树<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-2.html">2.2 栈与队列<span>数据结构与算法 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>移进–归约冲突表达了什么？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>解析表在同一状态与向前看符号下同时允许继续读与立即归约，需依据文法、优先级或语义消除歧义。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

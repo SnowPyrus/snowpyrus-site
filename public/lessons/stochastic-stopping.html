@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 停时、可选停止定理与一致可积 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 停时、可选停止定理与一致可积</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/stochastic-martingale.html">4.2 滤过、适应过程与鞅<span>随机过程 · 先修</span></a><a class="graph-neighbor" href="../lessons/analysis-uniform-integrability.html">5.3 一致可积性与依测度收敛<span>实分析 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-model-check.html">《随机过程》5.5 扩散验证 (diffusion verification) 与蒙特卡罗误差 (Monte Carlo error)</a></li><li><a href="../lessons/stochastic-model-check-mastery.html">《随机过程》5.6 吸收边界的首次到达 (first passage to absorbing boundaries)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/stochastic-processes.html">随机过程</a></h2>
+      <details><summary>第 1 章 · 状态转移与长期分布</summary><ol class="contents"><li><a href="../lessons/mathematics-10-1.html"><span class="lesson-number">1.1</span><span>随机过程、马尔可夫链与平稳分布</span></a></li><li><a href="../lessons/stochastic-chain-classes.html"><span class="lesson-number">1.2</span><span>互通类、首次到达时间与周期性对有限链分布收敛的影响</span></a></li></ol></details><details><summary>第 2 章 · 随机到达与排队</summary><ol class="contents"><li><a href="../lessons/mathematics-10-2.html"><span class="lesson-number">2.1</span><span>泊松过程与排队模型</span></a></li><li><a href="../lessons/stochastic-birth-death.html"><span class="lesson-number">2.2</span><span>连续时间马尔可夫链、生成矩阵与生灭过程</span></a></li></ol></details><details><summary>第 3 章 · 时间序列里的依赖</summary><ol class="contents"><li><a href="../lessons/mathematics-10-6.html"><span class="lesson-number">3.1</span><span>宽平稳、自协方差与单位根</span></a></li><li><a href="../lessons/stochastic-autocorrelation.html"><span class="lesson-number">3.2</span><span>自相关函数与白噪声</span></a></li></ol></details><details><summary>第 4 章 · 信息、鞅与连续时间</summary><ol class="contents"><li><a href="../lessons/mathematics-10-4.html"><span class="lesson-number">4.1</span><span>测度概率与条件期望</span></a></li><li><a href="../lessons/stochastic-martingale.html"><span class="lesson-number">4.2</span><span>滤过、适应过程与鞅</span></a></li><li><a href="../lessons/mathematics-10-5.html"><span class="lesson-number">4.3</span><span>布朗运动、简单过程的随机积分与扩散模型</span></a></li><li><a href="../lessons/stochastic-ito.html"><span class="lesson-number">4.4</span><span>Itô 公式、二次变差与 Euler–Maruyama 方法</span></a></li></ol></details><details open><summary>第 5 章 · 鞅、停时与连续时间模型</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>停时、可选停止定理与一致可积</span></a></li><li><a href="../lessons/stochastic-generator.html"><span class="lesson-number">5.2</span><span>无穷小生成元与转移半群</span></a></li><li><a href="../lessons/stochastic-ito-isometry.html"><span class="lesson-number">5.3</span><span>Itô 积分、Itô 等距与二次变差</span></a></li><li><a href="../lessons/stochastic-sde-convergence.html"><span class="lesson-number">5.4</span><span>随机微分方程、强收敛与弱收敛</span></a></li><li><a href="../lessons/stochastic-model-check.html"><span class="lesson-number">5.5</span><span>扩散验证与蒙特卡罗误差</span></a></li><li><a href="../lessons/stochastic-model-check-mastery.html"><span class="lesson-number">5.6</span><span>吸收边界的首次到达</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">停时、停止过程与期望守恒</a></li><li><a href="#example">例题 · 有限轮次的首次盈利停时</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 鞅、停时与连续时间模型</p>
+        <h1>停时、可选停止定理与一致可积</h1>
+        <p class="translation" lang="en">(stopping time, optional stopping theorem, and uniform integrability)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/stochastic-martingale.html">《随机过程》4.2 滤过 (filtration)、适应过程 (adapted process) 与鞅 (martingale)</a></li><li><a href="../lessons/analysis-uniform-integrability.html">《实分析》5.3 一致可积性 (uniform integrability) 与依测度收敛 (convergence in measure)</a></li></ul></section><p><strong>停时</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">{</mo><mi>τ</mi><mo>≤</mo><mi>n</mi><mo stretchy="false">}</mo><mo>∈</mo><msub><mi>ℱ</mi><mi>n</mi></msub></mrow></math></span> 对每个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 成立，观察者可用当时已有信息判断是否已经停止。对离散可积鞅，若停时有确定上界，则可选停止定理给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><msub><mi>M</mi><mi>&#x003C4;</mi></msub><mo>&#x0003D;</mo><mi>E</mi><msub><mi>M</mi><mn>0</mn></msub></mrow></math></span>。一般无界停时还需额外的可积性或一致可积性等条件。</p>
+<section class="topic" id="method"><h2>停时、停止过程与期望守恒</h2><p>无界停时常先对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi><mo>&#x02227;</mo><mi>n</mi></mrow></math></span> 应用结论，再若停止过程一致可积且几乎处处收敛，才可将期望传到极限。仅知停时几乎必然有限不足以任意换极限。</p>
+<h3>停时指示量的适应性</h3>
+<p>若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi><mo>&#x02264;</mo><mi>N</mi></mrow></math></span>，沿时间展开可得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mi>τ</mi></msub><mo>−</mo><msub><mi>M</mi><mn>0</mn></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></msubsup><msub><mn>𝟏</mn><mrow><mo stretchy="false">{</mo><mi>τ</mi><mo>≥</mo><mi>k</mi><mo stretchy="false">}</mo></mrow></msub><mo stretchy="false">(</mo><msub><mi>M</mi><mi>k</mi></msub><mo>−</mo><msub><mi>M</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></math></span>。第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 个增量只在前 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 步走完仍未停止时计入，而 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mi>&#x003C4;</mi><mo>&#x02265;</mo><mi>k</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 正是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mi>&#x003C4;</mi><mo>&#x02264;</mo><mi>k</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 的补集，已由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>ℱ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math></span> 决定。先对该信息取条件期望，指示量可提出来，余下的鞅增量条件均值为零。再求普通期望并将这有限个零相加，才得到有界停时的等式。这也指出若用未来输赢决定是否保留当前增量，证明会断在哪一步。</p>
+<p><strong>无界停时的反例</strong>　令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mi>n</mi></msub></mrow></math></span> 为从零起步的简单对称随机游走，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi></mrow></math></span> 为首次到达一的时刻。该时刻几乎必然有限，却有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mi>&#x003C4;</mi></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，所以均值与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 不相同。有界停时公式对每个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi><mo>&#x02227;</mo><mi>n</mi></mrow></math></span> 仍然成立，失效的是让 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 趋于无穷时交换期望与极限的步骤。控制停止后过程的一致可积性是能恢复该交换的一项充分条件。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>有限轮次的首次盈利停时</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>公平步游走从 0 起，第一次到 1 就停，否则两步后停。求终值分布和期望。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>首步正即以概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 停在 1。首步负再正以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span> 停在 0，两负以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span> 停在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>2</mn></mrow></math></span>。均值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。停时至多 2，符合定理。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若改为一直等到首次到 1，会不会因“最终一定到 1”推翻定理？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>简单对称随机游走几乎必然到 1，此时终值均值 1。等待无确定上界，停止族也不一致可积，故不可由截断鞅期望零直接过极限。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 停时、可选停止定理与一致可积</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/stochastic-martingale.html">4.2 滤过、适应过程与鞅<span>随机过程 · 先修</span></a><a class="graph-neighbor" href="../lessons/analysis-uniform-integrability.html">5.3 一致可积性与依测度收敛<span>实分析 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-model-check.html">《随机过程》5.5 扩散验证 (diffusion verification) 与蒙特卡罗误差 (Monte Carlo error)</a></li><li><a href="../lessons/stochastic-model-check-mastery.html">《随机过程》5.6 吸收边界的首次到达 (first passage to absorbing boundaries)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>“在未来十步的最大值处停”通常是停时吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不是。判断当前是否是最终最大值需要查看后续尚未发生的步。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

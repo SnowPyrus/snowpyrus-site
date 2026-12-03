@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.5 围道上的稳健零点计数 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.5 围道上的稳健零点计数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/complex-rouche.html">6.2 Rouché 定理与零点定位<span>复分析 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/complex-analysis.html">复分析</a></h2>
+      <details><summary>第 1 章 · 从复数运算到复可微</summary><ol class="contents"><li><a href="../lessons/complex-functions.html"><span class="lesson-number">1.1</span><span>复函数、复极限与复导数</span></a></li><li><a href="../lessons/complex-holomorphic.html"><span class="lesson-number">1.2</span><span>全纯函数与柯西–黎曼方程</span></a></li></ol></details><details><summary>第 2 章 · 路径与柯西定理</summary><ol class="contents"><li><a href="../lessons/complex-contours.html"><span class="lesson-number">2.1</span><span>复曲线积分、围道与原函数</span></a></li><li><a href="../lessons/complex-cauchy-theorem.html"><span class="lesson-number">2.2</span><span>柯西积分定理与单连通域</span></a></li></ol></details><details><summary>第 3 章 · 柯西公式、解析性与级数</summary><ol class="contents"><li><a href="../lessons/complex-cauchy-formula.html"><span class="lesson-number">3.1</span><span>柯西积分公式与导数估计</span></a></li><li><a href="../lessons/complex-series.html"><span class="lesson-number">3.2</span><span>泰勒级数、洛朗级数与收敛环域</span></a></li><li><a href="../lessons/complex-liouville.html"><span class="lesson-number">3.3</span><span>刘维尔定理与最大模原理</span></a></li></ol></details><details><summary>第 4 章 · 奇点、留数与积分计算</summary><ol class="contents"><li><a href="../lessons/complex-residues.html"><span class="lesson-number">4.1</span><span>孤立奇点、极点与留数定理</span></a></li><li><a href="../lessons/complex-real-integrals.html"><span class="lesson-number">4.2</span><span>反常积分与弧段估计</span></a></li></ol></details><details><summary>第 5 章 · 复映射与边值问题</summary><ol class="contents"><li><a href="../lessons/complex-conformal.html"><span class="lesson-number">5.1</span><span>保角映射与 Möbius 变换</span></a></li><li><a href="../lessons/complex-harmonic.html"><span class="lesson-number">5.2</span><span>调和函数、调和共轭与边值问题</span></a></li></ol></details><details open><summary>第 6 章 · 全纯函数的整体性质</summary><ol class="contents"><li><a href="../lessons/complex-argument-principle.html"><span class="lesson-number">6.1</span><span>辐角原理、绕数与零点重数</span></a></li><li><a href="../lessons/complex-rouche.html"><span class="lesson-number">6.2</span><span>Rouché 定理与零点定位</span></a></li><li><a href="../lessons/complex-continuation.html"><span class="lesson-number">6.3</span><span>恒等定理、解析延拓与分支割线</span></a></li><li><a href="../lessons/complex-global-check.html"><span class="lesson-number">6.4</span><span>围道选择与解析结果验证</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.5</span><span>围道上的稳健零点计数</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">边界裕量与根计数的扰动证书</a></li><li><a href="#example">例题 · 系数扰动与区域根数的稳定性</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.5</span> 全纯函数的整体性质</p>
+        <h1>围道上的稳健零点计数</h1>
+        <p class="translation" lang="en">(robust zero counts)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/complex-rouche.html">《复分析》6.2 Rouché 定理 (Rouché&#x27;s theorem) 与零点定位 (zero localization)</a></li></ul></section><p><strong>稳健根计数</strong>　令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo>&#x0002C;</mo><mi>e</mi></mrow></math></span> 在闭围道及其内部邻域全纯。若在整条边界有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>f</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02265;</mo><mi>m</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>e</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mi>d</mi><mo>&#x0003C;</mo><mi>m</mi></mrow></math></span>，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo>&#x0002B;</mo><mi>e</mi></mrow></math></span> 的内部零点数与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math></span> 相同。这项保证利用边界距零的裕量，允许把全部满足幅度约束的系数误差同时纳入。</p>
+<section class="topic" id="method"><h2>边界裕量与根计数的扰动证书</h2><p>若沿弧长参数的导数模上界为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span>，采样间弧长不超过 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 且两端都取样，则任一点距就近样点不超过 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，可用“采样最小模减 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mi>h</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>”作为全边界下界。</p>
+<p><strong>离散采样如何补成整圈界</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi><mo>&#x0003D;</mo><mi>&#x003B3;</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 的参数网格间距至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span>，且已证明 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x00028;</mo><mi>f</mi><mo>&#x02218;</mo><mi>&#x003B3;</mi><msup><mo stretchy="false">&#x00029;</mo><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mi>L</mi></mrow></math></span>，那么任何边界值的模至少为最近采样点模值减 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span> 倍参数距离。对覆盖整圈且两端均采样的相邻区间，可用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mi>h</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 修正样本最小模。另对多项式扰动 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>k</mi></msub><mi>&#x003B4;</mi><msub><mi>a</mi><mi>k</mi></msub><msup><mi>z</mi><mi>k</mi></msup></mrow></math></span>，圆 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>z</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mi>R</mi></mrow></math></span> 上有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>e</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><msub><mo>&#x02211;</mo><mi>k</mi></msub><mo stretchy="false">&#x0007C;</mo><mi>&#x003B4;</mi><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false">&#x0007C;</mo><msup><mi>R</mi><mi>k</mi></msup></mrow></math></span>。只有修正后的下界仍严格超过这项上界，离散证据才足以支撑整圈的 Rouché 判据。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>系数扰动与区域根数的稳定性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo>&#x0003D;</mo><msup><mi>z</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span> 于单位圆，扰动 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi><mo>&#x0003D;</mo><mi>a</mi><mi>z</mi><mo>&#x0002B;</mo><mi>b</mi></mrow></math></span> 且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>a</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mn>0.2</mn><mo>&#x0002C;</mo><mo stretchy="false">&#x0007C;</mo><mi>b</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mn>0.3</mn></mrow></math></span>。可否证明仍有两个根？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>圆上 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><msup><mi>z</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn><mo stretchy="false">&#x0007C;</mo><mo>&#x02265;</mo><mn>1</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>0.75</mn></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>a</mi><mi>z</mi><mo>&#x0002B;</mo><mi>b</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mn>0.5</mn></mrow></math></span>，留出至少 0.25 的余量。因此与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math></span> 一样有两个内部根，且边界保持无零点。这个证明对所有满足界的系数同时有效。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若只有沿弧长的采样最小模 0.8、导数界 4、间距不超过 0.1，是否足以容许 0.55 的扰动？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>整边界下界至少 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.8</mn><mo>&#x02212;</mo><mn>4</mn><mo stretchy="false">&#x00028;</mo><mn>0.1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>0.6</mn></mrow></math></span>，仍严格大于 0.55，足够。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.5 围道上的稳健零点计数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/complex-rouche.html">6.2 Rouché 定理与零点定位<span>复分析 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>若上下界刚好相等，可否称根数对整个误差集合稳健？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不可以从该估计推出。可能在边界抵消至零，严格余量才排除根越过围道。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

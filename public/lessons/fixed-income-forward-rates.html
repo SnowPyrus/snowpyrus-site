@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 远期利率与期限溢价 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 远期利率与期限溢价</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-spot-curve.html">2.1 即期利率、零息曲线与逐步剥离法<span>固定收益与利率 · 先修</span></a><a class="graph-neighbor" href="../lessons/money-banking-transmission.html">3.4 货币政策传导、信贷渠道与通胀预期<span>货币银行学 · 延伸</span></a><a class="graph-neighbor" href="../lessons/derivatives-swap-pricing.html">2.1 利率互换与固定端和浮动端<span>金融衍生品 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/fixed-income-credit.html">《固定收益与利率》4.1 信用利差 (credit spread)、违约 (default) 与回收率 (recovery rate)</a></li><li><a href="../lessons/fixed-income-multicurve.html">《固定收益与利率》5.1 多曲线估值 (multi-curve valuation)、折现曲线 (discount curve) 与远期曲线 (forward curve)</a></li><li><a href="../lessons/derivatives-swap-pricing.html">《金融衍生品》2.1 利率互换 (interest rate swap) 与固定端和浮动端 (fixed and floating legs)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/fixed-income.html">固定收益与利率</a></h2>
+      <details><summary>第 1 章 · 债券现金流与报价</summary><ol class="contents"><li><a href="../lessons/fixed-income-bond-price.html"><span class="lesson-number">1.1</span><span>票息、本金与债券定价</span></a></li><li><a href="../lessons/fixed-income-ytm.html"><span class="lesson-number">1.2</span><span>到期收益率、应计利息与净价</span></a></li></ol></details><details open><summary>第 2 章 · 利率曲线怎样构造</summary><ol class="contents"><li><a href="../lessons/fixed-income-spot-curve.html"><span class="lesson-number">2.1</span><span>即期利率、零息曲线与逐步剥离法</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>远期利率与期限溢价</span></a></li></ol></details><details><summary>第 3 章 · 利率变动与风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-duration.html"><span class="lesson-number">3.1</span><span>麦考利久期、修正久期与基点价值</span></a></li><li><a href="../lessons/fixed-income-curve-scenarios.html"><span class="lesson-number">3.2</span><span>凸性、关键利率久期与曲线变形</span></a></li><li><a href="../lessons/fixed-income-immunization.html"><span class="lesson-number">3.3</span><span>久期免疫与现金流匹配</span></a></li></ol></details><details><summary>第 4 章 · 信用与市场流动性</summary><ol class="contents"><li><a href="../lessons/fixed-income-credit.html"><span class="lesson-number">4.1</span><span>信用利差、违约与回收率</span></a></li><li><a href="../lessons/fixed-income-repo.html"><span class="lesson-number">4.2</span><span>回购协议、质押品与折扣</span></a></li></ol></details><details><summary>第 5 章 · 从报价校准曲线到组合风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-multicurve.html"><span class="lesson-number">5.1</span><span>多曲线估值、折现曲线与远期曲线</span></a></li><li><a href="../lessons/fixed-income-curve-calibration.html"><span class="lesson-number">5.2</span><span>曲线校准、形状限制与校准残差</span></a></li><li><a href="../lessons/fixed-income-credit-intensity.html"><span class="lesson-number">5.3</span><span>违约强度、存活概率与回收约定</span></a></li><li><a href="../lessons/fixed-income-advanced-study.html"><span class="lesson-number">5.4</span><span>曲线情景、关键期限敞口与重估验证</span></a></li><li><a href="../lessons/fixed-income-advanced-study-mastery.html"><span class="lesson-number">5.5</span><span>贴现远期与指数远期</span></a></li><li><a href="../lessons/fixed-income-callable-tree.html"><span class="lesson-number">5.6</span><span>选读 · 短利率树、可赎回债券与有效久期</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">远期利率与折现因子之比</a></li><li><a href="#derivation">远期借贷的零成本复制</a></li><li><a href="#example">一年后起息的利率</a></li><li><a href="#exercise">曲线节点与远期敏感性</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 利率曲线怎样构造</p>
+        <h1>远期利率与期限溢价</h1>
+        <p class="translation" lang="en">(Forward Rates and Term Premia)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/fixed-income-spot-curve.html">《固定收益与利率》2.1 即期利率 (spot rate)、零息曲线 (zero-coupon yield curve) 与逐步剥离法 (bootstrapping)</a></li></ul></section><p><strong>远期利率</strong>　远期利率（forward rate）是今天的期限价格所隐含的未来两个日期之间的借贷利率。在相容的无违约、可交易条件下，它使一次跨全期的确定投资和两段在今天均锁定利率的投资有相同终值。</p>
+<section class="topic" id="method"><h2>远期利率与折现因子之比</h2><p>年复利下，从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span> 的年化远期满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>f</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>T</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mrow><mi>T</mi><mo>&#x02212;</mo><mi>t</mi></mrow></msup><mo>&#x0003D;</mo><msub><mi>D</mi><mi>t</mi></msub><mo>&#x0002F;</mo><msub><mi>D</mi><mi>T</mi></msub></mrow></math></span>。等式来自购买长期零息债与锁定短债加远期存款的相同终点支付。远期包含风险补偿，复利与计量口径也会影响同预期未来短率的比较。</p>
+<p><strong>单位与解释</strong>　在简单计息、年数因子为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi></mrow></math></span> 的一段期间，借入一份在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mn>1</mn></msub></mrow></math></span> 付一元的零息债、买入一份在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mn>2</mn></msub></mrow></math></span> 付 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003B4;</mi><mi>F</mi></mrow></math></span> 的债，今天净成本为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><msub><mi>T</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003B4;</mi><mi>F</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>D</mi><mo stretchy="false">&#x00028;</mo><msub><mi>T</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。令其为零即可求得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span>。当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><msub><mi>T</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003E;</mo><mi>D</mi><mo stretchy="false">&#x00028;</mo><msub><mi>T</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 时，隐含远期为负，能否实施该价格体系取决于现金保管和无套利假设。今后实际重订价格还会随市场新闻变化。把今日远期当作无偏预测还需要风险溢价等额外条件。</p>
+</section><section class="topic" id="derivation"><h2>远期借贷的零成本复制</h2><p>若今天买入一张第二年末付 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>&#x0002F;</mo><msub><mi>D</mi><mn>2</mn></msub></mrow></math></span> 的零息债，同时卖出一张第一年末付 1 的零息债，现金成本是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><msub><mi>D</mi><mn>1</mn></msub><mo>&#x0002F;</mo><msub><mi>D</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>D</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。实际支付是第一年末付 1、第二年末收 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>&#x0002F;</mo><msub><mi>D</mi><mn>2</mn></msub></mrow></math></span>，即今天锁定了下一年存款的总回报。交易在两年末的支付已确定，推导没有要求明年即期利率真的等于这个远期利率。</p>
+</section><section class="topic" id="example"><h2>一年后起息的利率</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>一年和两年贴现因子为 0.96、0.90。求可锁定的一年期远期；若研究者预计届时实际一年利率为 5%，解释差额。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>远期为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.96</mn><mo>&#x0002F;</mo><mn>0.90</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>6.67</mn><mi>&#x00025;</mi></mrow></math></span>。较研究预测高约 1.67 个百分点；该差额依赖研究者的预测，可包括期限风险补偿和预测误差。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>曲线节点与远期敏感性</h2><section class="practice">
+<h3>练习</h3>
+<p>若两年贴现因子升至 0.93，一年贴现因子仍为 0.96，第一个年末至第二个年末的年远期利率是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>远期降为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.96</mn><mo>&#x0002F;</mo><mn>0.93</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x02248;</mo><mn>3.23</mn><mi>&#x00025;</mi></mrow></math></span>。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 远期利率与期限溢价</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-spot-curve.html">2.1 即期利率、零息曲线与逐步剥离法<span>固定收益与利率 · 先修</span></a><a class="graph-neighbor" href="../lessons/money-banking-transmission.html">3.4 货币政策传导、信贷渠道与通胀预期<span>货币银行学 · 延伸</span></a><a class="graph-neighbor" href="../lessons/derivatives-swap-pricing.html">2.1 利率互换与固定端和浮动端<span>金融衍生品 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/fixed-income-credit.html">《固定收益与利率》4.1 信用利差 (credit spread)、违约 (default) 与回收率 (recovery rate)</a></li><li><a href="../lessons/fixed-income-multicurve.html">《固定收益与利率》5.1 多曲线估值 (multi-curve valuation)、折现曲线 (discount curve) 与远期曲线 (forward curve)</a></li><li><a href="../lessons/derivatives-swap-pricing.html">《金融衍生品》2.1 利率互换 (interest rate swap) 与固定端和浮动端 (fixed and floating legs)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>验证远期报价时为什么要用同一币种及融资条件？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>两条复制路径的终点现金须能互换；信用、抵押或流动性不同会破坏等价比较。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

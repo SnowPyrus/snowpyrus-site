@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.3 变换前提、副作用与已定义行为 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.3 变换前提、副作用与已定义行为</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-ssa-invariants.html">8.1 支配边界、φ 节点与 SSA 不变式<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/compiler-dataflow-fixedpoint.html">8.2 格、单调框架与迭代不动点<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/compiler-principles-5-2.html">5.2 别名分析与副作用<span>编译原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/compiler-translation-validation.html">《编译原理》8.4 翻译验证 (translation validation) 与有界等价检查 (bounded equivalence checking)</a></li><li><a href="../lessons/compiler-pass-study-mastery.html">《编译原理》8.6 位向量语义 (bit-vector semantics) 与带前提的优化</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/compiler-principles.html">编译原理</a></h2>
+      <details><summary>第 1 章 · 从程序文本到执行</summary><ol class="contents"><li><a href="../lessons/compiler-principles-1-1.html"><span class="lesson-number">1.1</span><span>编译器、解释器与程序输入输出</span></a></li><li><a href="../lessons/compiler-principles-1-2.html"><span class="lesson-number">1.2</span><span>前端、中端与后端</span></a></li><li><a href="../lessons/compiler-principles-1-3.html"><span class="lesson-number">1.3</span><span>语义保持与可观察行为</span></a></li></ol></details><details><summary>第 2 章 · 词法与语法分析</summary><ol class="contents"><li><a href="../lessons/compiler-principles-2-1.html"><span class="lesson-number">2.1</span><span>词法分析、词法单元与正则表达式</span></a></li><li><a href="../lessons/computer-systems-7-1.html"><span class="lesson-number">2.2</span><span>语法分析、上下文无关文法与抽象语法树</span></a></li><li><a href="../lessons/compiler-principles-2-3.html"><span class="lesson-number">2.3</span><span>递归下降、预测分析与移进归约</span></a></li></ol></details><details><summary>第 3 章 · 名字、类型与语义</summary><ol class="contents"><li><a href="../lessons/compiler-principles-3-1.html"><span class="lesson-number">3.1</span><span>作用域、名字绑定与符号表</span></a></li><li><a href="../lessons/computer-systems-7-5.html"><span class="lesson-number">3.2</span><span>类型系统、静态检查与语言范式</span></a></li><li><a href="../lessons/computer-systems-7-2.html"><span class="lesson-number">3.3</span><span>解释执行、求值与运行时状态</span></a></li></ol></details><details><summary>第 4 章 · 中间表示与程序分析</summary><ol class="contents"><li><a href="../lessons/computer-systems-7-3.html"><span class="lesson-number">4.1</span><span>中间表示、基本块与控制流图</span></a></li><li><a href="../lessons/compiler-principles-4-2.html"><span class="lesson-number">4.2</span><span>支配关系与静态单赋值</span></a></li><li><a href="../lessons/compiler-principles-4-3.html"><span class="lesson-number">4.3</span><span>数据流分析、活跃变量与不动点</span></a></li></ol></details><details><summary>第 5 章 · 优化与正确性</summary><ol class="contents"><li><a href="../lessons/compiler-principles-5-1.html"><span class="lesson-number">5.1</span><span>常量传播、死代码消除与优化验证</span></a></li><li><a href="../lessons/compiler-principles-5-2.html"><span class="lesson-number">5.2</span><span>别名分析与副作用</span></a></li><li><a href="../lessons/compiler-principles-5-3.html"><span class="lesson-number">5.3</span><span>循环不变代码外提与性能测量</span></a></li></ol></details><details><summary>第 6 章 · 目标代码与运行时</summary><ol class="contents"><li><a href="../lessons/compiler-principles-6-1.html"><span class="lesson-number">6.1</span><span>指令选择与目标指令集</span></a></li><li><a href="../lessons/compiler-principles-6-2.html"><span class="lesson-number">6.2</span><span>寄存器分配、溢出到栈与调用约定</span></a></li><li><a href="../lessons/computer-systems-7-4.html"><span class="lesson-number">6.3</span><span>目标代码、链接、装载与运行时</span></a></li><li><a href="../lessons/compiler-principles-6-4.html"><span class="lesson-number">6.4</span><span>堆管理与垃圾回收</span></a></li></ol></details><details><summary>第 7 章 · 综合实验</summary><ol class="contents"><li><a href="../lessons/compiler-principles-7-1.html"><span class="lesson-number">7.1</span><span>编译测试、差分测试与可复现诊断</span></a></li><li><a href="../lessons/compiler-principles-7-2.html"><span class="lesson-number">7.2</span><span>综合项目与可运行的小语言</span></a></li></ol></details><details open><summary>第 8 章 · 中间表示的优化正确性</summary><ol class="contents"><li><a href="../lessons/compiler-ssa-invariants.html"><span class="lesson-number">8.1</span><span>支配边界、φ 节点与 SSA 不变式</span></a></li><li><a href="../lessons/compiler-dataflow-fixedpoint.html"><span class="lesson-number">8.2</span><span>格、单调框架与迭代不动点</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">8.3</span><span>变换前提、副作用与已定义行为</span></a></li><li><a href="../lessons/compiler-translation-validation.html"><span class="lesson-number">8.4</span><span>翻译验证与有界等价检查</span></a></li><li><a href="../lessons/compiler-pass-study.html"><span class="lesson-number">8.5</span><span>优化验证报告与性能回归</span></a></li><li><a href="../lessons/compiler-pass-study-mastery.html"><span class="lesson-number">8.6</span><span>位向量语义与带前提的优化</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">变换前提、副作用与已定义行为</a></li><li><a href="#method">源行为域、效果顺序与目标精化</a></li><li><a href="#mechanism">前提缺失时的反例构造</a></li><li><a href="#example">例题 · 乘零变换的副作用条件</a></li><li><a href="#exercise">练习 · 浮点零乘的特殊值</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>8.3</span> 中间表示的优化正确性</p>
+        <h1>变换前提、副作用与已定义行为</h1>
+        <p class="translation" lang="en">(Transformation Preconditions and Defined Behavior)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/compiler-ssa-invariants.html">《编译原理》8.1 支配边界 (dominance frontier)、φ 节点 (phi node) 与 SSA 不变式 (SSA invariant)</a></li><li><a href="../lessons/compiler-dataflow-fixedpoint.html">《编译原理》8.2 格 (lattice)、单调框架 (monotone framework) 与迭代不动点 (iterative fixed point)</a></li><li><a href="../lessons/compiler-principles-5-2.html">《编译原理》5.2 别名分析 (alias analysis) 与副作用 (side effect)</a></li></ul></section><p><strong>带前提的程序变换</strong>　变换前提（transformation precondition）说明何时能以目标片段替换源片段，同时保留所承诺的行为。证明不仅涉及运算结果，还涉及值何时求出、是否读写存储、可能的异常以及语言对未定义行为的规定。</p>
+<section class="topic" id="concept"><h2>变换前提、副作用与已定义行为</h2><div class="formal definition">
+<h3>定义 8.3.1</h3>
+<p>优化前提包括算术语义、求值次数、异常、别名、可见内存及并发约束。合法性应针对全部有定义的源执行；不得以某种机器偶然表现填补语言未规定的前提。</p>
+</div>
+<p>一个代数恒等式应用到程序表达式上，还需问它会不会少执行一次有副作用或可能失败的操作。</p>
+</section><section class="topic" id="method"><h2>源行为域、效果顺序与目标精化</h2><p>把表达式化为值和效果轨迹，比较源目标在关键边界的返回、输出及错误。仅当效果可消除、数值规则允许并满足前置条件时采用变换。</p>
+<p>把 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002F;</mo><mi>x</mi></mrow></math></span> 折叠成 1，在精确整数除法下仍需先证明除数非零。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 是需执行才能取得的表达式，替换还可能漏掉求值过程的副作用。浮点语义另有 NaN、无穷等特殊值，同一个代数恒等式不能不加区分地用于所有类型。</p>
+<p>证明时先量化源片段原本有定义的输入。在这些输入上若目标引入新异常或额外行为，变换就不正确；若源语言已把某种输入定义为错误报告，错误报告也在观察范围内。把平台碰巧怎样运行当作语言的未定义规则，会悄悄改变所证命题。</p>
+</section><section class="topic" id="mechanism"><h2>前提缺失时的反例构造</h2><p>表达式 f()×0 若 f 会打印 X，原行为含 X；若 f 会抛错，原程序可能根本不返回 0。即便 f 纯，在 IEEE 浮点中 NaN×0 也非通常整数零。要证明常量替换，需固定算术域、值域、异常和效果的观察规则。不同前提各给出不同反例，单加“未使用结果”不能同时排除。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>乘零变换的副作用条件</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>语言从左到右求值。把 f()×0 变 0，f 会打印 X 后返回整数。比较两边的值与可观察事件，判断该变换是否合法，给出保留行为的写法。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>源先打印 X 再返回 0，目标直接返回 0，少了事件。可保留 f() 的效果后给常量 0；若 f 还可能报错也须保留。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 浮点零乘的特殊值</h2><section class="practice">
+<p>对 IEEE 浮点，已知 f 是纯函数也足以把 x×0 恒换成 0 吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不够。无穷乘零可给 NaN，NaN 传播和零的符号也可能可见，要说明浮点模式与输入约束。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.3 变换前提、副作用与已定义行为</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-ssa-invariants.html">8.1 支配边界、φ 节点与 SSA 不变式<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/compiler-dataflow-fixedpoint.html">8.2 格、单调框架与迭代不动点<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/compiler-principles-5-2.html">5.2 别名分析与副作用<span>编译原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/compiler-translation-validation.html">《编译原理》8.4 翻译验证 (translation validation) 与有界等价检查 (bounded equivalence checking)</a></li><li><a href="../lessons/compiler-pass-study-mastery.html">《编译原理》8.6 位向量语义 (bit-vector semantics) 与带前提的优化</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>何时一个前提应由编译器检查而不是写在注释里？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>若它决定变换对某些合法输入是否正确，必须从 IR 保证、分析事实或运行守卫取得，而非只在说明中默认。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1 线程、并发与共享状态 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 线程、并发与共享状态</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-1.html">1.1 进程、系统调用与运行环境<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-3-2.html">《操作系统》3.2 互斥锁 (mutex)、条件变量 (condition variable) 与信号量 (semaphore)</a></li><li><a href="../lessons/computer-systems-4-6.html">《计算机网络》6.2 I/O 多路复用 (I/O multiplexing)、epoll 与事件循环 (event loop)</a></li><li><a href="../lessons/computer-systems-6-3.html">《数据库系统》4.1 事务 (transaction) 与隔离级别 (isolation level)</a></li><li><a href="../lessons/computer-systems-9-1.html">《分布式系统》1.1 并行计算 (parallel computing)、任务依赖 (task dependency) 与加速上限 (speedup limit)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/operating-systems.html">操作系统</a></h2>
+      <details><summary>第 1 章 · 程序如何向内核请求服务</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-1.html"><span class="lesson-number">1.1</span><span>进程、系统调用与运行环境</span></a></li><li><a href="../lessons/operating-systems-1-2.html"><span class="lesson-number">1.2</span><span>用户态、内核态与陷入</span></a></li><li><a href="../lessons/operating-systems-1-3.html"><span class="lesson-number">1.3</span><span>内核、保护边界与内核结构</span></a></li></ol></details><details><summary>第 2 章 · 进程、调度与实时性</summary><ol class="contents"><li><a href="../lessons/operating-systems-2-1.html"><span class="lesson-number">2.1</span><span>进程状态、创建与等待</span></a></li><li><a href="../lessons/computer-systems-3-5.html"><span class="lesson-number">2.2</span><span>调度、响应时间与资源限制</span></a></li><li><a href="../lessons/computer-systems-3-7.html"><span class="lesson-number">2.3</span><span>抢占、中断与实时调度</span></a></li></ol></details><details open><summary>第 3 章 · 线程与同步</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">3.1</span><span>线程、并发与共享状态</span></a></li><li><a href="../lessons/operating-systems-3-2.html"><span class="lesson-number">3.2</span><span>互斥锁、条件变量与信号量</span></a></li><li><a href="../lessons/operating-systems-3-3.html"><span class="lesson-number">3.3</span><span>死锁、饥饿与活性</span></a></li><li><a href="../lessons/computer-systems-3-6.html"><span class="lesson-number">3.4</span><span>内存模型、先行发生与原子操作</span></a></li></ol></details><details><summary>第 4 章 · 虚拟内存与地址空间</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-3.html"><span class="lesson-number">4.1</span><span>虚拟内存、地址空间与分页</span></a></li><li><a href="../lessons/operating-systems-4-2.html"><span class="lesson-number">4.2</span><span>缺页、按需分配与页面置换</span></a></li><li><a href="../lessons/operating-systems-4-3.html"><span class="lesson-number">4.3</span><span>写时复制、内存映射与共享页</span></a></li></ol></details><details><summary>第 5 章 · 输入输出、文件与持久化</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-4.html"><span class="lesson-number">5.1</span><span>文件系统、文件描述符与持久化</span></a></li><li><a href="../lessons/operating-systems-5-2.html"><span class="lesson-number">5.2</span><span>阻塞、缓冲与设备完成</span></a></li><li><a href="../lessons/operating-systems-5-3.html"><span class="lesson-number">5.3</span><span>磁盘布局、页缓存与读写策略</span></a></li><li><a href="../lessons/operating-systems-5-4.html"><span class="lesson-number">5.4</span><span>日志、持久性与崩溃恢复</span></a></li></ol></details><details><summary>第 6 章 · 权限、隔离与虚拟化</summary><ol class="contents"><li><a href="../lessons/operating-systems-6-1.html"><span class="lesson-number">6.1</span><span>用户身份、访问权限与进程隔离</span></a></li><li><a href="../lessons/operating-systems-6-2.html"><span class="lesson-number">6.2</span><span>虚拟机、容器与资源配额</span></a></li><li><a href="../lessons/operating-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合练习与系统观测</span></a></li></ol></details><details><summary>第 7 章 · 内核机制的测量和验证</summary><ol class="contents"><li><a href="../lessons/os-concurrency-invariants.html"><span class="lesson-number">7.1</span><span>临界区不变式、锁顺序与内存可见性</span></a></li><li><a href="../lessons/os-scheduler-accounting.html"><span class="lesson-number">7.2</span><span>调度延迟、响应时间与公平性</span></a></li><li><a href="../lessons/os-memory-faults.html"><span class="lesson-number">7.3</span><span>转换后备缓冲区、缺页开销与工作集</span></a></li><li><a href="../lessons/os-crash-consistency.html"><span class="lesson-number">7.4</span><span>崩溃一致性、持久化顺序与日志回放</span></a></li><li><a href="../lessons/os-kernel-lab-report.html"><span class="lesson-number">7.5</span><span>内核机制实验与事件归因</span></a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html"><span class="lesson-number">7.6</span><span>持久化顺序与可重复恢复</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">线程、并发与共享状态</a></li><li><a href="#method">读写集合、交错执行与共享对象</a></li><li><a href="#mechanism">指针别名与非原子更新</a></li><li><a href="#example">例题 · 共享计数的交错更新</a></li><li><a href="#exercise">练习 · 分片计数与结果汇合</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.1</span> 线程与同步</p>
+        <h1>线程、并发与共享状态</h1>
+        <p class="translation" lang="en">(Threads and Shared State)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-3-1.html">《操作系统》1.1 进程 (process)、系统调用 (system call) 与运行环境 (runtime environment)</a></li></ul></section><p><strong>线程状态</strong>　线程（thread）是可被调度的一条执行流。一个进程内的线程可以共享地址空间和若干资源，各自却需要保存程序位置、寄存器和栈等执行上下文。因此两个函数调用的局部变量分处不同的栈，也不能说明它们通过指针读写的目标对象彼此独立。</p>
+<section class="topic" id="concept"><h2>线程、并发与共享状态</h2><div class="formal definition">
+<h3>定义 3.1.1</h3>
+<p>线程有独立的程序计数器、寄存器和栈，同进程线程通常共享地址空间与文件资源。并发表示执行区间可交错，并行则要求实际同时运行。</p>
+</div>
+<p>两个工作线程更新同一统计计数，分别执行一次加一，最后却可能只增加一次。</p>
+</section><section class="topic" id="method"><h2>读写集合、交错执行与共享对象</h2><p>把复合更新拆成读、算、写并列出可能的交错。现实语言还需服从内存模型；可用受同一锁保护的读改写或相应原子操作实现计数。</p>
+<p>设两个线程都对同一计数器执行「读出旧值、加一、写回」，初始为零。在教学用交错模型中，两个读都先得到零，随后两次写回均为一。按这组步骤发生了两次业务增加，最终却只保留一次数值增加。希望把复合动作视作一个不可分割的操作，需要适当的原子指令或共同遵守的同步协议。对 C、C++ 等语言中无同步的普通变量，还必须先遵守其数据竞争规则，不能把这条教学交错当作语言保证的唯一行为。</p>
+<p>共享关系取决于对象的可达路径。线程自己的局部变量可以保存一只指向同一全局队列的指针，也可以将本地对象地址传给另一线程。若创建者在另一线程结束使用之前退出该作用域，问题还涉及对象生存期。检查并发程序时应同时画出「谁能访问」与「对象在什么时候仍然有效」。</p>
+</section><section class="topic" id="mechanism"><h2>指针别名与非原子更新</h2><p>每个线程能在自己的栈上保存临时值 r，但若两者都从共享 count=8 读取，两个私有 r 都是 8。各自在私有寄存器加一完全不会形成冲突；真正丢失的信息发生在两个 9 先后写回同一位置时。若只给写入加锁而读取和计算都在锁外，仍可得到该交错，故锁的范围要覆盖整个读改写。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>共享计数的交错更新</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>按顺序一致的读写模型，初值 8，T1 和 T2 各做一次非原子的读加写。给出使最终值为 9 的合法交错，并与串行完成两次更新比较。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>T1 读 8，T2 读 8，各自算 9，依次写 9，最后仍为 9。若串行执行则为 10。此轨迹用于教学模型；对 C/C++ 普通对象的数据竞争不能据此枚举所有语言行为。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 分片计数与结果汇合</h2><section class="practice">
+<p>两个线程各写私有计数，主线程合并前需等待什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>需要确认两个工作线程已完成且结果可见，例如成功 join 后再求和。私有更新避免计数器争用，汇总阶段仍需同步。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 线程、并发与共享状态</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-1.html">1.1 进程、系统调用与运行环境<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-3-2.html">《操作系统》3.2 互斥锁 (mutex)、条件变量 (condition variable) 与信号量 (semaphore)</a></li><li><a href="../lessons/computer-systems-4-6.html">《计算机网络》6.2 I/O 多路复用 (I/O multiplexing)、epoll 与事件循环 (event loop)</a></li><li><a href="../lessons/computer-systems-6-3.html">《数据库系统》4.1 事务 (transaction) 与隔离级别 (isolation level)</a></li><li><a href="../lessons/computer-systems-9-1.html">《分布式系统》1.1 并行计算 (parallel computing)、任务依赖 (task dependency) 与加速上限 (speedup limit)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>单核为何也会丢更新？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>一次更新可能跨越多个可抢占指令。即使两个线程从未在物理上同时执行，读与写也能交错。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

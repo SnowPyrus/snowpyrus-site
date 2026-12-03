@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.3 路由、自治系统与路由策略 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 路由、自治系统与路由策略</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-networks-4-2.html">4.2 转发、路由表与最长前缀匹配<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-3.html">5.3 最短路径与 Dijkstra 算法<span>数据结构与算法 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/network-route-convergence.html">《计算机网络》8.3 链路状态收敛 (link-state convergence)、路径向量 (path vector) 与路由策略 (routing policy)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-1.html"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="../lessons/computer-networks-1-3.html"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="../lessons/computer-networks-2-1.html"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="../lessons/computer-systems-4-3.html"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="../lessons/computer-networks-2-3.html"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details open><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="../lessons/computer-networks-4-1.html"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="../lessons/computer-networks-4-2.html"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="../lessons/computer-networks-4-4.html"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="../lessons/computer-networks-5-1.html"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="../lessons/computer-networks-5-3.html"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-5.html"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="../lessons/computer-systems-4-7.html"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="../lessons/computer-systems-4-4.html"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="../lessons/computer-networks-7-1.html"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="../lessons/network-congestion-analysis.html"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="../lessons/network-end-to-end-diagnosis.html"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="../lessons/network-protocol-study-mastery.html"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">路由、自治系统与路由策略</a></li><li><a href="#method">可接收路由、本地选择与出口策略</a></li><li><a href="#mechanism">路径属性与可见性边界</a></li><li><a href="#example">例题 · 出口路由与路径选择</a></li><li><a href="#exercise">练习 · 包含环路的通告处理</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.3</span> 网络层与路由</p>
+        <h1>路由、自治系统与路由策略</h1>
+        <p class="translation" lang="en">(Routing and Autonomous Systems)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-networks-4-2.html">《计算机网络》4.2 转发 (forwarding)、路由表 (routing table) 与最长前缀匹配 (longest prefix match)</a></li></ul></section><p><strong>域间选择</strong>　自治系统（autonomous system，AS）代表由共同管理的网络路由域。域内可用统一的链路代价选路，域间还要遵守不同组织对可接受路径和对外发布范围的策略。因此端到端路径通常不会由单一的全球最短距离准则产生。</p>
+<section class="topic" id="concept"><h2>路由、自治系统与路由策略</h2><div class="formal definition">
+<h3>定义 4.3.1</h3>
+<p>自治系统（AS）是实行共同路由策略的网络，使用自治系统号标识。边界网关协议（Border Gateway Protocol，BGP）让邻居通告可到达的地址前缀及其路径属性。AS_PATH 是其中的路径属性，记录路由所经自治系统的信息，接收方可以据此识别包含本域的路径。控制平面负责选择路由，数据平面按已安装的转发表逐包转发。<a href="https://www.rfc-editor.org/rfc/rfc4271#section-5.1.2">BGP 路径属性，RFC 4271 §5.1.2</a></p>
+</div>
+<p>跨运营方选择路径时，一条更短的通告不一定被接受。各网络有自己的商业与运行策略。</p>
+</section><section class="topic" id="method"><h2>可接收路由、本地选择与出口策略</h2><p>把候选路由依次经过导入许可、局部偏好及后续选路规则，再考虑向哪些邻居导出。AS 路径可用于环路检测；路径短只是策略比较的一个因素。</p>
+<p>一个网络收到通往同一前缀的两条可达信息，选择前可先根据策略过滤候选，再按本地偏好和路径属性比较。即使选为本网络的最佳路径，也未必允许向每一个邻居重新宣告。于是「某邻居能到达该前缀」和「本网络能从它学到该路由」是两个不同命题。路径向量中的 AS 路径还能用来识别曾经过本域的路由，帮助避免将其再次纳入。</p>
+<p>判断路径变化时，先区分数据流动方向与路由宣告传播方向，再考虑更新何时送达及转发表何时安装。往返流量不要求经过相同 AS。只在单侧看到某条去程路径时，不能据此复原另一侧的本地偏好或返程路径。</p>
+</section><section class="topic" id="mechanism"><h2>路径属性与可见性边界</h2><p>假设 A 同时从客户和上游收到同一个前缀。先过滤违反导入策略或含自身 AS 的路径，再在可用候选间比较本地偏好等属性。即便 A 为自己的流量选了某上游，也可以按导出政策不把这条路径通告给另一个上游。邻居看到的路由集合因而无法完整重建 A 所有候选。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>出口路由与路径选择</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>路由甲经 3 个 AS、局部偏好 200；乙经 2 个 AS、局部偏好 100。假定两者均可用且先比偏好。选择哪条路由？若它后来撤回，转发表应如何变化？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>选甲，因为 200 高于 100，尚未轮到比较路径长度。若甲撤回且乙仍合格，控制平面可改选乙并更新转发表。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 包含环路的通告处理</h2><section class="practice">
+<p>本 AS 在收到的 AS_PATH 中已出现，通常怎样处理？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>通常拒绝这条循环路径，避免把已有域间环路当作新可达路线。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 路由、自治系统与路由策略</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-networks-4-2.html">4.2 转发、路由表与最长前缀匹配<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-3.html">5.3 最短路径与 Dijkstra 算法<span>数据结构与算法 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/network-route-convergence.html">《计算机网络》8.3 链路状态收敛 (link-state convergence)、路径向量 (path vector) 与路由策略 (routing policy)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何单一观察点看到的 BGP 路径不代表往返路径？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>各 AS 独立选路与导出，不同方向有不同目的前缀及策略，返回路由可能经过其他网络。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 决策阈值与错误代价 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 决策阈值与错误代价</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/trustworthy-ml-2-2.html">2.2 混淆矩阵与分类指标<span>可信机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/ml-metric-selection.html">8.2 成本敏感学习、类别权重与阈值选择<span>机器学习 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/machine-learning-3-3.html">《机器学习》3.3 基线 (baseline)、评估指标 (evaluation metric) 与误差代价 (error cost)</a></li><li><a href="../lessons/ml-metric-selection.html">《机器学习》8.2 成本敏感学习 (cost-sensitive learning)、类别权重 (class weighting) 与阈值选择 (threshold selection)</a></li><li><a href="../lessons/trustworthy-ml-2-6.html">《可信机器学习》2.6 受试者工作特征曲线 (receiver operating characteristic curve, ROC)、精确率–召回率曲线 (precision–recall curve, PR) 与类别不平衡 (class imbalance)</a></li><li><a href="../lessons/trustworthy-ml-3-1.html">《可信机器学习》3.1 预测分数 (prediction score) 与预测概率 (predicted probability)</a></li><li><a href="../lessons/trustworthy-ml-3-3.html">《可信机器学习》3.3 选择性分类 (selective classification) 与拒答 (abstention)</a></li><li><a href="../lessons/trustworthy-ml-9-1.html">《可信机器学习》9.1 怎样读模型评估结论与适用边界 (scope of use)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/trustworthy-machine-learning.html">可信机器学习</a></h2>
+      <details><summary>第 1 章 · 使用场景与可信风险</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-1-1.html"><span class="lesson-number">1.1</span><span>使用场景、样本与目标标签</span></a></li><li><a href="../lessons/trustworthy-ml-1-2.html"><span class="lesson-number">1.2</span><span>预测分数、决策规则与实际动作</span></a></li><li><a href="../lessons/trustworthy-ml-1-3.html"><span class="lesson-number">1.3</span><span>训练目标、代理量与真实代价</span></a></li><li><a href="../lessons/trustworthy-ml-1-4.html"><span class="lesson-number">1.4</span><span>模型选择、复杂度与可信性证据</span></a></li><li><a href="../lessons/trustworthy-ml-1-5.html"><span class="lesson-number">1.5</span><span>训练、推理与人工复核</span></a></li><li><a href="../lessons/trustworthy-ml-1-6.html"><span class="lesson-number">1.6</span><span>数据质量、标注者间一致性与标签噪声</span></a></li></ol></details><details open><summary>第 2 章 · 模型的成绩可信吗</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-2-1.html"><span class="lesson-number">2.1</span><span>测试集、评估覆盖与样本代表性</span></a></li><li><a href="../lessons/trustworthy-ml-2-2.html"><span class="lesson-number">2.2</span><span>混淆矩阵与分类指标</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>决策阈值与错误代价</span></a></li><li><a href="../lessons/trustworthy-ml-2-4.html"><span class="lesson-number">2.4</span><span>泛化证据与留出检验</span></a></li><li><a href="../lessons/trustworthy-ml-2-5.html"><span class="lesson-number">2.5</span><span>数据泄漏与测试集污染</span></a></li><li><a href="../lessons/trustworthy-ml-2-6.html"><span class="lesson-number">2.6</span><span>受试者工作特征曲线、精确率–召回率曲线与类别不平衡</span></a></li><li><a href="../lessons/trustworthy-ml-2-7.html"><span class="lesson-number">2.7</span><span>评估不确定性与配对比较</span></a></li><li><a href="../lessons/trustworthy-ml-2-8.html"><span class="lesson-number">2.8</span><span>回归评估与误差分布</span></a></li></ol></details><details><summary>第 3 章 · 模型的把握有多准</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-3-1.html"><span class="lesson-number">3.1</span><span>预测分数与预测概率</span></a></li><li><a href="../lessons/trustworthy-ml-3-2.html"><span class="lesson-number">3.2</span><span>概率校准与可靠性图</span></a></li><li><a href="../lessons/trustworthy-ml-3-3.html"><span class="lesson-number">3.3</span><span>选择性分类与拒答</span></a></li><li><a href="../lessons/trustworthy-ml-3-4.html"><span class="lesson-number">3.4</span><span>适当评分规则与校准方法</span></a></li><li><a href="../lessons/trustworthy-ml-3-5.html"><span class="lesson-number">3.5</span><span>数据不确定性与模型不确定性</span></a></li><li><a href="../lessons/trustworthy-ml-3-6.html"><span class="lesson-number">3.6</span><span>共形预测与边际覆盖率</span></a></li></ol></details><details><summary>第 4 章 · 换个环境还能用吗</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-4-1.html"><span class="lesson-number">4.1</span><span>分布偏移与目标环境</span></a></li><li><a href="../lessons/trustworthy-ml-4-2.html"><span class="lesson-number">4.2</span><span>捷径学习与伪相关</span></a></li><li><a href="../lessons/trustworthy-ml-4-3.html"><span class="lesson-number">4.3</span><span>鲁棒性与压力测试</span></a></li><li><a href="../lessons/trustworthy-ml-4-4.html"><span class="lesson-number">4.4</span><span>分布外检测与漂移监控</span></a></li><li><a href="../lessons/trustworthy-ml-4-5.html"><span class="lesson-number">4.5</span><span>域适应与重新验证</span></a></li></ol></details><details><summary>第 5 章 · 模型为什么给出这个结果</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-5-1.html"><span class="lesson-number">5.1</span><span>全局解释与局部解释</span></a></li><li><a href="../lessons/trustworthy-ml-5-2.html"><span class="lesson-number">5.2</span><span>特征归因与部分依赖</span></a></li><li><a href="../lessons/trustworthy-ml-5-3.html"><span class="lesson-number">5.3</span><span>解释忠实度与反事实解释</span></a></li></ol></details><details><summary>第 6 章 · 公平性与分组评估</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-6-1.html"><span class="lesson-number">6.1</span><span>分组评估与交叉群体</span></a></li><li><a href="../lessons/trustworthy-ml-6-2.html"><span class="lesson-number">6.2</span><span>基准率不同的两组在组内校准、给定标签的分数分布和固定阈值机会均等上的比较</span></a></li><li><a href="../lessons/trustworthy-ml-6-3.html"><span class="lesson-number">6.3</span><span>偏差来源与公平性干预</span></a></li><li><a href="../lessons/trustworthy-selective-labels.html"><span class="lesson-number">6.4</span><span>选择性标签与群体误差的可识别性</span></a></li></ol></details><details><summary>第 7 章 · 数据和模型怎样保护隐私</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-7-1.html"><span class="lesson-number">7.1</span><span>数据最小化与再识别风险</span></a></li><li><a href="../lessons/trustworthy-ml-7-2.html"><span class="lesson-number">7.2</span><span>差分隐私与隐私预算</span></a></li><li><a href="../lessons/trustworthy-ml-7-3.html"><span class="lesson-number">7.3</span><span>训练隐私与隐私评估</span></a></li><li><a href="../lessons/trustworthy-ml-7-4.html"><span class="lesson-number">7.4</span><span>联邦学习、安全聚合与隐私验证</span></a></li></ol></details><details><summary>第 8 章 · 模型安全与防御性评估</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-8-1.html"><span class="lesson-number">8.1</span><span>机器学习安全威胁与安全控制</span></a></li><li><a href="../lessons/trustworthy-ml-8-2.html"><span class="lesson-number">8.2</span><span>数据投毒与模型后门的防护</span></a></li><li><a href="../lessons/trustworthy-ml-8-3.html"><span class="lesson-number">8.3</span><span>对抗鲁棒性与防御验证</span></a></li><li><a href="../lessons/trustworthy-ml-8-4.html"><span class="lesson-number">8.4</span><span>模型供应链与完整性验证</span></a></li><li><a href="../lessons/trustworthy-ml-8-5.html"><span class="lesson-number">8.5</span><span>风险场景与防御性红队评估</span></a></li></ol></details><details><summary>第 9 章 · 怎样判断可以使用并持续复核</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-9-1.html"><span class="lesson-number">9.1</span><span>怎样读模型评估结论与适用边界</span></a></li><li><a href="../lessons/trustworthy-ml-9-2.html"><span class="lesson-number">9.2</span><span>数据说明书与模型卡</span></a></li><li><a href="../lessons/trustworthy-ml-9-3.html"><span class="lesson-number">9.3</span><span>上线监测、人工复核与退出条件</span></a></li><li><a href="../lessons/trustworthy-ml-9-4.html"><span class="lesson-number">9.4</span><span>系统卡与独立审计</span></a></li><li><a href="../lessons/trustworthy-ml-9-5.html"><span class="lesson-number">9.5</span><span>模型替换、退役与回退演练</span></a></li><li><a href="../lessons/trustworthy-ml-9-6.html"><span class="lesson-number">9.6</span><span>综合项目与可信性评估</span></a></li></ol></details><details><summary>第 10 章 · 有限样本和分布偏移下的保证</summary><ol class="contents"><li><a href="../lessons/trustworthy-conformal-proof.html"><span class="lesson-number">10.1</span><span>可交换秩、拆分共形与有限样本覆盖</span></a></li><li><a href="../lessons/trustworthy-weighted-coverage.html"><span class="lesson-number">10.2</span><span>协变量偏移、密度比与加权共形预测</span></a></li><li><a href="../lessons/trustworthy-selective-risk-bounds.html"><span class="lesson-number">10.3</span><span>选择性风险控制、同时置信界与阈值验收</span></a></li><li><a href="../lessons/trustworthy-slice-audit.html"><span class="lesson-number">10.4</span><span>切片评估、分母一致性与不确定性报告</span></a></li></ol></details><details><summary>第 11 章 · 认证、隐私与发布证据的独立复核</summary><ol class="contents"><li><a href="../lessons/trustworthy-robustness-certification.html"><span class="lesson-number">11.1</span><span>随机平滑、认证半径与认证准确率</span></a></li><li><a href="../lessons/trustworthy-privacy-accounting.html"><span class="lesson-number">11.2</span><span>Rényi 差分隐私、隐私会计与组合</span></a></li><li><a href="../lessons/trustworthy-monitoring-protocol.html"><span class="lesson-number">11.3</span><span>监测协议、重复检验与回退条件</span></a></li><li><a href="../lessons/trustworthy-independent-validation-mastery.html"><span class="lesson-number">11.4</span><span>总体覆盖与组内失盖</span></a></li><li><a href="../lessons/trustworthy-independent-validation.html"><span class="lesson-number">11.5</span><span>独立验证、保证范围与发布证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">贝叶斯决策规则与错误代价</a></li><li><a href="#understanding">阈值变动的增量损失与容量约束</a></li><li><a href="#example">例题 · 边际复核的成本比较</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.3</span> 模型的成绩可信吗</p>
+        <h1>决策阈值与错误代价</h1>
+        <p class="translation" lang="en">(Decision thresholds and error costs)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/trustworthy-ml-2-2.html">《可信机器学习》2.2 混淆矩阵 (confusion matrix) 与分类指标 (classification metrics)</a></li></ul></section><p><strong>决策阈值（decision threshold）</strong>把连续分数转成离散动作。当分数代表事件概率时，可以从动作的条件期望损失推导阈值。若分数只具有排序意义，则要用经过验证的分数、处置结果与成本来选择工作点。</p>
+<section class="topic" id="method"><h2>贝叶斯决策规则与错误代价</h2><p>在冻结、有标签且与决策可比的验证数据上，将分数从高到低排序，按不同阈值计算假阳、假阴及总成本。相同分数按已约定的同分规则处理。如果分数确实是目标概率且两种错误的增量代价固定，可直接比较两动作的条件期望成本。分数仅用于排序时，数值 0.5 没有自动的代价含义。<a href="ml-metric-selection.html">概率阈值的代价推导</a></p>
+<p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02223;</mo><mi>X</mi><mo>&#x0003D;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，把假阳性的增量代价记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，假阴性的增量代价记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，正确决策的成本为零。报阳和报阴的期望成本分别是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></msub><mi>p</mi></mrow></math></span>。比较两项可知，阈值等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>c</mi><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></msub><mo>&#x0002B;</mo><msub><mi>c</mi><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，等号处两动作同价。</p>
+</section><section class="topic" id="understanding"><h2>阈值变动的增量损失与容量约束</h2><p>阈值从高下移时，只有分数落在两个门槛之间的预约改变决策。若新纳入 10 笔，里面 3 笔实际晚还、7 笔按时，设漏报代价 6、误报代价 2，则总成本变化为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>7</mn><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mn>3</mn><mo stretchy="false">&#x00028;</mo><mn>6</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>4</mn></mrow></math></span>。若每班仅能处理五笔，还要规定这十笔如何排队，以及未及时复核的成本。阈值比较必须与真正执行的动作保持一致。</p>
+<p>若两种增量代价因设备而异，优先级应由预期节省 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mi>p</mi><mo>&#x02212;</mo><msub><mi>c</mi><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 决定。在每项复核耗费相同、各项收益可加且至多选 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 项时，取最大的至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 个正值即可。交换一个已选低收益项和一个未选高收益项会严格提高总收益，这给出了排序规则的依据。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>边际复核的成本比较</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>四笔预约的分数为 0.9、0.7、0.6、0.2，真实结果依次为晚、按时、晚、按时。等于阈值也送审。假阳耗 2 单位，假阴耗 6。比较阈值 0.8 与 0.6。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>等于门槛的预约也送审。按动作逐笔记下「误报 2、漏报 6、其余 0」的成本，就能核对总数。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>分数与结果</th>
+<th>阈值 0.8 的动作与成本</th>
+<th>阈值 0.6 的动作与成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.9，晚</td>
+<td>送审，0</td>
+<td>送审，0</td>
+</tr>
+<tr>
+<td>0.7，按时</td>
+<td>放行，0</td>
+<td>送审，2</td>
+</tr>
+<tr>
+<td>0.6，晚</td>
+<td>放行，6</td>
+<td>送审，0</td>
+</tr>
+<tr>
+<td>0.2，按时</td>
+<td>放行，0</td>
+<td>放行，0</td>
+</tr>
+</tbody>
+</table></div>
+<p>从 0.8 降到 0.6，新增一次误报，却找回一次原本的漏报，总成本从 6 降至 2，送审量从一笔增为三笔。这个结论既取决于 2 与 6 的代价，也取决于这批预约的组成；用于选阈值的四笔不能同时充当后续独立验收。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若每个班次只容纳两笔，阈值 0.6 的成本可以直接用于验收吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不可，它要求处理三笔。若另定「过阈值后只取前二」，实际处理第一、第二笔，一假阳一假阴，总成本 8。应评估真实执行的复合规则。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 决策阈值与错误代价</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/trustworthy-ml-2-2.html">2.2 混淆矩阵与分类指标<span>可信机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/ml-metric-selection.html">8.2 成本敏感学习、类别权重与阈值选择<span>机器学习 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/machine-learning-3-3.html">《机器学习》3.3 基线 (baseline)、评估指标 (evaluation metric) 与误差代价 (error cost)</a></li><li><a href="../lessons/ml-metric-selection.html">《机器学习》8.2 成本敏感学习 (cost-sensitive learning)、类别权重 (class weighting) 与阈值选择 (threshold selection)</a></li><li><a href="../lessons/trustworthy-ml-2-6.html">《可信机器学习》2.6 受试者工作特征曲线 (receiver operating characteristic curve, ROC)、精确率–召回率曲线 (precision–recall curve, PR) 与类别不平衡 (class imbalance)</a></li><li><a href="../lessons/trustworthy-ml-3-1.html">《可信机器学习》3.1 预测分数 (prediction score) 与预测概率 (predicted probability)</a></li><li><a href="../lessons/trustworthy-ml-3-3.html">《可信机器学习》3.3 选择性分类 (selective classification) 与拒答 (abstention)</a></li><li><a href="../lessons/trustworthy-ml-9-1.html">《可信机器学习》9.1 怎样读模型评估结论与适用边界 (scope of use)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何人工复核确实能防止晚还时，用复核后的标签评价最初报警会遇到困难？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>报警促成干预，原本可能晚还的预约最终按时了。观测标签对应干预后的现实。要评价预防收益需比较完整策略或建立相应反事实证据。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

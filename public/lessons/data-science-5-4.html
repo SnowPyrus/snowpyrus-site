@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.4 时点数据与信息可得时间 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 时点数据与信息可得时间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-5-1.html">5.1 时间戳、时间窗口与同期比较<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-2-2.html">2.2 连接、主键与基数<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-3-4.html">3.4 生存偏差、历史股票池与时点连接<span>量化研究 · 正文引用</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-1-1.html">1.1 使用场景、样本与目标标签<span>可信机器学习 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/modeling-independent-validation.html">《建模方法与验证》5.3 外部验证 (external validation)、验证域 (validation domain) 与外推 (extrapolation)</a></li><li><a href="../lessons/data-science-5-5.html">《数据科学》5.5 特征准备 (feature preparation) 与预测基线 (predictive baseline)</a></li><li><a href="../lessons/data-science-6-1.html">《数据科学》6.1 可复现分析 (reproducible analysis) 与数据版本 (data version)</a></li><li><a href="../lessons/data-science-estimand.html">《数据科学》7.1 潜在结果 (potential outcomes)、估计目标 (estimand) 与目标人群的界定</a></li><li><a href="../lessons/machine-learning-3-4.html">《机器学习》3.4 过拟合 (overfitting)、泛化 (generalization) 与数据泄漏 (data leakage)</a></li><li><a href="../lessons/trustworthy-ml-1-5.html">《可信机器学习》1.5 训练 (training)、推理 (inference) 与人工复核 (human review)</a></li><li><a href="../lessons/quantitative-research-1-4.html">《量化研究》1.4 时点信息集 (point-in-time information set) 与未来信息泄漏 (look-ahead bias)</a></li><li><a href="../lessons/quantitative-research-3-4.html">《量化研究》3.4 生存偏差 (survivorship bias)、历史股票池 (historical investable universe) 与时点连接 (point-in-time join)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-science.html">数据科学</a></h2>
+      <details><summary>第 1 章 · 从问题到可用的记录</summary><ol class="contents"><li><a href="../lessons/data-science-1-1.html"><span class="lesson-number">1.1</span><span>分析问题、观测单位与总体</span></a></li><li><a href="../lessons/data-science-1-2.html"><span class="lesson-number">1.2</span><span>抽样、覆盖偏差与非响应</span></a></li><li><a href="../lessons/data-science-1-3.html"><span class="lesson-number">1.3</span><span>数据来源、数据字典与使用许可</span></a></li><li><a href="../lessons/data-science-1-4.html"><span class="lesson-number">1.4</span><span>数据生成过程、测量有效性与观测误差</span></a></li></ol></details><details><summary>第 2 章 · 怎样整理并核对数据</summary><ol class="contents"><li><a href="../lessons/data-science-2-1.html"><span class="lesson-number">2.1</span><span>整洁数据、类型与缺失值</span></a></li><li><a href="../lessons/data-science-2-2.html"><span class="lesson-number">2.2</span><span>连接、主键与基数</span></a></li><li><a href="../lessons/data-science-2-3.html"><span class="lesson-number">2.3</span><span>分组聚合与指标口径</span></a></li><li><a href="../lessons/data-science-2-4.html"><span class="lesson-number">2.4</span><span>数据质量检查与可复现清洗</span></a></li><li><a href="../lessons/data-science-2-5.html"><span class="lesson-number">2.5</span><span>缺失机制与插补</span></a></li></ol></details><details><summary>第 3 章 · 用图和统计量读懂数据</summary><ol class="contents"><li><a href="../lessons/data-science-3-1.html"><span class="lesson-number">3.1</span><span>探索性数据分析与分布</span></a></li><li><a href="../lessons/data-science-3-2.html"><span class="lesson-number">3.2</span><span>关联、分组比较与辛普森悖论</span></a></li><li><a href="../lessons/data-science-3-3.html"><span class="lesson-number">3.3</span><span>分析图表与不确定性区间</span></a></li></ol></details><details><summary>第 4 章 · 怎样用数据支持结论</summary><ol class="contents"><li><a href="../lessons/data-science-4-1.html"><span class="lesson-number">4.1</span><span>重抽样与置换检验</span></a></li><li><a href="../lessons/data-science-4-2.html"><span class="lesson-number">4.2</span><span>随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应</span></a></li><li><a href="../lessons/data-science-4-3.html"><span class="lesson-number">4.3</span><span>混杂、因果图与观察性研究</span></a></li><li><a href="../lessons/data-science-4-4.html"><span class="lesson-number">4.4</span><span>双重差分、面板数据与固定效应</span></a></li><li><a href="../lessons/data-science-4-5.html"><span class="lesson-number">4.5</span><span>工具变量与识别假设</span></a></li><li><a href="../lessons/data-science-4-6.html"><span class="lesson-number">4.6</span><span>生存分析、右删失与 Kaplan–Meier 估计</span></a></li></ol></details><details open><summary>第 5 章 · 会变化的数据怎样比较</summary><ol class="contents"><li><a href="../lessons/data-science-5-1.html"><span class="lesson-number">5.1</span><span>时间戳、时间窗口与同期比较</span></a></li><li><a href="../lessons/data-science-5-2.html"><span class="lesson-number">5.2</span><span>队列分析、留存与分组构成</span></a></li><li><a href="../lessons/data-science-5-3.html"><span class="lesson-number">5.3</span><span>变更评估与持续分析</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>时点数据与信息可得时间</span></a></li><li><a href="../lessons/data-science-5-5.html"><span class="lesson-number">5.5</span><span>特征准备与预测基线</span></a></li></ol></details><details><summary>第 6 章 · 怎样交付可复查的数据分析</summary><ol class="contents"><li><a href="../lessons/data-science-6-1.html"><span class="lesson-number">6.1</span><span>可复现分析与数据版本</span></a></li><li><a href="../lessons/data-science-6-2.html"><span class="lesson-number">6.2</span><span>沟通不确定性与数据伦理</span></a></li><li><a href="../lessons/data-science-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与分析报告</span></a></li></ol></details><details><summary>第 7 章 · 从研究设计到可复核的因果结论</summary><ol class="contents"><li><a href="../lessons/data-science-estimand.html"><span class="lesson-number">7.1</span><span>潜在结果、估计目标与目标人群的界定</span></a></li><li><a href="../lessons/data-science-identification.html"><span class="lesson-number">7.2</span><span>后门调整、可交换性与正值性</span></a></li><li><a href="../lessons/data-science-doubly-robust.html"><span class="lesson-number">7.3</span><span>逆概率加权、双重稳健估计与交叉拟合</span></a></li><li><a href="../lessons/data-science-robustness-audit.html"><span class="lesson-number">7.4</span><span>未测混杂、敏感性分析与可迁移性</span></a></li><li><a href="../lessons/data-science-study-package.html"><span class="lesson-number">7.5</span><span>研究复现与独立复核</span></a></li><li><a href="../lessons/data-science-study-package-mastery.html"><span class="lesson-number">7.6</span><span>失访下的部分识别与敏感性分析</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">业务有效时间与信息可得时间</a></li><li><a href="#understanding">时点连接与历史修订的重放</a></li><li><a href="#example">例题 · 预测截止时刻的特征可见性</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.4</span> 会变化的数据怎样比较</p>
+        <h1>时点数据与信息可得时间</h1>
+        <p class="translation" lang="en">(Point-in-time data and information availability)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-science-5-1.html">《数据科学》5.1 时间戳 (timestamp)、时间窗口 (time window) 与同期比较 (period comparison)</a></li><li><a href="../lessons/data-science-2-2.html">《数据科学》2.2 连接 (join)、主键 (primary key) 与基数 (cardinality)</a></li></ul></section><p><strong>时点数据</strong>　时点数据（point-in-time data）保存某个过去时刻的决策者能够知道的资料。一个值可以在业务上追溯生效，却直到数天后才被登记。要重演当时的预测，必须保留「事实对哪段历史有效」和「系统何时知道这一版本」这两个时间维度。</p>
+<section class="topic" id="method"><h2>业务有效时间与信息可得时间</h2><p>为每条预测确定截止时刻。用在该时刻前已到达且当时有效的版本构造特征，不能用事后修订覆盖历史快照。事件发生、记录入库和修订生效可以是三个不同时间。在回放中重建当时可见数据，才能使离线评估复现部署的信息条件。</p>
+<p>金融回测也会遇到这两个时钟。假设周三公告一只股票将在下周一入选指数。周二的研究者还看不到这则公告，周四的研究者已经知道调样，但这只股票仍未成为指数成分。重建<a href="quantitative-research-3-4.html">历史股票池</a>时，公告日回答「当时知道什么」，生效日回答「当时指数里有什么」。</p>
+<p>可以将记录版本看作两个区间。业务有效区间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><msub><mi>v</mi><mn>0</mn></msub><mo>&#x0002C;</mo><msub><mi>v</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 说明其内容适用于哪个事件时刻 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span>，系统可见区间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><msub><mi>s</mi><mn>0</mn></msub><mo>&#x0002C;</mo><msub><mi>s</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 说明它在哪些报告截止时刻 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 可被查到。要回答「在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 时对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 知道什么」，须同时满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>&#x02264;</mo><mi>t</mi><mo>&#x0003C;</mo><msub><mi>v</mi><mn>1</mn></msub></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>&#x02264;</mo><mi>c</mi><mo>&#x0003C;</mo><msub><mi>s</mi><mn>1</mn></msub></mrow></math></span>。如果数据库只有追加记录，则可在先过滤掉 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 以后才收到的修订之后，按来源版本规则重建当时的可见区间。</p>
+</section><section class="topic" id="understanding"><h2>时点连接与历史修订的重放</h2><p>把每次修订当作一条自带入库时间的新版本。回放某日上午九点的任务时，先筛掉九点以后才被系统知道的版本，再从剩余版本中检查哪些在业务上已生效。若先按业务日期挑「最终有效版本」再删掉晚到记录，早先当时可见的旧版本可能已经丢失，两种查询顺序会给出不同训练样本。</p>
+<p>同一份历史库常用于两个均合法的问题。业务复盘可能要使用今天已知的最终修订，回顾当时究竟发生了多少归还；预测回测要还原当时可以用到什么。前者可以使用迟到标签核实结果，后者在<strong>特征</strong>侧使用迟到修订就会产生前视偏差。对一个样例分别输出事件发生、版本入库、预测、标签最终确认四个时刻，能检查实现是否把两种用途混在一起。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>预测截止时刻的特征可见性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>周一 08:40 有一次归还，归还记录 09:05 到库。会员类型上周已录为普通，本周一 13:00 才回填为高级，业务生效日期追溯到上周。预测时刻为周一 09:00。能用哪些字段？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>虽然归还实际发生在 08:40，系统到 09:05 才收到，因此不能作为 09:00 的可用输入。会员类型应取当时已知的普通。可以事后用完整归还记录生成评价标签，但应与可用输入按不同规则获取。<a href="trustworthy-ml-1-1.html">预测时点与结果标签</a></p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>09:10 回放同一个会员的预测，哪一项会变？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>09:05 入库的归还现在可见；13:00 的修订仍不可见。若业务要求以最近一小时为窗，还要检查事件发生时间是否落在该窗内。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 时点数据与信息可得时间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-5-1.html">5.1 时间戳、时间窗口与同期比较<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-2-2.html">2.2 连接、主键与基数<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-3-4.html">3.4 生存偏差、历史股票池与时点连接<span>量化研究 · 正文引用</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-1-1.html">1.1 使用场景、样本与目标标签<span>可信机器学习 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/modeling-independent-validation.html">《建模方法与验证》5.3 外部验证 (external validation)、验证域 (validation domain) 与外推 (extrapolation)</a></li><li><a href="../lessons/data-science-5-5.html">《数据科学》5.5 特征准备 (feature preparation) 与预测基线 (predictive baseline)</a></li><li><a href="../lessons/data-science-6-1.html">《数据科学》6.1 可复现分析 (reproducible analysis) 与数据版本 (data version)</a></li><li><a href="../lessons/data-science-estimand.html">《数据科学》7.1 潜在结果 (potential outcomes)、估计目标 (estimand) 与目标人群的界定</a></li><li><a href="../lessons/machine-learning-3-4.html">《机器学习》3.4 过拟合 (overfitting)、泛化 (generalization) 与数据泄漏 (data leakage)</a></li><li><a href="../lessons/trustworthy-ml-1-5.html">《可信机器学习》1.5 训练 (training)、推理 (inference) 与人工复核 (human review)</a></li><li><a href="../lessons/quantitative-research-1-4.html">《量化研究》1.4 时点信息集 (point-in-time information set) 与未来信息泄漏 (look-ahead bias)</a></li><li><a href="../lessons/quantitative-research-3-4.html">《量化研究》3.4 生存偏差 (survivorship bias)、历史股票池 (historical investable universe) 与时点连接 (point-in-time join)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>只有最终表快照，能从其中的业务日期恢复完整历史可见性吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>一般不能。不同的入库和修订历史能得到相同的最终表。要复核过去预测，需要不可变快照、更新日志或能支持双时间查询的存储记录。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

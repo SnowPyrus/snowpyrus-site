@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 HTTP 缓存、代理与内容分发网络 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 HTTP 缓存、代理与内容分发网络</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-3.html">2.2 超文本传输协议与传输层安全<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-1-3.html">1.3 分组交换、排队与端到端时延<span>计算机网络 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-1.html"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="../lessons/computer-networks-1-3.html"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details open><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="../lessons/computer-networks-2-1.html"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="../lessons/computer-systems-4-3.html"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="../lessons/computer-networks-4-1.html"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="../lessons/computer-networks-4-2.html"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="../lessons/computer-networks-4-3.html"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="../lessons/computer-networks-4-4.html"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="../lessons/computer-networks-5-1.html"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="../lessons/computer-networks-5-3.html"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-5.html"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="../lessons/computer-systems-4-7.html"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="../lessons/computer-systems-4-4.html"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="../lessons/computer-networks-7-1.html"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="../lessons/network-congestion-analysis.html"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="../lessons/network-end-to-end-diagnosis.html"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="../lessons/network-protocol-study-mastery.html"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">HTTP 缓存、代理与内容分发网络</a></li><li><a href="#method">缓存键、新鲜度与条件验证</a></li><li><a href="#mechanism">内容协商的变体选择</a></li><li><a href="#example">例题 · 共享缓存的响应年龄</a></li><li><a href="#exercise">练习 · 语言变体的缓存隔离</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.3</span> 应用层与 Web</p>
+        <h1>HTTP 缓存、代理与内容分发网络</h1>
+        <p class="translation" lang="en">(Caching Proxies and Content Delivery)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-4-3.html">《计算机网络》2.2 超文本传输协议 (Hypertext Transfer Protocol, HTTP) 与传输层安全 (Transport Layer Security, TLS)</a></li><li><a href="../lessons/computer-networks-1-3.html">《计算机网络》1.3 分组交换 (packet switching)、排队 (queueing) 与端到端时延 (end-to-end delay)</a></li></ul></section><p><strong>响应复用</strong>　HTTP 缓存保存的是请求条件下取得的响应表示。复用需要同时满足请求能选中同一表示、缓存策略允许使用，以及响应的新鲜度或校验条件。代理或内容分发网络可缩短地理路径，但若区分表示的条件缺失，快速返回的也可能是错误版本。</p>
+<section class="topic" id="concept"><h2>HTTP 缓存、代理与内容分发网络</h2><div class="formal definition">
+<h3>定义 2.3.1</h3>
+<p>代理代表客户或源站转发请求，CDN 在多个位置部署缓存或服务。HTTP 缓存按缓存键匹配响应，按新鲜度和校验器决定可直接复用或发条件请求。<a href="https://www.rfc-editor.org/rfc/rfc9111">HTTP 缓存规范</a></p>
+</div>
+<p>边缘节点交付旧头像，也可能是按约定复用了仍然新鲜的响应。判断前要查响应年龄和缓存控制。</p>
+</section><section class="topic" id="method"><h2>缓存键、新鲜度与条件验证</h2><p>先核对方法、URI 和 Vary 指定的请求字段，再看 max-age、Age 和共享缓存相关限制。过期后以 ETag 发条件请求，304 可更新已有缓存响应的元信息。</p>
+<p>请求路径相同，选择的语言或内容编码却可能不同。服务端用 <code>Vary</code> 指明选择表示时相关的请求首部，缓存在匹配候选时应据此核对。即便命中正确变体，还要按年龄、显式新鲜度和缓存指令决定是否可直接使用。需要校验时，验证器可帮助询问原表示是否仍有效，使未变化的实体免于再次传输。<a href="https://www.rfc-editor.org/rfc/rfc9111#section-4.1">RFC 9111 的变体与缓存键</a></p>
+<p><strong>边界</strong>　私人会话的内容可能随用户身份变化。允许共享缓存存储和复用这类响应需要明确的协议条件及正确配置。单看某次请求返回很快，无法判断它来自浏览器本地缓存、共享代理还是源站。可在授权测试中记录响应年龄、验证结果、选中变体与源站请求记录来区分各环节。</p>
+</section><section class="topic" id="mechanism"><h2>内容协商的变体选择</h2><p>同一 URL 的中文版和英文版可有不同正文。若响应宣告 Vary: Accept-Language，共享缓存判断能否复用时还要比较对应请求字段，即使 URL 和年龄相同也不能总用同一正文。过期副本携带 ETag 再验证，304 意味着可依规则沿用本地已存的正文；没有这份正文时，单独一条 304 不能拼出资源内容。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>共享缓存的响应年龄</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>响应允许共享缓存，max-age=120，简化为到达节点时 Age=50，此后再过 60 秒。此刻还能直接复用吗？再经过 20 秒，缓存应重新评估什么？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>当前年龄约 110 秒，仍小于 120，符合其他复用条件时可直接用。再过 20 秒则约 130，应按控制指令再验证或获取新表示。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 语言变体的缓存隔离</h2><section class="practice">
+<p>同 URI 的中文英文响应按 Accept-Language 选择，缓存怎样区分？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>源站可用 Vary: Accept-Language 表达选择依据，缓存须匹配该字段后才复用对应表示。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 HTTP 缓存、代理与内容分发网络</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-3.html">2.2 超文本传输协议与传输层安全<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-1-3.html">1.3 分组交换、排队与端到端时延<span>计算机网络 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么认证用户的私有页面需要特别配置？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>内容可能随用户身份变化。在共享节点使用错误的缓存键或共享许可，会把某人的表示复用于另一人；应采用符合隐私语义的指令与访问控制。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.4 模型失配与三明治方差 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.4 模型失配与三明治方差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/statistics-m-estimation.html">6.1 M 估计、一致性与渐近线性展开<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistics-regression-inference.html">4.1 线性回归推断与残差诊断<span>数理统计 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/statistics-inference-audit.html">《数理统计》6.6 覆盖率实验 (coverage experiment) 与区间有效性 (interval validity)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematical-statistics.html">数理统计</a></h2>
+      <details><summary>第 1 章 · 总体、样本与估计误差</summary><ol class="contents"><li><a href="../lessons/mathematics-5-6.html"><span class="lesson-number">1.1</span><span>统计估计与抽样误差</span></a></li><li><a href="../lessons/statistics-sampling-distributions.html"><span class="lesson-number">1.2</span><span>抽样分布、标准误与枢轴量</span></a></li></ol></details><details><summary>第 2 章 · 点估计、似然与后验</summary><ol class="contents"><li><a href="../lessons/statistics-moments.html"><span class="lesson-number">2.1</span><span>矩估计、一致性与均方误差</span></a></li><li><a href="../lessons/mathematics-5-7.html"><span class="lesson-number">2.2</span><span>似然、最大似然估计与贝叶斯估计</span></a></li><li><a href="../lessons/statistics-information.html"><span class="lesson-number">2.3</span><span>充分统计量与费希尔信息</span></a></li><li><a href="../lessons/statistics-estimator-efficiency.html"><span class="lesson-number">2.4</span><span>Rao–Blackwell 改进与 Cramér–Rao 下界</span></a></li></ol></details><details><summary>第 3 章 · 区间、检验与不确定性</summary><ol class="contents"><li><a href="../lessons/mathematics-5-8.html"><span class="lesson-number">3.1</span><span>置信区间与可信区间</span></a></li><li><a href="../lessons/mathematics-5-9.html"><span class="lesson-number">3.2</span><span>假设检验、检验功效与多重比较</span></a></li><li><a href="../lessons/statistics-bootstrap.html"><span class="lesson-number">3.3</span><span>自助法与重抽样区间</span></a></li><li><a href="../lessons/statistics-most-powerful-test.html"><span class="lesson-number">3.4</span><span>Neyman–Pearson 引理与有限样本功效</span></a></li></ol></details><details><summary>第 4 章 · 回归与多元统计</summary><ol class="contents"><li><a href="../lessons/statistics-regression-inference.html"><span class="lesson-number">4.1</span><span>线性回归推断与残差诊断</span></a></li><li><a href="../lessons/mathematics-5-10.html"><span class="lesson-number">4.2</span><span>多元分布、协方差矩阵与收缩估计</span></a></li></ol></details><details><summary>第 5 章 · 采样、近似与计算推断</summary><ol class="contents"><li><a href="../lessons/mathematics-5-12.html"><span class="lesson-number">5.1</span><span>伪随机数发生器与随机性检验</span></a></li><li><a href="../lessons/statistics-bayesian-predictive.html"><span class="lesson-number">5.2</span><span>后验预测分布与预测检验</span></a></li><li><a href="../lessons/mathematics-10-7.html"><span class="lesson-number">5.3</span><span>马尔可夫链蒙特卡罗与采样诊断</span></a></li><li><a href="../lessons/mathematics-10-8.html"><span class="lesson-number">5.4</span><span>变分推断与证据下界</span></a></li></ol></details><details open><summary>第 6 章 · 估计量的极限与推断失效</summary><ol class="contents"><li><a href="../lessons/statistics-m-estimation.html"><span class="lesson-number">6.1</span><span>M 估计、一致性与渐近线性展开</span></a></li><li><a href="../lessons/statistics-delta-method.html"><span class="lesson-number">6.2</span><span>Delta 方法与渐近正态</span></a></li><li><a href="../lessons/statistics-likelihood-tests.html"><span class="lesson-number">6.3</span><span>Wald 检验、得分检验与似然比检验</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.4</span><span>模型失配与三明治方差</span></a></li><li><a href="../lessons/statistics-inference-audit-mastery.html"><span class="lesson-number">6.5</span><span>区间覆盖率的精确枚举</span></a></li><li><a href="../lessons/statistics-inference-audit.html"><span class="lesson-number">6.6</span><span>覆盖率实验与区间有效性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">伪真参数与稳健协方差</a></li><li><a href="#example">例题 · 误设噪声方差下的估计</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.4</span> 估计量的极限与推断失效</p>
+        <h1>模型失配与三明治方差</h1>
+        <p class="translation" lang="en">(model misspecification and sandwich variance)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/statistics-m-estimation.html">《数理统计》6.1 M 估计 (M-estimation)、一致性 (consistency) 与渐近线性展开 (asymptotic linearization)</a></li><li><a href="../lessons/statistics-regression-inference.html">《数理统计》4.1 线性回归推断 (linear regression inference) 与残差诊断 (residual diagnostics)</a></li></ul></section><p><strong>模型失配</strong>　若拟合分布族未必包含真实分布，极大似然或一般估计方程仍可能收敛到一个总体最优的伪真参数。三明治协方差（sandwich covariance）分别估计准则的局部斜率和实际数据导致的得分波动，从而避免将二者强行设为同一矩阵。</p>
+<section class="topic" id="method"><h2>伪真参数与稳健协方差</h2><p>实务用样本导数均值和得分外积均值估计两部分，再除以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 得估计量方差。正确似然模型常使信息等式成立，但失配时不能令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>B</mi></mrow></math></span>。组内相关还要改按组汇总得分。<a href="https://www.stat.berkeley.edu/~aditya/resources/FullNotes248Spring2022TimeSeries.pdf#page=103">伯克利时间序列讲义，第 21 节</a></p>
+<h3>估计方程的灵敏度与渐近协方差</h3>
+<p>从估计方程在伪真值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B8;</mi><mo>&#x0002A;</mo></msub></mrow></math></span> 处的局部展开开始。设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>&#x003C8;</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>&#x003C8;</mi><mrow><msub><mi>&#x003B8;</mi><mo>&#x0002A;</mo></msub></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，可逆的矩阵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span> 是总体方程的导数，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02248;</mo><mover><mi>&#x003C8;</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0002B;</mo><mi>A</mi><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>&#x003B8;</mi><mo>&#x0005E;</mo></mover><mo>&#x02212;</mo><msub><mi>&#x003B8;</mi><mo>&#x0002A;</mo></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。移项得估计误差约为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mover><mi>&#x003C8;</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span>。独立同分布时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>&#x003C8;</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span> 的协方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span>。线性变换 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> 把协方差变成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>B</mi><mo>&#x0002F;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><msup><mi>C</mi><mi>T</mi></msup></mrow></math></span>，两侧负号相消，就得到三明治式。</p>
+<p>若样本是 50 对独立的双份复制，每一对的两个值完全相同且每个值方差 4，则 100 个记录的均值等于 50 个独立值的均值。标准误应为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mn>4</mn><mo>&#x0002F;</mo><mn>50</mn></mrow></msqrt><mo>&#x02248;</mo><mn>0.283</mn></mrow></math></span>，直接把 100 行当独立会给 0.2。这个区别来自组内得分的交叉协方差，并不改变均值的目标参数。</p>
+<p><strong>两侧逆矩阵的来源</strong>　令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msub><mo>&#x02211;</mo><mi>i</mi></msub><mi>&#x003C8;</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mover accent="true"><mi>&#x003B8;</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，且总体在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B8;</mi><mo>&#x0002A;</mo></msub></mrow></math></span> 处期望为零。对方程在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B8;</mi><mo>&#x0002A;</mo></msub></mrow></math></span> 作一阶展开，误差近似为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msub><mo>&#x02211;</mo><mi>i</mi></msub><mi>&#x003C8;</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>&#x003B8;</mi><mo>&#x0002A;</mo></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>E</mi><mo stretchy="false">[</mo><msub><mo>&#x02202;</mo><mi>&#x003B8;</mi></msub><mi>&#x003C8;</mi><mo stretchy="false">]</mo></mrow></math></span> 可逆。在独立抽样和相应矩条件下，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mi>n</mi></msqrt></mrow></math></span> 尺度的协方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>B</mi><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mi>T</mi></mrow></msup></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x0003D;</mo><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003C8;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。它修正标准误的计算，却不会把失配造成的伪真目标改成另一个科学目标。若观测按组相关，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span> 还须反映组内共同波动。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>误设噪声方差下的估计</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>工作模型固定方差 1，拟合均值。实际独立观测方差为 4，样本量 100。比较模型标准误与实际标准误。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>平方损失得分 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C8;</mi><mo>&#x0003D;</mo><mi>&#x003B8;</mi><mo>&#x02212;</mo><mi>X</mi></mrow></math></span>，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，真实中心的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math></span>。三明治方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mo>&#x0002F;</mo><mn>100</mn><mo>&#x0003D;</mo><mn>0.04</mn></mrow></math></span>，标准误 0.2。强行使用工作方差只报 0.1。均值目标仍正确时，失配首先影响区间宽度。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若数据成对且对内完全相同，还能按 100 个独立得分求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span> 吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。应将对内两个得分先求和，再按独立对估计方差，或显式计算组内协方差。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.4 模型失配与三明治方差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/statistics-m-estimation.html">6.1 M 估计、一致性与渐近线性展开<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistics-regression-inference.html">4.1 线性回归推断与残差诊断<span>数理统计 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/statistics-inference-audit.html">《数理统计》6.6 覆盖率实验 (coverage experiment) 与区间有效性 (interval validity)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>稳健标准误能否把错误的回归目标校正为因果效应？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不能，它校正给定估计方程附近的抽样波动，目标含义与识别条件须另行证明。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

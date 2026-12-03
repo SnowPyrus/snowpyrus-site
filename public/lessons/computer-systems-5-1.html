@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 版本控制与代码变更 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 版本控制与代码变更</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-1-4.html">1.4 用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-5-2.html">《计算机基础与系统》2.2 软件测试 (software testing) 与调试 (debugging)</a></li><li><a href="../lessons/computer-systems-5-3.html">《计算机基础与系统》2.3 日志 (log)、版本 (version) 与时间戳 (timestamp)</a></li><li><a href="../lessons/data-science-6-1.html">《数据科学》6.1 可复现分析 (reproducible analysis) 与数据版本 (data version)</a></li><li><a href="../lessons/ai-infrastructure-1-3.html">《AI 工程基础设施》1.3 实验追踪 (experiment tracking)、版本控制 (version control) 与产物 (artifact)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+      <details><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details open><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">版本控制与代码变更</a></li><li><a href="#method">提交图与暂存区的快照语义</a></li><li><a href="#mechanism">工作区、暂存区与提交的状态比较</a></li><li><a href="#example">例题 · 工作区、暂存区与提交快照</a></li><li><a href="#exercise">练习 · 回归用例的版本记录</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 软件工程实践</p>
+        <h1>版本控制与代码变更</h1>
+        <p class="translation" lang="en">(Version control and changesets)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-1-4.html">《计算机基础与系统》1.4 用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</a></li></ul></section><p><strong>提交与历史</strong>　版本控制系统保存的是一系列可以指认的项目状态。Git 用提交（commit）把文件树、父提交和提交说明联系起来。这样既能重建某个状态，也能沿父关系追溯它怎样演变。一次修改是否已经进入历史，取决于它是否进入了某个提交所引用的文件树。</p>
+<section class="topic" id="concept"><h2>版本控制与代码变更</h2><div class="formal definition">
+<h3>定义 2.1.1</h3>
+<p>版本控制 (version control) 把文件状态及其历史保存为提交。工作区承载当前编辑，暂存区指定下一次提交纳入的内容，提交记录一份带父关系的快照。</p>
+</div>
+<p>同一个修复往往要改代码和测试。能重新取出二者共同工作时的状态，才能判断修复从何时生效。</p>
+</section><section class="topic" id="method"><h2>提交图与暂存区的快照语义</h2><p>先检查工作区和暂存差异，将同一个行为变化及其验证放在一起。只在阅读过暂存差异后提交；其他人的工作应留在原处。比较两个提交时，明确起止版本。</p>
+<p><strong>图结构</strong>　把每个提交画成一个顶点，边从提交指向它的父提交。若两人都从同一个版本开始工作，各自产生的提交可以拥有相同的父顶点。提交时间先后本身无法说明一方包含另一方的工作。一个合并提交通常记录两个父提交，一个分支名称只是指向某个提交的可移动引用。这就解释了为什么即使两个分支最终文件内容相同，仍可能保留不同的历史。<a href="https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F">《Pro Git》的快照模型</a></p>
+<p><strong>可检验的变更</strong>　设 A 版本的测试暴露了缺陷，B 版本加入修复和独立测试。要说明 B 修复了特定行为，应能在相同环境中对 A、B 重放相同输入，得到约定的结果差异。只保存编辑后的工作区，无法稳定指认比较的两个端点。即使固定了两个提交，编译工具和外部数据若不同，差异的归因仍需要额外记录。</p>
+</section><section class="topic" id="mechanism"><h2>工作区、暂存区与提交的状态比较</h2><p>把同一文件在最近提交、暂存区和工作区中的内容写成 <code>(A,B,C)</code>。普通 <code>git diff</code> 比的是 B 与 C，<code>git diff --cached</code> 比的是 A 与 B。提交读取已暂存的快照，随后三元组变成 <code>(B,B,C)</code>。这解释了为什么“刚提交成功”和“工作区仍显示修改”可以同时成立。</p>
+<p>若下一次只要 C 中的一部分，先读这份 B 到 C 的差异，按逻辑单元暂存并检查缓存差异。只有最后检查过的缓存快照，才能回答下一次提交将改变什么。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>工作区、暂存区与提交快照</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>初始文件为 A。编辑为 B 后暂存，又在工作区改成 C，未再次暂存。此刻提交会保存哪个版本？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>暂存区保存 B，后来编辑只发生在工作区，因此新提交是 B。提交后仍可在工作区看到 B 到 C 的未提交差异。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 回归用例的版本记录</h2><section class="practice">
+<p>实现和回归测试分别改在两个文件，只暂存了实现。此时机器上两者一起测试通过，能推断提交独立通过吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。先检查暂存内容，将相应测试也纳入，再在只含该提交的干净环境验证。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 版本控制与代码变更</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-1-4.html">1.4 用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-5-2.html">《计算机基础与系统》2.2 软件测试 (software testing) 与调试 (debugging)</a></li><li><a href="../lessons/computer-systems-5-3.html">《计算机基础与系统》2.3 日志 (log)、版本 (version) 与时间戳 (timestamp)</a></li><li><a href="../lessons/data-science-6-1.html">《数据科学》6.1 可复现分析 (reproducible analysis) 与数据版本 (data version)</a></li><li><a href="../lessons/ai-infrastructure-1-3.html">《AI 工程基础设施》1.3 实验追踪 (experiment tracking)、版本控制 (version control) 与产物 (artifact)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么提交消息只写“修了点东西”不利于定位问题？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>历史记录需要同时交代改变的行为及其缘由，读者才能把回归范围与相关提交联系起来。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

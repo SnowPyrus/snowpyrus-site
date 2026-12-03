@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 数据页、记录布局与堆文件 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 数据页、记录布局与堆文件</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-6-1.html">1.1 关系模型与结构化查询语言<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-4.html">5.1 文件系统、文件描述符与持久化<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-buffer-pool.html">《数据库系统》2.2 缓冲池 (buffer pool)、脏页 (dirty page) 与页替换 (page replacement)</a></li><li><a href="../lessons/database-index-structures.html">《数据库系统》2.3 B+ 树索引 (B+ tree index)、哈希索引 (hash index) 与范围查询 (range query)</a></li><li><a href="../lessons/computer-systems-6-5.html">《数据库系统》4.4 多版本并发控制 (multiversion concurrency control, MVCC) 与读写冲突 (read/write conflict)</a></li><li><a href="../lessons/computer-systems-6-6.html">《数据库系统》6.1 行式与列式存储 (row and column storage) 与批处理查询 (batch query)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
+      <details><summary>第 1 章 · 从业务记录到关系查询</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-1.html"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="../lessons/database-relational-algebra.html"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="../lessons/computer-systems-6-7.html"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details open><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="../lessons/database-buffer-pool.html"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details><summary>第 3 章 · 查询怎样执行并选计划</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="../lessons/database-operators.html"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-3.html"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="../lessons/database-serializability.html"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="../lessons/database-locking.html"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="../lessons/computer-systems-6-5.html"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-4.html"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="../lessons/database-write-ahead-logging.html"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="../lessons/database-capstone.html"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="../lessons/database-snapshot-isolation.html"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="../lessons/database-aries.html"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="../lessons/database-engine-evidence.html"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="../lessons/database-engine-evidence-mastery.html"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">数据页、记录布局与堆文件</a></li><li><a href="#method">页头、槽目录与可用空间</a></li><li><a href="#mechanism">页内压缩和记录标识的稳定性</a></li><li><a href="#example">例题 · 记录宽度与数据页容量</a></li><li><a href="#exercise">练习 · 变长字段增长后的存储</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 数据页、缓冲与索引</p>
+        <h1>数据页、记录布局与堆文件</h1>
+        <p class="translation" lang="en">(Pages Records and Heap Files)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-6-1.html">《数据库系统》1.1 关系模型 (relational model) 与结构化查询语言 (Structured Query Language, SQL)</a></li><li><a href="../lessons/computer-systems-3-4.html">《操作系统》5.1 文件系统 (file system)、文件描述符 (file descriptor) 与持久化 (persistence)</a></li></ul></section><p><strong>页内表示</strong>　数据库将逻辑记录放入固定大小的页，以页为基本缓存和 I/O 单位。若记录长度可变，单靠「第几行乘以行宽」无法寻址。槽目录把相对稳定的记录槽号同当前记录偏移分开，使页内可移动内容在不过度改变外部引用的前提下重新整理。</p>
+<section class="topic" id="concept"><h2>数据页、记录布局与堆文件</h2><div class="formal definition">
+<h3>定义 2.1.1</h3>
+<p>数据页是缓冲与磁盘传输的基本单位之一。槽式页用槽目录把槽号映到记录偏移，记录标识可由页号与槽号组成。堆文件不要求按搜索键保持全局排序。</p>
+</div>
+<p>一条变长备注增长后，同页其他记录若随之挪动，索引保存的记录地址应该如何维持？</p>
+</section><section class="topic" id="method"><h2>页头、槽目录与可用空间</h2><p>计算容量时扣除页头、槽项、记录头与对齐。页内压实时更新槽偏移可保留稳定槽号；跨页移动须另有转发或更新索引的机制。</p>
+<p>设页容量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math></span> 字节、固定页头为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span> 字节，每条记录数据占 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 字节、对应槽占 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 字节。若忽略对齐且没有外部存储，则最多可放 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mi>P</mi><mo>&#x02212;</mo><mi>H</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x0002B;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mi>&#x0230B;</mi></mrow></math></span> 条等长记录。对变长记录，应比较剩余空间是否容纳新记录和槽位，逻辑空闲总量与当前连续可用空间可能不同。页内整理可合并碎片，却不会让超出页容量的大记录直接塞进一页。</p>
+<p>若索引保存的是页号和槽号，页内移动后只需更新槽目录的偏移。若记录跨页迁移或槽号被回收复用，则原引用的语义要依实际系统的转发、更新或代际策略恢复。由「在本页中槽号稳定」不能推断记录物理位置永久固定。</p>
+</section><section class="topic" id="mechanism"><h2>页内压缩和记录标识的稳定性</h2><p>页头标有空闲区和槽目录。外部记录标识若是 (页号,槽号)，例如 (7,3)，槽 3 可先写偏移 720。页内整理后记录搬到 640，只需把槽 3 改指 640，外部标识仍可用。若记录移到另一页，仅改变本页槽的普通偏移就不够，必须遵循引擎的转发或索引维护约定。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>记录宽度与数据页容量</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>1024 字节页、64 字节页头，每条记录 60 字节且一个槽 4 字节，忽略其他开销。每页最多放多少条完整记录？下一条为什么无法留在本页？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>可用 960，每条合计 64，可放 15 条。再插一条需找另一有空间页或分配新页。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 变长字段增长后的存储</h2><section class="practice">
+<p>若本页一条记录增 20 字节，页总空闲仅 10 字节，压实能直接容纳吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。压实仅合并现有空隙，不能让总空闲超过 10，需迁移、溢出存储或拒绝更新。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 数据页、记录布局与堆文件</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-6-1.html">1.1 关系模型与结构化查询语言<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-4.html">5.1 文件系统、文件描述符与持久化<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-buffer-pool.html">《数据库系统》2.2 缓冲池 (buffer pool)、脏页 (dirty page) 与页替换 (page replacement)</a></li><li><a href="../lessons/database-index-structures.html">《数据库系统》2.3 B+ 树索引 (B+ tree index)、哈希索引 (hash index) 与范围查询 (range query)</a></li><li><a href="../lessons/computer-systems-6-5.html">《数据库系统》4.4 多版本并发控制 (multiversion concurrency control, MVCC) 与读写冲突 (read/write conflict)</a></li><li><a href="../lessons/computer-systems-6-6.html">《数据库系统》6.1 行式与列式存储 (row and column storage) 与批处理查询 (batch query)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何槽号比裸字节偏移适合作页内标识？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>记录移动后槽条目可重定向；直接持有旧偏移的外部引用则都会失效。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

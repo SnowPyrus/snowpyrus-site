@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 逻辑门、布尔运算与组合电路 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 逻辑门、布尔运算与组合电路</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-2-1.html">1.1 二进制表示、补码与溢出<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-1-1.html">1.4 命题、量词与逻辑联结词<span>数学语言与证明 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-2-2.html">《计算机组成原理》2.2 时序电路 (sequential circuit)、寄存器 (register) 与时钟 (clock)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-organization.html">计算机组成原理</a></h2>
+      <details><summary>第 1 章 · 位、机器数与性能</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-1.html"><span class="lesson-number">1.1</span><span>二进制表示、补码与溢出</span></a></li><li><a href="../lessons/computer-organization-1-2.html"><span class="lesson-number">1.2</span><span>定点数、浮点数与舍入</span></a></li><li><a href="../lessons/computer-systems-2-5.html"><span class="lesson-number">1.3</span><span>执行时间、吞吐量与加速比</span></a></li></ol></details><details open><summary>第 2 章 · 逻辑与时序电路</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>逻辑门、布尔运算与组合电路</span></a></li><li><a href="../lessons/computer-systems-2-2.html"><span class="lesson-number">2.2</span><span>时序电路、寄存器与时钟</span></a></li><li><a href="../lessons/computer-organization-2-3.html"><span class="lesson-number">2.3</span><span>有限状态机与时序约束</span></a></li></ol></details><details><summary>第 3 章 · 指令集与汇编</summary><ol class="contents"><li><a href="../lessons/computer-organization-3-1.html"><span class="lesson-number">3.1</span><span>指令集架构与机器状态</span></a></li><li><a href="../lessons/computer-organization-3-2.html"><span class="lesson-number">3.2</span><span>指令编码、寻址与访存</span></a></li><li><a href="../lessons/computer-systems-2-6.html"><span class="lesson-number">3.3</span><span>汇编、栈帧与调用约定</span></a></li></ol></details><details><summary>第 4 章 · 处理器如何执行指令</summary><ol class="contents"><li><a href="../lessons/computer-organization-4-1.html"><span class="lesson-number">4.1</span><span>数据通路与控制单元</span></a></li><li><a href="../lessons/computer-systems-2-3.html"><span class="lesson-number">4.2</span><span>处理器流水线与指令吞吐</span></a></li><li><a href="../lessons/computer-organization-4-3.html"><span class="lesson-number">4.3</span><span>流水线冒险、转发与分支预测</span></a></li></ol></details><details><summary>第 5 章 · 存储层次与地址转换</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-4.html"><span class="lesson-number">5.1</span><span>内存层次结构、局部性与缓存</span></a></li><li><a href="../lessons/computer-organization-5-2.html"><span class="lesson-number">5.2</span><span>缓存映射、替换与写策略</span></a></li><li><a href="../lessons/computer-organization-5-3.html"><span class="lesson-number">5.3</span><span>主存、存储带宽与内存控制器</span></a></li><li><a href="../lessons/computer-organization-5-4.html"><span class="lesson-number">5.4</span><span>内存管理单元与地址转换缓存</span></a></li></ol></details><details><summary>第 6 章 · 设备、输入输出与互连</summary><ol class="contents"><li><a href="../lessons/computer-organization-6-1.html"><span class="lesson-number">6.1</span><span>内存映射 I/O、轮询与中断</span></a></li><li><a href="../lessons/computer-organization-6-2.html"><span class="lesson-number">6.2</span><span>直接内存访问与总线</span></a></li><li><a href="../lessons/computer-organization-6-3.html"><span class="lesson-number">6.3</span><span>设备延迟、存储设备与互连</span></a></li></ol></details><details><summary>第 7 章 · 多核与并行处理器</summary><ol class="contents"><li><a href="../lessons/computer-organization-7-1.html"><span class="lesson-number">7.1</span><span>多核处理器、共享内存与缓存一致性</span></a></li><li><a href="../lessons/computer-organization-7-2.html"><span class="lesson-number">7.2</span><span>单指令多数据与图形处理器</span></a></li><li><a href="../lessons/computer-organization-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与性能证据</span></a></li></ol></details><details><summary>第 8 章 · 现代处理器设计与性能验证</summary><ol class="contents"><li><a href="../lessons/architecture-out-of-order.html"><span class="lesson-number">8.1</span><span>乱序执行、寄存器重命名与重排序缓冲区</span></a></li><li><a href="../lessons/architecture-cache-coherence.html"><span class="lesson-number">8.2</span><span>缓存一致性、MESI 协议与伪共享</span></a></li><li><a href="../lessons/architecture-memory-ordering.html"><span class="lesson-number">8.3</span><span>内存一致性模型、顺序一致性与内存屏障</span></a></li><li><a href="../lessons/architecture-performance-model.html"><span class="lesson-number">8.4</span><span>硬件性能计数、运算强度与 Roofline 模型</span></a></li><li><a href="../lessons/architecture-multicore-study.html"><span class="lesson-number">8.5</span><span>基准实验与归因</span></a></li><li><a href="../lessons/architecture-multicore-study-mastery.html"><span class="lesson-number">8.6</span><span>缓存行所有权与共享写入</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">逻辑门、布尔运算与组合电路</a></li><li><a href="#method">布尔函数的真值表与合取项</a></li><li><a href="#mechanism">从最小项构造组合电路</a></li><li><a href="#example">例题 · 或门与异或门的真值表</a></li><li><a href="#exercise">练习 · 半加器的逻辑实现</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 逻辑与时序电路</p>
+        <h1>逻辑门、布尔运算与组合电路</h1>
+        <p class="translation" lang="en">(Logic gates and combinational circuits)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-2-1.html">《计算机组成原理》1.1 二进制表示 (binary representation)、补码 (two&#x27;s complement) 与溢出 (overflow)</a></li></ul></section><p><strong>组合逻辑</strong>　一个理想组合电路（combinational circuit）在输入稳定并经过传播延迟后，输出只由当前输入决定。真值表给出每种输入对应的输出，布尔代数将该映射写成可推理和变换的表达式。表达式等价保证稳定状态下结果相同，电路的面积和到达稳定的时间仍可以不同。</p>
+<section class="topic" id="concept"><h2>逻辑门、布尔运算与组合电路</h2><div class="formal definition">
+<h3>定义 2.1.1</h3>
+<p>组合电路 (combinational circuit) 的稳定输出仅取决于当前输入。与、或、非、异或等布尔运算可用真值表逐行规定。</p>
+</div>
+<p>两只输入开关可以控制“至少一只开”或“恰好一只开”的指示灯，这两种电路只在一个输入组合上不同。</p>
+</section><section class="topic" id="method"><h2>布尔函数的真值表与合取项</h2><p>写全 n 个输入的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow></math></span> 行。对每个可能输入计算目标布尔表达式，再检查简化前后是否逐行一致。仅检查常见输入无法证明等价。</p>
+<p><strong>构造论证</strong>　对真值表中每一个输出为一的输入行，分别构造一个合取项。某输入位在该行为一，就使用原变量；该位为零，就使用其否定。该合取项只会在所选行取一。将所有这样的项取或，任何应为一的输入至少命中自己的项，应为零的输入一个项也不能命中。这说明任意有限布尔函数都可以用与、或、非实现。</p>
+<p><strong>功能与时序</strong>　异或的两个一值行是 01 和 10，相应函数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>&#x000AC;</mi><mi>A</mi><mo>&#x02227;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02228;</mo><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x02227;</mo><mi>&#x000AC;</mi><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。如果两根输入线从 01 同时切换到 10，中间传播延迟可能使输出短暂经过零。真值表比较的是稳定输入与稳定输出，不能据此承诺切换过程没有毛刺。送入寄存器时，还需检查采样时刻的时序条件。</p>
+</section><section class="topic" id="mechanism"><h2>从最小项构造组合电路</h2><p>若仅在输入 01、10 时亮灯，每行可翻译成一个与项：第一项要求 A 为假且 B 为真，第二项要求 A 为真且 B 为假。两项取或便覆盖了全部亮灯条件。用 00 和 11 反查，两个与项都为假，表明没有误收。</p>
+<p>两输入共有四种赋值，逐行相等能证明在理想二值组合逻辑下表达式等价。电路的传播时间、扇出等性质还要用器件时序来检验，真值表只描述稳定输出。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>或门与异或门的真值表</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>两位输入按 00、01、10、11 排列。输出“恰有一位为 1”的四个值是什么？能用普通或门吗？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>依次为 0、1、1、0。普通或门最后一行为 1，错误。可用异或，或用“至少一个为真”且“不能同时为真”两条件合成。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 半加器的逻辑实现</h2><section class="practice">
+<p>把这两个输入相加，最低位与进位各用哪个运算？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>最低位为异或，进位为与。11 时二进制和为 10，可同时核对两条输出。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 逻辑门、布尔运算与组合电路</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-2-1.html">1.1 二进制表示、补码与溢出<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-1-1.html">1.4 命题、量词与逻辑联结词<span>数学语言与证明 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-2-2.html">《计算机组成原理》2.2 时序电路 (sequential circuit)、寄存器 (register) 与时钟 (clock)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>组合电路为什么输入刚变时可能短暂出现非最终输出？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>逻辑门有传播延迟，不同路径到达时间不同。真值表描述输入稳定足够久以后的结果。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.3 文件、输入输出与异常 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 文件、输入输出与异常</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-1-1.html">1.1 变量、控制流与函数<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-2.html">1.2 数据结构与序列化<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-1-4.html">《计算机基础与系统》1.4 用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</a></li><li><a href="../lessons/computer-systems-5-2.html">《计算机基础与系统》2.2 软件测试 (software testing) 与调试 (debugging)</a></li><li><a href="../lessons/computer-systems-3-4.html">《操作系统》5.1 文件系统 (file system)、文件描述符 (file descriptor) 与持久化 (persistence)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+      <details open><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">文件、输入输出与异常</a></li><li><a href="#method">读取协议、资源生存期与错误传播</a></li><li><a href="#mechanism">文件结束、空行与零值的区分</a></li><li><a href="#example">例题 · 文件输入的样本计数</a></li><li><a href="#exercise">练习 · 空文件与缺失文件</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.3</span> 编程入门与工具</p>
+        <h1>文件、输入输出与异常</h1>
+        <p class="translation" lang="en">(Files, input and output, and exceptions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-1-1.html">《计算机基础与系统》1.1 变量 (variable)、控制流 (control flow) 与函数 (function)</a></li><li><a href="../lessons/computer-systems-1-2.html">《计算机基础与系统》1.2 数据结构 (data structure) 与序列化 (serialization)</a></li></ul></section><p><strong>输入边界</strong>　文件处理把外部字节转成程序可用的值。打开文件、按编码解释字节、按格式解析字段、检查业务范围是不同的步骤，各有自己的成功条件。只要其中一步失败，调用者就需要知道哪些结果已经生效、哪些资源仍需释放。异常处理正是这一契约的一部分。</p>
+<section class="topic" id="concept"><h2>文件、输入输出与异常</h2><div class="formal definition">
+<h3>定义 1.3.1</h3>
+<p>文件 (file) 是有路径或句柄的持久数据对象；输入输出 (I/O) 在程序与外部对象之间传输数据。文本读取须约定字符编码和行的边界。异常 (exception) 把一次未能按约完成的操作交给调用方或专门的处理分支。</p>
+</div>
+<p>按行读取温度文件时，空行、缺失文件和真实的零度是三种不同情况。如果都记成零，统计结果会有数值，却失去解释。</p>
+</section><section class="topic" id="method"><h2>读取协议、资源生存期与错误传播</h2><p>分三步处理：打开指定文件、逐行解析、按规则汇总。用自动关闭的文件上下文保证遇到坏行也释放句柄。只有约定允许忽略的空行可以跳过。非空行解析失败时保留行号与原因，以便区分读取失败和观测值本身。</p>
+<p><strong>读取协议</strong>　同一份文件可以分块读入。一个块的末尾可能正好落在一个多字节字符中间，也可能落在一行数字中间。文本解码器负责跨块保留未完成字符，逐行读取器再按约定产生一行。自行把每个块分别当作完整文本或一条记录，会使命令在小文件上正常，却在缓冲区边界产生缺字或拆行。文件结束也允许最后一行没有换行符。</p>
+<p><strong>异常与部分结果</strong>　假设汇总结果应包含本文件的全部合法观测。读取第一百行时设备报告错误，即使前九十九行已经成功，也无法知道剩余部分是否还有有效数据。要向调用者返回部分统计，接口就应显式表示「读到第几行、处理了几条、为何中断」。若接口只接受完整结果，可以计算到局部变量中，等读取、解码和校验全部成功后再交给调用者。文件句柄在两条路径上都需要关闭。关闭句柄解决资源归还，不能把部分结果自动变成完整结果。</p>
+</section><section class="topic" id="mechanism"><h2>文件结束、空行与零值的区分</h2><p>逐行读取时，空行通常读到的是换行符，去掉行尾后才成为空字符串；读到表示文件结束的信号则意味着没有下一行。合法数字字符串 <code>0</code> 又是第三种结果。若在一个条件分支内把它们全当成“假”，平均数的分母就可能少算一项。</p>
+<p>将中间状态写成 <code>(已接受条数, 总和)</code>。读完 18、空行和 0 后状态应是 <code>(2,18)</code>。遇到坏行时可以报告这一状态用于定位，再抛出带行号的错误；若同时写出汇总文件，只有完整输入验证通过才应公布最终结果。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>文件输入的样本计数</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>一份采用 UTF-8 字符编码的文本文件有四行，内容依次为 <code>18</code>、空行、<code>0</code> 和三个汉字 <code>未读到</code>。所有字节均可正常解码。格式允许空行，其余行必须能解析成整数温度。严格读取时哪一步会失败，应如何报告？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>第 1 行得到 18；第 2 行跳过；第 3 行得到合法读数 0。第 4 行无法解析为整数，应报告该行格式错误并结束本次严格汇总。先前的两个数可以用于诊断，但不能把它们的平均 9 当作完整文件的结果。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 空文件与缺失文件</h2><section class="practice">
+<p>输入路径不存在和文件存在但没有读数，这两种情况怎样反馈给调用者？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不存在时给出打开失败的路径与原因；空文件能成功打开，返回零条有效记录。要计算均值，还需另行报告没有可用分母。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 文件、输入输出与异常</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-1-1.html">1.1 变量、控制流与函数<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-2.html">1.2 数据结构与序列化<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-1-4.html">《计算机基础与系统》1.4 用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</a></li><li><a href="../lessons/computer-systems-5-2.html">《计算机基础与系统》2.2 软件测试 (software testing) 与调试 (debugging)</a></li><li><a href="../lessons/computer-systems-3-4.html">《操作系统》5.1 文件系统 (file system)、文件描述符 (file descriptor) 与持久化 (persistence)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>如果读到坏行后捕获所有异常然后返回空列表，维护者会无法区分什么？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>合法空文件、坏行导致中断、磁盘读取失败都表现为空列表。调用者也无法定位问题行，更难判断是否可以重试或修正输入。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

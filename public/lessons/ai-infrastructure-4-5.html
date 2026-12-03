@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.5 部署配置与模型压缩 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.5 部署配置与模型压缩</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-4-2.html">4.2 在线推理与批量推理<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-2-4.html">2.4 性能剖析与资源预算<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-2-7.html">2.7 评估不确定性与配对比较<span>可信机器学习 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/ai-infrastructure.html">AI 工程基础设施</a></h2>
+      <details><summary>第 1 章 · 数据、实验与复现</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-1-1.html"><span class="lesson-number">1.1</span><span>数据流水线与数据血缘</span></a></li><li><a href="../lessons/ai-infrastructure-1-2.html"><span class="lesson-number">1.2</span><span>随机种子与可复现性</span></a></li><li><a href="../lessons/ai-infrastructure-1-3.html"><span class="lesson-number">1.3</span><span>实验追踪、版本控制与产物</span></a></li><li><a href="../lessons/ai-infrastructure-1-4.html"><span class="lesson-number">1.4</span><span>数据契约与特征一致性</span></a></li></ol></details><details><summary>第 2 章 · 计算资源、运行环境与调度</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-2-1.html"><span class="lesson-number">2.1</span><span>中央处理器、图形处理器与显存</span></a></li><li><a href="../lessons/ai-infrastructure-2-2.html"><span class="lesson-number">2.2</span><span>容器、依赖锁定与环境隔离</span></a></li><li><a href="../lessons/ai-infrastructure-2-3.html"><span class="lesson-number">2.3</span><span>作业调度、排队与超时</span></a></li><li><a href="../lessons/ai-infrastructure-2-4.html"><span class="lesson-number">2.4</span><span>性能剖析与资源预算</span></a></li></ol></details><details><summary>第 3 章 · 规模化训练与产物管理</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-3-1.html"><span class="lesson-number">3.1</span><span>数据并行与梯度聚合</span></a></li><li><a href="../lessons/ai-infrastructure-3-2.html"><span class="lesson-number">3.2</span><span>模型并行与混合精度</span></a></li><li><a href="../lessons/ai-infrastructure-state-sharding.html"><span class="lesson-number">3.3</span><span>训练状态分片与峰值显存</span></a></li><li><a href="../lessons/ai-infrastructure-3-3.html"><span class="lesson-number">3.4</span><span>检查点与训练恢复</span></a></li><li><a href="../lessons/ai-infrastructure-3-4.html"><span class="lesson-number">3.5</span><span>流水线编排与产物验证</span></a></li></ol></details><details open><summary>第 4 章 · 模型怎样上线</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-4-1.html"><span class="lesson-number">4.1</span><span>模型注册表、版本与别名</span></a></li><li><a href="../lessons/ai-infrastructure-4-2.html"><span class="lesson-number">4.2</span><span>在线推理与批量推理</span></a></li><li><a href="../lessons/ai-infrastructure-4-3.html"><span class="lesson-number">4.3</span><span>影子模式与在线评估</span></a></li><li><a href="../lessons/ai-infrastructure-4-4.html"><span class="lesson-number">4.4</span><span>灰度发布与回滚</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.5</span><span>部署配置与模型压缩</span></a></li><li><a href="../lessons/ai-infrastructure-4-6.html"><span class="lesson-number">4.6</span><span>键值缓存、前缀缓存与失效</span></a></li><li><a href="../lessons/ai-infrastructure-4-7.html"><span class="lesson-number">4.7</span><span>在线对照实验、分配单位与效果评估</span></a></li></ol></details><details><summary>第 5 章 · 怎样看出线上有问题</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-5-1.html"><span class="lesson-number">5.1</span><span>可观测性、监控与告警</span></a></li><li><a href="../lessons/ai-infrastructure-5-2.html"><span class="lesson-number">5.2</span><span>配置管理与配置漂移</span></a></li><li><a href="../lessons/ai-infrastructure-5-3.html"><span class="lesson-number">5.3</span><span>服务容量、限流与尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-5-4.html"><span class="lesson-number">5.4</span><span>服务等级目标与线上漂移</span></a></li><li><a href="../lessons/infra-delayed-label-retraining.html"><span class="lesson-number">5.5</span><span>标签延迟下的重训触发、影子评估与回滚条件</span></a></li><li><a href="../lessons/ai-infrastructure-5-5.html"><span class="lesson-number">5.6</span><span>错误预算与燃尽率</span></a></li><li><a href="../lessons/ai-infrastructure-5-6.html"><span class="lesson-number">5.7</span><span>多租户、容量规划与资源配额</span></a></li><li><a href="../lessons/ai-infrastructure-5-7.html"><span class="lesson-number">5.8</span><span>分布式追踪与单位请求成本</span></a></li></ol></details><details><summary>第 6 章 · 故障恢复与发布验收</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-6-1.html"><span class="lesson-number">6.1</span><span>备份、恢复点目标与恢复时间目标</span></a></li><li><a href="../lessons/ai-infrastructure-6-2.html"><span class="lesson-number">6.2</span><span>事件响应与证据保全</span></a></li><li><a href="../lessons/ai-infrastructure-6-3.html"><span class="lesson-number">6.3</span><span>访问控制与供应链验证</span></a></li><li><a href="../lessons/ai-infrastructure-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与发布验收</span></a></li></ol></details><details><summary>第 7 章 · 检索基础设施与索引演进</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-7-1.html"><span class="lesson-number">7.1</span><span>向量索引、近似近邻搜索与召回–延迟权衡</span></a></li><li><a href="../lessons/ai-infrastructure-7-2.html"><span class="lesson-number">7.2</span><span>索引版本、数据新鲜度与删除可见性</span></a></li><li><a href="../lessons/ai-infrastructure-7-3.html"><span class="lesson-number">7.3</span><span>索引重建、并行写入与一致切换</span></a></li><li><a href="../lessons/ai-infrastructure-7-4.html"><span class="lesson-number">7.4</span><span>检索服务验收与可观测性</span></a></li></ol></details><details><summary>第 8 章 · 训练扩展与推理服务容量</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-training-scaling.html"><span class="lesson-number">8.1</span><span>扩展效率、通信重叠与瓶颈</span></a></li><li><a href="../lessons/ai-infrastructure-inference-budget.html"><span class="lesson-number">8.2</span><span>预填充、解码、连续批处理与分页缓存</span></a></li><li><a href="../lessons/ai-infrastructure-latency-reliability.html"><span class="lesson-number">8.3</span><span>尾部延迟、排队效应与过载控制</span></a></li><li><a href="../lessons/ai-infrastructure-version-protocol.html"><span class="lesson-number">8.4</span><span>跨版本兼容性与回滚验证</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report-mastery.html"><span class="lesson-number">8.5</span><span>并行扇出与相关尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report.html"><span class="lesson-number">8.6</span><span>容量验收与运行证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">部署配置、量化与运行时性能</a></li><li><a href="#example">权重压缩和端到端速度</a></li><li><a href="#exercise">低精度内核的硬件支持</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.5</span> 模型怎样上线</p>
+        <h1>部署配置与模型压缩</h1>
+        <p class="translation" lang="en">(deployment configuration and model compression)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/ai-infrastructure-4-2.html">《AI 工程基础设施》4.2 在线推理 (online inference) 与批量推理 (batch inference)</a></li><li><a href="../lessons/ai-infrastructure-2-4.html">《AI 工程基础设施》2.4 性能剖析 (profiling) 与资源预算 (resource budget)</a></li><li><a href="../lessons/trustworthy-ml-2-7.html">《可信机器学习》2.7 评估不确定性 (evaluation uncertainty) 与配对比较 (paired comparison)</a></li></ul></section><p><strong>部署压缩</strong>　模型压缩（model compression）通过量化、剪枝、蒸馏等途径降低存储或计算负担。权重字节数、执行所需运算和实际请求延迟是三个不同结果，优化其中一项不自动等比例改善其余两项。</p>
+<section class="topic" id="method"><h2>部署配置、量化与运行时性能</h2><p>量化以较少位数表示权重或激活，剪枝删去连接，蒸馏用教师输出指导较小学生。压缩后权重体积、内存流量和算术可变，但端到端加速取决于硬件内核与实际批大小。</p>
+<p>部署配置还包括精度、量化尺度、线程、最大长度、预处理与解码。制作新版本时用代表性校准数据及部署实测，对比质量、延迟、峰值内存和错误切片。</p>
+<p>标量量化可先按一个固定尺度算。用对称有符号 8 位权重，约定整数范围 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mo>&#x02212;</mo><mn>127</mn><mo>&#x0002C;</mo><mn>127</mn><mo stretchy="false">]</mo></mrow></math></span>，尺度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mn>0.02</mn></mrow></math></span>，将 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0003D;</mo><mn>0.273</mn></mrow></math></span> 映成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo>&#x0003D;</mo><mo>round</mo><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo>&#x0002F;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>14</mn></mrow></math></span>，解码得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mi>q</mi><mo>&#x0003D;</mo><mn>0.28</mn></mrow></math></span>，误差 0.007。对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span>，未经裁剪会得 150，裁到 127 后只能还原 2.54，误差显著增大。校准时扩大尺度能减少这类截断，却会放大普通小权重的取整步长；需要在代表性数据上核验精度。</p>
+<p><strong>端到端比较</strong>　若原端到端延迟为 100 毫秒，其中仅 40 毫秒用于可被低精度内核加速的计算，即使这部分实际缩短到四分之一，其他部分完全不变时总延迟仍为 70 毫秒。量化后若引入重排或反量化开销，数字还会变化。应固定设备、运行时、批形状、线程/内核版本，按相同真实输入同时比较内存峰值、吞吐、尾延迟和质量损失，尤其核对接近业务阈值的预测。</p>
+</section><section class="topic" id="example"><h2>权重压缩和端到端速度</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>4 亿个权重从每个 4 字节降至 1 字节，忽略尺度开销。原延迟 20 ms，其中仅 12 ms 能理想提速四倍。按十进制 GB 求压缩前后的权重体积，再求理想端到端时延与加速倍数。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>权重体积从 1.6 GB 降到 0.4 GB。即使对应部分由 12 降至 3 ms，其余 8 ms 不变，总延迟 11 ms，加速约 1.82 倍。实际量化/反量化与内核选择还会影响结果。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>低精度内核的硬件支持</h2><section class="practice">
+<h3>练习</h3>
+<p>若硬件缺少该低精度执行内核，实际延迟可能如何？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>可能只节省存储而需在线解量化，延迟改善很小甚至增加，需要在目标设备测量。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.5 部署配置与模型压缩</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-4-2.html">4.2 在线推理与批量推理<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-2-4.html">2.4 性能剖析与资源预算<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-2-7.html">2.7 评估不确定性与配对比较<span>可信机器学习 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何纠正平均准确率后还要查罕见输入？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>校准范围常由代表样本给出，极端激活可能饱和，损失集中在少数关键切片。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

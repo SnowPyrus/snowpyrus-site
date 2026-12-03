@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.3 求解器对照与最优性校验 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.3 求解器对照与最优性校验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/optimization-admm.html">6.2 交替方向乘子法与分裂残差<span>最优化 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-globalization.html">5.3 信赖域、模型充分下降与停机条件<span>最优化 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/optimization.html">最优化</a></h2>
+      <details><summary>第 1 章 · 怎样写成优化问题</summary><ol class="contents"><li><a href="../lessons/mathematics-6-1.html"><span class="lesson-number">1.1</span><span>目标函数与可行域</span></a></li><li><a href="../lessons/optimization-linear-programming.html"><span class="lesson-number">1.2</span><span>线性规划与极点</span></a></li></ol></details><details><summary>第 2 章 · 无约束优化</summary><ol class="contents"><li><a href="../lessons/mathematics-6-2.html"><span class="lesson-number">2.1</span><span>梯度下降与学习率</span></a></li><li><a href="../lessons/optimization-newton-linesearch.html"><span class="lesson-number">2.2</span><span>线搜索、牛顿法与下降方向</span></a></li></ol></details><details><summary>第 3 章 · 凸性、约束与对偶</summary><ol class="contents"><li><a href="../lessons/optimization-convexity.html"><span class="lesson-number">3.1</span><span>凸集、凸函数与 Jensen 不等式</span></a></li><li><a href="../lessons/mathematics-6-3.html"><span class="lesson-number">3.2</span><span>凸优化与拉格朗日函数</span></a></li><li><a href="../lessons/optimization-duality.html"><span class="lesson-number">3.3</span><span>拉格朗日对偶、强对偶、互补松弛与 KKT 条件</span></a></li><li><a href="../lessons/mathematics-6-9.html"><span class="lesson-number">3.4</span><span>投影梯度、二次规划与约束求解</span></a></li></ol></details><details><summary>第 4 章 · 非线性、随机与不可微目标</summary><ol class="contents"><li><a href="../lessons/mathematics-6-8.html"><span class="lesson-number">4.1</span><span>非线性最小二乘与可识别性</span></a></li><li><a href="../lessons/mathematics-6-7.html"><span class="lesson-number">4.2</span><span>随机优化与收敛诊断</span></a></li><li><a href="../lessons/optimization-proximal.html"><span class="lesson-number">4.3</span><span>次梯度、近端算子与稀疏优化</span></a></li></ol></details><details><summary>第 5 章 · 最优性与收敛性分析</summary><ol class="contents"><li><a href="../lessons/optimization-rates.html"><span class="lesson-number">5.1</span><span>光滑性、强凸性与收敛率</span></a></li><li><a href="../lessons/optimization-certificates.html"><span class="lesson-number">5.2</span><span>对偶证书、对偶间隙与残差</span></a></li><li><a href="../lessons/optimization-globalization.html"><span class="lesson-number">5.3</span><span>信赖域、模型充分下降与停机条件</span></a></li></ol></details><details open><summary>第 6 章 · 大规模凸优化与分裂方法</summary><ol class="contents"><li><a href="../lessons/optimization-proximal-gradient.html"><span class="lesson-number">6.1</span><span>近端梯度、复合目标与软阈值</span></a></li><li><a href="../lessons/optimization-admm.html"><span class="lesson-number">6.2</span><span>交替方向乘子法与分裂残差</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.3</span><span>求解器对照与最优性校验</span></a></li><li><a href="../lessons/optimization-solver-study-mastery.html"><span class="lesson-number">6.4</span><span>稀疏回归的可核对最优值</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">共同验收条件下的求解器比较</a></li><li><a href="#example">例题 · 候选解的目标误差证书</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.3</span> 大规模凸优化与分裂方法</p>
+        <h1>求解器对照与最优性校验</h1>
+        <p class="translation" lang="en">(solver comparison and optimality verification)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/optimization-admm.html">《最优化》6.2 交替方向乘子法 (alternating direction method of multipliers, ADMM) 与分裂残差 (splitting residual)</a></li><li><a href="../lessons/optimization-globalization.html">《最优化》5.3 信赖域 (trust region)、模型充分下降 (sufficient decrease) 与停机条件 (termination criterion)</a></li></ul></section><p><strong>对照设计</strong>　比较求解器时要固定数学问题、权重缩放、数据、初始条件与共同精度标准。目标值差、约束残差和内部停机标志各有含义。达到共同验收标准所花的时间与算子调用数，比直接比较迭代次数更能说明计算代价。</p>
+<section class="topic" id="method"><h2>共同验收条件下的求解器比较</h2><p>对光滑凸目标可用梯度与已知强凸常数界定目标差；有对偶问题时可直接给可行间隙；稀疏问题还要检查零分量的次梯度条件。比较应有独立计算的证据。</p>
+<p><strong>可验证比较</strong>　若原可行候选为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>A</mi></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mi>B</mi></msub></mrow></math></span>，共同下界为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span>，两者都可用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>D</mi></mrow></math></span> 检验目标精度。若只有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>A</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003C;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>B</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 而没有检查约束，这一排序可能只是因为前者违反约束得到了虚低目标。交替按多个初始点重复还可以观察非凸问题的路径依赖。对于有昂贵预处理的方法，应同时报告一次性建立成本与每份右端的边际成本，因为一个右端和一百个右端对应两个不同的时间问题。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>候选解的目标误差证书</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mn>3</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>，甲报 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>3.04</mn></mrow></math></span>，乙报 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>2.98</mn></mrow></math></span>，二者内部均称收敛。若外部验收要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mo>min</mo><mi>f</mi><mo>&#x02264;</mo><mn>0.001</mn></mrow></math></span>，分别计算目标差，判断哪些候选达标。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>真最优值为 0。甲目标差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.04</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0.0016</mn></mrow></math></span>，乙目标差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.02</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0.0004</mn></mrow></math></span>，只有乙满足 0.001。梯度核验分别给 0.08 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>0.04</mn></mrow></math></span>，利用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math></span> 的界也可恢复相应差值。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若时间表只给甲 1 毫秒、乙 2 毫秒，能宣称甲在所需精度上更快吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能，甲的记录尚未达到共同精度，应继续迭代或记录该预算下未达标，再比较达标所需时间。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.3 求解器对照与最优性校验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/optimization-admm.html">6.2 交替方向乘子法与分裂残差<span>最优化 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-globalization.html">5.3 信赖域、模型充分下降与停机条件<span>最优化 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何目标由损失总和改成平均而罚系数不变会破坏对照？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>损失与罚项的相对比例改变，两个求解器实际在解不同的优化问题。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

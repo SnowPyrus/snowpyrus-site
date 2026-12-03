@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 状态价格、支付矩阵与可复制支付 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 状态价格、支付矩阵与可复制支付</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-no-arbitrage.html">4.2 一价定律、套利与复制<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-3-4.html">2.1 线性方程组、基与秩<span>线性代数 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-claims.html">《金融学基础》3.1 债权 (debt claim) 与股权 (equity) 的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）</a></li><li><a href="../lessons/finance-foundations-market-completeness.html">《金融学基础》5.2 市场完备性 (market completeness)、套利分离 (no-arbitrage separation) 与价格区间 (price interval)</a></li><li><a href="../lessons/finance-foundations-stochastic-discount.html">《金融学基础》5.3 随机折现因子 (stochastic discount factor)、Euler 方程 (Euler equation) 与风险溢价 (risk premium)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/finance-foundations.html">金融学基础</a></h2>
+      <details><summary>第 1 章 · 金融问题怎样描述</summary><ol class="contents"><li><a href="../lessons/finance-foundations-decisions.html"><span class="lesson-number">1.1</span><span>金融决策、机会成本与资金约束</span></a></li><li><a href="../lessons/finance-foundations-cash-flows.html"><span class="lesson-number">1.2</span><span>现金流与现金流时间线</span></a></li></ol></details><details><summary>第 2 章 · 复利、现值与购买力</summary><ol class="contents"><li><a href="../lessons/finance-foundations-interest.html"><span class="lesson-number">2.1</span><span>单利、复利与有效利率</span></a></li><li><a href="../lessons/finance-foundations-present-value.html"><span class="lesson-number">2.2</span><span>现值、折现因子与年金</span></a></li><li><a href="../lessons/finance-foundations-real-rate.html"><span class="lesson-number">2.3</span><span>名义利率、实际利率与通货膨胀</span></a></li></ol></details><details><summary>第 3 章 · 金融工具与机构</summary><ol class="contents"><li><a href="../lessons/finance-foundations-claims.html"><span class="lesson-number">3.1</span><span>债权与股权的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）</span></a></li><li><a href="../lessons/finance-foundations-markets.html"><span class="lesson-number">3.2</span><span>一级市场、二级市场与金融中介</span></a></li></ol></details><details><summary>第 4 章 · 风险、定价与合同选择</summary><ol class="contents"><li><a href="../lessons/finance-foundations-risk-premium.html"><span class="lesson-number">4.1</span><span>风险溢价与风险分担</span></a></li><li><a href="../lessons/finance-foundations-no-arbitrage.html"><span class="lesson-number">4.2</span><span>一价定律、套利与复制</span></a></li><li><a href="../lessons/finance-foundations-case.html"><span class="lesson-number">4.3</span><span>情景估值与敏感性分析</span></a></li></ol></details><details open><summary>第 5 章 · 从无套利推导一般定价关系</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>状态价格、支付矩阵与可复制支付</span></a></li><li><a href="../lessons/finance-foundations-market-completeness.html"><span class="lesson-number">5.2</span><span>市场完备性、套利分离与价格区间</span></a></li><li><a href="../lessons/finance-foundations-stochastic-discount.html"><span class="lesson-number">5.3</span><span>随机折现因子、Euler 方程与风险溢价</span></a></li><li><a href="../lessons/finance-foundations-pricing-case.html"><span class="lesson-number">5.4</span><span>统一估值与假设比较</span></a></li><li><a href="../lessons/finance-foundations-pricing-case-mastery.html"><span class="lesson-number">5.5</span><span>三个状态中的无套利价格界</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">支付矩阵与状态价格</a></li><li><a href="#derivation">复制方程与对偶定价方程</a></li><li><a href="#example">两种状态下的债券与股票复制</a></li><li><a href="#exercise">单一状态支付的估值</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 从无套利推导一般定价关系</p>
+        <h1>状态价格、支付矩阵与可复制支付</h1>
+        <p class="translation" lang="en">(State prices, payoff matrices, and replicable claims)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/finance-foundations-no-arbitrage.html">《金融学基础》4.2 一价定律 (law of one price)、套利 (arbitrage) 与复制 (replication)</a></li><li><a href="../lessons/mathematics-3-4.html">《线性代数》2.1 线性方程组 (linear system)、基 (basis) 与秩 (rank)</a></li></ul></section><p><strong>状态支付</strong>　或有支付（contingent payoff）规定未来每一种状态会收到多少。单期有限状态模型把所有支付写成向量，把所有交易证券放在同一张支付矩阵中。能由这些证券组合实现的支付称为可复制支付。状态价格（state price）给每个状态中收到的一元分配今日价值。</p>
+<section class="topic" id="method"><h2>支付矩阵与状态价格</h2><p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span> 表示状态乘证券的支付矩阵，用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 表示证券持仓，用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 表示目标支付。先解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>h</mi><mo>&#x0003D;</mo><mi>x</mi></mrow></math></span>；若存在解，用证券今天的价格向量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 算成本 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>p</mi><mi>T</mi></msup><mi>h</mi></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 是每一未来状态支付 1 元的今日价格，无套利要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>A</mi><mi>T</mi></msup><mi>q</mi><mo>&#x0003D;</mo><mi>p</mi></mrow></math></span>，于是可复制支付的价格也等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>q</mi><mi>T</mi></msup><mi>x</mi></mrow></math></span>。状态价格包含时间价值和风险价格，一般不等于实际概率。</p>
+<p><strong>线性定价为何与复制一致</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span> 有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 行、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 列，持仓 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 个分量，生成的支付 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>h</mi></mrow></math></span> 有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 个分量。每种交易资产的价格都已由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>A</mi><mo>&#x022A4;</mo></msup><mi>q</mi><mo>&#x0003D;</mo><mi>p</mi></mrow></math></span> 解释，于是</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>q</mi><mo>&#x022A4;</mo></msup><mo stretchy="false">&#x00028;</mo><mi>A</mi><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>A</mi><mo>&#x022A4;</mo></msup><mi>q</mi><msup><mo stretchy="false">&#x00029;</mo><mo>&#x022A4;</mo></msup><mi>h</mi><mo>&#x0003D;</mo><msup><mi>p</mi><mo>&#x022A4;</mo></msup><mi>h</mi><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>这个等式还回答了「若同一支付有两种复制持仓怎么办」。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo>&#x02212;</mo><msup><mi>h</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，任一相容状态价格都赋予差额组合零价值，因此 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>p</mi><mo>&#x022A4;</mo></msup><mi>h</mi><mo>&#x0003D;</mo><msup><mi>p</mi><mo>&#x022A4;</mo></msup><msup><mi>h</mi><mi>&#x02032;</mi></msup></mrow></math></span>。报价若违反这个条件，持有较便宜的一组、反向持有较贵的一组，就会出现同支付不同价。<a href="finance-foundations-no-arbitrage.html">一价定律与复制</a></p>
+</section><section class="topic" id="derivation"><h2>复制方程与对偶定价方程</h2><p>记股票份数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>，今天决定的债券份数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span>。若目标未来向量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>20</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，两个状态要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>120</mn><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mo>&#x0003D;</mo><mn>20</mn></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>80</mn><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。两式相减先消掉债券，因为它在两个状态付相同金额。另一种做法先求每一元状态支付的价格 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mi>u</mi></msub><mo>&#x0002C;</mo><msub><mi>q</mi><mi>d</mi></msub></mrow></math></span>：债券要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mi>u</mi></msub><mo>&#x0002B;</mo><msub><mi>q</mi><mi>d</mi></msub><mo>&#x0003D;</mo><mn>0.95</mn></mrow></math></span>，股票要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>120</mn><msub><mi>q</mi><mi>u</mi></msub><mo>&#x0002B;</mo><mn>80</mn><msub><mi>q</mi><mi>d</mi></msub><mo>&#x0003D;</mo><mn>100</mn></mrow></math></span>。第一套方程的未知量是头寸，第二套的未知量是单位状态价格。配对后两条路径必须给同一个目标现值。</p>
+</section><section class="topic" id="example"><h2>两种状态下的债券与股票复制</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>债券今天 0.95 元，两种状态各付 1 元。股票今天 100 元，明年上涨状态付 120 元，下跌状态付 80 元。目标分别付 20 元和 0 元。求复制成本和上涨状态价格。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>股票头寸由两状态相减求得 (20−0)/(120−80)=0.5 股。下跌时半股给 40 元，故需卖空 40 张债券，未来总付款降为零。今天成本 50−40×0.95=12 元。目标恰是上涨状态每 1 元给付的 20 倍，所以上涨状态价格为 0.60 元；下跌状态价格为 0.35，两者之和 0.95 与债券价一致。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>单一状态支付的估值</h2><section class="practice">
+<h3>练习</h3>
+<p>目标改为仅在下跌时付 10 元，不重解复制方程，价格是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>下跌状态价格 0.35 元乘给付 10 元，今天为 3.50 元。两状态价格已同时由债券和股票的报价确定。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 状态价格、支付矩阵与可复制支付</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-no-arbitrage.html">4.2 一价定律、套利与复制<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-3-4.html">2.1 线性方程组、基与秩<span>线性代数 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-claims.html">《金融学基础》3.1 债权 (debt claim) 与股权 (equity) 的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）</a></li><li><a href="../lessons/finance-foundations-market-completeness.html">《金融学基础》5.2 市场完备性 (market completeness)、套利分离 (no-arbitrage separation) 与价格区间 (price interval)</a></li><li><a href="../lessons/finance-foundations-stochastic-discount.html">《金融学基础》5.3 随机折现因子 (stochastic discount factor)、Euler 方程 (Euler equation) 与风险溢价 (risk premium)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么可能看到上涨状态价格 0.60，却不能直接说上涨概率是 60%？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>0.60 是今天购买特定状态下 1 元所需的货币金额。要转换成风险中性概率还需用确定支付的价格归一化，而且风险中性概率一般仍不同于现实发生概率。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

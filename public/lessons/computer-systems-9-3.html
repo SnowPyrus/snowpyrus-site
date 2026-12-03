@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1 复制、仲裁与共识 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 复制、仲裁与共识</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-9-2.html">2.1 消息传递、超时与幂等性<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-replicated-log.html">《分布式系统》3.2 复制日志 (replicated log) 与状态机复制 (state machine replication)</a></li><li><a href="../lessons/computer-systems-9-4.html">《分布式系统》4.1 一致性模型 (consistency model) 与网络分区 (network partition)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details open><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">复制、仲裁与共识</a></li><li><a href="#method">仲裁相交与版本选择</a></li><li><a href="#mechanism">已承诺值的跨轮保留</a></li><li><a href="#example">例题 · 五副本系统的仲裁相交</a></li><li><a href="#exercise">练习 · 缩小读集合的影响</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.1</span> 复制日志、选主与共识</p>
+        <h1>复制、仲裁与共识</h1>
+        <p class="translation" lang="en">(Replication Quorums and Consensus)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-9-2.html">《分布式系统》2.1 消息传递 (message passing)、超时 (timeout) 与幂等性 (idempotency)</a></li></ul></section><p><strong>复制与共识</strong>　复制（replication）在多个节点上保存同一逻辑数据。仲裁集合（quorum）规定一次读写需得到哪些节点响应，共识（consensus）则要求节点在既定故障模型下对同一决定达成一致。集合相交给协议传递旧信息的机会，版本比较与投票规则决定这份信息如何约束新决定。</p>
+<section class="topic" id="concept"><h2>复制、仲裁与共识</h2><div class="formal definition">
+<h3>定义 3.1.1</h3>
+<p>复制保留多个副本；仲裁是满足协议条件的一组节点。固定 N 个副本时 R+W&gt;N 保证任一读集与写集相交。共识另要求参与者对决定值达成一致并满足有效性与条件性进展。</p>
+</div>
+<p>把数据复制到三台机器可容忍部分机器不可用，但“取到两份回复”本身还不足以解释哪一个版本应生效。</p>
+</section><section class="topic" id="method"><h2>仲裁相交与版本选择</h2><p>先用集合界证明交集，再说明交集携带什么持久版本或投票限制、读者如何选版本、并发写如何排序。单独仲裁计数不能替代完整协议。</p>
+<p>设固定副本总数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span>，任一写须 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math></span> 个确认，任一读须 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 个，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x0002B;</mo><mi>W</mi><mo>&#x0003E;</mo><mi>N</mi></mrow></math></span> 保证读集合遇到每个成功写集合；若多个写也依靠固定大小的相交集，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>W</mi><mo>&#x0003E;</mo><mi>N</mi></mrow></math></span> 给出写写相交。证明只需注意两个不交集合大小和不可能超过 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span>。相交成员持有的可能有旧版本、暂存版本和不同轮次的元数据，仅读取任意一份回复不能判定哪一项已经提交。</p>
+<p><strong>故障域</strong>　若多个逻辑副本同时依赖同一块持久介质、同一电源或同一故障区，“丢失一个副本”的数学假设与实际故障不符。可用性计算还应分别说明哪些已落盘的信息在恢复后仍存在。</p>
+</section><section class="topic" id="mechanism"><h2>已承诺值的跨轮保留</h2><p>五份副本上，一个三副本写集与另一个三副本读集至少重叠一份。若相交成员仅记得“我收到过消息”，重启却丢失所承诺版本，或者读协议干脆忽略它的较新回答，就无法据交集推出读取正确。需要把某个版本的持久状态、确认定义、冲突版本决定规则连到集合证明上。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>五副本系统的仲裁相交</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>固定五个副本，写入与读取分别需要任意三个成员确认。两集合至少相交几个成员？举出恰好达到下界的一对集合。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>3+3−5=1；例如写 {1,2,3}、读 {3,4,5} 只交 3。若该成员有已确认版本且读协议能识别，应依据相应规则处理新旧返回。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 缩小读集合的影响</h2><section class="practice">
+<p>N=5、W=3、R=2，还保证交集吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不保证。读 {4,5} 可与写 {1,2,3} 完全分离。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 复制、仲裁与共识</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-9-2.html">2.1 消息传递、超时与幂等性<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-replicated-log.html">《分布式系统》3.2 复制日志 (replicated log) 与状态机复制 (state machine replication)</a></li><li><a href="../lessons/computer-systems-9-4.html">《分布式系统》4.1 一致性模型 (consistency model) 与网络分区 (network partition)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何共识还需要约束每个交集成员的行为？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>节点若可在同一轮随意批准互斥决定，两个多数即使相交也能给出不一致结果，须有投票与跨轮规则。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

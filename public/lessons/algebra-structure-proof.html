@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.5 根式可解性与可解群 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 根式可解性与可解群</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/algebra-galois-correspondence.html">5.4 Galois 群与基本对应<span>抽象代数 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/abstract-algebra.html">抽象代数</a></h2>
+      <details><summary>第 1 章 · 对称性、群与陪集</summary><ol class="contents"><li><a href="../lessons/mathematics-9-1.html"><span class="lesson-number">1.1</span><span>群、子群与对称性</span></a></li><li><a href="../lessons/algebra-cosets.html"><span class="lesson-number">1.2</span><span>陪集、指数与拉格朗日定理</span></a></li></ol></details><details><summary>第 2 章 · 映射怎样保留运算</summary><ol class="contents"><li><a href="../lessons/mathematics-9-2.html"><span class="lesson-number">2.1</span><span>同态与商群</span></a></li><li><a href="../lessons/algebra-group-action.html"><span class="lesson-number">2.2</span><span>群作用、轨道与稳定子</span></a></li></ol></details><details><summary>第 3 章 · 从环走到域</summary><ol class="contents"><li><a href="../lessons/mathematics-9-3.html"><span class="lesson-number">3.1</span><span>环、域与素数阶有限域</span></a></li><li><a href="../lessons/algebra-quotient-fields.html"><span class="lesson-number">3.2</span><span>多项式环、理想与不可约多项式</span></a></li><li><a href="../lessons/algebra-quotient-ring.html"><span class="lesson-number">3.3</span><span>环同态、商环与四元域的构造</span></a></li></ol></details><details><summary>第 4 章 · 有限域与纠错码</summary><ol class="contents"><li><a href="../lessons/mathematics-9-4.html"><span class="lesson-number">4.1</span><span>代数编码与纠错</span></a></li><li><a href="../lessons/algebra-coding-syndromes.html"><span class="lesson-number">4.2</span><span>生成矩阵、校验矩阵与伴随式</span></a></li></ol></details><details open><summary>第 5 章 · 有限群与 Galois 理论</summary><ol class="contents"><li><a href="../lessons/algebra-sylow.html"><span class="lesson-number">5.1</span><span>Sylow 定理、正规化子与共轭作用</span></a></li><li><a href="../lessons/algebra-field-extensions.html"><span class="lesson-number">5.2</span><span>域扩张、极小多项式与塔式定理</span></a></li><li><a href="../lessons/algebra-splitting-fields.html"><span class="lesson-number">5.3</span><span>分裂域、正规扩张与可分性</span></a></li><li><a href="../lessons/algebra-galois-correspondence.html"><span class="lesson-number">5.4</span><span>Galois 群与基本对应</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.5</span><span>根式可解性与可解群</span></a></li><li><a href="../lessons/algebra-structure-proof-mastery.html"><span class="lesson-number">5.6</span><span>双二次扩张的中间域</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">根式扩张塔与可解群列</a></li><li><a href="#example">例题 · 三次方程的可解 Galois 群</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.5</span> 有限群与 Galois 理论</p>
+        <h1>根式可解性与可解群</h1>
+        <p class="translation" lang="en">(solvability by radicals and solvable group)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/algebra-galois-correspondence.html">《抽象代数》5.4 Galois 群 (Galois group) 与基本对应 (fundamental correspondence)</a></li></ul></section><p><strong>根式可解性</strong>　在特征零基域上，若多项式的根都落在一条逐次加入某个元素的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 次根所得到的扩张塔内，就称其可用根式求解。Galois 理论用分裂域的对称群判断这一性质。</p>
+<section class="topic" id="method"><h2>根式扩张塔与可解群列</h2><p>Galois 理论给出判别：特征零中多项式可根式解当且仅当其分裂域的 Galois 群可解。证明对应时要允许添适当单位根并转到正规闭包，不能把每次根式扩张都直接当作 Galois 扩张。<a href="https://www.jmilne.org/math/CourseNotes/FT.pdf">Milne，Solvability by radicals</a></p>
+<p><strong>交换商与非交换总群</strong>　一个有限群称为可解，若从整个群开始，有一列子群一直降到仅含单位元的平凡群，每个子群在前一个中正规，且每个相邻商群都是交换群。特征零时，多项式可用根式解当且仅当其 Galois 群可解。这个结论不要求总群本身交换。例如 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mn>3</mn></msub></mrow></math></span> 中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mn>3</mn></msub></mrow></math></span> 正规，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mn>3</mn></msub></mrow></math></span> 为三阶循环群，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mn>3</mn></msub><mo>&#x0002F;</mo><msub><mi>A</mi><mn>3</mn></msub></mrow></math></span> 为二阶循环群，故总群虽不交换仍可解。相反，非交换单群无法从正规子群分解出非平凡交换层。群结构的判别要落实到具体多项式的 Galois 群，不能由多项式次数单独判定每个特例。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>三次方程的可解 Galois 群</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>假设某三次多项式的 Galois 群为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mn>3</mn></msub></mrow></math></span>，给出可解列并与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>t</mi><mn>3</mn></msup><mo>&#x02212;</mo><mn>2</mn></mrow></math></span> 的根作对照。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mn>3</mn></msub><mi>&#x025B7;</mi><msub><mi>A</mi><mn>3</mn></msub><mi>&#x025B7;</mi><mo stretchy="false">&#x0007B;</mo><mi>e</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span>，商分别为二阶、三阶循环群，均交换。因此 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mn>3</mn></msub></mrow></math></span> 可解。对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>t</mi><mn>3</mn></msup><mo>&#x02212;</mo><mn>2</mn></mrow></math></span>，实立方根与含 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msqrt></mrow></math></span> 的三次单位根就生成全体根，展示根式塔。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若某五次式的 Galois 群确为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mn>5</mn></msub></mrow></math></span>，为何不能套用同样结论？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mn>5</mn></msub></mrow></math></span> 是非交换单群，阻止 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mn>5</mn></msub></mrow></math></span> 具有全交换因子的可解列，该式不能由根式解。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 根式可解性与可解群</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/algebra-galois-correspondence.html">5.4 Galois 群与基本对应<span>抽象代数 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>“一般五次无根式公式”能否推出每个五次多项式都不可根式解？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不能。特定多项式可能分解或有可解 Galois 群，例如 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>t</mi><mn>5</mn></msup><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 的根是单位根。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

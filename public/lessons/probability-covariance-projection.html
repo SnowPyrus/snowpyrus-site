@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 全期望公式与全方差公式 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 全期望公式与全方差公式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-10-4.html">4.1 测度概率与条件期望<span>随机过程 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/statistics-estimator-efficiency.html">《数理统计》2.4 Rao–Blackwell 改进与 Cramér–Rao 下界</a></li><li><a href="../lessons/financial-risk-credit-portfolio.html">《金融风险管理》3.2 信用组合损失 (credit portfolio loss) 与共同因子：比较相同边际违约概率下两笔贷款的独立违约与相关违约</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/probability-theory.html">概率论</a></h2>
+      <details><summary>第 1 章 · 随机试验与条件概率</summary><ol class="contents"><li><a href="../lessons/probability-events.html"><span class="lesson-number">1.1</span><span>样本空间、事件与概率公理</span></a></li><li><a href="../lessons/mathematics-5-1.html"><span class="lesson-number">1.2</span><span>条件概率与贝叶斯公式</span></a></li><li><a href="../lessons/probability-independence.html"><span class="lesson-number">1.3</span><span>独立性与全概率公式</span></a></li></ol></details><details><summary>第 2 章 · 随机变量、分布与尾部</summary><ol class="contents"><li><a href="../lessons/mathematics-5-2.html"><span class="lesson-number">2.1</span><span>随机变量、期望与方差</span></a></li><li><a href="../lessons/mathematics-5-3.html"><span class="lesson-number">2.2</span><span>常见分布与概率密度</span></a></li><li><a href="../lessons/probability-distribution-functions.html"><span class="lesson-number">2.3</span><span>累积分布函数与分布变换</span></a></li><li><a href="../lessons/mathematics-5-11.html"><span class="lesson-number">2.4</span><span>分位数、尾部概率与分位数损失</span></a></li></ol></details><details open><summary>第 3 章 · 联合结构与条件化</summary><ol class="contents"><li><a href="../lessons/mathematics-5-4.html"><span class="lesson-number">3.1</span><span>联合分布、条件期望与协方差</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>全期望公式与全方差公式</span></a></li><li><a href="../lessons/probability-joint-density.html"><span class="lesson-number">3.3</span><span>联合密度与独立随机变量之和</span></a></li></ol></details><details><summary>第 4 章 · 大样本规律</summary><ol class="contents"><li><a href="../lessons/probability-concentration.html"><span class="lesson-number">4.1</span><span>马尔可夫不等式与切比雪夫不等式</span></a></li><li><a href="../lessons/mathematics-5-5.html"><span class="lesson-number">4.2</span><span>大数定律与中心极限定理</span></a></li><li><a href="../lessons/probability-convergence-modes.html"><span class="lesson-number">4.3</span><span>依概率收敛、依分布收敛与标准化</span></a></li></ol></details><details><summary>第 5 章 · 从极限定理到概率保证</summary><ol class="contents"><li><a href="../lessons/probability-moments-functions.html"><span class="lesson-number">5.1</span><span>特征函数与矩母函数</span></a></li><li><a href="../lessons/probability-borel-cantelli.html"><span class="lesson-number">5.2</span><span>Borel–Cantelli 引理与几乎必然收敛</span></a></li><li><a href="../lessons/probability-clt-proof.html"><span class="lesson-number">5.3</span><span>Lévy 连续性定理与中心极限定理证明</span></a></li><li><a href="../lessons/probability-exponential-bounds.html"><span class="lesson-number">5.4</span><span>Chernoff 界、次高斯与 Hoeffding 不等式</span></a></li><li><a href="../lessons/probability-tail-diagnostics.html"><span class="lesson-number">5.5</span><span>尾概率保证与重尾反例</span></a></li><li><a href="../lessons/probability-tail-diagnostics-mastery.html"><span class="lesson-number">5.6</span><span>重复试验的尾概率与依赖</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">条件均值的正交性与方差分解</a></li><li><a href="#example">例题 · 混合批次的组内与组间方差</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.2</span> 联合结构与条件化</p>
+        <h1>全期望公式与全方差公式</h1>
+        <p class="translation" lang="en">(law of total expectation and law of total variance)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-5-4.html">《概率论》3.1 联合分布 (joint distribution)、条件期望 (conditional expectation) 与协方差 (covariance)</a></li></ul></section><p><strong>组内与组间</strong>　设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 有有限二阶矩，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>Y</mi><mo>&#x02223;</mo><mi>X</mi><mo stretchy="false">]</mo></mrow></math></span>。全期望公式给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>m</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>Y</mi><mo stretchy="false">]</mo></mrow></math></span>，全方差公式则把 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 的方差分为各组内部的平均方差，以及各组均值本身的方差。</p>
+<section class="topic" id="method"><h2>条件均值的正交性与方差分解</h2><p><strong>全期望的分组含义</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 是批次标签，第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 批权重为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>k</mi></msub></mrow></math></span>、组内均值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mi>k</mi></msub></mrow></math></span>，总体均值就是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>p</mi><mi>k</mi></msub><msub><mi>m</mi><mi>k</mi></msub></mrow></math></span>。这是将按组划分的联合概率重新相加所得。只有各批等概率时，组均值才可以直接作算术平均。一般可积 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 已足以应用全期望，但要分解方差，还要 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><msup><mi>Y</mi><mn>2</mn></msup><mo stretchy="false">]</mo><mo>&#x0003C;</mo><mo>&#x0221E;</mo></mrow></math></span>。</p>
+<p><strong>从条件残差推导</strong>　写 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi><mo>&#x02212;</mo><mi>E</mi><mi>Y</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x02212;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo>&#x02212;</mo><mi>E</mi><mi>Y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。由于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>Y</mi><mo>&#x02212;</mo><mi>m</mi><mo>&#x02223;</mo><mi>X</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 而第二项在给定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 后已确定，两项乘积取期望为零。对和式平方取期望，得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>E</mi><mo stretchy="false">[</mo><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x02223;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x0002B;</mo><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span>。同样，对任意平方可积预测 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x02212;</mo><mi>g</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi>E</mi><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x02212;</mo><mi>m</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">]</mo><mo>&#x0002B;</mo><mi>E</mi><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo>&#x02212;</mo><mi>g</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow></math></span>。所以分组信息所能提高的最优平方预测性能，恰可用组间均值方差量化。</p>
+<p><strong>两种极端情形</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 完全决定，则每组内没有波动，全部方差来自组间。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>Y</mi><mo>&#x02223;</mo><mi>X</mi><mo stretchy="false">]</mo></mrow></math></span> 恒定，则组间项为零，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 未改善均方意义下的均值预测。然而它仍可能准确预测波动大小，例如某组总取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x000B1;</mi><mn>1</mn></mrow></math></span> 而另一组总取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x000B1;</mi><mn>10</mn></mrow></math></span>，两组均对称。由组间项等于零不能推出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 独立。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>混合批次的组内与组间方差</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>两批等概率，批内均值分别为 8、12，方差分别为 1、9。求混合产品均值与方差。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>总体均值为 10。组内方差平均 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>9</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>5</mn></mrow></math></span>，两组均值偏离 10 各 2，组间方差为 4，总方差为 9。若仅取方差平均会少算批次差异。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若两批均值都改成 10、方差不变，总方差如何？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>组间项为零，总方差为 5。均值相同并不要求批内分布相同。</p>
+</details>
+</section>
+<p>相关应用见<a href="mathematics-10-4.html">随机过程 4.1</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 全期望公式与全方差公式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-10-4.html">4.1 测度概率与条件期望<span>随机过程 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/statistics-estimator-efficiency.html">《数理统计》2.4 Rao–Blackwell 改进与 Cramér–Rao 下界</a></li><li><a href="../lessons/financial-risk-credit-portfolio.html">《金融风险管理》3.2 信用组合损失 (credit portfolio loss) 与共同因子：比较相同边际违约概率下两笔贷款的独立违约与相关违约</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何方差公式没有两个组成部分的协方差？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>第一个偏差在每组的条件均值都是零，而第二部分由组别完全决定，先做条件期望就使乘积消失。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

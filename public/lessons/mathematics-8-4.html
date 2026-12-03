@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 黎曼积分与勒贝格积分的比较及有理数集示性函数 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 黎曼积分与勒贝格积分的比较及有理数集示性函数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-4-3.html">2.1 积分与微积分基本定理<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-8-3.html">3.1 逐点收敛与一致收敛<span>实分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/analysis-sigma-algebra.html">4.1 测度空间、σ-代数、可测函数与零测集<span>实分析 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/math-proof-set-operations.html">《数学语言与证明》1.6 集合运算 (set operations)、像 (image) 与原像 (preimage)</a></li><li><a href="../lessons/analysis-integral-exchange.html">《实分析》4.3 单调收敛定理 (monotone convergence theorem)、Fatou 引理 (Fatou’s lemma) 与支配收敛定理 (dominated convergence theorem)</a></li><li><a href="../lessons/analysis-product-measure.html">《实分析》4.4 乘积测度 (product measure) 的矩形构造、非负与绝对可积函数的 Fubini–Tonelli 定理</a></li><li><a href="../lessons/analysis-lp-inequalities.html">《实分析》5.1 Lp 空间 (Lp space)、Hölder 不等式 (Hölder&#x27;s inequality) 与 Minkowski 不等式 (Minkowski&#x27;s inequality)</a></li><li><a href="../lessons/analysis-limit-proof-mastery.html">《实分析》5.5 尖峰函数的积分与极限 (limits of concentrating functions)</a></li><li><a href="../lessons/ode-sobolev-weak.html">《微分方程与动力系统》6.1 弱导数 (weak derivative)、Sobolev 空间 (Sobolev space) 与边界条件 (boundary condition)</a></li><li><a href="../lessons/mathematics-10-4.html">《随机过程》4.1 测度概率 (measure-theoretic probability) 与条件期望 (conditional expectation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/real-analysis.html">实分析</a></h2>
+      <details><summary>第 1 章 · 实数、数列与极限</summary><ol class="contents"><li><a href="../lessons/mathematics-8-1.html"><span class="lesson-number">1.1</span><span>实数完备性与收敛</span></a></li><li><a href="../lessons/analysis-epsilon-delta.html"><span class="lesson-number">1.2</span><span>ε–δ 定义、柯西列与连续性</span></a></li></ol></details><details><summary>第 2 章 · 度量空间上的连续</summary><ol class="contents"><li><a href="../lessons/mathematics-8-2.html"><span class="lesson-number">2.1</span><span>度量空间与紧致性</span></a></li><li><a href="../lessons/analysis-uniform-continuity.html"><span class="lesson-number">2.2</span><span>一致连续与完备空间</span></a></li><li><a href="../lessons/analysis-contraction-mapping.html"><span class="lesson-number">2.3</span><span>压缩映射原理与误差界</span></a></li></ol></details><details><summary>第 3 章 · 函数列与极限交换</summary><ol class="contents"><li><a href="../lessons/mathematics-8-3.html"><span class="lesson-number">3.1</span><span>逐点收敛与一致收敛</span></a></li><li><a href="../lessons/analysis-series-limit-exchange.html"><span class="lesson-number">3.2</span><span>一致收敛判别与逐项积分</span></a></li></ol></details><details open><summary>第 4 章 · 测度与勒贝格积分</summary><ol class="contents"><li><a href="../lessons/analysis-sigma-algebra.html"><span class="lesson-number">4.1</span><span>测度空间、σ-代数、可测函数与零测集</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>黎曼积分与勒贝格积分的比较及有理数集示性函数</span></a></li><li><a href="../lessons/analysis-integral-exchange.html"><span class="lesson-number">4.3</span><span>单调收敛定理、Fatou 引理与支配收敛定理</span></a></li><li><a href="../lessons/analysis-product-measure.html"><span class="lesson-number">4.4</span><span>乘积测度的矩形构造、非负与绝对可积函数的 Fubini–Tonelli 定理</span></a></li></ol></details><details><summary>第 5 章 · 函数空间与测度分解</summary><ol class="contents"><li><a href="../lessons/analysis-lp-inequalities.html"><span class="lesson-number">5.1</span><span>Lp 空间、Hölder 不等式与 Minkowski 不等式</span></a></li><li><a href="../lessons/analysis-lp-completeness.html"><span class="lesson-number">5.2</span><span>完备性、Lp 收敛与稠密性</span></a></li><li><a href="../lessons/analysis-uniform-integrability.html"><span class="lesson-number">5.3</span><span>一致可积性与依测度收敛</span></a></li><li><a href="../lessons/analysis-radon-nikodym.html"><span class="lesson-number">5.4</span><span>绝对连续、奇异测度与 Radon–Nikodym 导数</span></a></li><li><a href="../lessons/analysis-limit-proof-mastery.html"><span class="lesson-number">5.5</span><span>尖峰函数的积分与极限</span></a></li><li><a href="../lessons/analysis-limit-proof.html"><span class="lesson-number">5.6</span><span>极限交换与反例构造</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">区间分割、简单函数与几乎处处相等</a></li><li><a href="#example">例题 · 有理数示性函数的上下和</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 测度与勒贝格积分</p>
+        <h1>黎曼积分与勒贝格积分的比较及有理数集示性函数</h1>
+        <p class="translation" lang="en">(Riemann and Lebesgue integration and the indicator of the rationals)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-4-3.html">《微积分》2.1 积分 (integral) 与微积分基本定理 (fundamental theorem of calculus)</a></li><li><a href="../lessons/mathematics-8-3.html">《实分析》3.1 逐点收敛 (pointwise convergence) 与一致收敛 (uniform convergence)</a></li><li><a href="../lessons/analysis-sigma-algebra.html">《实分析》4.1 测度空间 (measure space)、σ-代数 (sigma algebra)、可测函数 (measurable function) 与零测集 (null set)</a></li></ul></section><p><strong>两种积分构造</strong>　黎曼积分以定义域上的区间分割控制上、下和。勒贝格积分则从非负简单函数起步，按每种取值乘其水平集的测度，再从下方逼近一般非负可测函数。它允许任意可测水平集，不要求它由少数区间拼成。</p>
+<section class="topic" id="method"><h2>区间分割、简单函数与几乎处处相等</h2><p>在有限闭区间，黎曼可积函数也是勒贝格可积且积分一致。反向不成立，因为零测集上的密集振荡会出现在每个小区间的上下确界中，却不贡献勒贝格积分。</p>
+<p><strong>可数稠密集的分量</strong>　把 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span> 中的有理数列成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>q</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi></mrow></math></span>。给定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，依次用长度至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi><mo>&#x0002F;</mo><msup><mn>2</mn><mi>j</mi></msup></mrow></math></span> 的小区间覆盖 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mi>j</mi></msub></mrow></math></span>，总长度至多为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi></mrow></math></span>，故有理数集的 Lebesgue 测度为零。其示性函数的勒贝格积分于是为零。但每个非退化子区间都同时含有有理数和无理数，上确界为一、下确界为零，所有分割的黎曼上下和之差恒为一。几乎处处相等能保留勒贝格积分，逐区间取极值却对稠密的零测修改很敏感。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>有理数示性函数的上下和</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span> 令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 于有理点，其余取零。分别判断黎曼积分与勒贝格积分是否存在，对存在者求积分值。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>每个非退化小区间均含有理和无理数，下确界 0、上确界 1，任意分割下和 0、上和 1，故没有黎曼积分。可数有理集是可数个零测单点的并，测度为零，勒贝格积分为零。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若仅在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 一点取 1，两种积分各是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>可用总长度任意小的邻区盖住该点，其余上确界为零，黎曼积分为零。单点也零测，勒贝格积分为零。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 黎曼积分与勒贝格积分的比较及有理数集示性函数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-4-3.html">2.1 积分与微积分基本定理<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-8-3.html">3.1 逐点收敛与一致收敛<span>实分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/analysis-sigma-algebra.html">4.1 测度空间、σ-代数、可测函数与零测集<span>实分析 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/math-proof-set-operations.html">《数学语言与证明》1.6 集合运算 (set operations)、像 (image) 与原像 (preimage)</a></li><li><a href="../lessons/analysis-integral-exchange.html">《实分析》4.3 单调收敛定理 (monotone convergence theorem)、Fatou 引理 (Fatou’s lemma) 与支配收敛定理 (dominated convergence theorem)</a></li><li><a href="../lessons/analysis-product-measure.html">《实分析》4.4 乘积测度 (product measure) 的矩形构造、非负与绝对可积函数的 Fubini–Tonelli 定理</a></li><li><a href="../lessons/analysis-lp-inequalities.html">《实分析》5.1 Lp 空间 (Lp space)、Hölder 不等式 (Hölder&#x27;s inequality) 与 Minkowski 不等式 (Minkowski&#x27;s inequality)</a></li><li><a href="../lessons/analysis-limit-proof-mastery.html">《实分析》5.5 尖峰函数的积分与极限 (limits of concentrating functions)</a></li><li><a href="../lessons/ode-sobolev-weak.html">《微分方程与动力系统》6.1 弱导数 (weak derivative)、Sobolev 空间 (Sobolev space) 与边界条件 (boundary condition)</a></li><li><a href="../lessons/mathematics-10-4.html">《随机过程》4.1 测度概率 (measure-theoretic probability) 与条件期望 (conditional expectation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何“只在零测集上不同”能保勒贝格积分却不能保黎曼可积性？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>勒贝格积分忽略零测修改。黎曼上和使用区间内最高值，稠密零测集可能使每个小区间都出现高值。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

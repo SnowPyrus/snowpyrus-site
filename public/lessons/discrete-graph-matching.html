@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 二分图、匹配与 Hall 条件 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 二分图、匹配与 Hall 条件</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-2-3.html">3.1 图的路径、连通分量与树<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-2.html">2.1 图建模、网络优化与分阶段决策<span>离散与优化建模 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-matching-proof.html">《离散数学》5.3 Hall 婚配定理 (Hall&#x27;s marriage theorem) 与增广路 (augmenting path)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/discrete-mathematics.html">离散数学</a></h2>
+      <details><summary>第 1 章 · 怎样计数与写递推</summary><ol class="contents"><li><a href="../lessons/mathematics-2-1.html"><span class="lesson-number">1.1</span><span>组合计数</span></a></li><li><a href="../lessons/discrete-comb-exclusion.html"><span class="lesson-number">1.2</span><span>容斥原理与鸽巢原理</span></a></li><li><a href="../lessons/mathematics-2-2.html"><span class="lesson-number">1.3</span><span>递推关系</span></a></li><li><a href="../lessons/discrete-generating-functions.html"><span class="lesson-number">1.4</span><span>生成函数与系数提取</span></a></li></ol></details><details><summary>第 2 章 · 整除与有限周期</summary><ol class="contents"><li><a href="../lessons/mathematics-2-4.html"><span class="lesson-number">2.1</span><span>整除与模运算</span></a></li><li><a href="../lessons/discrete-modular-congruences.html"><span class="lesson-number">2.2</span><span>线性同余方程与中国剩余定理</span></a></li></ol></details><details open><summary>第 3 章 · 图、树与匹配</summary><ol class="contents"><li><a href="../lessons/mathematics-2-3.html"><span class="lesson-number">3.1</span><span>图的路径、连通分量与树</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>二分图、匹配与 Hall 条件</span></a></li></ol></details><details><summary>第 4 章 · 关系、偏序与依赖</summary><ol class="contents"><li><a href="../lessons/mathematics-2-5.html"><span class="lesson-number">4.1</span><span>偏序与等价关系</span></a></li><li><a href="../lessons/discrete-poset-topological.html"><span class="lesson-number">4.2</span><span>哈斯图、线性扩张与有向无环图的拓扑序</span></a></li></ol></details><details><summary>第 5 章 · 从递推公式到组合与图的定理</summary><ol class="contents"><li><a href="../lessons/discrete-counting-bijections.html"><span class="lesson-number">5.1</span><span>双射证明与双重计数</span></a></li><li><a href="../lessons/discrete-generating-recurrence.html"><span class="lesson-number">5.2</span><span>有理生成函数与线性递推</span></a></li><li><a href="../lessons/discrete-matching-proof.html"><span class="lesson-number">5.3</span><span>Hall 婚配定理与增广路</span></a></li><li><a href="../lessons/discrete-posets-width.html"><span class="lesson-number">5.4</span><span>链分解、反链与 Dilworth 定理</span></a></li><li><a href="../lessons/discrete-extremal-counting.html"><span class="lesson-number">5.5</span><span>极值图、平均度与计数下界</span></a></li><li><a href="../lessons/discrete-extremal-counting-mastery.html"><span class="lesson-number">5.6</span><span>匹配存在性的构造证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">邻集、匹配与 Hall 条件</a></li><li><a href="#example">例题 · 实验排期中的二分图匹配</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.2</span> 图、树与匹配</p>
+        <h1>二分图、匹配与 Hall 条件</h1>
+        <p class="translation" lang="en">(bipartite graph, matching, and Hall&#x27;s condition)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-2-3.html">《离散数学》3.1 图的路径 (path)、连通分量 (connected component) 与树 (tree)</a></li></ul></section><p><strong>二分匹配</strong>　二分图（bipartite graph）的顶点分成左右两侧，每条边连接一个左点和一个右点。匹配（matching）是没有公共端点的一组边。要给每个左点分到不同资源，需找到覆盖左侧的匹配。</p>
+<section class="topic" id="method"><h2>邻集、匹配与 Hall 条件</h2><p>Hall 条件要求每个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 都满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mo>&#x02265;</mo><mo stretchy="false">&#x0007C;</mo><mi>S</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>。这显然是匹配覆盖左部的必要条件，因为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 要占用不同资源。Hall 定理说明它也充分。要否决可行性，只需找出一组不足的邻居。</p>
+<p><strong>约束为何要检查子集</strong>　记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为左侧子集 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 所有邻点的并集。若存在覆盖左侧的匹配，限制到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 就给出一个从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 的单射，故必须有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mo>&#x02265;</mo><mo stretchy="false">&#x0007C;</mo><mi>S</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>。Hall 定理指出，对有限二分图，所有子集都满足此条件也就足够。只统计左右两侧总数会遗漏局部瓶颈。例如三个申请人面对三个岗位，若前两人都只能去同一个岗位，即使第三人能去任意岗位，也无法全部安排。这里由两人组成的子集本身就是不可行证明。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>实验排期中的二分图匹配</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>实验 A、B 都只能使用仪器 1，C 可用仪器 2 或 3。总数相等，能否给每个实验分到仪器？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span>，它的邻集只有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mn>1</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span>，故两个实验至少有一个分不到仪器。若再允许 B 使用 2，可直接给 A 分 1、B 分 2、C 分 3，这组互不冲突的边就是成功证据。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>只给 C 再开放仪器 1，能否解决原冲突？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。A、B 的邻集仍只有 1。增加其他点的选择没有修复造成不足的集合。</p>
+</details>
+</section>
+<p>相关应用见<a href="mathematical-modeling-3-2.html">离散与优化建模 2.1</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 二分图、匹配与 Hall 条件</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-2-3.html">3.1 图的路径、连通分量与树<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-2.html">2.1 图建模、网络优化与分阶段决策<span>离散与优化建模 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-matching-proof.html">《离散数学》5.3 Hall 婚配定理 (Hall&#x27;s marriage theorem) 与增广路 (augmenting path)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么只检查每门课都有选项仍不够？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>单点条件只能排除没有边的顶点，多个需求可能只共享同一个小邻集。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

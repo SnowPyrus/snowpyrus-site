@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.4 Neyman–Pearson 引理与有限样本功效 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.4 Neyman–Pearson 引理与有限样本功效</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-7.html">2.2 似然、最大似然估计与贝叶斯估计<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-9.html">3.2 假设检验、检验功效与多重比较<span>数理统计 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/statistics-likelihood-tests.html">《数理统计》6.3 Wald 检验 (Wald test)、得分检验 (score test) 与似然比检验 (likelihood ratio test)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematical-statistics.html">数理统计</a></h2>
+      <details><summary>第 1 章 · 总体、样本与估计误差</summary><ol class="contents"><li><a href="../lessons/mathematics-5-6.html"><span class="lesson-number">1.1</span><span>统计估计与抽样误差</span></a></li><li><a href="../lessons/statistics-sampling-distributions.html"><span class="lesson-number">1.2</span><span>抽样分布、标准误与枢轴量</span></a></li></ol></details><details><summary>第 2 章 · 点估计、似然与后验</summary><ol class="contents"><li><a href="../lessons/statistics-moments.html"><span class="lesson-number">2.1</span><span>矩估计、一致性与均方误差</span></a></li><li><a href="../lessons/mathematics-5-7.html"><span class="lesson-number">2.2</span><span>似然、最大似然估计与贝叶斯估计</span></a></li><li><a href="../lessons/statistics-information.html"><span class="lesson-number">2.3</span><span>充分统计量与费希尔信息</span></a></li><li><a href="../lessons/statistics-estimator-efficiency.html"><span class="lesson-number">2.4</span><span>Rao–Blackwell 改进与 Cramér–Rao 下界</span></a></li></ol></details><details open><summary>第 3 章 · 区间、检验与不确定性</summary><ol class="contents"><li><a href="../lessons/mathematics-5-8.html"><span class="lesson-number">3.1</span><span>置信区间与可信区间</span></a></li><li><a href="../lessons/mathematics-5-9.html"><span class="lesson-number">3.2</span><span>假设检验、检验功效与多重比较</span></a></li><li><a href="../lessons/statistics-bootstrap.html"><span class="lesson-number">3.3</span><span>自助法与重抽样区间</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.4</span><span>Neyman–Pearson 引理与有限样本功效</span></a></li></ol></details><details><summary>第 4 章 · 回归与多元统计</summary><ol class="contents"><li><a href="../lessons/statistics-regression-inference.html"><span class="lesson-number">4.1</span><span>线性回归推断与残差诊断</span></a></li><li><a href="../lessons/mathematics-5-10.html"><span class="lesson-number">4.2</span><span>多元分布、协方差矩阵与收缩估计</span></a></li></ol></details><details><summary>第 5 章 · 采样、近似与计算推断</summary><ol class="contents"><li><a href="../lessons/mathematics-5-12.html"><span class="lesson-number">5.1</span><span>伪随机数发生器与随机性检验</span></a></li><li><a href="../lessons/statistics-bayesian-predictive.html"><span class="lesson-number">5.2</span><span>后验预测分布与预测检验</span></a></li><li><a href="../lessons/mathematics-10-7.html"><span class="lesson-number">5.3</span><span>马尔可夫链蒙特卡罗与采样诊断</span></a></li><li><a href="../lessons/mathematics-10-8.html"><span class="lesson-number">5.4</span><span>变分推断与证据下界</span></a></li></ol></details><details><summary>第 6 章 · 估计量的极限与推断失效</summary><ol class="contents"><li><a href="../lessons/statistics-m-estimation.html"><span class="lesson-number">6.1</span><span>M 估计、一致性与渐近线性展开</span></a></li><li><a href="../lessons/statistics-delta-method.html"><span class="lesson-number">6.2</span><span>Delta 方法与渐近正态</span></a></li><li><a href="../lessons/statistics-likelihood-tests.html"><span class="lesson-number">6.3</span><span>Wald 检验、得分检验与似然比检验</span></a></li><li><a href="../lessons/statistics-sandwich.html"><span class="lesson-number">6.4</span><span>模型失配与三明治方差</span></a></li><li><a href="../lessons/statistics-inference-audit-mastery.html"><span class="lesson-number">6.5</span><span>区间覆盖率的精确枚举</span></a></li><li><a href="../lessons/statistics-inference-audit.html"><span class="lesson-number">6.6</span><span>覆盖率实验与区间有效性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">似然比排序与最强检验</a></li><li><a href="#example">例题 · 单观测检验的精确功效</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.4</span> 区间、检验与不确定性</p>
+        <h1>Neyman–Pearson 引理与有限样本功效</h1>
+        <p class="translation" lang="en">(the Neyman–Pearson lemma and finite-sample power)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-5-7.html">《数理统计》2.2 似然 (likelihood)、最大似然估计 (maximum likelihood estimation, MLE) 与贝叶斯估计 (Bayesian estimation)</a></li><li><a href="../lessons/mathematics-5-9.html">《数理统计》3.2 假设检验 (hypothesis testing)、检验功效 (power) 与多重比较 (multiple comparisons)</a></li></ul></section><p><strong>简单假设的比较</strong>　当零假设和备择假设各自完全指定分布时，Neyman–Pearson 引理给出固定检验水平下功效最大的规则。按密度比 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 从大到小选择拒绝点，相当于把给定的误拒概率预算用在备择证据最强的结果上。</p>
+<section class="topic" id="method"><h2>似然比排序与最强检验</h2><p>理由是若把一份相同的零假设概率额度从低似然比结果移到高似然比结果，备择下拒绝概率增加。停止这种有利交换后正得到阈值规则。</p>
+<p><strong>最优性的积分证明</strong>　令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003D5;</mi><mo>&#x0002A;</mo></msup></mrow></math></span> 表示在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>&#x0003E;</mo><mi>c</mi><msub><mi>p</mi><mn>0</mn></msub></mrow></math></span> 处拒绝、在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>&#x0003C;</mo><mi>c</mi><msub><mi>p</mi><mn>0</mn></msub></mrow></math></span> 处接受的检验，必要时在等号处随机化。对任何同水平或更低水平的检验 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003D5;</mi></mrow></math></span>，逐点有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>&#x003D5;</mi><mo>&#x0002A;</mo></msup><mo>&#x02212;</mo><mi>&#x003D5;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mn>1</mn></msub><mo>&#x02212;</mo><mi>c</mi><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>。积分，得到功效差不小于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo stretchy="false">&#x00028;</mo><msub><mi>E</mi><mn>0</mn></msub><msup><mi>&#x003D5;</mi><mo>&#x0002A;</mo></msup><mo>&#x02212;</mo><msub><mi>E</mi><mn>0</mn></msub><mi>&#x003D5;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>。这里要让 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003D5;</mi><mo>&#x0002A;</mo></msup></mrow></math></span> 达到指定水平。离散样本空间若最后一个边界结果概率过大，可用随机化正好补齐。这一比较依赖单一备择分布，对复合备择未必存在一个同时最强的规则。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>单观测检验的精确功效</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 为一次 Bernoulli 观测。检验 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>0.2</mn></mrow></math></span> 对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>0.8</mn></mrow></math></span>，水平要求 0.1，可随机化。求最强检验。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 的似然比为 4，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span>。全拒绝 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 会用去零假设质量 0.2，因此只在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 时以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 概率拒绝，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 时不拒绝。实际水平 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.2</mn><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>0.1</mn></mrow></math></span>，功效 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.8</mn><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>0.4</mn></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若水平增至 0.2，应否继续随机化？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>可以在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 时全部拒绝，恰用尽水平，功效 0.8。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.4 Neyman–Pearson 引理与有限样本功效</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-7.html">2.2 似然、最大似然估计与贝叶斯估计<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-9.html">3.2 假设检验、检验功效与多重比较<span>数理统计 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/statistics-likelihood-tests.html">《数理统计》6.3 Wald 检验 (Wald test)、得分检验 (score test) 与似然比检验 (likelihood ratio test)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>能否直接称该规则对任意复合备择都最强？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>引理比较的是两个指定分布。复合备择不同参数的似然比排序可能相互冲突，需要额外结构证明统一最强。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

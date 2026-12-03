@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.2 后验预测分布与预测检验 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 后验预测分布与预测检验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-7.html">2.2 似然、最大似然估计与贝叶斯估计<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-12.html">5.1 伪随机数发生器与随机性检验<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-6-4.html">6.4 贝叶斯模型与后验预测<span>统计学习 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematical-statistics.html">数理统计</a></h2>
+      <details><summary>第 1 章 · 总体、样本与估计误差</summary><ol class="contents"><li><a href="../lessons/mathematics-5-6.html"><span class="lesson-number">1.1</span><span>统计估计与抽样误差</span></a></li><li><a href="../lessons/statistics-sampling-distributions.html"><span class="lesson-number">1.2</span><span>抽样分布、标准误与枢轴量</span></a></li></ol></details><details><summary>第 2 章 · 点估计、似然与后验</summary><ol class="contents"><li><a href="../lessons/statistics-moments.html"><span class="lesson-number">2.1</span><span>矩估计、一致性与均方误差</span></a></li><li><a href="../lessons/mathematics-5-7.html"><span class="lesson-number">2.2</span><span>似然、最大似然估计与贝叶斯估计</span></a></li><li><a href="../lessons/statistics-information.html"><span class="lesson-number">2.3</span><span>充分统计量与费希尔信息</span></a></li><li><a href="../lessons/statistics-estimator-efficiency.html"><span class="lesson-number">2.4</span><span>Rao–Blackwell 改进与 Cramér–Rao 下界</span></a></li></ol></details><details><summary>第 3 章 · 区间、检验与不确定性</summary><ol class="contents"><li><a href="../lessons/mathematics-5-8.html"><span class="lesson-number">3.1</span><span>置信区间与可信区间</span></a></li><li><a href="../lessons/mathematics-5-9.html"><span class="lesson-number">3.2</span><span>假设检验、检验功效与多重比较</span></a></li><li><a href="../lessons/statistics-bootstrap.html"><span class="lesson-number">3.3</span><span>自助法与重抽样区间</span></a></li><li><a href="../lessons/statistics-most-powerful-test.html"><span class="lesson-number">3.4</span><span>Neyman–Pearson 引理与有限样本功效</span></a></li></ol></details><details><summary>第 4 章 · 回归与多元统计</summary><ol class="contents"><li><a href="../lessons/statistics-regression-inference.html"><span class="lesson-number">4.1</span><span>线性回归推断与残差诊断</span></a></li><li><a href="../lessons/mathematics-5-10.html"><span class="lesson-number">4.2</span><span>多元分布、协方差矩阵与收缩估计</span></a></li></ol></details><details open><summary>第 5 章 · 采样、近似与计算推断</summary><ol class="contents"><li><a href="../lessons/mathematics-5-12.html"><span class="lesson-number">5.1</span><span>伪随机数发生器与随机性检验</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.2</span><span>后验预测分布与预测检验</span></a></li><li><a href="../lessons/mathematics-10-7.html"><span class="lesson-number">5.3</span><span>马尔可夫链蒙特卡罗与采样诊断</span></a></li><li><a href="../lessons/mathematics-10-8.html"><span class="lesson-number">5.4</span><span>变分推断与证据下界</span></a></li></ol></details><details><summary>第 6 章 · 估计量的极限与推断失效</summary><ol class="contents"><li><a href="../lessons/statistics-m-estimation.html"><span class="lesson-number">6.1</span><span>M 估计、一致性与渐近线性展开</span></a></li><li><a href="../lessons/statistics-delta-method.html"><span class="lesson-number">6.2</span><span>Delta 方法与渐近正态</span></a></li><li><a href="../lessons/statistics-likelihood-tests.html"><span class="lesson-number">6.3</span><span>Wald 检验、得分检验与似然比检验</span></a></li><li><a href="../lessons/statistics-sandwich.html"><span class="lesson-number">6.4</span><span>模型失配与三明治方差</span></a></li><li><a href="../lessons/statistics-inference-audit-mastery.html"><span class="lesson-number">6.5</span><span>区间覆盖率的精确枚举</span></a></li><li><a href="../lessons/statistics-inference-audit.html"><span class="lesson-number">6.6</span><span>覆盖率实验与区间有效性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">后验混合与预测不确定性</a></li><li><a href="#example">例题 · 连续两次成功的后验预测</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.2</span> 采样、近似与计算推断</p>
+        <h1>后验预测分布与预测检验</h1>
+        <p class="translation" lang="en">(posterior predictive distribution and predictive check)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-5-7.html">《数理统计》2.2 似然 (likelihood)、最大似然估计 (maximum likelihood estimation, MLE) 与贝叶斯估计 (Bayesian estimation)</a></li><li><a href="../lessons/mathematics-5-12.html">《数理统计》5.1 伪随机数发生器 (pseudorandom number generator, PRNG) 与随机性检验 (randomness test)</a></li></ul></section><p><strong>后验预测</strong>　若未来观测和历史观测在给定参数后独立，后验预测分布为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>&#x02223;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x0222B;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>&#x02223;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo>&#x02223;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mi>d</mi><mi>&#x003B8;</mi></mrow></math></span>。它同时考虑已知参数时新样本仍有的随机性，以及参数由有限数据估计的波动。</p>
+<section class="topic" id="method"><h2>后验混合与预测不确定性</h2><p>后验预测检验先从后验抽参数，再按观测模型模拟同样设计的整组复制数据，比较能暴露失配的统计量，例如连续成功的最大长度。若统计量曾参与拟合，预测尾比例一般并非均匀校准的频率学 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 值。</p>
+<h3>复制数据与后验预测检验</h3>
+<p>假设模型给同一批四次试验共享一个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>，给定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 后各次独立。观察到一个序列，想检验它是否有过长的相同结果串。每次复制先抽一次 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>，再用这个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 连做四次，将所得最长连续成功长度与观察值比较。如果改成每次试验都重新抽一个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>，复制机制就被改了。例如本节的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi></mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 后验密度是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>12</mn><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，所以前两次连续成功的预测概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>p</mi><mn>2</mn></msup><mspace width="0.167em" /><mn>12</mn><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>p</mi><mo>&#x0003D;</mo><mn>12</mn><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>5</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>6</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.4</mn></mrow></math></span>。若各抽各的参数，才会得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>5</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0.36</mn></mrow></math></span>。</p>
+<p><strong>多次预测的依赖</strong>　设成功概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 的后验为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Beta</mo><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。下一次成功的概率是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，但接下来两次均成功的概率是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><msup><mi>p</mi><mn>2</mn></msup><mo>&#x02223;</mo><mi>y</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi>a</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span>。它比 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>p</mi><mo>&#x02223;</mo><mi>y</mi><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow></math></span> 多出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02223;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。给定同一个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 时两次新试验独立，积分掉共享参数后却存在正依赖。做后验预测检验时，每次复制整份数据应先抽一个共同参数，再按它生成该份观测，才能保留这个结构。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>连续两次成功的后验预测</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>成功率后验为 Beta(3,2)。给定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 时两次新试验独立，求它们全成功的预测概率。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>条件概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow></math></span>，需取后验二阶矩 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>&#x000B7;</mo><mn>4</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>5</mn><mo>&#x000B7;</mo><mn>6</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.4</mn></mrow></math></span>。若只代入后验均值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>&#x0002F;</mo><mn>5</mn></mrow></math></span>，得到 0.36，丢失了共享未知 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 引起的相关。一次成功的预测概率仍为 0.6。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若两次新观测各来自独立重新抽出的参数，概率怎样？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>每次边缘成功率都是 0.6，两参数独立，所以乘积为 0.36。模型中的共享结构改变了预测。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 后验预测分布与预测检验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-7.html">2.2 似然、最大似然估计与贝叶斯估计<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-12.html">5.1 伪随机数发生器与随机性检验<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-6-4.html">6.4 贝叶斯模型与后验预测<span>统计学习 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何复制数据应保留原实验的样本量和分组？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>统计量的分布往往依赖设计。设计不同会把设计差异误判为拟合模型失效。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

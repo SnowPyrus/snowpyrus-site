@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 Black–Scholes–Merton 定价与隐含波动率 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 Black–Scholes–Merton 定价与隐含波动率</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-continuous-hedge.html">3.1 几何布朗运动与动态复制<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-6.html">4.1 非线性求根、二分法、牛顿法与停止判据<span>数值分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-2-6.html">8.7 选读 · 期权对冲回测与对冲误差<span>量化研究 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-greeks.html">《金融衍生品》4.1 希腊字母 (Greeks)、Delta 对冲 (delta hedging) 与 Gamma 风险 (gamma risk)</a></li><li><a href="../lessons/derivatives-vol-surface.html">《金融衍生品》4.2 波动率微笑 (volatility smile)、波动率曲面 (volatility surface) 与模型风险 (model risk)</a></li><li><a href="../lessons/derivatives-numerical-pricing.html">《金融衍生品》5.2 定价偏微分方程 (pricing PDE)、有限差分 (finite difference) 与终端支付 (terminal payoff)</a></li><li><a href="../lessons/quantitative-research-2-6.html">《量化研究》8.7 选读 · 期权对冲回测 (option hedging backtest) 与对冲误差 (hedging error)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/financial-derivatives.html">金融衍生品</a></h2>
+      <details><summary>第 1 章 · 从合约读出到期支付</summary><ol class="contents"><li><a href="../lessons/derivatives-payoffs.html"><span class="lesson-number">1.1</span><span>标的资产、多头与空头及到期支付</span></a></li><li><a href="../lessons/derivatives-forward-pricing.html"><span class="lesson-number">1.2</span><span>远期、交割价与持有成本</span></a></li><li><a href="../lessons/derivatives-futures-margin.html"><span class="lesson-number">1.3</span><span>期货、每日盯市与保证金</span></a></li><li><a href="../lessons/derivatives-futures-hedging.html"><span class="lesson-number">1.4</span><span>现货敞口的期货套保、基差风险与最小方差套保比率</span></a></li></ol></details><details><summary>第 2 章 · 互换、期权与价格关系</summary><ol class="contents"><li><a href="../lessons/derivatives-swap-pricing.html"><span class="lesson-number">2.1</span><span>利率互换与固定端和浮动端</span></a></li><li><a href="../lessons/derivatives-option-parity.html"><span class="lesson-number">2.2</span><span>看涨期权、看跌期权与看跌–看涨平价</span></a></li><li><a href="../lessons/derivatives-binomial.html"><span class="lesson-number">2.3</span><span>二叉树定价、风险中性概率与提前行权</span></a></li></ol></details><details open><summary>第 3 章 · 连续时间定价</summary><ol class="contents"><li><a href="../lessons/derivatives-continuous-hedge.html"><span class="lesson-number">3.1</span><span>几何布朗运动与动态复制</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>Black–Scholes–Merton 定价与隐含波动率</span></a></li></ol></details><details><summary>第 4 章 · 敏感度、对冲与模型边界</summary><ol class="contents"><li><a href="../lessons/derivatives-greeks.html"><span class="lesson-number">4.1</span><span>希腊字母、Delta 对冲与 Gamma 风险</span></a></li><li><a href="../lessons/derivatives-vol-surface.html"><span class="lesson-number">4.2</span><span>波动率微笑、波动率曲面与模型风险</span></a></li></ol></details><details><summary>第 5 章 · 定价模型、校准与误差检验</summary><ol class="contents"><li><a href="../lessons/derivatives-static-arbitrage-check.html"><span class="lesson-number">5.1</span><span>静态无套利、行权价凸性与价差边界</span></a></li><li><a href="../lessons/derivatives-numerical-pricing.html"><span class="lesson-number">5.2</span><span>定价偏微分方程、有限差分与终端支付</span></a></li><li><a href="../lessons/derivatives-calibration-validation.html"><span class="lesson-number">5.3</span><span>波动率拟合、校准目标与留出报价</span></a></li><li><a href="../lessons/derivatives-model-comparison.html"><span class="lesson-number">5.4</span><span>模型风险、离散对冲误差与价差检验</span></a></li><li><a href="../lessons/derivatives-model-comparison-mastery.html"><span class="lesson-number">5.5</span><span>可成交报价下的蝶式价差</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">Black–Scholes–Merton 价格与隐含波动率</a></li><li><a href="#derivation">价格可行域与波动率反演</a></li><li><a href="#example">平值欧式看涨期权</a></li><li><a href="#exercise">上界以外的报价</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.2</span> 连续时间定价</p>
+        <h1>Black–Scholes–Merton 定价与隐含波动率</h1>
+        <p class="translation" lang="en">(Black–Scholes–Merton and Implied Volatility)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/derivatives-continuous-hedge.html">《金融衍生品》3.1 几何布朗运动 (geometric Brownian motion) 与动态复制 (dynamic replication)</a></li><li><a href="../lessons/mathematics-6-6.html">《数值分析》4.1 非线性求根 (root finding)、二分法 (bisection)、牛顿法 (Newton’s method) 与停止判据</a></li></ul></section><p><strong>隐含波动率</strong>　隐含波动率（implied volatility）是使指定定价公式等于市场价格的波动率输入。即使两份合约都报 20%，也应先对齐所用模型、利率、股息和到期日，才能比较这个数值在价格上的含义。</p>
+<section class="topic" id="method"><h2>Black–Scholes–Merton 价格与隐含波动率</h2><p>考虑一份欧式看涨期权，持有人可以在到期日按行权价 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 买入标的。记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 为现价，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span> 为剩余年数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 为连续复利的年无风险利率，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C3;</mi></mrow></math></span> 为年化波动率。在标的不付股息、波动率与利率恒定的模型中，期权现价满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><mi>S</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><msub><mi>d</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>K</mi><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>r</mi><mi>T</mi></mrow></msup><mi>N</mi><mo stretchy="false">&#x00028;</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mi>ln</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo>&#x0002F;</mo><mi>K</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x0002B;</mo><msup><mi>&#x003C3;</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mi>T</mi><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003C3;</mi><msqrt><mi>T</mi></msqrt><mo stretchy="false">&#x00029;</mo></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mn>2</mn></msub><mo>&#x0003D;</mo><msub><mi>d</mi><mn>1</mn></msub><mo>&#x02212;</mo><mi>&#x003C3;</mi><msqrt><mi>T</mi></msqrt></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 为标准正态分布函数，即 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示一个标准正态变量取值不超过 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math></span> 的概率。期权价格对波动率的偏导数称为 vega。市场报价严格位于无套利界内且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x0002C;</mo><mi>S</mi><mo>&#x0002C;</mo><mi>K</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 时，vega 为正，可以二分法逆解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C3;</mi></mrow></math></span>。到期或极端价外的 vega 很小，微小报价误差会放大。</p>
+<p><strong>存在与唯一</strong>　无股息欧式看涨、期限为正且现货和执行价均为正时，BSM 价格随 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C3;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 严格增加。波动率趋零时价格趋于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mi>S</mi><mn>0</mn></msub><mo>&#x02212;</mo><mi>K</mi><mi>D</mi><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mn>0</mn></msub></mrow></math></span> 为当前现价，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>r</mi><mi>T</mi></mrow></msup></mrow></math></span> 为到期贴现因子，趋于无穷时价格趋于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mn>0</mn></msub></mrow></math></span>。内部报价对应唯一有限正波动率，超出这个区间的报价不能由增大迭代次数挽救。若期权接近到期或深度价外，价格对波动率的导数可能很小，同一分钱的报价误差便能引起很大的反演差异，应报告相应的买卖报价区间。</p>
+</section><section class="topic" id="derivation"><h2>价格可行域与波动率反演</h2><p>取例中的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x0003D;</mo><mi>K</mi><mo>&#x0003D;</mo><mn>100</mn><mo>&#x0002C;</mo><mi>r</mi><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>T</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>。将波动率设为 10%、30%，模型约给 3.99、11.92，两端夹住市场价 7.97。取中点 20% 得 7.9656，若按报价格点取到分就与 7.97 一致。要更高精度时，若试算价低于目标就上移下界，否则下移上界。此二分法依赖未到期欧式期权对波动率严格递增；若报价只有两位小数，逆解精度也受报价舍入限制。</p>
+</section><section class="topic" id="example"><h2>平值欧式看涨期权</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x0003D;</mo><mi>K</mi><mo>&#x0003D;</mo><mn>100</mn><mo>&#x0002C;</mo><mi>r</mi><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>T</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，市场价约 7.97。试 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C3;</mi><mo>&#x0003D;</mo><mn>20</mn><mi>&#x00025;</mi></mrow></math></span>。在这个波动率下求模型价格，检查市场报价与之是否相容。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>此时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>0.1</mn><mo>&#x0002C;</mo><msub><mi>d</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>0.1</mn></mrow></math></span>，标准正态累计概率约 0.53983、0.46017，模型价 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mo stretchy="false">&#x00028;</mo><mn>0.53983</mn><mo>&#x02212;</mo><mn>0.46017</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>7.97</mn></mrow></math></span>，隐含波动率约 20%。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>上界以外的报价</h2><section class="practice">
+<h3>练习</h3>
+<p>若同一份看涨期权报价为 105，还能求得模型隐含波动率吗？用看涨价格的上界解释。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>无分红看涨上界为现货 100。105 超界，在此模型下不存在波动率解，应核实报价单位与时间。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 Black–Scholes–Merton 定价与隐含波动率</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-continuous-hedge.html">3.1 几何布朗运动与动态复制<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-6.html">4.1 非线性求根、二分法、牛顿法与停止判据<span>数值分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-2-6.html">8.7 选读 · 期权对冲回测与对冲误差<span>量化研究 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-greeks.html">《金融衍生品》4.1 希腊字母 (Greeks)、Delta 对冲 (delta hedging) 与 Gamma 风险 (gamma risk)</a></li><li><a href="../lessons/derivatives-vol-surface.html">《金融衍生品》4.2 波动率微笑 (volatility smile)、波动率曲面 (volatility surface) 与模型风险 (model risk)</a></li><li><a href="../lessons/derivatives-numerical-pricing.html">《金融衍生品》5.2 定价偏微分方程 (pricing PDE)、有限差分 (finite difference) 与终端支付 (terminal payoff)</a></li><li><a href="../lessons/quantitative-research-2-6.html">《量化研究》8.7 选读 · 期权对冲回测 (option hedging backtest) 与对冲误差 (hedging error)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么隐含波动率并非未来实现波动的实测值？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它是使给定定价模型匹配市场价的输入，包含风险定价、供需与模型误差。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

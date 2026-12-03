@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 复函数、复极限与复导数 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 复函数、复极限与复导数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-1-6.html">3.3 复数、复平面与欧拉公式<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-1.html">1.1 极限与连续性<span>微积分 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematics-1-6.html">《数学语言与证明》3.3 复数 (complex number)、复平面 (complex plane) 与欧拉公式 (Euler&#x27;s formula)</a></li><li><a href="../lessons/complex-holomorphic.html">《复分析》1.2 全纯函数 (holomorphic function) 与柯西–黎曼方程 (Cauchy–Riemann equations)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/complex-analysis.html">复分析</a></h2>
+      <details open><summary>第 1 章 · 从复数运算到复可微</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>复函数、复极限与复导数</span></a></li><li><a href="../lessons/complex-holomorphic.html"><span class="lesson-number">1.2</span><span>全纯函数与柯西–黎曼方程</span></a></li></ol></details><details><summary>第 2 章 · 路径与柯西定理</summary><ol class="contents"><li><a href="../lessons/complex-contours.html"><span class="lesson-number">2.1</span><span>复曲线积分、围道与原函数</span></a></li><li><a href="../lessons/complex-cauchy-theorem.html"><span class="lesson-number">2.2</span><span>柯西积分定理与单连通域</span></a></li></ol></details><details><summary>第 3 章 · 柯西公式、解析性与级数</summary><ol class="contents"><li><a href="../lessons/complex-cauchy-formula.html"><span class="lesson-number">3.1</span><span>柯西积分公式与导数估计</span></a></li><li><a href="../lessons/complex-series.html"><span class="lesson-number">3.2</span><span>泰勒级数、洛朗级数与收敛环域</span></a></li><li><a href="../lessons/complex-liouville.html"><span class="lesson-number">3.3</span><span>刘维尔定理与最大模原理</span></a></li></ol></details><details><summary>第 4 章 · 奇点、留数与积分计算</summary><ol class="contents"><li><a href="../lessons/complex-residues.html"><span class="lesson-number">4.1</span><span>孤立奇点、极点与留数定理</span></a></li><li><a href="../lessons/complex-real-integrals.html"><span class="lesson-number">4.2</span><span>反常积分与弧段估计</span></a></li></ol></details><details><summary>第 5 章 · 复映射与边值问题</summary><ol class="contents"><li><a href="../lessons/complex-conformal.html"><span class="lesson-number">5.1</span><span>保角映射与 Möbius 变换</span></a></li><li><a href="../lessons/complex-harmonic.html"><span class="lesson-number">5.2</span><span>调和函数、调和共轭与边值问题</span></a></li></ol></details><details><summary>第 6 章 · 全纯函数的整体性质</summary><ol class="contents"><li><a href="../lessons/complex-argument-principle.html"><span class="lesson-number">6.1</span><span>辐角原理、绕数与零点重数</span></a></li><li><a href="../lessons/complex-rouche.html"><span class="lesson-number">6.2</span><span>Rouché 定理与零点定位</span></a></li><li><a href="../lessons/complex-continuation.html"><span class="lesson-number">6.3</span><span>恒等定理、解析延拓与分支割线</span></a></li><li><a href="../lessons/complex-global-check.html"><span class="lesson-number">6.4</span><span>围道选择与解析结果验证</span></a></li><li><a href="../lessons/complex-global-check-mastery.html"><span class="lesson-number">6.5</span><span>围道上的稳健零点计数</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">复平面的极限与复导数</a></li><li><a href="#example">例题 · 平方映射与共轭映射的复可微性</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 从复数运算到复可微</p>
+        <h1>复函数、复极限与复导数</h1>
+        <p class="translation" lang="en">(complex function, complex limit, and complex derivative)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-1-6.html">《数学语言与证明》3.3 复数 (complex number)、复平面 (complex plane) 与欧拉公式 (Euler&#x27;s formula)</a></li><li><a href="../lessons/mathematics-4-1.html">《微积分》1.1 极限 (limit) 与连续性 (continuity)</a></li></ul></section><p><strong>复变量的局部变化</strong>　复数距离由模给定，所以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>z</mi><mi>n</mi></msub><mo>&#x02192;</mo><mi>z</mi></mrow></math></span> 等价于实部与虚部分别收敛。复导数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>f</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>lim</mo><mrow><mi>h</mi><mo>&#x02192;</mo><mn>0</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002B;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>h</mi></mrow></math></span> 要求对趋零的全部复增量有同一个极限。它将平面上两个实输入的局部作用约束为乘以一个复数。</p>
+<section class="topic" id="method"><h2>复平面的极限与复导数</h2><p><strong>实线性与复线性</strong>　一个复可微函数的一阶主部必须是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x021A6;</mo><mi>c</mi><mi>h</mi></mrow></math></span>。这在实平面上对应一次共同尺度的旋转与伸缩，不能实现镜面反射。沿实轴与虚轴的差商碰巧相等仅是必要检查，真正的导数要求对所有复增量方向的余项统一为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>o</mi><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><mi>h</mi><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span>。</p>
+<p><strong>方向无关性的检验</strong>　函数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mover><mi>z</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span> 在任意点的差商为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>h</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0002F;</mo><mi>h</mi></mrow></math></span>。取非零实数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 得一，取纯虚数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 得负一，两条路径已足以否定复可微。对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></math></span>，差商恒为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>a</mi><mo>&#x0002B;</mo><mi>h</mi></mrow></math></span>，对所有方向都趋向 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>a</mi></mrow></math></span>。检查有限条路径若出现差别即可否定极限，若全都相同却仍需控制其余路径。也可以说复可微要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002B;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>c</mi><mi>h</mi><mo>&#x0002B;</mo><mi>o</mi><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><mi>h</mi><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span>，余项要同时覆盖所有方向。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>平方映射与共轭映射的复可微性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>分别求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mover><mi>z</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span> 在任意点的复导数。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>平方的差商为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>z</mi><mo>&#x0002B;</mo><mi>h</mi></mrow></math></span>，误差模为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>h</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>，与方向无关，导数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>z</mi></mrow></math></span>。共轭的差商为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>h</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0002F;</mo><mi>h</mi></mrow></math></span>，沿实轴为 1、沿虚轴为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>，故任何点都不可复微。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x0007C;</mo><mi>z</mi><msup><mo stretchy="false">&#x0007C;</mo><mn>2</mn></msup></mrow></math></span> 在零点有复导数吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>零点差商为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>h</mi><msup><mo stretchy="false">&#x0007C;</mo><mn>2</mn></msup><mo>&#x0002F;</mo><mi>h</mi><mo>&#x0003D;</mo><mover><mi>h</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span>，趋零，故在这一点有导数 0。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 复函数、复极限与复导数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-1-6.html">3.3 复数、复平面与欧拉公式<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-1.html">1.1 极限与连续性<span>微积分 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematics-1-6.html">《数学语言与证明》3.3 复数 (complex number)、复平面 (complex plane) 与欧拉公式 (Euler&#x27;s formula)</a></li><li><a href="../lessons/complex-holomorphic.html">《复分析》1.2 全纯函数 (holomorphic function) 与柯西–黎曼方程 (Cauchy–Riemann equations)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>实平面上可微为什么不足以推出复可微？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>实线性近似允许任意二维实矩阵，复导数要求局部线性作用恰为乘同一个复数。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

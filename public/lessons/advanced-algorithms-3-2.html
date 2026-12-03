@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 概率尾界与成功概率放大 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 概率尾界与成功概率放大</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/advanced-algorithms-3-1.html">3.1 随机选择与期望运行时间<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/theoretical-computer-science-3-5.html">3.6 有界错误概率多项式时间<span>理论计算机科学 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/probability-concentration.html">《概率论》4.1 马尔可夫不等式 (Markov&#x27;s inequality) 与切比雪夫不等式 (Chebyshev&#x27;s inequality)</a></li><li><a href="../lessons/theoretical-computer-science-3-5.html">《理论计算机科学》3.6 有界错误概率多项式时间 (bounded-error probabilistic polynomial time, BPP)</a></li><li><a href="../lessons/advanced-algorithms-3-3.html">《高级算法》3.3 拉斯维加斯算法 (Las Vegas algorithm) 与蒙特卡罗算法 (Monte Carlo algorithm)</a></li><li><a href="../lessons/advanced-algorithms-3-4.html">《高级算法》3.4 随机散列 (randomized hashing) 与随机采样 (random sampling)</a></li><li><a href="../lessons/advanced-algorithms-6-1.html">《高级算法》6.1 流式算法 (streaming algorithm) 与摘要结构 (sketch)</a></li><li><a href="../lessons/advanced-stream-sketch.html">《高级算法》8.1 频率矩 (frequency moment)、AMS 草图 (AMS sketch) 与相对误差 (relative error)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/advanced-algorithms.html">高级算法</a></h2>
+      <details><summary>第 1 章 · 进阶分析与数据结构</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>摊还分析与势能法</span></a></li><li><a href="../lessons/advanced-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>平衡搜索树与旋转</span></a></li><li><a href="../lessons/advanced-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>线段树与树状数组</span></a></li><li><a href="../lessons/advanced-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>可持久化结构与路径复制</span></a></li></ol></details><details><summary>第 2 章 · 图上的结构与优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>强连通分量与缩点</span></a></li><li><a href="../lessons/advanced-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>负边权最短路与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>最大流与最小割</span></a></li><li><a href="../lessons/advanced-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>二分图匹配与最小费用流</span></a></li><li><a href="../lessons/advanced-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>拟阵与贪心最优性</span></a></li></ol></details><details open><summary>第 3 章 · 随机算法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>随机选择与期望运行时间</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>概率尾界与成功概率放大</span></a></li><li><a href="../lessons/advanced-algorithms-3-3.html"><span class="lesson-number">3.3</span><span>拉斯维加斯算法与蒙特卡罗算法</span></a></li><li><a href="../lessons/advanced-algorithms-3-4.html"><span class="lesson-number">3.4</span><span>随机散列与随机采样</span></a></li><li><a href="../lessons/advanced-algorithms-3-5.html"><span class="lesson-number">3.5</span><span>伪随机输入与随机化保证</span></a></li></ol></details><details><summary>第 4 章 · 线性与整数优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>线性规划与多面体</span></a></li><li><a href="../lessons/advanced-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>有限维线性规划的弱对偶界与最优性证书</span></a></li><li><a href="../lessons/advanced-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>整数规划与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>线性规划算法与数值校验</span></a></li></ol></details><details><summary>第 5 章 · 怎样处理难问题</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>精确指数时间算法与分支定界</span></a></li><li><a href="../lessons/advanced-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>参数化算法与固定参数可解性</span></a></li><li><a href="../lessons/advanced-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>近似算法与近似比</span></a></li><li><a href="../lessons/advanced-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>线性规划舍入与整数性差距</span></a></li><li><a href="../lessons/advanced-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>原始–对偶近似与近似证书</span></a></li></ol></details><details><summary>第 6 章 · 数据规模和机器资源受限时怎么办</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>流式算法与摘要结构</span></a></li><li><a href="../lessons/advanced-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>外存算法与块传输</span></a></li><li><a href="../lessons/advanced-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>并行算法的工作量与关键路径</span></a></li><li><a href="../lessons/advanced-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>分布式算法与通信代价</span></a></li></ol></details><details><summary>第 7 章 · 在线、几何与谱方法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-7-1.html"><span class="lesson-number">7.1</span><span>在线算法与竞争比</span></a></li><li><a href="../lessons/advanced-algorithms-7-2.html"><span class="lesson-number">7.2</span><span>计算几何与凸包</span></a></li><li><a href="../lessons/advanced-algorithms-7-3.html"><span class="lesson-number">7.3</span><span>图拉普拉斯矩阵与谱划分</span></a></li><li><a href="../lessons/advanced-algorithms-7-4.html"><span class="lesson-number">7.4</span><span>元启发式、模拟退火、遗传算法与禁忌搜索</span></a></li><li><a href="../lessons/advanced-algorithms-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与算法选型</span></a></li></ol></details><details><summary>第 8 章 · 受限资源算法的上界和下界</summary><ol class="contents"><li><a href="../lessons/advanced-stream-sketch.html"><span class="lesson-number">8.1</span><span>频率矩、AMS 草图与相对误差</span></a></li><li><a href="../lessons/advanced-stream-lower-bounds.html"><span class="lesson-number">8.2</span><span>单向通信、Index 问题与流式空间下界</span></a></li><li><a href="../lessons/advanced-approx-certificate.html"><span class="lesson-number">8.3</span><span>可行解证书、松弛下界与近似差距</span></a></li><li><a href="../lessons/advanced-resource-evaluation-mastery.html"><span class="lesson-number">8.4</span><span>流式草图合并与随机种子</span></a></li><li><a href="../lessons/advanced-resource-evaluation.html"><span class="lesson-number">8.5</span><span>资源边界、误差分布与基线</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">概率尾界与成功概率放大</a></li><li><a href="#method">Markov 不等式与独立重复</a></li><li><a href="#mechanism">单侧错误与双侧错误的聚合</a></li><li><a href="#example">例题 · 重复运行的超时概率</a></li><li><a href="#exercise">练习 · 候选正确性未知时的放大</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.2</span> 随机算法</p>
+        <h1>概率尾界与成功概率放大</h1>
+        <p class="translation" lang="en">(Tail Bounds and Amplification)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/advanced-algorithms-3-1.html">《高级算法》3.1 随机选择 (randomized selection) 与期望运行时间 (expected running time)</a></li><li><a href="../lessons/mathematics-5-4.html">《概率论》3.1 联合分布 (joint distribution)、条件期望 (conditional expectation) 与协方差 (covariance)</a></li></ul></section><p><strong>尾界与放大</strong>　尾界（tail bound）控制随机变量偏离目标区间的概率。成功概率放大（amplification）通过重复独立试验和合适的聚合规则降低最终错误。求解时要说明随机性来自何处、每次失败概率是否统一有界，以及最后如何认定成功。</p>
+<section class="topic" id="concept"><h2>概率尾界与成功概率放大</h2><div class="formal definition">
+<h3>定义 3.2.1</h3>
+<p>对非负 X，Markov 界为 Pr(X≥a)≤E[X]/a；已知方差可用 Chebyshev 界，独立有界和常可用更强的 Chernoff 型界。重复放大必须指定独立性与合并规则。</p>
+</div>
+<p>运行时间的期望为 10 并不意味着几乎每次都在 11 以内。尾界把均值等信息转成越界概率。</p>
+</section><section class="topic" id="method"><h2>Markov 不等式与独立重复</h2><p>单次有可验证成功标识且期望耗时 T 时，截到 2T 由 Markov 得未完成概率至多 1/2。独立重启 k 次且任一次完成即返回，全部未完成概率至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>k</mi></mrow></msup></mrow></math></span>。</p>
+<p>当误差在两侧都可能发生时，应改为多个独立答案取多数；<a href="theoretical-computer-science-3-5.html">BPP 的三次表决</a>列出两种失败事件的概率。</p>
+<p>对非负运行时间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span>，因为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>≥</mo><mi>a</mi><msub><mn>𝟏</mn><mrow><mi>T</mi><mo>≥</mo><mi>a</mi></mrow></msub></mrow></math></span>，取期望得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo movablelimits="true">Pr</mo><mo stretchy="false">(</mo><mi>T</mi><mo>≥</mo><mi>a</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>𝔼</mi><mo stretchy="false">[</mo><mi>T</mi><mo stretchy="false">]</mo><mo>/</mo><mi>a</mi></mrow></math></span>。由期望只能推出这种较弱的单次尾界。若每次以不同随机性重启，均有失败概率至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>，而成功能被可靠识别，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 次皆失败的概率不超过 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>p</mi><mi>k</mi></msup></mrow></math></span>。</p>
+<p>对于可能向两个方向都答错的判定算法，“只要有一次说真就接受”不能同时压低两种错误。若每轮正确概率至少 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002B;</mo><mi>&#x003B3;</mi></mrow></math></span> 且相互独立，可用多数表决并用独立指示变量的集中不等式界其错误。重复使用同一串随机数只会重现同一结论，不能声称获得指数放大。</p>
+</section><section class="topic" id="mechanism"><h2>单侧错误与双侧错误的聚合</h2><p>设运行时间 X 非负且期望至多 T。仅在 X≥2T 的情形，X 对期望的贡献已经至少 2T×P(X≥2T)，所以该概率至多 1/2。每次从相同输入用独立随机位重新开始，k 次都未取得已验证结果的概率至多 (1/2) 的 k 次方。若重启共享导致卡住的随机状态，就缺少乘法依据。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>重复运行的超时概率</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>正确算法每轮期望 10 ms，超过 20 ms 便重启，三轮独立。不计启动耗时。三轮都未完成的概率上界和总计时上界分别是什么？三轮失败后能够报告哪种结论？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>单轮超时概率至多 1/2，三次均超时至多 1/8，总时间上限 60 ms。未完成须报告未知，不能随意给答案。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 候选正确性未知时的放大</h2><section class="practice">
+<p>若单次返回可能是错的且无法验证，任一轮返回即接受能直接套上式吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。那条界只控制完成事件。双侧错误常要独立多次取多数，另行界定多数错误概率。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 概率尾界与成功概率放大</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/advanced-algorithms-3-1.html">3.1 随机选择与期望运行时间<span>高级算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/theoretical-computer-science-3-5.html">3.6 有界错误概率多项式时间<span>理论计算机科学 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/probability-concentration.html">《概率论》4.1 马尔可夫不等式 (Markov&#x27;s inequality) 与切比雪夫不等式 (Chebyshev&#x27;s inequality)</a></li><li><a href="../lessons/theoretical-computer-science-3-5.html">《理论计算机科学》3.6 有界错误概率多项式时间 (bounded-error probabilistic polynomial time, BPP)</a></li><li><a href="../lessons/advanced-algorithms-3-3.html">《高级算法》3.3 拉斯维加斯算法 (Las Vegas algorithm) 与蒙特卡罗算法 (Monte Carlo algorithm)</a></li><li><a href="../lessons/advanced-algorithms-3-4.html">《高级算法》3.4 随机散列 (randomized hashing) 与随机采样 (random sampling)</a></li><li><a href="../lessons/advanced-algorithms-6-1.html">《高级算法》6.1 流式算法 (streaming algorithm) 与摘要结构 (sketch)</a></li><li><a href="../lessons/advanced-stream-sketch.html">《高级算法》8.1 频率矩 (frequency moment)、AMS 草图 (AMS sketch) 与相对误差 (relative error)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>凭均值可直接套指数尾界吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>一般不可以。少数极大值可保持同一均值，需独立性、有界性或其他尾部结构。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

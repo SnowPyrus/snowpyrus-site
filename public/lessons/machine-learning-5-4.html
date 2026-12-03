@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.4 半监督学习与主动学习 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 半监督学习与主动学习</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/machine-learning-1-4.html">1.4 监督学习、无监督学习与强化学习<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/machine-learning-3-4.html">3.4 过拟合、泛化与数据泄漏<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-5-5.html">5.5 半监督学习与主动学习<span>统计学习 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/machine-learning.html">机器学习</a></h2>
+      <details><summary>第 1 章 · 从数据到学习任务</summary><ol class="contents"><li><a href="../lessons/machine-learning-1-1.html"><span class="lesson-number">1.1</span><span>样本、特征与标签</span></a></li><li><a href="../lessons/machine-learning-1-2.html"><span class="lesson-number">1.2</span><span>分类、回归与任务定义</span></a></li><li><a href="../lessons/machine-learning-1-3.html"><span class="lesson-number">1.3</span><span>模型、参数与预测分数</span></a></li><li><a href="../lessons/machine-learning-1-4.html"><span class="lesson-number">1.4</span><span>监督学习、无监督学习与强化学习</span></a></li></ol></details><details><summary>第 2 章 · 模型怎样学习</summary><ol class="contents"><li><a href="../lessons/machine-learning-2-1.html"><span class="lesson-number">2.1</span><span>损失函数、训练目标与经验风险</span></a></li><li><a href="../lessons/machine-learning-2-2.html"><span class="lesson-number">2.2</span><span>参数更新、梯度下降与学习率</span></a></li><li><a href="../lessons/machine-learning-2-3.html"><span class="lesson-number">2.3</span><span>非线性、特征变换与表示能力</span></a></li><li><a href="../lessons/machine-learning-2-4.html"><span class="lesson-number">2.4</span><span>训练、推理与批量预测</span></a></li></ol></details><details><summary>第 3 章 · 从数据准备到独立评估</summary><ol class="contents"><li><a href="../lessons/machine-learning-3-1.html"><span class="lesson-number">3.1</span><span>训练集、验证集与测试集</span></a></li><li><a href="../lessons/machine-learning-3-2.html"><span class="lesson-number">3.2</span><span>特征预处理与流水线</span></a></li><li><a href="../lessons/machine-learning-3-3.html"><span class="lesson-number">3.3</span><span>基线、评估指标与误差代价</span></a></li><li><a href="../lessons/machine-learning-3-4.html"><span class="lesson-number">3.4</span><span>过拟合、泛化与数据泄漏</span></a></li></ol></details><details><summary>第 4 章 · 常用监督模型怎样选</summary><ol class="contents"><li><a href="../lessons/machine-learning-4-1.html"><span class="lesson-number">4.1</span><span>线性回归与逻辑回归，及同一回归样本上的最小二乘、岭回归和 Lasso</span></a></li><li><a href="../lessons/machine-learning-4-2.html"><span class="lesson-number">4.2</span><span>近邻方法、距离与尺度</span></a></li><li><a href="../lessons/machine-learning-4-3.html"><span class="lesson-number">4.3</span><span>决策树、随机森林与提升</span></a></li><li><a href="../lessons/machine-learning-4-4.html"><span class="lesson-number">4.4</span><span>支持向量机、间隔与特征映射</span></a></li></ol></details><details open><summary>第 5 章 · 从无标签和少标签数据学习</summary><ol class="contents"><li><a href="../lessons/machine-learning-5-1.html"><span class="lesson-number">5.1</span><span>聚类、距离度量与簇验证</span></a></li><li><a href="../lessons/machine-learning-5-2.html"><span class="lesson-number">5.2</span><span>降维与主成分分析</span></a></li><li><a href="../lessons/machine-learning-5-3.html"><span class="lesson-number">5.3</span><span>异常检测与异常分数</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>半监督学习与主动学习</span></a></li></ol></details><details><summary>第 6 章 · 选模型并完成一次可复现实验</summary><ol class="contents"><li><a href="../lessons/machine-learning-6-1.html"><span class="lesson-number">6.1</span><span>交叉验证与超参数选择，以正则化强度为例</span></a></li><li><a href="../lessons/machine-learning-6-2.html"><span class="lesson-number">6.2</span><span>误差分析与学习曲线</span></a></li><li><a href="../lessons/machine-learning-6-3.html"><span class="lesson-number">6.3</span><span>实验复现与对照试验</span></a></li><li><a href="../lessons/machine-learning-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与模型交付</span></a></li></ol></details><details><summary>第 7 章 · 从经验风险到泛化保证</summary><ol class="contents"><li><a href="../lessons/machine-learning-pac.html"><span class="lesson-number">7.1</span><span>概率近似正确学习与样本复杂度</span></a></li><li><a href="../lessons/machine-learning-uniform-convergence.html"><span class="lesson-number">7.2</span><span>一致收敛与超额风险</span></a></li><li><a href="../lessons/machine-learning-vc-dimension.html"><span class="lesson-number">7.3</span><span>打散、VC 维与增长函数</span></a></li><li><a href="../lessons/machine-learning-rademacher.html"><span class="lesson-number">7.4</span><span>Rademacher 复杂度与对称化</span></a></li><li><a href="../lessons/machine-learning-risk-evidence.html"><span class="lesson-number">7.5</span><span>泛化界检验与独立测试误差</span></a></li></ol></details><details><summary>第 8 章 · 复杂数据条件下的建模证据</summary><ol class="contents"><li><a href="../lessons/ml-grouped-temporal-validation.html"><span class="lesson-number">8.1</span><span>分组验证、时序验证与嵌套评估</span></a></li><li><a href="../lessons/ml-metric-selection.html"><span class="lesson-number">8.2</span><span>成本敏感学习、类别权重与阈值选择</span></a></li><li><a href="../lessons/ml-controlled-ablations.html"><span class="lesson-number">8.3</span><span>消融实验、交互效应与资源约束</span></a></li><li><a href="../lessons/ml-uncertain-comparison.html"><span class="lesson-number">8.4</span><span>配对误差、模型选择偏差与失败分析</span></a></li><li><a href="../lessons/ml-professional-handoff.html"><span class="lesson-number">8.5</span><span>模型交付、可复跑流水线与验收指标</span></a></li><li><a href="../lessons/ml-professional-handoff-mastery.html"><span class="lesson-number">8.6</span><span>独立抽样单位与部署风险</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">半监督假设、主动学习与标注预算</a></li><li><a href="#understanding">查询策略和样本选择</a></li><li><a href="#example">两簇图像的标签分配</a></li><li><a href="#exercise">罕见但高置信误判</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.4</span> 从无标签和少标签数据学习</p>
+        <h1>半监督学习与主动学习</h1>
+        <p class="translation" lang="en">(Semi-supervised and active learning)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/machine-learning-1-4.html">《机器学习》1.4 监督学习 (supervised learning)、无监督学习 (unsupervised learning) 与强化学习 (reinforcement learning)</a></li><li><a href="../lessons/machine-learning-3-4.html">《机器学习》3.4 过拟合 (overfitting)、泛化 (generalization) 与数据泄漏 (data leakage)</a></li></ul></section><p><strong>标签预算</strong>　半监督学习利用无标签输入和少量标签一起训练，主动学习利用有限咨询次数选择值得向标注者提问的对象。一个改变了学习目标所依赖的结构假设，另一个改变了标签取得过程，两者可以在同一项目中结合。</p>
+<section class="topic" id="method"><h2>半监督假设、主动学习与标注预算</h2><p>半监督学习将少量真标签与无标签样本结合。平滑性或簇假设若成立，相邻高密度区域的标签可能一致；伪标签也可能放大已有模型的偏差。主动学习则根据不确定性、代表性或预期信息等规则向专家查询真标签。被选样本不再均匀，需保留独立、代表部署总体的评价集。</p>
+<p><strong>覆盖和不确定性</strong>　若模型在已知类别边界附近缺少标签，选择接近 0.5 的二分类预测可能很有效。但若某个新天气类型在表示空间中全部被高置信度错归到旧类，只询问模型不确定的对象就永远不会检查它。可将探索样本、代表性采样和不确定性查询的预算分别登记。评价最终准确率时使用独立抽样的标签，主动查询集中在困难样本，其原始正确率不能直接代表业务总体。</p>
+</section><section class="topic" id="understanding"><h2>查询策略和样本选择</h2><p>有 80 张清晰和 20 张模糊图。若只询问 10 张最模糊图，发现 4 张错分，40% 衡量所询问子集。若另作分层随机审计，清晰层 10 张错 1，模糊层 10 张错 4，则整批错误率估计为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.8</mn><mo stretchy="false">&#x00028;</mo><mn>0.1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>0.2</mn><mo stretchy="false">&#x00028;</mo><mn>0.4</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.16</mn></mrow></math></span>。主动查询可以优先改进边界，独立审计用来估计目标分布表现；给未标样本填伪标签时也应检查错误如何传到下一轮。</p>
+</section><section class="topic" id="example"><h2>两簇图像的标签分配</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>第一团 50 张均来自沿海，第二团 50 张均来自内陆。各标一张，碰巧第一张下雨、第二张晴。能否把整团按此伪标？下一张查询应考虑什么？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>从两张标签看不出团内是否同天气。若聚类主要按地形而标签受时间影响，沿海也有晴天。可选两团内部不同季节、边界及模型分歧大的图像复核；同时保留随机审计样本，观察查询规则会否漏掉整个子群。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>罕见但高置信误判</h2><section class="practice">
+<p>若模型对所有冬雾图都高度自信地误判，只查询最不确定图像会怎样？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>这类图可能一直不被选中。可加入覆盖不同季节的分层查询或随机探索，再用独立样本评估。高置信只反映模型内部评分。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 半监督学习与主动学习</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/machine-learning-1-4.html">1.4 监督学习、无监督学习与强化学习<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/machine-learning-3-4.html">3.4 过拟合、泛化与数据泄漏<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-5-5.html">5.5 半监督学习与主动学习<span>统计学习 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>向同学解释一张被主动查询的图像为什么不能随意放进最终测试集。</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它是根据当前模型或训练状态特意挑选的，分布可能偏向边界或错例，且标签往往用于改进模型。测试集应按部署目标另行独立抽取。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

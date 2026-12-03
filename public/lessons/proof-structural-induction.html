@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.3 结构归纳、良基关系与不变式 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 结构归纳、良基关系与不变式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-1-4.html">2.3 数学归纳法<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/proof-quantifier-dependence.html">4.1 量词顺序与见证依赖<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/theoretical-computer-science-4-1.html">4.1 操作语义与求值规则<span>理论计算机科学 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/proof-counterexample-review.html">《数学语言与证明》4.4 构造性存在证明 (constructive existence proof) 与假设独立性 (independence of assumptions)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematics.html">数学语言与证明</a></h2>
+      <details><summary>第 1 章 · 初等数学表达、命题与集合</summary><ol class="contents"><li><a href="../lessons/math-foundations-arithmetic.html"><span class="lesson-number">1.1</span><span>四则运算、分数、比例、百分数与单位</span></a></li><li><a href="../lessons/math-foundations-equations.html"><span class="lesson-number">1.2</span><span>有符号数、字母代入与一元方程</span></a></li><li><a href="../lessons/math-foundations-coordinates.html"><span class="lesson-number">1.3</span><span>平面坐标与直线斜率</span></a></li><li><a href="../lessons/mathematics-1-1.html"><span class="lesson-number">1.4</span><span>命题、量词与逻辑联结词</span></a></li><li><a href="../lessons/mathematics-1-2.html"><span class="lesson-number">1.5</span><span>集合、函数与关系</span></a></li><li><a href="../lessons/math-proof-set-operations.html"><span class="lesson-number">1.6</span><span>集合运算、像与原像</span></a></li><li><a href="../lessons/math-foundations-angles.html"><span class="lesson-number">1.7</span><span>角、弧度、正弦与余弦</span></a></li></ol></details><details><summary>第 2 章 · 证明怎样成立</summary><ol class="contents"><li><a href="../lessons/mathematics-1-3.html"><span class="lesson-number">2.1</span><span>直接证明、反证法与反例</span></a></li><li><a href="../lessons/math-proof-equivalence.html"><span class="lesson-number">2.2</span><span>逆否命题与充要条件</span></a></li><li><a href="../lessons/mathematics-1-4.html"><span class="lesson-number">2.3</span><span>数学归纳法</span></a></li></ol></details><details><summary>第 3 章 · 初等函数与复数</summary><ol class="contents"><li><a href="../lessons/mathematics-1-5.html"><span class="lesson-number">3.1</span><span>初等函数与不等式</span></a></li><li><a href="../lessons/math-proof-functions.html"><span class="lesson-number">3.2</span><span>函数复合与反函数</span></a></li><li><a href="../lessons/mathematics-1-6.html"><span class="lesson-number">3.3</span><span>复数、复平面与欧拉公式</span></a></li></ol></details><details open><summary>第 4 章 · 从读懂证明到独立构造证明</summary><ol class="contents"><li><a href="../lessons/proof-quantifier-dependence.html"><span class="lesson-number">4.1</span><span>量词顺序与见证依赖</span></a></li><li><a href="../lessons/proof-equivalence-construction.html"><span class="lesson-number">4.2</span><span>等价类、良定义与商集</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>结构归纳、良基关系与不变式</span></a></li><li><a href="../lessons/proof-counterexample-review.html"><span class="lesson-number">4.4</span><span>构造性存在证明与假设独立性</span></a></li><li><a href="../lessons/proof-counterexample-review-mastery.html"><span class="lesson-number">4.5</span><span>商集映射的存在与唯一性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">递归生成规则与良基归纳</a></li><li><a href="#example">例题 · 满二叉树的叶子计数</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.3</span> 从读懂证明到独立构造证明</p>
+        <h1>结构归纳、良基关系与不变式</h1>
+        <p class="translation" lang="en">(structural induction, well-founded relation, and invariant)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-1-4.html">《数学语言与证明》2.3 数学归纳法 (mathematical induction)</a></li><li><a href="../lessons/proof-quantifier-dependence.html">《数学语言与证明》4.1 量词顺序 (quantifier order) 与见证依赖 (witness dependence)</a></li></ul></section><p><strong>结构归纳</strong>　某些对象按有限次构造步骤生成，例如公式、表达式树和有限列表。结构归纳（structural induction）把证明步骤和生成规则逐一对应。基本对象直接检验，复合对象的性质由直接子对象的性质推出。</p>
+<p>自然数由零和后继生成，二叉树由叶子及连接两棵子树的规则生成。前者的归纳步只处理一个前驱，后者需要同时利用两棵子树的归纳假设。</p>
+<section class="topic" id="method"><h2>递归生成规则与良基归纳</h2><p>递归下降必须沿良基关系，即不存在无限下降链。有限树的真子树节点数更少，所以沿真子树取归纳假设合理。不变式指在构造或状态更新中持续成立的性质。</p>
+<p><strong>归纳假设的合法性</strong>　有限表达式的高度是一个非负整数。每当从复合表达式走向其直接子表达式，高度都严格下降，于是任何证明链终会到达基本对象。这是良基性（well-foundedness）在此的具体依据。若数据结构允许一个节点作为自己的后代，这一论证便失效，必须另给终止度量或排除环。选择不变式时也要覆盖构造的所有分支，例如满二叉树的节点只能有零个或两个孩子。增加单孩子构造后，含 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span> 个内节点就有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span> 个叶子的等式不再普遍成立。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>满二叉树的叶子计数</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>有限满二叉树中，每个内部节点恰有两个孩子。设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span> 为叶数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span> 为内部节点数，证明 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0003D;</mo><mi>I</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span>。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>单叶树有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>I</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。若左右子树分别满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mi>I</mi><mi>j</mi></msub><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span>，合并后 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0003D;</mo><msub><mi>L</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>L</mi><mn>2</mn></msub><mo>&#x0003D;</mo><msub><mi>I</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>I</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mn>2</mn></mrow></math></span>，而 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>I</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>I</mi><mn>2</mn></msub></mrow></math></span>，仍有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x02212;</mo><mi>I</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>。所有有限满二叉树都由这两种规则生成。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若允许只有一个孩子的内部节点，原结论还成立吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>一个根只有一个叶子孩子时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>I</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>。一元构造增加内部节点而不增加叶子，破坏原不变式。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 结构归纳、良基关系与不变式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-1-4.html">2.3 数学归纳法<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/proof-quantifier-dependence.html">4.1 量词顺序与见证依赖<span>数学语言与证明 · 先修</span></a><a class="graph-neighbor" href="../lessons/theoretical-computer-science-4-1.html">4.1 操作语义与求值规则<span>理论计算机科学 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/proof-counterexample-review.html">《数学语言与证明》4.4 构造性存在证明 (constructive existence proof) 与假设独立性 (independence of assumptions)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么可以同时假设左右两棵子树都满足公式？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它们都是严格较小的对象，良基归纳允许使用所有更小子对象的结论，而合并并未循环使用待证大树的性质。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

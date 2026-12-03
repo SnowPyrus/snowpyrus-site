@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.1 数据通路与控制单元 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 数据通路与控制单元</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-2-2.html">2.2 时序电路、寄存器与时钟<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-3-2.html">3.2 指令编码、寻址与访存<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-2-3.html">《计算机组成原理》4.2 处理器流水线 (processor pipeline) 与指令吞吐 (instruction throughput)</a></li><li><a href="../lessons/computer-organization-6-1.html">《计算机组成原理》6.1 内存映射 I/O (memory-mapped I/O)、轮询 (polling) 与中断 (interrupt)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-organization.html">计算机组成原理</a></h2>
+      <details><summary>第 1 章 · 位、机器数与性能</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-1.html"><span class="lesson-number">1.1</span><span>二进制表示、补码与溢出</span></a></li><li><a href="../lessons/computer-organization-1-2.html"><span class="lesson-number">1.2</span><span>定点数、浮点数与舍入</span></a></li><li><a href="../lessons/computer-systems-2-5.html"><span class="lesson-number">1.3</span><span>执行时间、吞吐量与加速比</span></a></li></ol></details><details><summary>第 2 章 · 逻辑与时序电路</summary><ol class="contents"><li><a href="../lessons/computer-organization-2-1.html"><span class="lesson-number">2.1</span><span>逻辑门、布尔运算与组合电路</span></a></li><li><a href="../lessons/computer-systems-2-2.html"><span class="lesson-number">2.2</span><span>时序电路、寄存器与时钟</span></a></li><li><a href="../lessons/computer-organization-2-3.html"><span class="lesson-number">2.3</span><span>有限状态机与时序约束</span></a></li></ol></details><details><summary>第 3 章 · 指令集与汇编</summary><ol class="contents"><li><a href="../lessons/computer-organization-3-1.html"><span class="lesson-number">3.1</span><span>指令集架构与机器状态</span></a></li><li><a href="../lessons/computer-organization-3-2.html"><span class="lesson-number">3.2</span><span>指令编码、寻址与访存</span></a></li><li><a href="../lessons/computer-systems-2-6.html"><span class="lesson-number">3.3</span><span>汇编、栈帧与调用约定</span></a></li></ol></details><details open><summary>第 4 章 · 处理器如何执行指令</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>数据通路与控制单元</span></a></li><li><a href="../lessons/computer-systems-2-3.html"><span class="lesson-number">4.2</span><span>处理器流水线与指令吞吐</span></a></li><li><a href="../lessons/computer-organization-4-3.html"><span class="lesson-number">4.3</span><span>流水线冒险、转发与分支预测</span></a></li></ol></details><details><summary>第 5 章 · 存储层次与地址转换</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-4.html"><span class="lesson-number">5.1</span><span>内存层次结构、局部性与缓存</span></a></li><li><a href="../lessons/computer-organization-5-2.html"><span class="lesson-number">5.2</span><span>缓存映射、替换与写策略</span></a></li><li><a href="../lessons/computer-organization-5-3.html"><span class="lesson-number">5.3</span><span>主存、存储带宽与内存控制器</span></a></li><li><a href="../lessons/computer-organization-5-4.html"><span class="lesson-number">5.4</span><span>内存管理单元与地址转换缓存</span></a></li></ol></details><details><summary>第 6 章 · 设备、输入输出与互连</summary><ol class="contents"><li><a href="../lessons/computer-organization-6-1.html"><span class="lesson-number">6.1</span><span>内存映射 I/O、轮询与中断</span></a></li><li><a href="../lessons/computer-organization-6-2.html"><span class="lesson-number">6.2</span><span>直接内存访问与总线</span></a></li><li><a href="../lessons/computer-organization-6-3.html"><span class="lesson-number">6.3</span><span>设备延迟、存储设备与互连</span></a></li></ol></details><details><summary>第 7 章 · 多核与并行处理器</summary><ol class="contents"><li><a href="../lessons/computer-organization-7-1.html"><span class="lesson-number">7.1</span><span>多核处理器、共享内存与缓存一致性</span></a></li><li><a href="../lessons/computer-organization-7-2.html"><span class="lesson-number">7.2</span><span>单指令多数据与图形处理器</span></a></li><li><a href="../lessons/computer-organization-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与性能证据</span></a></li></ol></details><details><summary>第 8 章 · 现代处理器设计与性能验证</summary><ol class="contents"><li><a href="../lessons/architecture-out-of-order.html"><span class="lesson-number">8.1</span><span>乱序执行、寄存器重命名与重排序缓冲区</span></a></li><li><a href="../lessons/architecture-cache-coherence.html"><span class="lesson-number">8.2</span><span>缓存一致性、MESI 协议与伪共享</span></a></li><li><a href="../lessons/architecture-memory-ordering.html"><span class="lesson-number">8.3</span><span>内存一致性模型、顺序一致性与内存屏障</span></a></li><li><a href="../lessons/architecture-performance-model.html"><span class="lesson-number">8.4</span><span>硬件性能计数、运算强度与 Roofline 模型</span></a></li><li><a href="../lessons/architecture-multicore-study.html"><span class="lesson-number">8.5</span><span>基准实验与归因</span></a></li><li><a href="../lessons/architecture-multicore-study-mastery.html"><span class="lesson-number">8.6</span><span>缓存行所有权与共享写入</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">数据通路与控制单元</a></li><li><a href="#method">读端口、选择器与写使能</a></li><li><a href="#mechanism">加载与存储指令的地址及写回路径</a></li><li><a href="#example">例题 · 加载与加法的数据通路</a></li><li><a href="#exercise">练习 · 存储指令的控制信号</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.1</span> 处理器如何执行指令</p>
+        <h1>数据通路与控制单元</h1>
+        <p class="translation" lang="en">(Datapaths and control units)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-2-2.html">《计算机组成原理》2.2 时序电路 (sequential circuit)、寄存器 (register) 与时钟 (clock)</a></li><li><a href="../lessons/computer-organization-3-2.html">《计算机组成原理》3.2 指令编码 (instruction encoding)、寻址 (addressing) 与访存 (memory access)</a></li></ul></section><p><strong>部件与控制</strong>　数据通路（datapath）连接寄存器、运算器和存储部件，使数值可以在它们之间传递。控制单元根据指令以及必要的条件信号，决定本步选用哪一个输入、执行哪种运算、允许哪些状态写入。同一套连接能执行多种指令，因为控制选择改变了这一次真正生效的状态转移。</p>
+<section class="topic" id="concept"><h2>数据通路与控制单元</h2><div class="formal definition">
+<h3>定义 4.1.1</h3>
+<p>数据通路连接保存操作数的寄存器、执行计算的算术逻辑单元（arithmetic logic unit，ALU）和传送数据的存储接口。ALU 可以执行加法等操作。控制单元选择运算和数据来源，并决定把结果写入何处。</p>
+</div>
+<p>处理器用同一套算术、寄存器和存储部件执行加法与读内存，区别来自数据选择和允许写入的控制信号。</p>
+</section><section class="topic" id="method"><h2>读端口、选择器与写使能</h2><p>沿一次指令标出读寄存器、计算、访存、写回四个可能动作。对没有副作用的总线输出不必写入；写使能错误会改变可见状态。</p>
+<p><strong>沿状态变化推导控制</strong>　以加载为例，指令规定从「基址加偏移」得到的内存位置读值，再将其写入目的寄存器。因此运算器第二输入要选择立即数，地址结果送给存储器，写回选择器选择存储器输出，寄存器写使能有效。存储也需要计算地址，但数据来自源寄存器，最终激活的是存储器写入。控制表中一个无关选择位只有在相应写使能关闭时才真是无关项。</p>
+<p><strong>错误的可观察性</strong>　若测试只用地址和算术结果恰好相等的数据，写回选择器接错后仍可能得到正确数值。区分性测试可令地址为 20，位置 20 存放 73，使地址值和读回值明显不同。再检查目的寄存器以外的寄存器、内存和下一程序计数器，可排除部分错误使能恰好未影响目标寄存器的情形。</p>
+</section><section class="topic" id="mechanism"><h2>加载与存储指令的地址及写回路径</h2><p>两种指令都能把基址和偏移送入加法器。加载随后将地址交给存储器读口，选取读到的数，并打开目的寄存器的写使能。存储则把源寄存器的数据送去内存写口，打开内存写使能，寄存器写使能应关闭。</p>
+<p>若单独观察加法器，二者可能同样输出 108。要区分执行的指令，还得看 108 被送到什么端口、哪个写使能有效，以及写回的数据来自哪条线。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>加载与加法的数据通路</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>在简化处理器中，加载 R2←内存[R1＋8]。R1＝100，地址108处为 45。ALU 与写回端分别给什么？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>ALU 计算地址 108，读内存得到 45；写回选择内存输出，R2 得到 45。若误选 ALU 输出，R2 会是 108。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 存储指令的控制信号</h2><section class="practice">
+<p>存储 R2 到相同地址，原来加载指令的哪些写使能应改变？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>开启内存写、关闭寄存器写。ALU 仍算有效地址，写入的数据来自 R2。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 数据通路与控制单元</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-2-2.html">2.2 时序电路、寄存器与时钟<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-3-2.html">3.2 指令编码、寻址与访存<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-2-3.html">《计算机组成原理》4.2 处理器流水线 (processor pipeline) 与指令吞吐 (instruction throughput)</a></li><li><a href="../lessons/computer-organization-6-1.html">《计算机组成原理》6.1 内存映射 I/O (memory-mapped I/O)、轮询 (polling) 与中断 (interrupt)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何仅核对 ALU 的结果正确不足以验证加载指令？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>地址正确只是中间结果，读口宽度、内存选择和目标寄存器写回也决定最终可见状态。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.6 双二次扩张的中间域 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.6 双二次扩张的中间域</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/algebra-galois-correspondence.html">5.4 Galois 群与基本对应<span>抽象代数 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/abstract-algebra.html">抽象代数</a></h2>
+      <details><summary>第 1 章 · 对称性、群与陪集</summary><ol class="contents"><li><a href="../lessons/mathematics-9-1.html"><span class="lesson-number">1.1</span><span>群、子群与对称性</span></a></li><li><a href="../lessons/algebra-cosets.html"><span class="lesson-number">1.2</span><span>陪集、指数与拉格朗日定理</span></a></li></ol></details><details><summary>第 2 章 · 映射怎样保留运算</summary><ol class="contents"><li><a href="../lessons/mathematics-9-2.html"><span class="lesson-number">2.1</span><span>同态与商群</span></a></li><li><a href="../lessons/algebra-group-action.html"><span class="lesson-number">2.2</span><span>群作用、轨道与稳定子</span></a></li></ol></details><details><summary>第 3 章 · 从环走到域</summary><ol class="contents"><li><a href="../lessons/mathematics-9-3.html"><span class="lesson-number">3.1</span><span>环、域与素数阶有限域</span></a></li><li><a href="../lessons/algebra-quotient-fields.html"><span class="lesson-number">3.2</span><span>多项式环、理想与不可约多项式</span></a></li><li><a href="../lessons/algebra-quotient-ring.html"><span class="lesson-number">3.3</span><span>环同态、商环与四元域的构造</span></a></li></ol></details><details><summary>第 4 章 · 有限域与纠错码</summary><ol class="contents"><li><a href="../lessons/mathematics-9-4.html"><span class="lesson-number">4.1</span><span>代数编码与纠错</span></a></li><li><a href="../lessons/algebra-coding-syndromes.html"><span class="lesson-number">4.2</span><span>生成矩阵、校验矩阵与伴随式</span></a></li></ol></details><details open><summary>第 5 章 · 有限群与 Galois 理论</summary><ol class="contents"><li><a href="../lessons/algebra-sylow.html"><span class="lesson-number">5.1</span><span>Sylow 定理、正规化子与共轭作用</span></a></li><li><a href="../lessons/algebra-field-extensions.html"><span class="lesson-number">5.2</span><span>域扩张、极小多项式与塔式定理</span></a></li><li><a href="../lessons/algebra-splitting-fields.html"><span class="lesson-number">5.3</span><span>分裂域、正规扩张与可分性</span></a></li><li><a href="../lessons/algebra-galois-correspondence.html"><span class="lesson-number">5.4</span><span>Galois 群与基本对应</span></a></li><li><a href="../lessons/algebra-structure-proof.html"><span class="lesson-number">5.5</span><span>根式可解性与可解群</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.6</span><span>双二次扩张的中间域</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">双二次扩张的自同构与固定域</a></li><li><a href="#example">例题 · 双二次扩张的中间域</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.6</span> 有限群与 Galois 理论</p>
+        <h1>双二次扩张的中间域</h1>
+        <p class="translation" lang="en">(intermediate fields of a biquadratic extension)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/algebra-galois-correspondence.html">《抽象代数》5.4 Galois 群 (Galois group) 与基本对应 (fundamental correspondence)</a></li></ul></section><p><strong>独立平方类</strong>　在特征不为二的基域 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span> 上，若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo>&#x0002C;</mo><mi>a</mi><mi>b</mi></mrow></math></span> 均非平方，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo>&#x0003D;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><msqrt><mi>a</mi></msqrt><mo>&#x0002C;</mo><msqrt><mi>b</mi></msqrt><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是四次双二次扩张。两根号的符号可独立翻转，给出四个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span> 自同构，Galois 群同构于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mn>2</mn></msub><mo>&#x000D7;</mo><msub><mi>C</mi><mn>2</mn></msub></mrow></math></span>。</p>
+<section class="topic" id="method"><h2>双二次扩张的自同构与固定域</h2><p><strong>次数为何为四</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mi>b</mi></msqrt></mrow></math></span> 已在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo stretchy="false">&#x00028;</mo><msqrt><mi>a</mi></msqrt><mo stretchy="false">&#x00029;</mo></mrow></math></span> 中，可写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0002B;</mo><mi>v</mi><msqrt><mi>a</mi></msqrt></mrow></math></span>。平方后由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002C;</mo><msqrt><mi>a</mi></msqrt></mrow></math></span> 线性无关及特征不为二，得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mi>v</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 为平方，若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x0002F;</mo><mi>a</mi><mo>&#x0003D;</mo><msup><mi>v</mi><mn>2</mn></msup></mrow></math></span>，进而 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>b</mi></mrow></math></span> 为平方。都与假设矛盾。因此第二个根号确实再带来二次扩张，通过塔式公式总次数为四。若任一独立性条件失败，列举中间域时必须先降低次数。</p>
+<p><strong>从固定元素列全中间域</strong>　在基 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002C;</mo><msqrt><mi>a</mi></msqrt><mo>&#x0002C;</mo><msqrt><mi>b</mi></msqrt><mo>&#x0002C;</mo><msqrt><mrow><mi>a</mi><mi>b</mi></mrow></msqrt></mrow></math></span> 下，只翻 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mi>a</mi></msqrt></mrow></math></span> 的自同构固定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x0002B;</mo><mi>F</mi><msqrt><mi>b</mi></msqrt></mrow></math></span>。只翻 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mi>b</mi></msqrt></mrow></math></span> 固定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x0002B;</mo><mi>F</mi><msqrt><mi>a</mi></msqrt></mrow></math></span>。同时翻两者固定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x0002B;</mo><mi>F</mi><msqrt><mrow><mi>a</mi><mi>b</mi></mrow></msqrt></mrow></math></span>。群中恰有三个二阶子群，除平凡子群和全群外没有其他子群，由 Galois 对应已经列全严格中间域。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x0002F;</mo><mi>a</mi></mrow></math></span> 为基域的平方，则两根号彼此只差基域因子，扩张并非四次，独立变号的论证会强行引入不存在的自同构。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>双二次扩张的中间域</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo>=</mo><mi>ℚ</mi><mo stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><mo>,</mo><msqrt><mn>3</mn></msqrt><mo stretchy="false">)</mo></mrow></math></span>。求所有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℚ</mi><mo>⊊</mo><mi>K</mi><mo>⊊</mo><mi>E</mi></mrow></math></span>。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>3</mn></msqrt><mo>&#x0003D;</mo><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><msqrt><mn>2</mn></msqrt></mrow></math></span>（<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi></mrow></math></span> 有理），平方给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>a</mi><mi>b</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，两种情形都要求有理数平方为 3 或 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，不可能，故扩张次数 4。只翻 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math></span> 固定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℚ</mi><mo stretchy="false">(</mo><msqrt><mn>3</mn></msqrt><mo stretchy="false">)</mo></mrow></math></span>，只翻 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>3</mn></msqrt></mrow></math></span> 固定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℚ</mi><mo stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><mo stretchy="false">)</mo></mrow></math></span>，两者同翻固定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℚ</mi><mo stretchy="false">(</mo><msqrt><mn>6</mn></msqrt><mo stretchy="false">)</mo></mrow></math></span>。三者各次数 2，对应完三个阶二子群。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℚ</mi><mo stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><mo>+</mo><msqrt><mn>3</mn></msqrt><mo stretchy="false">)</mo></mrow></math></span> 会是第四个二次中间域吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不会。因 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msqrt><mn>3</mn></msqrt><mo>&#x0002B;</mo><msqrt><mn>2</mn></msqrt><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msqrt><mn>3</mn></msqrt><mo>&#x02212;</mo><msqrt><mn>2</mn></msqrt><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，其逆给出差，和差相加减可分别恢复两根，所生成的是整个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math></span>。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.6 双二次扩张的中间域</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/algebra-galois-correspondence.html">5.4 Galois 群与基本对应<span>抽象代数 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>若误选 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt><mo>&#x0002C;</mo><msqrt><mn>8</mn></msqrt></mrow></math></span> 做例子，会在哪一步破坏计数？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>二者平方类相关，第二根已在第一扩张中，无法独立变号，扩张仅二次。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

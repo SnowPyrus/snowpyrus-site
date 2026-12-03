@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.5 数据库验证报告与故障复核 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.5 数据库验证报告与故障复核</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-aries.html">7.3 ARIES 恢复算法、日志序列号与补偿日志记录<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/database-benchmark-design.html">7.4 工作负载建模、并发基准与尾部延迟<span>数据库系统 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
+      <details><summary>第 1 章 · 从业务记录到关系查询</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-1.html"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="../lessons/database-relational-algebra.html"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="../lessons/computer-systems-6-7.html"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="../lessons/database-pages.html"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="../lessons/database-buffer-pool.html"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details><summary>第 3 章 · 查询怎样执行并选计划</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="../lessons/database-operators.html"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-3.html"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="../lessons/database-serializability.html"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="../lessons/database-locking.html"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="../lessons/computer-systems-6-5.html"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-4.html"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="../lessons/database-write-ahead-logging.html"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="../lessons/database-capstone.html"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details open><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="../lessons/database-snapshot-isolation.html"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="../lessons/database-aries.html"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="../lessons/database-engine-evidence-mastery.html"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">数据库验证报告与故障复核</a></li><li><a href="#method">已确认、已拒绝与结果未明的操作</a></li><li><a href="#mechanism">业务标识、恢复快照与核对规则</a></li><li><a href="#example">例题 · 已确认写入的恢复见证</a></li><li><a href="#exercise">练习 · 同标识重试的可见结果</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.5</span> 查询、事务与恢复的验证</p>
+        <h1>数据库验证报告与故障复核</h1>
+        <p class="translation" lang="en">(Database Validation and Failure Review)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/database-aries.html">《数据库系统》7.3 ARIES 恢复算法 (ARIES recovery)、日志序列号 (log sequence number, LSN) 与补偿日志记录 (compensation log record)</a></li><li><a href="../lessons/database-benchmark-design.html">《数据库系统》7.4 工作负载建模 (workload modeling)、并发基准 (concurrency benchmark) 与尾部延迟 (tail latency)</a></li></ul></section><p><strong>故障判读</strong>　数据库验证报告应把客户端收到的回复、数据库最终可见状态和崩溃恢复后的持久状态区分开。无回复不等于事务一定回滚，查询看到结果也未必证明故障后仍能找回。判定范围取决于每项观测所在的时间、节点与隔离视图。</p>
+<section class="topic" id="concept"><h2>数据库验证报告与故障复核</h2><div class="formal definition">
+<h3>定义 7.5.1</h3>
+<p>验证报告把业务不变式、实验安排、观测和结论连接起来。故障复核需要区分已确认提交、明确回滚与结果未知的事务，保留第三类以免误判。</p>
+</div>
+<p>一项实验报告“所有记录均可恢复”，复核者需要原始输入、提交边界及重启后的查询，才能判断这句话覆盖哪个故障模型。</p>
+</section><section class="topic" id="method"><h2>已确认、已拒绝与结果未明的操作</h2><p>为事务分配可追踪编号，记录确认时刻、故障注入点和持久化配置。重启后按编号检查结果、唯一性与总量，再用最短可复现轨迹定位违反的承诺。</p>
+<p>设操作分为已确认成功集合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span>、已明确回滚集合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span> 和超时未明集合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span>。若系统承诺已确认写入持久，恢复后应逐个核对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> 的业务效果。对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span> 检查相应效果未提交；对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span> 则在正确的读取位置与时间核实每个操作的业务标识。将 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span> 全部当作失败会漏报合法提交，全部当作成功又会把未执行操作算成丢失。</p>
+<p>还应说明是否存在并发撤销、后台补偿、异步复制或读取旧快照等允许变化。若它们会改变最终观察，只对账某一列总金额并不足以给每笔操作定性。用唯一的操作标识和独立业务流水先做逐项匹配，再聚合数量，可避免恰有一笔重复与另一笔缺失相抵消。</p>
+</section><section class="topic" id="mechanism"><h2>业务标识、恢复快照与核对规则</h2><p>依请求号将故障前记录分为已成功确认、明确中止、无确定响应三类。对承诺持久的已确认写，重启后必须查到；中止写不能当成成功；未知请求则先查状态，再决定能否以原标识重试。检查总行数即使正确，也可能掩盖一个已确认请求丢失、另一个请求重复，因此还要逐号验唯一性与内容。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>已确认写入的恢复见证</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>A 在崩溃前获持久提交确认，B 已明确回滚，C 已发送但客户未收到任何结果。重启后 A 在、B 不在、C 在。按故障前的承诺分别评估 A、B、C，哪一项不能仅凭“无响应”判为错误？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>A 与 B 符合承诺。C 的结果曾未知，它可能已提交而回复遗失；需查事务标识与提交证据，不能仅凭无回复判异常。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 同标识重试的可见结果</h2><section class="practice">
+<p>若客户以新编号盲目重发同一业务动作，会造成什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>旧 C 已在库中，新编号可能再执行一次。应设计业务幂等键或按原标识核验结果后恢复。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.5 数据库验证报告与故障复核</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-aries.html">7.3 ARIES 恢复算法、日志序列号与补偿日志记录<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/database-benchmark-design.html">7.4 工作负载建模、并发基准与尾部延迟<span>数据库系统 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>一百次随机断电都通过可证明所有崩溃点吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>仅覆盖这些样本。需说明覆盖的持久状态、设备假设和注入粒度，并针对关键排序边界补充定向测试或证明。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

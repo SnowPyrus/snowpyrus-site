@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 超文本传输协议与传输层安全 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 超文本传输协议与传输层安全</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-1.html">1.1 请求、响应与协议<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-2-1.html">2.1 域名系统、递归查询与缓存<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-3-1.html">3.1 端口、传输控制协议与用户数据报协议<span>计算机网络 · 延伸</span></a><a class="graph-neighbor" href="../lessons/computer-networks-7-1.html">7.1 身份验证、证书链与加密通道<span>计算机网络 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-8-1.html">《计算机基础与系统》3.1 语义化页面 (semantic HTML)、样式 (CSS) 与可访问性 (accessibility)</a></li><li><a href="../lessons/computer-systems-8-3.html">《计算机基础与系统》3.3 应用接口 (application programming interface, API) 与会话 (session)</a></li><li><a href="../lessons/computer-systems-10-1.html">《计算机基础与系统》4.1 威胁建模 (threat modeling) 与信任边界 (trust boundary)</a></li><li><a href="../lessons/computer-networks-2-3.html">《计算机网络》2.3 HTTP 缓存 (HTTP caching)、代理 (proxy) 与内容分发网络 (content delivery network, CDN)</a></li><li><a href="../lessons/computer-systems-4-7.html">《计算机网络》6.3 连接复用 (connection reuse)、保活探测 (keepalive) 与连接池 (connection pool)</a></li><li><a href="../lessons/computer-systems-4-4.html">《计算机网络》6.4 网络诊断 (network diagnostics)、抓包 (packet capture) 与时延分解 (latency breakdown)</a></li><li><a href="../lessons/computer-networks-7-1.html">《计算机网络》7.1 身份验证 (authentication)、证书链 (certificate chain) 与加密通道 (encrypted channel)</a></li><li><a href="../lessons/network-end-to-end-diagnosis.html">《计算机网络》8.4 端到端测量 (end-to-end measurement)、握手时延 (handshake latency) 与假设驱动排障 (hypothesis-driven diagnosis)</a></li><li><a href="../lessons/ai-infrastructure-4-2.html">《AI 工程基础设施》4.2 在线推理 (online inference) 与批量推理 (batch inference)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-1.html"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="../lessons/computer-networks-1-3.html"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details open><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="../lessons/computer-networks-2-1.html"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="../lessons/computer-networks-2-3.html"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="../lessons/computer-networks-4-1.html"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="../lessons/computer-networks-4-2.html"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="../lessons/computer-networks-4-3.html"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="../lessons/computer-networks-4-4.html"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="../lessons/computer-networks-5-1.html"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="../lessons/computer-networks-5-3.html"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-5.html"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="../lessons/computer-systems-4-7.html"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="../lessons/computer-systems-4-4.html"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="../lessons/computer-networks-7-1.html"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="../lessons/network-congestion-analysis.html"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="../lessons/network-end-to-end-diagnosis.html"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="../lessons/network-protocol-study-mastery.html"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">超文本传输协议与传输层安全</a></li><li><a href="#method">HTTP 方法语义与 TLS 通道建立</a></li><li><a href="#mechanism">连接、身份验证及应用响应的观测</a></li><li><a href="#example">例题 · 传输故障与应用故障的定位</a></li><li><a href="#exercise">练习 · 复用连接的多次请求</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 应用层与 Web</p>
+        <h1>超文本传输协议与传输层安全</h1>
+        <p class="translation" lang="en">(HTTP and TLS)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-4-1.html">《计算机网络》1.1 请求 (request)、响应 (response) 与协议 (protocol)</a></li><li><a href="../lessons/computer-networks-2-1.html">《计算机网络》2.1 域名系统 (Domain Name System, DNS)、递归查询 (recursive query) 与缓存 (cache)</a></li></ul></section><p><strong>语义与通道</strong>　HTTP 描述资源请求、方法、状态码和响应表示。TLS 在其上承载的通信双方之间建立受保护通道，并按具体配置进行身份认证。理解 HTTPS 要同时追踪哪一端通过了什么认证，以及应用如何解释通道里的请求和响应。</p>
+<section class="topic" id="concept"><h2>超文本传输协议与传输层安全</h2><div class="formal definition">
+<h3>定义 2.2.1</h3>
+<p>HTTP 定义方法、目标、字段、状态与表示。TLS 为连接协商密钥、验证相应身份并保护记录的机密性和完整性；HTTPS 在受保护通道内传 HTTP。</p>
+</div>
+<p>浏览器向站点请求一张页面，需要同时解决“想要什么表示”与“怎样保护途中消息”两个问题。</p>
+</section><section class="topic" id="method"><h2>HTTP 方法语义与 TLS 通道建立</h2><p>按解析、连接、TLS 验证、HTTP 请求、响应的顺序读时间线。证书检查涉及名称、可信路径和有效期。含 HTTP 状态码的服务器回复说明应用交换已经推进到相应层次。</p>
+<p>在常见基于 TCP 的 HTTPS 连接中，连通到目标端口后仍需进行 TLS 协商，核对服务身份，随后才能发送或解释受保护的 HTTP 消息。服务返回 404 可以说明这次交易已到达能够解释 HTTP 的一端，却不能说明所请求的资源存在。相反，连接超时或证书验证失败时，往往还没有来自应用的状态码。HTTP/3 的传输组织不同，应按相应的连接事件观察。<a href="https://www.rfc-editor.org/rfc/rfc9110">HTTP 语义</a> <a href="https://www.rfc-editor.org/rfc/rfc8446#section-4">TLS 1.3 握手</a></p>
+<p>如果代理终止了客户端的 TLS 连接，客户端认证的是这一受认可的 TLS 对端。代理到源服务的下一段通道使用什么身份和保护，需要单独核验。因而「浏览器显示安全连接」可作为该段传输的证据，不能替代对源应用的业务授权或数据处理检查。</p>
+</section><section class="topic" id="mechanism"><h2>连接、身份验证及应用响应的观测</h2><p>若日志给出 IP 已解析、传输连接已建立、证书名称验证失败，便可定位到服务身份阶段。若已收到该 HTTPS 连接中的 HTTP 404，则至少已完成产生该应用响应所需的前序通信；404 的含义是本次请求的资源处理结果，不能倒推域名解析失败。存在代理时还要问是谁生成了该响应。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>传输故障与应用故障的定位</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>甲连接时报告证书名称不匹配；乙获得站点返回的 404。各自应检查哪里？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>甲应核对访问名称与服务配置的证书身份，尚不能把故障归于资源路径。乙已取得 HTTP 回复，应核对路径与资源发布状态。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 复用连接的多次请求</h2><section class="practice">
+<p>同一条已建立的安全连接上再请求图片，每次还要一整轮新握手吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>连接可复用时可以直接发送新的 HTTP 请求；实际并发与复用方式依 HTTP 版本和会话状态而定。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 超文本传输协议与传输层安全</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-1.html">1.1 请求、响应与协议<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-2-1.html">2.1 域名系统、递归查询与缓存<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-3-1.html">3.1 端口、传输控制协议与用户数据报协议<span>计算机网络 · 延伸</span></a><a class="graph-neighbor" href="../lessons/computer-networks-7-1.html">7.1 身份验证、证书链与加密通道<span>计算机网络 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-8-1.html">《计算机基础与系统》3.1 语义化页面 (semantic HTML)、样式 (CSS) 与可访问性 (accessibility)</a></li><li><a href="../lessons/computer-systems-8-3.html">《计算机基础与系统》3.3 应用接口 (application programming interface, API) 与会话 (session)</a></li><li><a href="../lessons/computer-systems-10-1.html">《计算机基础与系统》4.1 威胁建模 (threat modeling) 与信任边界 (trust boundary)</a></li><li><a href="../lessons/computer-networks-2-3.html">《计算机网络》2.3 HTTP 缓存 (HTTP caching)、代理 (proxy) 与内容分发网络 (content delivery network, CDN)</a></li><li><a href="../lessons/computer-systems-4-7.html">《计算机网络》6.3 连接复用 (connection reuse)、保活探测 (keepalive) 与连接池 (connection pool)</a></li><li><a href="../lessons/computer-systems-4-4.html">《计算机网络》6.4 网络诊断 (network diagnostics)、抓包 (packet capture) 与时延分解 (latency breakdown)</a></li><li><a href="../lessons/computer-networks-7-1.html">《计算机网络》7.1 身份验证 (authentication)、证书链 (certificate chain) 与加密通道 (encrypted channel)</a></li><li><a href="../lessons/network-end-to-end-diagnosis.html">《计算机网络》8.4 端到端测量 (end-to-end measurement)、握手时延 (handshake latency) 与假设驱动排障 (hypothesis-driven diagnosis)</a></li><li><a href="../lessons/ai-infrastructure-4-2.html">《AI 工程基础设施》4.2 在线推理 (online inference) 与批量推理 (batch inference)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>通道加密能否证明响应中的商品总价正确？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它保护传输并绑定已验证的对端，业务计算和授权仍由应用保证。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

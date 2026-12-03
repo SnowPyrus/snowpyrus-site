@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.4 模型检查、公平性条件与失败回放 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.4 模型检查、公平性条件与失败回放</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-raft-invariants.html">7.2 日志匹配、领导者完备性与提交条件<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/theoretical-computer-science-5-2.html">5.2 模型检查与反例轨迹<span>理论计算机科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/theoretical-computer-science-5-1.html">5.1 状态转移系统与时序逻辑<span>理论计算机科学 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/theoretical-computer-science-5-2.html">《理论计算机科学》5.2 模型检查 (model checking) 与反例轨迹 (counterexample trace)</a></li><li><a href="../lessons/distributed-service-proof.html">《分布式系统》7.6 协议验收 (protocol acceptance) 与证据对应 (evidence traceability)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details open><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">模型检查、公平性条件与失败回放</a></li><li><a href="#method">可达状态、循环见证与公平性</a></li><li><a href="#mechanism">从抽象反例到可重放执行</a></li><li><a href="#example">例题 · 持续待投递消息的公平性</a></li><li><a href="#exercise">练习 · 间歇可执行动作的公平条件</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.4</span> 分布式协议的正确性与故障验证</p>
+        <h1>模型检查、公平性条件与失败回放</h1>
+        <p class="translation" lang="en">(Model Checking Fairness and Replay)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/distributed-raft-invariants.html">《分布式系统》7.2 日志匹配 (log matching)、领导者完备性 (leader completeness) 与提交条件 (commit condition)</a></li><li><a href="../lessons/theoretical-computer-science-5-2.html">《理论计算机科学》5.2 模型检查 (model checking) 与反例轨迹 (counterexample trace)</a></li></ul></section><p><strong>模型检查</strong>　模型检查（model checking）在给定状态空间和转移关系中系统地枚举可达行为。安全性失败可由抵达坏状态的有限轨迹见证。许多有限状态系统的活性失败则由一段前缀加反复经过的循环见证，因此判断时还须检查该循环是否满足规约的公平性假设。</p>
+<section class="topic" id="concept"><h2>模型检查、公平性条件与失败回放</h2><div class="formal definition">
+<h3>定义 7.4.1</h3>
+<p>弱公平要求持续启用的动作最终执行；强公平可要求反复启用的动作最终执行。有限模型检验需给出节点、消息队列、重试次数等界，回放应保留导致反例的事件顺序。</p>
+</div>
+<p>状态机模型中的一条无限自环究竟是协议活性缺陷，还是模型允许调度器永远不运行某个动作，要看公平条件。</p>
+</section><section class="topic" id="method"><h2>可达状态、循环见证与公平性</h2><p>记录初态、选择了哪个节点或消息、时钟/超时与故障选择。对活性反例保存前缀和可重复循环，并验证循环符合公平条件。</p>
+<p>判断一个等待环究竟违反何种性质，可以先用<a href="theoretical-computer-science-5-1.html">时序逻辑的请求与回复例子</a>写清要求的量词。</p>
+<p><strong>公平条件</strong>　弱公平要求一个从某时刻起一直可执行的动作不能永远不执行；强公平进一步限制无限次反复可执行的动作。若请求只在间歇性时刻可以发送，弱公平未必能排除永远错过窗口的执行。把弱公平写成强公平会删掉真实系统可能出现的轨迹。</p>
+<p>回放应保留消息送达顺序、操作参数、选择分支及故障位置，并标注抽象动作分别对应实现的哪些可见步骤。有限模型只覆盖所选节点数、队列上界与数据域；要把结果推广，另需证明抽象保留相关坏行为或为任意规模提供归纳论证。</p>
+</section><section class="topic" id="mechanism"><h2>从抽象反例到可重放执行</h2><p>有限轨迹可以说明当前还未回复，却无法区分下一步会回复与永不回复。对有限状态模型，常记录一段到达等待状态的前缀，再给能无限重复的循环，并在循环各位置检查允许的调度。弱公平仅排除某动作持续可用却永不运行；若动作只间歇可用，则还须判断是否真正满足所采用的更强公平假设。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>持续待投递消息的公平性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>队列中消息 m 不会消失，接收动作持续启用，但模型永远只执行本地空动作。该无限轨迹是否反驳最终送达？比较不设公平与对接收动作设弱公平的结论。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>无公平时这是一直不投递的合法反例；若已假定对该接收动作弱公平，这条无限执行被排除。应确认真实环境能否满足对应假设。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 间歇可执行动作的公平条件</h2><section class="practice">
+<p>动作每隔一步才启用，弱公平足以强迫它被选吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不一定，因它未持续启用。若业务确需此保证，要用更强公平或改变协议使动作持续可用。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.4 模型检查、公平性条件与失败回放</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-raft-invariants.html">7.2 日志匹配、领导者完备性与提交条件<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/theoretical-computer-science-5-2.html">5.2 模型检查与反例轨迹<span>理论计算机科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/theoretical-computer-science-5-1.html">5.1 状态转移系统与时序逻辑<span>理论计算机科学 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/theoretical-computer-science-5-2.html">《理论计算机科学》5.2 模型检查 (model checking) 与反例轨迹 (counterexample trace)</a></li><li><a href="../lessons/distributed-service-proof.html">《分布式系统》7.6 协议验收 (protocol acceptance) 与证据对应 (evidence traceability)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>随机种子相同为何仍可能无法逐步回放？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>外部 I/O、线程调度及墙钟也可能影响选择。可靠回放需记录或控制这些非确定源。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.4 模型风险、离散对冲误差与价差检验 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 模型风险、离散对冲误差与价差检验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-numerical-pricing.html">5.2 定价偏微分方程、有限差分与终端支付<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/derivatives-calibration-validation.html">5.3 波动率拟合、校准目标与留出报价<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/derivatives-greeks.html">4.1 希腊字母、Delta 对冲与 Gamma 风险<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-2-6.html">8.7 选读 · 期权对冲回测与对冲误差<span>量化研究 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/quantitative-research-2-6.html">《量化研究》8.7 选读 · 期权对冲回测 (option hedging backtest) 与对冲误差 (hedging error)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/financial-derivatives.html">金融衍生品</a></h2>
+      <details><summary>第 1 章 · 从合约读出到期支付</summary><ol class="contents"><li><a href="../lessons/derivatives-payoffs.html"><span class="lesson-number">1.1</span><span>标的资产、多头与空头及到期支付</span></a></li><li><a href="../lessons/derivatives-forward-pricing.html"><span class="lesson-number">1.2</span><span>远期、交割价与持有成本</span></a></li><li><a href="../lessons/derivatives-futures-margin.html"><span class="lesson-number">1.3</span><span>期货、每日盯市与保证金</span></a></li><li><a href="../lessons/derivatives-futures-hedging.html"><span class="lesson-number">1.4</span><span>现货敞口的期货套保、基差风险与最小方差套保比率</span></a></li></ol></details><details><summary>第 2 章 · 互换、期权与价格关系</summary><ol class="contents"><li><a href="../lessons/derivatives-swap-pricing.html"><span class="lesson-number">2.1</span><span>利率互换与固定端和浮动端</span></a></li><li><a href="../lessons/derivatives-option-parity.html"><span class="lesson-number">2.2</span><span>看涨期权、看跌期权与看跌–看涨平价</span></a></li><li><a href="../lessons/derivatives-binomial.html"><span class="lesson-number">2.3</span><span>二叉树定价、风险中性概率与提前行权</span></a></li></ol></details><details><summary>第 3 章 · 连续时间定价</summary><ol class="contents"><li><a href="../lessons/derivatives-continuous-hedge.html"><span class="lesson-number">3.1</span><span>几何布朗运动与动态复制</span></a></li><li><a href="../lessons/derivatives-bsm.html"><span class="lesson-number">3.2</span><span>Black–Scholes–Merton 定价与隐含波动率</span></a></li></ol></details><details><summary>第 4 章 · 敏感度、对冲与模型边界</summary><ol class="contents"><li><a href="../lessons/derivatives-greeks.html"><span class="lesson-number">4.1</span><span>希腊字母、Delta 对冲与 Gamma 风险</span></a></li><li><a href="../lessons/derivatives-vol-surface.html"><span class="lesson-number">4.2</span><span>波动率微笑、波动率曲面与模型风险</span></a></li></ol></details><details open><summary>第 5 章 · 定价模型、校准与误差检验</summary><ol class="contents"><li><a href="../lessons/derivatives-static-arbitrage-check.html"><span class="lesson-number">5.1</span><span>静态无套利、行权价凸性与价差边界</span></a></li><li><a href="../lessons/derivatives-numerical-pricing.html"><span class="lesson-number">5.2</span><span>定价偏微分方程、有限差分与终端支付</span></a></li><li><a href="../lessons/derivatives-calibration-validation.html"><span class="lesson-number">5.3</span><span>波动率拟合、校准目标与留出报价</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>模型风险、离散对冲误差与价差检验</span></a></li><li><a href="../lessons/derivatives-model-comparison-mastery.html"><span class="lesson-number">5.5</span><span>可成交报价下的蝶式价差</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">自融资对冲与路径损益</a></li><li><a href="#derivation">相同初始资金的策略比较</a></li><li><a href="#example">同价模型的不同对冲头寸</a></li><li><a href="#exercise">反向价格路径的误差</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.4</span> 定价模型、校准与误差检验</p>
+        <h1>模型风险、离散对冲误差与价差检验</h1>
+        <p class="translation" lang="en">(Discrete Hedging and Model Comparison)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/derivatives-numerical-pricing.html">《金融衍生品》5.2 定价偏微分方程 (pricing PDE)、有限差分 (finite difference) 与终端支付 (terminal payoff)</a></li><li><a href="../lessons/derivatives-calibration-validation.html">《金融衍生品》5.3 波动率拟合 (volatility fitting)、校准目标 (calibration objective) 与留出报价 (held-out quote)</a></li><li><a href="../lessons/derivatives-greeks.html">《金融衍生品》4.1 希腊字母 (Greeks)、Delta 对冲 (delta hedging) 与 Gamma 风险 (gamma risk)</a></li></ul></section><p><strong>模型比较</strong>　两个定价模型可以拟合同一个初始报价，却给出不同 Delta 和对冲误差。若目标是评价风险管理，比较对象应是用相同初始资金、沿同一后续价格路径执行的完整策略，包括每次调仓、利息与交易费用。</p>
+<section class="topic" id="method"><h2>自融资对冲与路径损益</h2><p>卖出一份期权收权利金，按各模型 Delta 买股票，剩余额记现金。下一次调仓只从现金融资，计入利息、股息和费用。到期净值减去应付支付即对冲损益。并列比较报价误差、买卖区间和样本外对冲损益分布，避免用同一批训练报价挑赢家。</p>
+<p><strong>自融资递推</strong>　在无股息、无交易费的离散模型中，期初财富为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mi>t</mi></msub></mrow></math></span>、持有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x00394;</mi><mi>t</mi></msub></mrow></math></span> 股，则余款 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mi>t</mi></msub><mo>&#x02212;</mo><msub><mi>&#x00394;</mi><mi>t</mi></msub><msub><mi>S</mi><mi>t</mi></msub></mrow></math></span> 存入现金账户。下一时点调仓前组合价值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x00394;</mi><mi>t</mi></msub><msub><mi>S</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>V</mi><mi>t</mi></msub><mo>&#x02212;</mo><msub><mi>&#x00394;</mi><mi>t</mi></msub><msub><mi>S</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>r</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。将这个值作为下次资金起点，终端再减合同应付额，才能得到真实策略误差。若每次都用模型公允价重置本金，就等于注入或抽走未登记的现金，误差较小也不能证明对冲更好。</p>
+</section><section class="topic" id="derivation"><h2>相同初始资金的策略比较</h2><p>期权卖方初始收 8；买 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 股股票要付 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mi>h</mi></mrow></math></span>，差额只能靠现金账户，故现金是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8</mn><mo>&#x02212;</mo><mn>100</mn><mi>h</mi></mrow></math></span>，为负即表示借款。假定借贷无息、期内不调仓，到期实际剩余为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8</mn><mo>&#x02212;</mo><mn>100</mn><mi>h</mi><mo>&#x0002B;</mo><mi>h</mi><msub><mi>S</mi><mi>T</mi></msub><mo>&#x02212;</mo><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mi>S</mi><mi>T</mi></msub><mo>&#x02212;</mo><mn>100</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。把两个模型的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 分别代入，既能读出正负方向，也能看到两模型的损益差只取决于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>h</mi><mi>B</mi></msub><mo>&#x02212;</mo><msub><mi>h</mi><mi>A</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>S</mi><mi>T</mi></msub><mo>&#x02212;</mo><mn>100</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。同报一个价格并不约束它们给出的持股数相等。</p>
+</section><section class="topic" id="example"><h2>同价模型的不同对冲头寸</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>两模型都把看涨定为 8，现货 100，行权价 100，利率为零。卖出期权后，模型 A 买 0.5 股，B 买 0.7 股，此后到期前不调仓。终价 110。分别追踪两组股票和现金，到期支付看涨义务后各剩多少？同报 8 是否足以确定对冲结果？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>现金分别为 −42、−62。到期组合价值分别为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>55</mn><mo>&#x02212;</mo><mn>42</mn><mo>&#x0003D;</mo><mn>13</mn></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>77</mn><mo>&#x02212;</mo><mn>62</mn><mo>&#x0003D;</mo><mn>15</mn></mrow></math></span>，减支付 10，损益为 +3、+5。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>反向价格路径的误差</h2><section class="practice">
+<h3>练习</h3>
+<p>若另一条测试路径的终价为 90，仍不调仓，计算两组头寸的到期损益。两次比较给出的模型排序是否相同？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>期权支付零，A 的损益为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>45</mn><mo>&#x02212;</mo><mn>42</mn><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span>，B 为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>63</mn><mo>&#x02212;</mo><mn>62</mn><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>。终价 110 时 B 的损益高于 A，终价 90 时顺序反转。单一路径上余下的现金无法确定哪个模型在一组路径上的对冲误差更小。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 模型风险、离散对冲误差与价差检验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-numerical-pricing.html">5.2 定价偏微分方程、有限差分与终端支付<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/derivatives-calibration-validation.html">5.3 波动率拟合、校准目标与留出报价<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/derivatives-greeks.html">4.1 希腊字母、Delta 对冲与 Gamma 风险<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-2-6.html">8.7 选读 · 期权对冲回测与对冲误差<span>量化研究 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/quantitative-research-2-6.html">《量化研究》8.7 选读 · 期权对冲回测 (option hedging backtest) 与对冲误差 (hedging error)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何用成交价购入对冲股票会影响结论？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>两模型交易量不同，手续费和买卖价差不同；假定都能按中间价成交可能偏爱换手较高的策略。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

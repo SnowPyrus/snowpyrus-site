@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.3 装载因子、期望查找成本与哈希假设 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.3 装载因子、期望查找成本与哈希假设</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-3.html">2.3 散列表与冲突<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-2.html">2.1 随机变量、期望与方差<span>概率论 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-2-3.html">《数据结构与算法》2.3 散列表 (hash table) 与冲突 (collision)</a></li><li><a href="../lessons/dsa-implementation-study.html">《数据结构与算法》7.5 差分检验 (differential testing)、最坏情形负载 (worst-case workload) 与性能基准 (performance benchmark)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-structures-and-algorithms.html">数据结构与算法</a></h2>
+      <details><summary>第 1 章 · 怎样分析一个算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>输入规模与渐近复杂度</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>循环不变式与终止性</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>递归与分治</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>递归树与主定理</span></a></li></ol></details><details><summary>第 2 章 · 线性结构与查找</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>数组与链表</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>栈与队列</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>散列表与冲突</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>双端队列与滑动窗口</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>位运算、位图与位集</span></a></li></ol></details><details><summary>第 3 章 · 树、优先级与有序数据</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>有序数组的二分查找、二叉搜索树与树遍历</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>堆与优先队列</span></a></li><li><a href="../lessons/dsa-comparison-sorts.html"><span class="lesson-number">3.3</span><span>归并排序与快速排序的稳定性、额外空间和最坏时间</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-3.html"><span class="lesson-number">3.4</span><span>比较排序的决策树与最坏情形下界</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-4.html"><span class="lesson-number">3.5</span><span>计数排序与基数排序</span></a></li></ol></details><details><summary>第 4 章 · 经典算法设计方法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>贪心算法与交换论证</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>动态规划与状态转移</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>回溯与剪枝</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>编辑距离与解的重建</span></a></li></ol></details><details><summary>第 5 章 · 图算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>广度优先搜索与深度优先搜索</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>拓扑排序与有向无环图</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>最短路径与 Dijkstra 算法</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>并查集与最小生成树</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>二分图、割点与图结构校验</span></a></li></ol></details><details><summary>第 6 章 · 字符串、索引与综合练习</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>模式匹配与前缀函数</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>字典树与前缀索引</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>区间处理与扫描线</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与算法验证</span></a></li></ol></details><details open><summary>第 7 章 · 数据结构设计与复杂度证据</summary><ol class="contents"><li><a href="../lessons/dsa-amortized-certificate.html"><span class="lesson-number">7.1</span><span>势能法、摊还复杂度与扩容策略</span></a></li><li><a href="../lessons/dsa-union-find-bounds.html"><span class="lesson-number">7.2</span><span>路径压缩、按秩合并与并查集复杂度</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.3</span><span>装载因子、期望查找成本与哈希假设</span></a></li><li><a href="../lessons/dsa-order-statistics.html"><span class="lesson-number">7.4</span><span>子树大小、秩查询与选择查询</span></a></li><li><a href="../lessons/dsa-implementation-study.html"><span class="lesson-number">7.5</span><span>差分检验、最坏情形负载与性能基准</span></a></li><li><a href="../lessons/dsa-implementation-study-mastery.html"><span class="lesson-number">7.6</span><span>回滚并查集与离线动态连通性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">装载因子、期望查找成本与哈希假设</a></li><li><a href="#method">碰撞指示变量与期望链长</a></li><li><a href="#mechanism">函数族假设与固定查询的费用</a></li><li><a href="#example">例题 · 固定查询键的碰撞期望</a></li><li><a href="#exercise">练习 · 桶数与装载因子</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.3</span> 数据结构设计与复杂度证据</p>
+        <h1>装载因子、期望查找成本与哈希假设</h1>
+        <p class="translation" lang="en">(Expected Hashing Costs)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-2-3.html">《数据结构与算法》2.3 散列表 (hash table) 与冲突 (collision)</a></li><li><a href="../lessons/mathematics-5-2.html">《概率论》2.1 随机变量 (random variable)、期望 (expectation) 与方差 (variance)</a></li></ul></section><p><strong>概率模型</strong>　散列表能承受相同槽位上的多个键，查找时间却随碰撞数量变化。所谓期望查找代价必须说明对什么取平均。常见教学模型先固定输入键和查询，再从一个满足碰撞概率界的函数族随机抽取散列函数。装载因子只描述平均每槽项数，本身没有保证每个槽都很短。</p>
+<section class="topic" id="concept"><h2>装载因子、期望查找成本与哈希假设</h2><div class="formal definition">
+<h3>定义 7.3.1</h3>
+<p>装载因子 α=n/m 是键数除以桶数。在链接法及对不同键碰撞概率至多 1/m 的随机哈希族下，固定未存查询键的期望碰撞数至多 α，查找的期望工作为 O(1+α)。</p>
+</div>
+<p>两个有同样装载因子的散列表，可能一张几乎总能一次命中，另一张把所有键聚在同一条链。</p>
+</section><section class="topic" id="method"><h2>碰撞指示变量与期望链长</h2><p>给每个已存键设碰撞指示变量，其和即需检查的同桶元素数。用期望的线性性逐个相加，无须声称这些指示变量独立。期望取自选函数的随机性，键需符合该假设的选择时序。</p>
+<p>在含 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 个槽的拉链表中，令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 个互异已存键，查找未存键 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>。对每个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x02208;</mo><mi>S</mi></mrow></math></span> 定义 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mi>x</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span>。需扫描的候选数是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>x</mi></msub><msub><mi>I</mi><mi>x</mi></msub></mrow></math></span>。若函数族保证任意固定不同键对的碰撞概率至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>m</mi></mrow></math></span>，则由期望线性性，候选数期望至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0002F;</mo><mi>m</mi></mrow></math></span>。这一步不需要各指示变量彼此独立。另计计算散列和定位槽位的代价，常数时间键操作下得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>n</mi><mo>&#x0002F;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。</p>
+<p>若查询者先观察实际函数再特意从长链选键，就改变了固定查询的随机实验。即使所有槽的平均长度仍为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0002F;</mo><mi>m</mi></mrow></math></span>，被选择槽的期望长度也不能直接沿用。对于概率尾界、成功查询和开放寻址，还需重新检查随机性假设、查询分布及探测规则。</p>
+</section><section class="topic" id="mechanism"><h2>函数族假设与固定查询的费用</h2><p>对固定未出现的查询 q，给每个已存键 k 定义 Iₖ：若 h(k)=h(q) 则为 1，否则为 0。需比对的同桶键数正是各 Iₖ 之和，通用族对每个不同键对给出碰撞概率至多 1/m，于是期望至多 n/m。若先公开 h 再特意挑一组同桶键，键已依赖 h，上述固定键对推导的实验就变了。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>固定查询键的碰撞期望</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>100 个不同键、50 个桶，随机选上述哈希函数。一个固定缺失键期望遇到多少同桶项？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>每键碰撞概率至多 1/50，相加至多 2；加上算桶号等常数开销。某次抽到的函数仍可能产生明显更长的链。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 桶数与装载因子</h2><section class="practice">
+<p>键数不变，重选适合 100 个桶的哈希函数。期望碰撞上界是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>变为 100/100=1，重建本身还需处理现有 100 个键。该期望不等同于所有查询都只比较一次。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.3 装载因子、期望查找成本与哈希假设</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-3.html">2.3 散列表与冲突<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-2.html">2.1 随机变量、期望与方差<span>概率论 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-2-3.html">《数据结构与算法》2.3 散列表 (hash table) 与冲突 (collision)</a></li><li><a href="../lessons/dsa-implementation-study.html">《数据结构与算法》7.5 差分检验 (differential testing)、最坏情形负载 (worst-case workload) 与性能基准 (performance benchmark)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>能否把链接法的公式直接用于表快满的线性探测？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不能。开放寻址的探测簇、装载余量与探测序列影响成本，不是枚举单一桶链的计数模型。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

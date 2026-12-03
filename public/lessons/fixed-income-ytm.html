@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 到期收益率、应计利息与净价 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 到期收益率、应计利息与净价</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-bond-price.html">1.1 票息、本金与债券定价<span>固定收益与利率 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-6.html">4.1 非线性求根、二分法、牛顿法与停止判据<span>数值分析 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/fixed-income-duration.html">《固定收益与利率》3.1 麦考利久期 (Macaulay duration)、修正久期 (modified duration) 与基点价值 (DV01)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/fixed-income.html">固定收益与利率</a></h2>
+      <details open><summary>第 1 章 · 债券现金流与报价</summary><ol class="contents"><li><a href="../lessons/fixed-income-bond-price.html"><span class="lesson-number">1.1</span><span>票息、本金与债券定价</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>到期收益率、应计利息与净价</span></a></li></ol></details><details><summary>第 2 章 · 利率曲线怎样构造</summary><ol class="contents"><li><a href="../lessons/fixed-income-spot-curve.html"><span class="lesson-number">2.1</span><span>即期利率、零息曲线与逐步剥离法</span></a></li><li><a href="../lessons/fixed-income-forward-rates.html"><span class="lesson-number">2.2</span><span>远期利率与期限溢价</span></a></li></ol></details><details><summary>第 3 章 · 利率变动与风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-duration.html"><span class="lesson-number">3.1</span><span>麦考利久期、修正久期与基点价值</span></a></li><li><a href="../lessons/fixed-income-curve-scenarios.html"><span class="lesson-number">3.2</span><span>凸性、关键利率久期与曲线变形</span></a></li><li><a href="../lessons/fixed-income-immunization.html"><span class="lesson-number">3.3</span><span>久期免疫与现金流匹配</span></a></li></ol></details><details><summary>第 4 章 · 信用与市场流动性</summary><ol class="contents"><li><a href="../lessons/fixed-income-credit.html"><span class="lesson-number">4.1</span><span>信用利差、违约与回收率</span></a></li><li><a href="../lessons/fixed-income-repo.html"><span class="lesson-number">4.2</span><span>回购协议、质押品与折扣</span></a></li></ol></details><details><summary>第 5 章 · 从报价校准曲线到组合风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-multicurve.html"><span class="lesson-number">5.1</span><span>多曲线估值、折现曲线与远期曲线</span></a></li><li><a href="../lessons/fixed-income-curve-calibration.html"><span class="lesson-number">5.2</span><span>曲线校准、形状限制与校准残差</span></a></li><li><a href="../lessons/fixed-income-credit-intensity.html"><span class="lesson-number">5.3</span><span>违约强度、存活概率与回收约定</span></a></li><li><a href="../lessons/fixed-income-advanced-study.html"><span class="lesson-number">5.4</span><span>曲线情景、关键期限敞口与重估验证</span></a></li><li><a href="../lessons/fixed-income-advanced-study-mastery.html"><span class="lesson-number">5.5</span><span>贴现远期与指数远期</span></a></li><li><a href="../lessons/fixed-income-callable-tree.html"><span class="lesson-number">5.6</span><span>选读 · 短利率树、可赎回债券与有效久期</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">全价、净价与到期收益率</a></li><li><a href="#derivation">计息频率与收益年化</a></li><li><a href="#example">付息期中间的应计利息</a></li><li><a href="#exercise">净价误用对收益率的影响</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 债券现金流与报价</p>
+        <h1>到期收益率、应计利息与净价</h1>
+        <p class="translation" lang="en">(Yield to Maturity and Accrued Interest)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/fixed-income-bond-price.html">《固定收益与利率》1.1 票息 (coupon)、本金 (principal) 与债券定价 (bond pricing)</a></li></ul></section><p><strong>到期收益率</strong>　到期收益率（yield to maturity, YTM）是使契约承诺付款的折现总和等于结算全价的单一内部收益率。计算时须指明复利频率和付息日。净价报价排除了按规则累计的利息，结算时实际支付的金额才是现值等式左端。</p>
+<section class="topic" id="method"><h2>全价、净价与到期收益率</h2><p>普通附息债的全价等于净价加应计利息，常规计息期内应计额为当期票息乘已过日数比例，实际依契约日计数和除息规则。YTM 是使未来合同现金流现值等于全价的单一利率。若以复合到期财富衡量回报，还取决于能否按该利率再投资中途票息及是否如约兑付。</p>
+<p><strong>唯一性与实现条件</strong>　若未来每笔支付 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>j</mi></msub></mrow></math></span> 均为正、到期时长 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mi>j</mi></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>C</mi><mi>j</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>y</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><msub><mi>t</mi><mi>j</mi></msub></mrow></msup></mrow></math></span> 在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003E;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 时严格递减，因为每项导数都小于零。因而将偏低的净价误当全价，解出的收益率会偏高。由这组承诺现金流反解出的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 仅概括价格。若发生违约、提前卖出，或中途票息未按该收益率再投资，实际复合财富增长率可以与报价收益率不同。</p>
+</section><section class="topic" id="derivation"><h2>计息频率与收益年化</h2><p>买方在剩余半年投入全价，只在到期收到一次现金。因此 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>106</mn><mo>&#x0002F;</mo><mn>102</mn></mrow></math></span> 是半年的财富倍数。年有效收益率的报价口径是假定连续两个同样长的半年均取得该倍数，所以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>y</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>106</mn><mo>&#x0002F;</mo><mn>102</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>。如果市场改为按半年复利的名义年率报价，同一笔交易会报 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo stretchy="false">&#x00028;</mo><mn>106</mn><mo>&#x0002F;</mo><mn>102</mn><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02248;</mo><mn>7.84</mn><mi>&#x00025;</mi></mrow></math></span>。两种报价应给出同一个结算价。</p>
+</section><section class="topic" id="example"><h2>付息期中间的应计利息</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>年付息债面额 100，票息 6，一年计息期已过一半，净价 99，下一个半年后到期，届时收 106。按年复利求 YTM。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>应计 3，全价 102。解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>102</mn><mo>&#x0003D;</mo><mn>106</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>y</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>0.5</mn></mrow></msup></mrow></math></span>，得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>106</mn><mo>&#x0002F;</mo><mn>102</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x02212;</mo><mn>1</mn><mo>&#x02248;</mo><mn>8.00</mn><mi>&#x00025;</mi></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>净价误用对收益率的影响</h2><section class="practice">
+<h3>练习</h3>
+<p>若把净价 99 当作买方实际支付的全价，按同一复利口径会算出多少到期收益率？误差来自哪笔现金？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>会算出约 14.64%，因为漏计了买方实际付出的 3。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 到期收益率、应计利息与净价</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-bond-price.html">1.1 票息、本金与债券定价<span>固定收益与利率 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-6.html">4.1 非线性求根、二分法、牛顿法与停止判据<span>数值分析 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/fixed-income-duration.html">《固定收益与利率》3.1 麦考利久期 (Macaulay duration)、修正久期 (modified duration) 与基点价值 (DV01)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>下一个付息日全价为什么会突然下降？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>付息前报价含即将支付的票息；若其他条件不变，支付后该现金从债券转入持有人账户。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

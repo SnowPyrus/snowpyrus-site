@@ -219,17 +219,6 @@ var { font-family: Georgia, var(--serif); }
 }
 .catalog-sections > li + li { border-top: 1px solid var(--line); }
 .catalog-preview { margin-inline-start: .55rem; }
-.home-contact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .3rem 1.15rem;
-  margin-top: .7rem;
-  color: var(--muted);
-  font-size: .88rem;
-  font-style: normal;
-  line-height: 1.55;
-}
-.home-contact a { overflow-wrap: anywhere; }
 .term { display: inline; border: 0; background: transparent; padding: 0; text-align: inherit; color: var(--blue-dark); text-decoration: underline dotted; text-underline-offset: .24em; text-decoration-thickness: 1px; }
 .term:hover { text-decoration-style: solid; }
 
@@ -254,8 +243,18 @@ var { font-family: Georgia, var(--serif); }
 }
 .statement-label { display: inline-block; margin-inline-end: .63rem; color: var(--blue-dark); font-size: .86rem; font-weight: 720; }
 .proposition .statement-label { color: var(--violet); }
+.math.inline {
+  display: inline-flex;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  align-items: baseline;
+}
+.math.inline > math { flex: none; }
 :is(.formula, .math.block) { overflow-x: auto; margin-block: .58rem; padding: .55rem .25rem; text-align: center; }
 :is(.formula, .math.block) math { font-size: 1.18rem; }
+.math mtd.math-column-rule { border-inline-start: 1px solid currentColor; }
+.math mtd[columnalign="left"] { text-align: left; }
 .outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .54rem .9rem; margin: 1rem 0; }
 .outcomes div { border-top: 1px solid var(--line); padding-top: .5rem; }
 .outcomes dt { font-size: .92rem; font-weight: 660; line-height: 1.45; }
@@ -297,7 +296,7 @@ var { font-family: Georgia, var(--serif); }
 .matrix-number { display: block; margin-bottom: .24rem; font: 720 clamp(1.4rem, 3vw, 2rem)/1.05 var(--mono); }
 .matrix-name { display: block; font-size: .88rem; font-weight: 660; line-height: 1.35; }
 .matrix-translation { display: block; margin-top: .1rem; font: .76rem/1.35 var(--sans); }
-.comparison-table th, .comparison-table td { padding: .43rem .62rem; white-space: nowrap; }
+.comparison-table th, .comparison-table td { padding: .43rem .62rem; vertical-align: top; }
 .comparison-table tbody tr + tr { border-top: 1px solid var(--line); }
 .comparison-table tbody th { font-family: var(--mono); font-size: .92rem; }
 .comparison-table tbody tr:nth-child(even) { background: var(--page); }

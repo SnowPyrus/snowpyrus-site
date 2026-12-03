@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 看涨期权、看跌期权与看跌–看涨平价 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 看涨期权、看跌期权与看跌–看涨平价</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-payoffs.html">1.1 标的资产、多头与空头及到期支付<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-no-arbitrage.html">4.2 一价定律、套利与复制<span>金融学基础 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-payoffs.html">《金融衍生品》1.1 标的资产 (underlying asset)、多头与空头 (long and short positions) 及到期支付 (payoff)</a></li><li><a href="../lessons/derivatives-binomial.html">《金融衍生品》2.3 二叉树定价 (binomial pricing)、风险中性概率 (risk-neutral probability) 与提前行权 (early exercise)</a></li><li><a href="../lessons/derivatives-static-arbitrage-check.html">《金融衍生品》5.1 静态无套利 (static no-arbitrage)、行权价凸性 (strike convexity) 与价差边界 (spread bounds)</a></li><li><a href="../lessons/derivatives-model-comparison-mastery.html">《金融衍生品》5.5 可成交报价下的蝶式价差 (executable butterfly spread)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/financial-derivatives.html">金融衍生品</a></h2>
+      <details><summary>第 1 章 · 从合约读出到期支付</summary><ol class="contents"><li><a href="../lessons/derivatives-payoffs.html"><span class="lesson-number">1.1</span><span>标的资产、多头与空头及到期支付</span></a></li><li><a href="../lessons/derivatives-forward-pricing.html"><span class="lesson-number">1.2</span><span>远期、交割价与持有成本</span></a></li><li><a href="../lessons/derivatives-futures-margin.html"><span class="lesson-number">1.3</span><span>期货、每日盯市与保证金</span></a></li><li><a href="../lessons/derivatives-futures-hedging.html"><span class="lesson-number">1.4</span><span>现货敞口的期货套保、基差风险与最小方差套保比率</span></a></li></ol></details><details open><summary>第 2 章 · 互换、期权与价格关系</summary><ol class="contents"><li><a href="../lessons/derivatives-swap-pricing.html"><span class="lesson-number">2.1</span><span>利率互换与固定端和浮动端</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>看涨期权、看跌期权与看跌–看涨平价</span></a></li><li><a href="../lessons/derivatives-binomial.html"><span class="lesson-number">2.3</span><span>二叉树定价、风险中性概率与提前行权</span></a></li></ol></details><details><summary>第 3 章 · 连续时间定价</summary><ol class="contents"><li><a href="../lessons/derivatives-continuous-hedge.html"><span class="lesson-number">3.1</span><span>几何布朗运动与动态复制</span></a></li><li><a href="../lessons/derivatives-bsm.html"><span class="lesson-number">3.2</span><span>Black–Scholes–Merton 定价与隐含波动率</span></a></li></ol></details><details><summary>第 4 章 · 敏感度、对冲与模型边界</summary><ol class="contents"><li><a href="../lessons/derivatives-greeks.html"><span class="lesson-number">4.1</span><span>希腊字母、Delta 对冲与 Gamma 风险</span></a></li><li><a href="../lessons/derivatives-vol-surface.html"><span class="lesson-number">4.2</span><span>波动率微笑、波动率曲面与模型风险</span></a></li></ol></details><details><summary>第 5 章 · 定价模型、校准与误差检验</summary><ol class="contents"><li><a href="../lessons/derivatives-static-arbitrage-check.html"><span class="lesson-number">5.1</span><span>静态无套利、行权价凸性与价差边界</span></a></li><li><a href="../lessons/derivatives-numerical-pricing.html"><span class="lesson-number">5.2</span><span>定价偏微分方程、有限差分与终端支付</span></a></li><li><a href="../lessons/derivatives-calibration-validation.html"><span class="lesson-number">5.3</span><span>波动率拟合、校准目标与留出报价</span></a></li><li><a href="../lessons/derivatives-model-comparison.html"><span class="lesson-number">5.4</span><span>模型风险、离散对冲误差与价差检验</span></a></li><li><a href="../lessons/derivatives-model-comparison-mastery.html"><span class="lesson-number">5.5</span><span>可成交报价下的蝶式价差</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">欧式看涨看跌平价与复制</a></li><li><a href="#example">看涨权利金与看跌权利金</a></li><li><a href="#exercise">已知股息的现值调整</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 互换、期权与价格关系</p>
+        <h1>看涨期权、看跌期权与看跌–看涨平价</h1>
+        <p class="translation" lang="en">(European Put–Call Parity)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/derivatives-payoffs.html">《金融衍生品》1.1 标的资产 (underlying asset)、多头与空头 (long and short positions) 及到期支付 (payoff)</a></li><li><a href="../lessons/finance-foundations-no-arbitrage.html">《金融学基础》4.2 一价定律 (law of one price)、套利 (arbitrage) 与复制 (replication)</a></li></ul></section><p><strong>期权平价</strong>　欧式看涨与看跌合约若具有相同标的、执行价、到期日和交割条件，它们的价格受到终端支付恒等式约束。看涨看跌平价（put–call parity）以这项约束联系两份期权、标的和无风险现金。</p>
+<section class="topic" id="method"><h2>欧式看涨看跌平价与复制</h2><p>无股息、欧式同一标的、同到期同 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 时，持股加看跌的终值是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mi>S</mi><mi>T</mi></msub><mo>&#x0002C;</mo><mi>K</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，持看涨加到期付 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 的安全债也相同。故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x02212;</mo><mi>P</mi><mo>&#x0003D;</mo><msub><mi>S</mi><mn>0</mn></msub><mo>&#x02212;</mo><mi>K</mi><msub><mi>D</mi><mi>T</mi></msub></mrow></math></span>。已知股息可从现货扣股息现值；美式提前行权会改变复制时机，不能照套等式。</p>
+<p><strong>两种状态的证明</strong>　无股息时，持股加一份看跌在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>&#x0003C;</mo><mi>K</mi></mrow></math></span> 时收到总值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span>，在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>&#x02265;</mo><mi>K</mi></mrow></math></span> 时收到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>T</mi></msub></mrow></math></span>。一份看涨加一笔到期支付 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 的存款具有相同结果，因此 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mi>P</mi><mo>&#x0003D;</mo><mi>C</mi><mo>&#x0002B;</mo><mi>K</mi><mi>D</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>T</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若标的在到期前有已知股息，持股一侧多取得这笔中途收入，应从现货的预付远期价值中扣除其现值。美式合约可能在到期前行权，两个组合会在中途出现不同现金流，不能仅凭这张终端表断定同一等式成立。</p>
+<p><strong>股息与报价方向</strong>　设到期前确定能收到的现金股息现值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span>。要与看涨加到期还本 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 的现金头寸复制相同现金流，可在买股和买看跌的同时，借入 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span>，并以到账股息偿还这笔专门安排的借款。这样才得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x02212;</mo><mi>P</mi><mo>&#x0003D;</mo><msub><mi>S</mi><mn>0</mn></msub><mo>&#x02212;</mo><mi>I</mi><mo>&#x02212;</mo><mi>K</mi><mi>D</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>T</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。实务练习中，若左侧偏高，还应分别用卖出看涨的可成交买价、买入看跌的可成交卖价以及执行对冲的实际成本来检查价差。仅凭各腿中间报价代入的等式残差，不足以判断是否能成交获利。</p>
+</section><section class="topic" id="example"><h2>看涨权利金与看跌权利金</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>现货 98，行权价 100，贴现因子 0.96，看涨报 7。求公平看跌价。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>合成差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>98</mn><mo>&#x02212;</mo><mn>96</mn><mo>&#x0003D;</mo><mn>2</mn></mrow></math></span>，看跌为 5。终价 80 时两边都给 100；终价 115 时两边都给 115。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>已知股息的现值调整</h2><section class="practice">
+<h3>练习</h3>
+<p>若持股人在到期前会收到现值为 3 的确定股息，在看涨报价不变时，平价关系给出的看跌价格是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>等式变成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x02212;</mo><mi>P</mi><mo>&#x0003D;</mo><mn>98</mn><mo>&#x02212;</mo><mn>3</mn><mo>&#x02212;</mo><mn>96</mn><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>，同样看涨报价对应看跌 8。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 看涨期权、看跌期权与看跌–看涨平价</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-payoffs.html">1.1 标的资产、多头与空头及到期支付<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-no-arbitrage.html">4.2 一价定律、套利与复制<span>金融学基础 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-payoffs.html">《金融衍生品》1.1 标的资产 (underlying asset)、多头与空头 (long and short positions) 及到期支付 (payoff)</a></li><li><a href="../lessons/derivatives-binomial.html">《金融衍生品》2.3 二叉树定价 (binomial pricing)、风险中性概率 (risk-neutral probability) 与提前行权 (early exercise)</a></li><li><a href="../lessons/derivatives-static-arbitrage-check.html">《金融衍生品》5.1 静态无套利 (static no-arbitrage)、行权价凸性 (strike convexity) 与价差边界 (spread bounds)</a></li><li><a href="../lessons/derivatives-model-comparison-mastery.html">《金融衍生品》5.5 可成交报价下的蝶式价差 (executable butterfly spread)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>若实际看跌报价为 9，怎样检查套利？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>先指明股息条件，再用可成交买卖价比较保护组合与复制组合的成本，核对卖空和融资可行性。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

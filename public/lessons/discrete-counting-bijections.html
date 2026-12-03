@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 双射证明与双重计数 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 双射证明与双重计数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-2-1.html">1.1 组合计数<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/discrete-comb-exclusion.html">1.2 容斥原理与鸽巢原理<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-matching-proof.html">《离散数学》5.3 Hall 婚配定理 (Hall&#x27;s marriage theorem) 与增广路 (augmenting path)</a></li><li><a href="../lessons/discrete-extremal-counting.html">《离散数学》5.5 极值图 (extremal graph)、平均度 (average degree) 与计数下界 (counting lower bound)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/discrete-mathematics.html">离散数学</a></h2>
+      <details><summary>第 1 章 · 怎样计数与写递推</summary><ol class="contents"><li><a href="../lessons/mathematics-2-1.html"><span class="lesson-number">1.1</span><span>组合计数</span></a></li><li><a href="../lessons/discrete-comb-exclusion.html"><span class="lesson-number">1.2</span><span>容斥原理与鸽巢原理</span></a></li><li><a href="../lessons/mathematics-2-2.html"><span class="lesson-number">1.3</span><span>递推关系</span></a></li><li><a href="../lessons/discrete-generating-functions.html"><span class="lesson-number">1.4</span><span>生成函数与系数提取</span></a></li></ol></details><details><summary>第 2 章 · 整除与有限周期</summary><ol class="contents"><li><a href="../lessons/mathematics-2-4.html"><span class="lesson-number">2.1</span><span>整除与模运算</span></a></li><li><a href="../lessons/discrete-modular-congruences.html"><span class="lesson-number">2.2</span><span>线性同余方程与中国剩余定理</span></a></li></ol></details><details><summary>第 3 章 · 图、树与匹配</summary><ol class="contents"><li><a href="../lessons/mathematics-2-3.html"><span class="lesson-number">3.1</span><span>图的路径、连通分量与树</span></a></li><li><a href="../lessons/discrete-graph-matching.html"><span class="lesson-number">3.2</span><span>二分图、匹配与 Hall 条件</span></a></li></ol></details><details><summary>第 4 章 · 关系、偏序与依赖</summary><ol class="contents"><li><a href="../lessons/mathematics-2-5.html"><span class="lesson-number">4.1</span><span>偏序与等价关系</span></a></li><li><a href="../lessons/discrete-poset-topological.html"><span class="lesson-number">4.2</span><span>哈斯图、线性扩张与有向无环图的拓扑序</span></a></li></ol></details><details open><summary>第 5 章 · 从递推公式到组合与图的定理</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>双射证明与双重计数</span></a></li><li><a href="../lessons/discrete-generating-recurrence.html"><span class="lesson-number">5.2</span><span>有理生成函数与线性递推</span></a></li><li><a href="../lessons/discrete-matching-proof.html"><span class="lesson-number">5.3</span><span>Hall 婚配定理与增广路</span></a></li><li><a href="../lessons/discrete-posets-width.html"><span class="lesson-number">5.4</span><span>链分解、反链与 Dilworth 定理</span></a></li><li><a href="../lessons/discrete-extremal-counting.html"><span class="lesson-number">5.5</span><span>极值图、平均度与计数下界</span></a></li><li><a href="../lessons/discrete-extremal-counting-mastery.html"><span class="lesson-number">5.6</span><span>匹配存在性的构造证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">双射与关联集合的双重计数</a></li><li><a href="#example">例题 · 委员会成员的双重计数</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 从递推公式到组合与图的定理</p>
+        <h1>双射证明与双重计数</h1>
+        <p class="translation" lang="en">(bijective proof and double counting)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-2-1.html">《离散数学》1.1 组合计数 (combinatorial counting)</a></li><li><a href="../lessons/discrete-comb-exclusion.html">《离散数学》1.2 容斥原理 (inclusion–exclusion principle) 与鸽巢原理 (pigeonhole principle)</a></li></ul></section><p><strong>组合恒等式</strong>　双射证明（bijective proof）给出两类对象的一一对应，逐一说明如何编码及还原。双重计数（double counting）则先确定一个关联集合，再按两个不同的指标将它分组。两种方法都解释了等式两侧分别在数什么。</p>
+<section class="topic" id="method"><h2>双射与关联集合的双重计数</h2><p>写清逆映射可防止重复或遗漏。例如一个含 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 个元素的子集取补集，再取补即回原集，证明 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo><mo>&#x0003D;</mo><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mi>n</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>k</mi></mrow></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo></mrow></math></span>。换顺序时，同一标记对象必须在两种计数里各出现一次。</p>
+<p><strong>带标记的子集</strong>　在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 个元素中选出一个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 元子集，再从中标记一名成员，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo></mrow></math></span> 种对象。也可以先选被标记者，有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 种选法，再从剩余 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 人中选 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 人，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo></mrow></math></span>。两种过程最后生成的对象都是有一个标记的无序小组，且每个对象在每种过程中都恰出现一次。若把标记擦去，每个普通小组出现 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 次。这一步说明为什么不能将带标记与不带标记的计数直接相等。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>委员会成员的双重计数</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02265;</mo><mn>1</mn></mrow></math></span> 人，可任选子集成委员会。求所有委员会的成员名额总和，委员会不同则同一人的名额分别计。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>按委员会大小分，合计 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mi>n</mi></msubsup><mi>k</mi><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo></mrow></math></span>。也可先定一个被标记的成员，有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 种，再让其他 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 人独立参加或不参加，有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math></span> 种，所以总数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><msup><mn>2</mn><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>每个委员会若标记两名不同且无次序的联络员，总数多少（<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math></span>）？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>先挑二人再挑其他成员得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mi>n</mi><mn>2</mn></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>&#x02212;</mo><mn>2</mn></mrow></msup></mrow></math></span>，按委员会计则为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mi>k</mi><mn>2</mn></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo></mrow></math></span>。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 双射证明与双重计数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-2-1.html">1.1 组合计数<span>离散数学 · 先修</span></a><a class="graph-neighbor" href="../lessons/discrete-comb-exclusion.html">1.2 容斥原理与鸽巢原理<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-matching-proof.html">《离散数学》5.3 Hall 婚配定理 (Hall&#x27;s marriage theorem) 与增广路 (augmenting path)</a></li><li><a href="../lessons/discrete-extremal-counting.html">《离散数学》5.5 极值图 (extremal graph)、平均度 (average degree) 与计数下界 (counting lower bound)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么选了联络员后无需再给他们安排顺序？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>对象中标记的是一对人，没有第一、第二之分。排列计数会把同一标记对象数两次。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

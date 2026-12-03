@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 即期利率、零息曲线与逐步剥离法 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 即期利率、零息曲线与逐步剥离法</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-bond-price.html">1.1 票息、本金与债券定价<span>固定收益与利率 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-no-arbitrage.html">4.2 一价定律、套利与复制<span>金融学基础 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-no-arbitrage.html">《金融学基础》4.2 一价定律 (law of one price)、套利 (arbitrage) 与复制 (replication)</a></li><li><a href="../lessons/fixed-income-forward-rates.html">《固定收益与利率》2.2 远期利率 (forward rate) 与期限溢价 (term premium)</a></li><li><a href="../lessons/fixed-income-curve-scenarios.html">《固定收益与利率》3.2 凸性 (convexity)、关键利率久期 (key-rate duration) 与曲线变形 (curve shift)</a></li><li><a href="../lessons/fixed-income-multicurve.html">《固定收益与利率》5.1 多曲线估值 (multi-curve valuation)、折现曲线 (discount curve) 与远期曲线 (forward curve)</a></li><li><a href="../lessons/fixed-income-callable-tree.html">《固定收益与利率》5.6 选读 · 短利率树 (short-rate tree)、可赎回债券 (callable bond) 与有效久期 (effective duration)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/fixed-income.html">固定收益与利率</a></h2>
+      <details><summary>第 1 章 · 债券现金流与报价</summary><ol class="contents"><li><a href="../lessons/fixed-income-bond-price.html"><span class="lesson-number">1.1</span><span>票息、本金与债券定价</span></a></li><li><a href="../lessons/fixed-income-ytm.html"><span class="lesson-number">1.2</span><span>到期收益率、应计利息与净价</span></a></li></ol></details><details open><summary>第 2 章 · 利率曲线怎样构造</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>即期利率、零息曲线与逐步剥离法</span></a></li><li><a href="../lessons/fixed-income-forward-rates.html"><span class="lesson-number">2.2</span><span>远期利率与期限溢价</span></a></li></ol></details><details><summary>第 3 章 · 利率变动与风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-duration.html"><span class="lesson-number">3.1</span><span>麦考利久期、修正久期与基点价值</span></a></li><li><a href="../lessons/fixed-income-curve-scenarios.html"><span class="lesson-number">3.2</span><span>凸性、关键利率久期与曲线变形</span></a></li><li><a href="../lessons/fixed-income-immunization.html"><span class="lesson-number">3.3</span><span>久期免疫与现金流匹配</span></a></li></ol></details><details><summary>第 4 章 · 信用与市场流动性</summary><ol class="contents"><li><a href="../lessons/fixed-income-credit.html"><span class="lesson-number">4.1</span><span>信用利差、违约与回收率</span></a></li><li><a href="../lessons/fixed-income-repo.html"><span class="lesson-number">4.2</span><span>回购协议、质押品与折扣</span></a></li></ol></details><details><summary>第 5 章 · 从报价校准曲线到组合风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-multicurve.html"><span class="lesson-number">5.1</span><span>多曲线估值、折现曲线与远期曲线</span></a></li><li><a href="../lessons/fixed-income-curve-calibration.html"><span class="lesson-number">5.2</span><span>曲线校准、形状限制与校准残差</span></a></li><li><a href="../lessons/fixed-income-credit-intensity.html"><span class="lesson-number">5.3</span><span>违约强度、存活概率与回收约定</span></a></li><li><a href="../lessons/fixed-income-advanced-study.html"><span class="lesson-number">5.4</span><span>曲线情景、关键期限敞口与重估验证</span></a></li><li><a href="../lessons/fixed-income-advanced-study-mastery.html"><span class="lesson-number">5.5</span><span>贴现远期与指数远期</span></a></li><li><a href="../lessons/fixed-income-callable-tree.html"><span class="lesson-number">5.6</span><span>选读 · 短利率树、可赎回债券与有效久期</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">零息折现因子与即期曲线</a></li><li><a href="#derivation">逐期剥离的三角方程</a></li><li><a href="#example">从两只债券引导曲线</a></li><li><a href="#exercise">长端债价变动与节点传递</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 利率曲线怎样构造</p>
+        <h1>即期利率、零息曲线与逐步剥离法</h1>
+        <p class="translation" lang="en">(Bootstrapping a Spot Curve)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/fixed-income-bond-price.html">《固定收益与利率》1.1 票息 (coupon)、本金 (principal) 与债券定价 (bond pricing)</a></li><li><a href="../lessons/finance-foundations-no-arbitrage.html">《金融学基础》4.2 一价定律 (law of one price)、套利 (arbitrage) 与复制 (replication)</a></li></ul></section><p><strong>即期曲线</strong>　即期利率（spot rate）对应从今天至某个特定到期日的单笔确定支付。票息债券把多个到期日的支付合并报价。引导法（bootstrapping）利用较短期限先确定折现因子，再从较长证券的价格中剥离已知部分。</p>
+<section class="topic" id="method"><h2>零息折现因子与即期曲线</h2><p>先取同信用、同抵押和支付约定、与估值日匹配的市场全价。对第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 个工具有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>P</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003C;</mo><mi>n</mi></mrow></msub><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">F</mi></mrow><mi>t</mi></msub><msub><mi>D</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">F</mi></mrow><mi>n</mi></msub></mrow></math></span>。年复利即期利率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>z</mi><mi>n</mi></msub><mo>&#x0003D;</mo><msubsup><mi>D</mi><mi>n</mi><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></msubsup><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>。不齐整支付日常需指定插值，复定价以检查一致性。</p>
+<p><strong>可解条件</strong>　若证券 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 在其最终节点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 的支付 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mrow><mi>j</mi><mi>j</mi></mrow></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，且所有更早节点的折现因子都已确定，方程 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>j</mi></msub><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>j</mi></mrow></msubsup><msub><mi>C</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><msub><mi>D</mi><mi>k</mi></msub></mrow></math></span> 给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003C;</mo><mi>j</mi></mrow></msub><msub><mi>C</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><msub><mi>D</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msub><mi>C</mi><mrow><mi>j</mi><mi>j</mi></mrow></msub></mrow></math></span>。当某只债还在未定的中间日期付息，一张报价含不止一个未知量，必须增加工具或明确插值假设。公开的固定期限平价收益率也不能直接当作各期零息率。<a href="https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology">美国财政部对引导、插值与平价收益率的说明</a></p>
+</section><section class="topic" id="derivation"><h2>逐期剥离的三角方程</h2><p>零息债价 96 是未来 100 的现值，所以未来 1 元只值 0.96。现在拿第二张债，将它在第一年支付的 4 元用四份同期限单位支付替代。这部分今天值 3.84；余下市场价 95.16 只能归于第二年唯一的 104 元支付，因此每元二年支付值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>95.16</mn><mo>&#x0002F;</mo><mn>104</mn></mrow></math></span>。如果一只债有两笔落在尚未确定的不同日期，光凭这只债的一条报价不能同时解两个未知贴现因子。</p>
+</section><section class="topic" id="example"><h2>从两只债券引导曲线</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>一年零息债付 100，价 96。两年年付息债现金 4、104，价 99。由短及长求两期贴现因子及两年即期年利率，再用所得曲线还原两年债的价格。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>0.96</mn></mrow></math></span>，一年现金现值 3.84。两年贴现因子为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>99</mn><mo>&#x02212;</mo><mn>3.84</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>104</mn><mo>&#x0003D;</mo><mn>0.915</mn></mrow></math></span>，两年即期利率约 4.54%。回代 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3.84</mn><mo>&#x0002B;</mo><mn>104</mn><mo stretchy="false">&#x00028;</mo><mn>0.915</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>99</mn></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>长端债价变动与节点传递</h2><section class="practice">
+<h3>练习</h3>
+<p>若两年债价格降至 97.96，一年债价格不变，重新求第二年的贴现因子。两年即期利率会上升还是下降？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>97.96</mn><mo>&#x02212;</mo><mn>3.84</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>104</mn><mo>&#x0003D;</mo><mn>0.905</mn></mrow></math></span>，两年即期年利率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.905</mn><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></msup><mo>&#x02212;</mo><mn>1</mn><mo>&#x02248;</mo><mn>5.12</mn><mi>&#x00025;</mi></mrow></math></span>。同一期限下贴现因子下降，即期利率升高。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 即期利率、零息曲线与逐步剥离法</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-bond-price.html">1.1 票息、本金与债券定价<span>固定收益与利率 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-no-arbitrage.html">4.2 一价定律、套利与复制<span>金融学基础 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-no-arbitrage.html">《金融学基础》4.2 一价定律 (law of one price)、套利 (arbitrage) 与复制 (replication)</a></li><li><a href="../lessons/fixed-income-forward-rates.html">《固定收益与利率》2.2 远期利率 (forward rate) 与期限溢价 (term premium)</a></li><li><a href="../lessons/fixed-income-curve-scenarios.html">《固定收益与利率》3.2 凸性 (convexity)、关键利率久期 (key-rate duration) 与曲线变形 (curve shift)</a></li><li><a href="../lessons/fixed-income-multicurve.html">《固定收益与利率》5.1 多曲线估值 (multi-curve valuation)、折现曲线 (discount curve) 与远期曲线 (forward curve)</a></li><li><a href="../lessons/fixed-income-callable-tree.html">《固定收益与利率》5.6 选读 · 短利率树 (short-rate tree)、可赎回债券 (callable bond) 与有效久期 (effective duration)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能直接拿两年附息债 YTM 当两年即期利率？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>YTM 用一个数折现多期现金。即期利率只定价一个期限的单笔支付。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

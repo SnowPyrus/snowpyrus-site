@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.5 工具变量与识别假设 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.5 工具变量与识别假设</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-4-3.html">4.3 混杂、因果图与观察性研究<span>数据科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-5-3.html">《数据科学》5.3 变更评估 (impact evaluation) 与持续分析 (continuous analysis)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-science.html">数据科学</a></h2>
+      <details><summary>第 1 章 · 从问题到可用的记录</summary><ol class="contents"><li><a href="../lessons/data-science-1-1.html"><span class="lesson-number">1.1</span><span>分析问题、观测单位与总体</span></a></li><li><a href="../lessons/data-science-1-2.html"><span class="lesson-number">1.2</span><span>抽样、覆盖偏差与非响应</span></a></li><li><a href="../lessons/data-science-1-3.html"><span class="lesson-number">1.3</span><span>数据来源、数据字典与使用许可</span></a></li><li><a href="../lessons/data-science-1-4.html"><span class="lesson-number">1.4</span><span>数据生成过程、测量有效性与观测误差</span></a></li></ol></details><details><summary>第 2 章 · 怎样整理并核对数据</summary><ol class="contents"><li><a href="../lessons/data-science-2-1.html"><span class="lesson-number">2.1</span><span>整洁数据、类型与缺失值</span></a></li><li><a href="../lessons/data-science-2-2.html"><span class="lesson-number">2.2</span><span>连接、主键与基数</span></a></li><li><a href="../lessons/data-science-2-3.html"><span class="lesson-number">2.3</span><span>分组聚合与指标口径</span></a></li><li><a href="../lessons/data-science-2-4.html"><span class="lesson-number">2.4</span><span>数据质量检查与可复现清洗</span></a></li><li><a href="../lessons/data-science-2-5.html"><span class="lesson-number">2.5</span><span>缺失机制与插补</span></a></li></ol></details><details><summary>第 3 章 · 用图和统计量读懂数据</summary><ol class="contents"><li><a href="../lessons/data-science-3-1.html"><span class="lesson-number">3.1</span><span>探索性数据分析与分布</span></a></li><li><a href="../lessons/data-science-3-2.html"><span class="lesson-number">3.2</span><span>关联、分组比较与辛普森悖论</span></a></li><li><a href="../lessons/data-science-3-3.html"><span class="lesson-number">3.3</span><span>分析图表与不确定性区间</span></a></li></ol></details><details open><summary>第 4 章 · 怎样用数据支持结论</summary><ol class="contents"><li><a href="../lessons/data-science-4-1.html"><span class="lesson-number">4.1</span><span>重抽样与置换检验</span></a></li><li><a href="../lessons/data-science-4-2.html"><span class="lesson-number">4.2</span><span>随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应</span></a></li><li><a href="../lessons/data-science-4-3.html"><span class="lesson-number">4.3</span><span>混杂、因果图与观察性研究</span></a></li><li><a href="../lessons/data-science-4-4.html"><span class="lesson-number">4.4</span><span>双重差分、面板数据与固定效应</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.5</span><span>工具变量与识别假设</span></a></li><li><a href="../lessons/data-science-4-6.html"><span class="lesson-number">4.6</span><span>生存分析、右删失与 Kaplan–Meier 估计</span></a></li></ol></details><details><summary>第 5 章 · 会变化的数据怎样比较</summary><ol class="contents"><li><a href="../lessons/data-science-5-1.html"><span class="lesson-number">5.1</span><span>时间戳、时间窗口与同期比较</span></a></li><li><a href="../lessons/data-science-5-2.html"><span class="lesson-number">5.2</span><span>队列分析、留存与分组构成</span></a></li><li><a href="../lessons/data-science-5-3.html"><span class="lesson-number">5.3</span><span>变更评估与持续分析</span></a></li><li><a href="../lessons/data-science-5-4.html"><span class="lesson-number">5.4</span><span>时点数据与信息可得时间</span></a></li><li><a href="../lessons/data-science-5-5.html"><span class="lesson-number">5.5</span><span>特征准备与预测基线</span></a></li></ol></details><details><summary>第 6 章 · 怎样交付可复查的数据分析</summary><ol class="contents"><li><a href="../lessons/data-science-6-1.html"><span class="lesson-number">6.1</span><span>可复现分析与数据版本</span></a></li><li><a href="../lessons/data-science-6-2.html"><span class="lesson-number">6.2</span><span>沟通不确定性与数据伦理</span></a></li><li><a href="../lessons/data-science-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与分析报告</span></a></li></ol></details><details><summary>第 7 章 · 从研究设计到可复核的因果结论</summary><ol class="contents"><li><a href="../lessons/data-science-estimand.html"><span class="lesson-number">7.1</span><span>潜在结果、估计目标与目标人群的界定</span></a></li><li><a href="../lessons/data-science-identification.html"><span class="lesson-number">7.2</span><span>后门调整、可交换性与正值性</span></a></li><li><a href="../lessons/data-science-doubly-robust.html"><span class="lesson-number">7.3</span><span>逆概率加权、双重稳健估计与交叉拟合</span></a></li><li><a href="../lessons/data-science-robustness-audit.html"><span class="lesson-number">7.4</span><span>未测混杂、敏感性分析与可迁移性</span></a></li><li><a href="../lessons/data-science-study-package.html"><span class="lesson-number">7.5</span><span>研究复现与独立复核</span></a></li><li><a href="../lessons/data-science-study-package-mastery.html"><span class="lesson-number">7.6</span><span>失访下的部分识别与敏感性分析</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">工具变量的相关性、独立性与排除限制</a></li><li><a href="#understanding">Wald 比率与依从者平均效应</a></li><li><a href="#example">例题 · 随机邀请与实际参训效果</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.5</span> 怎样用数据支持结论</p>
+        <h1>工具变量与识别假设</h1>
+        <p class="translation" lang="en">(Instrumental variables and identification assumptions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-science-4-3.html">《数据科学》4.3 混杂 (confounding)、因果图 (causal graph) 与观察性研究 (observational study)</a></li></ul></section><p><strong>工具变量</strong>　工具变量（instrumental variable，IV）提供一项外部变化，促使部分研究对象改变实际处理状态。随机发出培训邀请时，邀请 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi></mrow></math></span> 可以被控制，是否参加 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span> 仍由会员决定。只有在一些特定条件下，才能把随机邀请对成绩的影响进一步解释成实际参加培训的效果。</p>
+<section class="topic" id="method"><h2>工具变量的相关性、独立性与排除限制</h2><p>工具变量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi></mrow></math></span> 用来推动处理 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span>。在随机或条件独立的工具、非零第一阶段、排除限制、无干扰和单调性等条件下，二元工具的 Wald 比率是结果的组间差除以实际处理率的组间差。它识别的是会因邀请改变参加行为者的平均效应。前述条件分别排除混杂、无关工具、直接效应和反向响应，不能仅凭结果显著来验证。</p>
+<p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>D</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为有无邀请时的参加状态。单调性要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mi>D</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，排除「原会参加却因获邀而不参加」的类型。始终参加者两项均为 1，从不参加者两项均为 0，依从者则为 1 和 0。随机邀请使两组可以代表相同类型构成，因此参加率的组间差在总体上恰等于依从者比例。邀请若附带能直接提升成绩的知识卡片，即使参加率明显提高，排除限制也可能失效。</p>
+</section><section class="topic" id="understanding"><h2>Wald 比率与依从者平均效应</h2><p>在随机邀请、邀请只经由实际参加影响结果、无人因获邀反倒拒绝本会参加的活动等条件下，始终参加者和从不参加者都不会因邀请改变处理状态。因此，两组结果差等于「被邀请改变行为的比例」乘这批人的平均处理效应。参加率之差正好给出这个比例。若邀请本身提供了学习资料，即使没参加也能提高成绩，分子就多出一条直接作用路径。</p>
+<p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 表示成绩。按随机分配的邀请状态比较两组，不论个人最后是否参加，所得的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x00394;</mi><mi>Y</mi></msub><mo>&#x0003D;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>Y</mi><mo>&#x02223;</mo><mi>Z</mi><mo>&#x0003D;</mo><mn>1</mn><mo stretchy="false">]</mo><mo>&#x02212;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>Y</mi><mo>&#x02223;</mo><mi>Z</mi><mo>&#x0003D;</mo><mn>0</mn><mo stretchy="false">]</mo></mrow></math></span> 称为意向处理效应（intention-to-treat effect，ITT）。同样按邀请分组比较实际参加率，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x00394;</mi><mi>D</mi></msub><mo>&#x0003D;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>D</mi><mo>&#x02223;</mo><mi>Z</mi><mo>&#x0003D;</mo><mn>1</mn><mo stretchy="false">]</mo><mo>&#x02212;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>D</mi><mo>&#x02223;</mo><mi>Z</mi><mo>&#x0003D;</mo><mn>0</mn><mo stretchy="false">]</mo></mrow></math></span> 称为第一阶段效应（first-stage effect）。在上述条件下，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x00394;</mi><mi>Y</mi></msub><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00029;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>Y</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>Y</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02223;</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">]</mo></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x00394;</mi><mi>D</mi></msub><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00029;</mo></mrow></math></span>。两式相除才得到局部平均处理效应（local average treatment effect，LATE）。若第一阶段接近零，相同大小的测量误差会在比率中被大幅放大。推广到始终参加或从不参加的人还需额外证据，随机化邀请本身没有告诉我们他们改变参训状态后的成绩。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>随机邀请与实际参训效果</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>邀请与不邀请组的参加率分别为 60%、20%，答题均分分别为 76、72。若识别条件成立，计算意向处理效应和受邀请影响才参加者的平均效应。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>邀请本身带来的平均分差为 4 分。参加率提高 0.4，因此局部平均处理效应为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mo>&#x0002F;</mo><mn>0.4</mn><mo>&#x0003D;</mo><mn>10</mn></mrow></math></span> 分。分母 0.4 代表改变行为的比例，并非把所有被邀请者都看成受训。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若邀请邮件还附上答题提示，让从未参加者也能多得分，哪一步失效？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>邀请可直接改变得分，违反排除限制。4 分不再只来自因邀请新增的培训参与者，除以 0.4 无法隔离参训效果。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.5 工具变量与识别假设</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-4-3.html">4.3 混杂、因果图与观察性研究<span>数据科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-5-3.html">《数据科学》5.3 变更评估 (impact evaluation) 与持续分析 (continuous analysis)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能把 10 分直接写成「任何会员参加都能提高十分」？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>总是参加者和从不参加者没有因工具而改变处理状态。即使假设成立，数据也只识别由邀请推动参加的那部分人。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

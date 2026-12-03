@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 查询算子、哈希连接与排序归并连接 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 查询算子、哈希连接与排序归并连接</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-relational-algebra.html">1.2 关系代数、连接与聚合<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-2.html">3.1 索引与查询计划<span>数据库系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-cost-planning.html">《数据库系统》3.3 基数估计 (cardinality estimation)、代价模型 (cost model) 与连接顺序 (join order)</a></li><li><a href="../lessons/computer-systems-6-6.html">《数据库系统》6.1 行式与列式存储 (row and column storage) 与批处理查询 (batch query)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
+      <details><summary>第 1 章 · 从业务记录到关系查询</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-1.html"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="../lessons/database-relational-algebra.html"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="../lessons/computer-systems-6-7.html"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="../lessons/database-pages.html"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="../lessons/database-buffer-pool.html"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details open><summary>第 3 章 · 查询怎样执行并选计划</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-3.html"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="../lessons/database-serializability.html"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="../lessons/database-locking.html"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="../lessons/computer-systems-6-5.html"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-4.html"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="../lessons/database-write-ahead-logging.html"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="../lessons/database-capstone.html"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="../lessons/database-snapshot-isolation.html"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="../lessons/database-aries.html"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="../lessons/database-engine-evidence.html"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="../lessons/database-engine-evidence-mastery.html"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">查询算子、哈希连接与排序归并连接</a></li><li><a href="#method">构建与探测、排序与归并</a></li><li><a href="#mechanism">重复键组的配对数量</a></li><li><a href="#example">例题 · 连接中重复键的结果基数</a></li><li><a href="#exercise">练习 · 一侧键唯一的连接界</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.2</span> 查询怎样执行并选计划</p>
+        <h1>查询算子、哈希连接与排序归并连接</h1>
+        <p class="translation" lang="en">(Join Operators)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/database-relational-algebra.html">《数据库系统》1.2 关系代数 (relational algebra)、连接 (join) 与聚合 (aggregation)</a></li><li><a href="../lessons/computer-systems-6-2.html">《数据库系统》3.1 索引 (index) 与查询计划 (query plan)</a></li></ul></section><p><strong>逻辑与物理连接</strong>　逻辑连接给出两侧行应该怎样配对，物理连接算子决定如何找到这些配对。哈希连接常对等值键建立查找结构，排序归并连接利用两侧同键区段相邻的性质。两个算子只要遵守相同的空值、重复和连接类型语义，应产生相同的多重集结果。</p>
+<section class="topic" id="concept"><h2>查询算子、哈希连接与排序归并连接</h2><div class="formal definition">
+<h3>定义 3.2.1</h3>
+<p>等值哈希连接常以一侧建哈希表，另一侧探测同键桶；排序归并连接按键有序推进两侧，相等时输出两组的笛卡尔积。</p>
+</div>
+<p>两张表各有多行同一客户编号，连接时应保留每个合法配对，不能把相同键随手合并为一项。</p>
+</section><section class="topic" id="method"><h2>构建与探测、排序与归并</h2><p>估计较小输入是否能装入内存。若不能，哈希可分区外溢，排序归并则可外排序；已有有序输入会改变代价。均需处理键重复及 SQL 空值语义。</p>
+<p>哈希连接先在一侧按键组织候选行，随后把另一侧每行映到对应桶并核对真实键是否相等。哈希冲突只能增加候选比较，不能将不同键当作匹配。若构建侧无法装入可用内存，分区或溢写会增加 I/O。两表行数相近但记录宽度不同，选择较小构建侧时应按所需内存而非仅按行数判断。</p>
+<p>归并连接若两侧输入已按键排序，可线性推进到相等键组。若同一键左侧有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 行、右侧有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 行，输出必须产生 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>b</mi></mrow></math></span> 个配对，某一侧的组可能需要暂存或重新扫描。因而所谓「线性扫描」指找组或读输入的部分，显式输出的时间下界还包括全部结果大小。</p>
+</section><section class="topic" id="mechanism"><h2>重复键组的配对数量</h2><p>若键 7 在 R 出现 2 次、在 S 出现 3 次，连接语义要求列出 6 个不同的行对。哈希表必须保存键对应的完整匹配集合，不能插入同键就覆盖前一记录。排序归并也要记住同键组，不能左右指针每次都同时前移各一步。输出的 6 行本身已构成执行工作的下界。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>连接中重复键的结果基数</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>R 中键 3 有两行 r1,r2，S 中键 3 有三行 s1,s2,s3，普通内等值连接贡献多少行？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>以 R 建桶，S 的每行探测都得到两个匹配，合计 2×3=6。归并连接同样需把两个重复组的所有配对输出。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 一侧键唯一的连接界</h2><section class="practice">
+<p>若 R 的键受唯一且非空约束，S 的三行最多有几个匹配？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>每条 S 最多对应一条 R，共至多三行；若外键保证可匹配则恰三行。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 查询算子、哈希连接与排序归并连接</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-relational-algebra.html">1.2 关系代数、连接与聚合<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-6-2.html">3.1 索引与查询计划<span>数据库系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/database-cost-planning.html">《数据库系统》3.3 基数估计 (cardinality estimation)、代价模型 (cost model) 与连接顺序 (join order)</a></li><li><a href="../lessons/computer-systems-6-6.html">《数据库系统》6.1 行式与列式存储 (row and column storage) 与批处理查询 (batch query)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么很小的哈希表仍可能遇到昂贵连接？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>输入中一个热键可对应巨大匹配组，输出本身已很大；哈希定位快也不能消掉必须输出的合法配对。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

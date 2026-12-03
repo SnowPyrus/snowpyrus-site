@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 日志、版本与时间戳 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 日志、版本与时间戳</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-5-1.html">2.1 版本控制与代码变更<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-2.html">2.2 软件测试与调试<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/os-kernel-lab-report.html">7.5 内核机制实验与事件归因<span>操作系统 · 正文引用</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-8-3.html">8.3 对抗鲁棒性与防御验证<span>可信机器学习 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-5-6.html">《计算机基础与系统》2.6 持续集成 (continuous integration, CI) 与构建 (build)</a></li><li><a href="../lessons/systems-observability.html">《计算机基础与系统》5.2 服务水平指标 (service level indicator, SLI)、服务水平目标 (service level objective, SLO) 与调用链 (trace)</a></li><li><a href="../lessons/network-protocol-study-mastery.html">《计算机网络》8.6 端到端测量的可识别性 (measurement identifiability)</a></li><li><a href="../lessons/agent-systems-4-4.html">《智能体与安全》4.4 人工确认 (human approval) 与审计日志 (audit log)</a></li><li><a href="../lessons/ai-infrastructure-5-1.html">《AI 工程基础设施》5.1 可观测性 (observability)、监控 (monitoring) 与告警 (alerting)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+      <details><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details open><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">日志、版本与时间戳</a></li><li><a href="#method">事件关联、时间基准与因果顺序</a></li><li><a href="#mechanism">跨机器时间差的误差界</a></li><li><a href="#example">例题 · 时间戳异常与负延迟</a></li><li><a href="#exercise">练习 · 记录版本与测量复核</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.3</span> 软件工程实践</p>
+        <h1>日志、版本与时间戳</h1>
+        <p class="translation" lang="en">(Logs, versions and timestamps)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-5-1.html">《计算机基础与系统》2.1 版本控制 (version control) 与代码变更 (code change)</a></li><li><a href="../lessons/computer-systems-5-2.html">《计算机基础与系统》2.2 软件测试 (software testing) 与调试 (debugging)</a></li></ul></section><p><strong>事件与时间</strong>　日志给一次执行留下可检索的事件。要用日志解释延迟，需要知道记录来自哪个操作、由哪个版本产生、时间采用哪只时钟。同一请求跨越机器后，发送必先于对应接收，这一因果关系来自消息传递。两台机器显示的时间先后则还取决于它们各自的钟差。</p>
+<section class="topic" id="concept"><h2>日志、版本与时间戳</h2><div class="formal definition">
+<h3>定义 2.3.1</h3>
+<p>日志 (log) 是执行时产生的事件记录。版本标识绑定当时的代码或配置。墙上时钟用于标定外部时间；同一进程的单调时钟适合测时长。</p>
+</div>
+<p>同一请求经过多个服务后，发现它在哪一步延迟，取决于日志是否能放回正确的版本与时间线上。</p>
+</section><section class="topic" id="method"><h2>事件关联、时间基准与因果顺序</h2><p>至少为同一次操作保留请求标识、事件、版本和时间基准。跨机器相减前检查时钟误差；不同设备时间重叠时用发送、接收关系约束顺序。避免把敏感正文写入普通日志。</p>
+<p>当日志中有请求号而仍无法归因时，可对照<a href="os-kernel-lab-report.html">内核事件的等待时间线</a>，区分设备完成和线程重新运行。</p>
+<p><strong>误差传播</strong>　令发送、接收的真实时刻为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mi>s</mi></msub><mo>&#x0002C;</mo><msub><mi>t</mi><mi>r</mi></msub></mrow></math></span>，记录时刻分别为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mi>s</mi></msub><mo>&#x0002B;</mo><msub><mi>b</mi><mi>s</mi></msub><mo>&#x0002C;</mo><msub><mi>t</mi><mi>r</mi></msub><mo>&#x0002B;</mo><msub><mi>b</mi><mi>r</mi></msub></mrow></math></span>。若观测差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span>，则真实耗时为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x02212;</mo><msub><mi>b</mi><mi>r</mi></msub><mo>&#x0002B;</mo><msub><mi>b</mi><mi>s</mi></msub></mrow></math></span>。若两个钟差的绝对值分别至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mi>s</mi></msub><mo>&#x0002C;</mo><msub><mi>e</mi><mi>r</mi></msub></mrow></math></span>，由三角不等式，真实耗时落在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>d</mi><mo>&#x02212;</mo><msub><mi>e</mi><mi>s</mi></msub><mo>&#x02212;</mo><msub><mi>e</mi><mi>r</mi></msub><mo>&#x0002C;</mo><mi>d</mi><mo>&#x0002B;</mo><msub><mi>e</mi><mi>s</mi></msub><mo>&#x0002B;</mo><msub><mi>e</mi><mi>r</mi></msub><mo stretchy="false">]</mo></mrow></math></span>。两事件若来自同一只时钟且测量期间偏移近似不变，共同偏移会在相减中消掉。时钟速率误差和墙钟跳变则需要另行处理。</p>
+<p><strong>重复与缺失</strong>　一个业务操作可能因超时发起两次尝试。仅把请求号相同的第一条发送和最后一条接收相配，会把重试等待误认为某一次网络传输的耗时。业务操作标识和尝试标识应分别记录。若抽样日志漏掉一侧，仍能报告已观察事件，却不能补造缺失时刻。这里可与<a href="trustworthy-ml-8-3.html#example">共用时钟的误差界</a>比较，两处计算都依赖是否能把两个偏移视作同一变量。</p>
+</section><section class="topic" id="mechanism"><h2>跨机器时间差的误差界</h2><p>设每台机器读数与真实时间的差都在正负 15 毫秒内。读数差等于真实经过时间再加上两个钟差的差，因此单向时间估计最多偏离 30 毫秒。观测到接收减发送为 −20 毫秒时，算出的区间是 [−50,10]；若已用请求号确认配对，接收确实在发送之后，物理上可行的区间缩到 [0,10] 毫秒。</p>
+<p>若维护人员只知道两机能定期校时，却没有误差界，就不能从同一个负差推出 10 毫秒的上限。日志中的机器标识、时间来源和请求号分别支持不同判断。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>时间戳异常与负延迟</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>主机 A 记录发送为 10:00:01.100，B 记录接收为 10:00:01.080。两机未同步。能报告网络耗时负 20 毫秒吗？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>只能得到两条墙钟读数相差 −20 毫秒。因果关系仍为先发送后接收。需要足够紧的时钟偏差界才能估单向耗时，或在 A 用单调时钟测往返时间。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 记录版本与测量复核</h2><section class="practice">
+<p>两批请求只有一批出现坏结果，怎样检验是否与部署有关？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>按请求标识恢复事件，用服务版本和配置版本分组比较同类输入；先排除某版本只处理了某种特殊流量。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 日志、版本与时间戳</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-5-1.html">2.1 版本控制与代码变更<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-2.html">2.2 软件测试与调试<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/os-kernel-lab-report.html">7.5 内核机制实验与事件归因<span>操作系统 · 正文引用</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-8-3.html">8.3 对抗鲁棒性与防御验证<span>可信机器学习 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-5-6.html">《计算机基础与系统》2.6 持续集成 (continuous integration, CI) 与构建 (build)</a></li><li><a href="../lessons/systems-observability.html">《计算机基础与系统》5.2 服务水平指标 (service level indicator, SLI)、服务水平目标 (service level objective, SLO) 与调用链 (trace)</a></li><li><a href="../lessons/network-protocol-study-mastery.html">《计算机网络》8.6 端到端测量的可识别性 (measurement identifiability)</a></li><li><a href="../lessons/agent-systems-4-4.html">《智能体与安全》4.4 人工确认 (human approval) 与审计日志 (audit log)</a></li><li><a href="../lessons/ai-infrastructure-5-1.html">《AI 工程基础设施》5.1 可观测性 (observability)、监控 (monitoring) 与告警 (alerting)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么记录开始时间和结束时间仍可能算错时长？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>墙钟可能被校时调回。单进程耗时可用单调时钟的差，日志再另外保留墙钟供人定位事件。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

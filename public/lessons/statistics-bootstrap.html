@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.3 自助法与重抽样区间 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 自助法与重抽样区间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-8.html">3.1 置信区间与可信区间<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistics-sampling-distributions.html">1.2 抽样分布、标准误与枢轴量<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-2.html">3.2 重抽样比较、成对重抽样与分组重抽样<span>统计学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/statistics-inference-audit.html">《数理统计》6.6 覆盖率实验 (coverage experiment) 与区间有效性 (interval validity)</a></li><li><a href="../lessons/stochastic-modeling-calibration.html">《随机建模与仿真》4.4 输入模型不确定性 (input-model uncertainty) 与仿真输出误差 (simulation output error)</a></li><li><a href="../lessons/statistical-learning-3-2.html">《统计学习》3.2 重抽样比较 (resampling-based comparison)、成对重抽样 (paired resampling) 与分组重抽样 (grouped resampling)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/mathematical-statistics.html">数理统计</a></h2>
+      <details><summary>第 1 章 · 总体、样本与估计误差</summary><ol class="contents"><li><a href="../lessons/mathematics-5-6.html"><span class="lesson-number">1.1</span><span>统计估计与抽样误差</span></a></li><li><a href="../lessons/statistics-sampling-distributions.html"><span class="lesson-number">1.2</span><span>抽样分布、标准误与枢轴量</span></a></li></ol></details><details><summary>第 2 章 · 点估计、似然与后验</summary><ol class="contents"><li><a href="../lessons/statistics-moments.html"><span class="lesson-number">2.1</span><span>矩估计、一致性与均方误差</span></a></li><li><a href="../lessons/mathematics-5-7.html"><span class="lesson-number">2.2</span><span>似然、最大似然估计与贝叶斯估计</span></a></li><li><a href="../lessons/statistics-information.html"><span class="lesson-number">2.3</span><span>充分统计量与费希尔信息</span></a></li><li><a href="../lessons/statistics-estimator-efficiency.html"><span class="lesson-number">2.4</span><span>Rao–Blackwell 改进与 Cramér–Rao 下界</span></a></li></ol></details><details open><summary>第 3 章 · 区间、检验与不确定性</summary><ol class="contents"><li><a href="../lessons/mathematics-5-8.html"><span class="lesson-number">3.1</span><span>置信区间与可信区间</span></a></li><li><a href="../lessons/mathematics-5-9.html"><span class="lesson-number">3.2</span><span>假设检验、检验功效与多重比较</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.3</span><span>自助法与重抽样区间</span></a></li><li><a href="../lessons/statistics-most-powerful-test.html"><span class="lesson-number">3.4</span><span>Neyman–Pearson 引理与有限样本功效</span></a></li></ol></details><details><summary>第 4 章 · 回归与多元统计</summary><ol class="contents"><li><a href="../lessons/statistics-regression-inference.html"><span class="lesson-number">4.1</span><span>线性回归推断与残差诊断</span></a></li><li><a href="../lessons/mathematics-5-10.html"><span class="lesson-number">4.2</span><span>多元分布、协方差矩阵与收缩估计</span></a></li></ol></details><details><summary>第 5 章 · 采样、近似与计算推断</summary><ol class="contents"><li><a href="../lessons/mathematics-5-12.html"><span class="lesson-number">5.1</span><span>伪随机数发生器与随机性检验</span></a></li><li><a href="../lessons/statistics-bayesian-predictive.html"><span class="lesson-number">5.2</span><span>后验预测分布与预测检验</span></a></li><li><a href="../lessons/mathematics-10-7.html"><span class="lesson-number">5.3</span><span>马尔可夫链蒙特卡罗与采样诊断</span></a></li><li><a href="../lessons/mathematics-10-8.html"><span class="lesson-number">5.4</span><span>变分推断与证据下界</span></a></li></ol></details><details><summary>第 6 章 · 估计量的极限与推断失效</summary><ol class="contents"><li><a href="../lessons/statistics-m-estimation.html"><span class="lesson-number">6.1</span><span>M 估计、一致性与渐近线性展开</span></a></li><li><a href="../lessons/statistics-delta-method.html"><span class="lesson-number">6.2</span><span>Delta 方法与渐近正态</span></a></li><li><a href="../lessons/statistics-likelihood-tests.html"><span class="lesson-number">6.3</span><span>Wald 检验、得分检验与似然比检验</span></a></li><li><a href="../lessons/statistics-sandwich.html"><span class="lesson-number">6.4</span><span>模型失配与三明治方差</span></a></li><li><a href="../lessons/statistics-inference-audit-mastery.html"><span class="lesson-number">6.5</span><span>区间覆盖率的精确枚举</span></a></li><li><a href="../lessons/statistics-inference-audit.html"><span class="lesson-number">6.6</span><span>覆盖率实验与区间有效性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">经验分布与自助抽样的条件分布</a></li><li><a href="#example">例题 · 两个观测的自助分布</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.3</span> 区间、检验与不确定性</p>
+        <h1>自助法与重抽样区间</h1>
+        <p class="translation" lang="en">(bootstrap and resampling interval)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-5-8.html">《数理统计》3.1 置信区间 (confidence interval) 与可信区间 (credible interval)</a></li><li><a href="../lessons/statistics-sampling-distributions.html">《数理统计》1.2 抽样分布 (sampling distribution)、标准误 (standard error) 与枢轴量 (pivotal quantity)</a></li></ul></section><p><strong>自助法</strong>　非参数自助法（bootstrap）以原样本的经验分布近似未知总体。从经验分布有放回抽取与原样本同样多的观测，并重复计算目标统计量。所得分布始终以现有样本为条件，因此应区分原始抽样误差与有限重抽次数引起的模拟误差。</p>
+<section class="topic" id="method"><h2>经验分布与自助抽样的条件分布</h2><p>百分位区间使用重抽统计量的两个经验分位数。近似受原样本代表性、统计量光滑性和样本量影响。依赖序列逐点重抽会打乱相关结构，可在合适条件下改按块抽样。</p>
+<p><strong>均值的条件方差</strong>　给定样本，单个重抽观测 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>X</mi><mo>&#x0002A;</mo></msup></mrow></math></span> 的条件均值恰为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>X</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span>，条件方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>X</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>。独立重抽 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 次所得均值的条件方差再除以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>。这个特例显示自助法为何能从经验分布中恢复均值的波动尺度，也显示它只能产生已观测到的取值。若目标是样本极大值，自助极大值永远不会超过原最大值，边界估计的分布近似可能失真。时间序列中逐条重抽还会破坏时间依赖，需要与抽样结构相容的重抽规则。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>两个观测的自助分布</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>样本为 1、3，统计量为均值。从经验分布抽两次，求重抽均值的精确分布。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>四个有序样本 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 等概率，均值为 1、2、2、3。故质量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span>，重抽方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>。这给出自助标准误 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></msqrt></mrow></math></span>，不等于证明小样本区间准确覆盖。</p>
+<p><strong>用重抽分布实际构造一次百分位区间</strong></p>
+<p>取下分位数约定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mi>u</mi></msub><mo>&#x0003D;</mo><mo>inf</mo><mo stretchy="false">&#x0007B;</mo><mi>x</mi><mi>:</mi><msup><mi>F</mi><mo>&#x0002A;</mo></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mi>u</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>F</mi><mo>&#x0002A;</mo></msup></mrow></math></span> 是给定原数据的重抽均值分布。在 1、2、3 处，累积概率依次为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.25</mn><mo>&#x0002C;</mo><mn>0.75</mn><mo>&#x0002C;</mo><mn>1</mn></mrow></math></span>。所以 2.5% 和 97.5% 分位数分别为 1 和 3，按百分位法得到区间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>1</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">]</mo></mrow></math></span>。这里一共只有三个可能的均值，再增加重抽次数也造不出原样本之外的观测信息。“95%”描述所取两端的分位数，不能把该小样本的实际覆盖概率直接写成 95%。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若错误地改成不放回抽两个点，估出的波动是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>每次都含 1 和 3，只改变顺序，均值恒为 2，重抽方差为零。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 自助法与重抽样区间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-8.html">3.1 置信区间与可信区间<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistics-sampling-distributions.html">1.2 抽样分布、标准误与枢轴量<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-2.html">3.2 重抽样比较、成对重抽样与分组重抽样<span>统计学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/statistics-inference-audit.html">《数理统计》6.6 覆盖率实验 (coverage experiment) 与区间有效性 (interval validity)</a></li><li><a href="../lessons/stochastic-modeling-calibration.html">《随机建模与仿真》4.4 输入模型不确定性 (input-model uncertainty) 与仿真输出误差 (simulation output error)</a></li><li><a href="../lessons/statistical-learning-3-2.html">《统计学习》3.2 重抽样比较 (resampling-based comparison)、成对重抽样 (paired resampling) 与分组重抽样 (grouped resampling)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>增加重抽次数能弥补原样本完全漏掉的稀有亚群吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不能。它减少给定经验分布下的模拟误差，不能产生原数据未包含的取值类型。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

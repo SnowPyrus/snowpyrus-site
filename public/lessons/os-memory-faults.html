@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.3 转换后备缓冲区、缺页开销与工作集 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.3 转换后备缓冲区、缺页开销与工作集</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/operating-systems-4-2.html">4.2 缺页、按需分配与页面置换<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-4-3.html">4.3 写时复制、内存映射与共享页<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-5-4.html">5.4 内存管理单元与地址转换缓存<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-5-4.html">《计算机组成原理》5.4 内存管理单元 (memory management unit, MMU) 与地址转换缓存 (translation lookaside buffer, TLB)</a></li><li><a href="../lessons/os-kernel-lab-report.html">《操作系统》7.5 内核机制实验 (kernel mechanism experiment) 与事件归因 (event attribution)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/operating-systems.html">操作系统</a></h2>
+      <details><summary>第 1 章 · 程序如何向内核请求服务</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-1.html"><span class="lesson-number">1.1</span><span>进程、系统调用与运行环境</span></a></li><li><a href="../lessons/operating-systems-1-2.html"><span class="lesson-number">1.2</span><span>用户态、内核态与陷入</span></a></li><li><a href="../lessons/operating-systems-1-3.html"><span class="lesson-number">1.3</span><span>内核、保护边界与内核结构</span></a></li></ol></details><details><summary>第 2 章 · 进程、调度与实时性</summary><ol class="contents"><li><a href="../lessons/operating-systems-2-1.html"><span class="lesson-number">2.1</span><span>进程状态、创建与等待</span></a></li><li><a href="../lessons/computer-systems-3-5.html"><span class="lesson-number">2.2</span><span>调度、响应时间与资源限制</span></a></li><li><a href="../lessons/computer-systems-3-7.html"><span class="lesson-number">2.3</span><span>抢占、中断与实时调度</span></a></li></ol></details><details><summary>第 3 章 · 线程与同步</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-2.html"><span class="lesson-number">3.1</span><span>线程、并发与共享状态</span></a></li><li><a href="../lessons/operating-systems-3-2.html"><span class="lesson-number">3.2</span><span>互斥锁、条件变量与信号量</span></a></li><li><a href="../lessons/operating-systems-3-3.html"><span class="lesson-number">3.3</span><span>死锁、饥饿与活性</span></a></li><li><a href="../lessons/computer-systems-3-6.html"><span class="lesson-number">3.4</span><span>内存模型、先行发生与原子操作</span></a></li></ol></details><details><summary>第 4 章 · 虚拟内存与地址空间</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-3.html"><span class="lesson-number">4.1</span><span>虚拟内存、地址空间与分页</span></a></li><li><a href="../lessons/operating-systems-4-2.html"><span class="lesson-number">4.2</span><span>缺页、按需分配与页面置换</span></a></li><li><a href="../lessons/operating-systems-4-3.html"><span class="lesson-number">4.3</span><span>写时复制、内存映射与共享页</span></a></li></ol></details><details><summary>第 5 章 · 输入输出、文件与持久化</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-4.html"><span class="lesson-number">5.1</span><span>文件系统、文件描述符与持久化</span></a></li><li><a href="../lessons/operating-systems-5-2.html"><span class="lesson-number">5.2</span><span>阻塞、缓冲与设备完成</span></a></li><li><a href="../lessons/operating-systems-5-3.html"><span class="lesson-number">5.3</span><span>磁盘布局、页缓存与读写策略</span></a></li><li><a href="../lessons/operating-systems-5-4.html"><span class="lesson-number">5.4</span><span>日志、持久性与崩溃恢复</span></a></li></ol></details><details><summary>第 6 章 · 权限、隔离与虚拟化</summary><ol class="contents"><li><a href="../lessons/operating-systems-6-1.html"><span class="lesson-number">6.1</span><span>用户身份、访问权限与进程隔离</span></a></li><li><a href="../lessons/operating-systems-6-2.html"><span class="lesson-number">6.2</span><span>虚拟机、容器与资源配额</span></a></li><li><a href="../lessons/operating-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合练习与系统观测</span></a></li></ol></details><details open><summary>第 7 章 · 内核机制的测量和验证</summary><ol class="contents"><li><a href="../lessons/os-concurrency-invariants.html"><span class="lesson-number">7.1</span><span>临界区不变式、锁顺序与内存可见性</span></a></li><li><a href="../lessons/os-scheduler-accounting.html"><span class="lesson-number">7.2</span><span>调度延迟、响应时间与公平性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.3</span><span>转换后备缓冲区、缺页开销与工作集</span></a></li><li><a href="../lessons/os-crash-consistency.html"><span class="lesson-number">7.4</span><span>崩溃一致性、持久化顺序与日志回放</span></a></li><li><a href="../lessons/os-kernel-lab-report.html"><span class="lesson-number">7.5</span><span>内核机制实验与事件归因</span></a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html"><span class="lesson-number">7.6</span><span>持久化顺序与可重复恢复</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">转换后备缓冲区、缺页开销与工作集</a></li><li><a href="#method">条件概率、额外代价与有效访问时间</a></li><li><a href="#mechanism">工作集变化与页故障放大</a></li><li><a href="#example">例题 · 缺页代价与平均访问时间</a></li><li><a href="#exercise">练习 · 工作集窗口的选择</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.3</span> 内核机制的测量和验证</p>
+        <h1>转换后备缓冲区、缺页开销与工作集</h1>
+        <p class="translation" lang="en">(TLBs Faults and Working Sets)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/operating-systems-4-2.html">《操作系统》4.2 缺页 (page fault)、按需分配 (demand allocation) 与页面置换 (page replacement)</a></li><li><a href="../lessons/operating-systems-4-3.html">《操作系统》4.3 写时复制 (copy-on-write)、内存映射 (memory mapping) 与共享页 (shared page)</a></li><li><a href="../lessons/computer-organization-5-4.html">《计算机组成原理》5.4 内存管理单元 (memory management unit, MMU) 与地址转换缓存 (translation lookaside buffer, TLB)</a></li></ul></section><p><strong>访存事件分层</strong>　一次表现为「慢」的访存可能源于地址翻译、取数、页故障处理或真正的设备读取。TLB 保存近期地址翻译，页表描述更完整的映射，工作集则描述某段时间内程序实际使用的页。通过条件概率分解事件，可以避免把已经包含在总耗时中的代价再次相加。</p>
+<section class="topic" id="concept"><h2>转换后备缓冲区、缺页开销与工作集</h2><div class="formal definition">
+<h3>定义 7.3.1</h3>
+<p>TLB 缓存虚页到物理框的翻译；未命中通常触发页表遍历。页即使驻留也会 TLB 未命中。工作集是给定最近引用窗口内的不同页集合，依赖窗口长度。</p>
+</div>
+<p>一个地址翻译没在 TLB 找到，页却早已在内存。两种“未命中”的代价可差几个数量级。</p>
+</section><section class="topic" id="method"><h2>条件概率、额外代价与有效访问时间</h2><p>分层核算概率，先写基础访存，再加 TLB 未命中的额外遍历代价、缺页的额外处理代价，明确是否已有重叠。用引用轨迹中的不同页数估计工作集。</p>
+<p>设快速访问基线为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mn>0</mn></msub></mrow></math></span>，TLB 未命中概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span>，每次未命中增加平均遍历时间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></span>。在这些未命中中以条件概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math></span> 还要处理一次额外页故障，新增平均代价为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span>。在所述互相包含的简化模型中，均值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mi>m</mi><mi>w</mi><mo>&#x0002B;</mo><mi>m</mi><mi>f</mi><mi>d</mi></mrow></math></span>。若给定的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 已包括遍历和重试的全部耗时，或另一些权限故障在缓存翻译命中时也会出现，必须重画事件分支，不能原样代入。</p>
+<p>工作集可以定义为最近 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi></mrow></math></span> 次引用中出现过的不同页。若阶段变化使工作集超过可用页框，并且旧页很快还会被访问，置换后又立即调回的开销可能主导运行。单看总页数无法证明这个现象，应检查引用轨迹、窗口宽度与实际驻留量。</p>
+</section><section class="topic" id="mechanism"><h2>工作集变化与页故障放大</h2><p>若题给每次访问发生缺页的总概率为 p，直接乘以额外缺页代价。若给的是“TLB 未命中后有 q 的概率缺页”，而 TLB 未命中率为 m，则总缺页概率是 mq。比如 m=0.02、q=0.0005 时 mq=0.00001。把条件概率直接充作所有访问的概率，会把该项成本放大 50 倍。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>缺页代价与平均访问时间</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>简化模型每次 100 ns 基础代价，2% 多花 80 ns 遍历，所有访问中十万分之一另多花 5 ms。把各项统一为纳秒。按每次访问平均，基础、遍历与缺页各贡献多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>5 ms 为 5,000,000 ns。平均为 100+0.02×80+0.00001×5,000,000=151.6 ns。这里 5 ms 明确定义为遍历之外的额外代价。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 工作集窗口的选择</h2><section class="practice">
+<p>页轨迹 A,B,A,C,D，末三个与末五个引用的工作集大小各多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>末三项 A,C,D 有三个不同页；末五项包含 A,B,C,D 四页。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.3 转换后备缓冲区、缺页开销与工作集</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/operating-systems-4-2.html">4.2 缺页、按需分配与页面置换<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-4-3.html">4.3 写时复制、内存映射与共享页<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-5-4.html">5.4 内存管理单元与地址转换缓存<span>计算机组成原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-5-4.html">《计算机组成原理》5.4 内存管理单元 (memory management unit, MMU) 与地址转换缓存 (translation lookaside buffer, TLB)</a></li><li><a href="../lessons/os-kernel-lab-report.html">《操作系统》7.5 内核机制实验 (kernel mechanism experiment) 与事件归因 (event attribution)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>怎样区分 TLB 容量压力与物理内存容量压力？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>记录 TLB 未命中、页表遍历和驻留/缺页事件。变更页大小或映射布局与变更物理框供给是不同的对照。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 前缀码、Kraft 不等式与 Huffman 编码 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 前缀码、Kraft 不等式与 Huffman 编码</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-10-3.html">1.1 熵、互信息与相对熵<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-3.html">3.1 图的路径、连通分量与树<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/information-typical-sets.html">《信息论》2.2 典型集 (typical set)、渐近等分性质 (AEP) 与无记忆信源的近无损定长压缩定理</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/information-theory.html">信息论</a></h2>
+      <details><summary>第 1 章 · 几种信息量怎样计算</summary><ol class="contents"><li><a href="../lessons/mathematics-10-3.html"><span class="lesson-number">1.1</span><span>熵、互信息与相对熵</span></a></li><li><a href="../lessons/information-chain-rules.html"><span class="lesson-number">1.2</span><span>条件熵、链式法则与 Gibbs 不等式</span></a></li></ol></details><details open><summary>第 2 章 · 无损压缩与信源编码</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>前缀码、Kraft 不等式与 Huffman 编码</span></a></li><li><a href="../lessons/information-typical-sets.html"><span class="lesson-number">2.2</span><span>典型集、渐近等分性质与无记忆信源的近无损定长压缩定理</span></a></li></ol></details><details><summary>第 3 章 · 噪声信道与信息边界</summary><ol class="contents"><li><a href="../lessons/information-data-processing.html"><span class="lesson-number">3.1</span><span>数据处理不等式与马尔可夫结构</span></a></li><li><a href="../lessons/information-channel-capacity.html"><span class="lesson-number">3.2</span><span>信道容量与二元对称信道</span></a></li><li><a href="../lessons/information-gaussian-channel.html"><span class="lesson-number">3.3</span><span>微分熵与高斯信道</span></a></li></ol></details><details><summary>第 4 章 · 信息论在统计中的应用</summary><ol class="contents"><li><a href="../lessons/information-cross-entropy.html"><span class="lesson-number">4.1</span><span>交叉熵、对数损失与分布拟合</span></a></li><li><a href="../lessons/information-dependent-sources.html"><span class="lesson-number">4.2</span><span>熵率与有记忆信源</span></a></li></ol></details><details><summary>第 5 章 · 通信与有损压缩的可达界</summary><ol class="contents"><li><a href="../lessons/information-fano.html"><span class="lesson-number">5.1</span><span>Fano 不等式与信道编码反定理</span></a></li><li><a href="../lessons/information-coding-achievability.html"><span class="lesson-number">5.2</span><span>随机编码、联合典型性与可达性</span></a></li><li><a href="../lessons/information-rate-distortion.html"><span class="lesson-number">5.3</span><span>率失真函数与有损压缩</span></a></li><li><a href="../lessons/information-finite-blocklength.html"><span class="lesson-number">5.4</span><span>有限码长、误码率与传输速率</span></a></li><li><a href="../lessons/information-finite-blocklength-mastery.html"><span class="lesson-number">5.5</span><span>重复码与相关信道</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">码树、Kraft 条件与 Huffman 合并</a></li><li><a href="#example">例题 · 四元信源的前缀编码</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 无损压缩与信源编码</p>
+        <h1>前缀码、Kraft 不等式与 Huffman 编码</h1>
+        <p class="translation" lang="en">(prefix code, Kraft inequality, and Huffman coding)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-10-3.html">《信息论》1.1 熵 (entropy)、互信息 (mutual information) 与相对熵 (relative entropy, KL divergence)</a></li><li><a href="../lessons/mathematics-2-3.html">《离散数学》3.1 图的路径 (path)、连通分量 (connected component) 与树 (tree)</a></li></ul></section><p><strong>即时译码</strong>　二元前缀码要求一个码字不能是另一码字的开头。把零和一视为二叉树边，符号放在叶子上，读到叶子便唯一识别一个符号。长度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x02113;</mi><mi>i</mi></msub></mrow></math></span> 占去的树容量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><msub><mi>&#x02113;</mi><mi>i</mi></msub></mrow></msup></mrow></math></span>，不相交叶子的总容量不能超过一。</p>
+<section class="topic" id="method"><h2>码树、Kraft 条件与 Huffman 合并</h2><p>Huffman 算法反复将最低两权合并为一项，记录左右分支，最后倒向读取编码。有限已知分布下它最小化单符号二元前缀码的平均长度；并列时可以有多个最优码。</p>
+<p><strong>最优合并的交换理由</strong>　对已知正概率符号，目标是使平均码长 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub><msub><mi>&#x02113;</mi><mi>i</mi></msub></mrow></math></span> 最小。若高概率符号比低概率符号更深，互换它们不会增加平均长度。可在一棵最优满二叉树的最深层选择一对兄弟叶，并安排两个最小概率符号占据它们。把兄弟合并为一个概率为二者之和的新符号，原树的平均长度恰比缩减树多出这个概率和。对缩减问题递归应用同一论证即得到 Huffman 算法。Kraft 条件只说明某组整数长度可实现，单靠它不能证明一套具体码长对给定分布最优。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>四元信源的前缀编码</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>权重为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.5</mn><mo>&#x0002C;</mo><mn>0.25</mn><mo>&#x0002C;</mo><mn>0.125</mn><mo>&#x0002C;</mo><mn>0.125</mn></mrow></math></span>。构造 Huffman 码并求平均码长。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>先合并两个 0.125 成 0.25，再合两个 0.25 成 0.5，最后合至 1。可选码 0、10、110、111，平均长度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.5</mn><mo>&#x0002B;</mo><mn>0.5</mn><mo>&#x0002B;</mo><mn>0.375</mn><mo>&#x0002B;</mo><mn>0.375</mn><mo>&#x0003D;</mo><mn>1.75</mn></mrow></math></span> 比特。Kraft 和为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>8</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>8</mn><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>四个符号能否都用长度 1 或 2，并指定两条长 1、两条长 2？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>Kraft 和为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002B;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>1.5</mn><mo>&#x0003E;</mo><mn>1</mn></mrow></math></span>，无法成为二元前缀码。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 前缀码、Kraft 不等式与 Huffman 编码</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-10-3.html">1.1 熵、互信息与相对熵<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-3.html">3.1 图的路径、连通分量与树<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/information-typical-sets.html">《信息论》2.2 典型集 (typical set)、渐近等分性质 (AEP) 与无记忆信源的近无损定长压缩定理</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何最高频符号通常应分配较短码字？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>交换高频长码与低频短码会减少平均长度而不改变树形，最优编码不能保留这种可改进的安排。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

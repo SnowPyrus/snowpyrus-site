@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 端到端验收与证据核对（是否检到证据、回答是否正确使用证据） · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 端到端验收与证据核对（是否检到证据、回答是否正确使用证据）</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-2-3.html">2.4 任务状态与持久化<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-2-2.html">2.2 混淆矩阵与分类指标<span>可信机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-3-1.html">3.1 检索、实体消歧与来源定位<span>智能体与安全 · 延伸</span></a><a class="graph-neighbor" href="../lessons/agent-systems-5-5.html">5.5 检索评估与端到端归因<span>智能体与安全 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/agent-systems-minimal-tool.html">《智能体与安全》2.3 最小工具调用 (minimal tool call) 与验收用例 (acceptance test case)</a></li><li><a href="../lessons/agent-systems-5-2.html">《智能体与安全》5.2 提示敏感性 (prompt sensitivity) 与结果稳定性 (stability)</a></li><li><a href="../lessons/agent-systems-5-3.html">《智能体与安全》5.3 语言模型评审 (LLM-as-a-judge) 与评分一致性 (rating agreement)</a></li><li><a href="../lessons/agent-systems-5-4.html">《智能体与安全》5.4 执行记录 (execution trace) 与事件复盘 (incident review)</a></li><li><a href="../lessons/agent-systems-5-5.html">《智能体与安全》5.5 检索评估 (retrieval evaluation) 与端到端归因 (end-to-end attribution)</a></li><li><a href="../lessons/agent-systems-5-6.html">《智能体与安全》5.6 评测基准 (benchmark)、标注一致性 (annotation agreement) 与基准污染 (benchmark contamination)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/agent-systems-and-security.html">智能体与安全</a></h2>
+      <details><summary>第 1 章 · 读懂语言模型的输入与输出</summary><ol class="contents"><li><a href="../lessons/agent-systems-1-1.html"><span class="lesson-number">1.1</span><span>词元、分词与嵌入</span></a></li><li><a href="../lessons/agent-systems-1-2.html"><span class="lesson-number">1.2</span><span>位置编码与上下文窗口</span></a></li><li><a href="../lessons/agent-systems-1-3.html"><span class="lesson-number">1.3</span><span>注意力与多头注意力</span></a></li><li><a href="../lessons/agent-systems-1-4.html"><span class="lesson-number">1.4</span><span>仅解码器 Transformer与自回归生成</span></a></li><li><a href="../lessons/agent-systems-1-5.html"><span class="lesson-number">1.5</span><span>预训练、指令微调与偏好信号</span></a></li><li><a href="../lessons/agent-systems-1-6.html"><span class="lesson-number">1.6</span><span>上下文学习与参数更新</span></a></li></ol></details><details><summary>第 2 章 · 智能体怎样行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-2-1.html"><span class="lesson-number">2.1</span><span>智能体的观察、行动与反馈</span></a></li><li><a href="../lessons/agent-systems-2-2.html"><span class="lesson-number">2.2</span><span>工具调用与参数模式</span></a></li><li><a href="../lessons/agent-systems-minimal-tool.html"><span class="lesson-number">2.3</span><span>最小工具调用与验收用例</span></a></li><li><a href="../lessons/agent-systems-2-3.html"><span class="lesson-number">2.4</span><span>任务状态与持久化</span></a></li><li><a href="../lessons/agent-systems-2-4.html"><span class="lesson-number">2.5</span><span>任务分解与重新规划</span></a></li><li><a href="../lessons/agent-systems-2-5.html"><span class="lesson-number">2.6</span><span>工具调用失败、重试与状态核对</span></a></li><li><a href="../lessons/agent-systems-2-7.html"><span class="lesson-number">2.7</span><span>工作流、自治程度与执行预算</span></a></li><li><a href="../lessons/agent-systems-2-6.html"><span class="lesson-number">2.8</span><span>多智能体协作与结果合并</span></a></li><li><a href="../lessons/agent-systems-2-8.html"><span class="lesson-number">2.9</span><span>模型上下文协议与能力声明</span></a></li></ol></details><details><summary>第 3 章 · 从检索到有证据的回答</summary><ol class="contents"><li><a href="../lessons/agent-systems-3-1.html"><span class="lesson-number">3.1</span><span>检索、实体消歧与来源定位</span></a></li><li><a href="../lessons/agent-systems-3-2.html"><span class="lesson-number">3.2</span><span>检索增强生成</span></a></li><li><a href="../lessons/agent-systems-3-3.html"><span class="lesson-number">3.3</span><span>分块与上下文范围</span></a></li><li><a href="../lessons/agent-systems-3-4.html"><span class="lesson-number">3.4</span><span>幻觉与证据核查</span></a></li><li><a href="../lessons/agent-systems-3-5.html"><span class="lesson-number">3.5</span><span>倒排索引、稠密检索与重排序</span></a></li><li><a href="../lessons/agent-systems-3-6.html"><span class="lesson-number">3.6</span><span>会话记忆与记忆保留</span></a></li><li><a href="../lessons/agent-systems-3-7.html"><span class="lesson-number">3.7</span><span>BM25 相关性、混合检索与排序指标</span></a></li></ol></details><details><summary>第 4 章 · 怎样约束权限和行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-4-1.html"><span class="lesson-number">4.1</span><span>外部内容的信任边界与提示注入防护</span></a></li><li><a href="../lessons/agent-systems-4-2.html"><span class="lesson-number">4.2</span><span>身份验证与授权</span></a></li><li><a href="../lessons/agent-systems-4-3.html"><span class="lesson-number">4.3</span><span>最小权限与工具隔离</span></a></li><li><a href="../lessons/agent-systems-4-4.html"><span class="lesson-number">4.4</span><span>人工确认与审计日志</span></a></li><li><a href="../lessons/agent-systems-4-5.html"><span class="lesson-number">4.5</span><span>秘密管理与数据访问控制</span></a></li></ol></details><details open><summary>第 5 章 · 怎样验收与改进系统</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>端到端验收与证据核对（是否检到证据、回答是否正确使用证据）</span></a></li><li><a href="../lessons/agent-systems-5-2.html"><span class="lesson-number">5.2</span><span>提示敏感性与结果稳定性</span></a></li><li><a href="../lessons/agent-systems-5-3.html"><span class="lesson-number">5.3</span><span>语言模型评审与评分一致性</span></a></li><li><a href="../lessons/agent-systems-5-4.html"><span class="lesson-number">5.4</span><span>执行记录与事件复盘</span></a></li><li><a href="../lessons/agent-systems-5-5.html"><span class="lesson-number">5.5</span><span>检索评估与端到端归因</span></a></li><li><a href="../lessons/agent-systems-5-6.html"><span class="lesson-number">5.6</span><span>评测基准、标注一致性与基准污染</span></a></li></ol></details><details><summary>第 6 章 · 从实验到受控发布</summary><ol class="contents"><li><a href="../lessons/agent-systems-6-1.html"><span class="lesson-number">6.1</span><span>隔离试验与回归评估</span></a></li><li><a href="../lessons/agent-systems-6-2.html"><span class="lesson-number">6.2</span><span>发布门槛与降级路径</span></a></li><li><a href="../lessons/agent-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与安全验收</span></a></li></ol></details><details><summary>第 7 章 · 可验证的执行边界与评估</summary><ol class="contents"><li><a href="../lessons/agent-contract-state-machine.html"><span class="lesson-number">7.1</span><span>动作契约、允许的状态转移与权限不变式</span></a></li><li><a href="../lessons/agent-state-replay.html"><span class="lesson-number">7.2</span><span>轨迹回放、重复调用与状态一致性</span></a></li><li><a href="../lessons/agent-repeated-evaluation.html"><span class="lesson-number">7.3</span><span>重复评估、全通过率与配对区间</span></a></li><li><a href="../lessons/agent-budgeted-evaluation.html"><span class="lesson-number">7.4</span><span>成本–可靠性权衡、预算上限与终止验证</span></a></li><li><a href="../lessons/agent-independent-review-mastery.html"><span class="lesson-number">7.5</span><span>按任务分组估计重复试验的单次成功率、连续全成功率与至少一次成功率</span></a></li><li><a href="../lessons/agent-independent-review.html"><span class="lesson-number">7.6</span><span>验收协议、回归集与发布证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">检索成功、证据使用与联合验收</a></li><li><a href="#understanding">条件成功率与错误归因</a></li><li><a href="#example">例题 · 四项任务的证据与答案</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 怎样验收与改进系统</p>
+        <h1>端到端验收与证据核对（是否检到证据、回答是否正确使用证据）</h1>
+        <p class="translation" lang="en">(End-to-end acceptance and evidence use)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/agent-systems-2-3.html">《智能体与安全》2.4 任务状态 (task state) 与持久化 (persistence)</a></li><li><a href="../lessons/trustworthy-ml-2-2.html">《可信机器学习》2.2 混淆矩阵 (confusion matrix) 与分类指标 (classification metrics)</a></li></ul></section><p><strong>端到端验收（end-to-end evaluation）</strong>从真实任务入口检查最后交付是否满足完整要求。有来源约束的问答同时要求取得足够证据，并使回答正确反映证据。只检查最终数字是否相等，会把无依据猜对与有据作答计作同一种结果。</p>
+<section class="topic" id="method"><h2>检索成功、证据使用与联合验收</h2><p>为每道题规定必要事实、可接受来源与版本。检索层检查候选中是否包含足以回答的证据；生成层检查每项主张是否正确使用证据、引用能否定位。端到端验收还须核对是否真正完成用户任务。在缺证据的题上，恰当的澄清或保留未知也可以是正确行为。</p>
+<p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 表示最终输入中含有充分证据，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span> 表示正确使用了该证据。若验收要求两者同时成立，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo>&#x02229;</mo><mi>U</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo stretchy="false">&#x00029;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>U</mi><mo>&#x02223;</mo><mi>R</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。例如检索成功率为 0.8，成功检索后正确使用的比率为 0.75，联合通过率为 0.6。两个环节无需独立，但第二个比率必须以得到充分证据的任务为分母。</p>
+</section><section class="topic" id="understanding"><h2>条件成功率与错误归因</h2><p>将上述两个比率还原为逐题计数。十项任务中，八项取得充分证据，其中六项正确使用。四项未通过任务由两类组成：两项没有取得充分证据，应查检索候选和上下文选择；另两项已取得证据却使用错误，应对照原文检查解释或引用。这一区分说明为什么相同的 60% 联合通过率可能需要完全不同的改进。</p>
+<p>若一道题有两套互不相同但各自充分的材料，判定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 时应允许任一套，并核查原资料的适用范围。把唯一参考段落当作全部正确依据，可能将真实取得了等价权威材料的任务错列为检索失败。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>四项任务的证据与答案</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>题甲检到现行条款并正确引用；乙检到条款但把次数读错；丙没检到条款却猜对数字；丁没检到也答错。四题均要求有据作答。算数字正确率、检索成功率及端到端通过率。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>严格通过要求在同一题上既找到足够依据，又正确读取并引用它。保留逐题记录后再求合计。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>题目</th>
+<th>检到依据</th>
+<th>数字正确</th>
+<th>严格通过</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>是</td>
+<td>否</td>
+<td>否</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>否</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>否</td>
+<td>否</td>
+<td>否</td>
+</tr>
+</tbody>
+</table></div>
+<p>数字正确率为 2/4，检到证据的比例也是 2/4，严格通过率却只有 1/4。只看检索成功的甲、乙，正确使用证据的比例是 1/2。丙即使猜中数字，也不能回答「这条结论依据哪个现行条款」，所以应留在单独的失败类型中。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>给丙提供人工选好的正确条款后，仍引用错误段落，应把故障全归于召回吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。原系统缺检索证据，但人工补齐后仍失败，表明证据读取或引用环节也可能有问题。一道题可以暴露多个环节。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 端到端验收与证据核对（是否检到证据、回答是否正确使用证据）</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-2-3.html">2.4 任务状态与持久化<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-2-2.html">2.2 混淆矩阵与分类指标<span>可信机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-3-1.html">3.1 检索、实体消歧与来源定位<span>智能体与安全 · 延伸</span></a><a class="graph-neighbor" href="../lessons/agent-systems-5-5.html">5.5 检索评估与端到端归因<span>智能体与安全 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/agent-systems-minimal-tool.html">《智能体与安全》2.3 最小工具调用 (minimal tool call) 与验收用例 (acceptance test case)</a></li><li><a href="../lessons/agent-systems-5-2.html">《智能体与安全》5.2 提示敏感性 (prompt sensitivity) 与结果稳定性 (stability)</a></li><li><a href="../lessons/agent-systems-5-3.html">《智能体与安全》5.3 语言模型评审 (LLM-as-a-judge) 与评分一致性 (rating agreement)</a></li><li><a href="../lessons/agent-systems-5-4.html">《智能体与安全》5.4 执行记录 (execution trace) 与事件复盘 (incident review)</a></li><li><a href="../lessons/agent-systems-5-5.html">《智能体与安全》5.5 检索评估 (retrieval evaluation) 与端到端归因 (end-to-end attribution)</a></li><li><a href="../lessons/agent-systems-5-6.html">《智能体与安全》5.6 评测基准 (benchmark)、标注一致性 (annotation agreement) 与基准污染 (benchmark contamination)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么验收记录要保留实际返回的片段，而不仅存正确答案？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>没有候选与来源，当答案错误时无法区分没找着与找着却读错，也无法在索引更新后复现旧结果。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.4 堆管理与垃圾回收 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.4 堆管理与垃圾回收</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-7-2.html">3.3 解释执行、求值与运行时状态<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-1.html">5.1 广度优先搜索与深度优先搜索<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-3.html">4.1 虚拟内存、地址空间与分页<span>操作系统 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/compiler-principles.html">编译原理</a></h2>
+      <details><summary>第 1 章 · 从程序文本到执行</summary><ol class="contents"><li><a href="../lessons/compiler-principles-1-1.html"><span class="lesson-number">1.1</span><span>编译器、解释器与程序输入输出</span></a></li><li><a href="../lessons/compiler-principles-1-2.html"><span class="lesson-number">1.2</span><span>前端、中端与后端</span></a></li><li><a href="../lessons/compiler-principles-1-3.html"><span class="lesson-number">1.3</span><span>语义保持与可观察行为</span></a></li></ol></details><details><summary>第 2 章 · 词法与语法分析</summary><ol class="contents"><li><a href="../lessons/compiler-principles-2-1.html"><span class="lesson-number">2.1</span><span>词法分析、词法单元与正则表达式</span></a></li><li><a href="../lessons/computer-systems-7-1.html"><span class="lesson-number">2.2</span><span>语法分析、上下文无关文法与抽象语法树</span></a></li><li><a href="../lessons/compiler-principles-2-3.html"><span class="lesson-number">2.3</span><span>递归下降、预测分析与移进归约</span></a></li></ol></details><details><summary>第 3 章 · 名字、类型与语义</summary><ol class="contents"><li><a href="../lessons/compiler-principles-3-1.html"><span class="lesson-number">3.1</span><span>作用域、名字绑定与符号表</span></a></li><li><a href="../lessons/computer-systems-7-5.html"><span class="lesson-number">3.2</span><span>类型系统、静态检查与语言范式</span></a></li><li><a href="../lessons/computer-systems-7-2.html"><span class="lesson-number">3.3</span><span>解释执行、求值与运行时状态</span></a></li></ol></details><details><summary>第 4 章 · 中间表示与程序分析</summary><ol class="contents"><li><a href="../lessons/computer-systems-7-3.html"><span class="lesson-number">4.1</span><span>中间表示、基本块与控制流图</span></a></li><li><a href="../lessons/compiler-principles-4-2.html"><span class="lesson-number">4.2</span><span>支配关系与静态单赋值</span></a></li><li><a href="../lessons/compiler-principles-4-3.html"><span class="lesson-number">4.3</span><span>数据流分析、活跃变量与不动点</span></a></li></ol></details><details><summary>第 5 章 · 优化与正确性</summary><ol class="contents"><li><a href="../lessons/compiler-principles-5-1.html"><span class="lesson-number">5.1</span><span>常量传播、死代码消除与优化验证</span></a></li><li><a href="../lessons/compiler-principles-5-2.html"><span class="lesson-number">5.2</span><span>别名分析与副作用</span></a></li><li><a href="../lessons/compiler-principles-5-3.html"><span class="lesson-number">5.3</span><span>循环不变代码外提与性能测量</span></a></li></ol></details><details open><summary>第 6 章 · 目标代码与运行时</summary><ol class="contents"><li><a href="../lessons/compiler-principles-6-1.html"><span class="lesson-number">6.1</span><span>指令选择与目标指令集</span></a></li><li><a href="../lessons/compiler-principles-6-2.html"><span class="lesson-number">6.2</span><span>寄存器分配、溢出到栈与调用约定</span></a></li><li><a href="../lessons/computer-systems-7-4.html"><span class="lesson-number">6.3</span><span>目标代码、链接、装载与运行时</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.4</span><span>堆管理与垃圾回收</span></a></li></ol></details><details><summary>第 7 章 · 综合实验</summary><ol class="contents"><li><a href="../lessons/compiler-principles-7-1.html"><span class="lesson-number">7.1</span><span>编译测试、差分测试与可复现诊断</span></a></li><li><a href="../lessons/compiler-principles-7-2.html"><span class="lesson-number">7.2</span><span>综合项目与可运行的小语言</span></a></li></ol></details><details><summary>第 8 章 · 中间表示的优化正确性</summary><ol class="contents"><li><a href="../lessons/compiler-ssa-invariants.html"><span class="lesson-number">8.1</span><span>支配边界、φ 节点与 SSA 不变式</span></a></li><li><a href="../lessons/compiler-dataflow-fixedpoint.html"><span class="lesson-number">8.2</span><span>格、单调框架与迭代不动点</span></a></li><li><a href="../lessons/compiler-transform-safety.html"><span class="lesson-number">8.3</span><span>变换前提、副作用与已定义行为</span></a></li><li><a href="../lessons/compiler-translation-validation.html"><span class="lesson-number">8.4</span><span>翻译验证与有界等价检查</span></a></li><li><a href="../lessons/compiler-pass-study.html"><span class="lesson-number">8.5</span><span>优化验证报告与性能回归</span></a></li><li><a href="../lessons/compiler-pass-study-mastery.html"><span class="lesson-number">8.6</span><span>位向量语义与带前提的优化</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">堆管理与垃圾回收</a></li><li><a href="#method">根集合、对象图与可达闭包</a></li><li><a href="#mechanism">引用计数与追踪回收的边界</a></li><li><a href="#example">例题 · 无根引用环的回收</a></li><li><a href="#exercise">练习 · 移除根引用后的可达对象</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.4</span> 目标代码与运行时</p>
+        <h1>堆管理与垃圾回收</h1>
+        <p class="translation" lang="en">(Heap Management and Garbage Collection)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-7-2.html">《编译原理》3.3 解释执行 (interpretation)、求值 (evaluation) 与运行时状态 (runtime state)</a></li><li><a href="../lessons/data-structures-and-algorithms-5-1.html">《数据结构与算法》5.1 广度优先搜索 (breadth-first search, BFS) 与深度优先搜索 (depth-first search, DFS)</a></li></ul></section><p><strong>堆存储管理</strong>　垃圾回收（garbage collection）从规定的根集合出发，按引用关系识别仍可访问的堆对象。根通常来自当前活动栈帧、寄存器和全局对象。回收器采用的是可达性近似，一个仍可达的对象即使从此不再使用，也可能继续占有内存。</p>
+<section class="topic" id="concept"><h2>堆管理与垃圾回收</h2><div class="formal definition">
+<h3>定义 6.4.1</h3>
+<p>追踪式垃圾回收以根集合为起点，沿引用标记可达对象，未达对象可按语言规则回收。引用计数维护入引用数，朴素计数无法回收无根循环。</p>
+</div>
+<p>程序丢掉最后一个通往对象的引用后，堆空间可被回收；两个对象互相引用时，更要弄清谁还能从程序访问它们。</p>
+</section><section class="topic" id="method"><h2>根集合、对象图与可达闭包</h2><p>列出栈、全局和寄存器中已知的根，再在对象图中作遍历。复制回收还须更新所有可见引用，并处理与外部资源或固定地址对象的约束。</p>
+<p>标记过程从根对象开始沿引用边遍历，直到工作列表为空。按路径长度归纳，每个根可达对象最终都会被发现；反过来，每次新标记都来自已可达对象，故不会凭空标记不可达对象。在对象图稳定、根和指针均被正确识别的条件下，余下对象可安全回收。</p>
+<p>被并发修改的对象图不满足稳定图前提。若程序在标记期间把某个尚未扫描对象移到已扫描部分，回收器需要暂停点或写屏障维护相应不变量。移动式回收还需更新活动引用，否则原地址会变成过期位置。</p>
+</section><section class="topic" id="mechanism"><h2>引用计数与追踪回收的边界</h2><p>根指向 A，A 指向 B，可达标记会依次访问这两者；孤立成环的 C→D→C 虽各有一条入边，却没有根能走到它们。追踪回收以根可达性判断，单纯引用计数则可能保留这两个对象。若采用复制收集器，搬走 B 后还须更新 A 内旧地址；哪怕对象内容完全相同，留下旧指针仍会破坏程序。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>无根引用环的回收</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>根指 A，A 指 B，C 和 D 相互指向但无根可达。标记清扫会怎样？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>从根标记 A 再到 B，标记结束。C,D 均未标记，均可回收；朴素引用计数中两者各有一条内部入边，可能都保留下来。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 移除根引用后的可达对象</h2><section class="practice">
+<p>若根不再指 A，且无其他根或引用来源，下一轮可回收哪些？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>四对象均不再从根可达，可被追踪回收。具体何时实际释放取决于回收时机。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.4 堆管理与垃圾回收</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-7-2.html">3.3 解释执行、求值与运行时状态<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-1.html">5.1 广度优先搜索与深度优先搜索<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-3.html">4.1 虚拟内存、地址空间与分页<span>操作系统 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>可达是否必然等于程序以后真的会用？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不必然。仍被全局缓存引用的对象可能事实上不会用，但保守的可达性规则会保留它。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

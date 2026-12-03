@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1 宽平稳、自协方差与单位根 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 宽平稳、自协方差与单位根</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-2.html">1.3 递推关系<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-autocorrelation.html">《随机过程》3.2 自相关函数 (autocorrelation function, ACF) 与白噪声 (white noise)</a></li><li><a href="../lessons/statistical-learning-3-5.html">《统计学习》3.5 区块自助法 (block bootstrap) 与依赖样本 (dependent observations)</a></li><li><a href="../lessons/statistical-learning-7-1.html">《统计学习》7.1 时间序列 (time series)、趋势 (trend) 与自相关 (autocorrelation)</a></li><li><a href="../lessons/statistical-learning-7-4.html">《统计学习》7.4 协整 (cointegration) 与误差修正模型 (error correction model)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/stochastic-processes.html">随机过程</a></h2>
+      <details><summary>第 1 章 · 状态转移与长期分布</summary><ol class="contents"><li><a href="../lessons/mathematics-10-1.html"><span class="lesson-number">1.1</span><span>随机过程、马尔可夫链与平稳分布</span></a></li><li><a href="../lessons/stochastic-chain-classes.html"><span class="lesson-number">1.2</span><span>互通类、首次到达时间与周期性对有限链分布收敛的影响</span></a></li></ol></details><details><summary>第 2 章 · 随机到达与排队</summary><ol class="contents"><li><a href="../lessons/mathematics-10-2.html"><span class="lesson-number">2.1</span><span>泊松过程与排队模型</span></a></li><li><a href="../lessons/stochastic-birth-death.html"><span class="lesson-number">2.2</span><span>连续时间马尔可夫链、生成矩阵与生灭过程</span></a></li></ol></details><details open><summary>第 3 章 · 时间序列里的依赖</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">3.1</span><span>宽平稳、自协方差与单位根</span></a></li><li><a href="../lessons/stochastic-autocorrelation.html"><span class="lesson-number">3.2</span><span>自相关函数与白噪声</span></a></li></ol></details><details><summary>第 4 章 · 信息、鞅与连续时间</summary><ol class="contents"><li><a href="../lessons/mathematics-10-4.html"><span class="lesson-number">4.1</span><span>测度概率与条件期望</span></a></li><li><a href="../lessons/stochastic-martingale.html"><span class="lesson-number">4.2</span><span>滤过、适应过程与鞅</span></a></li><li><a href="../lessons/mathematics-10-5.html"><span class="lesson-number">4.3</span><span>布朗运动、简单过程的随机积分与扩散模型</span></a></li><li><a href="../lessons/stochastic-ito.html"><span class="lesson-number">4.4</span><span>Itô 公式、二次变差与 Euler–Maruyama 方法</span></a></li></ol></details><details><summary>第 5 章 · 鞅、停时与连续时间模型</summary><ol class="contents"><li><a href="../lessons/stochastic-stopping.html"><span class="lesson-number">5.1</span><span>停时、可选停止定理与一致可积</span></a></li><li><a href="../lessons/stochastic-generator.html"><span class="lesson-number">5.2</span><span>无穷小生成元与转移半群</span></a></li><li><a href="../lessons/stochastic-ito-isometry.html"><span class="lesson-number">5.3</span><span>Itô 积分、Itô 等距与二次变差</span></a></li><li><a href="../lessons/stochastic-sde-convergence.html"><span class="lesson-number">5.4</span><span>随机微分方程、强收敛与弱收敛</span></a></li><li><a href="../lessons/stochastic-model-check.html"><span class="lesson-number">5.5</span><span>扩散验证与蒙特卡罗误差</span></a></li><li><a href="../lessons/stochastic-model-check-mastery.html"><span class="lesson-number">5.6</span><span>吸收边界的首次到达</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">宽平稳、自协方差与单位根过程</a></li><li><a href="#example">例题 · 线性过程的冲击响应</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.1</span> 时间序列里的依赖</p>
+        <h1>宽平稳、自协方差与单位根</h1>
+        <p class="translation" lang="en">(weak stationarity, autocovariance, and unit root)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-5-4.html">《概率论》3.1 联合分布 (joint distribution)、条件期望 (conditional expectation) 与协方差 (covariance)</a></li><li><a href="../lessons/mathematics-2-2.html">《离散数学》1.3 递推关系 (recurrence relation)</a></li></ul></section><p><strong>二阶平稳性</strong>　宽平稳序列具有有限二阶矩、与时刻无关的均值、以及只取决于时差的协方差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mi>k</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。它不要求整个联合分布在时间平移下不变，因而与严格平稳的定义不同。</p>
+<section class="topic" id="method"><h2>宽平稳、自协方差与单位根过程</h2><p>一阶自回归 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>&#x003D5;</mi><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003B5;</mi><mi>t</mi></msub></mrow></math></span> 在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>&#x003D5;</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003C;</mo><mn>1</mn></mrow></math></span> 且以相应平稳解初始化时可写成衰减权重的过去冲击和。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003D5;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 是单位根，冲击永久积累。有限样本里高持久性与单位根不易区分。</p>
+<p><strong>冲击的延续</strong>　对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>&#x003D5;</mi><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003F5;</mi><mi>t</mi></msub></mrow></math></span>，设创新为零均值白噪声、方差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></math></span>，并取与过去不相关的创新。当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>&#x003D5;</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003C;</mo><mn>1</mn></mrow></math></span> 时平稳因果解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x02265;</mo><mn>0</mn></mrow></msub><msup><mi>&#x003D5;</mi><mi>j</mi></msup><msub><mi>&#x003F5;</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mi>j</mi></mrow></msub></mrow></math></span> 在均方意义收敛，方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C3;</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>&#x003D5;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>，自协方差按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003D5;</mi><mrow><mo stretchy="false">&#x0007C;</mo><mi>k</mi><mo stretchy="false">&#x0007C;</mo></mrow></msup></mrow></math></span> 衰减。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003D5;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 且从固定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mn>0</mn></msub></mrow></math></span> 开始，累积创新使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Var</mo><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>t</mi><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></math></span>，于是水平方差随时间增长。差分可恢复创新序列，但在建模时应说明实际变量为何适用这一处理。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>线性过程的冲击响应</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>令独立零均值冲击方差为 1，随机游走 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003B5;</mi><mi>t</mi></msub></mrow></math></span> 从 0 起。求方差与两时刻协方差。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>t</mi></msubsup><msub><mi>&#x003B5;</mi><mi>j</mi></msub></mrow></math></span>，所以方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x02264;</mo><mi>t</mi></mrow></math></span> 时协方差为共有项数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span>。二者随时间位置改变，即使均值恒零也非宽平稳。一阶差分恰还原平稳冲击。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003D5;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 且取平稳初值，方差是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>平稳方差满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0003D;</mo><msup><mi>&#x003D5;</mi><mn>2</mn></msup><mi>v</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span>，所以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0003D;</mo><mn>4</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span>，冲击贡献按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>k</mi></mrow></msup></mrow></math></span> 衰减。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 宽平稳、自协方差与单位根</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-2.html">1.3 递推关系<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-autocorrelation.html">《随机过程》3.2 自相关函数 (autocorrelation function, ACF) 与白噪声 (white noise)</a></li><li><a href="../lessons/statistical-learning-3-5.html">《统计学习》3.5 区块自助法 (block bootstrap) 与依赖样本 (dependent observations)</a></li><li><a href="../lessons/statistical-learning-7-1.html">《统计学习》7.1 时间序列 (time series)、趋势 (trend) 与自相关 (autocorrelation)</a></li><li><a href="../lessons/statistical-learning-7-4.html">《统计学习》7.4 协整 (cointegration) 与误差修正模型 (error correction model)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>把一个从零起的稳定 AR(1) 直接称为每时刻严格平稳有何问题？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>初值分布未必等于平稳分布。其早期方差可变化，稳定动态只保证在适当条件下逐渐接近平稳状态。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

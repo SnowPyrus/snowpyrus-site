@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.2 路径压缩、按秩合并与并查集复杂度 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.2 路径压缩、按秩合并与并查集复杂度</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-4.html">5.4 并查集与最小生成树<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/dsa-amortized-certificate.html">7.1 势能法、摊还复杂度与扩容策略<span>数据结构与算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/dsa-implementation-study.html">《数据结构与算法》7.5 差分检验 (differential testing)、最坏情形负载 (worst-case workload) 与性能基准 (performance benchmark)</a></li><li><a href="../lessons/dsa-implementation-study-mastery.html">《数据结构与算法》7.6 回滚并查集 (rollback union–find) 与离线动态连通性</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-structures-and-algorithms.html">数据结构与算法</a></h2>
+      <details><summary>第 1 章 · 怎样分析一个算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>输入规模与渐近复杂度</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>循环不变式与终止性</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>递归与分治</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>递归树与主定理</span></a></li></ol></details><details><summary>第 2 章 · 线性结构与查找</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>数组与链表</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>栈与队列</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>散列表与冲突</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>双端队列与滑动窗口</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>位运算、位图与位集</span></a></li></ol></details><details><summary>第 3 章 · 树、优先级与有序数据</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>有序数组的二分查找、二叉搜索树与树遍历</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>堆与优先队列</span></a></li><li><a href="../lessons/dsa-comparison-sorts.html"><span class="lesson-number">3.3</span><span>归并排序与快速排序的稳定性、额外空间和最坏时间</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-3.html"><span class="lesson-number">3.4</span><span>比较排序的决策树与最坏情形下界</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-4.html"><span class="lesson-number">3.5</span><span>计数排序与基数排序</span></a></li></ol></details><details><summary>第 4 章 · 经典算法设计方法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>贪心算法与交换论证</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>动态规划与状态转移</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>回溯与剪枝</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>编辑距离与解的重建</span></a></li></ol></details><details><summary>第 5 章 · 图算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>广度优先搜索与深度优先搜索</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>拓扑排序与有向无环图</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>最短路径与 Dijkstra 算法</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>并查集与最小生成树</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>二分图、割点与图结构校验</span></a></li></ol></details><details><summary>第 6 章 · 字符串、索引与综合练习</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>模式匹配与前缀函数</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>字典树与前缀索引</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>区间处理与扫描线</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与算法验证</span></a></li></ol></details><details open><summary>第 7 章 · 数据结构设计与复杂度证据</summary><ol class="contents"><li><a href="../lessons/dsa-amortized-certificate.html"><span class="lesson-number">7.1</span><span>势能法、摊还复杂度与扩容策略</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.2</span><span>路径压缩、按秩合并与并查集复杂度</span></a></li><li><a href="../lessons/dsa-hash-analysis.html"><span class="lesson-number">7.3</span><span>装载因子、期望查找成本与哈希假设</span></a></li><li><a href="../lessons/dsa-order-statistics.html"><span class="lesson-number">7.4</span><span>子树大小、秩查询与选择查询</span></a></li><li><a href="../lessons/dsa-implementation-study.html"><span class="lesson-number">7.5</span><span>差分检验、最坏情形负载与性能基准</span></a></li><li><a href="../lessons/dsa-implementation-study-mastery.html"><span class="lesson-number">7.6</span><span>回滚并查集与离线动态连通性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">路径压缩、按秩合并与并查集复杂度</a></li><li><a href="#method">秩的增长条件与子树规模下界</a></li><li><a href="#mechanism">路径压缩后的秩与摊还界</a></li><li><a href="#example">例题 · 并查集的合并与查询</a></li><li><a href="#exercise">练习 · 仅合并操作的成本</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.2</span> 数据结构设计与复杂度证据</p>
+        <h1>路径压缩、按秩合并与并查集复杂度</h1>
+        <p class="translation" lang="en">(Union by Rank and Path Compression)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-5-4.html">《数据结构与算法》5.4 并查集 (disjoint-set union, DSU) 与最小生成树 (minimum spanning tree, MST)</a></li><li><a href="../lessons/dsa-amortized-certificate.html">《数据结构与算法》7.1 势能法 (potential method)、摊还复杂度 (amortized complexity) 与扩容策略 (resizing policy)</a></li></ul></section><p><strong>代表元森林</strong>　并查集为每个不相交集合维护一棵有根树。查找沿父指针得到代表元，合并把两棵不同的根树接起来。按秩合并限制新产生的树高，路径压缩则将已经走过的查找路径变短。两种规则对应的保证需要分别说明。</p>
+<section class="topic" id="concept"><h2>路径压缩、按秩合并与并查集复杂度</h2><div class="formal definition">
+<h3>定义 7.2.1</h3>
+<p>按秩合并把低秩根挂到高秩根，只在等秩根合并时将获胜根秩加一。路径压缩把查找路径上的结点直接挂根；压缩后秩仍作为合并上界使用，不等于现有高度。</p>
+</div>
+<p>同一组的代表元查询可能重复经过一串相同的父指针。把已知的根记回路径，后续查询会变短。</p>
+</section><section class="topic" id="method"><h2>秩的增长条件与子树规模下界</h2><p>仅按秩时秩 r 的根至少曾聚合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mi>r</mi></msup></mrow></math></span> 个元素，树高为对数量级。配合路径压缩，一系列操作在标准模型下有逆 Ackermann 函数量级的摊还上界，分析针对整个序列。</p>
+<p><strong>秩引理</strong>　单元素秩为零，秩为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 的根至少代表 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mi>r</mi></msup></mrow></math></span> 个元素。连接两个不同秩的根时，保留较高秩，不破坏其规模下界。只有两个秩相等的根合并时才把新秩加一，此时新集合至少有两倍的原下界，从而完成归纳。因此根的秩至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0230A;</mi><msub><mi>log</mi><mn>2</mn></msub><mi>n</mi><mi>&#x0230B;</mi></mrow></math></span>，单用按秩合并已有对数级最坏查找界。</p>
+<p>压缩路径会降低实际高度，但不拆分集合，也不要求将历史秩随之调低。按秩合并加路径压缩在标准操作模型下有近似常数的摊还复杂度，经典精确界涉及反阿克曼函数。前面的规模引理只证出对数界；要得到更强结论，还需约束路径压缩操作中不同秩区间被反复访问的总次数。不能用「压缩过一次」推出此后每次查找最坏都是常数。</p>
+</section><section class="topic" id="mechanism"><h2>路径压缩后的秩与摊还界</h2><p>初始单点秩为 0。只有两个同秩 r 的根合并才产生秩 r＋1，且两棵都至少各含 2 的 r 次方个元素；归纳得新根至少含 2 的 r＋1 次方个。压缩路径只修改父指针，原来支持秩的历史合并仍成立。若压缩后随手重置某些秩，就无法沿用该合并规则的证明。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>并查集的合并与查询</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>先合并 A,B 以 A 为根，再合并 C,D 以 C 为根，再把 C 挂 A。查询 D 后哪些父指针变了？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两次并对后 A、C 秩为 1。最后 A 的秩为 2，D 的父仍是 C。find(D) 经过 D→C→A，将 D 直接挂 A；根 A 的秩仍为 2。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 仅合并操作的成本</h2><section class="practice">
+<p>若永远让旧根挂到新单点且不按秩，能得到什么高度？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>依序把当前根挂到下一单点，可构造一条有 n−1 条边的链，初次从链底查根需线性步数。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.2 路径压缩、按秩合并与并查集复杂度</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-4.html">5.4 并查集与最小生成树<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/dsa-amortized-certificate.html">7.1 势能法、摊还复杂度与扩容策略<span>数据结构与算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/dsa-implementation-study.html">《数据结构与算法》7.5 差分检验 (differential testing)、最坏情形负载 (worst-case workload) 与性能基准 (performance benchmark)</a></li><li><a href="../lessons/dsa-implementation-study-mastery.html">《数据结构与算法》7.6 回滚并查集 (rollback union–find) 与离线动态连通性</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>路径压缩会改变已连通的集合吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>改写把结点指向原来路径上的同一根，根身份和分组不变，只有通往代表元的路径缩短。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.5 部分操作历史与线性化见证 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.5 部分操作历史与线性化见证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-history-checks.html">7.3 历史检查、线性化点与可见状态<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-deduplication.html">《分布式系统》2.3 请求标识 (request identifier)、去重记录 (deduplication record) 与重试语义 (retry semantics)</a></li><li><a href="../lessons/distributed-history-checks.html">《分布式系统》7.3 历史检查 (history checking)、线性化点 (linearization point) 与可见状态 (visible state)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details open><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">部分操作历史与线性化见证</a></li><li><a href="#method">待定操作的完成方式</a></li><li><a href="#mechanism">可见读值对历史见证的约束</a></li><li><a href="#example">例题 · 缺少应答的写入见证</a></li><li><a href="#exercise">练习 · 异常读值与待定写入</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.5</span> 分布式协议的正确性与故障验证</p>
+        <h1>部分操作历史与线性化见证</h1>
+        <p class="translation" lang="en">(Partial Histories and Witnesses)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/distributed-history-checks.html">《分布式系统》7.3 历史检查 (history checking)、线性化点 (linearization point) 与可见状态 (visible state)</a></li></ul></section><p><strong>部分历史</strong>　部分操作历史（partial history）允许某些调用已出现而响应尚缺失。按照线性一致性的完成规则，可以为其中一部分补上合法响应，再删去其余待定调用。由此得到的已完成历史仍须保留原有真实时间顺序，并且存在满足对象规约的线性化排列。</p>
+<section class="topic" id="concept"><h2>部分操作历史与线性化见证</h2><div class="formal definition">
+<h3>定义 7.5.1</h3>
+<p>部分历史含尚无响应的调用。线性一致的形式定义允许给一部分未决调用补上合法响应，删去其余未决调用，再为完成历史寻找遵守真实时间的串行见证。</p>
+</div>
+<p>一次超时写可能已经改变状态。检查历史时把它一律删除，可能把正确执行误判为错误。</p>
+</section><section class="topic" id="method"><h2>待定操作的完成方式</h2><p>区分明确未执行、明确完成和仅客户未知。对每个候选补全及串行位置模拟对象；若必须判不合法，需排除全部允许补全。</p>
+<p>寄存器初值 0，只有一个写 1 的调用丢失应答，而后有一个已完成的读返回 1。删除这个写会使读毫无来源；给写补应答并把它排在读之前则构成合法见证。若读返回 0，可能的见证还包括写未生效，或该写和读重叠、在线性化中排在读之后。只有在日志明确排除这些可能性时，才能进一步判断服务端实际结局。</p>
+<p><strong>不可补造的事实</strong>　已经完成且返回失败或具体数值的操作必须按接口定义解释，不能为使历史通过随意改写其应答。检查器寻找的是和可见记录相容的执行，见证也不等于对不可见物理事件顺序的复原。</p>
+</section><section class="topic" id="mechanism"><h2>可见读值对历史见证的约束</h2><p>寄存器初始 0，写 5 已调用却未回复，稍后的完整读返回 5。若删去这笔写且没有别的写，读值无法由任何串行历史解释。标准处理允许补上该写的响应并给它安排生效位置，再检查调用间真实时间边。若读返回 0，同样的未完成写也可能暂不纳入历史。两种处理要由已完成操作的结果约束。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>缺少应答的写入见证</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>寄存器初值 0，write(5) 在时刻 1 调用一直未回，read 在 [3,4] 返回 5。是否可线性化？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>可给该写补一个晚于原历史的成功响应，把它的线性化点放在 2，把读放在 3.5，串行写 5 再读 5。若强制删写会误判。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 异常读值与待定写入</h2><section class="practice">
+<p>寄存器初值仍为 0，唯一可能改变它的操作是尚未应答的写 5。若读返回 8，分别检验忽略待定写、把它补为成功写这两种处理。哪一种能解释读值？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>无论删去还是补全 write(5)，寄存器都只可能为 0 或 5，不能产生 8。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.5 部分操作历史与线性化见证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-history-checks.html">7.3 历史检查、线性化点与可见状态<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-deduplication.html">《分布式系统》2.3 请求标识 (request identifier)、去重记录 (deduplication record) 与重试语义 (retry semantics)</a></li><li><a href="../lessons/distributed-history-checks.html">《分布式系统》7.3 历史检查 (history checking)、线性化点 (linearization point) 与可见状态 (visible state)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>超时错误文本一定能当作对象规格中的“无效果失败”吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>要看接口合同。很多超时只是客户停止等待，服务端效果未定，历史采集应保留此区别。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.5 差分检验、最坏情形负载与性能基准 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.5 差分检验、最坏情形负载与性能基准</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/dsa-union-find-bounds.html">7.2 路径压缩、按秩合并与并查集复杂度<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/dsa-hash-analysis.html">7.3 装载因子、期望查找成本与哈希假设<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/dsa-order-statistics.html">7.4 子树大小、秩查询与选择查询<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-6-4.html">6.4 综合项目与算法验证<span>数据结构与算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-5-2.html">《计算机基础与系统》2.2 软件测试 (software testing) 与调试 (debugging)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-structures-and-algorithms.html">数据结构与算法</a></h2>
+      <details><summary>第 1 章 · 怎样分析一个算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>输入规模与渐近复杂度</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>循环不变式与终止性</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>递归与分治</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>递归树与主定理</span></a></li></ol></details><details><summary>第 2 章 · 线性结构与查找</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>数组与链表</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>栈与队列</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>散列表与冲突</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>双端队列与滑动窗口</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>位运算、位图与位集</span></a></li></ol></details><details><summary>第 3 章 · 树、优先级与有序数据</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>有序数组的二分查找、二叉搜索树与树遍历</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>堆与优先队列</span></a></li><li><a href="../lessons/dsa-comparison-sorts.html"><span class="lesson-number">3.3</span><span>归并排序与快速排序的稳定性、额外空间和最坏时间</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-3.html"><span class="lesson-number">3.4</span><span>比较排序的决策树与最坏情形下界</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-4.html"><span class="lesson-number">3.5</span><span>计数排序与基数排序</span></a></li></ol></details><details><summary>第 4 章 · 经典算法设计方法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>贪心算法与交换论证</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>动态规划与状态转移</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>回溯与剪枝</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>编辑距离与解的重建</span></a></li></ol></details><details><summary>第 5 章 · 图算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>广度优先搜索与深度优先搜索</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>拓扑排序与有向无环图</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>最短路径与 Dijkstra 算法</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>并查集与最小生成树</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>二分图、割点与图结构校验</span></a></li></ol></details><details><summary>第 6 章 · 字符串、索引与综合练习</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>模式匹配与前缀函数</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>字典树与前缀索引</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>区间处理与扫描线</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与算法验证</span></a></li></ol></details><details open><summary>第 7 章 · 数据结构设计与复杂度证据</summary><ol class="contents"><li><a href="../lessons/dsa-amortized-certificate.html"><span class="lesson-number">7.1</span><span>势能法、摊还复杂度与扩容策略</span></a></li><li><a href="../lessons/dsa-union-find-bounds.html"><span class="lesson-number">7.2</span><span>路径压缩、按秩合并与并查集复杂度</span></a></li><li><a href="../lessons/dsa-hash-analysis.html"><span class="lesson-number">7.3</span><span>装载因子、期望查找成本与哈希假设</span></a></li><li><a href="../lessons/dsa-order-statistics.html"><span class="lesson-number">7.4</span><span>子树大小、秩查询与选择查询</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.5</span><span>差分检验、最坏情形负载与性能基准</span></a></li><li><a href="../lessons/dsa-implementation-study-mastery.html"><span class="lesson-number">7.6</span><span>回滚并查集与离线动态连通性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">差分检验、最坏情形负载与性能基准</a></li><li><a href="#method">正确性判据、对抗性输入形状与代价计数</a></li><li><a href="#mechanism">等键记录与边界条件的差分检验</a></li><li><a href="#example">例题 · 集合运算实现的缺项诊断</a></li><li><a href="#exercise">练习 · 输入变化与性能退化</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.5</span> 数据结构设计与复杂度证据</p>
+        <h1>差分检验、最坏情形负载与性能基准</h1>
+        <p class="translation" lang="en">(Differential Tests and Benchmarks)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/dsa-union-find-bounds.html">《数据结构与算法》7.2 路径压缩 (path compression)、按秩合并 (union by rank) 与并查集复杂度 (disjoint-set complexity)</a></li><li><a href="../lessons/dsa-hash-analysis.html">《数据结构与算法》7.3 装载因子 (load factor)、期望查找成本 (expected lookup cost) 与哈希假设 (hashing assumption)</a></li><li><a href="../lessons/dsa-order-statistics.html">《数据结构与算法》7.4 子树大小 (subtree size)、秩查询 (rank query) 与选择查询 (select query)</a></li><li><a href="../lessons/data-structures-and-algorithms-6-4.html">《数据结构与算法》6.4 综合项目 (capstone project) 与算法验证 (algorithm validation)</a></li></ul></section><p><strong>实现证据</strong>　差分检验把同一输入同时交给待测程序和一个独立的参照实现，比较契约承诺的结果。最坏情形构造和性能基准回答另外两个问题：程序在哪类输入上可能最慢，以及在指定运行条件下实际耗费多少资源。三者的证据不能相互替代。</p>
+<section class="topic" id="concept"><h2>差分检验、最坏情形负载与性能基准</h2><div class="formal definition">
+<h3>定义 7.5.1</h3>
+<p>差分检验将待测实现同独立参照在同一输入上比较。性能基准另行固定输入族、计量和执行环境，区分算法工作量、运行时间与波动。</p>
+</div>
+<p>一个排序实现从未报错，仍可能丢掉相等键的某一条记录；一张平均时间表也可能掩盖特定输入下的退化。</p>
+</section><section class="topic" id="method"><h2>正确性判据、对抗性输入形状与代价计数</h2><p>为排序验证有序性、输入多重集与输出多重集相等，要求稳定时再比相等键的原序。性能分别测随机、相等、升序及降序输入；保存种子、重复次数和比较次数。</p>
+<p>对排序程序，只检验输出非降并不能排除漏掉元素的实现，一个空输出甚至总是非降。可分别检查键次序、输入输出的多重集相等，以及需要稳定性时等键记录的原相对次序。给每个测试记录附唯一编号，就能追踪两个键相同而身份不同的元素。独立参照可以用直接的慢算法实现，避免复用待测程序的划分或边界代码。</p>
+<p>衡量最坏代价时，可固定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>，人为改变输入有序程度、重复键比例或形状，同时记录比较、搬移和分配次数。若时钟时间变化而操作计数相近，再检查缓存、编译优化和运行环境。小规模参照验证了记录输出，不能据此证明更大规模的数值边界安全，或所有输入上的渐近上界。</p>
+</section><section class="topic" id="mechanism"><h2>等键记录与边界条件的差分检验</h2><p>输入 2甲、1乙、2丙，错误输出 1乙、2甲 仍然有序。逐项比较完整记录计数，才看出 2丙遗失。若输出 1乙、2丙、2甲，有序性和多重集都正确，但甲丙相对顺序反转，这是独立的稳定性违例。用这三个具体输出检验测试器本身，再比较性能，可以避免把少做工作当作优化。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>集合运算实现的缺项诊断</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>输入 [(2,A),(1,B),(2,C)]，待测输出 [(1,B),(2,A)]，比较各检查。这个输出能否通过有序性和多重集检查？指出具体反例记录。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>键序递增，单测有序性会通过。按完整记录计数，发现 (2,C) 从 1 变 0，已构成正确性反例；无需以该错误输出与参照竞速。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 输入变化与性能退化</h2><section class="practice">
+<p>固定首项枢轴，规模 8 和 16 的升序互异输入分别比较多少次？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>分区逐次少一项，总数 28 与 120，约扩大 4.29 倍。记录具体轨迹比只报告机器时间更能解释模型。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.5 差分检验、最坏情形负载与性能基准</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/dsa-union-find-bounds.html">7.2 路径压缩、按秩合并与并查集复杂度<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/dsa-hash-analysis.html">7.3 装载因子、期望查找成本与哈希假设<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/dsa-order-statistics.html">7.4 子树大小、秩查询与选择查询<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-6-4.html">6.4 综合项目与算法验证<span>数据结构与算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-5-2.html">《计算机基础与系统》2.2 软件测试 (software testing) 与调试 (debugging)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>差分参照与待测实现若共享分区代码有什么问题？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>同一分区错误可能让两份输出同时出错且一致。小规模可采用独立的枚举或库实现，另用数学性质交叉检查。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

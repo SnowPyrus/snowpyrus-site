@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.4 模型供应链与完整性验证 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.4 模型供应链与完整性验证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/trustworthy-ml-8-1.html">8.1 机器学习安全威胁与安全控制<span>可信机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-4.html">4.4 密码散列、数字签名与依赖完整性<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/deep-learning-6-7.html">《深度学习》6.7 开放权重 (open weights)、许可证 (license) 与适配复现 (adaptation reproducibility)</a></li><li><a href="../lessons/trustworthy-ml-8-2.html">《可信机器学习》8.2 数据投毒 (data poisoning) 与模型后门 (model backdoor) 的防护</a></li><li><a href="../lessons/trustworthy-ml-9-2.html">《可信机器学习》9.2 数据说明书 (datasheet for datasets) 与模型卡 (model card)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/trustworthy-machine-learning.html">可信机器学习</a></h2>
+      <details><summary>第 1 章 · 使用场景与可信风险</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-1-1.html"><span class="lesson-number">1.1</span><span>使用场景、样本与目标标签</span></a></li><li><a href="../lessons/trustworthy-ml-1-2.html"><span class="lesson-number">1.2</span><span>预测分数、决策规则与实际动作</span></a></li><li><a href="../lessons/trustworthy-ml-1-3.html"><span class="lesson-number">1.3</span><span>训练目标、代理量与真实代价</span></a></li><li><a href="../lessons/trustworthy-ml-1-4.html"><span class="lesson-number">1.4</span><span>模型选择、复杂度与可信性证据</span></a></li><li><a href="../lessons/trustworthy-ml-1-5.html"><span class="lesson-number">1.5</span><span>训练、推理与人工复核</span></a></li><li><a href="../lessons/trustworthy-ml-1-6.html"><span class="lesson-number">1.6</span><span>数据质量、标注者间一致性与标签噪声</span></a></li></ol></details><details><summary>第 2 章 · 模型的成绩可信吗</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-2-1.html"><span class="lesson-number">2.1</span><span>测试集、评估覆盖与样本代表性</span></a></li><li><a href="../lessons/trustworthy-ml-2-2.html"><span class="lesson-number">2.2</span><span>混淆矩阵与分类指标</span></a></li><li><a href="../lessons/trustworthy-ml-2-3.html"><span class="lesson-number">2.3</span><span>决策阈值与错误代价</span></a></li><li><a href="../lessons/trustworthy-ml-2-4.html"><span class="lesson-number">2.4</span><span>泛化证据与留出检验</span></a></li><li><a href="../lessons/trustworthy-ml-2-5.html"><span class="lesson-number">2.5</span><span>数据泄漏与测试集污染</span></a></li><li><a href="../lessons/trustworthy-ml-2-6.html"><span class="lesson-number">2.6</span><span>受试者工作特征曲线、精确率–召回率曲线与类别不平衡</span></a></li><li><a href="../lessons/trustworthy-ml-2-7.html"><span class="lesson-number">2.7</span><span>评估不确定性与配对比较</span></a></li><li><a href="../lessons/trustworthy-ml-2-8.html"><span class="lesson-number">2.8</span><span>回归评估与误差分布</span></a></li></ol></details><details><summary>第 3 章 · 模型的把握有多准</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-3-1.html"><span class="lesson-number">3.1</span><span>预测分数与预测概率</span></a></li><li><a href="../lessons/trustworthy-ml-3-2.html"><span class="lesson-number">3.2</span><span>概率校准与可靠性图</span></a></li><li><a href="../lessons/trustworthy-ml-3-3.html"><span class="lesson-number">3.3</span><span>选择性分类与拒答</span></a></li><li><a href="../lessons/trustworthy-ml-3-4.html"><span class="lesson-number">3.4</span><span>适当评分规则与校准方法</span></a></li><li><a href="../lessons/trustworthy-ml-3-5.html"><span class="lesson-number">3.5</span><span>数据不确定性与模型不确定性</span></a></li><li><a href="../lessons/trustworthy-ml-3-6.html"><span class="lesson-number">3.6</span><span>共形预测与边际覆盖率</span></a></li></ol></details><details><summary>第 4 章 · 换个环境还能用吗</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-4-1.html"><span class="lesson-number">4.1</span><span>分布偏移与目标环境</span></a></li><li><a href="../lessons/trustworthy-ml-4-2.html"><span class="lesson-number">4.2</span><span>捷径学习与伪相关</span></a></li><li><a href="../lessons/trustworthy-ml-4-3.html"><span class="lesson-number">4.3</span><span>鲁棒性与压力测试</span></a></li><li><a href="../lessons/trustworthy-ml-4-4.html"><span class="lesson-number">4.4</span><span>分布外检测与漂移监控</span></a></li><li><a href="../lessons/trustworthy-ml-4-5.html"><span class="lesson-number">4.5</span><span>域适应与重新验证</span></a></li></ol></details><details><summary>第 5 章 · 模型为什么给出这个结果</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-5-1.html"><span class="lesson-number">5.1</span><span>全局解释与局部解释</span></a></li><li><a href="../lessons/trustworthy-ml-5-2.html"><span class="lesson-number">5.2</span><span>特征归因与部分依赖</span></a></li><li><a href="../lessons/trustworthy-ml-5-3.html"><span class="lesson-number">5.3</span><span>解释忠实度与反事实解释</span></a></li></ol></details><details><summary>第 6 章 · 公平性与分组评估</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-6-1.html"><span class="lesson-number">6.1</span><span>分组评估与交叉群体</span></a></li><li><a href="../lessons/trustworthy-ml-6-2.html"><span class="lesson-number">6.2</span><span>基准率不同的两组在组内校准、给定标签的分数分布和固定阈值机会均等上的比较</span></a></li><li><a href="../lessons/trustworthy-ml-6-3.html"><span class="lesson-number">6.3</span><span>偏差来源与公平性干预</span></a></li><li><a href="../lessons/trustworthy-selective-labels.html"><span class="lesson-number">6.4</span><span>选择性标签与群体误差的可识别性</span></a></li></ol></details><details><summary>第 7 章 · 数据和模型怎样保护隐私</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-7-1.html"><span class="lesson-number">7.1</span><span>数据最小化与再识别风险</span></a></li><li><a href="../lessons/trustworthy-ml-7-2.html"><span class="lesson-number">7.2</span><span>差分隐私与隐私预算</span></a></li><li><a href="../lessons/trustworthy-ml-7-3.html"><span class="lesson-number">7.3</span><span>训练隐私与隐私评估</span></a></li><li><a href="../lessons/trustworthy-ml-7-4.html"><span class="lesson-number">7.4</span><span>联邦学习、安全聚合与隐私验证</span></a></li></ol></details><details open><summary>第 8 章 · 模型安全与防御性评估</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-8-1.html"><span class="lesson-number">8.1</span><span>机器学习安全威胁与安全控制</span></a></li><li><a href="../lessons/trustworthy-ml-8-2.html"><span class="lesson-number">8.2</span><span>数据投毒与模型后门的防护</span></a></li><li><a href="../lessons/trustworthy-ml-8-3.html"><span class="lesson-number">8.3</span><span>对抗鲁棒性与防御验证</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">8.4</span><span>模型供应链与完整性验证</span></a></li><li><a href="../lessons/trustworthy-ml-8-5.html"><span class="lesson-number">8.5</span><span>风险场景与防御性红队评估</span></a></li></ol></details><details><summary>第 9 章 · 怎样判断可以使用并持续复核</summary><ol class="contents"><li><a href="../lessons/trustworthy-ml-9-1.html"><span class="lesson-number">9.1</span><span>怎样读模型评估结论与适用边界</span></a></li><li><a href="../lessons/trustworthy-ml-9-2.html"><span class="lesson-number">9.2</span><span>数据说明书与模型卡</span></a></li><li><a href="../lessons/trustworthy-ml-9-3.html"><span class="lesson-number">9.3</span><span>上线监测、人工复核与退出条件</span></a></li><li><a href="../lessons/trustworthy-ml-9-4.html"><span class="lesson-number">9.4</span><span>系统卡与独立审计</span></a></li><li><a href="../lessons/trustworthy-ml-9-5.html"><span class="lesson-number">9.5</span><span>模型替换、退役与回退演练</span></a></li><li><a href="../lessons/trustworthy-ml-9-6.html"><span class="lesson-number">9.6</span><span>综合项目与可信性评估</span></a></li></ol></details><details><summary>第 10 章 · 有限样本和分布偏移下的保证</summary><ol class="contents"><li><a href="../lessons/trustworthy-conformal-proof.html"><span class="lesson-number">10.1</span><span>可交换秩、拆分共形与有限样本覆盖</span></a></li><li><a href="../lessons/trustworthy-weighted-coverage.html"><span class="lesson-number">10.2</span><span>协变量偏移、密度比与加权共形预测</span></a></li><li><a href="../lessons/trustworthy-selective-risk-bounds.html"><span class="lesson-number">10.3</span><span>选择性风险控制、同时置信界与阈值验收</span></a></li><li><a href="../lessons/trustworthy-slice-audit.html"><span class="lesson-number">10.4</span><span>切片评估、分母一致性与不确定性报告</span></a></li></ol></details><details><summary>第 11 章 · 认证、隐私与发布证据的独立复核</summary><ol class="contents"><li><a href="../lessons/trustworthy-robustness-certification.html"><span class="lesson-number">11.1</span><span>随机平滑、认证半径与认证准确率</span></a></li><li><a href="../lessons/trustworthy-privacy-accounting.html"><span class="lesson-number">11.2</span><span>Rényi 差分隐私、隐私会计与组合</span></a></li><li><a href="../lessons/trustworthy-monitoring-protocol.html"><span class="lesson-number">11.3</span><span>监测协议、重复检验与回退条件</span></a></li><li><a href="../lessons/trustworthy-independent-validation-mastery.html"><span class="lesson-number">11.4</span><span>总体覆盖与组内失盖</span></a></li><li><a href="../lessons/trustworthy-independent-validation.html"><span class="lesson-number">11.5</span><span>独立验证、保证范围与发布证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">制品身份、签发来源与完整性</a></li><li><a href="#understanding">发布组合的语义兼容性</a></li><li><a href="#example">例题 · 权重相同而配置不同的发布候选</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>8.4</span> 模型安全与防御性评估</p>
+        <h1>模型供应链与完整性验证</h1>
+        <p class="translation" lang="en">(Model supply chains and integrity verification)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/trustworthy-ml-8-1.html">《可信机器学习》8.1 机器学习安全威胁 (machine learning security threat) 与安全控制 (security control)</a></li><li><a href="../lessons/computer-systems-10-4.html">《计算机基础与系统》4.4 密码散列 (cryptographic hash)、数字签名 (digital signature) 与依赖完整性 (dependency integrity)</a></li></ul></section><p><strong>模型供应链（model supply chain）</strong>包括数据、训练、转换、签发、部署和加载等环节。完整性验证既关心最终运行的字节是否符合获准版本，也关心输入字典、预处理和阈值能否共同实现已验证的行为。</p>
+<section class="topic" id="method"><h2>制品身份、签发来源与完整性</h2><p>摘要用于辨别内容是否相同；签名在可信公钥和适当验证规则下把摘要与签发者关联。来源清单应覆盖模型、分词器或特征字典、预处理配置和依赖版本。批准单还要绑定用途、环境及验收记录。已签名的制品仍可能质量不足或签发流程有误，性能与权限均需验证。</p>
+<p>将一次发布记为元组 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>H</mi><mi>W</mi></msub><mo>&#x0002C;</mo><msub><mi>H</mi><mi>P</mi></msub><mo>&#x0002C;</mo><msub><mi>H</mi><mi>D</mi></msub><mo>&#x0002C;</mo><msub><mi>H</mi><mi>C</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，分别标识权重、预处理、数据字典和配置的摘要。对比每个摘要与受信清单能核对对象身份；校验清单的签发权限和使用范围才将这些身份与一次获准发布关联。清单若只覆盖权重，剩余字段仍可改变系统函数。</p>
+</section><section class="topic" id="understanding"><h2>发布组合的语义兼容性</h2><p>设批准字典把编码 1 解释为「待核实」，新字典却解释为「按时」。权重文件逐字节一致，输入数值 1 的业务含义仍已改变。可保留一笔语义明确的固定预约，按候选组合复算编码、分数与动作；同时核对获准清单和每个文件的摘要。摘要对得上说明字节一致，受信批准记录才说明这些字节获准用于这次发布。</p>
+<p>语义验收可以选择其单位、类别含义和预期动作均已核实的一小组参考记录，在实际加载后检查中间值和最终动作。固定记录能发现约定范围内的不兼容；要评价目标总体的错误率，还需独立的代表性样本与完整的标签定义。两类证据应绑定同一发布组合。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>权重相同而配置不同的发布候选</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>批准单列权重摘要 W1、特征字典 D1、阈值 T1。候选服务器载入 W1、D2、T1。D2 把「待核实」编码由 2 改为 0。校验哪些项，怎样判定？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>权重与阈值相符，字典内容和编码语义发生变化。批准的是完整组合，不能沿用 W1 的验收结果直接放行。应恢复 D1 或将 W1/D2/T1 作为新组合验证，特别复核待核实记录，并记录批准版本。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若某下载页同时提供文件和普通摘要，且两者都来自同一未验证来源，额外能验证什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>可以比对传输后的内容与该页声称的摘要一致，却没有独立证明该页代表授权发布者。还需可信来源或经过独立验证的签发身份。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.4 模型供应链与完整性验证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/trustworthy-ml-8-1.html">8.1 机器学习安全威胁与安全控制<span>可信机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-4.html">4.4 密码散列、数字签名与依赖完整性<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/deep-learning-6-7.html">《深度学习》6.7 开放权重 (open weights)、许可证 (license) 与适配复现 (adaptation reproducibility)</a></li><li><a href="../lessons/trustworthy-ml-8-2.html">《可信机器学习》8.2 数据投毒 (data poisoning) 与模型后门 (model backdoor) 的防护</a></li><li><a href="../lessons/trustworthy-ml-9-2.html">《可信机器学习》9.2 数据说明书 (datasheet for datasets) 与模型卡 (model card)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>值班员要回到上一版，为何必须一并保留旧字典？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>相同权重用不同字典可能把同一类别映射到另一坐标。只恢复权重会得到历史上未验收过的组合，无法重现旧行为。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

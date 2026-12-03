@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.2 成本敏感学习、类别权重与阈值选择 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.2 成本敏感学习、类别权重与阈值选择</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/machine-learning-3-3.html">3.3 基线、评估指标与误差代价<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/ml-grouped-temporal-validation.html">8.1 分组验证、时序验证与嵌套评估<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-2-3.html">2.3 决策阈值与错误代价<span>可信机器学习 · 延伸</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-1-2.html">1.2 预测分数、决策规则与实际动作<span>可信机器学习 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ml-professional-handoff.html">《机器学习》8.5 模型交付 (model handoff)、可复跑流水线 (reproducible pipeline) 与验收指标 (acceptance metric)</a></li><li><a href="../lessons/trustworthy-ml-2-3.html">《可信机器学习》2.3 决策阈值 (decision threshold) 与错误代价 (error cost)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/machine-learning.html">机器学习</a></h2>
+      <details><summary>第 1 章 · 从数据到学习任务</summary><ol class="contents"><li><a href="../lessons/machine-learning-1-1.html"><span class="lesson-number">1.1</span><span>样本、特征与标签</span></a></li><li><a href="../lessons/machine-learning-1-2.html"><span class="lesson-number">1.2</span><span>分类、回归与任务定义</span></a></li><li><a href="../lessons/machine-learning-1-3.html"><span class="lesson-number">1.3</span><span>模型、参数与预测分数</span></a></li><li><a href="../lessons/machine-learning-1-4.html"><span class="lesson-number">1.4</span><span>监督学习、无监督学习与强化学习</span></a></li></ol></details><details><summary>第 2 章 · 模型怎样学习</summary><ol class="contents"><li><a href="../lessons/machine-learning-2-1.html"><span class="lesson-number">2.1</span><span>损失函数、训练目标与经验风险</span></a></li><li><a href="../lessons/machine-learning-2-2.html"><span class="lesson-number">2.2</span><span>参数更新、梯度下降与学习率</span></a></li><li><a href="../lessons/machine-learning-2-3.html"><span class="lesson-number">2.3</span><span>非线性、特征变换与表示能力</span></a></li><li><a href="../lessons/machine-learning-2-4.html"><span class="lesson-number">2.4</span><span>训练、推理与批量预测</span></a></li></ol></details><details><summary>第 3 章 · 从数据准备到独立评估</summary><ol class="contents"><li><a href="../lessons/machine-learning-3-1.html"><span class="lesson-number">3.1</span><span>训练集、验证集与测试集</span></a></li><li><a href="../lessons/machine-learning-3-2.html"><span class="lesson-number">3.2</span><span>特征预处理与流水线</span></a></li><li><a href="../lessons/machine-learning-3-3.html"><span class="lesson-number">3.3</span><span>基线、评估指标与误差代价</span></a></li><li><a href="../lessons/machine-learning-3-4.html"><span class="lesson-number">3.4</span><span>过拟合、泛化与数据泄漏</span></a></li></ol></details><details><summary>第 4 章 · 常用监督模型怎样选</summary><ol class="contents"><li><a href="../lessons/machine-learning-4-1.html"><span class="lesson-number">4.1</span><span>线性回归与逻辑回归，及同一回归样本上的最小二乘、岭回归和 Lasso</span></a></li><li><a href="../lessons/machine-learning-4-2.html"><span class="lesson-number">4.2</span><span>近邻方法、距离与尺度</span></a></li><li><a href="../lessons/machine-learning-4-3.html"><span class="lesson-number">4.3</span><span>决策树、随机森林与提升</span></a></li><li><a href="../lessons/machine-learning-4-4.html"><span class="lesson-number">4.4</span><span>支持向量机、间隔与特征映射</span></a></li></ol></details><details><summary>第 5 章 · 从无标签和少标签数据学习</summary><ol class="contents"><li><a href="../lessons/machine-learning-5-1.html"><span class="lesson-number">5.1</span><span>聚类、距离度量与簇验证</span></a></li><li><a href="../lessons/machine-learning-5-2.html"><span class="lesson-number">5.2</span><span>降维与主成分分析</span></a></li><li><a href="../lessons/machine-learning-5-3.html"><span class="lesson-number">5.3</span><span>异常检测与异常分数</span></a></li><li><a href="../lessons/machine-learning-5-4.html"><span class="lesson-number">5.4</span><span>半监督学习与主动学习</span></a></li></ol></details><details><summary>第 6 章 · 选模型并完成一次可复现实验</summary><ol class="contents"><li><a href="../lessons/machine-learning-6-1.html"><span class="lesson-number">6.1</span><span>交叉验证与超参数选择，以正则化强度为例</span></a></li><li><a href="../lessons/machine-learning-6-2.html"><span class="lesson-number">6.2</span><span>误差分析与学习曲线</span></a></li><li><a href="../lessons/machine-learning-6-3.html"><span class="lesson-number">6.3</span><span>实验复现与对照试验</span></a></li><li><a href="../lessons/machine-learning-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与模型交付</span></a></li></ol></details><details><summary>第 7 章 · 从经验风险到泛化保证</summary><ol class="contents"><li><a href="../lessons/machine-learning-pac.html"><span class="lesson-number">7.1</span><span>概率近似正确学习与样本复杂度</span></a></li><li><a href="../lessons/machine-learning-uniform-convergence.html"><span class="lesson-number">7.2</span><span>一致收敛与超额风险</span></a></li><li><a href="../lessons/machine-learning-vc-dimension.html"><span class="lesson-number">7.3</span><span>打散、VC 维与增长函数</span></a></li><li><a href="../lessons/machine-learning-rademacher.html"><span class="lesson-number">7.4</span><span>Rademacher 复杂度与对称化</span></a></li><li><a href="../lessons/machine-learning-risk-evidence.html"><span class="lesson-number">7.5</span><span>泛化界检验与独立测试误差</span></a></li></ol></details><details open><summary>第 8 章 · 复杂数据条件下的建模证据</summary><ol class="contents"><li><a href="../lessons/ml-grouped-temporal-validation.html"><span class="lesson-number">8.1</span><span>分组验证、时序验证与嵌套评估</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">8.2</span><span>成本敏感学习、类别权重与阈值选择</span></a></li><li><a href="../lessons/ml-controlled-ablations.html"><span class="lesson-number">8.3</span><span>消融实验、交互效应与资源约束</span></a></li><li><a href="../lessons/ml-uncertain-comparison.html"><span class="lesson-number">8.4</span><span>配对误差、模型选择偏差与失败分析</span></a></li><li><a href="../lessons/ml-professional-handoff.html"><span class="lesson-number">8.5</span><span>模型交付、可复跑流水线与验收指标</span></a></li><li><a href="../lessons/ml-professional-handoff-mastery.html"><span class="lesson-number">8.6</span><span>独立抽样单位与部署风险</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">成本敏感决策、校准概率与阈值</a></li><li><a href="#understanding">类别加权对分数的影响</a></li><li><a href="#example">不同错误成本下的行动门槛</a></li><li><a href="#exercise">有限名额下的优先次序</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>8.2</span> 复杂数据条件下的建模证据</p>
+        <h1>成本敏感学习、类别权重与阈值选择</h1>
+        <p class="translation" lang="en">(Cost-sensitive learning, class weights, and thresholds)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/machine-learning-3-3.html">《机器学习》3.3 基线 (baseline)、评估指标 (evaluation metric) 与误差代价 (error cost)</a></li><li><a href="../lessons/ml-grouped-temporal-validation.html">《机器学习》8.1 分组验证 (grouped validation)、时序验证 (temporal validation) 与嵌套评估 (nested evaluation)</a></li></ul></section><p><strong>成本敏感决策</strong>　成本敏感学习（cost-sensitive learning）将不同错误的后果纳入训练或部署选择。若模型输出是部署总体校准过的概率，可以直接比较不同动作的条件期望损失。训练时进行类别加权，则可能改变模型分数所对应的概率口径。</p>
+<section class="topic" id="method"><h2>成本敏感决策、校准概率与阈值</h2><p>设阳性概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>，报阳在阴性时产生误报成本 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>F</mi></msub></mrow></math></span>，报阴在阳性时产生漏报成本 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>M</mi></msub></mrow></math></span>，正确成本为零。报阳的条件期望成本为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>F</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，报阴为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>M</mi></msub><mi>p</mi></mrow></math></span>，比较得阈值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x02265;</mo><msub><mi>c</mi><mi>F</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>c</mi><mi>F</mi></msub><mo>&#x0002B;</mo><msub><mi>c</mi><mi>M</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。类别加权训练则改变拟合准则，其输出可能不再是原分布上的概率，要验证映射后再用上述代价公式。</p>
+<p><strong>容量约束</strong>　若每个请求都可独立复核，比较单笔的净收益大于零即可。但若每班只有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 个复核名额，所有请求不能独立决定。设第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 笔经复核相对于不复核的预期损失减少为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>i</mi></msub></mrow></math></span>，复核成本相同且效果独立时，应在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 的请求中优先选择最大的至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 项。若不同案件收费、耗时或处理效果不同，即使模型概率排序不变，最优业务排序也可能改变。</p>
+</section><section class="topic" id="understanding"><h2>类别加权对分数的影响</h2><p>若正例损失乘 4、负例损失乘 1，在某一特征下真实正例率是 0.2，则加权交叉熵中正负两类的质量分别为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mo stretchy="false">&#x00028;</mo><mn>0.2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.8</mn></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo stretchy="false">&#x00028;</mo><mn>0.8</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.8</mn></mrow></math></span>，最优训练报告为 0.5。同一预测在部署分布上的概率解释仍应依据原先的 0.2。若先用加权拟合、又直接对未校准的 0.5 使用从真实代价推得的门槛，可能把同一种偏好计算两次。</p>
+</section><section class="topic" id="example"><h2>不同错误成本下的行动门槛</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>误报损失 2，漏报损失 8；两个预约的真实条件风险为 0.15、0.30。选操作并算各自期望成本。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>门槛为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002B;</mo><mn>8</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.2</mn></mrow></math></span>。第一单报阴损失 1.2，报阳损失 1.7，故报阴。第二单报阳损失 1.4，报阴损失 2.4，故报阳。若分数只是排序值，上述概率计算没有直接依据。<a href="trustworthy-ml-1-2.html">从分数到行动的单独规则</a></p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>有限名额下的优先次序</h2><section class="practice">
+<p>若只有一个复核名额，而两单都超过阈值，怎样排优先级？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>应比较采取动作各自能减少的期望成本，必要时考虑不同订单的成本与复核效果。独立逐单阈值无法独自解决资源耦合约束。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.2 成本敏感学习、类别权重与阈值选择</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/machine-learning-3-3.html">3.3 基线、评估指标与误差代价<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/ml-grouped-temporal-validation.html">8.1 分组验证、时序验证与嵌套评估<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-2-3.html">2.3 决策阈值与错误代价<span>可信机器学习 · 延伸</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-1-2.html">1.2 预测分数、决策规则与实际动作<span>可信机器学习 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ml-professional-handoff.html">《机器学习》8.5 模型交付 (model handoff)、可复跑流水线 (reproducible pipeline) 与验收指标 (acceptance metric)</a></li><li><a href="../lessons/trustworthy-ml-2-3.html">《可信机器学习》2.3 决策阈值 (decision threshold) 与错误代价 (error cost)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>给阳性样本乘四倍权重后，还按原概率阈值 0.2 决策，最需核查什么？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>在理想的加权对数损失下拟合值趋向 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mi>p</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>4</mn><mi>p</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，已改变概率尺度。应恢复或独立校准到目标分布，并用实际代价验证最终动作，防止重复计入同一偏好。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

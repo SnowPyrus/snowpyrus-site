@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.3 模型、参数与预测分数 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 模型、参数与预测分数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/machine-learning-1-2.html">1.2 分类、回归与任务定义<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-1-2.html">1.2 预测分数、决策规则与实际动作<span>可信机器学习 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/machine-learning-2-1.html">《机器学习》2.1 损失函数 (loss function)、训练目标 (training objective) 与经验风险 (empirical risk)</a></li><li><a href="../lessons/machine-learning-2-3.html">《机器学习》2.3 非线性 (nonlinearity)、特征变换 (feature transformation) 与表示能力 (expressivity)</a></li><li><a href="../lessons/trustworthy-ml-1-2.html">《可信机器学习》1.2 预测分数 (prediction score)、决策规则 (decision rule) 与实际动作 (action)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/machine-learning.html">机器学习</a></h2>
+      <details open><summary>第 1 章 · 从数据到学习任务</summary><ol class="contents"><li><a href="../lessons/machine-learning-1-1.html"><span class="lesson-number">1.1</span><span>样本、特征与标签</span></a></li><li><a href="../lessons/machine-learning-1-2.html"><span class="lesson-number">1.2</span><span>分类、回归与任务定义</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.3</span><span>模型、参数与预测分数</span></a></li><li><a href="../lessons/machine-learning-1-4.html"><span class="lesson-number">1.4</span><span>监督学习、无监督学习与强化学习</span></a></li></ol></details><details><summary>第 2 章 · 模型怎样学习</summary><ol class="contents"><li><a href="../lessons/machine-learning-2-1.html"><span class="lesson-number">2.1</span><span>损失函数、训练目标与经验风险</span></a></li><li><a href="../lessons/machine-learning-2-2.html"><span class="lesson-number">2.2</span><span>参数更新、梯度下降与学习率</span></a></li><li><a href="../lessons/machine-learning-2-3.html"><span class="lesson-number">2.3</span><span>非线性、特征变换与表示能力</span></a></li><li><a href="../lessons/machine-learning-2-4.html"><span class="lesson-number">2.4</span><span>训练、推理与批量预测</span></a></li></ol></details><details><summary>第 3 章 · 从数据准备到独立评估</summary><ol class="contents"><li><a href="../lessons/machine-learning-3-1.html"><span class="lesson-number">3.1</span><span>训练集、验证集与测试集</span></a></li><li><a href="../lessons/machine-learning-3-2.html"><span class="lesson-number">3.2</span><span>特征预处理与流水线</span></a></li><li><a href="../lessons/machine-learning-3-3.html"><span class="lesson-number">3.3</span><span>基线、评估指标与误差代价</span></a></li><li><a href="../lessons/machine-learning-3-4.html"><span class="lesson-number">3.4</span><span>过拟合、泛化与数据泄漏</span></a></li></ol></details><details><summary>第 4 章 · 常用监督模型怎样选</summary><ol class="contents"><li><a href="../lessons/machine-learning-4-1.html"><span class="lesson-number">4.1</span><span>线性回归与逻辑回归，及同一回归样本上的最小二乘、岭回归和 Lasso</span></a></li><li><a href="../lessons/machine-learning-4-2.html"><span class="lesson-number">4.2</span><span>近邻方法、距离与尺度</span></a></li><li><a href="../lessons/machine-learning-4-3.html"><span class="lesson-number">4.3</span><span>决策树、随机森林与提升</span></a></li><li><a href="../lessons/machine-learning-4-4.html"><span class="lesson-number">4.4</span><span>支持向量机、间隔与特征映射</span></a></li></ol></details><details><summary>第 5 章 · 从无标签和少标签数据学习</summary><ol class="contents"><li><a href="../lessons/machine-learning-5-1.html"><span class="lesson-number">5.1</span><span>聚类、距离度量与簇验证</span></a></li><li><a href="../lessons/machine-learning-5-2.html"><span class="lesson-number">5.2</span><span>降维与主成分分析</span></a></li><li><a href="../lessons/machine-learning-5-3.html"><span class="lesson-number">5.3</span><span>异常检测与异常分数</span></a></li><li><a href="../lessons/machine-learning-5-4.html"><span class="lesson-number">5.4</span><span>半监督学习与主动学习</span></a></li></ol></details><details><summary>第 6 章 · 选模型并完成一次可复现实验</summary><ol class="contents"><li><a href="../lessons/machine-learning-6-1.html"><span class="lesson-number">6.1</span><span>交叉验证与超参数选择，以正则化强度为例</span></a></li><li><a href="../lessons/machine-learning-6-2.html"><span class="lesson-number">6.2</span><span>误差分析与学习曲线</span></a></li><li><a href="../lessons/machine-learning-6-3.html"><span class="lesson-number">6.3</span><span>实验复现与对照试验</span></a></li><li><a href="../lessons/machine-learning-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与模型交付</span></a></li></ol></details><details><summary>第 7 章 · 从经验风险到泛化保证</summary><ol class="contents"><li><a href="../lessons/machine-learning-pac.html"><span class="lesson-number">7.1</span><span>概率近似正确学习与样本复杂度</span></a></li><li><a href="../lessons/machine-learning-uniform-convergence.html"><span class="lesson-number">7.2</span><span>一致收敛与超额风险</span></a></li><li><a href="../lessons/machine-learning-vc-dimension.html"><span class="lesson-number">7.3</span><span>打散、VC 维与增长函数</span></a></li><li><a href="../lessons/machine-learning-rademacher.html"><span class="lesson-number">7.4</span><span>Rademacher 复杂度与对称化</span></a></li><li><a href="../lessons/machine-learning-risk-evidence.html"><span class="lesson-number">7.5</span><span>泛化界检验与独立测试误差</span></a></li></ol></details><details><summary>第 8 章 · 复杂数据条件下的建模证据</summary><ol class="contents"><li><a href="../lessons/ml-grouped-temporal-validation.html"><span class="lesson-number">8.1</span><span>分组验证、时序验证与嵌套评估</span></a></li><li><a href="../lessons/ml-metric-selection.html"><span class="lesson-number">8.2</span><span>成本敏感学习、类别权重与阈值选择</span></a></li><li><a href="../lessons/ml-controlled-ablations.html"><span class="lesson-number">8.3</span><span>消融实验、交互效应与资源约束</span></a></li><li><a href="../lessons/ml-uncertain-comparison.html"><span class="lesson-number">8.4</span><span>配对误差、模型选择偏差与失败分析</span></a></li><li><a href="../lessons/ml-professional-handoff.html"><span class="lesson-number">8.5</span><span>模型交付、可复跑流水线与验收指标</span></a></li><li><a href="../lessons/ml-professional-handoff-mastery.html"><span class="lesson-number">8.6</span><span>独立抽样单位与部署风险</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">预测函数、参数与分数</a></li><li><a href="#understanding">截距、斜率与输入单位</a></li><li><a href="#example">单位换算下的模型等价性</a></li><li><a href="#exercise">分数平移与决策阈值</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.3</span> 从数据到学习任务</p>
+        <h1>模型、参数与预测分数</h1>
+        <p class="translation" lang="en">(Models, parameters, and prediction scores)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/machine-learning-1-2.html">《机器学习》1.2 分类 (classification)、回归 (regression) 与任务定义 (task formulation)</a></li></ul></section><p><strong>模型表示</strong>　模型（model）是从给定类型输入到输出的一族规则。训练可调整的数值称为参数（parameter）。分类器有时先给出一个连续预测分数，再按阈值产生行动。解释某个分数必须连同输入单位、方向和阈值规则。</p>
+<section class="topic" id="method"><h2>预测函数、参数与分数</h2><p>线性分数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mi>b</mi><mo>&#x0002B;</mo><mi>w</mi><mi>x</mi></mrow></math></span> 中，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 是输入，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></span> 是斜率，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 是截距。原始分数可以用于排序，阈值规则可生成行动。若声称 0.7 表示七成概率，可以在未参与训练的样本中把分数接近 0.7 的案例分在一组，检查实际阳性率及其样本量。保留排序的变换不一定保留这种概率含义。<a href="trustworthy-ml-1-2.html">预测分数与复核行动</a></p>
+<p><strong>等价变换</strong>　若温度用摄氏度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 输入，线性分数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x0002B;</mo><mi>w</mi><mi>x</mi></mrow></math></span>。改用华氏度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi><mo>&#x0003D;</mo><mn>1.8</mn><mi>x</mi><mo>&#x0002B;</mo><mn>32</mn></mrow></math></span> 时，要复现原分数可写 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>b</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>b</mi><mo>&#x02212;</mo><mn>32</mn><mi>w</mi><mo>&#x0002F;</mo><mn>1.8</mn><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msup><mi>w</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>w</mi><mo>&#x0002F;</mo><mn>1.8</mn></mrow></math></span>。仅改输入字段而保留旧参数会改变每个样本的分数。对于任意严格递增的分数重标，排序仍一致；若把门槛也按同一映射变换，二元决定才保持一致。部署时应分别校验原始模型分数和阈值后的业务输出。</p>
+</section><section class="topic" id="understanding"><h2>截距、斜率与输入单位</h2><p>以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mi>b</mi><mo>&#x0002B;</mo><mi>w</mi><mi>x</mi></mrow></math></span> 为例，在两种云量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>6</mn></mrow></math></span> 上实测分数分别为 1、0。两个等式相减得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mi>w</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>，代回得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x0003D;</mo><mn>1.5</mn></mrow></math></span>。若所有分数都增加 0.2，截距随之增加 0.2，斜率保持；若只增加高云量那一点，斜率也会改变。给分数接上不同阈值可以产生不同分类，即使参数本身完全一样。这说明参数、评分函数和决策规则需要分别保存。</p>
+</section><section class="topic" id="example"><h2>单位换算下的模型等价性</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>分数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mn>0.2</mn><mi>x</mi></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 是以十个百分点为一单位的云量。云量 30% 和 70% 时各得多少分？若输入改为 0 到 1 的比例，如何维持相同输出？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>旧输入分别为 3、7，分数为 0.4、−0.4。设新输入为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span>，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>10</mn><mi>u</mi></mrow></math></span>，原函数写为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mn>2</mn><mi>u</mi></mrow></math></span>。只换输入单位而保留斜率会改变预测。负分也提醒我们这个分数没有直接的概率解释。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>分数平移与决策阈值</h2><section class="practice">
+<p>若把两分数都加 4，对排序和固定阈值 0 的分类各有何影响？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>排序保持不变。两条现在都超过 0，分类会变。若希望动作一致，阈值也应加 4。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 模型、参数与预测分数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/machine-learning-1-2.html">1.2 分类、回归与任务定义<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-1-2.html">1.2 预测分数、决策规则与实际动作<span>可信机器学习 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/machine-learning-2-1.html">《机器学习》2.1 损失函数 (loss function)、训练目标 (training objective) 与经验风险 (empirical risk)</a></li><li><a href="../lessons/machine-learning-2-3.html">《机器学习》2.3 非线性 (nonlinearity)、特征变换 (feature transformation) 与表示能力 (expressivity)</a></li><li><a href="../lessons/trustworthy-ml-1-2.html">《可信机器学习》1.2 预测分数 (prediction score)、决策规则 (decision rule) 与实际动作 (action)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>同学把模型文件存下，为什么还需记录输入单位和列的顺序？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>参数与输入表示配套。换单位或列顺序会让同一参数作用在不同的量上，即便模型成功载入也会产生另一种映射。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

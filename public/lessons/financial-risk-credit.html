@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1 违约概率、违约损失率与违约风险敞口 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 违约概率、违约损失率与违约风险敞口</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/financial-risk-exposure.html">1.1 风险敞口、风险因子与损失分布<span>金融风险管理 · 先修</span></a><a class="graph-neighbor" href="../lessons/fixed-income-credit.html">4.1 信用利差、违约与回收率<span>固定收益与利率 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/fixed-income-credit.html">《固定收益与利率》4.1 信用利差 (credit spread)、违约 (default) 与回收率 (recovery rate)</a></li><li><a href="../lessons/financial-risk-credit-portfolio.html">《金融风险管理》3.2 信用组合损失 (credit portfolio loss) 与共同因子：比较相同边际违约概率下两笔贷款的独立违约与相关违约</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/financial-risk-management.html">金融风险管理</a></h2>
+      <details><summary>第 1 章 · 识别风险敞口</summary><ol class="contents"><li><a href="../lessons/financial-risk-exposure.html"><span class="lesson-number">1.1</span><span>风险敞口、风险因子与损失分布</span></a></li><li><a href="../lessons/financial-risk-limits.html"><span class="lesson-number">1.2</span><span>风险限额、风险偏好与风险预算</span></a></li></ol></details><details><summary>第 2 章 · 市场风险与尾部</summary><ol class="contents"><li><a href="../lessons/financial-risk-market-measures.html"><span class="lesson-number">2.1</span><span>在险价值与预期尾部损失</span></a></li><li><a href="../lessons/financial-risk-valuation.html"><span class="lesson-number">2.2</span><span>全量重估、敏感度近似与历史模拟</span></a></li></ol></details><details open><summary>第 3 章 · 信用与流动性</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">3.1</span><span>违约概率、违约损失率与违约风险敞口</span></a></li><li><a href="../lessons/financial-risk-credit-portfolio.html"><span class="lesson-number">3.2</span><span>信用组合损失与共同因子：比较相同边际违约概率下两笔贷款的独立违约与相关违约</span></a></li><li><a href="../lessons/financial-risk-liquidity.html"><span class="lesson-number">3.3</span><span>融资流动性、市场流动性与流动性缺口</span></a></li></ol></details><details><summary>第 4 章 · 压力测试、模型风险与治理</summary><ol class="contents"><li><a href="../lessons/financial-risk-stress.html"><span class="lesson-number">4.1</span><span>压力测试与联合情景</span></a></li><li><a href="../lessons/financial-risk-model.html"><span class="lesson-number">4.2</span><span>模型风险、风险回测与操作风险</span></a></li><li><a href="../lessons/financial-risk-report.html"><span class="lesson-number">4.3</span><span>风险归因、事件记录与风险报告</span></a></li></ol></details><details><summary>第 5 章 · 风险模型的样本外验证</summary><ol class="contents"><li><a href="../lessons/financial-risk-extreme-value.html"><span class="lesson-number">5.1</span><span>超阈值法、广义 Pareto 分布与外推误差</span></a></li><li><a href="../lessons/financial-risk-joint-backtesting.html"><span class="lesson-number">5.2</span><span>覆盖率检验、穿越聚集与联合评分</span></a></li><li><a href="../lessons/financial-risk-dependence-stress.html"><span class="lesson-number">5.3</span><span>尾部依赖、组合集中度与流动性反馈</span></a></li><li><a href="../lessons/financial-risk-model-review.html"><span class="lesson-number">5.4</span><span>独立模型验证、模型限制与压力复核</span></a></li><li><a href="../lessons/financial-risk-model-review-mastery.html"><span class="lesson-number">5.5</span><span>概率质量点与共同极端损失</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">违约概率、违约损失率与违约敞口</a></li><li><a href="#derivation">状态依赖下的期望信用损失</a></li><li><a href="#example">授信额度、提款与实际敞口</a></li><li><a href="#exercise">联合压力下的预期损失</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.1</span> 信用与流动性</p>
+        <h1>违约概率、违约损失率与违约风险敞口</h1>
+        <p class="translation" lang="en">(PD, LGD and Exposure at Default)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/financial-risk-exposure.html">《金融风险管理》1.1 风险敞口 (risk exposure)、风险因子 (risk factor) 与损失分布 (loss distribution)</a></li><li><a href="../lessons/fixed-income-credit.html">《固定收益与利率》4.1 信用利差 (credit spread)、违约 (default) 与回收率 (recovery rate)</a></li></ul></section><p><strong>预期信用损失</strong>　信用损失发生在借款人未按约履行义务、回收不足以弥补风险敞口时。违约概率（PD）指在给定期限内违约的概率，违约时敞口（EAD）是届时未收回的金额，违约损失率（LGD）衡量其中无法收回的比例。定义使用的是同一违约事件和同一计量期间。</p>
+<section class="topic" id="method"><h2>违约概率、违约损失率与违约敞口</h2><p>单笔损失为违约指标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow></math></span> 乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">D</mi></mrow></mrow></math></span> 乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">G</mi><mi mathvariant="normal">D</mi></mrow></mrow></math></span>。期望等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">D</mi></mrow><mo>&#x000D7;</mo><mi>E</mi><mo stretchy="false">[</mo><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">D</mi></mrow><mo>&#x000D7;</mo><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">G</mi><mi mathvariant="normal">D</mi></mrow><mo>&#x02223;</mo><mi>D</mi><mo stretchy="false">]</mo></mrow></math></span>，仅当适当条件成立时才可将后两项的条件期望分别相乘。说明期限、监管或经济度量、回收时间和折现口径。若 EAD、LGD 固定即可用简化乘积。</p>
+<p><strong>条件期望</strong>　记违约事件为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span>，忽略折现的损失为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mn>𝟏</mn><mi>D</mi></msub><mspace width="0.167em" /><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">D</mi></mrow><mspace width="0.167em" /><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">G</mi><mi mathvariant="normal">D</mi></mrow></mrow></math></span>，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">L</mi></mrow><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo><mi>E</mi><mo stretchy="false">[</mo><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">D</mi></mrow><mspace width="0.167em" /><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">G</mi><mi mathvariant="normal">D</mi></mrow><mo>&#x02223;</mo><mi>D</mi><mo stretchy="false">]</mo></mrow></math></span>。若违约前借款人更可能提满授信，同时抵押品贬值使回收率下降，两项在违约状态下可能正相关。把期初平均使用额、全体平均损失率和违约概率分别相乘，会漏掉条件均值与共同变动。若回收发生在多年以后，还应基于回收现金流和预计日期说明损失的现值口径。</p>
+</section><section class="topic" id="derivation"><h2>状态依赖下的期望信用损失</h2><p>设已知发生违约，在一半违约情形中敞口为 80、损失率为 25%，另一半为 120、75%。条件平均敞口是 100、条件平均损失率是 50%，二者直接相乘得 50；逐状态先相乘再平均得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>80</mn><mo>&#x000D7;</mo><mn>0.25</mn><mo>&#x0002B;</mo><mn>120</mn><mo>&#x000D7;</mo><mn>0.75</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>55</mn></mrow></math></span>。若总违约概率为 2%，期望损失应为 1.10。两种算法的差来自条件于违约后敞口与损失率仍正相关。</p>
+</section><section class="topic" id="example"><h2>授信额度、提款与实际敞口</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>未来一年违约概率 2%。当前已提款 80，未提款 40；假设违约前会提取未提款的 50%，违约净回收现值为违约敞口的 30%。求违约时敞口、违约损失率、违约情形的损失和一年期望损失，并注明它们各自的单位。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>EAD 为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>80</mn><mo>&#x0002B;</mo><mn>40</mn><mo stretchy="false">&#x00028;</mo><mn>0.5</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>100</mn></mrow></math></span>，LGD 为 70%，违约状态损失 70，一年期望损失 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.02</mn><mo>&#x000D7;</mo><mn>70</mn><mo>&#x0003D;</mo><mn>1.4</mn></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>联合压力下的预期损失</h2><section class="practice">
+<h3>练习</h3>
+<p>若压力情景中借款人会在违约前用尽额度，回收率降至 20%，一年违约概率升至 4%，重新求违约敞口、损失率和一年期望损失。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>EAD 为 120，LGD 80%，期望损失为 3.84。三个参数同时变化，需注明联合条件。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 违约概率、违约损失率与违约风险敞口</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/financial-risk-exposure.html">1.1 风险敞口、风险因子与损失分布<span>金融风险管理 · 先修</span></a><a class="graph-neighbor" href="../lessons/fixed-income-credit.html">4.1 信用利差、违约与回收率<span>固定收益与利率 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/fixed-income-credit.html">《固定收益与利率》4.1 信用利差 (credit spread)、违约 (default) 与回收率 (recovery rate)</a></li><li><a href="../lessons/financial-risk-credit-portfolio.html">《金融风险管理》3.2 信用组合损失 (credit portfolio loss) 与共同因子：比较相同边际违约概率下两笔贷款的独立违约与相关违约</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能用所有正常贷款的平均余额替代 EAD？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>临近违约时的提款行为可能系统变化，需要条件于违约时点的风险敞口。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 行列式、可逆性与体积缩放 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 行列式、可逆性与体积缩放</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-3-2.html">1.2 点积、矩阵与线性变换<span>线性代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-3-4.html">2.1 线性方程组、基与秩<span>线性代数 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematics-4-7.html">《微积分》5.1 多重积分 (multiple integral) 与变量代换 (change of variables)</a></li><li><a href="../lessons/discrete-network-integrality.html">《离散与优化建模》2.3 网络矩阵的全幺模性 (total unimodularity) 与整数流</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/linear-algebra.html">线性代数</a></h2>
+      <details><summary>第 1 章 · 向量、矩阵与线性变换</summary><ol class="contents"><li><a href="../lessons/mathematics-3-1.html"><span class="lesson-number">1.1</span><span>向量与表示</span></a></li><li><a href="../lessons/mathematics-3-2.html"><span class="lesson-number">1.2</span><span>点积、矩阵与线性变换</span></a></li><li><a href="../lessons/mathematics-3-3.html"><span class="lesson-number">1.3</span><span>加权求和与软最大函数</span></a></li></ol></details><details open><summary>第 2 章 · 方程组、空间与维数</summary><ol class="contents"><li><a href="../lessons/mathematics-3-4.html"><span class="lesson-number">2.1</span><span>线性方程组、基与秩</span></a></li><li><a href="../lessons/linear-rank-nullity.html"><span class="lesson-number">2.2</span><span>子空间、秩–零化度定理与基变换</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>行列式、可逆性与体积缩放</span></a></li></ol></details><details><summary>第 3 章 · 正交与拟合</summary><ol class="contents"><li><a href="../lessons/mathematics-3-5.html"><span class="lesson-number">3.1</span><span>正交投影与最小二乘</span></a></li><li><a href="../lessons/linear-orthogonal-qr.html"><span class="lesson-number">3.2</span><span>标准正交基、Gram–Schmidt 正交化与 QR 分解</span></a></li></ol></details><details><summary>第 4 章 · 特征方向与曲率</summary><ol class="contents"><li><a href="../lessons/mathematics-3-6.html"><span class="lesson-number">4.1</span><span>特征值与特征向量</span></a></li><li><a href="../lessons/mathematics-3-8.html"><span class="lesson-number">4.2</span><span>二次型与半正定性</span></a></li><li><a href="../lessons/linear-diagonalization.html"><span class="lesson-number">4.3</span><span>相似变换、对角化与谱定理</span></a></li></ol></details><details><summary>第 5 章 · 分解、降维与数据表示</summary><ol class="contents"><li><a href="../lessons/mathematics-3-7.html"><span class="lesson-number">5.1</span><span>奇异值分解</span></a></li><li><a href="../lessons/linear-low-rank-pca.html"><span class="lesson-number">5.2</span><span>低秩逼近与主成分分析</span></a></li></ol></details><details><summary>第 6 章 · 有限维线性算子与标准形</summary><ol class="contents"><li><a href="../lessons/linear-dual-space.html"><span class="lesson-number">6.1</span><span>对偶空间、线性泛函与对偶基</span></a></li><li><a href="../lessons/linear-adjoint-operators.html"><span class="lesson-number">6.2</span><span>伴随算子、自伴算子与正规算子</span></a></li><li><a href="../lessons/linear-minimal-polynomial.html"><span class="lesson-number">6.3</span><span>极小多项式与广义特征子空间</span></a></li><li><a href="../lessons/linear-jordan-form.html"><span class="lesson-number">6.4</span><span>Jordan 标准形与 Jordan 链</span></a></li></ol></details><details><summary>第 7 章 · 谱理论如何支撑矩阵近似</summary><ol class="contents"><li><a href="../lessons/linear-rayleigh-minmax.html"><span class="lesson-number">7.1</span><span>瑞利商与 Courant–Fischer 极小极大原理</span></a></li><li><a href="../lessons/linear-eigen-perturbation.html"><span class="lesson-number">7.2</span><span>特征值扰动、Weyl 界与谱间隙</span></a></li><li><a href="../lessons/linear-eckart-young.html"><span class="lesson-number">7.3</span><span>Eckart–Young–Mirsky 定理与截断奇异值分解</span></a></li><li><a href="../lessons/linear-generalized-spectrum.html"><span class="lesson-number">7.4</span><span>广义特征值问题与加权正交性</span></a></li><li><a href="../lessons/linear-spectral-verification.html"><span class="lesson-number">7.5</span><span>谱残差与低秩误差证书</span></a></li><li><a href="../lessons/linear-spectral-verification-mastery.html"><span class="lesson-number">7.6</span><span>残差与特征方向的误差</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">行列式的交替多线性与有向体积</a></li><li><a href="#example">例题 · 线性变换下的有向面积</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.3</span> 方程组、空间与维数</p>
+        <h1>行列式、可逆性与体积缩放</h1>
+        <p class="translation" lang="en">(determinant, invertibility, and volume scaling)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-3-2.html">《线性代数》1.2 点积 (dot product)、矩阵 (matrix) 与线性变换 (linear transformation)</a></li><li><a href="../lessons/mathematics-3-4.html">《线性代数》2.1 线性方程组 (linear system)、基 (basis) 与秩 (rank)</a></li></ul></section><p><strong>有向面积</strong>　二维线性变换把单位正方形送成以两列向量为边的平行四边形。行列式（determinant）的绝对值给出面积放缩倍数，符号记录两列的定向。对方阵，行列式为零恰好表示变换把空间压缩到较低维。</p>
+<section class="topic" id="method"><h2>行列式的交替多线性与有向体积</h2><p>一般方阵的行列式对每列线性、交换两列变号、单位阵取 1。消元中加另一行的倍数不变，交换行变号，行乘常数时行列式同乘。三角阵取对角线乘积。行列式非零等价于列满秩，亦即矩阵可逆。</p>
+<p><strong>二维公式的来源</strong>　固定另一列时，有向面积随每列线性变化，交换两列使定向反转，把两个相同方向放作两列所得面积为零。将 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo>&#x0002C;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 按标准基展开，只留下 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>d</mi><mo movablelimits="true">det</mo><mo stretchy="false">&#x00028;</mo><msub><mi>e</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>e</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>c</mi><mi>b</mi><mo movablelimits="true">det</mo><mo stretchy="false">&#x00028;</mo><msub><mi>e</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>a</mi><mi>d</mi><mo>&#x02212;</mo><mi>b</mi><mi>c</mi></mrow></math></span>。把两个变换依次施加时，有向面积先后乘以各自系数，因而 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo movablelimits="true">det</mo><mo stretchy="false">&#x00028;</mo><mi>A</mi><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo movablelimits="true">det</mo><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mo movablelimits="true">det</mo><mo stretchy="false">&#x00028;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若一列加上另一列的倍数，新增项含重复列，不改变行列式，这解释了消元中的剪切为何保持面积。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>线性变换下的有向面积</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>变换 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>x</mi><mo>&#x02212;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 作用于一个面积为 5、顶点按逆时针排列的三角形。求像三角形的面积，并判断对应顶点的排列方向。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>列为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，行列式为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>3</mn></mrow></math></span>，新面积 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mo>&#x02212;</mo><mn>3</mn><mo stretchy="false">&#x0007C;</mo><mo>&#x000B7;</mo><mn>5</mn><mo>&#x0003D;</mo><mn>15</mn></mrow></math></span>，原有逆时针顶点顺序的像变为顺时针。非零还表明可从变换后的点唯一恢复变换前该点的坐标。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>将变换改为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo>&#x0002C;</mo><mn>4</mn><mi>x</mi><mo>&#x0002B;</mo><mn>2</mn><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。单位正方形的像落在哪条直线上？其面积是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>记像点坐标为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0003D;</mo><mn>2</mn><mi>u</mi></mrow></math></span>。像落在这条直线上，两行线性相关，行列式为零，像的面积也为零。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 行列式、可逆性与体积缩放</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-3-2.html">1.2 点积、矩阵与线性变换<span>线性代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-3-4.html">2.1 线性方程组、基与秩<span>线性代数 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematics-4-7.html">《微积分》5.1 多重积分 (multiple integral) 与变量代换 (change of variables)</a></li><li><a href="../lessons/discrete-network-integrality.html">《离散与优化建模》2.3 网络矩阵的全幺模性 (total unimodularity) 与整数流</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>行列式为 1 能推出每个向量长度保持吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不能。例如两个坐标分别乘 2 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 保持面积，却改变轴向长度。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

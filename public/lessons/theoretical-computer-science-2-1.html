@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 图灵机与通用模拟 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 图灵机与通用模拟</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/theoretical-computer-science-1-2.html">1.2 确定有限自动机与非确定有限自动机<span>理论计算机科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/theoretical-computer-science-2-2.html">《理论计算机科学》2.2 可判定性 (decidability) 与可识别性 (recognizability)</a></li><li><a href="../lessons/theoretical-computer-science-3-1.html">《理论计算机科学》3.1 输入编码 (input encoding)、时间复杂度 (time complexity) 与空间复杂度 (space complexity)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/theoretical-computer-science.html">理论计算机科学</a></h2>
+      <details><summary>第 1 章 · 形式语言与自动机</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-1-1.html"><span class="lesson-number">1.1</span><span>字母表、字符串与形式语言</span></a></li><li><a href="../lessons/theoretical-computer-science-1-2.html"><span class="lesson-number">1.2</span><span>确定有限自动机与非确定有限自动机</span></a></li><li><a href="../lessons/theoretical-computer-science-1-3.html"><span class="lesson-number">1.3</span><span>正则表达式与封闭性</span></a></li><li><a href="../lessons/theoretical-computer-science-1-4.html"><span class="lesson-number">1.4</span><span>自动机最小化与可区分性</span></a></li><li><a href="../lessons/theoretical-computer-science-1-5.html"><span class="lesson-number">1.5</span><span>正则语言的抽水引理</span></a></li><li><a href="../lessons/theoretical-computer-science-1-6.html"><span class="lesson-number">1.6</span><span>上下文无关文法与下推自动机</span></a></li><li><a href="../lessons/theoretical-computer-science-1-7.html"><span class="lesson-number">1.7</span><span>上下文无关语言、封闭性质与抽水引理</span></a></li></ol></details><details open><summary>第 2 章 · 可计算性</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>图灵机与通用模拟</span></a></li><li><a href="../lessons/theoretical-computer-science-2-2.html"><span class="lesson-number">2.2</span><span>可判定性与可识别性</span></a></li><li><a href="../lessons/theoretical-computer-science-2-3.html"><span class="lesson-number">2.3</span><span>停机问题与对角化</span></a></li><li><a href="../lessons/theoretical-computer-science-2-4.html"><span class="lesson-number">2.4</span><span>可计算归约</span></a></li><li><a href="../lessons/theoretical-computer-science-2-5.html"><span class="lesson-number">2.5</span><span>赖斯定理与程序语义性质</span></a></li></ol></details><details><summary>第 3 章 · 计算复杂性</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-3-1.html"><span class="lesson-number">3.1</span><span>输入编码、时间复杂度与空间复杂度</span></a></li><li><a href="../lessons/theoretical-computer-science-3-2.html"><span class="lesson-number">3.2</span><span>P、NP 与证书验证</span></a></li><li><a href="../lessons/theoretical-computer-science-3-3.html"><span class="lesson-number">3.3</span><span>多项式时间归约的方向、NP 完全性与 Cook–Levin 定理</span></a></li><li><a href="../lessons/theory-three-sat-clique.html"><span class="lesson-number">3.4</span><span>从 3-SAT 到 CLIQUE 的多项式时间构造与充要性证明</span></a></li><li><a href="../lessons/theoretical-computer-science-3-4.html"><span class="lesson-number">3.5</span><span>空间复杂性、PSPACE 与可达性</span></a></li><li><a href="../lessons/theoretical-computer-science-3-5.html"><span class="lesson-number">3.6</span><span>有界错误概率多项式时间</span></a></li><li><a href="../lessons/theoretical-computer-science-3-6.html"><span class="lesson-number">3.7</span><span>补复杂性类与时间层次定理</span></a></li><li><a href="../lessons/theoretical-computer-science-3-7.html"><span class="lesson-number">3.8</span><span>随机化复杂性类、RP、coRP 与 ZPP</span></a></li></ol></details><details><summary>第 4 章 · 程序、规范与证明</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-4-1.html"><span class="lesson-number">4.1</span><span>操作语义与求值规则</span></a></li><li><a href="../lessons/theoretical-computer-science-4-2.html"><span class="lesson-number">4.2</span><span>霍尔逻辑与程序规范</span></a></li><li><a href="../lessons/theoretical-computer-science-4-3.html"><span class="lesson-number">4.3</span><span>类型系统与类型安全</span></a></li><li><a href="../lessons/theoretical-computer-science-4-4.html"><span class="lesson-number">4.4</span><span>λ 演算、绑定与规约</span></a></li></ol></details><details><summary>第 5 章 · 形式化验证</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-5-1.html"><span class="lesson-number">5.1</span><span>状态转移系统与时序逻辑</span></a></li><li><a href="../lessons/theoretical-computer-science-5-2.html"><span class="lesson-number">5.2</span><span>模型检查与反例轨迹</span></a></li><li><a href="../lessons/theoretical-computer-science-5-3.html"><span class="lesson-number">5.3</span><span>抽象、状态空间爆炸与有界检查</span></a></li><li><a href="../lessons/theoretical-computer-science-5-4.html"><span class="lesson-number">5.4</span><span>交互式定理证明与证明核</span></a></li></ol></details><details><summary>第 6 章 · 计算模型与下界</summary><ol class="contents"><li><a href="../lessons/theoretical-computer-science-6-1.html"><span class="lesson-number">6.1</span><span>布尔电路与电路复杂性</span></a></li><li><a href="../lessons/theoretical-computer-science-6-2.html"><span class="lesson-number">6.2</span><span>通信复杂性与信息下界</span></a></li><li><a href="../lessons/theoretical-computer-science-6-3.html"><span class="lesson-number">6.3</span><span>计数复杂性与 #P</span></a></li><li><a href="../lessons/theoretical-computer-science-6-4.html"><span class="lesson-number">6.4</span><span>量子查询、测量与 BQP</span></a></li><li><a href="../lessons/theoretical-computer-science-6-5.html"><span class="lesson-number">6.5</span><span>不可计算性与复杂性中的证明选择</span></a></li><li><a href="../lessons/theoretical-computer-science-6-6.html"><span class="lesson-number">6.6</span><span>综合专题与模型比较</span></a></li></ol></details><details><summary>第 7 章 · 交互式证明的能力与限制</summary><ol class="contents"><li><a href="../lessons/tcs-interactive-proofs.html"><span class="lesson-number">7.1</span><span>交互式证明、完备性与可靠性</span></a></li><li><a href="../lessons/tcs-arithmetization.html"><span class="lesson-number">7.2</span><span>算术化、有限域与多项式恒等检验</span></a></li><li><a href="../lessons/tcs-sum-check.html"><span class="lesson-number">7.3</span><span>求和检验协议与次数控制</span></a></li><li><a href="../lessons/tcs-interactive-space.html"><span class="lesson-number">7.4</span><span>IP 与 PSPACE、量化布尔公式与模拟</span></a></li><li><a href="../lessons/tcs-proof-reconstruction.html"><span class="lesson-number">7.5</span><span>资源界与证明重建</span></a></li><li><a href="../lessons/tcs-proof-reconstruction-mastery.html"><span class="lesson-number">7.6</span><span>适应性证明者与求和检验的随机挑战</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">图灵机与通用模拟</a></li><li><a href="#method">转移规则、配置编码与通用机</a></li><li><a href="#mechanism">单步模拟与停机行为的保持</a></li><li><a href="#example">例题 · 一元表示的图灵机加法</a></li><li><a href="#exercise">练习 · 空输入上的停机行为</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 可计算性</p>
+        <h1>图灵机与通用模拟</h1>
+        <p class="translation" lang="en">(Turing Machines and Universal Simulation)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/theoretical-computer-science-1-2.html">《理论计算机科学》1.2 确定有限自动机 (deterministic finite automaton, DFA) 与非确定有限自动机 (nondeterministic finite automaton, NFA)</a></li></ul></section><p><strong>有限控制与可扩展存储</strong>　有限自动机只能用固定数量的内部状态记住前缀，无法为任意长的输入保留任意多的信息。图灵机（Turing machine）把控制规则和工作存储分开：控制器只需一组有限规则，纸带可随一次计算的实际需要继续使用。可计算性考察这种机制最终能否给出规定的答案。</p>
+<section class="topic" id="concept"><h2>图灵机与通用模拟</h2><div class="formal definition">
+<h3>定义 2.1.1</h3>
+<p>图灵机的迁移由当前状态和所读符号决定，指定新符号、头移动与后继状态。配置含控制状态、头位置和纸带内容。通用机把另一台机器的编码与输入当作数据来模拟。</p>
+</div>
+<p>有限控制若再配一条可读写、可往返移动的纸带，就能保存无预先固定大小的工作区。</p>
+</section><section class="topic" id="method"><h2>转移规则、配置编码与通用机</h2><p>把机器转换表编码成有限串，模拟器逐步查询规则并更新被模拟配置。若被模拟机不停止，通用模拟也可能一直进行。</p>
+<p>设某条规则在状态 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 读到 0 时要写 1、右移并进入 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span>。模拟者先解析当前配置得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 和头下符号，在机器描述中找到该规则，改写对应单元、更新头位置和控制状态。若一步前后的编码分别对应被模拟机的真实配置，这种对应可按模拟步数归纳到任意有限步。若机器描述非法，则由外层编码约定指定处理方式。</p>
+<p>通用机不需要事先知道被模拟计算会运行多久。若原机在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 步后接受，正确模拟终将达到相应接受配置；若原机永不停止，模拟也可以持续进行。这说明通用模拟能保存计算行为，却没有因此得到预测所有程序是否会停止的算法。资源复杂性讨论还要计入查找转移规则和操作编码带的额外开销。</p>
+</section><section class="topic" id="mechanism"><h2>单步模拟与停机行为的保持</h2><p>一次配置至少含当前状态、读写头位置及非空带内容。例如带有 111、头指第一格时，规则“见 1 向右”只改变头位置，三步之后头才见空白；规则“写 1 并停”才改变带内容及停机状态。通用模拟器存放的规则表是被模拟对象的数据，并不需要为每一台目标机重新制造一套模拟器。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>一元表示的图灵机加法</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>输入 111，规则为遇到 1 就右移，遇空白写 1 并停。给出运行与输出。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>读三个 1 后头到第一个空白格，写 1 停止，留下 1111。通用机可保存该规则表、逻辑头下标和带内容，每步重算下一配置。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 空输入上的停机行为</h2><section class="practice">
+<p>对空的一元串按相同规则运行，会发生什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>初始即读空白，写 1 并停止，对应 0 加 1。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 图灵机与通用模拟</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/theoretical-computer-science-1-2.html">1.2 确定有限自动机与非确定有限自动机<span>理论计算机科学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/theoretical-computer-science-2-2.html">《理论计算机科学》2.2 可判定性 (decidability) 与可识别性 (recognizability)</a></li><li><a href="../lessons/theoretical-computer-science-3-1.html">《理论计算机科学》3.1 输入编码 (input encoding)、时间复杂度 (time complexity) 与空间复杂度 (space complexity)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>能模拟任意机器为何不等于能预知它何时停？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>模拟只重现已经执行的有限前缀，观察到停止能确认停机，长期未停止无法排除下一步停止。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

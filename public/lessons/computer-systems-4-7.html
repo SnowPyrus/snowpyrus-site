@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.3 连接复用、保活探测与连接池 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.3 连接复用、保活探测与连接池</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-5.html">6.1 套接字、阻塞 I/O与非阻塞 I/O<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-4-3.html">2.2 超文本传输协议与传输层安全<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-4-6.html">6.2 I/O 多路复用、epoll 与事件循环<span>计算机网络 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-1.html"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="../lessons/computer-networks-1-3.html"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="../lessons/computer-networks-2-1.html"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="../lessons/computer-systems-4-3.html"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="../lessons/computer-networks-2-3.html"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="../lessons/computer-networks-4-1.html"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="../lessons/computer-networks-4-2.html"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="../lessons/computer-networks-4-3.html"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="../lessons/computer-networks-4-4.html"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="../lessons/computer-networks-5-1.html"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="../lessons/computer-networks-5-3.html"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details open><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-5.html"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="../lessons/computer-systems-4-4.html"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="../lessons/computer-networks-7-1.html"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="../lessons/network-congestion-analysis.html"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="../lessons/network-end-to-end-diagnosis.html"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="../lessons/network-protocol-study-mastery.html"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">连接复用、保活探测与连接池</a></li><li><a href="#method">连接借还、空闲期限与传输复用</a></li><li><a href="#mechanism">队列等待、建连与业务服务时间</a></li><li><a href="#example">例题 · 多连接的并发占用</a></li><li><a href="#exercise">练习 · 空闲连接的回收</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.3</span> 套接字、服务与排障</p>
+        <h1>连接复用、保活探测与连接池</h1>
+        <p class="translation" lang="en">(Connection Reuse and Pools)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-4-5.html">《计算机网络》6.1 套接字 (socket)、阻塞 I/O (blocking I/O) 与非阻塞 I/O (non-blocking I/O)</a></li><li><a href="../lessons/computer-systems-4-3.html">《计算机网络》2.2 超文本传输协议 (Hypertext Transfer Protocol, HTTP) 与传输层安全 (Transport Layer Security, TLS)</a></li></ul></section><p><strong>连接生存期</strong>　复用已经建立的连接，可以免去新建连接的部分协商，但保留下来的连接仍可能已由对端、网络设备或本地策略关闭。连接池负责管理可用数量、借还状态和空闲期限。保活探测只能提供某个时刻的可达线索，无法永久保证下一次业务请求成功。</p>
+<section class="topic" id="concept"><h2>连接复用、保活探测与连接池</h2><div class="formal definition">
+<h3>定义 6.3.1</h3>
+<p>连接复用让多个请求先后或按协议并发使用既有连接。连接池管理借出、归还、空闲与最大数量；保活探测可发现部分失效连接，无法证明下一次业务调用必成功。</p>
+</div>
+<p>每次请求都新建连接会重复付握手代价，但无限保存空闲连接又会占用服务资源。</p>
+</section><section class="topic" id="method"><h2>连接借还、空闲期限与传输复用</h2><p>给每次请求分解池内等待、建连、发送与业务耗时。归还前应确认协议处于可复用状态；对故障重试需结合请求幂等性和是否可能已执行。</p>
+<p>若池允许同时占用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 条连接，且具体协议每条连接同一时刻只承载一个业务请求，所有连接都忙时，新请求要等待归还或按约定被拒绝。即使远端服务用时固定，客户端观察到的耗时也会加上池内等待。支持多路复用的协议还要计入每连接可并发的流数、流量控制和资源开销，不能简单把连接数等同于并发请求上限。</p>
+<p>先前检查为可用的空闲连接，在真正写请求之前仍可能失效。若业务操作产生副作用，出现模糊失败后不能仅凭「连接被关闭」推断对方没有执行。重试决策还需结合方法语义或业务操作标识。测量复用收益时应把已复用、重新建连和在池内排队的样本区分开。</p>
+</section><section class="topic" id="mechanism"><h2>队列等待、建连与业务服务时间</h2><p>容量 2、三个同时到达的独占请求各占连接 10 毫秒时，最后一项可在 10 毫秒后取得归还连接。它并未进行新的握手，却仍出现额外延迟。若连接已半关闭，归还前应识别协议与传输状态。复用失效时重发一个可能已获服务端执行的修改，还要检查幂等或结果核对机制。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>多连接的并发占用</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>池最多两条，每条同时仅处理一项。三项在 t=0 到达，服务各需 10 ms，连接已就绪。第三项的池内等待与完成时刻分别是多少？扩大连接池在什么条件下才有帮助？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>前两项运行至 t=10；第三项等 10 ms 后开始，于 20 ms 完成。增加池容量只有后端也能并行且资源允许时才会消除此等待。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 空闲连接的回收</h2><section class="practice">
+<p>空闲连接被远端关闭后，借出时发现失效，是否总该重发原请求？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>若尚未发送可新建再发。若可能已被执行，则须按业务幂等或去重约定决定。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.3 连接复用、保活探测与连接池</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-5.html">6.1 套接字、阻塞 I/O与非阻塞 I/O<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-4-3.html">2.2 超文本传输协议与传输层安全<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-4-6.html">6.2 I/O 多路复用、epoll 与事件循环<span>计算机网络 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>池等待高一定是网络链路慢吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>连接数、业务持有时长、归还遗漏与后端并发限制都能造成池等待，应独立测借出时段与在途时段。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

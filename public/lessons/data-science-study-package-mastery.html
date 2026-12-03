@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.6 失访下的部分识别与敏感性分析 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.6 失访下的部分识别与敏感性分析</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-4-2.html">4.2 随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-2-5.html">2.5 缺失机制与插补<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-decision-study-mastery.html">7.6 策略价值的可识别性与覆盖缺口<span>人工智能基础 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ai-decision-study-mastery.html">《人工智能基础》7.6 策略价值的可识别性 (policy-value identifiability) 与覆盖缺口</a></li><li><a href="../lessons/trustworthy-selective-labels.html">《可信机器学习》6.4 选择性标签 (selective labels) 与群体误差的可识别性 (identifiability)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-science.html">数据科学</a></h2>
+      <details><summary>第 1 章 · 从问题到可用的记录</summary><ol class="contents"><li><a href="../lessons/data-science-1-1.html"><span class="lesson-number">1.1</span><span>分析问题、观测单位与总体</span></a></li><li><a href="../lessons/data-science-1-2.html"><span class="lesson-number">1.2</span><span>抽样、覆盖偏差与非响应</span></a></li><li><a href="../lessons/data-science-1-3.html"><span class="lesson-number">1.3</span><span>数据来源、数据字典与使用许可</span></a></li><li><a href="../lessons/data-science-1-4.html"><span class="lesson-number">1.4</span><span>数据生成过程、测量有效性与观测误差</span></a></li></ol></details><details><summary>第 2 章 · 怎样整理并核对数据</summary><ol class="contents"><li><a href="../lessons/data-science-2-1.html"><span class="lesson-number">2.1</span><span>整洁数据、类型与缺失值</span></a></li><li><a href="../lessons/data-science-2-2.html"><span class="lesson-number">2.2</span><span>连接、主键与基数</span></a></li><li><a href="../lessons/data-science-2-3.html"><span class="lesson-number">2.3</span><span>分组聚合与指标口径</span></a></li><li><a href="../lessons/data-science-2-4.html"><span class="lesson-number">2.4</span><span>数据质量检查与可复现清洗</span></a></li><li><a href="../lessons/data-science-2-5.html"><span class="lesson-number">2.5</span><span>缺失机制与插补</span></a></li></ol></details><details><summary>第 3 章 · 用图和统计量读懂数据</summary><ol class="contents"><li><a href="../lessons/data-science-3-1.html"><span class="lesson-number">3.1</span><span>探索性数据分析与分布</span></a></li><li><a href="../lessons/data-science-3-2.html"><span class="lesson-number">3.2</span><span>关联、分组比较与辛普森悖论</span></a></li><li><a href="../lessons/data-science-3-3.html"><span class="lesson-number">3.3</span><span>分析图表与不确定性区间</span></a></li></ol></details><details><summary>第 4 章 · 怎样用数据支持结论</summary><ol class="contents"><li><a href="../lessons/data-science-4-1.html"><span class="lesson-number">4.1</span><span>重抽样与置换检验</span></a></li><li><a href="../lessons/data-science-4-2.html"><span class="lesson-number">4.2</span><span>随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应</span></a></li><li><a href="../lessons/data-science-4-3.html"><span class="lesson-number">4.3</span><span>混杂、因果图与观察性研究</span></a></li><li><a href="../lessons/data-science-4-4.html"><span class="lesson-number">4.4</span><span>双重差分、面板数据与固定效应</span></a></li><li><a href="../lessons/data-science-4-5.html"><span class="lesson-number">4.5</span><span>工具变量与识别假设</span></a></li><li><a href="../lessons/data-science-4-6.html"><span class="lesson-number">4.6</span><span>生存分析、右删失与 Kaplan–Meier 估计</span></a></li></ol></details><details><summary>第 5 章 · 会变化的数据怎样比较</summary><ol class="contents"><li><a href="../lessons/data-science-5-1.html"><span class="lesson-number">5.1</span><span>时间戳、时间窗口与同期比较</span></a></li><li><a href="../lessons/data-science-5-2.html"><span class="lesson-number">5.2</span><span>队列分析、留存与分组构成</span></a></li><li><a href="../lessons/data-science-5-3.html"><span class="lesson-number">5.3</span><span>变更评估与持续分析</span></a></li><li><a href="../lessons/data-science-5-4.html"><span class="lesson-number">5.4</span><span>时点数据与信息可得时间</span></a></li><li><a href="../lessons/data-science-5-5.html"><span class="lesson-number">5.5</span><span>特征准备与预测基线</span></a></li></ol></details><details><summary>第 6 章 · 怎样交付可复查的数据分析</summary><ol class="contents"><li><a href="../lessons/data-science-6-1.html"><span class="lesson-number">6.1</span><span>可复现分析与数据版本</span></a></li><li><a href="../lessons/data-science-6-2.html"><span class="lesson-number">6.2</span><span>沟通不确定性与数据伦理</span></a></li><li><a href="../lessons/data-science-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与分析报告</span></a></li></ol></details><details open><summary>第 7 章 · 从研究设计到可复核的因果结论</summary><ol class="contents"><li><a href="../lessons/data-science-estimand.html"><span class="lesson-number">7.1</span><span>潜在结果、估计目标与目标人群的界定</span></a></li><li><a href="../lessons/data-science-identification.html"><span class="lesson-number">7.2</span><span>后门调整、可交换性与正值性</span></a></li><li><a href="../lessons/data-science-doubly-robust.html"><span class="lesson-number">7.3</span><span>逆概率加权、双重稳健估计与交叉拟合</span></a></li><li><a href="../lessons/data-science-robustness-audit.html"><span class="lesson-number">7.4</span><span>未测混杂、敏感性分析与可迁移性</span></a></li><li><a href="../lessons/data-science-study-package.html"><span class="lesson-number">7.5</span><span>研究复现与独立复核</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.6</span><span>失访下的部分识别与敏感性分析</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">二元结局的部分识别与锐界</a></li><li><a href="#understanding">失访者的结局概率与敏感性区间</a></li><li><a href="#example">例题 · 组间风险差的可达界限</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.6</span> 从研究设计到可复核的因果结论</p>
+        <h1>失访下的部分识别与敏感性分析</h1>
+        <p class="translation" lang="en">(Partial identification and sensitivity to loss to follow-up)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-science-4-2.html">《数据科学》4.2 随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应 (ATE)</a></li><li><a href="../lessons/data-science-2-5.html">《数据科学》2.5 缺失机制 (missing-data mechanism) 与插补 (imputation)</a></li></ul></section><p><strong>部分识别（partial identification）</strong>是指数据和假设共同限定了目标量的取值集合，却仍允许多个值。当试验结束时有人的结局缺失，即使知道每组入组和失访人数，也可能无法唯一确定两组的实际成功率差。锐界（sharp bounds）要求区间两端都与已知资料相容。</p>
+<section class="topic" id="method"><h2>二元结局的部分识别与锐界</h2><p>结果为 0 或 1 时，每组成功数至少是已观察到的成功数，至多再加全部失访者。以全部入组者作分母，先得两组成功率区间。效应为处理组率减对照组率，最小值配处理组下界和对照组上界，最大值反过来。在分组随机、只讨论观测样本对应的组率、对失访结局没有其他限制时，这些端点都能实现。推广到总体还需考虑抽样误差。</p>
+<p>若组 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 的失访比例为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>a</mi></msub></mrow></math></span>，有记录者的成功率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>a</mi></msub></mrow></math></span>，失访者的成功率记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mi>a</mi></msub></mrow></math></span>，全组成功率可按人群构成展开为</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>p</mi><mi>a</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>f</mi><mi>a</mi></msub><mo stretchy="false">&#x00029;</mo><msub><mi>r</mi><mi>a</mi></msub><mo>&#x0002B;</mo><msub><mi>f</mi><mi>a</mi></msub><msub><mi>q</mi><mi>a</mi></msub><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>这里的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mi>a</mi></msub></mrow></math></span> 恰好表示数据缺少的部分。取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mi>a</mi></msub><mo>&#x02208;</mo><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span> 得到无额外限制的端点。整个组都失访时，直接按成功数界计算即可，无须给空的有记录组定义 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>a</mi></msub></mrow></math></span>。</p>
+</section><section class="topic" id="understanding"><h2>失访者的结局概率与敏感性区间</h2><p>设一组分配了 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 人，其中已知成功 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 人、失访 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 人，其他人已知失败。成功率最低为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span>、最高为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span>，宽度恰为失访率。比较两个组时，最不利情形将一组取下界、另一组取上界。若有理由认为失访者成功率至少为某个数，可明确写成敏感性假设，重新算一组更窄的界。</p>
+<p><strong>差异性失访</strong>　若外部资料支持各组失访者的成功概率在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><msub><mi>l</mi><mi>a</mi></msub><mo>&#x0002C;</mo><msub><mi>u</mi><mi>a</mi></msub><mo stretchy="false">]</mo></mrow></math></span> 内，则在计算处理组减对照组的下界时，取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>l</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>q</mi><mn>0</mn></msub><mo>&#x0003D;</mo><msub><mi>u</mi><mn>0</mn></msub></mrow></math></span>；上界反向取值。每组失访率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>a</mi></msub></mrow></math></span> 决定这一组的未知成功概率对整个风险差有多大影响。外部资料若只能限制一组，另一组就应保留原有的宽范围。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>组间风险差的可达界限</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>两组各 100 人。提醒组确认按时 70 人、晚还 20 人、失访 10 人；对照组确认按时 62 人、晚还 33 人、失访 5 人。算组率和差的界。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>提醒组在 [0.70,0.80]，对照组在 [0.62,0.67]。差在 [0.03,0.18]。下界由提醒组失访者全晚还、对照组失访者全按时实现。即使既有样本的所有失访结局按最不利方式补齐，组率差仍为正；这项判断尚未量化随机分配产生的统计不确定性。</p>
+<p><strong>敏感性复算</strong>　按题中的人数，两组率差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.08</mn><mo>&#x0002B;</mo><mn>0.10</mn><msub><mi>q</mi><mn>1</mn></msub><mo>&#x02212;</mo><mn>0.05</mn><msub><mi>q</mi><mn>0</mn></msub></mrow></math></span>。若补访研究支持两组失访者的成功概率均在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0.3</mn><mo>&#x0002C;</mo><mn>0.7</mn><mo stretchy="false">]</mo></mrow></math></span>，在连续概率模型中，令两项分别取相反端点，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0.075</mn><mo>&#x0002C;</mo><mn>0.135</mn><mo stretchy="false">]</mo></mrow></math></span>。若这一限制说的是这批人中失访者的实际成功比例，人数须为整数。提醒组 10 名失访者中允许 3 至 7 人成功，对照组 5 名中只允许 2 或 3 人成功。因此样本风险差最低为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>70</mn><mo>&#x0002B;</mo><mn>3</mn><mo>&#x02212;</mo><mn>62</mn><mo>&#x02212;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>100</mn><mo>&#x0003D;</mo><mn>0.08</mn></mrow></math></span>，最高为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>70</mn><mo>&#x0002B;</mo><mn>7</mn><mo>&#x02212;</mo><mn>62</mn><mo>&#x02212;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>100</mn><mo>&#x0003D;</mo><mn>0.13</mn></mrow></math></span>。两套界限所指的对象不同。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若补充随访发现提醒组的 10 名失访者中至少 4 人按时，区间怎样变？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>提醒组下界提高为 0.74，上界不变。对照组原界不变，差的区间收紧为 [0.07,0.18]。有针对性的追踪可以直接缩短识别区间。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.6 失访下的部分识别与敏感性分析</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-4-2.html">4.2 随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-2-5.html">2.5 缺失机制与插补<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-decision-study-mastery.html">7.6 策略价值的可识别性与覆盖缺口<span>人工智能基础 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ai-decision-study-mastery.html">《人工智能基础》7.6 策略价值的可识别性 (policy-value identifiability) 与覆盖缺口</a></li><li><a href="../lessons/trustworthy-selective-labels.html">《可信机器学习》6.4 选择性标签 (selective labels) 与群体误差的可识别性 (identifiability)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么按已知结局算 70/90 与 62/95，再加很窄的置信区间，也没有回答全部入组者的问题？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>完整案例分母排除了两组不同数量的失访者。若是否留在样本与结局有关，完整案例针对的是被观察到的子群。再精确地估这个子群，也不能单独决定缺失结局。<a href="ai-decision-study-mastery.html">策略覆盖缺口的相同论证</a></p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

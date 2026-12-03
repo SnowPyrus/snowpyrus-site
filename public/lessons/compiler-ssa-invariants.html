@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.1 支配边界、φ 节点与 SSA 不变式 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.1 支配边界、φ 节点与 SSA 不变式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-principles-4-2.html">4.2 支配关系与静态单赋值<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-7-3.html">4.1 中间表示、基本块与控制流图<span>编译原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/compiler-transform-safety.html">《编译原理》8.3 变换前提 (transformation precondition)、副作用 (side effect) 与已定义行为 (defined behavior)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/compiler-principles.html">编译原理</a></h2>
+      <details><summary>第 1 章 · 从程序文本到执行</summary><ol class="contents"><li><a href="../lessons/compiler-principles-1-1.html"><span class="lesson-number">1.1</span><span>编译器、解释器与程序输入输出</span></a></li><li><a href="../lessons/compiler-principles-1-2.html"><span class="lesson-number">1.2</span><span>前端、中端与后端</span></a></li><li><a href="../lessons/compiler-principles-1-3.html"><span class="lesson-number">1.3</span><span>语义保持与可观察行为</span></a></li></ol></details><details><summary>第 2 章 · 词法与语法分析</summary><ol class="contents"><li><a href="../lessons/compiler-principles-2-1.html"><span class="lesson-number">2.1</span><span>词法分析、词法单元与正则表达式</span></a></li><li><a href="../lessons/computer-systems-7-1.html"><span class="lesson-number">2.2</span><span>语法分析、上下文无关文法与抽象语法树</span></a></li><li><a href="../lessons/compiler-principles-2-3.html"><span class="lesson-number">2.3</span><span>递归下降、预测分析与移进归约</span></a></li></ol></details><details><summary>第 3 章 · 名字、类型与语义</summary><ol class="contents"><li><a href="../lessons/compiler-principles-3-1.html"><span class="lesson-number">3.1</span><span>作用域、名字绑定与符号表</span></a></li><li><a href="../lessons/computer-systems-7-5.html"><span class="lesson-number">3.2</span><span>类型系统、静态检查与语言范式</span></a></li><li><a href="../lessons/computer-systems-7-2.html"><span class="lesson-number">3.3</span><span>解释执行、求值与运行时状态</span></a></li></ol></details><details><summary>第 4 章 · 中间表示与程序分析</summary><ol class="contents"><li><a href="../lessons/computer-systems-7-3.html"><span class="lesson-number">4.1</span><span>中间表示、基本块与控制流图</span></a></li><li><a href="../lessons/compiler-principles-4-2.html"><span class="lesson-number">4.2</span><span>支配关系与静态单赋值</span></a></li><li><a href="../lessons/compiler-principles-4-3.html"><span class="lesson-number">4.3</span><span>数据流分析、活跃变量与不动点</span></a></li></ol></details><details><summary>第 5 章 · 优化与正确性</summary><ol class="contents"><li><a href="../lessons/compiler-principles-5-1.html"><span class="lesson-number">5.1</span><span>常量传播、死代码消除与优化验证</span></a></li><li><a href="../lessons/compiler-principles-5-2.html"><span class="lesson-number">5.2</span><span>别名分析与副作用</span></a></li><li><a href="../lessons/compiler-principles-5-3.html"><span class="lesson-number">5.3</span><span>循环不变代码外提与性能测量</span></a></li></ol></details><details><summary>第 6 章 · 目标代码与运行时</summary><ol class="contents"><li><a href="../lessons/compiler-principles-6-1.html"><span class="lesson-number">6.1</span><span>指令选择与目标指令集</span></a></li><li><a href="../lessons/compiler-principles-6-2.html"><span class="lesson-number">6.2</span><span>寄存器分配、溢出到栈与调用约定</span></a></li><li><a href="../lessons/computer-systems-7-4.html"><span class="lesson-number">6.3</span><span>目标代码、链接、装载与运行时</span></a></li><li><a href="../lessons/compiler-principles-6-4.html"><span class="lesson-number">6.4</span><span>堆管理与垃圾回收</span></a></li></ol></details><details><summary>第 7 章 · 综合实验</summary><ol class="contents"><li><a href="../lessons/compiler-principles-7-1.html"><span class="lesson-number">7.1</span><span>编译测试、差分测试与可复现诊断</span></a></li><li><a href="../lessons/compiler-principles-7-2.html"><span class="lesson-number">7.2</span><span>综合项目与可运行的小语言</span></a></li></ol></details><details open><summary>第 8 章 · 中间表示的优化正确性</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">8.1</span><span>支配边界、φ 节点与 SSA 不变式</span></a></li><li><a href="../lessons/compiler-dataflow-fixedpoint.html"><span class="lesson-number">8.2</span><span>格、单调框架与迭代不动点</span></a></li><li><a href="../lessons/compiler-transform-safety.html"><span class="lesson-number">8.3</span><span>变换前提、副作用与已定义行为</span></a></li><li><a href="../lessons/compiler-translation-validation.html"><span class="lesson-number">8.4</span><span>翻译验证与有界等价检查</span></a></li><li><a href="../lessons/compiler-pass-study.html"><span class="lesson-number">8.5</span><span>优化验证报告与性能回归</span></a></li><li><a href="../lessons/compiler-pass-study-mastery.html"><span class="lesson-number">8.6</span><span>位向量语义与带前提的优化</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">支配边界、φ 节点与 SSA 不变式</a></li><li><a href="#method">支配边界与迭代放置</a></li><li><a href="#mechanism">φ 定义、活跃性与重命名</a></li><li><a href="#example">例题 · 菱形汇合的支配边界</a></li><li><a href="#exercise">练习 · 循环首部的 φ 输入</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>8.1</span> 中间表示的优化正确性</p>
+        <h1>支配边界、φ 节点与 SSA 不变式</h1>
+        <p class="translation" lang="en">(Dominance Frontiers and Phi Placement)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/compiler-principles-4-2.html">《编译原理》4.2 支配关系 (dominance) 与静态单赋值 (static single assignment, SSA)</a></li><li><a href="../lessons/computer-systems-7-3.html">《编译原理》4.1 中间表示 (intermediate representation, IR)、基本块 (basic block) 与控制流图 (control-flow graph, CFG)</a></li></ul></section><p><strong>支配边界</strong>　一个块 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 的支配边界（dominance frontier）包括这样的块 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span>：<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 支配 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 的某个前驱，却不严格支配 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 本身。这里可能发生来自 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 所在路径与其他路径的值合流。静态单赋值构造在适当的合流位置放置 φ，并按支配结构重命名。</p>
+<section class="topic" id="concept"><h2>支配边界、φ 节点与 SSA 不变式</h2><div class="formal definition">
+<h3>定义 8.1.1</h3>
+<p>在可达控制流图上，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">F</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mi>y</mi><mi>:</mi><mo>&#x02203;</mo><mi>p</mi><mo>&#x02208;</mo><mo>pred</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mi>d</mi><mo>dom</mo><mi>p</mi><mtext>&#x000A0;</mtext><mo>&#x02227;</mo><mtext>&#x000A0;</mtext><mi>d</mi><mtext>&#x000A0;不严格支配&#x000A0;</mtext><mi>y</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003D;</mo><mi>y</mi></mrow></math></span> 且存在回到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 的前驱被 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 支配，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 可以属于自己的支配边界，这正是循环首部需要合并入口值与回边值的一种来源。</p>
+</div>
+<p>一个定义在某条分支内支配路径，却恰好在两支汇合处失去独占影响，这里往往需要 φ。</p>
+</section><section class="topic" id="method"><h2>支配边界与迭代放置</h2><p>收集某原变量的定义块，反复把新放 φ 的块当作定义块继续传播；裁剪式 SSA 可限制于该变量活跃的块。重命名时为每条前驱边填上对应版本。<a href="https://llvm.org/docs/LangRef.html#phi-instruction">LLVM 的 φ 语义</a></p>
+<p>设变量在若干块中被定义。先访问这些定义块的支配边界，并在需要合流的块添加 φ。新 φ 也是对该变量的新定义，它的边界又可能需要 φ，于是用工作列表推进到闭包。若变量在合流后永远不被读取，可借助入口活跃性省去该 φ，得到更精简的 SSA。</p>
+<p>重命名时沿支配树遍历，进入定义就把新版本压上该变量的栈；处理后继 φ 的对应输入时选当前版本；退出该支配子树后弹栈。这样兄弟分支不会泄露彼此的定义。循环回边也是一条进入边，必须为它填入来自迭代末尾的版本。</p>
+</section><section class="topic" id="mechanism"><h2>φ 定义、活跃性与重命名</h2><p>第一次汇合 J 得到的新版本本身是一处定义。若控制流继续分叉，另有不经 J 的路径在 K 合流，那么 J 的版本可能又与另一路版本在 K 汇合。只为最初赋值块遍历一次支配边界便可能漏掉 K。做迭代闭包后，还可根据变量在 K 之后是否活跃删去对实际使用没有贡献的 φ。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>菱形汇合的支配边界</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>入口分向 L、R，二者到 J；两支各定义 x，J 使用 x。为何在 J 放 φ？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>L 支配 J 的前驱 L 却不严格支配 J，R 同理，J 在两者边界。J 置 x3=φ(L:x1,R:x2)，后续使用 x3，即可覆盖两条路径。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 循环首部的 φ 输入</h2><section class="practice">
+<p>变量在循环前设初值，在循环体尾更新，循环头使用它，φ 应输入什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>从前置边输入初始版本，从回边输入体尾新版本。每次进入头块按实际边选择。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.1 支配边界、φ 节点与 SSA 不变式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/compiler-principles-4-2.html">4.2 支配关系与静态单赋值<span>编译原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-7-3.html">4.1 中间表示、基本块与控制流图<span>编译原理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/compiler-transform-safety.html">《编译原理》8.3 变换前提 (transformation precondition)、副作用 (side effect) 与已定义行为 (defined behavior)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>每个 φ 的任一操作数都要支配汇合块本身吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不要求。操作数须在其对应入边可用，单个分支的定义往往无法支配整个汇合块。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

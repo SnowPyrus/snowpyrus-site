@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 域名系统、递归查询与缓存 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 域名系统、递归查询与缓存</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-2.html">1.2 分层、封装与网络寻址<span>计算机网络 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-4-3.html">《计算机网络》2.2 超文本传输协议 (Hypertext Transfer Protocol, HTTP) 与传输层安全 (Transport Layer Security, TLS)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-1.html"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="../lessons/computer-networks-1-3.html"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details open><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="../lessons/computer-systems-4-3.html"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="../lessons/computer-networks-2-3.html"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="../lessons/computer-networks-4-1.html"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="../lessons/computer-networks-4-2.html"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="../lessons/computer-networks-4-3.html"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="../lessons/computer-networks-4-4.html"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="../lessons/computer-networks-5-1.html"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="../lessons/computer-networks-5-3.html"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-5.html"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="../lessons/computer-systems-4-7.html"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="../lessons/computer-systems-4-4.html"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="../lessons/computer-networks-7-1.html"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="../lessons/network-congestion-analysis.html"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="../lessons/network-end-to-end-diagnosis.html"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="../lessons/network-protocol-study-mastery.html"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">域名系统、递归查询与缓存</a></li><li><a href="#method">命名授权、递归解析与迭代转介</a></li><li><a href="#mechanism">缓存初态、权威来源与 TTL</a></li><li><a href="#example">例题 · DNS 缓存的有效期</a></li><li><a href="#exercise">练习 · 缓存中的授权信息</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 应用层与 Web</p>
+        <h1>域名系统、递归查询与缓存</h1>
+        <p class="translation" lang="en">(DNS Resolution and Caching)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-4-2.html">《计算机网络》1.2 分层 (layering)、封装 (encapsulation) 与网络寻址 (network addressing)</a></li></ul></section><p><strong>名字解析</strong>　域名系统（DNS）维护分布式、分层授权的资源记录。解析器把名字、记录类型等组成查询，权威服务器回答其负责区域的数据，缓存则在一定期限内复用先前取得的结果。DNS 返回的是记录，不是对目标网络或应用服务可用性的承诺。</p>
+<section class="topic" id="concept"><h2>域名系统、递归查询与缓存</h2><div class="formal definition">
+<h3>定义 2.1.1</h3>
+<p>DNS 用分层命名与授权管理记录。客户请求递归解析时，解析器负责返回最终结果或错误；它可依次向根、顶级域与权威服务器作迭代查询，缓存未过期的记录。</p>
+</div>
+<p>第一次访问新域名比紧接着的第二次慢，差别可能来自解析缓存。域名到地址的绑定还会随时间变化。</p>
+</section><section class="topic" id="method"><h2>命名授权、递归解析与迭代转介</h2><p>区分缓存所在层与记录的剩余 TTL。权威服务器更新不会立即改变所有未过期副本；解析器也可借已有授权或地址记录跳过部分查询。</p>
+<p>若本地解析器已缓存所需地址，客户端的一次查询可能无需再触及权威服务器。若缓存为空，递归解析器可依据已有根等信息向若干服务器逐步查询，按转介确定下一步负责哪个区域，最后取得相应的权威记录。递归描述的是受理者愿意替客户端完成求解，迭代则允许返回有助于客户端继续求解的转介。两种角色可以出现在同一次顶层解析的不同环节。<a href="https://www.rfc-editor.org/rfc/rfc1034#section-4.3">RFC 1034 的名称解析模型</a></p>
+<p><strong>变更可见性</strong>　同一记录在权威侧刚更新时，其他解析器可能仍在使用各自剩余 TTL 尚有效的旧副本。到期后需要重新取得或验证记录，并不意味着所有客户端在同一秒同时切换。测量更新时间时，应记录询问的是哪个解析器、什么记录类型、是否权威以及观察到的剩余 TTL。</p>
+</section><section class="topic" id="mechanism"><h2>缓存初态、权威来源与 TTL</h2><p>本地递归解析器若没有可用委派信息，可先向根查询，再访问对应顶级域和该域权威服务器。从各层得到的委派和最终地址拥有各自 TTL，下次查询同一域中的另一个名称可能复用委派，却仍需查询该名称。TTL=60 表示可按条件缓存一段时间，并不保证所有使用者整齐地在同一墙钟时刻改用新地址。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>DNS 缓存的有效期</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>t=0 缓存地址甲，TTL 为 60 秒；t=20 权威改为乙，t=40 和 t=61 再查询。假定不提前清缓存也不服务过期记录，两次查询可分别得到哪个地址，原因是什么？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>假设缓存不提前清除、无其他缓存且不服务过期数据，40 秒仍可答甲，剩 20 秒。61 秒记录已过期，重新查询可取得乙及新的 TTL。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 缓存中的授权信息</h2><section class="practice">
+<p>本地已有目标域权威服务器的有效委派信息，还必须从根开始吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>可直接利用已有授权继续解析；需确保所用委派和可到达地址仍有效。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 域名系统、递归查询与缓存</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-4-2.html">1.2 分层、封装与网络寻址<span>计算机网络 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-4-3.html">《计算机网络》2.2 超文本传输协议 (Hypertext Transfer Protocol, HTTP) 与传输层安全 (Transport Layer Security, TLS)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>DNS 成功为何不能证明网页服务正常？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>解析成功只表明拿到名称的记录。到该地址的连通性、传输握手、身份验证及服务器应用仍可能失败。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

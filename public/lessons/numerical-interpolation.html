@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1 多项式插值与样条 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 多项式插值与样条</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-4-4.html">2.3 泰勒近似<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-4.html">1.1 浮点误差与数值稳定性<span>数值分析 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/numerical-approximation.html">《数值分析》3.2 最小二乘逼近 (least-squares approximation) 与逼近误差 (approximation error)</a></li><li><a href="../lessons/numerical-interpolation-stability.html">《数值分析》3.3 节点选择、Runge 现象与插值稳定性</a></li><li><a href="../lessons/fixed-income-curve-calibration.html">《固定收益与利率》5.2 曲线校准 (curve calibration)、形状限制 (shape constraint) 与校准残差 (calibration residual)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/numerical-analysis.html">数值分析</a></h2>
+      <details><summary>第 1 章 · 误差是从哪里来的</summary><ol class="contents"><li><a href="../lessons/mathematics-6-4.html"><span class="lesson-number">1.1</span><span>浮点误差与数值稳定性</span></a></li><li><a href="../lessons/numerical-error-bounds.html"><span class="lesson-number">1.2</span><span>前向误差、后向误差与条件性</span></a></li></ol></details><details><summary>第 2 章 · 数值线性代数</summary><ol class="contents"><li><a href="../lessons/mathematics-6-5.html"><span class="lesson-number">2.1</span><span>数值线性代数与条件数</span></a></li><li><a href="../lessons/numerical-factorization.html"><span class="lesson-number">2.2</span><span>带主元的 LU 分解与 Cholesky 分解</span></a></li><li><a href="../lessons/numerical-iterative-solvers.html"><span class="lesson-number">2.3</span><span>稀疏矩阵、迭代法与共轭梯度法</span></a></li></ol></details><details open><summary>第 3 章 · 插值与函数近似</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">3.1</span><span>多项式插值与样条</span></a></li><li><a href="../lessons/numerical-approximation.html"><span class="lesson-number">3.2</span><span>最小二乘逼近与逼近误差</span></a></li><li><a href="../lessons/numerical-interpolation-stability.html"><span class="lesson-number">3.3</span><span>节点选择、Runge 现象与插值稳定性</span></a></li></ol></details><details><summary>第 4 章 · 求根、积分与收敛检查</summary><ol class="contents"><li><a href="../lessons/mathematics-6-6.html"><span class="lesson-number">4.1</span><span>非线性求根、二分法、牛顿法与停止判据</span></a></li><li><a href="../lessons/numerical-composite-quadrature.html"><span class="lesson-number">4.2</span><span>复合梯形公式、Simpson 公式与求积误差</span></a></li><li><a href="../lessons/numerical-quadrature-control.html"><span class="lesson-number">4.3</span><span>误差估计、收敛阶与自适应积分</span></a></li></ol></details><details><summary>第 5 章 · 大型数值问题的求解与校验</summary><ol class="contents"><li><a href="../lessons/numerical-backward-certificate.html"><span class="lesson-number">5.1</span><span>后向稳定性、条件估计与误差证书</span></a></li><li><a href="../lessons/numerical-krylov-precondition.html"><span class="lesson-number">5.2</span><span>Krylov 子空间、预条件与共轭梯度收敛</span></a></li><li><a href="../lessons/numerical-lanczos.html"><span class="lesson-number">5.3</span><span>Lanczos 方法、Ritz 值与特征对残差</span></a></li><li><a href="../lessons/numerical-adaptive-verification.html"><span class="lesson-number">5.4</span><span>收敛阶检验、Richardson 外推与舍入平台</span></a></li><li><a href="../lessons/numerical-method-report.html"><span class="lesson-number">5.5</span><span>稀疏求解基准与误差预算</span></a></li><li><a href="../lessons/numerical-method-report-mastery.html"><span class="lesson-number">5.6</span><span>小残差能保证多大精度</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">Lagrange 基与分段多项式</a></li><li><a href="#example">例题 · 同一观测的两种插值</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.1</span> 插值与函数近似</p>
+        <h1>多项式插值与样条</h1>
+        <p class="translation" lang="en">(polynomial interpolation and spline)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-4-4.html">《微积分》2.3 泰勒近似 (Taylor approximation)</a></li><li><a href="../lessons/mathematics-6-4.html">《数值分析》1.1 浮点误差 (floating-point error) 与数值稳定性 (numerical stability)</a></li></ul></section><p><strong>插值条件</strong>　对互异节点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002C;</mo><mo>&#x02026;</mo><mo>&#x0002C;</mo><msub><mi>x</mi><mi>n</mi></msub></mrow></math></span> 和给定值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow></math></span>，多项式插值要求每一条约束 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></math></span> 都被满足。次数至多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 时解唯一。样条（spline）改用相邻小区间上的低次多项式，并在连接处施加规定的平滑性。</p>
+<section class="topic" id="method"><h2>Lagrange 基与分段多项式</h2><p>分段三次样条则每小段用三次式，通常在内部节点配合函数值、一阶与二阶导数连续，再用两条边界条件封闭系统。例如自然样条规定两端二阶导数为零。局部低次可避免全局高次振荡。</p>
+<p><strong>存在、唯一与端点条件</strong>　Lagrange 基函数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mi>j</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x0220F;</mo><mrow><mi>k</mi><mo>&#x02260;</mo><mi>j</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 在本节点取一、其余节点取零，因此 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>y</mi><mi>j</mi></msub><msub><mi>L</mi><mi>j</mi></msub></mrow></math></span> 直接给出一个解。若有另一个同次数解，两者之差在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span> 个互异点为零，只能是零多项式。三次样条中，穿过所有数据并在内节点保持一阶、二阶导数连续通常还留下两个自由度，可以给定两端斜率或自然边界条件。不同端点约束会产生不同插值，即使它们都精确穿过同一批节点。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>同一观测的两种插值</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>节点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。求全局二次插值在 1.5 的值，并与分段线性插值比较。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>观察或解系数得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math></span>，三节点逐个核对后由唯一性即为所求，给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3.25</mn></mrow></math></span>。线性分段在 1 与 2 间取中点平均，得 3.5。节点一致不意味着节点间预言一致。</p>
+<p>若同样三点选<strong>自然三次样条</strong>，解又不同。将各节点处的二阶导数记作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mn>0</mn></msub><mo>&#x0002C;</mo><msub><mi>M</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>M</mi><mn>2</mn></msub></mrow></math></span>，端点条件给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mn>0</mn></msub><mo>&#x0003D;</mo><msub><mi>M</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。每段三次式的二阶导数在两端之间线性变化；积分两次并配合端点函数值，在中点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 从左得到斜率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>M</mi><mn>1</mn></msub><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span>，从右得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>&#x02212;</mo><msub><mi>M</mi><mn>1</mn></msub><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span>。两者相等故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span>。右半段令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0003D;</mo><mi>x</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>，二阶导为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，用初始值 2、斜率 2 积分得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>2</mn><mi>t</mi><mo>&#x0002B;</mo><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn><mo>&#x02212;</mo><msup><mi>t</mi><mn>3</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>。代 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3.3125</mn></mrow></math></span>。这个数既满足相同节点约束，又因端点条件不同而异于全局二次插值。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若三个节点在同一直线上，自然三次样条会与直线一致吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>这条直线在各段满足配值、导数连续和自然端点条件，由该样条的唯一性，二者一致。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 多项式插值与样条</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-4-4.html">2.3 泰勒近似<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-4.html">1.1 浮点误差与数值稳定性<span>数值分析 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/numerical-approximation.html">《数值分析》3.2 最小二乘逼近 (least-squares approximation) 与逼近误差 (approximation error)</a></li><li><a href="../lessons/numerical-interpolation-stability.html">《数值分析》3.3 节点选择、Runge 现象与插值稳定性</a></li><li><a href="../lessons/fixed-income-curve-calibration.html">《固定收益与利率》5.2 曲线校准 (curve calibration)、形状限制 (shape constraint) 与校准残差 (calibration residual)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何两个节点横坐标相同却给不同纵坐标时不能直接套普通插值？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>同一个函数输入不能得到两个不同值；Lagrange 分母也会出现零。需先明确是含噪拟合还是另有导数约束。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

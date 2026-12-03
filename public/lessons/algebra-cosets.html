@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 陪集、指数与拉格朗日定理 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 陪集、指数与拉格朗日定理</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-9-1.html">1.1 群、子群与对称性<span>抽象代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-5.html">4.1 偏序与等价关系<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/algebra-group-action.html">《抽象代数》2.2 群作用 (group action)、轨道 (orbit) 与稳定子 (stabilizer)</a></li><li><a href="../lessons/algebra-sylow.html">《抽象代数》5.1 Sylow 定理 (Sylow theorems)、正规化子 (normalizer) 与共轭作用 (conjugation action)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/abstract-algebra.html">抽象代数</a></h2>
+      <details open><summary>第 1 章 · 对称性、群与陪集</summary><ol class="contents"><li><a href="../lessons/mathematics-9-1.html"><span class="lesson-number">1.1</span><span>群、子群与对称性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>陪集、指数与拉格朗日定理</span></a></li></ol></details><details><summary>第 2 章 · 映射怎样保留运算</summary><ol class="contents"><li><a href="../lessons/mathematics-9-2.html"><span class="lesson-number">2.1</span><span>同态与商群</span></a></li><li><a href="../lessons/algebra-group-action.html"><span class="lesson-number">2.2</span><span>群作用、轨道与稳定子</span></a></li></ol></details><details><summary>第 3 章 · 从环走到域</summary><ol class="contents"><li><a href="../lessons/mathematics-9-3.html"><span class="lesson-number">3.1</span><span>环、域与素数阶有限域</span></a></li><li><a href="../lessons/algebra-quotient-fields.html"><span class="lesson-number">3.2</span><span>多项式环、理想与不可约多项式</span></a></li><li><a href="../lessons/algebra-quotient-ring.html"><span class="lesson-number">3.3</span><span>环同态、商环与四元域的构造</span></a></li></ol></details><details><summary>第 4 章 · 有限域与纠错码</summary><ol class="contents"><li><a href="../lessons/mathematics-9-4.html"><span class="lesson-number">4.1</span><span>代数编码与纠错</span></a></li><li><a href="../lessons/algebra-coding-syndromes.html"><span class="lesson-number">4.2</span><span>生成矩阵、校验矩阵与伴随式</span></a></li></ol></details><details><summary>第 5 章 · 有限群与 Galois 理论</summary><ol class="contents"><li><a href="../lessons/algebra-sylow.html"><span class="lesson-number">5.1</span><span>Sylow 定理、正规化子与共轭作用</span></a></li><li><a href="../lessons/algebra-field-extensions.html"><span class="lesson-number">5.2</span><span>域扩张、极小多项式与塔式定理</span></a></li><li><a href="../lessons/algebra-splitting-fields.html"><span class="lesson-number">5.3</span><span>分裂域、正规扩张与可分性</span></a></li><li><a href="../lessons/algebra-galois-correspondence.html"><span class="lesson-number">5.4</span><span>Galois 群与基本对应</span></a></li><li><a href="../lessons/algebra-structure-proof.html"><span class="lesson-number">5.5</span><span>根式可解性与可解群</span></a></li><li><a href="../lessons/algebra-structure-proof-mastery.html"><span class="lesson-number">5.6</span><span>双二次扩张的中间域</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">陪集划分与子群指数</a></li><li><a href="#example">例题 · 模十二加法群的陪集</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 对称性、群与陪集</p>
+        <h1>陪集、指数与拉格朗日定理</h1>
+        <p class="translation" lang="en">(coset, index, and Lagrange&#x27;s theorem)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-9-1.html">《抽象代数》1.1 群 (group)、子群 (subgroup) 与对称性 (symmetry)</a></li><li><a href="../lessons/mathematics-2-5.html">《离散数学》4.1 偏序 (partial order) 与等价关系 (equivalence relation)</a></li></ul></section><p><strong>陪集</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo>&#x02264;</mo><mi>G</mi></mrow></math></span>，元素 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math></span> 的左陪集为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mi>H</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mi>g</mi><mi>h</mi><mi>:</mi><mi>h</mi><mo>&#x02208;</mo><mi>H</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span>。左乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math></span> 是从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span> 到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mi>H</mi></mrow></math></span> 的双射。不同陪集把整个群分成同样大小的块，块数称为子群指数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>G</mi><mi>:</mi><mi>H</mi><mo stretchy="false">]</mo></mrow></math></span>。</p>
+<section class="topic" id="method"><h2>陪集划分与子群指数</h2><p><strong>陪集与子群的区别</strong>　一个左陪集含单位元，当且仅当它等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span>。事实上，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi><mo>&#x0003D;</mo><mi>g</mi><mi>h</mi></mrow></math></span> 蕴涵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo>&#x0003D;</mo><msup><mi>h</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x02208;</mo><mi>H</mi></mrow></math></span>。其他陪集通常不具备群运算的单位元，因此虽与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span> 等势，却不能直接当作子群。计数只依赖左乘的双射，无需要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span> 为正规子群。若还要在陪集集合上定义乘法，才须进一步检验正规性。</p>
+<p><strong>拉格朗日定理</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mi>H</mi><mo>&#x0002C;</mo><mi>k</mi><mi>H</mi></mrow></math></span> 有公共元素，则存在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>h</mi><mn>2</mn></msub><mo>&#x02208;</mo><mi>H</mi></mrow></math></span> 使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><msub><mi>h</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mi>k</mi><msub><mi>h</mi><mn>2</mn></msub></mrow></math></span>，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>k</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>g</mi><mo>&#x0003D;</mo><msub><mi>h</mi><mn>2</mn></msub><msubsup><mi>h</mi><mn>1</mn><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msubsup><mo>&#x02208;</mo><mi>H</mi></mrow></math></span>。于是两陪集相同，得出不交划分。有限群中按块计数即有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>G</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mi>G</mi><mi>:</mi><mi>H</mi><mo stretchy="false">]</mo><mo stretchy="false">&#x0007C;</mo><mi>H</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>。特别地，元素生成的循环子群阶整除群阶。反向断言对所有因子并不成立，群阶有一个因子并不总意味着有那个阶的子群。对素数因子与完整素数幂则另有 Cauchy、Sylow 定理提供存在保证。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>模十二加法群的陪集</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℤ</mi><mo>/</mo><mn>12</mn><mi>ℤ</mi></mrow></math></span> 取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>8</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span>。列全部陪集和指数。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>加 0、1、2、3 依次得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>8</mn><mo stretchy="false">&#x0007D;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x0007B;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>5</mn><mo>&#x0002C;</mo><mn>9</mn><mo stretchy="false">&#x0007D;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x0007B;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>6</mn><mo>&#x0002C;</mo><mn>10</mn><mo stretchy="false">&#x0007D;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x0007B;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>7</mn><mo>&#x0002C;</mo><mn>11</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span>。再加 4 回到首类，所以有四类，每类三点，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>12</mn><mo>&#x0003D;</mo><mn>4</mn><mo>&#x000B7;</mo><mn>3</mn></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>元素 8 在此群中的阶是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8</mn><mo>&#x0002C;</mo><mn>16</mn><mo>&#x0002C;</mo><mn>24</mn></mrow></math></span> 模 12 依次为 8、4、0，所以阶为 3，与生成子群 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span> 的大小相同。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 陪集、指数与拉格朗日定理</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-9-1.html">1.1 群、子群与对称性<span>抽象代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-5.html">4.1 偏序与等价关系<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/algebra-group-action.html">《抽象代数》2.2 群作用 (group action)、轨道 (orbit) 与稳定子 (stabilizer)</a></li><li><a href="../lessons/algebra-sylow.html">《抽象代数》5.1 Sylow 定理 (Sylow theorems)、正规化子 (normalizer) 与共轭作用 (conjugation action)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>若某个整数整除群阶，能仅凭 Lagrange 定理断言存在该阶元素吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不能。四元 Klein 群阶为 4，却没有阶为 4 的元素，定理给必要条件。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

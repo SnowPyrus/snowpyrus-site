@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.5 稀疏求解基准与误差预算 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 稀疏求解基准与误差预算</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/numerical-lanczos.html">5.3 Lanczos 方法、Ritz 值与特征对残差<span>数值分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/numerical-adaptive-verification.html">5.4 收敛阶检验、Richardson 外推与舍入平台<span>数值分析 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/numerical-analysis.html">数值分析</a></h2>
+      <details><summary>第 1 章 · 误差是从哪里来的</summary><ol class="contents"><li><a href="../lessons/mathematics-6-4.html"><span class="lesson-number">1.1</span><span>浮点误差与数值稳定性</span></a></li><li><a href="../lessons/numerical-error-bounds.html"><span class="lesson-number">1.2</span><span>前向误差、后向误差与条件性</span></a></li></ol></details><details><summary>第 2 章 · 数值线性代数</summary><ol class="contents"><li><a href="../lessons/mathematics-6-5.html"><span class="lesson-number">2.1</span><span>数值线性代数与条件数</span></a></li><li><a href="../lessons/numerical-factorization.html"><span class="lesson-number">2.2</span><span>带主元的 LU 分解与 Cholesky 分解</span></a></li><li><a href="../lessons/numerical-iterative-solvers.html"><span class="lesson-number">2.3</span><span>稀疏矩阵、迭代法与共轭梯度法</span></a></li></ol></details><details><summary>第 3 章 · 插值与函数近似</summary><ol class="contents"><li><a href="../lessons/numerical-interpolation.html"><span class="lesson-number">3.1</span><span>多项式插值与样条</span></a></li><li><a href="../lessons/numerical-approximation.html"><span class="lesson-number">3.2</span><span>最小二乘逼近与逼近误差</span></a></li><li><a href="../lessons/numerical-interpolation-stability.html"><span class="lesson-number">3.3</span><span>节点选择、Runge 现象与插值稳定性</span></a></li></ol></details><details><summary>第 4 章 · 求根、积分与收敛检查</summary><ol class="contents"><li><a href="../lessons/mathematics-6-6.html"><span class="lesson-number">4.1</span><span>非线性求根、二分法、牛顿法与停止判据</span></a></li><li><a href="../lessons/numerical-composite-quadrature.html"><span class="lesson-number">4.2</span><span>复合梯形公式、Simpson 公式与求积误差</span></a></li><li><a href="../lessons/numerical-quadrature-control.html"><span class="lesson-number">4.3</span><span>误差估计、收敛阶与自适应积分</span></a></li></ol></details><details open><summary>第 5 章 · 大型数值问题的求解与校验</summary><ol class="contents"><li><a href="../lessons/numerical-backward-certificate.html"><span class="lesson-number">5.1</span><span>后向稳定性、条件估计与误差证书</span></a></li><li><a href="../lessons/numerical-krylov-precondition.html"><span class="lesson-number">5.2</span><span>Krylov 子空间、预条件与共轭梯度收敛</span></a></li><li><a href="../lessons/numerical-lanczos.html"><span class="lesson-number">5.3</span><span>Lanczos 方法、Ritz 值与特征对残差</span></a></li><li><a href="../lessons/numerical-adaptive-verification.html"><span class="lesson-number">5.4</span><span>收敛阶检验、Richardson 外推与舍入平台</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.5</span><span>稀疏求解基准与误差预算</span></a></li><li><a href="../lessons/numerical-method-report-mastery.html"><span class="lesson-number">5.6</span><span>小残差能保证多大精度</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">稀疏求解的可比基准与误差预算</a></li><li><a href="#example">例题 · 迭代容差与离散化误差</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.5</span> 大型数值问题的求解与校验</p>
+        <h1>稀疏求解基准与误差预算</h1>
+        <p class="translation" lang="en">(sparse solver benchmark and error budget)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/numerical-lanczos.html">《数值分析》5.3 Lanczos 方法 (Lanczos method)、Ritz 值 (Ritz value) 与特征对残差 (eigenpair residual)</a></li><li><a href="../lessons/numerical-adaptive-verification.html">《数值分析》5.4 收敛阶检验 (order verification)、Richardson 外推 (Richardson extrapolation) 与舍入平台 (roundoff plateau)</a></li></ul></section><p><strong>求解基准</strong>　评价稀疏求解方法，需要固定待解系统、数据精度、初值和共同验收条件。预处理或分解的建立成本与单个右端的求解成本应分别计时，因为需要重复处理的右端数目可能改变方法选择。</p>
+<section class="topic" id="method"><h2>稀疏求解的可比基准与误差预算</h2><p>若线性系统来自离散化，最终量的误差至少含离散误差与代数误差。细网格对照可估计前者，残差配条件界可控制后者。两个量用同一输出范数后才可组成总预算。</p>
+<p><strong>总误差的分配</strong>　设最终关心的是连续模型的量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi></mrow></math></span>，离散精确解给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>J</mi><mi>h</mi></msub></mrow></math></span>，迭代近似给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mi>J</mi><mo>&#x0005E;</mo></mover><mi>h</mi></msub></mrow></math></span>。三角不等式给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>J</mi><mo>&#x02212;</mo><msub><mover accent="true"><mi>J</mi><mo>&#x0005E;</mo></mover><mi>h</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mo stretchy="false">&#x0007C;</mo><mi>J</mi><mo>&#x02212;</mo><msub><mi>J</mi><mi>h</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>J</mi><mi>h</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>J</mi><mo>&#x0005E;</mo></mover><mi>h</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></math></span>。前一项主要由网格及模型近似决定，后一项才由求解容差控制。把迭代误差从十万分之一减到十亿分之一，对已有百分之一离散误差的输出贡献很小。若两者只是估计量，应说明求得估计的方式。只有每项确有上界时，其和才是可用于验收的保证。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>迭代容差与离散化误差</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>某有效条件上界为 100，代数相对残差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>8</mn></mrow></msup></mrow></math></span>，已获同一尺度的离散误差上界 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>&#x000B7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup></mrow></math></span>。总目标为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5</mn><mo>&#x000B7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup></mrow></math></span>。是否还需为验收多迭代？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>代数相对误差上界为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math></span>。若两误差已按同一个参考尺度转换，三角不等式给总界 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.000301</mn></mrow></math></span>，已低于目标。继续压代数误差对当前主误差贡献有限，应同时记录网格与这一转换约定。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若离散上界变成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>7</mn><mo>&#x000B7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup></mrow></math></span>，能仅靠多迭代保证达标吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>即使代数误差趋零，现有离散保证也超过目标。需细化离散或得到更紧的有效界。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 稀疏求解基准与误差预算</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/numerical-lanczos.html">5.3 Lanczos 方法、Ritz 值与特征对残差<span>数值分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/numerical-adaptive-verification.html">5.4 收敛阶检验、Richardson 外推与舍入平台<span>数值分析 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>比较有预条件与无预条件算法时为何不能只报迭代次数？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>每一步成本不同，预条件构造和应用也有开销。总墙钟时间与内存才能反映实际负担。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.2 对照评估、顺序效应与可用性 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.2 对照评估、顺序效应与可用性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/visualization-task-abstraction.html">8.1 任务抽象、视觉编码与任务适配<span>计算机图形学与可视化 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-4.html">2.3 实验设计与经验模型<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-3-3.html">3.3 分析图表与不确定性区间<span>数据科学 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/visualization-evidence-review.html">《计算机图形学与可视化》8.3 分层验证 (layered validation) 与适用范围 (scope of validity)</a></li><li><a href="../lessons/visualization-evidence-review-mastery.html">《计算机图形学与可视化》8.4 任务分层 (task stratification) 与视觉编码评估</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/graphics-and-visualization.html">计算机图形学与可视化</a></h2>
+      <details><summary>第 1 章 · 几何怎样变成屏幕上的图</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-1-1.html"><span class="lesson-number">1.1</span><span>像素、矢量图形与坐标</span></a></li><li><a href="../lessons/graphics-and-visualization-1-2.html"><span class="lesson-number">1.2</span><span>仿射变换与齐次坐标</span></a></li><li><a href="../lessons/graphics-and-visualization-1-3.html"><span class="lesson-number">1.3</span><span>曲线、三角网格与插值</span></a></li></ol></details><details><summary>第 2 章 · 从三维场景到像素</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-2-1.html"><span class="lesson-number">2.1</span><span>观察变换与投影</span></a></li><li><a href="../lessons/graphics-and-visualization-2-2.html"><span class="lesson-number">2.2</span><span>裁剪、光栅化与深度测试</span></a></li><li><a href="../lessons/graphics-and-visualization-2-3.html"><span class="lesson-number">2.3</span><span>纹理映射与反走样</span></a></li><li><a href="../lessons/graphics-and-visualization-2-4.html"><span class="lesson-number">2.4</span><span>图形流水线与着色器</span></a></li></ol></details><details><summary>第 3 章 · 光、材质与运动</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-3-1.html"><span class="lesson-number">3.1</span><span>光照、材质与颜色空间</span></a></li><li><a href="../lessons/graphics-radiometry-brdf.html"><span class="lesson-number">3.2</span><span>辐亮度与双向反射分布函数</span></a></li><li><a href="../lessons/graphics-and-visualization-3-2.html"><span class="lesson-number">3.3</span><span>光线追踪中的求交、可见性与阴影</span></a></li><li><a href="../lessons/graphics-and-visualization-3-4.html"><span class="lesson-number">3.4</span><span>渲染方程中的发射、直接光照与间接光照</span></a></li><li><a href="../lessons/graphics-path-sampling.html"><span class="lesson-number">3.5</span><span>蒙特卡罗路径追踪与光照积分的采样估计</span></a></li><li><a href="../lessons/graphics-and-visualization-3-5.html"><span class="lesson-number">3.6</span><span>光线追踪加速与包围体层次</span></a></li><li><a href="../lessons/graphics-and-visualization-3-3.html"><span class="lesson-number">3.7</span><span>关键帧与动画插值</span></a></li></ol></details><details><summary>第 4 章 · 用图回答关于数据的问题</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-4-1.html"><span class="lesson-number">4.1</span><span>数据类型、分析任务与视觉编码</span></a></li><li><a href="../lessons/graphics-and-visualization-4-2.html"><span class="lesson-number">4.2</span><span>多维数据、小多图与颜色标度</span></a></li><li><a href="../lessons/graphics-and-visualization-4-3.html"><span class="lesson-number">4.3</span><span>空间数据与地图投影</span></a></li><li><a href="../lessons/graphics-and-visualization-4-4.html"><span class="lesson-number">4.4</span><span>不确定性可视化与误差条</span></a></li><li><a href="../lessons/graphics-and-visualization-4-5.html"><span class="lesson-number">4.5</span><span>比例尺度、误导性图表与误读校验</span></a></li></ol></details><details><summary>第 5 章 · 可交互视图与知识图</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-5-1.html"><span class="lesson-number">5.1</span><span>筛选、缩放与联动视图</span></a></li><li><a href="../lessons/graphics-and-visualization-5-2.html"><span class="lesson-number">5.2</span><span>树布局、网络布局与边类型</span></a></li><li><a href="../lessons/graphics-and-visualization-5-3.html"><span class="lesson-number">5.3</span><span>焦点与上下文与渐进展开</span></a></li><li><a href="../lessons/graphics-and-visualization-5-4.html"><span class="lesson-number">5.4</span><span>人机交互、可用性测试与无障碍设计</span></a></li></ol></details><details><summary>第 6 章 · 交付可读的可视化</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-6-1.html"><span class="lesson-number">6.1</span><span>图形性能与可访问性</span></a></li><li><a href="../lessons/graphics-and-visualization-6-2.html"><span class="lesson-number">6.2</span><span>可视化验证与综合项目</span></a></li></ol></details><details><summary>第 7 章 · 物理渲染的采样与误差</summary><ol class="contents"><li><a href="../lessons/graphics-path-estimator.html"><span class="lesson-number">7.1</span><span>路径估计量的期望、偏差与方差</span></a></li><li><a href="../lessons/graphics-mis.html"><span class="lesson-number">7.2</span><span>多重重要性采样与方差比较</span></a></li><li><a href="../lessons/graphics-render-evidence.html"><span class="lesson-number">7.3</span><span>渲染基准、均方误差与计算预算</span></a></li></ol></details><details open><summary>第 8 章 · 可视分析的任务设计与证据</summary><ol class="contents"><li><a href="../lessons/visualization-task-abstraction.html"><span class="lesson-number">8.1</span><span>任务抽象、视觉编码与任务适配</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">8.2</span><span>对照评估、顺序效应与可用性</span></a></li><li><a href="../lessons/visualization-evidence-review.html"><span class="lesson-number">8.3</span><span>分层验证与适用范围</span></a></li><li><a href="../lessons/visualization-evidence-review-mastery.html"><span class="lesson-number">8.4</span><span>任务分层与视觉编码评估</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">被试内对照、次序平衡与任务随机化</a></li><li><a href="#understanding">配对差、迁移效应与结果解释</a></li><li><a href="#example">例题 · 柱图与表格的查值耗时</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>8.2</span> 可视分析的任务设计与证据</p>
+        <h1>对照评估、顺序效应与可用性</h1>
+        <p class="translation" lang="en">(Comparative evaluation, order effects, and usability)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/visualization-task-abstraction.html">《计算机图形学与可视化》8.1 任务抽象 (task abstraction)、视觉编码 (visual encoding) 与任务适配 (task fit)</a></li><li><a href="../lessons/mathematical-modeling-1-4.html">《建模方法与验证》2.3 实验设计 (experimental design) 与经验模型 (empirical model)</a></li></ul></section><p><strong>对照评估（comparative evaluation）</strong>在任务、参与者和计时规则可比时评价两种设计。被试内设计让同一人体验两种方式，以减少个体速度差异；同一个人也可能受到练习、疲劳或记住答案的影响，因此测试次序本身需要设计。</p>
+<section class="topic" id="method"><h2>被试内对照、次序平衡与任务随机化</h2><p>被试内设计让同一人试两版，能抵消部分个人差异，却可能受练习、疲劳和记忆影响。可将相近难度的题组成匹配集，在参与者之间平衡界面顺序和题集分配，预先规定主要任务、独立单位、时限与失败处理。若学习不可逆或迁移很强，可考虑被试间随机分配。</p>
+<p>记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>T</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>A</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>T</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>B</mi></mrow></msub></mrow></math></span>。若独立参与者构成目标抽样单位，平均配对差估计两种展示方式的平均耗时差。若两种次序人数不等，直接混合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub></mrow></math></span> 可能留下次序效应；可在平衡设计中平均两种次序的组均值，并明确各组分配及任务材料如何配对。</p>
+</section><section class="topic" id="understanding"><h2>配对差、迁移效应与结果解释</h2><p>设柱图相对表格的真实耗时差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span>，第二轮又因疲劳统一多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 秒。先柱后表组的「柱减表」期望是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x02212;</mo><mi>h</mi></mrow></math></span>，先表后柱组则是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0002B;</mo><mi>h</mi></mrow></math></span>。在两组可比、没有额外交互和持续迁移的简化模型里，两组均值再平均可消去 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span>。若两种顺序组的平均差分别是 −1.5 和 1.5 秒，解出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>h</mi><mo>&#x0003D;</mo><mn>1.5</mn></mrow></math></span>；这只是与这组数据相容的一种解释，四位读者不足以识别所有机制。</p>
+<p>换一道同难度题可减少直接记忆答案，但「难度相当」也需要验证。若使用 A 学会的策略只会改善之后使用 B 的速度，简单的加性时期效应便不成立。此时应按次序报告结果、考虑平行组或重新设计任务，再讨论能否把差异归于视觉编码。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>柱图与表格的查值耗时</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>四位读者在柱图和表格上查值的秒数分别为 (8,10)、(9,10)、(13,11)、(12,11)。前两位先柱后表，后两位先表后柱。算逐人「柱减表」并按顺序组查看。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>同一读者的两次观察应相减，不能把八个时长当作八个独立读者。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>读者</th>
+<th>先用</th>
+<th style="text-align:right">柱图（秒）</th>
+<th style="text-align:right">表格（秒）</th>
+<th style="text-align:right">柱减表（秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲</td>
+<td>柱图</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">−2</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>柱图</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">−1</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>表格</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">+2</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>表格</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">+1</td>
+</tr>
+</tbody>
+</table></div>
+<p>四个差的均值为 0，但两种顺序组的均值分别是 −1.5 与 +1.5 秒。两组都是第一种界面较快，与第二轮疲劳相容。如果总把柱图放在前面，会把这种顺序结构归到图本身。还要换用匹配而不同的题集，才能把记住题目和练习操作的影响逐步分开。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若任务要求答对，某人迅速给出错误值，能否只拿他的时间计入「更快」？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>应按预定规则分别报告正确率和耗时、超时与放弃。若只在正确题中比较耗时，分母变了，也需报告被排除数量。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.2 对照评估、顺序效应与可用性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/visualization-task-abstraction.html">8.1 任务抽象、视觉编码与任务适配<span>计算机图形学与可视化 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-4.html">2.3 实验设计与经验模型<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-3-3.html">3.3 分析图表与不确定性区间<span>数据科学 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/visualization-evidence-review.html">《计算机图形学与可视化》8.3 分层验证 (layered validation) 与适用范围 (scope of validity)</a></li><li><a href="../lessons/visualization-evidence-review-mastery.html">《计算机图形学与可视化》8.4 任务分层 (task stratification) 与视觉编码评估</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么让同一读者重复看完全相同的数表仍可能破坏比较，即使界面次序已平衡？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>记住具体答案会令第二次变成回忆。可用等难度、不同数值的匹配题，并平衡题集和界面的搭配。<a href="data-science-3-3.html">配对差与不确定区间</a></p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.2 调和函数、调和共轭与边值问题 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 调和函数、调和共轭与边值问题</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/complex-conformal.html">5.1 保角映射与 Möbius 变换<span>复分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-6.html">4.2 海森矩阵与多元泰勒展开<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-7-5.html">4.2 边值问题与偏微分方程分类<span>微分方程与动力系统 · 延伸</span></a><a class="graph-neighbor" href="../lessons/continuous-modeling-balance.html">1.2 守恒方程与源汇项<span>连续系统建模 · 正文引用</span></a><a class="graph-neighbor" href="../lessons/continuous-modeling-errors.html">4.3 误差分解、边界失配与模型验证<span>连续系统建模 · 正文引用</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/complex-analysis.html">复分析</a></h2>
+      <details><summary>第 1 章 · 从复数运算到复可微</summary><ol class="contents"><li><a href="../lessons/complex-functions.html"><span class="lesson-number">1.1</span><span>复函数、复极限与复导数</span></a></li><li><a href="../lessons/complex-holomorphic.html"><span class="lesson-number">1.2</span><span>全纯函数与柯西–黎曼方程</span></a></li></ol></details><details><summary>第 2 章 · 路径与柯西定理</summary><ol class="contents"><li><a href="../lessons/complex-contours.html"><span class="lesson-number">2.1</span><span>复曲线积分、围道与原函数</span></a></li><li><a href="../lessons/complex-cauchy-theorem.html"><span class="lesson-number">2.2</span><span>柯西积分定理与单连通域</span></a></li></ol></details><details><summary>第 3 章 · 柯西公式、解析性与级数</summary><ol class="contents"><li><a href="../lessons/complex-cauchy-formula.html"><span class="lesson-number">3.1</span><span>柯西积分公式与导数估计</span></a></li><li><a href="../lessons/complex-series.html"><span class="lesson-number">3.2</span><span>泰勒级数、洛朗级数与收敛环域</span></a></li><li><a href="../lessons/complex-liouville.html"><span class="lesson-number">3.3</span><span>刘维尔定理与最大模原理</span></a></li></ol></details><details><summary>第 4 章 · 奇点、留数与积分计算</summary><ol class="contents"><li><a href="../lessons/complex-residues.html"><span class="lesson-number">4.1</span><span>孤立奇点、极点与留数定理</span></a></li><li><a href="../lessons/complex-real-integrals.html"><span class="lesson-number">4.2</span><span>反常积分与弧段估计</span></a></li></ol></details><details open><summary>第 5 章 · 复映射与边值问题</summary><ol class="contents"><li><a href="../lessons/complex-conformal.html"><span class="lesson-number">5.1</span><span>保角映射与 Möbius 变换</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.2</span><span>调和函数、调和共轭与边值问题</span></a></li></ol></details><details><summary>第 6 章 · 全纯函数的整体性质</summary><ol class="contents"><li><a href="../lessons/complex-argument-principle.html"><span class="lesson-number">6.1</span><span>辐角原理、绕数与零点重数</span></a></li><li><a href="../lessons/complex-rouche.html"><span class="lesson-number">6.2</span><span>Rouché 定理与零点定位</span></a></li><li><a href="../lessons/complex-continuation.html"><span class="lesson-number">6.3</span><span>恒等定理、解析延拓与分支割线</span></a></li><li><a href="../lessons/complex-global-check.html"><span class="lesson-number">6.4</span><span>围道选择与解析结果验证</span></a></li><li><a href="../lessons/complex-global-check-mastery.html"><span class="lesson-number">6.5</span><span>围道上的稳健零点计数</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">调和方程与共轭势的存在条件</a></li><li><a href="#example">例题 · 由温度场构造复势</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.2</span> 复映射与边值问题</p>
+        <h1>调和函数、调和共轭与边值问题</h1>
+        <p class="translation" lang="en">(harmonic function, harmonic conjugate, and boundary value problem)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/complex-conformal.html">《复分析》5.1 保角映射 (conformal map) 与 Möbius 变换 (Möbius transformation)</a></li><li><a href="../lessons/mathematics-4-6.html">《微积分》4.2 海森矩阵 (Hessian) 与多元泰勒展开 (multivariate Taylor expansion)</a></li></ul></section><p><strong>调和与全纯</strong>　若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo>&#x0003D;</mo><mi>u</mi><mo>&#x0002B;</mo><mi>i</mi><mi>v</mi></mrow></math></span> 全纯，实部与虚部均满足二维 Laplace 方程 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>u</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。反过来，要把给定二阶连续可微的调和函数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 补成全纯函数，需找 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mi>x</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><msub><mi>u</mi><mi>y</mi></msub><mo>&#x0002C;</mo><msub><mi>v</mi><mi>y</mi></msub><mo>&#x0003D;</mo><msub><mi>u</mi><mi>x</mi></msub></mrow></math></span>，这个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 称为调和共轭。</p>
+<section class="topic" id="method"><h2>调和方程与共轭势的存在条件</h2><p>兼容性来自调和方程，单连通使局部积分可拼成全域单值函数。共轭只差常数。Dirichlet 问题给边界值求内部调和函数，在有界域、闭包连续等条件下由最大值原理给唯一性。</p>
+<p>均匀薄板达到稳态、内部无热源且导热系数为正常数时，热流等于温度梯度乘以负的导热系数，局部热流守恒就给出同一个 Laplace 方程。下面的圆盘解既能给出内部温度，也可作为数值求解器的核对样本；比较时要让程序施加相同的边界温度。<a href="continuous-modeling-balance.html">从守恒方程写出源汇项</a> · <a href="continuous-modeling-errors.html">边界失配怎样影响验证</a></p>
+<p><strong>局部条件与全局周期</strong>　定义一形式 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><msub><mi>u</mi><mi>y</mi></msub><mi>d</mi><mi>x</mi><mo>&#x0002B;</mo><msub><mi>u</mi><mi>x</mi></msub><mi>d</mi><mi>y</mi></mrow></math></span>。其外微分为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>u</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>u</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mi>d</mi><mi>x</mi><mo>&#x02227;</mo><mi>d</mi><mi>y</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，因此在单连通域上可沿路径积分得到与路径无关的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span>。一旦域有孔，还须检验所有闭路的周期是否为零。取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0003D;</mo><mi>log</mi><mo stretchy="false">&#x0007C;</mo><mi>z</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span> 在穿孔平面上调和，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math></span> 沿绕原点一周的积分却为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></math></span>。因此共轭的角度函数可以在局部定义，但在整个穿孔平面上无法成为单值连续函数。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>由温度场构造复势</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0003D;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&#x02212;</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></math></span>。求一个调和共轭函数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0002B;</mo><mi>i</mi><mi>v</mi></mrow></math></span> 全纯，再求单位圆盘上边界值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>cos</mi><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 的调和延拓并解释唯一性。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>u</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>&#x0003D;</mo><mn>2</mn><mo>&#x02212;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mi>x</mi></msub><mo>&#x0003D;</mo><mn>2</mn><mi>y</mi></mrow></math></span> 得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0003D;</mo><mn>2</mn><mi>x</mi><mi>y</mi><mo>&#x0002B;</mo><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，再由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mi>y</mi></msub><mo>&#x0003D;</mo><mn>2</mn><mi>x</mi></mrow></math></span> 得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> 为常数。故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo>&#x0003D;</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></math></span> 可用。圆上 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>&#x02212;</mo><msup><mi>y</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mi>cos</mi><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，所以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>r</mi><mn>2</mn></msup><mi>cos</mi><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 给内部解，由最大值原理唯一。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>为何 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0003D;</mo><mi>log</mi><mo stretchy="false">&#x0007C;</mo><mi>z</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span> 在去心平面只有局部单值的调和共轭？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>其共轭局部是辐角，沿原点走一圈增加 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></math></span>，无法在整个去心平面单值。</p>
+</details>
+</section>
+<p>相关应用见<a href="mathematics-7-5.html">微分方程与动力系统 4.2</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 调和函数、调和共轭与边值问题</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/complex-conformal.html">5.1 保角映射与 Möbius 变换<span>复分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-6.html">4.2 海森矩阵与多元泰勒展开<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-7-5.html">4.2 边值问题与偏微分方程分类<span>微分方程与动力系统 · 延伸</span></a><a class="graph-neighbor" href="../lessons/continuous-modeling-balance.html">1.2 守恒方程与源汇项<span>连续系统建模 · 正文引用</span></a><a class="graph-neighbor" href="../lessons/continuous-modeling-errors.html">4.3 误差分解、边界失配与模型验证<span>连续系统建模 · 正文引用</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>若边界函数固定，两个候选调和函数怎样比较？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>取差，边界值为零；对差与负差分别应用最大值原理，得差恒为零。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

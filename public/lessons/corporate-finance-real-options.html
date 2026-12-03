@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.3 融资约束、实物期权与分阶段投资 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 融资约束、实物期权与分阶段投资</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/corporate-finance-npv.html">2.2 净现值与内部收益率<span>公司金融 · 先修</span></a><a class="graph-neighbor" href="../lessons/derivatives-binomial.html">2.3 二叉树定价、风险中性概率与提前行权<span>金融衍生品 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/corporate-finance-professional-case.html">《公司金融》5.4 估值底稿 (valuation workbook) 与逆向压力测试 (reverse stress test)</a></li><li><a href="../lessons/corporate-finance-professional-case-mastery.html">《公司金融》5.5 延迟投资权 (option to defer) 与排他权价格</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/corporate-finance.html">公司金融</a></h2>
+      <details><summary>第 1 章 · 企业怎样取得并使用资金</summary><ol class="contents"><li><a href="../lessons/corporate-finance-statements.html"><span class="lesson-number">1.1</span><span>财务报表、资产与负债</span></a></li><li><a href="../lessons/corporate-finance-operating.html"><span class="lesson-number">1.2</span><span>经营现金流、资本性支出与自由现金流</span></a></li></ol></details><details><summary>第 2 章 · 项目应该怎样比较</summary><ol class="contents"><li><a href="../lessons/corporate-finance-incremental.html"><span class="lesson-number">2.1</span><span>增量现金流、沉没成本与机会成本</span></a></li><li><a href="../lessons/corporate-finance-npv.html"><span class="lesson-number">2.2</span><span>净现值与内部收益率</span></a></li><li><a href="../lessons/corporate-finance-scenarios.html"><span class="lesson-number">2.3</span><span>敏感性分析与盈亏平衡点</span></a></li></ol></details><details><summary>第 3 章 · 贴现率与融资成本</summary><ol class="contents"><li><a href="../lessons/corporate-finance-capital-cost.html"><span class="lesson-number">3.1</span><span>权益成本、债务成本与加权平均资本成本</span></a></li><li><a href="../lessons/corporate-finance-leverage.html"><span class="lesson-number">3.2</span><span>财务杠杆、资本结构与税盾</span></a></li><li><a href="../lessons/corporate-finance-leverage-tradeoffs.html"><span class="lesson-number">3.3</span><span>从无税 MM 定理到杠杆选择：税盾、财务困境成本与债股激励冲突</span></a></li></ol></details><details><summary>第 4 章 · 资本分配、治理与估值</summary><ol class="contents"><li><a href="../lessons/corporate-finance-payout.html"><span class="lesson-number">4.1</span><span>股利、股份回购与代理问题</span></a></li><li><a href="../lessons/corporate-finance-working-capital.html"><span class="lesson-number">4.2</span><span>营运资本、应收与存货周转</span></a></li><li><a href="../lessons/corporate-finance-valuation.html"><span class="lesson-number">4.3</span><span>贴现现金流估值、终值与企业价值</span></a></li></ol></details><details open><summary>第 5 章 · 不同融资政策下的公司估值</summary><ol class="contents"><li><a href="../lessons/corporate-finance-apv.html"><span class="lesson-number">5.1</span><span>调整现值、税盾与融资政策</span></a></li><li><a href="../lessons/corporate-finance-valuation-bridges.html"><span class="lesson-number">5.2</span><span>企业价值、权益价值与现金流一致性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>融资约束、实物期权与分阶段投资</span></a></li><li><a href="../lessons/corporate-finance-professional-case.html"><span class="lesson-number">5.4</span><span>估值底稿与逆向压力测试</span></a></li><li><a href="../lessons/corporate-finance-professional-case-mastery.html"><span class="lesson-number">5.5</span><span>延迟投资权与排他权价格</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">实物期权与条件决策</a></li><li><a href="#derivation">信息揭示前后的决策价值</a></li><li><a href="#example">需求试验与续投选择</a></li><li><a href="#exercise">融资约束下的续投资本</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.3</span> 不同融资政策下的公司估值</p>
+        <h1>融资约束、实物期权与分阶段投资</h1>
+        <p class="translation" lang="en">(Staged Investment and Financing Constraints)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/corporate-finance-npv.html">《公司金融》2.2 净现值 (net present value, NPV) 与内部收益率 (internal rate of return, IRR)</a></li><li><a href="../lessons/derivatives-binomial.html">《金融衍生品》2.3 二叉树定价 (binomial pricing)、风险中性概率 (risk-neutral probability) 与提前行权 (early exercise)</a></li></ul></section><p><strong>实物期权</strong>　实物期权（real option）是未来在信息更新后依约选择投资、扩产、延迟或退出的权利。它有价值的原因在于未来行动可以随状态改变。比较时必须说清信息何时揭示、行动能否等到那时，以及等待期间是否仍保有进入权。</p>
+<section class="topic" id="method"><h2>实物期权与条件决策</h2><p>每个未来状态比较继续所得价值减去续投成本与放弃价值。先取当时可行选择的较大者，再按风险匹配的状态价格或给定风险中性概率折现，最后扣初始试验成本。若资金可能不足，标明能筹金额及融资代价，不能只以项目总 NPV 判可行。</p>
+<p><strong>选择与期望的次序</strong>　设状态揭示后续投的净价值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span>，可以放弃而得零。在暂不折现且按同一组概率估值的简例中，先知道状态再决策的价值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mo>max</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span>，必须事先决定的价值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。前者至少等于后者，因为每种状态都可以模仿事先选定的行为。若所有状态的最优行为相同，则等号成立。若试验本身花钱或会错过市场，须从灵活性的收益里扣除这些代价，才是权利值得支付的价格。</p>
+</section><section class="topic" id="derivation"><h2>信息揭示前后的决策价值</h2><p>在试验前必须决定是否无条件续投，好、坏两种续投净值平均为 10；在看到需求后逐状态选择，价值变为 20。因此本例允许看到需求再放弃的增量为 10。比较时两边都支付试验费 8，作差后抵销。若坏状态继续投资也会赚钱，则两种时序选择相同，这项放弃权在该树上没有增量价值。</p>
+</section><section class="topic" id="example"><h2>需求试验与续投选择</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>今天试验花 8，一年后好、坏状态风险中性概率各半，利率为零。续投 50 后当时取得价值 90 或 30，可随时放弃。分别估计按状态决定是否续投及被迫续投时的项目净值，哪项决定创造了差额？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>好状态净值 40，坏状态放弃得零，试验净值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.5</mn><mo>&#x000D7;</mo><mn>40</mn><mo>&#x02212;</mo><mn>8</mn><mo>&#x0003D;</mo><mn>12</mn></mrow></math></span>。若无论状态都被迫续投，项目净值只为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.5</mn><mo stretchy="false">&#x00028;</mo><mn>40</mn><mo>&#x02212;</mo><mn>20</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mn>8</mn><mo>&#x0003D;</mo><mn>2</mn></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>融资约束下的续投资本</h2><section class="practice">
+<h3>练习</h3>
+<p>若好状态只能筹到外部资金 45 元，还需动用自有资金 5 元才能续投，而这 5 元另有价值为 7 元的用途（含本金），续投的经济成本是多少？重新估计今天的试验净值。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>以现金 5 的额外机会损失 2 计，续投总经济成本为 52，好状态净值 38。试验净值变为 11。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 融资约束、实物期权与分阶段投资</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/corporate-finance-npv.html">2.2 净现值与内部收益率<span>公司金融 · 先修</span></a><a class="graph-neighbor" href="../lessons/derivatives-binomial.html">2.3 二叉树定价、风险中性概率与提前行权<span>金融衍生品 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/corporate-finance-professional-case.html">《公司金融》5.4 估值底稿 (valuation workbook) 与逆向压力测试 (reverse stress test)</a></li><li><a href="../lessons/corporate-finance-professional-case-mastery.html">《公司金融》5.5 延迟投资权 (option to defer) 与排他权价格</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>什么时候不能直接用历史成功率加无风险折现？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>当状态价值随系统性风险变化，真实成功率和无风险折现的组合可能错价，需要恰当的风险调整或状态价格。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

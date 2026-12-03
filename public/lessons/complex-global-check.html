@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.4 围道选择与解析结果验证 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.4 围道选择与解析结果验证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/complex-rouche.html">6.2 Rouché 定理与零点定位<span>复分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/complex-continuation.html">6.3 恒等定理、解析延拓与分支割线<span>复分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/complex-real-integrals.html">4.2 反常积分与弧段估计<span>复分析 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/complex-analysis.html">复分析</a></h2>
+      <details><summary>第 1 章 · 从复数运算到复可微</summary><ol class="contents"><li><a href="../lessons/complex-functions.html"><span class="lesson-number">1.1</span><span>复函数、复极限与复导数</span></a></li><li><a href="../lessons/complex-holomorphic.html"><span class="lesson-number">1.2</span><span>全纯函数与柯西–黎曼方程</span></a></li></ol></details><details><summary>第 2 章 · 路径与柯西定理</summary><ol class="contents"><li><a href="../lessons/complex-contours.html"><span class="lesson-number">2.1</span><span>复曲线积分、围道与原函数</span></a></li><li><a href="../lessons/complex-cauchy-theorem.html"><span class="lesson-number">2.2</span><span>柯西积分定理与单连通域</span></a></li></ol></details><details><summary>第 3 章 · 柯西公式、解析性与级数</summary><ol class="contents"><li><a href="../lessons/complex-cauchy-formula.html"><span class="lesson-number">3.1</span><span>柯西积分公式与导数估计</span></a></li><li><a href="../lessons/complex-series.html"><span class="lesson-number">3.2</span><span>泰勒级数、洛朗级数与收敛环域</span></a></li><li><a href="../lessons/complex-liouville.html"><span class="lesson-number">3.3</span><span>刘维尔定理与最大模原理</span></a></li></ol></details><details><summary>第 4 章 · 奇点、留数与积分计算</summary><ol class="contents"><li><a href="../lessons/complex-residues.html"><span class="lesson-number">4.1</span><span>孤立奇点、极点与留数定理</span></a></li><li><a href="../lessons/complex-real-integrals.html"><span class="lesson-number">4.2</span><span>反常积分与弧段估计</span></a></li></ol></details><details><summary>第 5 章 · 复映射与边值问题</summary><ol class="contents"><li><a href="../lessons/complex-conformal.html"><span class="lesson-number">5.1</span><span>保角映射与 Möbius 变换</span></a></li><li><a href="../lessons/complex-harmonic.html"><span class="lesson-number">5.2</span><span>调和函数、调和共轭与边值问题</span></a></li></ol></details><details open><summary>第 6 章 · 全纯函数的整体性质</summary><ol class="contents"><li><a href="../lessons/complex-argument-principle.html"><span class="lesson-number">6.1</span><span>辐角原理、绕数与零点重数</span></a></li><li><a href="../lessons/complex-rouche.html"><span class="lesson-number">6.2</span><span>Rouché 定理与零点定位</span></a></li><li><a href="../lessons/complex-continuation.html"><span class="lesson-number">6.3</span><span>恒等定理、解析延拓与分支割线</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.4</span><span>围道选择与解析结果验证</span></a></li><li><a href="../lessons/complex-global-check-mastery.html"><span class="lesson-number">6.5</span><span>围道上的稳健零点计数</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">围道、定向与奇点清单的核验</a></li><li><a href="#example">例题 · 闭路积分的定向符号</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.4</span> 全纯函数的整体性质</p>
+        <h1>围道选择与解析结果验证</h1>
+        <p class="translation" lang="en">(contour selection and analytic verification)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/complex-rouche.html">《复分析》6.2 Rouché 定理 (Rouché&#x27;s theorem) 与零点定位 (zero localization)</a></li><li><a href="../lessons/complex-continuation.html">《复分析》6.3 恒等定理 (identity theorem)、解析延拓 (analytic continuation) 与分支割线 (branch cut)</a></li><li><a href="../lessons/complex-real-integrals.html">《复分析》4.2 反常积分 (improper integral) 与弧段估计 (arc estimate)</a></li></ul></section><p><strong>围道积分的核验</strong>　同一解析式在不同围道上可以有不同积分。要解释数值或符号结果，应先写明曲线方向、绕数、被积函数在边界是否定义，以及内部哪些奇点真正具有非零留数，再计算相应总和。</p>
+<section class="topic" id="method"><h2>围道、定向与奇点清单的核验</h2><p>若有简便的原函数、对称性、实数符号或参数缩放律，可作为独立核验。同一函数在不同围道上常有不同值，数值结论必须连同围道一起记录。</p>
+<p><strong>符号与重复绕行</strong>　对无边界奇点的闭路，更一般的贡献为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>i</mi><msub><mo>&#x02211;</mo><mi>a</mi></msub><mi>n</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B3;</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>Res</mo><mo stretchy="false">&#x00028;</mo><mi>f</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，其中绕数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 带符号。将同一条曲线反向会翻转每个绕数。绕两周则贡献翻倍。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mi>a</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>2</mn></mrow></msup></mrow></math></span>，即使绕数为一，积分也为零，因为其留数为零。用参数公式重新算一个简单极点和一个高阶项，是区分「是否包围」与「是否贡献积分」的独立检验。若报告用于求实轴积分，最后还须对所添加的辅助弧分别估计。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>闭路积分的定向符号</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>报告称逆时针单位圆上的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0222E;</mo><mi>d</mi><mi>z</mi><mo>&#x0002F;</mo><mo stretchy="false">[</mo><mi>z</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span> 等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>i</mi><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span>。定位错误并用另一方法核验。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>只有 0 在圆内，留数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x02212;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span>，所以正确结果是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>2</mn><mi>&#x003C0;</mi><mi>i</mi><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span>。也可在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0003C;</mo><mo stretchy="false">&#x0007C;</mo><mi>z</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003C;</mo><mn>3</mn></mrow></math></span> 展开 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>3</mn><mi>z</mi><mo stretchy="false">&#x00029;</mo><msub><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x02265;</mo><mn>0</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo>&#x0002F;</mo><mn>3</mn><msup><mo stretchy="false">&#x00029;</mo><mi>k</mi></msup></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>z</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math></span> 系数同为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>改用顺时针半径 4 的圆会得到什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>两极点均在内，留数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span> 抵消，反向积分仍为零。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.4 围道选择与解析结果验证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/complex-rouche.html">6.2 Rouché 定理与零点定位<span>复分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/complex-continuation.html">6.3 恒等定理、解析延拓与分支割线<span>复分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/complex-real-integrals.html">4.2 反常积分与弧段估计<span>复分析 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>更换围道后能否直接复用原来的 Laurent 展开求留数和？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>须检查新围道是否落在展开的收敛环中，且所取系数对应的是该环内所需的整体围道积分。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.2 Krylov 子空间、预条件与共轭梯度收敛 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 Krylov 子空间、预条件与共轭梯度收敛</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/numerical-iterative-solvers.html">2.3 稀疏矩阵、迭代法与共轭梯度法<span>数值分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/linear-rayleigh-minmax.html">7.1 瑞利商与 Courant–Fischer 极小极大原理<span>线性代数 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/numerical-lanczos.html">《数值分析》5.3 Lanczos 方法 (Lanczos method)、Ritz 值 (Ritz value) 与特征对残差 (eigenpair residual)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/numerical-analysis.html">数值分析</a></h2>
+      <details><summary>第 1 章 · 误差是从哪里来的</summary><ol class="contents"><li><a href="../lessons/mathematics-6-4.html"><span class="lesson-number">1.1</span><span>浮点误差与数值稳定性</span></a></li><li><a href="../lessons/numerical-error-bounds.html"><span class="lesson-number">1.2</span><span>前向误差、后向误差与条件性</span></a></li></ol></details><details><summary>第 2 章 · 数值线性代数</summary><ol class="contents"><li><a href="../lessons/mathematics-6-5.html"><span class="lesson-number">2.1</span><span>数值线性代数与条件数</span></a></li><li><a href="../lessons/numerical-factorization.html"><span class="lesson-number">2.2</span><span>带主元的 LU 分解与 Cholesky 分解</span></a></li><li><a href="../lessons/numerical-iterative-solvers.html"><span class="lesson-number">2.3</span><span>稀疏矩阵、迭代法与共轭梯度法</span></a></li></ol></details><details><summary>第 3 章 · 插值与函数近似</summary><ol class="contents"><li><a href="../lessons/numerical-interpolation.html"><span class="lesson-number">3.1</span><span>多项式插值与样条</span></a></li><li><a href="../lessons/numerical-approximation.html"><span class="lesson-number">3.2</span><span>最小二乘逼近与逼近误差</span></a></li><li><a href="../lessons/numerical-interpolation-stability.html"><span class="lesson-number">3.3</span><span>节点选择、Runge 现象与插值稳定性</span></a></li></ol></details><details><summary>第 4 章 · 求根、积分与收敛检查</summary><ol class="contents"><li><a href="../lessons/mathematics-6-6.html"><span class="lesson-number">4.1</span><span>非线性求根、二分法、牛顿法与停止判据</span></a></li><li><a href="../lessons/numerical-composite-quadrature.html"><span class="lesson-number">4.2</span><span>复合梯形公式、Simpson 公式与求积误差</span></a></li><li><a href="../lessons/numerical-quadrature-control.html"><span class="lesson-number">4.3</span><span>误差估计、收敛阶与自适应积分</span></a></li></ol></details><details open><summary>第 5 章 · 大型数值问题的求解与校验</summary><ol class="contents"><li><a href="../lessons/numerical-backward-certificate.html"><span class="lesson-number">5.1</span><span>后向稳定性、条件估计与误差证书</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.2</span><span>Krylov 子空间、预条件与共轭梯度收敛</span></a></li><li><a href="../lessons/numerical-lanczos.html"><span class="lesson-number">5.3</span><span>Lanczos 方法、Ritz 值与特征对残差</span></a></li><li><a href="../lessons/numerical-adaptive-verification.html"><span class="lesson-number">5.4</span><span>收敛阶检验、Richardson 外推与舍入平台</span></a></li><li><a href="../lessons/numerical-method-report.html"><span class="lesson-number">5.5</span><span>稀疏求解基准与误差预算</span></a></li><li><a href="../lessons/numerical-method-report-mastery.html"><span class="lesson-number">5.6</span><span>小残差能保证多大精度</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">Krylov 子空间与预条件后的谱</a></li><li><a href="#example">例题 · 对角预条件与尺度均衡</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.2</span> 大型数值问题的求解与校验</p>
+        <h1>Krylov 子空间、预条件与共轭梯度收敛</h1>
+        <p class="translation" lang="en">(Krylov subspace, preconditioning, and conjugate gradient convergence)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/numerical-iterative-solvers.html">《数值分析》2.3 稀疏矩阵 (sparse matrix)、迭代法 (iterative method) 与共轭梯度法 (conjugate gradient method)</a></li><li><a href="../lessons/linear-rayleigh-minmax.html">《线性代数》7.1 瑞利商 (Rayleigh quotient) 与 Courant–Fischer 极小极大原理 (Courant–Fischer min–max principle)</a></li></ul></section><p><strong>子空间搜索</strong>　从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mi>b</mi><mo>&#x02212;</mo><mi>A</mi><msub><mi>x</mi><mn>0</mn></msub></mrow></math></span> 出发，第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 个 Krylov 子空间是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mn>0</mn></msub><mo>&#x0002C;</mo><mi>A</mi><msub><mi>r</mi><mn>0</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msup><mi>A</mi><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msub><mi>r</mi><mn>0</mn></msub></mrow></math></span> 的张成。实对称正定系统上的共轭梯度法在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math></span> 加这个空间内最小化能量范数误差，实际实现只反复进行矩阵–向量乘法和内积。</p>
+<section class="topic" id="method"><h2>Krylov 子空间与预条件后的谱</h2><p><strong>迭代代价</strong>　预条件矩阵若取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0003D;</mo><mi>A</mi></mrow></math></span>，变换后的系统理论上条件数为一，但每次应用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>M</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math></span> 已相当于求解原系统。选择预条件器须同时估计建立开销、单次应用代价与迭代次数。对称正定情形可利用对称变换保持共轭梯度法的前提，单独观察左乘后的非对称矩阵的普通欧氏条件数并不直接对应原来的能量误差界。 <a href="https://fncbook.com/precond/">Driscoll 与 Braun，预条件</a></p>
+<h3>近似预条件矩阵与谱分布</h3>
+<p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>diag</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>100</mn><mo>&#x0002C;</mo><mn>10000</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，这次廉价近似取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0003D;</mo><mo>diag</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>80</mn><mo>&#x0002C;</mo><mn>8000</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。置 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003D;</mo><msup><mi>M</mi><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></msup><mi>x</mi></mrow></math></span>，左乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>M</mi><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></msup></mrow></math></span> 后，等价系统的对角元由三个比值给出：<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002C;</mo><mn>1.25</mn><mo>&#x0002C;</mo><mn>1.25</mn></mrow></math></span>。条件数已从 10000 降到 1.25。上面的界控制的是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 步后与初始<strong>能量误差范数</strong>之比，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>e</mi><msub><mo fence="false" stretchy="false">&#x02016;</mo><mi>A</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><msup><mi>e</mi><mi>T</mi></msup><mi>A</mi><mi>e</mi></mrow></msqrt></mrow></math></span>。能量相同于变换后对应的范数。这个例子还有更强的精确算术判断：新矩阵仅有两个不同特征值，常数项为 1 的多项式 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>t</mi><mo>&#x0002F;</mo><mn>1.25</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 在两点均为零，故 CG 至多两步便能清掉所有误差方向。一般矩阵的预条件器还要比较每轮求解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mi>z</mi><mo>&#x0003D;</mo><mi>r</mi></mrow></math></span> 增加的代价。</p>
+<p><strong>预条件的对称解释</strong>　取易于求解的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0227B;</mo><mn>0</mn></mrow></math></span>，把未知量改写为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003D;</mo><msup><mi>M</mi><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></msup><mi>x</mi></mrow></math></span>。新系统矩阵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>M</mi><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></msup><mi>A</mi><msup><mi>M</mi><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></msup></mrow></math></span> 仍然对称正定，因此可用 CG 的谱收敛分析。若它的条件数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BA;</mi></mrow></math></span>，经典能量误差上界含因子 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><msqrt><mi>&#x003BA;</mi></msqrt><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msqrt><mi>&#x003BA;</mi></msqrt><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">]</mo><mi>k</mi></msup></mrow></math></span>。预条件器要在改善谱与每轮求解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mi>z</mi><mo>&#x0003D;</mo><mi>r</mi></mrow></math></span> 的成本之间权衡。仅写 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>M</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>A</mi></mrow></math></span> 看起来一般不对称，不能直接套普通欧氏内积中的对称定理。实际的预条件 CG 等价于上述对称坐标变换。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>对角预条件与尺度均衡</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>diag</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>100</mn><mo>&#x0002C;</mo><mn>10000</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span> 的对角部分。求新谱并解释为何可以一步求解。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>未处理条件数为 10000，取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0003D;</mo><mi>A</mi></mrow></math></span> 后等价矩阵是单位阵，全部特征值为 1。在新坐标沿初始残差走一步即得到解。这个例子中预条件求解只有逐项除法，成本很低。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0003D;</mo><mn>10</mn><mi>I</mi></mrow></math></span>，是否同样改善条件数？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>仅把所有特征值除以 10，最大最小之比不变，条件数仍为 10000。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 Krylov 子空间、预条件与共轭梯度收敛</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/numerical-iterative-solvers.html">2.3 稀疏矩阵、迭代法与共轭梯度法<span>数值分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/linear-rayleigh-minmax.html">7.1 瑞利商与 Courant–Fischer 极小极大原理<span>线性代数 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/numerical-lanczos.html">《数值分析》5.3 Lanczos 方法 (Lanczos method)、Ritz 值 (Ritz value) 与特征对残差 (eigenpair residual)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何实际不总是直接选 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0003D;</mo><mi>A</mi></mrow></math></span>？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>若解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mi>z</mi><mo>&#x0003D;</mo><mi>r</mi></mrow></math></span> 和原题一样昂贵，迭代没有节省工作。应比较预处理构造、应用与迭代总成本。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.3 回溯与剪枝 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 回溯与剪枝</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-3.html">1.3 递归与分治<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-3.html">3.1 图的路径、连通分量与树<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/advanced-algorithms-5-1.html">《高级算法》5.1 精确指数时间算法 (exact exponential-time algorithm) 与分支定界 (branch and bound)</a></li><li><a href="../lessons/artificial-intelligence-2-3.html">《人工智能基础》2.3 对抗搜索 (adversarial search)、极小极大 (minimax) 与 α–β 剪枝 (alpha–beta pruning)</a></li><li><a href="../lessons/artificial-intelligence-3-1.html">《人工智能基础》3.1 约束满足问题 (constraint satisfaction problem, CSP)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-structures-and-algorithms.html">数据结构与算法</a></h2>
+      <details><summary>第 1 章 · 怎样分析一个算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>输入规模与渐近复杂度</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>循环不变式与终止性</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>递归与分治</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>递归树与主定理</span></a></li></ol></details><details><summary>第 2 章 · 线性结构与查找</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>数组与链表</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>栈与队列</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>散列表与冲突</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>双端队列与滑动窗口</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>位运算、位图与位集</span></a></li></ol></details><details><summary>第 3 章 · 树、优先级与有序数据</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>有序数组的二分查找、二叉搜索树与树遍历</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>堆与优先队列</span></a></li><li><a href="../lessons/dsa-comparison-sorts.html"><span class="lesson-number">3.3</span><span>归并排序与快速排序的稳定性、额外空间和最坏时间</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-3.html"><span class="lesson-number">3.4</span><span>比较排序的决策树与最坏情形下界</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-4.html"><span class="lesson-number">3.5</span><span>计数排序与基数排序</span></a></li></ol></details><details open><summary>第 4 章 · 经典算法设计方法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>贪心算法与交换论证</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>动态规划与状态转移</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>回溯与剪枝</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>编辑距离与解的重建</span></a></li></ol></details><details><summary>第 5 章 · 图算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>广度优先搜索与深度优先搜索</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>拓扑排序与有向无环图</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>最短路径与 Dijkstra 算法</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>并查集与最小生成树</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>二分图、割点与图结构校验</span></a></li></ol></details><details><summary>第 6 章 · 字符串、索引与综合练习</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>模式匹配与前缀函数</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>字典树与前缀索引</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>区间处理与扫描线</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与算法验证</span></a></li></ol></details><details><summary>第 7 章 · 数据结构设计与复杂度证据</summary><ol class="contents"><li><a href="../lessons/dsa-amortized-certificate.html"><span class="lesson-number">7.1</span><span>势能法、摊还复杂度与扩容策略</span></a></li><li><a href="../lessons/dsa-union-find-bounds.html"><span class="lesson-number">7.2</span><span>路径压缩、按秩合并与并查集复杂度</span></a></li><li><a href="../lessons/dsa-hash-analysis.html"><span class="lesson-number">7.3</span><span>装载因子、期望查找成本与哈希假设</span></a></li><li><a href="../lessons/dsa-order-statistics.html"><span class="lesson-number">7.4</span><span>子树大小、秩查询与选择查询</span></a></li><li><a href="../lessons/dsa-implementation-study.html"><span class="lesson-number">7.5</span><span>差分检验、最坏情形负载与性能基准</span></a></li><li><a href="../lessons/dsa-implementation-study-mastery.html"><span class="lesson-number">7.6</span><span>回滚并查集与离线动态连通性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">回溯与剪枝</a></li><li><a href="#method">可行性界、最优性界与状态恢复</a></li><li><a href="#mechanism">部分解的剩余容量与安全剪枝</a></li><li><a href="#example">例题 · 组合搜索的剪枝条件</a></li><li><a href="#exercise">练习 · 负数对剪枝下界的影响</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.3</span> 经典算法设计方法</p>
+        <h1>回溯与剪枝</h1>
+        <p class="translation" lang="en">(Backtracking and Pruning)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-1-3.html">《数据结构与算法》1.3 递归 (recursion) 与分治 (divide and conquer)</a></li><li><a href="../lessons/mathematics-2-3.html">《离散数学》3.1 图的路径 (path)、连通分量 (connected component) 与树 (tree)</a></li></ul></section><p><strong>搜索树</strong>　回溯把部分解作为顶点，把一个尚未决定的选择作为分支。完整搜索的正确性依赖每个合法解至少落在一条分支上。剪枝（pruning）允许跳过整棵子树，但必须先证明其中不含可行解，或不含任何能改进当前解的候选。</p>
+<section class="topic" id="concept"><h2>回溯与剪枝</h2><div class="formal definition">
+<h3>定义 4.3.1</h3>
+<p>回溯用深度优先方式构造候选，探索后撤销本层决策。剪枝须证明被舍弃子树内没有目标解，或对优化问题不可能改进已有解。</p>
+</div>
+<p>要列出恰好达到载重的组合，部分选择一旦已不可能达标，就不必生成它的全部后代。</p>
+</section><section class="topic" id="method"><h2>可行性界、最优性界与状态恢复</h2><p>对非负重量和正目标，当前和大于目标即可剪枝；若当前和加剩余全部重量仍不足也可剪枝。输出组合时复制当前路径，以免撤销时改动已存答案。</p>
+<p><strong>上界方向</strong>　以最大化收益为例，设已找到可行收益 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span>，某个前缀之下所有补全方案的收益都不超过 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x02264;</mo><mi>B</mi></mrow></math></span>，寻找一个最优值时可剪去此分支。上界可以放松约束来得到，例如暂时允许把剩余物品全部装入。当目标要求枚举全部并列最优解时，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x0003D;</mo><mi>B</mi></mrow></math></span> 的分支却可能含有尚未列出的方案，应区别处理。</p>
+<p><strong>前提失效</strong>　在非负重量的装箱问题中，只要已选重量超过容量，再加入其他物品就不会减少总重，因此可立即回退。若允许具有负重量的调整项，这一单调性消失，先超限后恢复可行的解将被误删。递归返回时还须撤销本分支对已选集合、剩余容量等共享状态的改动，否则一个正确的界也会被错误状态触发。</p>
+</section><section class="topic" id="mechanism"><h2>部分解的剩余容量与安全剪枝</h2><p>设当前和 s，未处理非负数的总和为 R。任意后代只可能落在 [s,s＋R]，目标不在这段里才可据此剪掉整棵子树。例如目标 5、当前 2、剩余仅 1，则最高 3，可立即返回。若允许负数，当前 6 后仍可能选 −1 凑到 5，“超了就停”随即失效。完整性靠每个保留结点仍分选与不选两支。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>组合搜索的剪枝条件</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>重量 2、3、5 各一件，目标 5，按取或不取枚举。输出全部不同的可行子集，指出至少一个能剪去的分支。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>取 2、取 3 得解 {2,3}，再加 5 会超重。取 2 不取 3，取 5 超重；不取 2 而取 3 也不能配成 5。不取前两件，取 5 得第二解 {5}。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 负数对剪枝下界的影响</h2><section class="practice">
+<p>重量改成 7、−2，目标 5，超目标即剪枝会漏什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>先取 7 的状态虽然超过 5，再取 −2 恰达标。原判定依赖未来增量非负。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 回溯与剪枝</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-3.html">1.3 递归与分治<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-2-3.html">3.1 图的路径、连通分量与树<span>离散数学 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/advanced-algorithms-5-1.html">《高级算法》5.1 精确指数时间算法 (exact exponential-time algorithm) 与分支定界 (branch and bound)</a></li><li><a href="../lessons/artificial-intelligence-2-3.html">《人工智能基础》2.3 对抗搜索 (adversarial search)、极小极大 (minimax) 与 α–β 剪枝 (alpha–beta pruning)</a></li><li><a href="../lessons/artificial-intelligence-3-1.html">《人工智能基础》3.1 约束满足问题 (constraint satisfaction problem, CSP)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么“看起来可能性低”不够成为精确剪枝？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>较小的成功概率依然允许一个可行解；精确枚举需要覆盖全部解，必须给出排除所有后续完成方式的界。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

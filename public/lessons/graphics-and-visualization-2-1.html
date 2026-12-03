@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 观察变换与投影 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 观察变换与投影</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/graphics-and-visualization-1-2.html">1.2 仿射变换与齐次坐标<span>计算机图形学与可视化 · 先修</span></a><a class="graph-neighbor" href="../lessons/graphics-and-visualization-1-3.html">1.3 曲线、三角网格与插值<span>计算机图形学与可视化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/topology-euler-characteristic.html">《几何与拓扑》5.2 三角剖分 (triangulation) 与欧拉示性数 (Euler characteristic)</a></li><li><a href="../lessons/graphics-and-visualization-2-2.html">《计算机图形学与可视化》2.2 裁剪 (clipping)、光栅化 (rasterization) 与深度测试 (depth test)</a></li><li><a href="../lessons/graphics-and-visualization-3-2.html">《计算机图形学与可视化》3.3 光线追踪 (ray tracing) 中的求交、可见性与阴影</a></li><li><a href="../lessons/graphics-and-visualization-3-5.html">《计算机图形学与可视化》3.6 光线追踪加速 (ray-tracing acceleration) 与包围体层次 (bounding volume hierarchy, BVH)</a></li><li><a href="../lessons/graphics-and-visualization-3-3.html">《计算机图形学与可视化》3.7 关键帧 (keyframe) 与动画插值 (animation interpolation)</a></li><li><a href="../lessons/graphics-and-visualization-4-3.html">《计算机图形学与可视化》4.3 空间数据 (spatial data) 与地图投影 (map projection)</a></li><li><a href="../lessons/physical-ai-2-6.html">《物理人工智能》2.7 空间表示 (spatial representation)、占据栅格 (occupancy grid) 与点云 (point cloud)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/graphics-and-visualization.html">计算机图形学与可视化</a></h2>
+      <details><summary>第 1 章 · 几何怎样变成屏幕上的图</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-1-1.html"><span class="lesson-number">1.1</span><span>像素、矢量图形与坐标</span></a></li><li><a href="../lessons/graphics-and-visualization-1-2.html"><span class="lesson-number">1.2</span><span>仿射变换与齐次坐标</span></a></li><li><a href="../lessons/graphics-and-visualization-1-3.html"><span class="lesson-number">1.3</span><span>曲线、三角网格与插值</span></a></li></ol></details><details open><summary>第 2 章 · 从三维场景到像素</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>观察变换与投影</span></a></li><li><a href="../lessons/graphics-and-visualization-2-2.html"><span class="lesson-number">2.2</span><span>裁剪、光栅化与深度测试</span></a></li><li><a href="../lessons/graphics-and-visualization-2-3.html"><span class="lesson-number">2.3</span><span>纹理映射与反走样</span></a></li><li><a href="../lessons/graphics-and-visualization-2-4.html"><span class="lesson-number">2.4</span><span>图形流水线与着色器</span></a></li></ol></details><details><summary>第 3 章 · 光、材质与运动</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-3-1.html"><span class="lesson-number">3.1</span><span>光照、材质与颜色空间</span></a></li><li><a href="../lessons/graphics-radiometry-brdf.html"><span class="lesson-number">3.2</span><span>辐亮度与双向反射分布函数</span></a></li><li><a href="../lessons/graphics-and-visualization-3-2.html"><span class="lesson-number">3.3</span><span>光线追踪中的求交、可见性与阴影</span></a></li><li><a href="../lessons/graphics-and-visualization-3-4.html"><span class="lesson-number">3.4</span><span>渲染方程中的发射、直接光照与间接光照</span></a></li><li><a href="../lessons/graphics-path-sampling.html"><span class="lesson-number">3.5</span><span>蒙特卡罗路径追踪与光照积分的采样估计</span></a></li><li><a href="../lessons/graphics-and-visualization-3-5.html"><span class="lesson-number">3.6</span><span>光线追踪加速与包围体层次</span></a></li><li><a href="../lessons/graphics-and-visualization-3-3.html"><span class="lesson-number">3.7</span><span>关键帧与动画插值</span></a></li></ol></details><details><summary>第 4 章 · 用图回答关于数据的问题</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-4-1.html"><span class="lesson-number">4.1</span><span>数据类型、分析任务与视觉编码</span></a></li><li><a href="../lessons/graphics-and-visualization-4-2.html"><span class="lesson-number">4.2</span><span>多维数据、小多图与颜色标度</span></a></li><li><a href="../lessons/graphics-and-visualization-4-3.html"><span class="lesson-number">4.3</span><span>空间数据与地图投影</span></a></li><li><a href="../lessons/graphics-and-visualization-4-4.html"><span class="lesson-number">4.4</span><span>不确定性可视化与误差条</span></a></li><li><a href="../lessons/graphics-and-visualization-4-5.html"><span class="lesson-number">4.5</span><span>比例尺度、误导性图表与误读校验</span></a></li></ol></details><details><summary>第 5 章 · 可交互视图与知识图</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-5-1.html"><span class="lesson-number">5.1</span><span>筛选、缩放与联动视图</span></a></li><li><a href="../lessons/graphics-and-visualization-5-2.html"><span class="lesson-number">5.2</span><span>树布局、网络布局与边类型</span></a></li><li><a href="../lessons/graphics-and-visualization-5-3.html"><span class="lesson-number">5.3</span><span>焦点与上下文与渐进展开</span></a></li><li><a href="../lessons/graphics-and-visualization-5-4.html"><span class="lesson-number">5.4</span><span>人机交互、可用性测试与无障碍设计</span></a></li></ol></details><details><summary>第 6 章 · 交付可读的可视化</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-6-1.html"><span class="lesson-number">6.1</span><span>图形性能与可访问性</span></a></li><li><a href="../lessons/graphics-and-visualization-6-2.html"><span class="lesson-number">6.2</span><span>可视化验证与综合项目</span></a></li></ol></details><details><summary>第 7 章 · 物理渲染的采样与误差</summary><ol class="contents"><li><a href="../lessons/graphics-path-estimator.html"><span class="lesson-number">7.1</span><span>路径估计量的期望、偏差与方差</span></a></li><li><a href="../lessons/graphics-mis.html"><span class="lesson-number">7.2</span><span>多重重要性采样与方差比较</span></a></li><li><a href="../lessons/graphics-render-evidence.html"><span class="lesson-number">7.3</span><span>渲染基准、均方误差与计算预算</span></a></li></ol></details><details><summary>第 8 章 · 可视分析的任务设计与证据</summary><ol class="contents"><li><a href="../lessons/visualization-task-abstraction.html"><span class="lesson-number">8.1</span><span>任务抽象、视觉编码与任务适配</span></a></li><li><a href="../lessons/visualization-evaluation-design.html"><span class="lesson-number">8.2</span><span>对照评估、顺序效应与可用性</span></a></li><li><a href="../lessons/visualization-evidence-review.html"><span class="lesson-number">8.3</span><span>分层验证与适用范围</span></a></li><li><a href="../lessons/visualization-evidence-review-mastery.html"><span class="lesson-number">8.4</span><span>任务分层与视觉编码评估</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">观察变换与投影</a></li><li><a href="#method">相机坐标系与投影映射</a></li><li><a href="#mechanism">透视缩短、深度与近裁面</a></li><li><a href="#example">例题 · 世界坐标向相机坐标的转换</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 从三维场景到像素</p>
+        <h1>观察变换与投影</h1>
+        <p class="translation" lang="en">(Viewing and Projection)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/graphics-and-visualization-1-2.html">《计算机图形学与可视化》1.2 仿射变换 (affine transformation) 与齐次坐标 (homogeneous coordinates)</a></li><li><a href="../lessons/graphics-and-visualization-1-3.html">《计算机图形学与可视化》1.3 曲线 (curve)、三角网格 (triangle mesh) 与插值 (interpolation)</a></li></ul></section><p><strong>观察变换（view transformation）</strong>把世界中的几何量表示到相机坐标系中。投影（projection）再将三维位置映射为二维成像位置。视点移动与模型移动可以造成相似的画面变化，但其坐标变换的方向和作用对象不同。</p>
+<section class="topic" id="concept"><h2>观察变换与投影</h2><div class="formal definition">
+<h3>定义 2.1.1</h3>
+<p>观察变换把世界点转为相机坐标，相当于相机世界位姿的逆变换。正交投影忽略深度引起的尺度变化；理想针孔透视在光轴取正 z 时为 u=fx/z、v=fy/z。</p>
+</div>
+</section><section class="topic" id="method"><h2>相机坐标系与投影映射</h2><p>先以相机位置为原点并转到相机轴，再按选定投影计算。透视时必须明确前方和近裁面，穿过 z=0 的图元不能先无条件除法。</p>
+<p>若相机在世界坐标的中心为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span>，相机到世界的旋转为正交矩阵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span>，则世界点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 的相机坐标是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>R</mi><mo>&#x022A4;</mo></msup><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02212;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。先减中心再投影到相机轴；将相机自身的位置代入会得到零向量，可用来检查平移符号。</p>
+</section><section class="topic" id="mechanism"><h2>透视缩短、深度与近裁面</h2><p>在相机前方取正 z，成像面位于 z=f。连接相机原点与空间点 (x,y,z)，线上位置可写成 (tx,ty,tz)，到成像面时 tz=f，故 u=fx/z、v=fy/z。若 z 很小但正，投影位置会急剧变大；若线段横跨近面，可先求与 z=znear 的交点并裁掉不可见部分，再进行除法。</p>
+<p>保持 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002F;</mo><mi>z</mi><mo>&#x0002C;</mo><mi>y</mi><mo>&#x0002F;</mo><mi>z</mi></mrow></math></span> 不变，点会映到同一屏幕位置。因此同一视线上的多个三维点不能仅凭二维位置区分。深度缓冲提供沿视线比较前后关系的另一项信息；把二维像素位置逆投影时，若没有深度，只能还原一条射线而不能还原唯一空间点。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>世界坐标向相机坐标的转换</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>相机位于世界 (1,0,0)，轴与世界相同、朝正 z，f=2。世界点 (3,1,4) 投到何处？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>减相机位置得相机点 (2,1,4)，投影 u=2×2/4=1，v=2×1/4=0.5。对同一 x,y 而 z=8 的点，投影分别减半。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习 · 正交相机</h3>
+<p>若以单位比例正交投影，同上两个点的图像坐标是什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>都为相机横纵坐标 (2,1)，深度改变不会改变其投影位置。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 观察变换与投影</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/graphics-and-visualization-1-2.html">1.2 仿射变换与齐次坐标<span>计算机图形学与可视化 · 先修</span></a><a class="graph-neighbor" href="../lessons/graphics-and-visualization-1-3.html">1.3 曲线、三角网格与插值<span>计算机图形学与可视化 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/topology-euler-characteristic.html">《几何与拓扑》5.2 三角剖分 (triangulation) 与欧拉示性数 (Euler characteristic)</a></li><li><a href="../lessons/graphics-and-visualization-2-2.html">《计算机图形学与可视化》2.2 裁剪 (clipping)、光栅化 (rasterization) 与深度测试 (depth test)</a></li><li><a href="../lessons/graphics-and-visualization-3-2.html">《计算机图形学与可视化》3.3 光线追踪 (ray tracing) 中的求交、可见性与阴影</a></li><li><a href="../lessons/graphics-and-visualization-3-5.html">《计算机图形学与可视化》3.6 光线追踪加速 (ray-tracing acceleration) 与包围体层次 (bounding volume hierarchy, BVH)</a></li><li><a href="../lessons/graphics-and-visualization-3-3.html">《计算机图形学与可视化》3.7 关键帧 (keyframe) 与动画插值 (animation interpolation)</a></li><li><a href="../lessons/graphics-and-visualization-4-3.html">《计算机图形学与可视化》4.3 空间数据 (spatial data) 与地图投影 (map projection)</a></li><li><a href="../lessons/physical-ai-2-6.html">《物理人工智能》2.7 空间表示 (spatial representation)、占据栅格 (occupancy grid) 与点云 (point cloud)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么相机向右移动时静止场景看似向左？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>观察变换应用相机位姿的逆，世界点的相机横坐标要减去相机的新横坐标。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

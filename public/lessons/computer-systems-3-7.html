@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 抢占、中断与实时调度 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 抢占、中断与实时调度</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-5.html">2.2 调度、响应时间与资源限制<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-1-2.html">1.2 用户态、内核态与陷入<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-6-1.html">6.1 内存映射 I/O、轮询与中断<span>计算机组成原理 · 延伸</span></a><a class="graph-neighbor" href="../lessons/physical-ai-6-3.html">6.3 端到端延迟与实时性<span>物理人工智能 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/operating-systems.html">操作系统</a></h2>
+      <details><summary>第 1 章 · 程序如何向内核请求服务</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-1.html"><span class="lesson-number">1.1</span><span>进程、系统调用与运行环境</span></a></li><li><a href="../lessons/operating-systems-1-2.html"><span class="lesson-number">1.2</span><span>用户态、内核态与陷入</span></a></li><li><a href="../lessons/operating-systems-1-3.html"><span class="lesson-number">1.3</span><span>内核、保护边界与内核结构</span></a></li></ol></details><details open><summary>第 2 章 · 进程、调度与实时性</summary><ol class="contents"><li><a href="../lessons/operating-systems-2-1.html"><span class="lesson-number">2.1</span><span>进程状态、创建与等待</span></a></li><li><a href="../lessons/computer-systems-3-5.html"><span class="lesson-number">2.2</span><span>调度、响应时间与资源限制</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>抢占、中断与实时调度</span></a></li></ol></details><details><summary>第 3 章 · 线程与同步</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-2.html"><span class="lesson-number">3.1</span><span>线程、并发与共享状态</span></a></li><li><a href="../lessons/operating-systems-3-2.html"><span class="lesson-number">3.2</span><span>互斥锁、条件变量与信号量</span></a></li><li><a href="../lessons/operating-systems-3-3.html"><span class="lesson-number">3.3</span><span>死锁、饥饿与活性</span></a></li><li><a href="../lessons/computer-systems-3-6.html"><span class="lesson-number">3.4</span><span>内存模型、先行发生与原子操作</span></a></li></ol></details><details><summary>第 4 章 · 虚拟内存与地址空间</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-3.html"><span class="lesson-number">4.1</span><span>虚拟内存、地址空间与分页</span></a></li><li><a href="../lessons/operating-systems-4-2.html"><span class="lesson-number">4.2</span><span>缺页、按需分配与页面置换</span></a></li><li><a href="../lessons/operating-systems-4-3.html"><span class="lesson-number">4.3</span><span>写时复制、内存映射与共享页</span></a></li></ol></details><details><summary>第 5 章 · 输入输出、文件与持久化</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-4.html"><span class="lesson-number">5.1</span><span>文件系统、文件描述符与持久化</span></a></li><li><a href="../lessons/operating-systems-5-2.html"><span class="lesson-number">5.2</span><span>阻塞、缓冲与设备完成</span></a></li><li><a href="../lessons/operating-systems-5-3.html"><span class="lesson-number">5.3</span><span>磁盘布局、页缓存与读写策略</span></a></li><li><a href="../lessons/operating-systems-5-4.html"><span class="lesson-number">5.4</span><span>日志、持久性与崩溃恢复</span></a></li></ol></details><details><summary>第 6 章 · 权限、隔离与虚拟化</summary><ol class="contents"><li><a href="../lessons/operating-systems-6-1.html"><span class="lesson-number">6.1</span><span>用户身份、访问权限与进程隔离</span></a></li><li><a href="../lessons/operating-systems-6-2.html"><span class="lesson-number">6.2</span><span>虚拟机、容器与资源配额</span></a></li><li><a href="../lessons/operating-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合练习与系统观测</span></a></li></ol></details><details><summary>第 7 章 · 内核机制的测量和验证</summary><ol class="contents"><li><a href="../lessons/os-concurrency-invariants.html"><span class="lesson-number">7.1</span><span>临界区不变式、锁顺序与内存可见性</span></a></li><li><a href="../lessons/os-scheduler-accounting.html"><span class="lesson-number">7.2</span><span>调度延迟、响应时间与公平性</span></a></li><li><a href="../lessons/os-memory-faults.html"><span class="lesson-number">7.3</span><span>转换后备缓冲区、缺页开销与工作集</span></a></li><li><a href="../lessons/os-crash-consistency.html"><span class="lesson-number">7.4</span><span>崩溃一致性、持久化顺序与日志回放</span></a></li><li><a href="../lessons/os-kernel-lab-report.html"><span class="lesson-number">7.5</span><span>内核机制实验与事件归因</span></a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html"><span class="lesson-number">7.6</span><span>持久化顺序与可重复恢复</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">抢占、中断与实时调度</a></li><li><a href="#method">需求预算、截止期与调度假设</a></li><li><a href="#mechanism">利用率界与短窗口截止期</a></li><li><a href="#example">例题 · 周期任务的处理器预算</a></li><li><a href="#exercise">练习 · 增加任务负载后的可调度性</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.3</span> 进程、调度与实时性</p>
+        <h1>抢占、中断与实时调度</h1>
+        <p class="translation" lang="en">(Preemption and Real Time Scheduling)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-3-5.html">《操作系统》2.2 调度 (scheduling)、响应时间 (response time) 与资源限制 (resource limit)</a></li><li><a href="../lessons/operating-systems-1-2.html">《操作系统》1.2 用户态 (user mode)、内核态 (kernel mode) 与陷入 (trap)</a></li></ul></section><p><strong>截止期约束</strong>　实时调度关心任务是否在相应截止期前获得足够执行时间。周期任务的最坏执行时间、释放周期和相对截止期各有独立含义。抢占允许较紧急任务提前取得处理器，但当前所处的不可抢占区或共享资源可能给它增加阻塞时间。</p>
+<section class="topic" id="concept"><h2>抢占、中断与实时调度</h2><div class="formal definition">
+<h3>定义 2.3.1</h3>
+<p>抢占允许内核先暂停仍能运行的任务；定时器中断提供重新评估时机。实时调度以截止期限为约束，硬实时要求在给定模型及最坏界内满足每个期限。</p>
+</div>
+<p>音频缓冲需要定时填满。即使 CPU 平均很空，一次过长的不可抢占区也可能错过截止时间。</p>
+</section><section class="topic" id="method"><h2>需求预算、截止期与调度假设</h2><p>设单处理器上任务 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 的最坏执行时间为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>i</mi></msub></mrow></math></span>、周期为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mi>i</mi></msub></mrow></math></span>。长时间平均 CPU 需求为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>C</mi><mi>i</mi></msub><mo>&#x0002F;</mo><msub><mi>T</mi><mi>i</mi></msub></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x0003E;</mo><mn>1</mn></mrow></math></span>，只靠这颗处理器不可能长期完成全部最坏情形需求。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x02264;</mo><mn>1</mn></mrow></math></span>，能否满足所有截止期还需看具体模型。在独立、完全可抢占、截止期等于周期且忽略额外开销的周期任务模型中，最早截止期优先调度可满足全部截止期，当且仅当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x02264;</mo><mn>1</mn></mrow></math></span>；改变截止期、阻塞或调度策略都会改变判据。</p>
+<p>一个任务每 100 毫秒释放一次，只需运行 4 毫秒，平均占用仅 4%。若它的截止期为释放后 5 毫秒，而系统存在可在不利时刻开始的 3 毫秒不可抢占区，则它可能需要 7 毫秒才能完成。这个反例说明审查高优先级任务还要检查短时间窗口里的最大等待。</p>
+</section><section class="topic" id="mechanism"><h2>利用率界与短窗口截止期</h2><p>例如两个独立任务的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo>&#x0002C;</mo><mi>T</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 分别为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>6</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，截止期均等于周期，六个时间单位内前者两次、后者一次共需四个单位。其余两个单位可用于空闲或处理额外工作。若第二项的相对截止期缩短，不同时改变其周期，这个六单位总账仍相同，却需单独核查更短窗口能否容纳到期的工作。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>周期任务的处理器预算</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>单核处理器按最早截止期优先（EDF）调度两个独立、完全可抢占的周期任务，忽略切换开销。任务 A 每 5 ms 释放一项最多用时 1 ms 的工作，B 每 10 ms 释放一项最多用时 3 ms 的工作。每项工作都在下次释放前到期。求总利用率，判断能否保证所有截止期。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>U=1/5+3/10=0.5，给定假设下可调度。首 10 ms 两次 A 共 2 ms、一次 B 共 3 ms，共 5 ms；观察一个周期的空闲量不能替代核查模型。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 增加任务负载后的可调度性</h2><section class="practice">
+<p>保持相同周期和截止期，若 B 的最坏执行时间增至 9 ms，连续 10 ms 内两任务最多需要多少处理时间？单核还能保证每次都按时完成吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>U=0.2+0.9=1.1。在两个任务同时释放且都用满执行预算的 10 ms 窗口内，需要 11 ms 处理时间，任何单 CPU 算法都无法长期满足这些期限。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 抢占、中断与实时调度</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-5.html">2.2 调度、响应时间与资源限制<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-1-2.html">1.2 用户态、内核态与陷入<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-6-1.html">6.1 内存映射 I/O、轮询与中断<span>计算机组成原理 · 延伸</span></a><a class="graph-neighbor" href="../lessons/physical-ai-6-3.html">6.3 端到端延迟与实时性<span>物理人工智能 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何用平均执行时间代入不能证明硬实时？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>少数作业可能超过平均而错失期限。证明需要可信的最坏执行时间界及最坏阻塞等前提。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

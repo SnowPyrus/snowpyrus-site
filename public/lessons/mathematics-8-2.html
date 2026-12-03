@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 度量空间与紧致性 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 度量空间与紧致性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-8-1.html">1.1 实数完备性与收敛<span>实分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/topology-spaces.html">1.1 拓扑空间、开集与度量拓扑<span>几何与拓扑 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/analysis-uniform-continuity.html">《实分析》2.2 一致连续 (uniform continuity) 与完备空间 (complete metric space)</a></li><li><a href="../lessons/mathematics-8-3.html">《实分析》3.1 逐点收敛 (pointwise convergence) 与一致收敛 (uniform convergence)</a></li><li><a href="../lessons/analysis-sigma-algebra.html">《实分析》4.1 测度空间 (measure space)、σ-代数 (sigma algebra)、可测函数 (measurable function) 与零测集 (null set)</a></li><li><a href="../lessons/topology-spaces.html">《几何与拓扑》1.1 拓扑空间 (topological space)、开集 (open set) 与度量拓扑 (metric topology)</a></li><li><a href="../lessons/topology-connected-compact.html">《几何与拓扑》2.2 连通性 (connectedness)、紧致性 (compactness) 与 Hausdorff 性 (Hausdorff property)</a></li><li><a href="../lessons/ai-bellman-contraction.html">《人工智能基础》7.2 Bellman 算子 (Bellman operator)、收缩映射 (contraction mapping) 与价值迭代误差 (value iteration error)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/real-analysis.html">实分析</a></h2>
+      <details><summary>第 1 章 · 实数、数列与极限</summary><ol class="contents"><li><a href="../lessons/mathematics-8-1.html"><span class="lesson-number">1.1</span><span>实数完备性与收敛</span></a></li><li><a href="../lessons/analysis-epsilon-delta.html"><span class="lesson-number">1.2</span><span>ε–δ 定义、柯西列与连续性</span></a></li></ol></details><details open><summary>第 2 章 · 度量空间上的连续</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>度量空间与紧致性</span></a></li><li><a href="../lessons/analysis-uniform-continuity.html"><span class="lesson-number">2.2</span><span>一致连续与完备空间</span></a></li><li><a href="../lessons/analysis-contraction-mapping.html"><span class="lesson-number">2.3</span><span>压缩映射原理与误差界</span></a></li></ol></details><details><summary>第 3 章 · 函数列与极限交换</summary><ol class="contents"><li><a href="../lessons/mathematics-8-3.html"><span class="lesson-number">3.1</span><span>逐点收敛与一致收敛</span></a></li><li><a href="../lessons/analysis-series-limit-exchange.html"><span class="lesson-number">3.2</span><span>一致收敛判别与逐项积分</span></a></li></ol></details><details><summary>第 4 章 · 测度与勒贝格积分</summary><ol class="contents"><li><a href="../lessons/analysis-sigma-algebra.html"><span class="lesson-number">4.1</span><span>测度空间、σ-代数、可测函数与零测集</span></a></li><li><a href="../lessons/mathematics-8-4.html"><span class="lesson-number">4.2</span><span>黎曼积分与勒贝格积分的比较及有理数集示性函数</span></a></li><li><a href="../lessons/analysis-integral-exchange.html"><span class="lesson-number">4.3</span><span>单调收敛定理、Fatou 引理与支配收敛定理</span></a></li><li><a href="../lessons/analysis-product-measure.html"><span class="lesson-number">4.4</span><span>乘积测度的矩形构造、非负与绝对可积函数的 Fubini–Tonelli 定理</span></a></li></ol></details><details><summary>第 5 章 · 函数空间与测度分解</summary><ol class="contents"><li><a href="../lessons/analysis-lp-inequalities.html"><span class="lesson-number">5.1</span><span>Lp 空间、Hölder 不等式与 Minkowski 不等式</span></a></li><li><a href="../lessons/analysis-lp-completeness.html"><span class="lesson-number">5.2</span><span>完备性、Lp 收敛与稠密性</span></a></li><li><a href="../lessons/analysis-uniform-integrability.html"><span class="lesson-number">5.3</span><span>一致可积性与依测度收敛</span></a></li><li><a href="../lessons/analysis-radon-nikodym.html"><span class="lesson-number">5.4</span><span>绝对连续、奇异测度与 Radon–Nikodym 导数</span></a></li><li><a href="../lessons/analysis-limit-proof-mastery.html"><span class="lesson-number">5.5</span><span>尖峰函数的积分与极限</span></a></li><li><a href="../lessons/analysis-limit-proof.html"><span class="lesson-number">5.6</span><span>极限交换与反例构造</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">度量、开覆盖与紧致性</a></li><li><a href="#example">例题 · 半开区间的紧性</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 度量空间上的连续</p>
+        <h1>度量空间与紧致性</h1>
+        <p class="translation" lang="en">(metric space and compactness)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-8-1.html">《实分析》1.1 实数完备性 (completeness of the real numbers) 与收敛 (convergence)</a></li></ul></section><p><strong>紧致性</strong>　度量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 为每对点给出非负距离，满足对称性、三角不等式和零距离只发生在同一点。开球生成度量拓扑。集合称为紧致（compact），若每个开覆盖都有有限子覆盖。它表达的是所有局部信息能被有限地组织起来的一种全局性质。</p>
+<section class="topic" id="method"><h2>度量、开覆盖与紧致性</h2><p><strong>有限覆盖的可检验反例</strong>　在开区间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 上，取相对开区间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>U</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math></span>。它们的并覆盖全体，任意有限子族的并却至多覆盖从某个正数到一的部分，因而没有有限子覆盖。这里的问题并非区间无界，而是靠近零的序列越过了空间缺失的端点。</p>
+<p><strong>完备与全有界</strong>　在度量空间中，紧致等价于每个序列都有收敛到本空间点的子列，也等价于完备且全有界。全有界要求对任意半径 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，有限多个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 球能覆盖全体。普通有界只要求全体能被一个足够大的球装下。例如无限集合上取离散距离（不同点间距一），它有界且完备，却须无限多个半径小于一的球才能覆盖。欧氏有限维中的闭有界判据依赖所在空间，不能照搬到任意度量空间。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>半开区间的紧性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>判断 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span> 在通常实数距离下是否紧致，同时用序列和开覆盖解释。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>数列 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span> 的所有子列均趋于 0，而 0 不在集合中，故不紧致。用相对开集 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>k</mi><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02229;</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math></span> 作覆盖。有限取若干个只相当于最大的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span>，仍漏掉更小的正数。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>可数无穷集合取离散度量，整个空间闭且有界，紧致吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不紧致。各单点都是开集，单点覆盖无法缩成有限子覆盖。</p>
+</details>
+</section>
+<p>相关应用见<a href="topology-spaces.html">几何与拓扑 1.1</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 度量空间与紧致性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-8-1.html">1.1 实数完备性与收敛<span>实分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/topology-spaces.html">1.1 拓扑空间、开集与度量拓扑<span>几何与拓扑 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/analysis-uniform-continuity.html">《实分析》2.2 一致连续 (uniform continuity) 与完备空间 (complete metric space)</a></li><li><a href="../lessons/mathematics-8-3.html">《实分析》3.1 逐点收敛 (pointwise convergence) 与一致收敛 (uniform convergence)</a></li><li><a href="../lessons/analysis-sigma-algebra.html">《实分析》4.1 测度空间 (measure space)、σ-代数 (sigma algebra)、可测函数 (measurable function) 与零测集 (null set)</a></li><li><a href="../lessons/topology-spaces.html">《几何与拓扑》1.1 拓扑空间 (topological space)、开集 (open set) 与度量拓扑 (metric topology)</a></li><li><a href="../lessons/topology-connected-compact.html">《几何与拓扑》2.2 连通性 (connectedness)、紧致性 (compactness) 与 Hausdorff 性 (Hausdorff property)</a></li><li><a href="../lessons/ai-bellman-contraction.html">《人工智能基础》7.2 Bellman 算子 (Bellman operator)、收缩映射 (contraction mapping) 与价值迭代误差 (value iteration error)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何检验欧氏紧致时要求极限仍留在集合内？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>外部极限无法提供集合内的收敛子列，漏掉的端点便可造成无法用有限个邻域覆盖的尾部。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

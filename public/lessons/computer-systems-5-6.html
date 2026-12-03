@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.6 持续集成与构建 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.6 持续集成与构建</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-5-3.html">2.3 日志、版本与时间戳<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-5.html">2.5 模块化与接口契约<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-5-7.html">《计算机基础与系统》2.7 需求追踪 (requirements traceability) 与软件演进 (software evolution)</a></li><li><a href="../lessons/computer-systems-8-4.html">《计算机基础与系统》3.4 静态站点 (static site)、动态服务 (dynamic service) 与发布测试 (release testing)</a></li><li><a href="../lessons/computer-systems-10-4.html">《计算机基础与系统》4.4 密码散列 (cryptographic hash)、数字签名 (digital signature) 与依赖完整性 (dependency integrity)</a></li><li><a href="../lessons/ai-infrastructure-3-4.html">《AI 工程基础设施》3.5 流水线编排 (pipeline orchestration) 与产物验证 (artifact validation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+      <details><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details open><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">持续集成与构建</a></li><li><a href="#method">依赖图、缓存键与可重复构建</a></li><li><a href="#mechanism">增量构建中的失效传播</a></li><li><a href="#example">例题 · 缓存键遗漏的输入依赖</a></li><li><a href="#exercise">练习 · 相同源文件的不同构建</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.6</span> 软件工程实践</p>
+        <h1>持续集成与构建</h1>
+        <p class="translation" lang="en">(Continuous integration and builds)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-5-3.html">《计算机基础与系统》2.3 日志 (log)、版本 (version) 与时间戳 (timestamp)</a></li><li><a href="../lessons/computer-systems-5-5.html">《计算机基础与系统》2.5 模块化 (modularity) 与接口契约 (interface contract)</a></li></ul></section><p><strong>构建依赖</strong>　构建（build）将源文件、配置、工具和依赖转换为可发布产物。持续集成（continuous integration）在候选变更整合时重复构建并检查它，使错误能同具体输入版本关联起来。要决定上一次的结果能否复用，必须知道每件产物实际上由哪些输入决定。</p>
+<section class="topic" id="concept"><h2>持续集成与构建</h2><div class="formal definition">
+<h3>定义 2.6.1</h3>
+<p>构建 (build) 把源文件、生成规则和依赖转成可运行产物。持续集成 (continuous integration) 在每次集成变更时自动执行约定的构建与测试。</p>
+</div>
+<p>开发机上存在的隐式依赖常在另一台机器上暴露。重复从相同输入构建有助于定位差异来源。</p>
+</section><section class="topic" id="method"><h2>依赖图、缓存键与可重复构建</h2><p>记录源版本、依赖和工具版本，在隔离环境中执行声明的步骤。区分“构建成功”“测试通过”和“该产物已发布”。缓存键应囊括会改变输出的输入。</p>
+<p><strong>有向依赖图</strong>　以文件或构建任务为顶点，从输入向使用它的任务画边。某个输入发生变化后，所有可从它到达的下游产物都可能过期。在依赖图无环的前提下，按拓扑序处理受影响任务，每件产物开始重建时，它所依赖的产物都会先得到更新。漏画一条边会让本该失效的缓存继续命中。多画一条保守的边通常只增加构建开销。</p>
+<p><strong>验证缓存假设</strong>　用相同的已声明输入独立执行两次完整构建。如果因为读取当前时间、环境变量或未记录的工具而生成不同内容，按这些输入计算的缓存键就无法唯一说明产物。可选择固定额外输入、记录它的版本，或明确区分可复现部分与外部签署等后续步骤。仅删除缓存后恰好构建成功，仍不足以解释哪项输入没有被追踪。</p>
+</section><section class="topic" id="mechanism"><h2>增量构建中的失效传播</h2><p>假设最终页面由正文 M、模板 T 和生成器 G 得到。缓存键是用来查找以往构建结果的标识符。可以把三项输入的内容摘要和相关构建选项按固定方式编码，再计算一次摘要作为键。如果键只依赖 M，改变 T 就不会改变所查的键。这解释了模板更新后为何仍会命中旧页面。</p>
+<p>用两次干净构建和一次增量构建作对照：先以旧模板生成缓存，再只改模板并复用缓存，同时从空输出目录用新模板生成参照。比较两个新版本的内容即可检查缓存是否错误复用，也能隔离模板本身写错造成的问题。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>缓存键遗漏的输入依赖</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>生成页面依赖正文和模板，缓存键却只取正文摘要。改了模板而正文没变，为什么产物仍是旧样式？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>缓存键未变，构建会复用旧页面。将模板及所用生成器版本也纳入键，然后用只改模板的例子确认重新生成。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 相同源文件的不同构建</h2><section class="practice">
+<p>两个构建用到自动更新的依赖版本，源代码提交相同。应先记录什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>记录实际解析到的依赖版本与工具链，再判断差异是否来自环境，并用锁定的依赖重试。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.6 持续集成与构建</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-5-3.html">2.3 日志、版本与时间戳<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-5.html">2.5 模块化与接口契约<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-5-7.html">《计算机基础与系统》2.7 需求追踪 (requirements traceability) 与软件演进 (software evolution)</a></li><li><a href="../lessons/computer-systems-8-4.html">《计算机基础与系统》3.4 静态站点 (static site)、动态服务 (dynamic service) 与发布测试 (release testing)</a></li><li><a href="../lessons/computer-systems-10-4.html">《计算机基础与系统》4.4 密码散列 (cryptographic hash)、数字签名 (digital signature) 与依赖完整性 (dependency integrity)</a></li><li><a href="../lessons/ai-infrastructure-3-4.html">《AI 工程基础设施》3.5 流水线编排 (pipeline orchestration) 与产物验证 (artifact validation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么 CI 中运行过测试不等于用户已经拿到新版本？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>测试验证特定提交或构建产物。发布还需确认交付目标确实指向该产物。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.5 可成交报价下的蝶式价差 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 可成交报价下的蝶式价差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-option-parity.html">2.2 看涨期权、看跌期权与看跌–看涨平价<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/microstructure-liquidity.html">3.1 买卖价差、深度与价格冲击<span>金融市场微观结构 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-static-arbitrage-check.html">《金融衍生品》5.1 静态无套利 (static no-arbitrage)、行权价凸性 (strike convexity) 与价差边界 (spread bounds)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/financial-derivatives.html">金融衍生品</a></h2>
+      <details><summary>第 1 章 · 从合约读出到期支付</summary><ol class="contents"><li><a href="../lessons/derivatives-payoffs.html"><span class="lesson-number">1.1</span><span>标的资产、多头与空头及到期支付</span></a></li><li><a href="../lessons/derivatives-forward-pricing.html"><span class="lesson-number">1.2</span><span>远期、交割价与持有成本</span></a></li><li><a href="../lessons/derivatives-futures-margin.html"><span class="lesson-number">1.3</span><span>期货、每日盯市与保证金</span></a></li><li><a href="../lessons/derivatives-futures-hedging.html"><span class="lesson-number">1.4</span><span>现货敞口的期货套保、基差风险与最小方差套保比率</span></a></li></ol></details><details><summary>第 2 章 · 互换、期权与价格关系</summary><ol class="contents"><li><a href="../lessons/derivatives-swap-pricing.html"><span class="lesson-number">2.1</span><span>利率互换与固定端和浮动端</span></a></li><li><a href="../lessons/derivatives-option-parity.html"><span class="lesson-number">2.2</span><span>看涨期权、看跌期权与看跌–看涨平价</span></a></li><li><a href="../lessons/derivatives-binomial.html"><span class="lesson-number">2.3</span><span>二叉树定价、风险中性概率与提前行权</span></a></li></ol></details><details><summary>第 3 章 · 连续时间定价</summary><ol class="contents"><li><a href="../lessons/derivatives-continuous-hedge.html"><span class="lesson-number">3.1</span><span>几何布朗运动与动态复制</span></a></li><li><a href="../lessons/derivatives-bsm.html"><span class="lesson-number">3.2</span><span>Black–Scholes–Merton 定价与隐含波动率</span></a></li></ol></details><details><summary>第 4 章 · 敏感度、对冲与模型边界</summary><ol class="contents"><li><a href="../lessons/derivatives-greeks.html"><span class="lesson-number">4.1</span><span>希腊字母、Delta 对冲与 Gamma 风险</span></a></li><li><a href="../lessons/derivatives-vol-surface.html"><span class="lesson-number">4.2</span><span>波动率微笑、波动率曲面与模型风险</span></a></li></ol></details><details open><summary>第 5 章 · 定价模型、校准与误差检验</summary><ol class="contents"><li><a href="../lessons/derivatives-static-arbitrage-check.html"><span class="lesson-number">5.1</span><span>静态无套利、行权价凸性与价差边界</span></a></li><li><a href="../lessons/derivatives-numerical-pricing.html"><span class="lesson-number">5.2</span><span>定价偏微分方程、有限差分与终端支付</span></a></li><li><a href="../lessons/derivatives-calibration-validation.html"><span class="lesson-number">5.3</span><span>波动率拟合、校准目标与留出报价</span></a></li><li><a href="../lessons/derivatives-model-comparison.html"><span class="lesson-number">5.4</span><span>模型风险、离散对冲误差与价差检验</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.5</span><span>可成交报价下的蝶式价差</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">可成交报价与静态套利边界</a></li><li><a href="#example">买卖价差下的蝶式组合</a></li><li><a href="#exercise">费用后的可执行净收入</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.5</span> 定价模型、校准与误差检验</p>
+        <h1>可成交报价下的蝶式价差</h1>
+        <p class="translation" lang="en">(Executable Butterfly Spreads)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/derivatives-option-parity.html">《金融衍生品》2.2 看涨期权 (call option)、看跌期权 (put option) 与看跌–看涨平价 (put–call parity)</a></li><li><a href="../lessons/microstructure-liquidity.html">《金融市场微观结构》3.1 买卖价差 (bid–ask spread)、深度 (market depth) 与价格冲击 (price impact)</a></li></ul></section><p><strong>可执行套利</strong>　从中间报价观察到的静态不等式偏离，只有在组合各腿都能按所需方向、数量和时间成交后，才可能形成可锁定的净收入。研究时应分别核对逐状态终端支付与期初实际建仓成本。</p>
+<section class="topic" id="method"><h2>可成交报价与静态套利边界</h2><p>同到期、等距执行价、同一合约单位时，长蝶式为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0002B;</mo><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>K</mi><mo>&#x02212;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mn>2</mn><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>K</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>K</mi><mo>&#x0002B;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。终价低于左翼或高于右翼时给付为零，中间区域为三角形，峰值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span>。实际建仓成本取两翼卖价减两倍中间买价，再加费用；须有足够报价深度并能完成各腿。</p>
+<p><strong>方向与摩擦</strong>　等间距执行价的看涨蝶式在建仓时要买入两翼、卖出中档。若买入价分别为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>a</mi><mn>3</mn></msub></mrow></math></span>，卖出中档可成交价为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mn>2</mn></msub></mrow></math></span>，全套费用为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span>，期初净收入为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><msub><mi>b</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>a</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>a</mi><mn>3</mn></msub><mo>&#x02212;</mo><mi>c</mi></mrow></math></span>。若它严格为正且未来支付逐状态非负，以上两项才共同支持教学模型中的套利结论。若中档只有一份深度，需要以次优价格卖第二份，应代入两份各自的价格。将单份最优报价重复两次会夸大可锁定收入。</p>
+<p><strong>非等距执行价</strong>　三个执行价若为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>K</mi><mn>1</mn></msub><mo>&#x0003C;</mo><msub><mi>K</mi><mn>2</mn></msub><mo>&#x0003C;</mo><msub><mi>K</mi><mn>3</mn></msub></mrow></math></span>，应选 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>K</mi><mn>3</mn></msub><mo>&#x02212;</mo><msub><mi>K</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>K</mi><mn>3</mn></msub><mo>&#x02212;</mo><msub><mi>K</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，于是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>K</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mi>w</mi><msub><mi>K</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><msub><mi>K</mi><mn>3</mn></msub></mrow></math></span>。对固定终价 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>T</mi></msub></mrow></math></span>，函数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>S</mi><mi>T</mi></msub><mo>&#x02212;</mo><mi>K</mi><msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo></msup></mrow></math></span> 对执行价 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 凸，因此两翼按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><mi>w</mi></mrow></math></span> 买入、卖出一份中档后的到期支付必定非负。若执行价为 90、100、120，两翼权重为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span>，可按整数份放大为买两份低档和一份高档、卖三份中档。沿用等距的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn></mrow></math></span> 比例会改变高终价下的净支付，失去原先的检验依据。</p>
+</section><section class="topic" id="example"><h2>买卖价差下的蝶式组合</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>三个行权价 90、100、110，买卖报价依次为 13/14、9/10、4/5，合约单位一。中价蝶式与可成交蝶式各多少钱？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>中价成本 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>13.5</mn><mo>&#x02212;</mo><mn>2</mn><mo stretchy="false">&#x00028;</mo><mn>9.5</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>4.5</mn><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>。实际买翼付 14 与 5，卖中间两份收 18，成本为 +1。没有确定的期初收入，终价低于 90 时会损失该投入。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>费用后的可执行净收入</h2><section class="practice">
+<h3>练习</h3>
+<p>若中间行权价的两份看涨都能按每份 10 卖出，两翼买入价不变，总费用为 0.4，这次能否锁定正的初始收入和非负的到期支付？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>可成交净成本 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>14</mn><mo>&#x0002B;</mo><mn>5</mn><mo>&#x02212;</mo><mn>20</mn><mo>&#x0002B;</mo><mn>0.4</mn><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>0.6</mn></mrow></math></span>。若能同步锁定且无其他持仓成本，先收 0.6，到期支付非负。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 可成交报价下的蝶式价差</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-option-parity.html">2.2 看涨期权、看跌期权与看跌–看涨平价<span>金融衍生品 · 先修</span></a><a class="graph-neighbor" href="../lessons/microstructure-liquidity.html">3.1 买卖价差、深度与价格冲击<span>金融市场微观结构 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-static-arbitrage-check.html">《金融衍生品》5.1 静态无套利 (static no-arbitrage)、行权价凸性 (strike convexity) 与价差边界 (spread bounds)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么一定确认中间买盘的数量？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>第二份若只能在下一档较低价格卖出，收入会减少，中价或最优一档显示的机会可能消失。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

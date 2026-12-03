@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.1 可复现分析与数据版本 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.1 可复现分析与数据版本</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-2-4.html">2.4 数据质量检查与可复现清洗<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-1.html">2.1 版本控制与代码变更<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-5-4.html">5.4 时点数据与信息可得时间<span>数据科学 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-6-3.html">《数据科学》6.3 综合项目 (capstone project) 与分析报告 (analysis report)</a></li><li><a href="../lessons/data-science-study-package.html">《数据科学》7.5 研究复现 (research reproducibility) 与独立复核 (independent review)</a></li><li><a href="../lessons/machine-learning-6-4.html">《机器学习》6.4 综合项目 (capstone project) 与模型交付 (model handoff)</a></li><li><a href="../lessons/trustworthy-ml-8-1.html">《可信机器学习》8.1 机器学习安全威胁 (machine learning security threat) 与安全控制 (security control)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-science.html">数据科学</a></h2>
+      <details><summary>第 1 章 · 从问题到可用的记录</summary><ol class="contents"><li><a href="../lessons/data-science-1-1.html"><span class="lesson-number">1.1</span><span>分析问题、观测单位与总体</span></a></li><li><a href="../lessons/data-science-1-2.html"><span class="lesson-number">1.2</span><span>抽样、覆盖偏差与非响应</span></a></li><li><a href="../lessons/data-science-1-3.html"><span class="lesson-number">1.3</span><span>数据来源、数据字典与使用许可</span></a></li><li><a href="../lessons/data-science-1-4.html"><span class="lesson-number">1.4</span><span>数据生成过程、测量有效性与观测误差</span></a></li></ol></details><details><summary>第 2 章 · 怎样整理并核对数据</summary><ol class="contents"><li><a href="../lessons/data-science-2-1.html"><span class="lesson-number">2.1</span><span>整洁数据、类型与缺失值</span></a></li><li><a href="../lessons/data-science-2-2.html"><span class="lesson-number">2.2</span><span>连接、主键与基数</span></a></li><li><a href="../lessons/data-science-2-3.html"><span class="lesson-number">2.3</span><span>分组聚合与指标口径</span></a></li><li><a href="../lessons/data-science-2-4.html"><span class="lesson-number">2.4</span><span>数据质量检查与可复现清洗</span></a></li><li><a href="../lessons/data-science-2-5.html"><span class="lesson-number">2.5</span><span>缺失机制与插补</span></a></li></ol></details><details><summary>第 3 章 · 用图和统计量读懂数据</summary><ol class="contents"><li><a href="../lessons/data-science-3-1.html"><span class="lesson-number">3.1</span><span>探索性数据分析与分布</span></a></li><li><a href="../lessons/data-science-3-2.html"><span class="lesson-number">3.2</span><span>关联、分组比较与辛普森悖论</span></a></li><li><a href="../lessons/data-science-3-3.html"><span class="lesson-number">3.3</span><span>分析图表与不确定性区间</span></a></li></ol></details><details><summary>第 4 章 · 怎样用数据支持结论</summary><ol class="contents"><li><a href="../lessons/data-science-4-1.html"><span class="lesson-number">4.1</span><span>重抽样与置换检验</span></a></li><li><a href="../lessons/data-science-4-2.html"><span class="lesson-number">4.2</span><span>随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应</span></a></li><li><a href="../lessons/data-science-4-3.html"><span class="lesson-number">4.3</span><span>混杂、因果图与观察性研究</span></a></li><li><a href="../lessons/data-science-4-4.html"><span class="lesson-number">4.4</span><span>双重差分、面板数据与固定效应</span></a></li><li><a href="../lessons/data-science-4-5.html"><span class="lesson-number">4.5</span><span>工具变量与识别假设</span></a></li><li><a href="../lessons/data-science-4-6.html"><span class="lesson-number">4.6</span><span>生存分析、右删失与 Kaplan–Meier 估计</span></a></li></ol></details><details><summary>第 5 章 · 会变化的数据怎样比较</summary><ol class="contents"><li><a href="../lessons/data-science-5-1.html"><span class="lesson-number">5.1</span><span>时间戳、时间窗口与同期比较</span></a></li><li><a href="../lessons/data-science-5-2.html"><span class="lesson-number">5.2</span><span>队列分析、留存与分组构成</span></a></li><li><a href="../lessons/data-science-5-3.html"><span class="lesson-number">5.3</span><span>变更评估与持续分析</span></a></li><li><a href="../lessons/data-science-5-4.html"><span class="lesson-number">5.4</span><span>时点数据与信息可得时间</span></a></li><li><a href="../lessons/data-science-5-5.html"><span class="lesson-number">5.5</span><span>特征准备与预测基线</span></a></li></ol></details><details open><summary>第 6 章 · 怎样交付可复查的数据分析</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">6.1</span><span>可复现分析与数据版本</span></a></li><li><a href="../lessons/data-science-6-2.html"><span class="lesson-number">6.2</span><span>沟通不确定性与数据伦理</span></a></li><li><a href="../lessons/data-science-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与分析报告</span></a></li></ol></details><details><summary>第 7 章 · 从研究设计到可复核的因果结论</summary><ol class="contents"><li><a href="../lessons/data-science-estimand.html"><span class="lesson-number">7.1</span><span>潜在结果、估计目标与目标人群的界定</span></a></li><li><a href="../lessons/data-science-identification.html"><span class="lesson-number">7.2</span><span>后门调整、可交换性与正值性</span></a></li><li><a href="../lessons/data-science-doubly-robust.html"><span class="lesson-number">7.3</span><span>逆概率加权、双重稳健估计与交叉拟合</span></a></li><li><a href="../lessons/data-science-robustness-audit.html"><span class="lesson-number">7.4</span><span>未测混杂、敏感性分析与可迁移性</span></a></li><li><a href="../lessons/data-science-study-package.html"><span class="lesson-number">7.5</span><span>研究复现与独立复核</span></a></li><li><a href="../lessons/data-science-study-package-mastery.html"><span class="lesson-number">7.6</span><span>失访下的部分识别与敏感性分析</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">计算可复现性与数据版本标识</a></li><li><a href="#understanding">版本重放与差异分解</a></li><li><a href="#example">例题 · 迟到记录对留存分母的影响</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.1</span> 怎样交付可复查的数据分析</p>
+        <h1>可复现分析与数据版本</h1>
+        <p class="translation" lang="en">(Reproducible analyses and data versions)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-science-2-4.html">《数据科学》2.4 数据质量检查 (data quality check) 与可复现清洗 (reproducible cleaning)</a></li><li><a href="../lessons/computer-systems-5-1.html">《计算机基础与系统》2.1 版本控制 (version control) 与代码变更 (code change)</a></li></ul></section><p><strong>计算可复现性</strong>　计算可复现性（computational reproducibility）指给定相同的输入、分析过程和必要的运行条件，其他人能够重新得到所报告的计算结果。若上游表会回填，仅保存查询文本和脚本还不能说明上月报告实际使用了哪些记录。一个可解释的版本应能指向冻结快照，或指向可被还原的历史状态。</p>
+<section class="topic" id="method"><h2>计算可复现性与数据版本标识</h2><p>固定原始快照或可重建的查询时点，记录文件摘要、代码版本、依赖版本、参数和随机状态。对并行或近似计算还要规定可接受的数值容差。产物的来源记录能把一行汇总追溯到输入和规则。可复现说明给定这些条件能再得结果，独立数据上的可重复结论还需另行检验。</p>
+<p>文件摘要可以快速判断两份字节序列是否一致，却不说明生成这些字节的规则是否正确。对一张报表，应将快照标识、行数与资格规则联系起来。例如「数据截至周二 09:00，使用归还后七天才成熟的标签」告诉复核者某些周一记录为何仍缺标签。只把导出日写作「上周」会使未来运行读取不同的一批数据。随机算法还需明确哪些随机选择随输入顺序、并行度或外部模型版本改变。</p>
+</section><section class="topic" id="understanding"><h2>版本重放与差异分解</h2><p>把报告看作函数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003D;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>D</mi><mo>&#x0002C;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span> 是某次导出的数据快照，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 是分析代码与参数。若新运行得到不同的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span>，可固定旧代码只换数据，再固定旧数据只换代码，分别定位差异。若旧数据已经被原位覆盖，只保留脚本版本就缺失了这两个对照中的一个。</p>
+<p>若旧代码、旧数据记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mn>0</mn></msub><mo>&#x0002C;</mo><msub><mi>D</mi><mn>0</mn></msub></mrow></math></span>，新版本为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>D</mi><mn>1</mn></msub></mrow></math></span>，可用两条路径解释总变化。例如先只换数据，再换代码，差异依次为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>D</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>c</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>D</mi><mn>0</mn></msub><mo>&#x0002C;</mo><msub><mi>c</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>D</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>c</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>D</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>c</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，两项之和必等于总差。若换顺序后分给「代码」的变化量不同，说明代码改动对不同数据有不同效果。四种组合的设计能揭示这种交互，但前提是字段含义兼容、旧版本仍能正确解释新数据。相同结果也须结合定义复核，因为两版都保留同一个口径错误时，重跑不会显示差异。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>迟到记录对留存分母的影响</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>周一快照记录 100 位符合条件的会员、61 位回访者。周二系统补录两位原已入组会员的回访。新查询仍是 100 人。怎样让读者同时核对两个合理的数字？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>把周一快照和对应规则标识为版本一，输出 61/100。以相同规则在周二快照运行，输出 63/100。公布增加的两笔事件的来源与补录时间，并注明报告采用的冻结日期。若覆盖旧快照，则无法仅凭最新文件证明首次报告的来源。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若只保存随机种子而上游每天变化，哪一部分仍不可复算？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>输入没有固定，种子只能固定部分随机选择。应保留可寻址的输入版本或不可变分区，以及按何时的知识状态查询。<a href="data-science-5-4.html">信息可得时间与历史快照</a></p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.1 可复现分析与数据版本</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-2-4.html">2.4 数据质量检查与可复现清洗<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-1.html">2.1 版本控制与代码变更<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-5-4.html">5.4 时点数据与信息可得时间<span>数据科学 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-6-3.html">《数据科学》6.3 综合项目 (capstone project) 与分析报告 (analysis report)</a></li><li><a href="../lessons/data-science-study-package.html">《数据科学》7.5 研究复现 (research reproducibility) 与独立复核 (independent review)</a></li><li><a href="../lessons/machine-learning-6-4.html">《机器学习》6.4 综合项目 (capstone project) 与模型交付 (model handoff)</a></li><li><a href="../lessons/trustworthy-ml-8-1.html">《可信机器学习》8.1 机器学习安全威胁 (machine learning security threat) 与安全控制 (security control)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>同学在自己的电脑上得到相同数字，就能说明方法估计的是正确问题吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>这显示同输入同计算流程可复跑。若两人都错把每笔交易当每位会员，复算会忠实复制同一口径错误。还要从问题定义独立构造小例并核对分母。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

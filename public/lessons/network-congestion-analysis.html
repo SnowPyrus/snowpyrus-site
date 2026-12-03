@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.1 拥塞窗口、重传超时与带宽时延积 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.1 拥塞窗口、重传超时与带宽时延积</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-networks-1-3.html">1.3 分组交换、排队与端到端时延<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-3-2.html">3.2 可靠传输、确认与重传<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-4-8.html">3.3 流量控制与拥塞控制<span>计算机网络 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/network-queue-dynamics.html">《计算机网络》8.2 队列积压 (queue buildup)、缓冲膨胀 (bufferbloat) 与流间公平 (flow fairness)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-1.html"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="../lessons/computer-networks-1-3.html"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="../lessons/computer-networks-2-1.html"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="../lessons/computer-systems-4-3.html"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="../lessons/computer-networks-2-3.html"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="../lessons/computer-networks-4-1.html"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="../lessons/computer-networks-4-2.html"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="../lessons/computer-networks-4-3.html"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="../lessons/computer-networks-4-4.html"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="../lessons/computer-networks-5-1.html"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="../lessons/computer-networks-5-3.html"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-5.html"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="../lessons/computer-systems-4-7.html"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="../lessons/computer-systems-4-4.html"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="../lessons/computer-networks-7-1.html"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details open><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="../lessons/network-end-to-end-diagnosis.html"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="../lessons/network-protocol-study-mastery.html"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">拥塞窗口、重传超时与带宽时延积</a></li><li><a href="#method">带宽时延积与窗口限制下的吞吐</a></li><li><a href="#mechanism">反馈等待、重传计时与单位换算</a></li><li><a href="#example">例题 · 带宽时延积与拥塞窗口</a></li><li><a href="#exercise">练习 · 排队对往返时间的影响</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>8.1</span> 协议行为与网络测量</p>
+        <h1>拥塞窗口、重传超时与带宽时延积</h1>
+        <p class="translation" lang="en">(Congestion Windows Timers and BDP)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-networks-1-3.html">《计算机网络》1.3 分组交换 (packet switching)、排队 (queueing) 与端到端时延 (end-to-end delay)</a></li><li><a href="../lessons/computer-networks-3-2.html">《计算机网络》3.2 可靠传输 (reliable transport)、确认 (acknowledgment) 与重传 (retransmission)</a></li><li><a href="../lessons/computer-systems-4-8.html">《计算机网络》3.3 流量控制 (flow control) 与拥塞控制 (congestion control)</a></li></ul></section><p><strong>在途字节</strong>　链路在发送方等待反馈期间仍能继续搬运数据。带宽时延积（bandwidth-delay product，BDP）是选定瓶颈带宽乘以反馈往返时间，用于估计在理想持续发送下填满路径需要多少在途量。它同发送方当前拥塞窗口、接收窗口和重传定时器分别描述不同状态。</p>
+<section class="topic" id="concept"><h2>拥塞窗口、重传超时与带宽时延积</h2><div class="formal definition">
+<h3>定义 8.1.1</h3>
+<p>带宽时延积 BDP=瓶颈速率×RTT，对应填满无额外排队路径所需在途数据量。拥塞窗口限制未确认数据。重传超时结合平滑 RTT、变化量与定时器粒度计算，并有规范的下限与退避规则。<a href="https://www.rfc-editor.org/rfc/rfc6298">重传定时器规范</a></p>
+</div>
+<p>一条高速长距离链路可能在发送窗口用完时仍大半空闲。窗口要覆盖从发送到确认的往返时间。</p>
+</section><section class="topic" id="method"><h2>带宽时延积与窗口限制下的吞吐</h2><p>先统一比特和字节，估计单流吞吐上界 min(瓶颈速率,窗口/RTT)。RTO 的基本形式是 SRTT+max(G,4×RTTVAR)，还要应用规范的时间界，不能将一次 RTT 直接定为超时。</p>
+<p>设有效窗口为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math></span> 字节，往返时间为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 秒，瓶颈带宽为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span> 字节每秒。在持续供数、确认取得进展且忽略启动与丢失的流体模型中，吞吐上限为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>B</mi><mo>&#x0002C;</mo><mi>W</mi><mo>&#x0002F;</mo><mi>R</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi><mo>&#x0003C;</mo><mi>B</mi><mi>R</mi></mrow></math></span>，发送端即使一直有数据，也可能在确认返回前用完窗口。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math></span> 远大于以无队列 RTT 计算的管道容量，额外在途量可能表现为排队和更长的观测 RTT。</p>
+<p>重传超时需要在及时恢复与避免过早重复之间折中，它应参考时间样本及波动，不是把窗口大小除以带宽就得到的唯一数。观测重传时还要区分是计时器触发还是其他反馈触发。带宽若以比特每秒给出，代入以字节为单位的窗口前须先换算，否则会造成八倍误差。</p>
+</section><section class="topic" id="mechanism"><h2>反馈等待、重传计时与单位换算</h2><p>100 Mbit/s 的瓶颈每毫秒最多服务 100000 bit，40 毫秒可服务 4000000 bit。发送端若在发满 250000 字节后必须等 ACK，每轮最多发 2000000 bit，除以 0.04 秒只得 50 Mbit/s。RTO 另需估测 RTT 波动；无歧义地取得的新 RTT 样本与重传带来的不确定测量应按计时规则区别处理。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>带宽时延积与拥塞窗口</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>瓶颈 100 Mbit/s，基础 RTT 40 ms，接收端不限，cwnd 250,000 字节。计算带宽时延积及该窗口限制下的理想吞吐，说明当前受哪一项约束。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>BDP 为 4,000,000 bit，即 500,000 字节。窗口只有一半，理想上界 250,000×8/0.04=50 Mbit/s，低于链路容量。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 排队对往返时间的影响</h2><section class="practice">
+<p>若窗口仍 250,000 字节而实测 RTT 为 80 ms，窗口上界如何变？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>降至 25 Mbit/s。要判断为何 RTT 增加，应把基础传播与排队分开。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.1 拥塞窗口、重传超时与带宽时延积</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-networks-1-3.html">1.3 分组交换、排队与端到端时延<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-3-2.html">3.2 可靠传输、确认与重传<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-4-8.html">3.3 流量控制与拥塞控制<span>计算机网络 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/network-queue-dynamics.html">《计算机网络》8.2 队列积压 (queue buildup)、缓冲膨胀 (bufferbloat) 与流间公平 (flow fairness)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>定时器为何需要变化量和超时退避？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>平滑均值不能表现波动；留出变化裕度可减少误判，超时后逐次退避避免在可能拥堵的路径上过快重复发送。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

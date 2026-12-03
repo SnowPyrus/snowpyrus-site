@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.4 综合项目与算法验证 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.4 综合项目与算法验证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-2.html">5.2 拓扑排序与有向无环图<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-6-2.html">6.2 字典树与前缀索引<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-2.html">2.2 软件测试与调试<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-3-5.html">3.5 倒排索引、稠密检索与重排序<span>智能体与安全 · 延伸</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-6-3.html">6.3 区间处理与扫描线<span>数据结构与算法 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/dsa-implementation-study.html">《数据结构与算法》7.5 差分检验 (differential testing)、最坏情形负载 (worst-case workload) 与性能基准 (performance benchmark)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-structures-and-algorithms.html">数据结构与算法</a></h2>
+      <details><summary>第 1 章 · 怎样分析一个算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>输入规模与渐近复杂度</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>循环不变式与终止性</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>递归与分治</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>递归树与主定理</span></a></li></ol></details><details><summary>第 2 章 · 线性结构与查找</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>数组与链表</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>栈与队列</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>散列表与冲突</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>双端队列与滑动窗口</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>位运算、位图与位集</span></a></li></ol></details><details><summary>第 3 章 · 树、优先级与有序数据</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>有序数组的二分查找、二叉搜索树与树遍历</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>堆与优先队列</span></a></li><li><a href="../lessons/dsa-comparison-sorts.html"><span class="lesson-number">3.3</span><span>归并排序与快速排序的稳定性、额外空间和最坏时间</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-3.html"><span class="lesson-number">3.4</span><span>比较排序的决策树与最坏情形下界</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-4.html"><span class="lesson-number">3.5</span><span>计数排序与基数排序</span></a></li></ol></details><details><summary>第 4 章 · 经典算法设计方法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>贪心算法与交换论证</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>动态规划与状态转移</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>回溯与剪枝</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>编辑距离与解的重建</span></a></li></ol></details><details><summary>第 5 章 · 图算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>广度优先搜索与深度优先搜索</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>拓扑排序与有向无环图</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>最短路径与 Dijkstra 算法</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>并查集与最小生成树</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>二分图、割点与图结构校验</span></a></li></ol></details><details open><summary>第 6 章 · 字符串、索引与综合练习</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>模式匹配与前缀函数</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>字典树与前缀索引</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>区间处理与扫描线</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">6.4</span><span>综合项目与算法验证</span></a></li></ol></details><details><summary>第 7 章 · 数据结构设计与复杂度证据</summary><ol class="contents"><li><a href="../lessons/dsa-amortized-certificate.html"><span class="lesson-number">7.1</span><span>势能法、摊还复杂度与扩容策略</span></a></li><li><a href="../lessons/dsa-union-find-bounds.html"><span class="lesson-number">7.2</span><span>路径压缩、按秩合并与并查集复杂度</span></a></li><li><a href="../lessons/dsa-hash-analysis.html"><span class="lesson-number">7.3</span><span>装载因子、期望查找成本与哈希假设</span></a></li><li><a href="../lessons/dsa-order-statistics.html"><span class="lesson-number">7.4</span><span>子树大小、秩查询与选择查询</span></a></li><li><a href="../lessons/dsa-implementation-study.html"><span class="lesson-number">7.5</span><span>差分检验、最坏情形负载与性能基准</span></a></li><li><a href="../lessons/dsa-implementation-study-mastery.html"><span class="lesson-number">7.6</span><span>回滚并查集与离线动态连通性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">综合项目与算法验证</a></li><li><a href="#method">独立参照、有限枚举与反例缩减</a></li><li><a href="#mechanism">区间事件的代表点与边界覆盖</a></li><li><a href="#example">例题 · 实现错误的最小见证</a></li><li><a href="#implementation">用小输入穷举核对两种算法</a></li><li><a href="#exercise">练习 · 结构性质的回归检验</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.4</span> 字符串、索引与综合练习</p>
+        <h1>综合项目与算法验证</h1>
+        <p class="translation" lang="en">(Algorithm Validation Project)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-5-2.html">《数据结构与算法》5.2 拓扑排序 (topological sort) 与有向无环图 (directed acyclic graph, DAG)</a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html">《数据结构与算法》6.2 字典树 (trie) 与前缀索引 (prefix index)</a></li><li><a href="../lessons/computer-systems-5-2.html">《计算机基础与系统》2.2 软件测试 (software testing) 与调试 (debugging)</a></li></ul></section><p><strong>验算对象</strong>　算法验证需要把待检验的命题写成明确的输入输出关系。对区间重叠数，可分别实现扫描线算法与逐项直接计数的参照方法。若两种实现建立在同一条错误的端点假设上，二者一致仍无法验证真实需求。</p>
+<section class="topic" id="concept"><h2>综合项目与算法验证</h2><div class="formal definition">
+<h3>定义 6.4.1</h3>
+<p>算法验证把规格转成可检查性质、独立小规模参照结果和反例。测试覆盖有限输入；普适结论需要不变式或其他正确性论证。</p>
+</div>
+<p>设计一个查阅会议室需求的小工具。除了返回间数，还应能判断它在交接时间及乱序输入时是否正确。</p>
+</section><section class="topic" id="method"><h2>独立参照、有限枚举与反例缩减</h2><p>约定整数时间、半开且非负长度的预约。优化实现用<a href="data-structures-and-algorithms-6-3.html">扫描线</a>，小输入参照直接在每个不同起点计数包含该点的预约。保存随机种子和失败输入，逐项删除以找小反例。</p>
+<p><strong>参照器</strong>　若规格允许实数端点，不能因为测试方便就只在整数时刻探测。对于有限组半开区间，所有端点排序后，覆盖集合在每个相邻端点间恒定，而且左端点已代表其右侧状态。因此逐一在每个不同端点按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi><mo>&#x02264;</mo><mi>t</mi><mo>&#x0003C;</mo><mi>r</mi></mrow></math></span> 直接计数即可得到真实峰值。空输入则约定峰值为零。这给了一个慢而可解释的参照器。</p>
+<p><strong>区分性试验</strong>　从两个恰好相接的区间开始，令其一端先向内、再向外移动一个可表示单位。相接、空隙与重叠这三种情况会迫使程序处理边界。若全量随机测试失败，可逐项去掉区间，只要差异仍在就保留较小输入。被缩小的反例证明当前实现存在缺陷，全部小规模枚举通过只覆盖所枚举的输入域。</p>
+</section><section class="topic" id="mechanism"><h2>区间事件的代表点与边界覆盖</h2><p>对半开预约，若某时刻的活跃数首次增加，该坐标必是至少一个非空区间的开始，因此枚举不同开始时刻就能找到峰值。零长度区间在其起点也不满足起点≤t&lt;终点，贡献为零。实现中的直接包含判定与扫描法的端点净增量使用不同推理路径，二者更有可能揭出彼此的边界错误。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>实现错误的最小见证</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>程序报告 [0,1)、[1,2) 要两间，如何验证和定位？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>在起点 0、1 各只有一个区间活跃，参照均为 1。正好交接却报告 2，检查 1 时是否先加后减。修复后再验证完全重叠的两场确实输出 2。</p>
+</section>
+</div>
+</section><section class="topic" id="implementation"><h2>用小输入穷举核对两种算法</h2><p>以下 Python 3 代码逐一枚举端点在 0、1、2 之间且最多三项的预约多重集，包含同一预约重复、零长度与空输入。扫描法合并同坐标的净变化，参照法逐时检查每个区间。</p>
+<pre><code class="language-python">from collections import Counter
+from itertools import combinations_with_replacement
+
+def rooms(intervals):
+    delta = Counter()
+    for start, end in intervals:
+        if start &gt; end:
+            raise ValueError(&quot;结束早于开始&quot;)
+        delta[start] += 1
+        delta[end] -= 1
+    active = peak = 0
+    for time in sorted(delta):
+        active += delta[time]
+        peak = max(peak, active)
+    return peak
+
+def reference(intervals):
+    return max((sum(lo &lt;= t &lt; hi for lo, hi in intervals)
+                for t, _ in intervals), default=0)
+
+small = [(lo, hi) for lo in range(3) for hi in range(lo, 3)]
+for count in range(4):
+    for requests in combinations_with_replacement(small, count):
+        assert rooms(requests) == reference(requests), requests
+assert rooms([(0, 1), (1, 2)]) == 1
+</code></pre>
+<p>六种合法小区间共有 1+6+21+56=84 种这样的多重集。断言全部通过说明这 84 个输入符合参照；扫描线对任意规模成立还依赖“相邻事件间活跃数不变”的证明。</p>
+</section><section class="topic" id="exercise"><h2>练习 · 结构性质的回归检验</h2><section class="practice">
+<p>给所有预约整体平移 7，正确结果应如何变化？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>每一时刻的活跃集合只整体移位，最大房间数不变。这个性质可检查实现，但恒返 1 的错误程序也可能通过，仍需带参照测试。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.4 综合项目与算法验证</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-2.html">5.2 拓扑排序与有向无环图<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-6-2.html">6.2 字典树与前缀索引<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-2.html">2.2 软件测试与调试<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-3-5.html">3.5 倒排索引、稠密检索与重排序<span>智能体与安全 · 延伸</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-6-3.html">6.3 区间处理与扫描线<span>数据结构与算法 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/dsa-implementation-study.html">《数据结构与算法》7.5 差分检验 (differential testing)、最坏情形负载 (worst-case workload) 与性能基准 (performance benchmark)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>如何证明检查所有起点足够？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>在事件之间计数恒定，结束不会增加活跃数。非空情形的正峰值可在至少一个起点取得；全空集合应单列返回 0。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

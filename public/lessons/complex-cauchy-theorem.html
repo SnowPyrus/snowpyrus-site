@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 柯西积分定理与单连通域 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 柯西积分定理与单连通域</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/complex-contours.html">2.1 复曲线积分、围道与原函数<span>复分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/topology-fundamental-group.html">5.1 同伦、闭路与基本群<span>几何与拓扑 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/complex-cauchy-formula.html">《复分析》3.1 柯西积分公式 (Cauchy&#x27;s integral formula) 与导数估计 (derivative estimate)</a></li><li><a href="../lessons/complex-residues.html">《复分析》4.1 孤立奇点 (isolated singularity)、极点 (pole) 与留数定理 (residue theorem)</a></li><li><a href="../lessons/complex-argument-principle.html">《复分析》6.1 辐角原理 (argument principle)、绕数 (winding number) 与零点重数 (zero multiplicity)</a></li><li><a href="../lessons/topology-fundamental-group.html">《几何与拓扑》5.1 同伦 (homotopy)、闭路 (loop) 与基本群 (fundamental group)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/complex-analysis.html">复分析</a></h2>
+      <details><summary>第 1 章 · 从复数运算到复可微</summary><ol class="contents"><li><a href="../lessons/complex-functions.html"><span class="lesson-number">1.1</span><span>复函数、复极限与复导数</span></a></li><li><a href="../lessons/complex-holomorphic.html"><span class="lesson-number">1.2</span><span>全纯函数与柯西–黎曼方程</span></a></li></ol></details><details open><summary>第 2 章 · 路径与柯西定理</summary><ol class="contents"><li><a href="../lessons/complex-contours.html"><span class="lesson-number">2.1</span><span>复曲线积分、围道与原函数</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>柯西积分定理与单连通域</span></a></li></ol></details><details><summary>第 3 章 · 柯西公式、解析性与级数</summary><ol class="contents"><li><a href="../lessons/complex-cauchy-formula.html"><span class="lesson-number">3.1</span><span>柯西积分公式与导数估计</span></a></li><li><a href="../lessons/complex-series.html"><span class="lesson-number">3.2</span><span>泰勒级数、洛朗级数与收敛环域</span></a></li><li><a href="../lessons/complex-liouville.html"><span class="lesson-number">3.3</span><span>刘维尔定理与最大模原理</span></a></li></ol></details><details><summary>第 4 章 · 奇点、留数与积分计算</summary><ol class="contents"><li><a href="../lessons/complex-residues.html"><span class="lesson-number">4.1</span><span>孤立奇点、极点与留数定理</span></a></li><li><a href="../lessons/complex-real-integrals.html"><span class="lesson-number">4.2</span><span>反常积分与弧段估计</span></a></li></ol></details><details><summary>第 5 章 · 复映射与边值问题</summary><ol class="contents"><li><a href="../lessons/complex-conformal.html"><span class="lesson-number">5.1</span><span>保角映射与 Möbius 变换</span></a></li><li><a href="../lessons/complex-harmonic.html"><span class="lesson-number">5.2</span><span>调和函数、调和共轭与边值问题</span></a></li></ol></details><details><summary>第 6 章 · 全纯函数的整体性质</summary><ol class="contents"><li><a href="../lessons/complex-argument-principle.html"><span class="lesson-number">6.1</span><span>辐角原理、绕数与零点重数</span></a></li><li><a href="../lessons/complex-rouche.html"><span class="lesson-number">6.2</span><span>Rouché 定理与零点定位</span></a></li><li><a href="../lessons/complex-continuation.html"><span class="lesson-number">6.3</span><span>恒等定理、解析延拓与分支割线</span></a></li><li><a href="../lessons/complex-global-check.html"><span class="lesson-number">6.4</span><span>围道选择与解析结果验证</span></a></li><li><a href="../lessons/complex-global-check-mastery.html"><span class="lesson-number">6.5</span><span>围道上的稳健零点计数</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">全纯性、单连通性与围道变形</a></li><li><a href="#example">例题 · 同心圆周之间的积分变形</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.2</span> 路径与柯西定理</p>
+        <h1>柯西积分定理与单连通域</h1>
+        <p class="translation" lang="en">(Cauchy&#x27;s integral theorem and simply connected domain)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/complex-contours.html">《复分析》2.1 复曲线积分 (complex line integral)、围道 (contour) 与原函数 (antiderivative)</a></li></ul></section><p><strong>柯西积分定理</strong>　若函数在单连通域上全纯，则每条分片光滑闭路的积分为零。对一条简单闭曲线，更局部的充分条件是函数在曲线及其所包围的整个区域的开邻域上全纯。围道变形只能在函数保持全纯的区域内进行。</p>
+<section class="topic" id="method"><h2>全纯性、单连通性与围道变形</h2><p>当围道间的变形始终避开奇点，两围道积分保持相同。若区域有孔，边界包括内圈，方向须与外圈相反。</p>
+<p>把不能缩到一点的圈与全纯性放在一起看。若在整张圆盘上有全纯函数，其闭曲线积分为零；换成去掉中心的圆盘，函数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>z</mi></mrow></math></span> 在这个域内处处全纯，但单位绕圈给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>i</mi></mrow></math></span>。在环域中可用两条方向相反的圈组成<strong>整个边界</strong>，或沿一条半径切开，两条切缝走向相反，积分相互抵消。这正是比较外圈与内圈时需要条件的地方。</p>
+<p><strong>挖孔后的两条边界</strong>　当区域含一处被排除的点，可在它周围挖去小圆盘。若其余部分全纯，该环形区域的边界积分为零。按一致的正向记大圆与小圆各为逆时针，环形边界却是「大圆减小圆」，故两者积分相等。这项结论允许把积分缩到奇点附近，却不能直接缩成零。对于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>z</mi></mrow></math></span>，圆半径缩小后路径虽变短，函数模却按半径倒数增大，两项正好抵消，积分仍等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>i</mi></mrow></math></span>。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>同心圆周之间的积分变形</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>z</mi></mrow></math></span> 在圆环 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0003C;</mo><mo stretchy="false">&#x0007C;</mo><mi>z</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003C;</mo><mn>3</mn></mrow></math></span> 全纯。比较以原点为中心、半径 1 和 2 的逆时针圆的积分。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>环带边界外圈逆时针、内圈顺时针，域内无奇点，故两逆时针积分之差为零。小圆参数化得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>i</mi></mrow></math></span>，大圆亦同。再把小圆缩到一点将穿越原点，因此不能由此断言为零。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>z</mi></mrow></math></span> 沿逆时针圆 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>z</mi><mo>&#x02212;</mo><mn>2</mn><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span> 的积分，说明这个圆所围区域是否满足 Cauchy 积分定理的条件。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>该圆及内部避开零点，故积分为零。</p>
+</details>
+</section>
+<p>相关应用见<a href="topology-fundamental-group.html">几何与拓扑 5.1</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 柯西积分定理与单连通域</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/complex-contours.html">2.1 复曲线积分、围道与原函数<span>复分析 · 先修</span></a><a class="graph-neighbor" href="../lessons/topology-fundamental-group.html">5.1 同伦、闭路与基本群<span>几何与拓扑 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/complex-cauchy-formula.html">《复分析》3.1 柯西积分公式 (Cauchy&#x27;s integral formula) 与导数估计 (derivative estimate)</a></li><li><a href="../lessons/complex-residues.html">《复分析》4.1 孤立奇点 (isolated singularity)、极点 (pole) 与留数定理 (residue theorem)</a></li><li><a href="../lessons/complex-argument-principle.html">《复分析》6.1 辐角原理 (argument principle)、绕数 (winding number) 与零点重数 (zero multiplicity)</a></li><li><a href="../lessons/topology-fundamental-group.html">《几何与拓扑》5.1 同伦 (homotopy)、闭路 (loop) 与基本群 (fundamental group)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>有孔域上每个全纯函数的闭路积分都非零吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>没有这种结论。有单值原函数的全纯函数仍沿所有闭路积分为零，孔洞只是使自动保证失效。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

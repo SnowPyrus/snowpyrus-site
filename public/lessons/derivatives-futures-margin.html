@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.3 期货、每日盯市与保证金 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 期货、每日盯市与保证金</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-forward-pricing.html">1.2 远期、交割价与持有成本<span>金融衍生品 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-futures-hedging.html">《金融衍生品》1.4 现货敞口的期货套保 (futures hedging)、基差风险 (basis risk) 与最小方差套保比率 (minimum-variance hedge ratio)</a></li><li><a href="../lessons/quantitative-research-2-4.html">《量化研究》2.4 远期 (forward)、期货 (futures)、掉期 (swap) 与保证金 (margin)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/financial-derivatives.html">金融衍生品</a></h2>
+      <details open><summary>第 1 章 · 从合约读出到期支付</summary><ol class="contents"><li><a href="../lessons/derivatives-payoffs.html"><span class="lesson-number">1.1</span><span>标的资产、多头与空头及到期支付</span></a></li><li><a href="../lessons/derivatives-forward-pricing.html"><span class="lesson-number">1.2</span><span>远期、交割价与持有成本</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.3</span><span>期货、每日盯市与保证金</span></a></li><li><a href="../lessons/derivatives-futures-hedging.html"><span class="lesson-number">1.4</span><span>现货敞口的期货套保、基差风险与最小方差套保比率</span></a></li></ol></details><details><summary>第 2 章 · 互换、期权与价格关系</summary><ol class="contents"><li><a href="../lessons/derivatives-swap-pricing.html"><span class="lesson-number">2.1</span><span>利率互换与固定端和浮动端</span></a></li><li><a href="../lessons/derivatives-option-parity.html"><span class="lesson-number">2.2</span><span>看涨期权、看跌期权与看跌–看涨平价</span></a></li><li><a href="../lessons/derivatives-binomial.html"><span class="lesson-number">2.3</span><span>二叉树定价、风险中性概率与提前行权</span></a></li></ol></details><details><summary>第 3 章 · 连续时间定价</summary><ol class="contents"><li><a href="../lessons/derivatives-continuous-hedge.html"><span class="lesson-number">3.1</span><span>几何布朗运动与动态复制</span></a></li><li><a href="../lessons/derivatives-bsm.html"><span class="lesson-number">3.2</span><span>Black–Scholes–Merton 定价与隐含波动率</span></a></li></ol></details><details><summary>第 4 章 · 敏感度、对冲与模型边界</summary><ol class="contents"><li><a href="../lessons/derivatives-greeks.html"><span class="lesson-number">4.1</span><span>希腊字母、Delta 对冲与 Gamma 风险</span></a></li><li><a href="../lessons/derivatives-vol-surface.html"><span class="lesson-number">4.2</span><span>波动率微笑、波动率曲面与模型风险</span></a></li></ol></details><details><summary>第 5 章 · 定价模型、校准与误差检验</summary><ol class="contents"><li><a href="../lessons/derivatives-static-arbitrage-check.html"><span class="lesson-number">5.1</span><span>静态无套利、行权价凸性与价差边界</span></a></li><li><a href="../lessons/derivatives-numerical-pricing.html"><span class="lesson-number">5.2</span><span>定价偏微分方程、有限差分与终端支付</span></a></li><li><a href="../lessons/derivatives-calibration-validation.html"><span class="lesson-number">5.3</span><span>波动率拟合、校准目标与留出报价</span></a></li><li><a href="../lessons/derivatives-model-comparison.html"><span class="lesson-number">5.4</span><span>模型风险、离散对冲误差与价差检验</span></a></li><li><a href="../lessons/derivatives-model-comparison-mastery.html"><span class="lesson-number">5.5</span><span>可成交报价下的蝶式价差</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">逐日盯市与保证金账户</a></li><li><a href="#example">路径依赖的追缴时点</a></li><li><a href="#exercise">期货账户的现金回补</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.3</span> 从合约读出到期支付</p>
+        <h1>期货、每日盯市与保证金</h1>
+        <p class="translation" lang="en">(Futures Margin and Mark-to-Market)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/derivatives-forward-pricing.html">《金融衍生品》1.2 远期 (forward)、交割价 (delivery price) 与持有成本 (cost of carry)</a></li></ul></section><p><strong>期货保证金</strong>　期货（futures）通常按日结算价格变化产生的现金损益，称为逐日盯市（marking to market）。保证金是履约保障，开仓时存入保证金不会让交易者取得与保证金额相同的合约标的。</p>
+<section class="topic" id="method"><h2>逐日盯市与保证金账户</h2><p>一份多头的每日变动保证金为合约乘数乘今日结算价减昨结算价。先记损益，再按既定维持门槛判断追缴及补至何种水平。初始保证金是担保资金，不能当成购买名义本金的价款；具体规则与计息取决于合约和清算安排。</p>
+<p><strong>最终损益与途中资金</strong>　对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 张多头合约，乘数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span>，第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 日现金损益为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mi>m</mi><mo stretchy="false">&#x00028;</mo><msub><mi>F</mi><mi>t</mi></msub><mo>&#x02212;</mo><msub><mi>F</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。忽略利息时，逐日相加等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mi>m</mi><mo stretchy="false">&#x00028;</mo><msub><mi>F</mi><mi>T</mi></msub><mo>&#x02212;</mo><msub><mi>F</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，中间价格逐项抵消。保证金是否曾跌破维持线却取决于整个路径。例如当天先大跌、次日等幅回升，最终累计损益可回到零，第一天仍可能必须追加现金。若交易者因筹不到保证金而平仓，便不能用原计划持有到期的损益描述实际结果。</p>
+<p><strong>资金成本的路径权重</strong>　设两天的盯市现金流依次为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>g</mi><mn>2</mn></msub></mrow></math></span>，第一天的余额到第二天可赚取或需支付一日利率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span>。与交易无关的初始现金另计，则期末新增现金为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mn>1</mn></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>g</mi><mn>2</mn></msub></mrow></math></span>。当两天价格走回原点时，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><msub><mi>g</mi><mn>1</mn></msub></mrow></math></span>，名义盯市损益之和为零，资金成本后的结果为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><msub><mi>g</mi><mn>1</mn></msub></mrow></math></span>。若借款和闲置现金利率还不相同，应按当天余额方向选择利率。这也解释了为什么终点标的价相同的期货持仓，不能不加条件地沿用远期一次交割的现金流表。</p>
+</section><section class="topic" id="example"><h2>路径依赖的追缴时点</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>多头 2 份、乘数 10，开仓价 100，初始账户余额 200、维持线 150，若低于则补回 200。随后结算价 97、102。列出每日盯市损益、追加金额和余额，并区分累计转入金额与交易净利润。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>首日亏 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x000D7;</mo><mn>10</mn><mo>&#x000D7;</mo><mn>3</mn><mo>&#x0003D;</mo><mn>60</mn></mrow></math></span>，余额 140，追加 60 至 200。第二日赚 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x000D7;</mo><mn>10</mn><mo>&#x000D7;</mo><mn>5</mn><mo>&#x0003D;</mo><mn>100</mn></mrow></math></span>，余额 300。扣除累计存入 260，交易净利 40。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>期货账户的现金回补</h2><section class="practice">
+<h3>练习</h3>
+<p>若第二日结算价只反弹到 99，第一日仍已追加保证金，第二日盯市损益、期末余额及两日累计净利润各是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>次日赚 40，余额 240；相对存入 260 总亏 20，等于名义单位 20 乘总价差 −1。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 期货、每日盯市与保证金</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/derivatives-forward-pricing.html">1.2 远期、交割价与持有成本<span>金融衍生品 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-futures-hedging.html">《金融衍生品》1.4 现货敞口的期货套保 (futures hedging)、基差风险 (basis risk) 与最小方差套保比率 (minimum-variance hedge ratio)</a></li><li><a href="../lessons/quantitative-research-2-4.html">《量化研究》2.4 远期 (forward)、期货 (futures)、掉期 (swap) 与保证金 (margin)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么期货与期末一次结算的远期不必同价？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>期货盈亏提前收到或支付，需要再投资或融资；若利率随机且与标的相关，现金时间差会影响初始公平报价。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

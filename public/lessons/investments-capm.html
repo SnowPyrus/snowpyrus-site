@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 市场出清、市场组合与资本资产定价模型中的贝塔和系统性风险 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 市场出清、市场组合与资本资产定价模型中的贝塔和系统性风险</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-equilibrium.html">2.2 无风险资产、资本配置线与切点组合<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-risk-premium.html">4.1 风险溢价与风险分担<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-4-2.html">4.2 市场贝塔估计、超额收益与样本外检验<span>量化研究 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/investments-factors.html">《投资学与资产定价》3.1 套利定价理论 (arbitrage pricing theory, APT)、多因子模型 (multifactor model) 与因子暴露 (factor exposure)</a></li><li><a href="../lessons/corporate-finance-capital-cost.html">《公司金融》3.1 权益成本 (cost of equity)、债务成本 (cost of debt) 与加权平均资本成本 (weighted average cost of capital, WACC)</a></li><li><a href="../lessons/quantitative-research-4-2.html">《量化研究》4.2 市场贝塔估计 (market beta estimation)、超额收益 (excess return) 与样本外检验 (out-of-sample test)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/investments-and-asset-pricing.html">投资学与资产定价</a></h2>
+      <details><summary>第 1 章 · 收益、风险与基准</summary><ol class="contents"><li><a href="../lessons/investments-returns.html"><span class="lesson-number">1.1</span><span>持有期收益、复合收益与基准</span></a></li><li><a href="../lessons/investments-portfolio-variance.html"><span class="lesson-number">1.2</span><span>投资组合、协方差与分散化</span></a></li></ol></details><details open><summary>第 2 章 · 有效前沿与市场风险</summary><ol class="contents"><li><a href="../lessons/investments-efficient-frontier.html"><span class="lesson-number">2.1</span><span>两项风险资产的均值–方差优化与有效前沿</span></a></li><li><a href="../lessons/investments-equilibrium.html"><span class="lesson-number">2.2</span><span>无风险资产、资本配置线与切点组合</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>市场出清、市场组合与资本资产定价模型中的贝塔和系统性风险</span></a></li></ol></details><details><summary>第 3 章 · 多因子与市场证据</summary><ol class="contents"><li><a href="../lessons/investments-factors.html"><span class="lesson-number">3.1</span><span>套利定价理论、多因子模型与因子暴露</span></a></li><li><a href="../lessons/investments-efficiency.html"><span class="lesson-number">3.2</span><span>有效市场假说与行为金融</span></a></li></ol></details><details><summary>第 4 章 · 组合管理与绩效</summary><ol class="contents"><li><a href="../lessons/investments-active-passive.html"><span class="lesson-number">4.1</span><span>指数跟踪、主动权重与再平衡</span></a></li><li><a href="../lessons/investments-performance.html"><span class="lesson-number">4.2</span><span>风险调整绩效、跟踪误差与归因</span></a></li></ol></details><details><summary>第 5 章 · 实证资产定价的模型与检验</summary><ol class="contents"><li><a href="../lessons/investments-factor-regression.html"><span class="lesson-number">5.1</span><span>时间序列回归、因子暴露与定价误差</span></a></li><li><a href="../lessons/investments-cross-sectional-prices.html"><span class="lesson-number">5.2</span><span>Fama–MacBeth 两步回归与风险价格</span></a></li><li><a href="../lessons/investments-model-diagnosis.html"><span class="lesson-number">5.3</span><span>特征与风险暴露、联合检验与模型比较</span></a></li><li><a href="../lessons/investments-empirical-study.html"><span class="lesson-number">5.4</span><span>资产定价报告、误差归因与样本外复核</span></a></li><li><a href="../lessons/investments-empirical-study-mastery.html"><span class="lesson-number">5.5</span><span>风险价格的横截面识别</span></a></li><li><a href="../lessons/investments-sdf-moments.html"><span class="lesson-number">5.6</span><span>选读 · 定价矩条件与广义矩估计</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">市场贝塔与证券市场线</a></li><li><a href="#derivation">市场出清与协方差定价</a></li><li><a href="#example">系统性风险的必要收益率</a></li><li><a href="#exercise">特质波动与贝塔</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.3</span> 有效前沿与市场风险</p>
+        <h1>市场出清、市场组合与资本资产定价模型中的贝塔和系统性风险</h1>
+        <p class="translation" lang="en">(Market Clearing and CAPM Beta)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/investments-equilibrium.html">《投资学与资产定价》2.2 无风险资产 (risk-free asset)、资本配置线 (capital allocation line) 与切点组合 (tangency portfolio)</a></li><li><a href="../lessons/finance-foundations-risk-premium.html">《金融学基础》4.1 风险溢价 (risk premium) 与风险分担 (risk sharing)</a></li></ul></section><p><strong>资本资产定价模型</strong>　CAPM 在同质预期、均值–方差选择以及相容的借贷和交易条件下，将市场组合与投资者共同选择的风险组合联系起来。它对单个证券的预测取决于其对市场组合的边际风险贡献，通常用市场贝塔（market beta）表示。</p>
+<section class="topic" id="method"><h2>市场贝塔与证券市场线</h2><p>在单期均值方差、共同预期、无摩擦及同一无风险借贷利率等假设下，各人风险资产需求同比例，汇总后切点等于按市值加权的市场风险组合。由切点一阶条件得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><msub><mi>R</mi><mi>i</mi></msub><mo stretchy="false">]</mo><mo>&#x02212;</mo><msub><mi>r</mi><mi>f</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003B2;</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">[</mo><msub><mi>R</mi><mi>M</mi></msub><mo stretchy="false">]</mo><mo>&#x02212;</mo><msub><mi>r</mi><mi>f</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B2;</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>R</mi><mi>M</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>M</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。个别资产残差波动可被分散，市场组合须覆盖模型所指的风险资产。</p>
+<p><strong>从组合到证券</strong>　写 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>r</mi><mi>f</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003B1;</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>&#x003B2;</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>M</mi></msub><mo>&#x02212;</mo><msub><mi>r</mi><mi>f</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>e</mi><mi>i</mi></msub></mrow></math></span>，令残差与市场收益不相关。贝塔可由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>R</mi><mi>M</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo>Var</mo><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>M</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 得出。均衡模型进一步要求期望超额收益为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B2;</mi><mi>i</mi></msub><mi>E</mi><mo stretchy="false">[</mo><msub><mi>R</mi><mi>M</mi></msub><mo>&#x02212;</mo><msub><mi>r</mi><mi>f</mi></msub><mo stretchy="false">]</mo></mrow></math></span>，即相容回归的总体截距为零。回归恒等关系本身推不出这个限制。若给资产加一个与市场不相关的零均值噪声，其方差会上升，贝塔与模型预期收益仍保持原值。区分回归定义和经济限制，是检验 CAPM 的起点。</p>
+</section><section class="topic" id="derivation"><h2>市场出清与协方差定价</h2><p>设所有投资者对均值与协方差有相同估计，无摩擦且可按同一无风险利率借贷。在这些条件下，大家持有的风险资产篮子同方向。把每个人的风险资产头寸加起来，就必须等于市场实际供给，因此该方向是市值加权的市场组合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>M</mi></msub></mrow></math></span>。切点的一阶条件给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><msub><mi>R</mi><mi>i</mi></msub><mo stretchy="false">]</mo><mo>&#x02212;</mo><msub><mi>r</mi><mi>f</mi></msub><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003A3;</mi><msub><mi>w</mi><mi>M</mi></msub><msub><mo stretchy="false">&#x00029;</mo><mi>i</mi></msub><mo>&#x0003D;</mo><mi>k</mi><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>R</mi><mi>M</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。再对全市场按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>M</mi></msub></mrow></math></span> 加总得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">[</mo><msub><mi>R</mi><mi>M</mi></msub><mo stretchy="false">]</mo><mo>&#x02212;</mo><msub><mi>r</mi><mi>f</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo>Var</mo><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>M</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，代回就出现贝塔。</p>
+</section><section class="topic" id="example"><h2>系统性风险的必要收益率</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>市场方差 0.04，资产同市场的协方差为 0.06，无风险 2%，市场预期收益 8%。求该资产的市场贝塔和模型要求的预期收益率。它能否保证下一期实际也赚这么多？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>贝塔为 1.5，市场溢价为 6%，模型给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x00025;</mi><mo>&#x0002B;</mo><mn>1.5</mn><mo>&#x000D7;</mo><mn>6</mn><mi>&#x00025;</mi><mo>&#x0003D;</mo><mn>11</mn><mi>&#x00025;</mi></mrow></math></span>。这个 11% 是期望收益要求，一期实际收益还会受公司事件影响。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>特质波动与贝塔</h2><section class="practice">
+<h3>练习</h3>
+<p>若资产收益中加入一个与原有收益及市场收益独立、均值为零且方差大于零的公司特有冲击，资产总方差、市场贝塔和 CAPM 预测的收益率各怎样变化？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>总方差增加了公司特有冲击的方差。新冲击与市场收益独立，资产与市场的协方差仍为 0.06，因此贝塔仍为 1.5，CAPM 预测的期望收益率仍为 11%。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 市场出清、市场组合与资本资产定价模型中的贝塔和系统性风险</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-equilibrium.html">2.2 无风险资产、资本配置线与切点组合<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-risk-premium.html">4.1 风险溢价与风险分担<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-4-2.html">4.2 市场贝塔估计、超额收益与样本外检验<span>量化研究 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/investments-factors.html">《投资学与资产定价》3.1 套利定价理论 (arbitrage pricing theory, APT)、多因子模型 (multifactor model) 与因子暴露 (factor exposure)</a></li><li><a href="../lessons/corporate-finance-capital-cost.html">《公司金融》3.1 权益成本 (cost of equity)、债务成本 (cost of debt) 与加权平均资本成本 (weighted average cost of capital, WACC)</a></li><li><a href="../lessons/quantitative-research-4-2.html">《量化研究》4.2 市场贝塔估计 (market beta estimation)、超额收益 (excess return) 与样本外检验 (out-of-sample test)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>若只用某行业指数作市场代理，负截距能否直接否定 CAPM？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>行业代理遗漏其他风险资产，实测同时检验市场代理、参数估计和 CAPM 本身。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

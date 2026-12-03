@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.2 调度延迟、响应时间与公平性 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.2 调度延迟、响应时间与公平性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-5.html">2.2 调度、响应时间与资源限制<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-5-2.html">5.2 阻塞、缓冲与设备完成<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/os-kernel-lab-report.html">《操作系统》7.5 内核机制实验 (kernel mechanism experiment) 与事件归因 (event attribution)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/operating-systems.html">操作系统</a></h2>
+      <details><summary>第 1 章 · 程序如何向内核请求服务</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-1.html"><span class="lesson-number">1.1</span><span>进程、系统调用与运行环境</span></a></li><li><a href="../lessons/operating-systems-1-2.html"><span class="lesson-number">1.2</span><span>用户态、内核态与陷入</span></a></li><li><a href="../lessons/operating-systems-1-3.html"><span class="lesson-number">1.3</span><span>内核、保护边界与内核结构</span></a></li></ol></details><details><summary>第 2 章 · 进程、调度与实时性</summary><ol class="contents"><li><a href="../lessons/operating-systems-2-1.html"><span class="lesson-number">2.1</span><span>进程状态、创建与等待</span></a></li><li><a href="../lessons/computer-systems-3-5.html"><span class="lesson-number">2.2</span><span>调度、响应时间与资源限制</span></a></li><li><a href="../lessons/computer-systems-3-7.html"><span class="lesson-number">2.3</span><span>抢占、中断与实时调度</span></a></li></ol></details><details><summary>第 3 章 · 线程与同步</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-2.html"><span class="lesson-number">3.1</span><span>线程、并发与共享状态</span></a></li><li><a href="../lessons/operating-systems-3-2.html"><span class="lesson-number">3.2</span><span>互斥锁、条件变量与信号量</span></a></li><li><a href="../lessons/operating-systems-3-3.html"><span class="lesson-number">3.3</span><span>死锁、饥饿与活性</span></a></li><li><a href="../lessons/computer-systems-3-6.html"><span class="lesson-number">3.4</span><span>内存模型、先行发生与原子操作</span></a></li></ol></details><details><summary>第 4 章 · 虚拟内存与地址空间</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-3.html"><span class="lesson-number">4.1</span><span>虚拟内存、地址空间与分页</span></a></li><li><a href="../lessons/operating-systems-4-2.html"><span class="lesson-number">4.2</span><span>缺页、按需分配与页面置换</span></a></li><li><a href="../lessons/operating-systems-4-3.html"><span class="lesson-number">4.3</span><span>写时复制、内存映射与共享页</span></a></li></ol></details><details><summary>第 5 章 · 输入输出、文件与持久化</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-4.html"><span class="lesson-number">5.1</span><span>文件系统、文件描述符与持久化</span></a></li><li><a href="../lessons/operating-systems-5-2.html"><span class="lesson-number">5.2</span><span>阻塞、缓冲与设备完成</span></a></li><li><a href="../lessons/operating-systems-5-3.html"><span class="lesson-number">5.3</span><span>磁盘布局、页缓存与读写策略</span></a></li><li><a href="../lessons/operating-systems-5-4.html"><span class="lesson-number">5.4</span><span>日志、持久性与崩溃恢复</span></a></li></ol></details><details><summary>第 6 章 · 权限、隔离与虚拟化</summary><ol class="contents"><li><a href="../lessons/operating-systems-6-1.html"><span class="lesson-number">6.1</span><span>用户身份、访问权限与进程隔离</span></a></li><li><a href="../lessons/operating-systems-6-2.html"><span class="lesson-number">6.2</span><span>虚拟机、容器与资源配额</span></a></li><li><a href="../lessons/operating-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合练习与系统观测</span></a></li></ol></details><details open><summary>第 7 章 · 内核机制的测量和验证</summary><ol class="contents"><li><a href="../lessons/os-concurrency-invariants.html"><span class="lesson-number">7.1</span><span>临界区不变式、锁顺序与内存可见性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.2</span><span>调度延迟、响应时间与公平性</span></a></li><li><a href="../lessons/os-memory-faults.html"><span class="lesson-number">7.3</span><span>转换后备缓冲区、缺页开销与工作集</span></a></li><li><a href="../lessons/os-crash-consistency.html"><span class="lesson-number">7.4</span><span>崩溃一致性、持久化顺序与日志回放</span></a></li><li><a href="../lessons/os-kernel-lab-report.html"><span class="lesson-number">7.5</span><span>内核机制实验与事件归因</span></a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html"><span class="lesson-number">7.6</span><span>持久化顺序与可重复恢复</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">调度延迟、响应时间与公平性</a></li><li><a href="#method">理想服务份额与就绪队列等待</a></li><li><a href="#mechanism">累计服务偏差与尾部延迟</a></li><li><a href="#example">例题 · 相同处理量的不同等待时间</a></li><li><a href="#exercise">练习 · 加权调度与资源份额</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.2</span> 内核机制的测量和验证</p>
+        <h1>调度延迟、响应时间与公平性</h1>
+        <p class="translation" lang="en">(Scheduling Latency and Fairness)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-3-5.html">《操作系统》2.2 调度 (scheduling)、响应时间 (response time) 与资源限制 (resource limit)</a></li><li><a href="../lessons/operating-systems-5-2.html">《操作系统》5.2 阻塞 (blocking)、缓冲 (buffering) 与设备完成 (device completion)</a></li></ul></section><p><strong>份额与等待</strong>　公平调度可以按一个时间窗内得到的 CPU 服务量定义，响应性则描述某次就绪到实际运行之间经历多久。两个任务在长窗口得到同样多的 CPU，仍可能一个被分散服务、另一个长时间连续等待。评价时应把两种量分别定义。</p>
+<section class="topic" id="concept"><h2>调度延迟、响应时间与公平性</h2><div class="formal definition">
+<h3>定义 7.2.1</h3>
+<p>调度延迟是一次变为可运行到实际运行的等待。公平性须指定权重、观测窗口及活跃集合；总 CPU 份额、尾部等待与首响应各说明不同性质。</p>
+</div>
+<p>调度器能给两个任务相同的总 CPU 份额，同时让其中一个任务长时间等不到首次运行。</p>
+</section><section class="topic" id="method"><h2>理想服务份额与就绪队列等待</h2><p>从轨迹重建每个就绪区间，以运行片长求服务量。连续可运行的加权任务可和理想份额比较；若任务在睡眠，不应把睡眠时间误计为调度器剥夺的 CPU。</p>
+<p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是时刻 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 的可运行集合，任务 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 权重为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>i</mi></msub></mrow></math></span>。在单处理器、按权理想分享的模型中，当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x02208;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 时其瞬时应得比例为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>&#x0002F;</mo><msub><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x02208;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><msub><mi>w</mi><mi>j</mi></msub></mrow></math></span>，对相应时间积分可得理想服务量。若任务因 I/O 睡眠，就不应在这段继续给它计可运行竞争份额。实际获核运行区间之和与理想值之差刻画服务偏差。</p>
+<p>若 A、B 都从 0 到 10 毫秒就绪，先连续运行 A 五毫秒再运行 B 五毫秒，与两者轮流每毫秒交替运行，在窗口末的服务量相同。首次响应、最大连续等待却明显不同。比较公平性时需说明权重、窗口、是否持续就绪，再单独报告延迟的分布或最坏观察值。</p>
+</section><section class="topic" id="mechanism"><h2>累计服务偏差与尾部延迟</h2><p>两个始终就绪、权重分别为 1 和 3 的任务，在 8 毫秒观察窗内理想服务量为 2 与 6。若实际为 3 与 5，相对理想值分别偏离 1 毫秒。即使放长窗口后两者长期份额都正确，低权重任务仍可能出现单次很长的就绪等待，故还应从逐次就绪到再次运行的间隔统计等待分布。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>相同处理量的不同等待时间</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>A、B 在 0 时都就绪，独占单核。先运行 A 六毫秒，再 B 六毫秒，二者均结束。计算两者取得的服务份额与首次响应时间；若每毫秒轮换，首先改变哪个指标？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>12 ms 窗口内各得 6，份额相等。A 首响应 0，B 首响应 6；若交替 1 ms，两者份额仍相等而 B 首响应降为 1。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 加权调度与资源份额</h2><section class="practice">
+<p>任务权重 1 和 3，在均持续就绪且忽略开销的 20 ms 窗口，理想服务量各多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>总权为 4，理想为 5 与 15 ms；报告实际偏差需说明窗口和调度粒度。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.2 调度延迟、响应时间与公平性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-5.html">2.2 调度、响应时间与资源限制<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-5-2.html">5.2 阻塞、缓冲与设备完成<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/os-kernel-lab-report.html">《操作系统》7.5 内核机制实验 (kernel mechanism experiment) 与事件归因 (event attribution)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何只发布平均响应会漏掉不公平？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>极少数请求可等待很久却对平均影响有限。按任务或类别报告分位数、最大连续就绪等待及样本量更能定位谁在等待。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

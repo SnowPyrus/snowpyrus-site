@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.3 布朗运动、简单过程的随机积分与扩散模型 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 布朗运动、简单过程的随机积分与扩散模型</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-10-4.html">4.1 测度概率与条件期望<span>随机过程 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-7-3.html">3.1 时间积分与欧拉法<span>微分方程与动力系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-ito.html">《随机过程》4.4 Itô 公式 (Itô&#x27;s formula)、二次变差 (quadratic variation) 与 Euler–Maruyama 方法 (Euler–Maruyama method)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/stochastic-processes.html">随机过程</a></h2>
+      <details><summary>第 1 章 · 状态转移与长期分布</summary><ol class="contents"><li><a href="../lessons/mathematics-10-1.html"><span class="lesson-number">1.1</span><span>随机过程、马尔可夫链与平稳分布</span></a></li><li><a href="../lessons/stochastic-chain-classes.html"><span class="lesson-number">1.2</span><span>互通类、首次到达时间与周期性对有限链分布收敛的影响</span></a></li></ol></details><details><summary>第 2 章 · 随机到达与排队</summary><ol class="contents"><li><a href="../lessons/mathematics-10-2.html"><span class="lesson-number">2.1</span><span>泊松过程与排队模型</span></a></li><li><a href="../lessons/stochastic-birth-death.html"><span class="lesson-number">2.2</span><span>连续时间马尔可夫链、生成矩阵与生灭过程</span></a></li></ol></details><details><summary>第 3 章 · 时间序列里的依赖</summary><ol class="contents"><li><a href="../lessons/mathematics-10-6.html"><span class="lesson-number">3.1</span><span>宽平稳、自协方差与单位根</span></a></li><li><a href="../lessons/stochastic-autocorrelation.html"><span class="lesson-number">3.2</span><span>自相关函数与白噪声</span></a></li></ol></details><details open><summary>第 4 章 · 信息、鞅与连续时间</summary><ol class="contents"><li><a href="../lessons/mathematics-10-4.html"><span class="lesson-number">4.1</span><span>测度概率与条件期望</span></a></li><li><a href="../lessons/stochastic-martingale.html"><span class="lesson-number">4.2</span><span>滤过、适应过程与鞅</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>布朗运动、简单过程的随机积分与扩散模型</span></a></li><li><a href="../lessons/stochastic-ito.html"><span class="lesson-number">4.4</span><span>Itô 公式、二次变差与 Euler–Maruyama 方法</span></a></li></ol></details><details><summary>第 5 章 · 鞅、停时与连续时间模型</summary><ol class="contents"><li><a href="../lessons/stochastic-stopping.html"><span class="lesson-number">5.1</span><span>停时、可选停止定理与一致可积</span></a></li><li><a href="../lessons/stochastic-generator.html"><span class="lesson-number">5.2</span><span>无穷小生成元与转移半群</span></a></li><li><a href="../lessons/stochastic-ito-isometry.html"><span class="lesson-number">5.3</span><span>Itô 积分、Itô 等距与二次变差</span></a></li><li><a href="../lessons/stochastic-sde-convergence.html"><span class="lesson-number">5.4</span><span>随机微分方程、强收敛与弱收敛</span></a></li><li><a href="../lessons/stochastic-model-check.html"><span class="lesson-number">5.5</span><span>扩散验证与蒙特卡罗误差</span></a></li><li><a href="../lessons/stochastic-model-check-mastery.html"><span class="lesson-number">5.6</span><span>吸收边界的首次到达</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">布朗增量与简单过程的随机积分</a></li><li><a href="#example">例题 · 可预测暴露下的离散积分</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.3</span> 信息、鞅与连续时间</p>
+        <h1>布朗运动、简单过程的随机积分与扩散模型</h1>
+        <p class="translation" lang="en">(Brownian motion, stochastic integrals of simple processes, and diffusion models)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-10-4.html">《随机过程》4.1 测度概率 (measure-theoretic probability) 与条件期望 (conditional expectation)</a></li><li><a href="../lessons/mathematics-7-3.html">《微分方程与动力系统》3.1 时间积分 (time integration) 与欧拉法 (Euler method)</a></li></ul></section><p><strong>布朗运动</strong>　标准布朗运动从零开始，样本路径以概率一处处连续，互不相交区间的增量独立，且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>t</mi></msub><mo>&#x02212;</mo><msub><mi>W</mi><mi>s</mi></msub><mi>&#x0007E;</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>t</mi><mo>&#x02212;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。长度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 的时间步对应标准差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mi>h</mi></msqrt></mrow></math></span>。累计这些随机增量时，被积过程能使用哪一时刻的信息会改变积分的性质。</p>
+<section class="topic" id="method"><h2>布朗增量与简单过程的随机积分</h2><p><strong>漂移与扩散的量纲</strong>　模型 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>b</mi><mi>t</mi></msub><mi>d</mi><mi>t</mi><mo>&#x0002B;</mo><msub><mi>&#x003C3;</mi><mi>t</mi></msub><mi>d</mi><msub><mi>W</mi><mi>t</mi></msub></mrow></math></span> 将可附加的确定趋势与随机波动分开。对长度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 的一步，若系数在该段固定，增量条件均值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>t</mi></msub><mi>h</mi></mrow></math></span>，条件方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>&#x003C3;</mi><mi>t</mi><mn>2</mn></msubsup><mi>h</mi></mrow></math></span>。因此 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 的单位是状态每单位时间，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C3;</mi></mrow></math></span> 的单位是状态每平方根时间。将两者都乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 会使时间步缩短时的总随机方差错误地消失。</p>
+<p><strong>左端积分与信息限制</strong>　设简单过程在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>t</mi><mrow><mi>i</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="false">]</mo></mrow></math></span> 取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mi>i</mi></msub></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mi>i</mi></msub></mrow></math></span> 已由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>ℱ</mi><mrow><msub><mi>t</mi><mi>i</mi></msub></mrow></msub></mrow></math></span> 决定，并满足相应平方可积条件。Itô 积分定义为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>H</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mrow><msub><mi>t</mi><mrow><mi>i</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub></mrow></msub><mo>&#x02212;</mo><msub><mi>W</mi><mrow><msub><mi>t</mi><mi>i</mi></msub></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。每个未来增量在已知左端信息后均值为零，故积分也有零均值。若改用右端值，例如用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mrow><msub><mi>t</mi><mrow><mi>i</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub></mrow></msub></mrow></math></span> 代替 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mrow><msub><mi>t</mi><mi>i</mi></msub></mrow></msub></mrow></math></span>，两种和式相差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><msub><mi>W</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>，细分时该项趋于总时长，不能视为可忽略的普通 Riemann 误差。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>可预测暴露下的离散积分</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math></span> 为从 0 起的标准布朗运动，在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span> 取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>、在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">]</mo></mrow></math></span> 取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>W</mi><mn>1</mn></msub></mrow></math></span>。写出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>2</mn></msubsup><msub><mi>H</mi><mi>t</mi></msub><mspace width="0.167em" /><mi>d</mi><msub><mi>W</mi><mi>t</mi></msub></mrow></math></span>，并求其均值和二阶矩。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>积分 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo>&#x0003D;</mo><msub><mi>W</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>W</mi><mn>1</mn></msub><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>W</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。给定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mn>1</mn></msub></mrow></math></span> 后，第二段增量独立且均值零、方差一，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mi>I</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。交叉项均值零，二阶矩为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><msubsup><mi>W</mi><mn>1</mn><mn>2</mn></msubsup><mo>&#x0002B;</mo><mi>E</mi><msubsup><mi>W</mi><mn>1</mn><mn>2</mn></msubsup><mi>E</mi><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>W</mi><mn>1</mn></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0003D;</mo><mn>2</mn></mrow></math></span>。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若第二段改为恒定系数 3，积分二阶矩是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>两段独立、方差各 1，得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002B;</mo><msup><mn>3</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>10</mn></mrow></math></span>。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 布朗运动、简单过程的随机积分与扩散模型</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-10-4.html">4.1 测度概率与条件期望<span>随机过程 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-7-3.html">3.1 时间积分与欧拉法<span>微分方程与动力系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-ito.html">《随机过程》4.4 Itô 公式 (Itô&#x27;s formula)、二次变差 (quadratic variation) 与 Euler–Maruyama 方法 (Euler–Maruyama method)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何不能用本段末端增量的符号作为本段持仓并沿用零均值结论？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>系数看到了即将乘上的噪声，乘积可能成为非负的绝对增量，破坏起点可测与条件零均值。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

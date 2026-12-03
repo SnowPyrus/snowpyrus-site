@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10.2 适配基准、匹配预算与性能遗忘 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">10.2 适配基准、匹配预算与性能遗忘</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/deep-learning-lora-analysis.html">10.1 低秩适配与秩约束<span>深度学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/ml-grouped-temporal-validation.html">8.1 分组验证、时序验证与嵌套评估<span>机器学习 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/deep-learning-training-report.html">《深度学习》10.3 训练复现报告 (training reproducibility report) 与失效区间 (failure regime)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/deep-learning.html">深度学习</a></h2>
+      <details><summary>第 1 章 · 从数据到可训练的模型</summary><ol class="contents"><li><a href="../lessons/deep-learning-1-1.html"><span class="lesson-number">1.1</span><span>张量、形状与批次</span></a></li><li><a href="../lessons/deep-learning-1-2.html"><span class="lesson-number">1.2</span><span>计算图与前向传播</span></a></li><li><a href="../lessons/deep-learning-1-3.html"><span class="lesson-number">1.3</span><span>训练循环、交叉熵与基线</span></a></li></ol></details><details><summary>第 2 章 · 从线性模型到深层网络</summary><ol class="contents"><li><a href="../lessons/deep-learning-2-1.html"><span class="lesson-number">2.1</span><span>多层感知机与激活函数</span></a></li><li><a href="../lessons/deep-learning-2-2.html"><span class="lesson-number">2.2</span><span>反向传播与自动微分</span></a></li><li><a href="../lessons/deep-learning-2-3.html"><span class="lesson-number">2.3</span><span>小批量随机梯度下降</span></a></li></ol></details><details><summary>第 3 章 · 深层网络怎样训练稳定</summary><ol class="contents"><li><a href="../lessons/deep-learning-3-1.html"><span class="lesson-number">3.1</span><span>初始化与梯度消失</span></a></li><li><a href="../lessons/deep-learning-3-2.html"><span class="lesson-number">3.2</span><span>归一化与残差连接</span></a></li><li><a href="../lessons/deep-learning-3-3.html"><span class="lesson-number">3.3</span><span>动量、自适应优化器与学习率计划</span></a></li><li><a href="../lessons/deep-learning-3-4.html"><span class="lesson-number">3.4</span><span>权重衰减、随机失活与早停</span></a></li><li><a href="../lessons/deep-learning-3-5.html"><span class="lesson-number">3.5</span><span>训练诊断、基线与学习曲线</span></a></li></ol></details><details><summary>第 4 章 · 图像与空间结构</summary><ol class="contents"><li><a href="../lessons/deep-learning-4-1.html"><span class="lesson-number">4.1</span><span>卷积、填充与感受野</span></a></li><li><a href="../lessons/deep-learning-4-2.html"><span class="lesson-number">4.2</span><span>卷积神经网络与特征层次</span></a></li><li><a href="../lessons/deep-learning-4-3.html"><span class="lesson-number">4.3</span><span>检测、分割与交并比</span></a></li></ol></details><details><summary>第 5 章 · 序列、注意力与 Transformer</summary><ol class="contents"><li><a href="../lessons/deep-learning-5-1.html"><span class="lesson-number">5.1</span><span>词元、嵌入与序列建模</span></a></li><li><a href="../lessons/deep-learning-5-2.html"><span class="lesson-number">5.2</span><span>循环神经网络与门控</span></a></li><li><a href="../lessons/deep-learning-5-3.html"><span class="lesson-number">5.3</span><span>自注意力、位置编码与掩码</span></a></li><li><a href="../lessons/deep-learning-5-4.html"><span class="lesson-number">5.4</span><span>编码器、解码器与 Transformer</span></a></li><li><a href="../lessons/deep-learning-5-5.html"><span class="lesson-number">5.5</span><span>长上下文、位置外推与注意力开销</span></a></li><li><a href="../lessons/deep-learning-5-6.html"><span class="lesson-number">5.6</span><span>混合专家、稀疏路由与负载均衡</span></a></li></ol></details><details><summary>第 6 章 · 表示学习、预训练与适配</summary><ol class="contents"><li><a href="../lessons/deep-learning-6-1.html"><span class="lesson-number">6.1</span><span>自监督学习与预训练目标</span></a></li><li><a href="../lessons/deep-learning-6-2.html"><span class="lesson-number">6.2</span><span>对比学习与多模态表示</span></a></li><li><a href="../lessons/deep-learning-6-3.html"><span class="lesson-number">6.3</span><span>迁移学习、微调与参数高效适配</span></a></li><li><a href="../lessons/deep-learning-6-4.html"><span class="lesson-number">6.4</span><span>图神经网络与消息传递</span></a></li><li><a href="../lessons/deep-learning-6-5.html"><span class="lesson-number">6.5</span><span>视觉语言模型与跨模态融合</span></a></li><li><a href="../lessons/deep-learning-6-6.html"><span class="lesson-number">6.6</span><span>语音与音频建模、声学特征与离散编码</span></a></li><li><a href="../lessons/deep-learning-6-7.html"><span class="lesson-number">6.7</span><span>开放权重、许可证与适配复现</span></a></li></ol></details><details><summary>第 7 章 · 深度生成模型</summary><ol class="contents"><li><a href="../lessons/deep-learning-7-1.html"><span class="lesson-number">7.1</span><span>自回归生成与解码策略</span></a></li><li><a href="../lessons/deep-learning-7-2.html"><span class="lesson-number">7.2</span><span>变分自编码器与隐变量</span></a></li><li><a href="../lessons/deep-learning-7-3.html"><span class="lesson-number">7.3</span><span>生成对抗网络与模式崩塌</span></a></li><li><a href="../lessons/deep-learning-7-4.html"><span class="lesson-number">7.4</span><span>扩散模型与条件生成</span></a></li><li><a href="../lessons/deep-learning-7-5.html"><span class="lesson-number">7.5</span><span>生成评估与对照实验</span></a></li><li><a href="../lessons/deep-learning-7-6.html"><span class="lesson-number">7.6</span><span>测试时计算与推理预算</span></a></li><li><a href="../lessons/deep-learning-7-7.html"><span class="lesson-number">7.7</span><span>归一化流与似然建模</span></a></li></ol></details><details><summary>第 8 章 · 人类偏好、对齐与发布评估</summary><ol class="contents"><li><a href="../lessons/deep-learning-8-1.html"><span class="lesson-number">8.1</span><span>监督指令微调与偏好数据</span></a></li><li><a href="../lessons/deep-learning-8-2.html"><span class="lesson-number">8.2</span><span>奖励建模与奖励过度优化</span></a></li><li><a href="../lessons/deep-learning-8-3.html"><span class="lesson-number">8.3</span><span>人类反馈强化学习与近端策略优化</span></a></li><li><a href="../lessons/deep-learning-8-4.html"><span class="lesson-number">8.4</span><span>直接偏好优化与固定偏好数据</span></a></li><li><a href="../lessons/deep-learning-8-5.html"><span class="lesson-number">8.5</span><span>对齐评估、拒答质量与风险缓解</span></a></li></ol></details><details><summary>第 9 章 · 训练稳定性与尺度实验</summary><ol class="contents"><li><a href="../lessons/deep-learning-gradient-propagation.html"><span class="lesson-number">9.1</span><span>梯度传播、残差支路与激活方差</span></a></li><li><a href="../lessons/deep-learning-precision.html"><span class="lesson-number">9.2</span><span>混合精度、损失缩放与数值溢出</span></a></li><li><a href="../lessons/deep-learning-scale-design.html"><span class="lesson-number">9.3</span><span>训练尺度规律、参数规模与计算预算</span></a></li></ol></details><details open><summary>第 10 章 · 参数高效适配与发布前复查</summary><ol class="contents"><li><a href="../lessons/deep-learning-lora-analysis.html"><span class="lesson-number">10.1</span><span>低秩适配与秩约束</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">10.2</span><span>适配基准、匹配预算与性能遗忘</span></a></li><li><a href="../lessons/deep-learning-training-report.html"><span class="lesson-number">10.3</span><span>训练复现报告与失效区间</span></a></li><li><a href="../lessons/deep-learning-training-report-mastery.html"><span class="lesson-number">10.4</span><span>输入分布下的低秩适配</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">匹配预算、成对差异与旧任务保留</a></li><li><a href="#example">例题 · 旧任务性能门槛下的适配器选择</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>10.2</span> 参数高效适配与发布前复查</p>
+        <h1>适配基准、匹配预算与性能遗忘</h1>
+        <p class="translation" lang="en">(adaptation benchmark, matched budget, and forgetting)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/deep-learning-lora-analysis.html">《深度学习》10.1 低秩适配 (low-rank adaptation, LoRA) 与秩约束 (rank constraint)</a></li><li><a href="../lessons/ml-grouped-temporal-validation.html">《机器学习》8.1 分组验证 (grouped validation)、时序验证 (temporal validation) 与嵌套评估 (nested evaluation)</a></li></ul></section><p><strong>适配基准</strong>　适配基准（adaptation benchmark）比较模型在新任务获得的增益以及在原任务出现的性能变化。匹配预算（matched budget）须明确约束的是可训练参数数目、有效训练词元、设备时间还是调参次数，几种约束不能自动互换。</p>
+<section class="topic" id="method"><h2>匹配预算、成对差异与旧任务保留</h2><p><strong>配对估计</strong>　对同一组提示，设模型改动前后每题得分为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mi>i</mi></msub></mrow></math></span>，平均增益为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>b</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。按题作差可保留同一提示造成的相关性。新任务与旧任务应分别计算此差并说明越大越好或越小越好。若有多个独立训练种子，应报告种子间变动。同一个训练结果多次换提示并不能估计重新训练的方差。选择适配器时还需遵守预设的旧能力下限，评价集不参与选择。</p>
+<p><strong>预算比较的交叉情形</strong>　适配器 A 可只修改一百万参数，但若试验二十个种子与多套学习率，总训练消耗未必小于修改两百万参数、只训练一次的 B。相反，若部署限制是每个客户可存的增量大小，总调参时间就不是唯一资源。应将限制写成可核查的规则，如“同一数据快照、相同训练词元数、每法三次选参”，并给出超出这些条件时不作比较的性能维度。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>旧任务性能门槛下的适配器选择</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>模型的旧任务/新任务得分依次为：基础模型 80/50，A 为 77/71，B 为 79/68。训练预算相同，发布要求旧任务最多降 2 点。算出 A、B 的新任务增益和旧任务损失，判断哪些候选满足这个发布要求。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>A 新增 21 点但旧降 3，越过约束；B 新增 18 且旧降 1，按预设规则只有 B 达标。若样本少，还应在同一提示集上核验差值的不确定性，再作发布决定。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若 B 用了 A 两倍的训练词元，能继续说它们是词元等预算比较吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能，须重新匹配或明确比较的是实际配置，并列出词元与成本差。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">10.2 适配基准、匹配预算与性能遗忘</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/deep-learning-lora-analysis.html">10.1 低秩适配与秩约束<span>深度学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/ml-grouped-temporal-validation.html">8.1 分组验证、时序验证与嵌套评估<span>机器学习 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/deep-learning-training-report.html">《深度学习》10.3 训练复现报告 (training reproducibility report) 与失效区间 (failure regime)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>旧分下降是否必定意味着网络永久丢失了对应知识？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>评估下降是可观察行为，可能来自输出格式、提示适配或表示变化。进一步探针和受控复测才能区分原因。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

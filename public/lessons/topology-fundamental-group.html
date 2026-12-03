@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 同伦、闭路与基本群 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 同伦、闭路与基本群</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/topology-maps.html">2.1 连续映射、同胚与商拓扑<span>几何与拓扑 · 先修</span></a><a class="graph-neighbor" href="../lessons/topology-connected-compact.html">2.2 连通性、紧致性与 Hausdorff 性<span>几何与拓扑 · 先修</span></a><a class="graph-neighbor" href="../lessons/complex-cauchy-theorem.html">2.2 柯西积分定理与单连通域<span>复分析 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/complex-cauchy-theorem.html">《复分析》2.2 柯西积分定理 (Cauchy&#x27;s integral theorem) 与单连通域 (simply connected domain)</a></li><li><a href="../lessons/complex-continuation.html">《复分析》6.3 恒等定理 (identity theorem)、解析延拓 (analytic continuation) 与分支割线 (branch cut)</a></li><li><a href="../lessons/geometry-topology-check.html">《几何与拓扑》6.5 不变量对照 (invariant comparison) 与曲面验证 (surface verification)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/geometry-and-topology.html">几何与拓扑</a></h2>
+      <details><summary>第 1 章 · 怎样描述一个空间</summary><ol class="contents"><li><a href="../lessons/topology-spaces.html"><span class="lesson-number">1.1</span><span>拓扑空间、开集与度量拓扑</span></a></li><li><a href="../lessons/topology-bases.html"><span class="lesson-number">1.2</span><span>拓扑基、子空间拓扑与积拓扑</span></a></li></ol></details><details><summary>第 2 章 · 连续、粘接与整体性质</summary><ol class="contents"><li><a href="../lessons/topology-maps.html"><span class="lesson-number">2.1</span><span>连续映射、同胚与商拓扑</span></a></li><li><a href="../lessons/topology-connected-compact.html"><span class="lesson-number">2.2</span><span>连通性、紧致性与 Hausdorff 性</span></a></li></ol></details><details><summary>第 3 章 · 曲线、曲面与坐标</summary><ol class="contents"><li><a href="../lessons/geometry-parametrization.html"><span class="lesson-number">3.1</span><span>参数曲线、曲面与坐标图</span></a></li><li><a href="../lessons/geometry-tangent-metric.html"><span class="lesson-number">3.2</span><span>切空间、诱导度量与弧长</span></a></li></ol></details><details><summary>第 4 章 · 曲率与最短路径</summary><ol class="contents"><li><a href="../lessons/geometry-curvature.html"><span class="lesson-number">4.1</span><span>曲率、主曲率与高斯曲率</span></a></li><li><a href="../lessons/geometry-geodesics.html"><span class="lesson-number">4.2</span><span>测地线与测地距离</span></a></li></ol></details><details open><summary>第 5 章 · 从变形到拓扑不变量</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>同伦、闭路与基本群</span></a></li><li><a href="../lessons/topology-euler-characteristic.html"><span class="lesson-number">5.2</span><span>三角剖分与欧拉示性数</span></a></li><li><a href="../lessons/topology-polygon-cells.html"><span class="lesson-number">5.3</span><span>多边形粘合与胞腔分解</span></a></li></ol></details><details><summary>第 6 章 · 从局部曲率到整体不变量</summary><ol class="contents"><li><a href="../lessons/topology-chain-complex.html"><span class="lesson-number">6.1</span><span>定向单形、边界算子与链复形</span></a></li><li><a href="../lessons/topology-homology.html"><span class="lesson-number">6.2</span><span>单纯同调、循环与边界</span></a></li><li><a href="../lessons/geometry-curvature-forms.html"><span class="lesson-number">6.3</span><span>曲面定向、曲率形式与测地曲率</span></a></li><li><a href="../lessons/geometry-gauss-bonnet.html"><span class="lesson-number">6.4</span><span>Gauss–Bonnet 定理与 Euler 示性数</span></a></li><li><a href="../lessons/geometry-topology-check.html"><span class="lesson-number">6.5</span><span>不变量对照与曲面验证</span></a></li><li><a href="../lessons/geometry-topology-check-mastery.html"><span class="lesson-number">6.6</span><span>同调中的定向与挠元</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">闭路同伦与基本群运算</a></li><li><a href="#example">例题 · 反向绕行的同伦类</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 从变形到拓扑不变量</p>
+        <h1>同伦、闭路与基本群</h1>
+        <p class="translation" lang="en">(homotopy, loop, and fundamental group)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/topology-maps.html">《几何与拓扑》2.1 连续映射 (continuous map)、同胚 (homeomorphism) 与商拓扑 (quotient topology)</a></li><li><a href="../lessons/topology-connected-compact.html">《几何与拓扑》2.2 连通性 (connectedness)、紧致性 (compactness) 与 Hausdorff 性 (Hausdorff property)</a></li></ul></section><p><strong>基本群</strong>　选定基点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math></span>，把所有从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math></span> 出发又返回它的连续路径按固定端点的同伦分类。类的乘法是先后行走，单位为常值路径，逆元为倒向路径。所得群 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mn>1</mn></msub><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0002C;</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 记录哪些环绕无法在空间内部连续收缩。</p>
+<section class="topic" id="method"><h2>闭路同伦与基本群运算</h2><p>圆的覆盖映射 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x021A6;</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>i</mi><mi>t</mi></mrow></msup></mrow></math></span> 可把基于 1 的闭路提升到从 0 出发的实数路径。终点是整数，称绕数；同伦不改终点，连接使整数相加，从而 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>π</mi><mn>1</mn></msub><mo stretchy="false">(</mo><msup><mi>S</mi><mn>1</mn></msup><mo stretchy="false">)</mo><mo>≅</mo><mi>ℤ</mi></mrow></math></span>。</p>
+<p><strong>圆上的绕数</strong>　对圆上的闭路，可以从一个给定起始角度连续提升为实值角函数。结束角度与起始角度的差是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>k</mi></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 为整数。固定端点的连续同伦不改变这个整数，而连接两条闭路时角度差相加。反过来，绕数相同的圆上闭路可用提升后的角函数作线性插值形成同伦，故圆的基本群同构于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℤ</mi></mrow></math></span>。若允许路径穿过圆所围盘的内部，标准一次绕行就能收缩，说明不变量取决于允许变形所在的空间。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>反向绕行的同伦类</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>先逆时针绕单位圆 3 次，随后顺时针绕 2 次。求基本群元素，并判断在圆内或圆上能否缩成一点。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>提升路径总位移为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>&#x02212;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，故在圆上属于生成元，不能缩成常值。若允许整个闭圆盘作为空间，可把环填入内部并保持基点作收缩；圆盘是凸集，线性向基点变形即给同伦。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>将闭路放在去心平面，绕数为 1 的结论改变吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不变。去心平面沿径向形变收缩到单位圆，所以其基本群仍为整数。</p>
+</details>
+</section>
+<p>相关应用见<a href="complex-cauchy-theorem.html">复分析 2.2</a>。</p>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 同伦、闭路与基本群</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/topology-maps.html">2.1 连续映射、同胚与商拓扑<span>几何与拓扑 · 先修</span></a><a class="graph-neighbor" href="../lessons/topology-connected-compact.html">2.2 连通性、紧致性与 Hausdorff 性<span>几何与拓扑 · 先修</span></a><a class="graph-neighbor" href="../lessons/complex-cauchy-theorem.html">2.2 柯西积分定理与单连通域<span>复分析 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/complex-cauchy-theorem.html">《复分析》2.2 柯西积分定理 (Cauchy&#x27;s integral theorem) 与单连通域 (simply connected domain)</a></li><li><a href="../lessons/complex-continuation.html">《复分析》6.3 恒等定理 (identity theorem)、解析延拓 (analytic continuation) 与分支割线 (branch cut)</a></li><li><a href="../lessons/geometry-topology-check.html">《几何与拓扑》6.5 不变量对照 (invariant comparison) 与曲面验证 (surface verification)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何声明闭路可缩时必须指明所处空间？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>允许的同伦只能经过该空间中的点。填补或保留孔洞会改变可以实施的变形。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

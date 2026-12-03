@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.2 预写日志、重做与撤销 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 预写日志、重做与撤销</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-6-4.html">5.1 存储引擎与故障恢复<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/database-buffer-pool.html">2.2 缓冲池、脏页与页替换<span>数据库系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-5-4.html">《操作系统》5.4 日志 (journaling)、持久性 (durability) 与崩溃恢复 (crash recovery)</a></li><li><a href="../lessons/os-crash-consistency.html">《操作系统》7.4 崩溃一致性 (crash consistency)、持久化顺序 (persistence ordering) 与日志回放 (journal replay)</a></li><li><a href="../lessons/database-capstone.html">《数据库系统》6.3 性能实验 (performance experiment) 与正确性校验 (correctness check)</a></li><li><a href="../lessons/database-aries.html">《数据库系统》7.3 ARIES 恢复算法 (ARIES recovery)、日志序列号 (log sequence number, LSN) 与补偿日志记录 (compensation log record)</a></li><li><a href="../lessons/distributed-atomic-commit.html">《分布式系统》5.2 原子提交 (atomic commit) 与两阶段提交 (two-phase commit, 2PC)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
+      <details><summary>第 1 章 · 从业务记录到关系查询</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-1.html"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="../lessons/database-relational-algebra.html"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="../lessons/computer-systems-6-7.html"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="../lessons/database-pages.html"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="../lessons/database-buffer-pool.html"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details><summary>第 3 章 · 查询怎样执行并选计划</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="../lessons/database-operators.html"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-3.html"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="../lessons/database-serializability.html"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="../lessons/database-locking.html"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="../lessons/computer-systems-6-5.html"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details open><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-4.html"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="../lessons/database-capstone.html"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="../lessons/database-snapshot-isolation.html"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="../lessons/database-aries.html"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="../lessons/database-engine-evidence.html"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="../lessons/database-engine-evidence-mastery.html"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">预写日志、重做与撤销</a></li><li><a href="#method">日志持久边界、数据页与提交确认</a></li><li><a href="#mechanism">写回次序的崩溃检查</a></li><li><a href="#example">例题 · 预写日志的持久化边界</a></li><li><a href="#exercise">练习 · 组提交的延迟与吞吐量</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.2</span> 持久化与故障恢复</p>
+        <h1>预写日志、重做与撤销</h1>
+        <p class="translation" lang="en">(Write Ahead Logging Redo and Undo)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-6-4.html">《数据库系统》5.1 存储引擎 (storage engine) 与故障恢复 (crash recovery)</a></li><li><a href="../lessons/database-buffer-pool.html">《数据库系统》2.2 缓冲池 (buffer pool)、脏页 (dirty page) 与页替换 (page replacement)</a></li></ul></section><p><strong>预写纪律</strong>　预写日志（write-ahead logging，WAL）约束的是日志和数据页进入稳定存储的先后。若修改过的页可先于描述该修改的日志持久化，崩溃后就可能看到一个发生过却无法解释或恢复的变化。把日志先写进内存缓冲，还没有满足这里的持久顺序。</p>
+<section class="topic" id="concept"><h2>预写日志、重做与撤销</h2><div class="formal definition">
+<h3>定义 5.2.1</h3>
+<p>WAL 要求相关日志先于受其保护的脏页持久。向客户确认持久提交前须使对应提交及其所需日志达到规定持久边界。重做重建应存在效果，撤销消除不应存在效果。</p>
+</div>
+<p>日志的价值取决于它比需要它的页更早可靠保存。把日志留在内存再先写出数据页，断电会失去恢复依据。</p>
+</section><section class="topic" id="method"><h2>日志持久边界、数据页与提交确认</h2><p>逐次更新记旧值、新值与顺序号，验证每次页刷写的先决日志，以及提交记录是否有效。具体恢复算法可重复历史再撤销，不能把所有日志简单再执行一遍就结束。</p>
+<p>在一种提供同步持久提交的重做方案中，提交前应使包含所需修改和提交证据的日志前缀持久。之后即使相关数据页尚未写回，恢复者仍能补齐。数据页若提前被换出，其对应更新日志又必须在该页写回前持久。两条顺序作用于不同边界：一条保护提交承诺，另一条保护任何可能落盘的数据页。<a href="https://www.postgresql.org/docs/current/wal-intro.html">PostgreSQL 的 WAL 基本原理</a></p>
+<p>若日志已经解释部分未提交更新是否落页，恢复者还需依照设计判断撤销或版本失效。单有 WAL 术语不能推出所有引擎都逐条执行物理撤销。报告恢复结果时应写清事务是否已确认、哪些版本实际持久以及何种机制使未提交效果对新读者不可见。</p>
+</section><section class="topic" id="mechanism"><h2>写回次序的崩溃检查</h2><p>更新 x=5→8 时先生成能重建该更新的日志记录。脏页若要先于提交刷盘，必须已持久保存所需日志，才能在事务未提交时撤销。提交若对外承诺持久，则在确认之前要使该事务相应提交证据及此前所需日志持久。文件写调用返回顺序未必等于介质持久顺序，所以两端都要按照存储合同安排刷新。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>预写日志的持久化边界</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>初始 x=5；T 记录 5→8，在尚未提交时将 x=8 刷盘后崩溃。刷脏页前必须已有何种持久证据？重启后 x 应是多少，若提交已持久而数据页未刷又该怎样？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>允许此次刷页前须有足以撤销的日志持久。恢复发现 T 未提交，可用旧值把 x 恢复为 5。若提交已持久但页仍为 5，则需能把它重做为 8。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 组提交的延迟与吞吐量</h2><section class="practice">
+<p>三笔提交记录一起被一次可靠刷写，是否违反 WAL？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>只要相关前序日志齐全且每笔均在这次成功持久化之后才获确认，组提交可共享刷写开销。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 预写日志、重做与撤销</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-6-4.html">5.1 存储引擎与故障恢复<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/database-buffer-pool.html">2.2 缓冲池、脏页与页替换<span>数据库系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-5-4.html">《操作系统》5.4 日志 (journaling)、持久性 (durability) 与崩溃恢复 (crash recovery)</a></li><li><a href="../lessons/os-crash-consistency.html">《操作系统》7.4 崩溃一致性 (crash consistency)、持久化顺序 (persistence ordering) 与日志回放 (journal replay)</a></li><li><a href="../lessons/database-capstone.html">《数据库系统》6.3 性能实验 (performance experiment) 与正确性校验 (correctness check)</a></li><li><a href="../lessons/database-aries.html">《数据库系统》7.3 ARIES 恢复算法 (ARIES recovery)、日志序列号 (log sequence number, LSN) 与补偿日志记录 (compensation log record)</a></li><li><a href="../lessons/distributed-atomic-commit.html">《分布式系统》5.2 原子提交 (atomic commit) 与两阶段提交 (two-phase commit, 2PC)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么日志写入操作返回不总等于“持久”？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>数据可能只进入操作系统或设备缓存；所需屏障、刷写及故障模型决定何时真正可用来承诺恢复。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

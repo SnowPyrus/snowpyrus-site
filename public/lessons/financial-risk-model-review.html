@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.4 独立模型验证、模型限制与压力复核 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 独立模型验证、模型限制与压力复核</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/financial-risk-joint-backtesting.html">5.2 覆盖率检验、穿越聚集与联合评分<span>金融风险管理 · 先修</span></a><a class="graph-neighbor" href="../lessons/financial-risk-dependence-stress.html">5.3 尾部依赖、组合集中度与流动性反馈<span>金融风险管理 · 先修</span></a><a class="graph-neighbor" href="../lessons/financial-risk-report.html">4.3 风险归因、事件记录与风险报告<span>金融风险管理 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/financial-risk-management.html">金融风险管理</a></h2>
+      <details><summary>第 1 章 · 识别风险敞口</summary><ol class="contents"><li><a href="../lessons/financial-risk-exposure.html"><span class="lesson-number">1.1</span><span>风险敞口、风险因子与损失分布</span></a></li><li><a href="../lessons/financial-risk-limits.html"><span class="lesson-number">1.2</span><span>风险限额、风险偏好与风险预算</span></a></li></ol></details><details><summary>第 2 章 · 市场风险与尾部</summary><ol class="contents"><li><a href="../lessons/financial-risk-market-measures.html"><span class="lesson-number">2.1</span><span>在险价值与预期尾部损失</span></a></li><li><a href="../lessons/financial-risk-valuation.html"><span class="lesson-number">2.2</span><span>全量重估、敏感度近似与历史模拟</span></a></li></ol></details><details><summary>第 3 章 · 信用与流动性</summary><ol class="contents"><li><a href="../lessons/financial-risk-credit.html"><span class="lesson-number">3.1</span><span>违约概率、违约损失率与违约风险敞口</span></a></li><li><a href="../lessons/financial-risk-credit-portfolio.html"><span class="lesson-number">3.2</span><span>信用组合损失与共同因子：比较相同边际违约概率下两笔贷款的独立违约与相关违约</span></a></li><li><a href="../lessons/financial-risk-liquidity.html"><span class="lesson-number">3.3</span><span>融资流动性、市场流动性与流动性缺口</span></a></li></ol></details><details><summary>第 4 章 · 压力测试、模型风险与治理</summary><ol class="contents"><li><a href="../lessons/financial-risk-stress.html"><span class="lesson-number">4.1</span><span>压力测试与联合情景</span></a></li><li><a href="../lessons/financial-risk-model.html"><span class="lesson-number">4.2</span><span>模型风险、风险回测与操作风险</span></a></li><li><a href="../lessons/financial-risk-report.html"><span class="lesson-number">4.3</span><span>风险归因、事件记录与风险报告</span></a></li></ol></details><details open><summary>第 5 章 · 风险模型的样本外验证</summary><ol class="contents"><li><a href="../lessons/financial-risk-extreme-value.html"><span class="lesson-number">5.1</span><span>超阈值法、广义 Pareto 分布与外推误差</span></a></li><li><a href="../lessons/financial-risk-joint-backtesting.html"><span class="lesson-number">5.2</span><span>覆盖率检验、穿越聚集与联合评分</span></a></li><li><a href="../lessons/financial-risk-dependence-stress.html"><span class="lesson-number">5.3</span><span>尾部依赖、组合集中度与流动性反馈</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>独立模型验证、模型限制与压力复核</span></a></li><li><a href="../lessons/financial-risk-model-review-mastery.html"><span class="lesson-number">5.5</span><span>概率质量点与共同极端损失</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">验证独立性、误差与使用范围</a></li><li><a href="#example">近似模型的适用冲击范围</a></li><li><a href="#exercise">误差抵消与组件复核</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.4</span> 风险模型的样本外验证</p>
+        <h1>独立模型验证、模型限制与压力复核</h1>
+        <p class="translation" lang="en">(Independent Model Validation)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/financial-risk-joint-backtesting.html">《金融风险管理》5.2 覆盖率检验 (coverage test)、穿越聚集 (exceedance clustering) 与联合评分 (joint scoring)</a></li><li><a href="../lessons/financial-risk-dependence-stress.html">《金融风险管理》5.3 尾部依赖 (tail dependence)、组合集中度 (portfolio concentration) 与流动性反馈 (liquidity feedback)</a></li><li><a href="../lessons/financial-risk-report.html">《金融风险管理》4.3 风险归因 (risk attribution)、事件记录 (incident logging) 与风险报告 (risk reporting)</a></li></ul></section><p><strong>模型独立验证</strong>　模型验证（model validation）检查模型在预定用途、数据和市场条件下能否提供足够准确的结果。判断范围应具体到产品、风险因子、冲击幅度和决策阈值。一个能估普通日市值的近似模型，未必能用于大幅跳跃时的增量资本。</p>
+<section class="topic" id="method"><h2>验证独立性、误差与使用范围</h2><p>核问题定义、输入血缘、公式与实现，挑选可手算或有封闭解的测试交易，复查样本外表现和替代模型。预设压力情景并列出允许用途、超限触发与整改期限。模型建造者修复错误后，独立方用原先冻结的测试和新数据再次核验。</p>
+<p><strong>误差分层</strong>　定义精确参考或独立基准为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>V</mi><mo>&#x0002A;</mo></msup></mrow></math></span>，近似值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>V</mi><mi>a</mi></msup></mrow></math></span>，有符号误差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi><mo>&#x0003D;</mo><msup><mi>V</mi><mi>a</mi></msup><mo>&#x02212;</mo><msup><mi>V</mi><mo>&#x0002A;</mo></msup></mrow></math></span>。平均 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi></mrow></math></span> 可发现系统偏差，平均 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>e</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span> 与最大 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>e</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span> 则有助于识别相互抵消的误差。还要按产品期限、价内程度或压力幅度分组，因为总体平均可能被高频简单交易主导。若可接受误差按业务阈值确定，验证样本应含接近该阈值的决策，以检查微小价格误差是否改变实际审批结果。</p>
+</section><section class="topic" id="example"><h2>近似模型的适用冲击范围</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>独立全量重估对小冲击与大冲击分别亏 2.0、20.0 百万，当前线性模型报 1.98、14.0。容许绝对误差上限 0.5 百万。分别检验小冲击和大冲击是否达到容差。当前结果支持把线性模型用于哪些情形？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>小冲击差 0.02，达标；大冲击差 6，未达标。核二阶敞口、可选现金流和基准实现，在经验证的冲击范围内使用近似，外侧应重新全量估值。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>误差抵消与组件复核</h2><section class="practice">
+<h3>练习</h3>
+<p>若已知两个组件的估值误差各为 3 百万、方向相反，净组合因误差抵消而过线，单凭组合的合格结果能否批准两个组件分别使用？还需要检验什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>总误差偶然抵消，组件测试失败。应修复或限制相关业务用途，不能仅凭净组合过线批准。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 独立模型验证、模型限制与压力复核</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/financial-risk-joint-backtesting.html">5.2 覆盖率检验、穿越聚集与联合评分<span>金融风险管理 · 先修</span></a><a class="graph-neighbor" href="../lessons/financial-risk-dependence-stress.html">5.3 尾部依赖、组合集中度与流动性反馈<span>金融风险管理 · 先修</span></a><a class="graph-neighbor" href="../lessons/financial-risk-report.html">4.3 风险归因、事件记录与风险报告<span>金融风险管理 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么交叉检查同一段代码的两个界面不算独立复算？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>它们可能共享相同公式或数据错误，应提供独立实现、手算或外部可验证的参照。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

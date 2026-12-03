@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.2 分岔、鞍结分岔与稳定分支 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 分岔、鞍结分岔与稳定分支</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ode-linearization-proof.html">5.1 双曲平衡点与线性化<span>微分方程与动力系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-6.html">4.2 海森矩阵与多元泰勒展开<span>微积分 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/differential-equations.html">微分方程与动力系统</a></h2>
+      <details><summary>第 1 章 · 从变化率到常微分方程</summary><ol class="contents"><li><a href="../lessons/mathematics-7-1.html"><span class="lesson-number">1.1</span><span>常微分方程与初值问题</span></a></li><li><a href="../lessons/ode-linear-equations.html"><span class="lesson-number">1.2</span><span>线性常微分方程、积分因子与初值条件</span></a></li><li><a href="../lessons/ode-existence-uniqueness.html"><span class="lesson-number">1.3</span><span>存在唯一性与 Lipschitz 条件</span></a></li></ol></details><details><summary>第 2 章 · 方程组、相图与稳定性</summary><ol class="contents"><li><a href="../lessons/mathematics-7-2.html"><span class="lesson-number">2.1</span><span>方程组与平衡点</span></a></li><li><a href="../lessons/ode-linear-system-response.html"><span class="lesson-number">2.2</span><span>线性系统、矩阵指数与受迫振子的变参数公式</span></a></li><li><a href="../lessons/ode-stability.html"><span class="lesson-number">2.3</span><span>稳定性、相轨线与李雅普诺夫函数</span></a></li></ol></details><details><summary>第 3 章 · 时间离散与数值稳定性</summary><ol class="contents"><li><a href="../lessons/mathematics-7-3.html"><span class="lesson-number">3.1</span><span>时间积分与欧拉法</span></a></li><li><a href="../lessons/ode-stiffness.html"><span class="lesson-number">3.2</span><span>刚性、显式方法与隐式方法</span></a></li></ol></details><details><summary>第 4 章 · 傅里叶方法与边界条件</summary><ol class="contents"><li><a href="../lessons/mathematics-7-4.html"><span class="lesson-number">4.1</span><span>傅里叶级数与偏微分方程</span></a></li><li><a href="../lessons/mathematics-7-5.html"><span class="lesson-number">4.2</span><span>边值问题与偏微分方程分类</span></a></li><li><a href="../lessons/ode-pde-discretization.html"><span class="lesson-number">4.3</span><span>有限差分与网格收敛</span></a></li></ol></details><details open><summary>第 5 章 · 非线性动力系统与分岔</summary><ol class="contents"><li><a href="../lessons/ode-linearization-proof.html"><span class="lesson-number">5.1</span><span>双曲平衡点与线性化</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.2</span><span>分岔、鞍结分岔与稳定分支</span></a></li><li><a href="../lessons/ode-lyapunov-analysis.html"><span class="lesson-number">5.3</span><span>Lyapunov 直接法与吸引域</span></a></li></ol></details><details><summary>第 6 章 · 弱形式与离散误差</summary><ol class="contents"><li><a href="../lessons/ode-sobolev-weak.html"><span class="lesson-number">6.1</span><span>弱导数、Sobolev 空间与边界条件</span></a></li><li><a href="../lessons/ode-elliptic-existence.html"><span class="lesson-number">6.2</span><span>弱形式、强制性与 Lax–Milgram 定理</span></a></li><li><a href="../lessons/ode-galerkin-error.html"><span class="lesson-number">6.3</span><span>Galerkin 逼近、能量范数与 Céa 引理</span></a></li><li><a href="../lessons/ode-solution-verification.html"><span class="lesson-number">6.4</span><span>弱解验证与离散收敛</span></a></li><li><a href="../lessons/ode-solution-verification-mastery.html"><span class="lesson-number">6.5</span><span>弱解的能量误差</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">平衡分支与鞍结分岔</a></li><li><a href="#example">例题 · 平衡分支的合并</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.2</span> 非线性动力系统与分岔</p>
+        <h1>分岔、鞍结分岔与稳定分支</h1>
+        <p class="translation" lang="en">(bifurcation, saddle-node bifurcation, and stable branch)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/ode-linearization-proof.html">《微分方程与动力系统》5.1 双曲平衡点 (hyperbolic equilibrium) 与线性化 (linearization)</a></li><li><a href="../lessons/mathematics-4-6.html">《微积分》4.2 海森矩阵 (Hessian) 与多元泰勒展开 (multivariate Taylor expansion)</a></li></ul></section><p><strong>参数变化与分岔</strong>　对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>&#x003BC;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，平衡分支解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>&#x003BC;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。简单根处 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>&#x02260;</mo><mn>0</mn></mrow></math></span>，隐函数定理允许把平衡连续地写成参数的局部函数。在一维，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>&#x0003C;</mo><mn>0</mn></mrow></math></span> 表示局部吸引，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 表示排斥。分岔是平衡数目或轨道类型随参数发生定性变化。</p>
+<section class="topic" id="method"><h2>平衡分支与鞍结分岔</h2><p>典型鞍结分岔在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo>&#x0003D;</mo><msub><mi>f</mi><mi>x</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 处满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>&#x02260;</mo><mn>0</mn><mo>&#x0002C;</mo><msub><mi>f</mi><mi>&#x003BC;</mi></msub><mo>&#x02260;</mo><mn>0</mn></mrow></math></span>。局部有两支简单平衡出现或消失。判断临界点本身时须检查两侧流向。</p>
+<p><strong>局部标准形</strong>　取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>&#x003BC;</mi><mo>&#x02212;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math></span>。当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi><mo>&#x0003C;</mo><mn>0</mn></mrow></math></span> 无平衡，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 有一个重根，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 出现 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x000B1;</mi><msqrt><mi>&#x003BC;</mi></msqrt></mrow></math></span> 两支，正根处导数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>2</mn><mi>x</mi><mo>&#x0003C;</mo><mn>0</mn></mrow></math></span> 而负根排斥。此处 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>&#x003BC;</mi></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>2</mn></mrow></math></span> 均非零，代表一般鞍结中参数展开与二阶弯曲两项都真实参与。临界点的向量场 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math></span> 在两侧同向，零点仅从一侧吸引。若只看 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 而不核对参数与高阶导数，便可能把不同类型的分支合并误判为鞍结。</p>
+<p><strong>退化反例</strong>　代入 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>&#x003BC;</mi><mi>x</mi><mo>&#x02212;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math></span>。原点在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 时仍有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo>&#x0003D;</mo><msub><mi>f</mi><mi>x</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，但 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>&#x003BC;</mi></msub><mo>&#x0003D;</mo><mi>x</mi></mrow></math></span> 在原点也为零。平衡为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mi>&#x003BC;</mi></mrow></math></span>，参数穿过零时两支相交并交换稳定性，未像鞍结那样从零支变成两支。仅检查线性化存在零特征值，只能发现常规稳定性判别失效。分岔类型还依赖参数与非线性项的非退化条件。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>平衡分支的合并</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>对标量系统 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>&#x003BC;</mi><mo>&#x02212;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math></span>，分别求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi><mo>&#x0003C;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>&#x003BC;</mi><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>&#x003BC;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 时所有实平衡点，判断每个平衡点吸引或排斥哪一侧的近邻轨线。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>负参数时右侧恒负，无实平衡。正时有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x000B1;</mi><msqrt><mi>&#x003BC;</mi></msqrt></mrow></math></span>；导数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>2</mn><mi>x</mi></mrow></math></span> 表明正支吸引、负支排斥。临界时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math></span>，右侧起点向零，左侧起点向更负方向，所以零仅单侧吸引。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若改为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&#x02212;</mo><mi>&#x003BC;</mi></mrow></math></span>，平衡位置与稳定性如何变？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>位置方程不变，时间方向反转，正支排斥、负支吸引，临界点吸引侧也换边。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.2 分岔、鞍结分岔与稳定分支</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ode-linearization-proof.html">5.1 双曲平衡点与线性化<span>微分方程与动力系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-6.html">4.2 海森矩阵与多元泰勒展开<span>微积分 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>只画平衡位置曲线为什么不足以读出稳定性？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>两系统可有同样的零点集合，动力方向却相反，需导数或相线箭头。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.1 分组验证、时序验证与嵌套评估 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.1 分组验证、时序验证与嵌套评估</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/machine-learning-3-4.html">3.4 过拟合、泛化与数据泄漏<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/machine-learning-6-1.html">6.1 交叉验证与超参数选择，以正则化强度为例<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/machine-learning-risk-evidence.html">7.5 泛化界检验与独立测试误差<span>机器学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ml-metric-selection.html">《机器学习》8.2 成本敏感学习 (cost-sensitive learning)、类别权重 (class weighting) 与阈值选择 (threshold selection)</a></li><li><a href="../lessons/ml-controlled-ablations.html">《机器学习》8.3 消融实验 (ablation study)、交互效应 (interaction effect) 与资源约束 (resource constraint)</a></li><li><a href="../lessons/ml-uncertain-comparison.html">《机器学习》8.4 配对误差 (paired error)、模型选择偏差 (model selection bias) 与失败分析 (failure analysis)</a></li><li><a href="../lessons/ml-professional-handoff-mastery.html">《机器学习》8.6 独立抽样单位 (sampling unit) 与部署风险 (deployment risk)</a></li><li><a href="../lessons/deep-learning-adaptation-benchmark.html">《深度学习》10.2 适配基准 (adaptation benchmark)、匹配预算 (matched budget) 与性能遗忘 (forgetting)</a></li><li><a href="../lessons/quantitative-search-protocol.html">《量化研究》11.1 搜索空间 (search space)、试验登记 (trial registration) 与外层验证 (outer validation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/machine-learning.html">机器学习</a></h2>
+      <details><summary>第 1 章 · 从数据到学习任务</summary><ol class="contents"><li><a href="../lessons/machine-learning-1-1.html"><span class="lesson-number">1.1</span><span>样本、特征与标签</span></a></li><li><a href="../lessons/machine-learning-1-2.html"><span class="lesson-number">1.2</span><span>分类、回归与任务定义</span></a></li><li><a href="../lessons/machine-learning-1-3.html"><span class="lesson-number">1.3</span><span>模型、参数与预测分数</span></a></li><li><a href="../lessons/machine-learning-1-4.html"><span class="lesson-number">1.4</span><span>监督学习、无监督学习与强化学习</span></a></li></ol></details><details><summary>第 2 章 · 模型怎样学习</summary><ol class="contents"><li><a href="../lessons/machine-learning-2-1.html"><span class="lesson-number">2.1</span><span>损失函数、训练目标与经验风险</span></a></li><li><a href="../lessons/machine-learning-2-2.html"><span class="lesson-number">2.2</span><span>参数更新、梯度下降与学习率</span></a></li><li><a href="../lessons/machine-learning-2-3.html"><span class="lesson-number">2.3</span><span>非线性、特征变换与表示能力</span></a></li><li><a href="../lessons/machine-learning-2-4.html"><span class="lesson-number">2.4</span><span>训练、推理与批量预测</span></a></li></ol></details><details><summary>第 3 章 · 从数据准备到独立评估</summary><ol class="contents"><li><a href="../lessons/machine-learning-3-1.html"><span class="lesson-number">3.1</span><span>训练集、验证集与测试集</span></a></li><li><a href="../lessons/machine-learning-3-2.html"><span class="lesson-number">3.2</span><span>特征预处理与流水线</span></a></li><li><a href="../lessons/machine-learning-3-3.html"><span class="lesson-number">3.3</span><span>基线、评估指标与误差代价</span></a></li><li><a href="../lessons/machine-learning-3-4.html"><span class="lesson-number">3.4</span><span>过拟合、泛化与数据泄漏</span></a></li></ol></details><details><summary>第 4 章 · 常用监督模型怎样选</summary><ol class="contents"><li><a href="../lessons/machine-learning-4-1.html"><span class="lesson-number">4.1</span><span>线性回归与逻辑回归，及同一回归样本上的最小二乘、岭回归和 Lasso</span></a></li><li><a href="../lessons/machine-learning-4-2.html"><span class="lesson-number">4.2</span><span>近邻方法、距离与尺度</span></a></li><li><a href="../lessons/machine-learning-4-3.html"><span class="lesson-number">4.3</span><span>决策树、随机森林与提升</span></a></li><li><a href="../lessons/machine-learning-4-4.html"><span class="lesson-number">4.4</span><span>支持向量机、间隔与特征映射</span></a></li></ol></details><details><summary>第 5 章 · 从无标签和少标签数据学习</summary><ol class="contents"><li><a href="../lessons/machine-learning-5-1.html"><span class="lesson-number">5.1</span><span>聚类、距离度量与簇验证</span></a></li><li><a href="../lessons/machine-learning-5-2.html"><span class="lesson-number">5.2</span><span>降维与主成分分析</span></a></li><li><a href="../lessons/machine-learning-5-3.html"><span class="lesson-number">5.3</span><span>异常检测与异常分数</span></a></li><li><a href="../lessons/machine-learning-5-4.html"><span class="lesson-number">5.4</span><span>半监督学习与主动学习</span></a></li></ol></details><details><summary>第 6 章 · 选模型并完成一次可复现实验</summary><ol class="contents"><li><a href="../lessons/machine-learning-6-1.html"><span class="lesson-number">6.1</span><span>交叉验证与超参数选择，以正则化强度为例</span></a></li><li><a href="../lessons/machine-learning-6-2.html"><span class="lesson-number">6.2</span><span>误差分析与学习曲线</span></a></li><li><a href="../lessons/machine-learning-6-3.html"><span class="lesson-number">6.3</span><span>实验复现与对照试验</span></a></li><li><a href="../lessons/machine-learning-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与模型交付</span></a></li></ol></details><details><summary>第 7 章 · 从经验风险到泛化保证</summary><ol class="contents"><li><a href="../lessons/machine-learning-pac.html"><span class="lesson-number">7.1</span><span>概率近似正确学习与样本复杂度</span></a></li><li><a href="../lessons/machine-learning-uniform-convergence.html"><span class="lesson-number">7.2</span><span>一致收敛与超额风险</span></a></li><li><a href="../lessons/machine-learning-vc-dimension.html"><span class="lesson-number">7.3</span><span>打散、VC 维与增长函数</span></a></li><li><a href="../lessons/machine-learning-rademacher.html"><span class="lesson-number">7.4</span><span>Rademacher 复杂度与对称化</span></a></li><li><a href="../lessons/machine-learning-risk-evidence.html"><span class="lesson-number">7.5</span><span>泛化界检验与独立测试误差</span></a></li></ol></details><details open><summary>第 8 章 · 复杂数据条件下的建模证据</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">8.1</span><span>分组验证、时序验证与嵌套评估</span></a></li><li><a href="../lessons/ml-metric-selection.html"><span class="lesson-number">8.2</span><span>成本敏感学习、类别权重与阈值选择</span></a></li><li><a href="../lessons/ml-controlled-ablations.html"><span class="lesson-number">8.3</span><span>消融实验、交互效应与资源约束</span></a></li><li><a href="../lessons/ml-uncertain-comparison.html"><span class="lesson-number">8.4</span><span>配对误差、模型选择偏差与失败分析</span></a></li><li><a href="../lessons/ml-professional-handoff.html"><span class="lesson-number">8.5</span><span>模型交付、可复跑流水线与验收指标</span></a></li><li><a href="../lessons/ml-professional-handoff-mastery.html"><span class="lesson-number">8.6</span><span>独立抽样单位与部署风险</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">分组与时间部署边界</a></li><li><a href="#understanding">外层独立性与内层选择</a></li><li><a href="#example">新站点未来时段的验证</a></li><li><a href="#exercise">既有站点与新增站点</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>8.1</span> 复杂数据条件下的建模证据</p>
+        <h1>分组验证、时序验证与嵌套评估</h1>
+        <p class="translation" lang="en">(Grouped, temporal, and nested validation)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/machine-learning-3-4.html">《机器学习》3.4 过拟合 (overfitting)、泛化 (generalization) 与数据泄漏 (data leakage)</a></li><li><a href="../lessons/machine-learning-6-1.html">《机器学习》6.1 交叉验证 (cross-validation) 与超参数选择，以正则化强度为例</a></li></ul></section><p><strong>部署边界</strong>　分组验证针对新个体或新机构，时序验证针对未来时间段。部署若两者同时变化，例如模型要给从未见过的站点预测未来一季，应让外层测试同时体现所声称的两个外推维度。</p>
+<section class="topic" id="method"><h2>分组与时间部署边界</h2><p>分组验证让同一实体的所有记录处于同一侧；时间验证确保训练信息在评价时点前可知。嵌套验证在外层训练部分再作内层划分选模型，外层测试只评估整个选择流程。若标签来自未来窗口，要防止训练样本的标签跨入验证期。切分条件要随实际部署问题改变。</p>
+<p><strong>交叉设计</strong>　可把测试结果区分为既有站未来、新站同期和新站未来。前两项分别提示时间迁移与站点迁移的难度，第三项直接对应联合部署目标；若新站只有近期数据，两种影响可能无法单独分辨。训练内选择参数仍须遵守外层的时间和实体隔离。按原点冻结标准化、缺失填补及气候统计，可以避免通过全站平均让测试站和未来时段间接进入训练。</p>
+</section><section class="topic" id="understanding"><h2>外层独立性与内层选择</h2><p>一次预测在 6 月 30 日发出，标签需 14 天才能完整。按 7 月 1 日的真实重训流程，6 月 25 日那条即使位于过去，也没有成熟标签。再假设测试站必须从未参与开发，训练样本就要同时满足「在允许的站点」和「标签已到达」。内部挑超参数也遵守相同的预测时序。先画这两道边界可找出仅凭日期排序或仅按站点分组仍会发生的泄漏。</p>
+</section><section class="topic" id="example"><h2>新站点未来时段的验证</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>A、B、C 三站有一至十二月历史。要模拟把方案于九月底用于此前未见的 C 站，评价十至十二月。该用哪些记录开发、选择和评价？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>可取 A、B 一至九月开发，在内部用更早月份训练、较晚月份验证，必要时轮换留一开发站来检验新站泛化。选定方案后用 A、B 截止九月且标签已到的数据重训，在 C 十至十二月评价。C 一至九月若用于无监督适应，也改变了「此前未见」的定义，必须单列协议。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>既有站点与新增站点</h2><section class="practice">
+<p>若目标改为原有 A、B 站的未来预测，外层还必须完全留出 C 吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不必。此时重点是从过去到同一站点的未来，可以用 A、B 的时间留出。一个站点验证方案不能自动回答所有部署目标。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.1 分组验证、时序验证与嵌套评估</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/machine-learning-3-4.html">3.4 过拟合、泛化与数据泄漏<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/machine-learning-6-1.html">6.1 交叉验证与超参数选择，以正则化强度为例<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/machine-learning-risk-evidence.html">7.5 泛化界检验与独立测试误差<span>机器学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ml-metric-selection.html">《机器学习》8.2 成本敏感学习 (cost-sensitive learning)、类别权重 (class weighting) 与阈值选择 (threshold selection)</a></li><li><a href="../lessons/ml-controlled-ablations.html">《机器学习》8.3 消融实验 (ablation study)、交互效应 (interaction effect) 与资源约束 (resource constraint)</a></li><li><a href="../lessons/ml-uncertain-comparison.html">《机器学习》8.4 配对误差 (paired error)、模型选择偏差 (model selection bias) 与失败分析 (failure analysis)</a></li><li><a href="../lessons/ml-professional-handoff-mastery.html">《机器学习》8.6 独立抽样单位 (sampling unit) 与部署风险 (deployment risk)</a></li><li><a href="../lessons/deep-learning-adaptation-benchmark.html">《深度学习》10.2 适配基准 (adaptation benchmark)、匹配预算 (matched budget) 与性能遗忘 (forgetting)</a></li><li><a href="../lessons/quantitative-search-protocol.html">《量化研究》11.1 搜索空间 (search space)、试验登记 (trial registration) 与外层验证 (outer validation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>怎么处理九月底一条标签要到十月七日才完整的训练记录？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>九月底冻结训练时尚不知道它的标签，不能按最终表把它和完整训练样本一起使用。可截断训练结束日期，或按当时可得的部分标签专门设计模型。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

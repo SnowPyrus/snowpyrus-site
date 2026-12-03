@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 无信息搜索与一致代价搜索 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 无信息搜索与一致代价搜索</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/artificial-intelligence-1-2.html">1.2 状态空间、动作与代价<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-1.html">5.1 广度优先搜索与深度优先搜索<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-3.html">5.3 最短路径与 Dijkstra 算法<span>数据结构与算法 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/artificial-intelligence-2-2.html">《人工智能基础》2.2 启发式搜索 (heuristic search) 与 A* 算法 (A-star search)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/artificial-intelligence.html">人工智能基础</a></h2>
+      <details><summary>第 1 章 · 怎样把问题写成 AI 任务</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-1-1.html"><span class="lesson-number">1.1</span><span>智能体、环境与任务目标</span></a></li><li><a href="../lessons/artificial-intelligence-1-2.html"><span class="lesson-number">1.2</span><span>状态空间、动作与代价</span></a></li><li><a href="../lessons/artificial-intelligence-1-3.html"><span class="lesson-number">1.3</span><span>基线与评估协议</span></a></li><li><a href="../lessons/artificial-intelligence-1-4.html"><span class="lesson-number">1.4</span><span>任务环境、表现指标与理性行动</span></a></li></ol></details><details open><summary>第 2 章 · 搜索与对抗决策</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>无信息搜索与一致代价搜索</span></a></li><li><a href="../lessons/artificial-intelligence-2-2.html"><span class="lesson-number">2.2</span><span>启发式搜索与 A* 算法</span></a></li><li><a href="../lessons/artificial-intelligence-2-3.html"><span class="lesson-number">2.3</span><span>对抗搜索、极小极大与 α–β 剪枝</span></a></li><li><a href="../lessons/artificial-intelligence-2-4.html"><span class="lesson-number">2.4</span><span>局部搜索、爬山法与随机重启</span></a></li></ol></details><details><summary>第 3 章 · 约束、逻辑与知识表示</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-3-1.html"><span class="lesson-number">3.1</span><span>约束满足问题</span></a></li><li><a href="../lessons/artificial-intelligence-3-2.html"><span class="lesson-number">3.2</span><span>命题逻辑、可满足性与推理</span></a></li><li><a href="../lessons/artificial-intelligence-3-3.html"><span class="lesson-number">3.3</span><span>一阶逻辑与知识表示</span></a></li><li><a href="../lessons/ai-rule-unification.html"><span class="lesson-number">3.4</span><span>一阶规则推理中的替换、合一与前向链推</span></a></li></ol></details><details><summary>第 4 章 · 在不确定性下推理</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-4-1.html"><span class="lesson-number">4.1</span><span>贝叶斯网络与条件独立</span></a></li><li><a href="../lessons/artificial-intelligence-4-2.html"><span class="lesson-number">4.2</span><span>变量消元与近似推断</span></a></li><li><a href="../lessons/artificial-intelligence-4-3.html"><span class="lesson-number">4.3</span><span>效用、决策网络与信息价值</span></a></li></ol></details><details><summary>第 5 章 · 规划与序贯决策</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-5-1.html"><span class="lesson-number">5.1</span><span>经典规划与前置条件</span></a></li><li><a href="../lessons/artificial-intelligence-5-2.html"><span class="lesson-number">5.2</span><span>马尔可夫决策过程与贝尔曼方程</span></a></li><li><a href="../lessons/artificial-intelligence-5-3.html"><span class="lesson-number">5.3</span><span>价值迭代与策略迭代</span></a></li><li><a href="../lessons/artificial-intelligence-5-4.html"><span class="lesson-number">5.4</span><span>部分可观测决策与信念状态</span></a></li></ol></details><details><summary>第 6 章 · 怎样从交互中学习</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-6-1.html"><span class="lesson-number">6.1</span><span>多臂老虎机与探索利用权衡</span></a></li><li><a href="../lessons/artificial-intelligence-6-2.html"><span class="lesson-number">6.2</span><span>强化学习、时序差分与 Q 学习</span></a></li><li><a href="../lessons/artificial-intelligence-6-3.html"><span class="lesson-number">6.3</span><span>策略梯度与训练评估</span></a></li><li><a href="../lessons/artificial-intelligence-6-4.html"><span class="lesson-number">6.4</span><span>奖励设计与规格错设</span></a></li><li><a href="../lessons/artificial-intelligence-6-5.html"><span class="lesson-number">6.5</span><span>异策略评估与重要性加权</span></a></li><li><a href="../lessons/artificial-intelligence-6-6.html"><span class="lesson-number">6.6</span><span>离线强化学习与分布约束</span></a></li><li><a href="../lessons/artificial-intelligence-6-7.html"><span class="lesson-number">6.7</span><span>综合项目与方法选择</span></a></li></ol></details><details><summary>第 7 章 · 搜索、决策与学习的理论保证</summary><ol class="contents"><li><a href="../lessons/ai-search-guarantees.html"><span class="lesson-number">7.1</span><span>可采纳启发式、一致性与 A* 最优性</span></a></li><li><a href="../lessons/ai-bellman-contraction.html"><span class="lesson-number">7.2</span><span>Bellman 算子、收缩映射与价值迭代误差</span></a></li><li><a href="../lessons/ai-policy-improvement.html"><span class="lesson-number">7.3</span><span>策略改进、策略迭代与模型误差</span></a></li><li><a href="../lessons/ai-off-policy-coverage.html"><span class="lesson-number">7.4</span><span>行为策略覆盖、重要性权重与双重稳健估计</span></a></li><li><a href="../lessons/ai-decision-study.html"><span class="lesson-number">7.5</span><span>决策研究与反事实对照</span></a></li><li><a href="../lessons/ai-decision-study-mastery.html"><span class="lesson-number">7.6</span><span>策略价值的可识别性与覆盖缺口</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">搜索前沿与结点扩展顺序</a></li><li><a href="#understanding">最优停止条件与非负边权</a></li><li><a href="#example">例题 · 边数最少路径与代价最小路径</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 搜索与对抗决策</p>
+        <h1>无信息搜索与一致代价搜索</h1>
+        <p class="translation" lang="en">(Uninformed search and uniform-cost search)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/artificial-intelligence-1-2.html">《人工智能基础》1.2 状态空间 (state space)、动作 (action) 与代价 (cost)</a></li><li><a href="../lessons/data-structures-and-algorithms-5-1.html">《数据结构与算法》5.1 广度优先搜索 (breadth-first search, BFS) 与深度优先搜索 (depth-first search, DFS)</a></li></ul></section><p><strong>搜索目标</strong>　无信息搜索（uninformed search）只依赖问题给出的初态、后继、目标检验和路径代价。算法知道从当前地点可以走哪些边，却没有一份额外的知识告诉它哪个路口更接近终点。选择不同的前沿管理规则，同一张图就可以用来求可达性、最少步数，或最小总代价。</p>
+<section class="topic" id="method"><h2>搜索前沿与结点扩展顺序</h2><p>搜索结点记录一条从起点出发的路径，通常保存末状态、前驱和累计代价。前沿（frontier）收集已经生成但尚待扩展的结点。扩展一个结点，就是枚举其可行动作，把相应后继加入前沿。状态与结点需要分清。同一个路口可能先后由不同路径到达，相应结点的累计代价和前驱可以不同。</p>
+<p>广度优先搜索（breadth-first search，BFS）使用先进先出的队列。深度为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 的结点生成的后继都在第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span> 层，因而首次发现的目标具有最少边数。若每一步代价均为同一正数，边数最少也就总代价最小。深度优先搜索（depth-first search，DFS）使用栈，可以沿一条路径深入；首次找到的路未必步数最少。在有限显式图中，两者配合已访问集合都能判断可达性。若生成的是有环图上的路径树而完全不查重，深度优先就可能在一条分支上重复同一个环。<a href="https://artint.info/3e/html/ArtInt3e.Ch3.S5.html">Poole 与 Mackworth 关于无信息搜索策略的讲解</a></p>
+<p>一致代价搜索（uniform-cost search）用优先队列按累计代价 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math></span> 排序。设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是目前到达 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 的最小已知代价。沿边 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 得到的新候选为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>c</mi><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。发现更小值时才更新 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 和前驱，并调整前沿中的优先级。若实现只追加新条目，较贵的旧条目出队时须与当前 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 比较后跳过。<a href="data-structures-and-algorithms-5-3.html">Dijkstra 算法中的边松弛</a></p>
+</section><section class="topic" id="understanding"><h2>最优停止条件与非负边权</h2><p><strong>命题</strong>　在有限图上，若边权非负、按状态保留最优已知代价，且仅在严格改善时更新，目标首次以当前最小有效代价出队时，这个代价等于最短路径代价。可以在起点恰为目标的情形直接返回空路径，其代价为零。</p>
+<p><strong>证明</strong>　假设代价为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 的目标被选中时，还有一条总代价小于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 的可行路线。从起点沿这条路线走，考察第一个尚未被正确扩展的状态。它的前驱已被扩展，故通向它的候选已经进入前沿，或者已被更便宜的候选取代。因为边权非负，走到这里的前缀至多和整条路线一样贵，于是前沿中存在小于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 的候选，与本次选出的最小值矛盾。对出队顺序使用同样的归纳，保证前驱代价已经确定。</p>
+<p>生成终点时按最小代价挑选的条件尚未生效，一条绕行少量廉价边的路仍可能改善它。若边可为负，甚至一条眼下较昂贵的前缀也可能在后面变便宜。无限状态空间还需单独讨论能否在有限时间内取到目标。有限分支且每步代价至少为某个正数时，比一个有限解便宜的路径深度会受到限制；只有非负性时，零代价的无限分支可以使搜索一直停留在同一代价层。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>边数最少路径与代价最小路径</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>大厅 S 可直达书台 G，耗时 9；S 到中转点 A 花 2，A 到 G 花 3。广度优先和一致代价搜索各会选哪条？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>直达路线只有一条边，广度优先会选它。从 S 扩展后，一致代价队列中有 A:2 和 G:9。A 先出队，把 G 的最好记录改成 5。G:5 随后出队，沿前驱回溯得到 S、A、G。若生成 G:9 的一刻便停下，就会错过这次改善。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>所有边都改为耗时 2，广度优先找到的最少边数解还会更贵吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不会。一条有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 条边的路径总代价恰为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>k</mi></mrow></math></span>，按边数排序与按累计代价排序相同。若只知道边权为正，等价性便不能推出。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 无信息搜索与一致代价搜索</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/artificial-intelligence-1-2.html">1.2 状态空间、动作与代价<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-1.html">5.1 广度优先搜索与深度优先搜索<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-5-3.html">5.3 最短路径与 Dijkstra 算法<span>数据结构与算法 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/artificial-intelligence-2-2.html">《人工智能基础》2.2 启发式搜索 (heuristic search) 与 A* 算法 (A-star search)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>向同学解释为什么「队列中有终点」还不足以宣布最优。</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>入队说明找到了一条上界为该费用的路线。只有队列中所有更便宜的候选也得到处理，且继续走不会减小累计代价，才有证据排除更便宜的终点路线。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

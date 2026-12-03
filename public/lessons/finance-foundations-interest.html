@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 单利、复利与有效利率 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 单利、复利与有效利率</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-cash-flows.html">1.2 现金流与现金流时间线<span>金融学基础 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-present-value.html">《金融学基础》2.2 现值 (present value)、折现因子 (discount factor) 与年金 (annuity)</a></li><li><a href="../lessons/finance-foundations-real-rate.html">《金融学基础》2.3 名义利率 (nominal interest rate)、实际利率 (real interest rate) 与通货膨胀 (inflation)</a></li><li><a href="../lessons/money-banking-fx.html">《货币银行学》4.1 汇率 (exchange rate)、即期 (spot) 与远期 (forward)</a></li><li><a href="../lessons/money-banking-parity.html">《货币银行学》4.2 有担保利率平价 (covered interest parity) 与汇率风险 (exchange-rate risk)</a></li><li><a href="../lessons/investments-returns.html">《投资学与资产定价》1.1 持有期收益 (holding-period return)、复合收益 (geometric return) 与基准 (benchmark)</a></li><li><a href="../lessons/fixed-income-repo.html">《固定收益与利率》4.2 回购协议 (repurchase agreement, repo)、质押品 (collateral) 与折扣 (haircut)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/finance-foundations.html">金融学基础</a></h2>
+      <details><summary>第 1 章 · 金融问题怎样描述</summary><ol class="contents"><li><a href="../lessons/finance-foundations-decisions.html"><span class="lesson-number">1.1</span><span>金融决策、机会成本与资金约束</span></a></li><li><a href="../lessons/finance-foundations-cash-flows.html"><span class="lesson-number">1.2</span><span>现金流与现金流时间线</span></a></li></ol></details><details open><summary>第 2 章 · 复利、现值与购买力</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">2.1</span><span>单利、复利与有效利率</span></a></li><li><a href="../lessons/finance-foundations-present-value.html"><span class="lesson-number">2.2</span><span>现值、折现因子与年金</span></a></li><li><a href="../lessons/finance-foundations-real-rate.html"><span class="lesson-number">2.3</span><span>名义利率、实际利率与通货膨胀</span></a></li></ol></details><details><summary>第 3 章 · 金融工具与机构</summary><ol class="contents"><li><a href="../lessons/finance-foundations-claims.html"><span class="lesson-number">3.1</span><span>债权与股权的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）</span></a></li><li><a href="../lessons/finance-foundations-markets.html"><span class="lesson-number">3.2</span><span>一级市场、二级市场与金融中介</span></a></li></ol></details><details><summary>第 4 章 · 风险、定价与合同选择</summary><ol class="contents"><li><a href="../lessons/finance-foundations-risk-premium.html"><span class="lesson-number">4.1</span><span>风险溢价与风险分担</span></a></li><li><a href="../lessons/finance-foundations-no-arbitrage.html"><span class="lesson-number">4.2</span><span>一价定律、套利与复制</span></a></li><li><a href="../lessons/finance-foundations-case.html"><span class="lesson-number">4.3</span><span>情景估值与敏感性分析</span></a></li></ol></details><details><summary>第 5 章 · 从无套利推导一般定价关系</summary><ol class="contents"><li><a href="../lessons/finance-foundations-state-prices.html"><span class="lesson-number">5.1</span><span>状态价格、支付矩阵与可复制支付</span></a></li><li><a href="../lessons/finance-foundations-market-completeness.html"><span class="lesson-number">5.2</span><span>市场完备性、套利分离与价格区间</span></a></li><li><a href="../lessons/finance-foundations-stochastic-discount.html"><span class="lesson-number">5.3</span><span>随机折现因子、Euler 方程与风险溢价</span></a></li><li><a href="../lessons/finance-foundations-pricing-case.html"><span class="lesson-number">5.4</span><span>统一估值与假设比较</span></a></li><li><a href="../lessons/finance-foundations-pricing-case-mastery.html"><span class="lesson-number">5.5</span><span>三个状态中的无套利价格界</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">计息本金与有效年利率</a></li><li><a href="#example">名义年利率相同的存款</a></li><li><a href="#exercise">付息与利息再投资</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.1</span> 复利、现值与购买力</p>
+        <h1>单利、复利与有效利率</h1>
+        <p class="translation" lang="en">(Simple interest, compound interest, and effective rates)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/finance-foundations-cash-flows.html">《金融学基础》1.2 现金流 (cash flow) 与现金流时间线 (cash-flow timeline)</a></li></ul></section><p><strong>计息约定</strong>　利率表示单位本金在规定期间获得的利息。名义年利率（nominal annual rate）是一种报价约定，有效年利率（effective annual rate）则回答一元本金在合同条件下一年累计增长了多少。理解两者的差异，要先看每次付息后下一期的本金是多少。</p>
+<section class="topic" id="method"><h2>计息本金与有效年利率</h2><p>设本金为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math></span>，每期有效利率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span>，持有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 期。单利 (simple interest) 每期都只收 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mi>i</mi></mrow></math></span>，终值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>n</mi><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>；复利 (compound interest) 每期将账户余额乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>i</mi></mrow></math></span>，终值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>i</mi><msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></msup></mrow></math></span>。年名义利率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 若明确按年内 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 次等额复利报价，每期利率才是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi><mo>&#x0002F;</mo><mi>m</mi></mrow></math></span>，有效年利率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>j</mi><mo>&#x0002F;</mo><mi>m</mi><msup><mo stretchy="false">&#x00029;</mo><mi>m</mi></msup><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>。</p>
+<p><strong>递推与等效</strong>　若第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 期末账户余额为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi>t</mi></msub></mrow></math></span>，利息原样留存，没有外部存取，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>B</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>i</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。逐期代入，一年内共有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 期时，</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>i</mi><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>B</mi><mi>m</mi></msub></mrow><mrow><msub><mi>B</mi><mn>0</mn></msub></mrow></mfrac><mo>&#x0003D;</mo><munderover><mo>&#x0220F;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mrow><mi>m</mi><mo>&#x02212;</mo><mn>1</mn></mrow></munderover><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>i</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>只有各期利率相同且合同将名义年率均分给每期时，右边才简化为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>j</mi><mo>&#x0002F;</mo><mi>m</mi><msup><mo stretchy="false">&#x00029;</mo><mi>m</mi></msup></mrow></math></span>。反过来，已知有效年率，等效半年利率满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>i</mi><mrow><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">f</mi></mrow></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>i</mi><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></mrow></msub></mrow></math></span>。若利息每期提走，账户没有这个乘法递推，比较时还要给提走的钱指定去向。<a href="https://openstax.org/books/principles-finance/pages/7-2-time-value-of-money-tvm-basics">OpenStax《金融学原理》对复利递推的推导</a></p>
+</section><section class="topic" id="example"><h2>名义年利率相同的存款</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>存入 1,000 元，甲按年有效利率 6% 计息一次。乙按名义年利率 6%、半年复利一次。假设无税费、期间不提息，年末各得多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>甲年末得 1,060 元。乙第一期得 1,030 元，第二期利息按 1,030 元计，为 30.90 元，年末 1,060.90 元。乙的有效年利率为 6.09%。多的 0.90 元来自第一期 30 元利息继续生息。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>付息与利息再投资</h2><section class="practice">
+<h3>练习</h3>
+<p>若乙每半年把利息划到不生息的零钱账户，本金始终为 1,000 元，一年共收到多少利息？年末两个账户合计有多少钱？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>每半年付 30 元，两次共 60 元。年末总资产 1,060 元，不再有利息的复利收益。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.1 单利、复利与有效利率</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-cash-flows.html">1.2 现金流与现金流时间线<span>金融学基础 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-present-value.html">《金融学基础》2.2 现值 (present value)、折现因子 (discount factor) 与年金 (annuity)</a></li><li><a href="../lessons/finance-foundations-real-rate.html">《金融学基础》2.3 名义利率 (nominal interest rate)、实际利率 (real interest rate) 与通货膨胀 (inflation)</a></li><li><a href="../lessons/money-banking-fx.html">《货币银行学》4.1 汇率 (exchange rate)、即期 (spot) 与远期 (forward)</a></li><li><a href="../lessons/money-banking-parity.html">《货币银行学》4.2 有担保利率平价 (covered interest parity) 与汇率风险 (exchange-rate risk)</a></li><li><a href="../lessons/investments-returns.html">《投资学与资产定价》1.1 持有期收益 (holding-period return)、复合收益 (geometric return) 与基准 (benchmark)</a></li><li><a href="../lessons/fixed-income-repo.html">《固定收益与利率》4.2 回购协议 (repurchase agreement, repo)、质押品 (collateral) 与折扣 (haircut)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>能否把月有效利率 1% 直接写成年有效利率 12%？试说明 12% 究竟代表什么。</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>按月复利的有效年利率是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>1.01</mn><mrow><mn>12</mn></mrow></msup><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>，约 12.68%。12% 是用月利率乘 12 得到的名义年利率，或固定本金按单利计算一年的利率。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

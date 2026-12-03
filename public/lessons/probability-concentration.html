@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.1 马尔可夫不等式与切比雪夫不等式 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 马尔可夫不等式与切比雪夫不等式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-2.html">2.1 随机变量、期望与方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-3-2.html">3.2 概率尾界与成功概率放大<span>高级算法 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/probability-convergence-modes.html">《概率论》4.3 依概率收敛 (convergence in probability)、依分布收敛 (convergence in distribution) 与标准化 (standardization)</a></li><li><a href="../lessons/probability-exponential-bounds.html">《概率论》5.4 Chernoff 界 (Chernoff bound)、次高斯 (sub-Gaussian) 与 Hoeffding 不等式 (Hoeffding&#x27;s inequality)</a></li><li><a href="../lessons/advanced-stream-sketch.html">《高级算法》8.1 频率矩 (frequency moment)、AMS 草图 (AMS sketch) 与相对误差 (relative error)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/probability-theory.html">概率论</a></h2>
+      <details><summary>第 1 章 · 随机试验与条件概率</summary><ol class="contents"><li><a href="../lessons/probability-events.html"><span class="lesson-number">1.1</span><span>样本空间、事件与概率公理</span></a></li><li><a href="../lessons/mathematics-5-1.html"><span class="lesson-number">1.2</span><span>条件概率与贝叶斯公式</span></a></li><li><a href="../lessons/probability-independence.html"><span class="lesson-number">1.3</span><span>独立性与全概率公式</span></a></li></ol></details><details><summary>第 2 章 · 随机变量、分布与尾部</summary><ol class="contents"><li><a href="../lessons/mathematics-5-2.html"><span class="lesson-number">2.1</span><span>随机变量、期望与方差</span></a></li><li><a href="../lessons/mathematics-5-3.html"><span class="lesson-number">2.2</span><span>常见分布与概率密度</span></a></li><li><a href="../lessons/probability-distribution-functions.html"><span class="lesson-number">2.3</span><span>累积分布函数与分布变换</span></a></li><li><a href="../lessons/mathematics-5-11.html"><span class="lesson-number">2.4</span><span>分位数、尾部概率与分位数损失</span></a></li></ol></details><details><summary>第 3 章 · 联合结构与条件化</summary><ol class="contents"><li><a href="../lessons/mathematics-5-4.html"><span class="lesson-number">3.1</span><span>联合分布、条件期望与协方差</span></a></li><li><a href="../lessons/probability-covariance-projection.html"><span class="lesson-number">3.2</span><span>全期望公式与全方差公式</span></a></li><li><a href="../lessons/probability-joint-density.html"><span class="lesson-number">3.3</span><span>联合密度与独立随机变量之和</span></a></li></ol></details><details open><summary>第 4 章 · 大样本规律</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>马尔可夫不等式与切比雪夫不等式</span></a></li><li><a href="../lessons/mathematics-5-5.html"><span class="lesson-number">4.2</span><span>大数定律与中心极限定理</span></a></li><li><a href="../lessons/probability-convergence-modes.html"><span class="lesson-number">4.3</span><span>依概率收敛、依分布收敛与标准化</span></a></li></ol></details><details><summary>第 5 章 · 从极限定理到概率保证</summary><ol class="contents"><li><a href="../lessons/probability-moments-functions.html"><span class="lesson-number">5.1</span><span>特征函数与矩母函数</span></a></li><li><a href="../lessons/probability-borel-cantelli.html"><span class="lesson-number">5.2</span><span>Borel–Cantelli 引理与几乎必然收敛</span></a></li><li><a href="../lessons/probability-clt-proof.html"><span class="lesson-number">5.3</span><span>Lévy 连续性定理与中心极限定理证明</span></a></li><li><a href="../lessons/probability-exponential-bounds.html"><span class="lesson-number">5.4</span><span>Chernoff 界、次高斯与 Hoeffding 不等式</span></a></li><li><a href="../lessons/probability-tail-diagnostics.html"><span class="lesson-number">5.5</span><span>尾概率保证与重尾反例</span></a></li><li><a href="../lessons/probability-tail-diagnostics-mastery.html"><span class="lesson-number">5.6</span><span>重复试验的尾概率与依赖</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">矩约束与尾概率上界</a></li><li><a href="#example">例题 · 仅给定前两阶矩的概率界</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.1</span> 大样本规律</p>
+        <h1>马尔可夫不等式与切比雪夫不等式</h1>
+        <p class="translation" lang="en">(Markov&#x27;s inequality and Chebyshev&#x27;s inequality)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-5-2.html">《概率论》2.1 随机变量 (random variable)、期望 (expectation) 与方差 (variance)</a></li></ul></section><p><strong>概率不等式</strong>　若只知道非负随机变量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 的期望，很难恢复完整分布，但一次大值事件具有最低的期望贡献。这就是 Markov 不等式的依据。Chebyshev 不等式把同一论证用于中心化变量的平方，从方差控制双侧偏差。</p>
+<section class="topic" id="method"><h2>矩约束与尾概率上界</h2><p><strong>尺度与适用性</strong>　非负性使尾部对期望的贡献不能被另一侧抵消。一个只取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>M</mi></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 且等概率的变量均值为零，却有一半机会取正大值，直接用有符号均值控制正尾会得出错误结论。改对平方偏差应用 Markov，可在均值存在且方差有限时控制双侧误差。相应的界若超过一，应与概率的平凡上界一取较小者。</p>
+<p><strong>上界的推导与紧性</strong>　对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>≥</mo><mi>a</mi><msub><mn>𝟏</mn><mrow><mo stretchy="false">{</mo><mi>X</mi><mo>≥</mo><mi>a</mi><mo stretchy="false">}</mo></mrow></msub></mrow></math></span>，两边取期望便得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x02265;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mi>a</mi></mrow></math></span>。如果 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 只取 0 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>，这个不等式可以恰好取等，说明仅凭非负性与均值无法普遍提高此界。把 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 换成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x02212;</mo><mi>E</mi><mi>Y</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 换成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>t</mi><mn>2</mn></msup></mrow></math></span>，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><mi>Y</mi><mo>&#x02212;</mo><mi>E</mi><mi>Y</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02265;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></math></span>。若右侧大于一，该计算没有额外约束力，可以与概率天然上界一取较小者。<a href="https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/d569abb143b22f469a09ff218cb3383c_MIT6_041SCF13_L19.pdf">MIT 6.041 的极限定理与 Chebyshev 不等式讲义</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>仅给定前两阶矩的概率界</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>测量均值 50、标准差 3，求偏离至少 9 的概率上界。再求 4 次独立同分布测量的均值同样偏离的上界。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>单次界为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9</mn><mo>&#x0002F;</mo><mn>81</mn><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>9</mn></mrow></math></span>。四次独立使均值方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span>，故上界为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>36</mn></mrow></math></span>。正确的结论是“不超过”，无需假设正态，也未推出实际超限概率恰等于界。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>非负等待时间均值 2 分钟，仅凭均值怎样界定等至少 10 分钟的概率？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>Markov 给 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002F;</mo><mn>10</mn><mo>&#x0003D;</mo><mn>0.2</mn></mrow></math></span>。没有方差信息，不能直接套用切比雪夫式。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 马尔可夫不等式与切比雪夫不等式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-2.html">2.1 随机变量、期望与方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-3-2.html">3.2 概率尾界与成功概率放大<span>高级算法 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/probability-convergence-modes.html">《概率论》4.3 依概率收敛 (convergence in probability)、依分布收敛 (convergence in distribution) 与标准化 (standardization)</a></li><li><a href="../lessons/probability-exponential-bounds.html">《概率论》5.4 Chernoff 界 (Chernoff bound)、次高斯 (sub-Gaussian) 与 Hoeffding 不等式 (Hoeffding&#x27;s inequality)</a></li><li><a href="../lessons/advanced-stream-sketch.html">《高级算法》8.1 频率矩 (frequency moment)、AMS 草图 (AMS sketch) 与相对误差 (relative error)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>四次读数若完全相同，原来的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>36</mn></mrow></math></span> 还成立吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>平均后等于一次读数，方差没有缩小。利用独立性的那一步失效，只能从给定信息得到原来的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>9</mn></mrow></math></span>。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

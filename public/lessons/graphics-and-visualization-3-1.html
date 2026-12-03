@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1 光照、材质与颜色空间 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 光照、材质与颜色空间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/graphics-and-visualization-2-2.html">2.2 裁剪、光栅化与深度测试<span>计算机图形学与可视化 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-3-2.html">1.2 点积、矩阵与线性变换<span>线性代数 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/graphics-radiometry-brdf.html">《计算机图形学与可视化》3.2 辐亮度 (radiance) 与双向反射分布函数 (BRDF)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/graphics-and-visualization.html">计算机图形学与可视化</a></h2>
+      <details><summary>第 1 章 · 几何怎样变成屏幕上的图</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-1-1.html"><span class="lesson-number">1.1</span><span>像素、矢量图形与坐标</span></a></li><li><a href="../lessons/graphics-and-visualization-1-2.html"><span class="lesson-number">1.2</span><span>仿射变换与齐次坐标</span></a></li><li><a href="../lessons/graphics-and-visualization-1-3.html"><span class="lesson-number">1.3</span><span>曲线、三角网格与插值</span></a></li></ol></details><details><summary>第 2 章 · 从三维场景到像素</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-2-1.html"><span class="lesson-number">2.1</span><span>观察变换与投影</span></a></li><li><a href="../lessons/graphics-and-visualization-2-2.html"><span class="lesson-number">2.2</span><span>裁剪、光栅化与深度测试</span></a></li><li><a href="../lessons/graphics-and-visualization-2-3.html"><span class="lesson-number">2.3</span><span>纹理映射与反走样</span></a></li><li><a href="../lessons/graphics-and-visualization-2-4.html"><span class="lesson-number">2.4</span><span>图形流水线与着色器</span></a></li></ol></details><details open><summary>第 3 章 · 光、材质与运动</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">3.1</span><span>光照、材质与颜色空间</span></a></li><li><a href="../lessons/graphics-radiometry-brdf.html"><span class="lesson-number">3.2</span><span>辐亮度与双向反射分布函数</span></a></li><li><a href="../lessons/graphics-and-visualization-3-2.html"><span class="lesson-number">3.3</span><span>光线追踪中的求交、可见性与阴影</span></a></li><li><a href="../lessons/graphics-and-visualization-3-4.html"><span class="lesson-number">3.4</span><span>渲染方程中的发射、直接光照与间接光照</span></a></li><li><a href="../lessons/graphics-path-sampling.html"><span class="lesson-number">3.5</span><span>蒙特卡罗路径追踪与光照积分的采样估计</span></a></li><li><a href="../lessons/graphics-and-visualization-3-5.html"><span class="lesson-number">3.6</span><span>光线追踪加速与包围体层次</span></a></li><li><a href="../lessons/graphics-and-visualization-3-3.html"><span class="lesson-number">3.7</span><span>关键帧与动画插值</span></a></li></ol></details><details><summary>第 4 章 · 用图回答关于数据的问题</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-4-1.html"><span class="lesson-number">4.1</span><span>数据类型、分析任务与视觉编码</span></a></li><li><a href="../lessons/graphics-and-visualization-4-2.html"><span class="lesson-number">4.2</span><span>多维数据、小多图与颜色标度</span></a></li><li><a href="../lessons/graphics-and-visualization-4-3.html"><span class="lesson-number">4.3</span><span>空间数据与地图投影</span></a></li><li><a href="../lessons/graphics-and-visualization-4-4.html"><span class="lesson-number">4.4</span><span>不确定性可视化与误差条</span></a></li><li><a href="../lessons/graphics-and-visualization-4-5.html"><span class="lesson-number">4.5</span><span>比例尺度、误导性图表与误读校验</span></a></li></ol></details><details><summary>第 5 章 · 可交互视图与知识图</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-5-1.html"><span class="lesson-number">5.1</span><span>筛选、缩放与联动视图</span></a></li><li><a href="../lessons/graphics-and-visualization-5-2.html"><span class="lesson-number">5.2</span><span>树布局、网络布局与边类型</span></a></li><li><a href="../lessons/graphics-and-visualization-5-3.html"><span class="lesson-number">5.3</span><span>焦点与上下文与渐进展开</span></a></li><li><a href="../lessons/graphics-and-visualization-5-4.html"><span class="lesson-number">5.4</span><span>人机交互、可用性测试与无障碍设计</span></a></li></ol></details><details><summary>第 6 章 · 交付可读的可视化</summary><ol class="contents"><li><a href="../lessons/graphics-and-visualization-6-1.html"><span class="lesson-number">6.1</span><span>图形性能与可访问性</span></a></li><li><a href="../lessons/graphics-and-visualization-6-2.html"><span class="lesson-number">6.2</span><span>可视化验证与综合项目</span></a></li></ol></details><details><summary>第 7 章 · 物理渲染的采样与误差</summary><ol class="contents"><li><a href="../lessons/graphics-path-estimator.html"><span class="lesson-number">7.1</span><span>路径估计量的期望、偏差与方差</span></a></li><li><a href="../lessons/graphics-mis.html"><span class="lesson-number">7.2</span><span>多重重要性采样与方差比较</span></a></li><li><a href="../lessons/graphics-render-evidence.html"><span class="lesson-number">7.3</span><span>渲染基准、均方误差与计算预算</span></a></li></ol></details><details><summary>第 8 章 · 可视分析的任务设计与证据</summary><ol class="contents"><li><a href="../lessons/visualization-task-abstraction.html"><span class="lesson-number">8.1</span><span>任务抽象、视觉编码与任务适配</span></a></li><li><a href="../lessons/visualization-evaluation-design.html"><span class="lesson-number">8.2</span><span>对照评估、顺序效应与可用性</span></a></li><li><a href="../lessons/visualization-evidence-review.html"><span class="lesson-number">8.3</span><span>分层验证与适用范围</span></a></li><li><a href="../lessons/visualization-evidence-review-mastery.html"><span class="lesson-number">8.4</span><span>任务分层与视觉编码评估</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">光照、材质与颜色空间</a></li><li><a href="#method">线性光照计算与颜色编码</a></li><li><a href="#mechanism">非线性传递函数对混合的影响</a></li><li><a href="#example">例题 · 黑白样本的等权混合</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.1</span> 光、材质与运动</p>
+        <h1>光照、材质与颜色空间</h1>
+        <p class="translation" lang="en">(Lighting Materials and Color Spaces)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/graphics-and-visualization-2-2.html">《计算机图形学与可视化》2.2 裁剪 (clipping)、光栅化 (rasterization) 与深度测试 (depth test)</a></li><li><a href="../lessons/mathematics-3-2.html">《线性代数》1.2 点积 (dot product)、矩阵 (matrix) 与线性变换 (linear transformation)</a></li></ul></section><p><strong>光照（lighting）</strong>描述入射光如何照到表面并沿观察方向离开。材质（material）决定表面怎样反射或透射光，颜色空间则规定一组数值如何表示颜色。渲染中应先区分光能的线性叠加与为了存储、显示而使用的非线性编码。</p>
+<section class="topic" id="concept"><h2>光照、材质与颜色空间</h2><div class="formal definition">
+<h3>定义 3.1.1</h3>
+<p>材质规定入射光怎样转成出射光；法线及光源方向决定入射余弦。线性颜色空间中的值与光量成比例，常见 sRGB 编码使用非线性传递函数，混光时要在相应线性表示中运算。</p>
+</div>
+</section><section class="topic" id="method"><h2>线性光照计算与颜色编码</h2><p>将纹理中的颜色按其声明解码，计算材质与入射光的作用，再按显示变换编码。用于法线、粗糙度等的数值纹理通常有独立数值语义，不要一律按颜色解码。</p>
+<p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math></span> 为把线性光值映射为显示编码的传递函数。对两束可相加的光，正确的等权平均编码为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>L</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>L</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。除非 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math></span> 在对应区间为仿射函数，它通常不同于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00028;</mo><msub><mi>L</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>E</mi><mo stretchy="false">&#x00028;</mo><msub><mi>L</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>。显示端看似相同的算术运算，所代表的物理量可能完全不同。</p>
+</section><section class="topic" id="mechanism"><h2>非线性传递函数对混合的影响</h2><p>要平均一半黑与一半白，先将编码 0、1 解成线性光 0、1，混合得 0.5，再编码显示。直接平均显示编码也得数字 0.5，但这次数字属于 sRGB 编码，实际线性光约 0.214。若表面贴图存的是法线方向或遮挡掩码，这些分量有自身数值含义，套 sRGB 解码会改变几何或材质参数的语义。</p>
+<p>颜色还依赖光源和材料随波长的响应。同一材质在两种光源下可以呈现不同的颜色；某一观察条件下两个样本的 RGB 相同，也不能据此断定它们具有相同的反射光谱。需要把材质变化与照明变化区分开时，应记录光源、颜色空间和显示变换。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>黑白样本的等权混合</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>在线性亮度为 0 与 1 的两样本间各取一半，结果应多少？若采用标准 sRGB 表示？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>线性结果为 0.5。对该值用 sRGB 高段 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1.055</mn><mspace width="0.167em" /><msup><mi>L</mi><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2.4</mn></mrow></msup><mo>&#x02212;</mo><mn>0.055</mn></mrow></math></span> 编码约 0.735。若直接用编码 0.5，解码得到约 0.214，比应有光量暗。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习 · 表面转斜</h3>
+<p>理想漫反射面保持照明强度不变，入射夹角从 0° 变 60°，直接入射余弦因子如何变？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>由 1 变成 0.5，单位面积接收的该定向光照贡献减半；其他光源或自发光另计。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 光照、材质与颜色空间</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/graphics-and-visualization-2-2.html">2.2 裁剪、光栅化与深度测试<span>计算机图形学与可视化 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-3-2.html">1.2 点积、矩阵与线性变换<span>线性代数 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/graphics-radiometry-brdf.html">《计算机图形学与可视化》3.2 辐亮度 (radiance) 与双向反射分布函数 (BRDF)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何白色材质背向某光源时仍可能发亮？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>其他方向的光、间接反射或自发光仍可贡献，单一光源的余弦为零并不排除其他项。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

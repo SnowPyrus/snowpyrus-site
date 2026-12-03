@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.5 决策研究与反事实对照 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.5 决策研究与反事实对照</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-policy-improvement.html">7.3 策略改进、策略迭代与模型误差<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-off-policy-coverage.html">7.4 行为策略覆盖、重要性权重与双重稳健估计<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-search-guarantees.html">7.1 可采纳启发式、一致性与 A* 最优性<span>人工智能基础 · 延伸</span></a><a class="graph-neighbor" href="../lessons/data-science-4-2.html">4.2 随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应<span>数据科学 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-3-2.html">《数据科学》3.2 关联 (association)、分组比较 (group comparison) 与辛普森悖论 (Simpson&#x27;s paradox)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/artificial-intelligence.html">人工智能基础</a></h2>
+      <details><summary>第 1 章 · 怎样把问题写成 AI 任务</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-1-1.html"><span class="lesson-number">1.1</span><span>智能体、环境与任务目标</span></a></li><li><a href="../lessons/artificial-intelligence-1-2.html"><span class="lesson-number">1.2</span><span>状态空间、动作与代价</span></a></li><li><a href="../lessons/artificial-intelligence-1-3.html"><span class="lesson-number">1.3</span><span>基线与评估协议</span></a></li><li><a href="../lessons/artificial-intelligence-1-4.html"><span class="lesson-number">1.4</span><span>任务环境、表现指标与理性行动</span></a></li></ol></details><details><summary>第 2 章 · 搜索与对抗决策</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-2-1.html"><span class="lesson-number">2.1</span><span>无信息搜索与一致代价搜索</span></a></li><li><a href="../lessons/artificial-intelligence-2-2.html"><span class="lesson-number">2.2</span><span>启发式搜索与 A* 算法</span></a></li><li><a href="../lessons/artificial-intelligence-2-3.html"><span class="lesson-number">2.3</span><span>对抗搜索、极小极大与 α–β 剪枝</span></a></li><li><a href="../lessons/artificial-intelligence-2-4.html"><span class="lesson-number">2.4</span><span>局部搜索、爬山法与随机重启</span></a></li></ol></details><details><summary>第 3 章 · 约束、逻辑与知识表示</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-3-1.html"><span class="lesson-number">3.1</span><span>约束满足问题</span></a></li><li><a href="../lessons/artificial-intelligence-3-2.html"><span class="lesson-number">3.2</span><span>命题逻辑、可满足性与推理</span></a></li><li><a href="../lessons/artificial-intelligence-3-3.html"><span class="lesson-number">3.3</span><span>一阶逻辑与知识表示</span></a></li><li><a href="../lessons/ai-rule-unification.html"><span class="lesson-number">3.4</span><span>一阶规则推理中的替换、合一与前向链推</span></a></li></ol></details><details><summary>第 4 章 · 在不确定性下推理</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-4-1.html"><span class="lesson-number">4.1</span><span>贝叶斯网络与条件独立</span></a></li><li><a href="../lessons/artificial-intelligence-4-2.html"><span class="lesson-number">4.2</span><span>变量消元与近似推断</span></a></li><li><a href="../lessons/artificial-intelligence-4-3.html"><span class="lesson-number">4.3</span><span>效用、决策网络与信息价值</span></a></li></ol></details><details><summary>第 5 章 · 规划与序贯决策</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-5-1.html"><span class="lesson-number">5.1</span><span>经典规划与前置条件</span></a></li><li><a href="../lessons/artificial-intelligence-5-2.html"><span class="lesson-number">5.2</span><span>马尔可夫决策过程与贝尔曼方程</span></a></li><li><a href="../lessons/artificial-intelligence-5-3.html"><span class="lesson-number">5.3</span><span>价值迭代与策略迭代</span></a></li><li><a href="../lessons/artificial-intelligence-5-4.html"><span class="lesson-number">5.4</span><span>部分可观测决策与信念状态</span></a></li></ol></details><details><summary>第 6 章 · 怎样从交互中学习</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-6-1.html"><span class="lesson-number">6.1</span><span>多臂老虎机与探索利用权衡</span></a></li><li><a href="../lessons/artificial-intelligence-6-2.html"><span class="lesson-number">6.2</span><span>强化学习、时序差分与 Q 学习</span></a></li><li><a href="../lessons/artificial-intelligence-6-3.html"><span class="lesson-number">6.3</span><span>策略梯度与训练评估</span></a></li><li><a href="../lessons/artificial-intelligence-6-4.html"><span class="lesson-number">6.4</span><span>奖励设计与规格错设</span></a></li><li><a href="../lessons/artificial-intelligence-6-5.html"><span class="lesson-number">6.5</span><span>异策略评估与重要性加权</span></a></li><li><a href="../lessons/artificial-intelligence-6-6.html"><span class="lesson-number">6.6</span><span>离线强化学习与分布约束</span></a></li><li><a href="../lessons/artificial-intelligence-6-7.html"><span class="lesson-number">6.7</span><span>综合项目与方法选择</span></a></li></ol></details><details open><summary>第 7 章 · 搜索、决策与学习的理论保证</summary><ol class="contents"><li><a href="../lessons/ai-search-guarantees.html"><span class="lesson-number">7.1</span><span>可采纳启发式、一致性与 A* 最优性</span></a></li><li><a href="../lessons/ai-bellman-contraction.html"><span class="lesson-number">7.2</span><span>Bellman 算子、收缩映射与价值迭代误差</span></a></li><li><a href="../lessons/ai-policy-improvement.html"><span class="lesson-number">7.3</span><span>策略改进、策略迭代与模型误差</span></a></li><li><a href="../lessons/ai-off-policy-coverage.html"><span class="lesson-number">7.4</span><span>行为策略覆盖、重要性权重与双重稳健估计</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.5</span><span>决策研究与反事实对照</span></a></li><li><a href="../lessons/ai-decision-study-mastery.html"><span class="lesson-number">7.6</span><span>策略价值的可识别性与覆盖缺口</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">策略比较的潜在结果与评价单位</a></li><li><a href="#understanding">标准化与处理前调整</a></li><li><a href="#example">例题 · 负荷构成差异与分拣耗时</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.5</span> 搜索、决策与学习的理论保证</p>
+        <h1>决策研究与反事实对照</h1>
+        <p class="translation" lang="en">(Decision studies and counterfactual comparisons)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/ai-policy-improvement.html">《人工智能基础》7.3 策略改进 (policy improvement)、策略迭代 (policy iteration) 与模型误差 (model error)</a></li><li><a href="../lessons/ai-off-policy-coverage.html">《人工智能基础》7.4 行为策略覆盖 (behavior-policy coverage)、重要性权重 (importance weight) 与双重稳健估计 (doubly robust estimation)</a></li></ul></section><p><strong>反事实比较</strong>　一项决策研究要比较同一目标总体在两套完整策略下的结果。若馆员总在队列繁忙时才采用加急，日志中加急日的平均耗时同时反映了策略和负荷的差别。要从记录中回答「换策略会怎样」，首先要定义哪一批班次被比较、策略何时开始，以及每种可能结果如何计量。</p>
+<section class="topic" id="method"><h2>策略比较的潜在结果与评价单位</h2><p>先规定部署人群、起点、策略执行全过程与评价窗。对同一分配单位想象采用甲策略和乙策略时的两个潜在结果，二者之差是该单位的因果效应。现实只能看到其中之一。若分配随机、执行和结果定义一致且单位间无干扰，跨组平均差可估计平均效应。观察研究可在充分记录的处理前变量上调整，但还须有可交换性与覆盖。</p>
+<p>若派一台车会改变其他车的队列，按单车随机可能发生干扰。可改按整段班次安排策略，并考虑相邻班次的遗留队列。<a href="data-science-4-2.html">用目标人群和干预定义估计量</a></p>
+<p><strong>估计目标</strong>　以班次为单位，将 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 记为使用加急策略时的平均耗时，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为同一班次采用普通策略时的平均耗时。两种策略下的等待窗、超时和未完成任务须按相同规则处理。目标量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>Y</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>Y</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span> 是目标班次上的平均因果效应。一次实际班次只能运行其中一种策略，所以这个差一般无法逐班次直接观测。随机分配所带来的是两组在分布上的可比性。</p>
+</section><section class="topic" id="understanding"><h2>标准化与处理前调整</h2><p>负荷若在派单前已经确定，又同时影响是否加急和送达时间，按同一负荷构成加权有明确含义。若改用「加急后积压的队列长度」来分层，它可能已被加急动作改变，分层会删掉加急改善队列的那部分作用。画出派单、测量和送达三个时间点，有助于确定哪些变量能进入对照方案。</p>
+<p>在观察研究中，若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span> 是充足的处理前负荷信息、给定它后分配与两种潜在结果独立，各负荷层有机会采用两种策略，并且实际得到的结果与所执行策略的潜在结果一致，则可写</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>Y</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>l</mi></munder><mi>E</mi><mo stretchy="false">[</mo><mi>Y</mi><mo>&#x02223;</mo><mi>A</mi><mo>&#x0003D;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>L</mi><mo>&#x0003D;</mo><mi>l</mi><mo stretchy="false">]</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo>&#x0003D;</mo><mi>l</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>先按目标负荷对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 使用全期望，再用条件独立换为采用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 的班次，最后用一致性将潜在结果换为观察结果。分层均值是可以从资料读出的量，权重取自共同目标，不能各自用加急组与普通组的负荷份额。条件独立假设无法仅凭计算出的平均差检验，需结合调度规则、变量的时点及未记录的紧急事件判断。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>负荷构成差异与分拣耗时</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>在轻、重负荷下，普通分拣均值分别为 6、14 分钟，加急为 4、12 分钟。普通组有 80% 轻负荷，加急组只有 20% 轻负荷。先算日志组均值，再以轻重各半的目标群体作标准化。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>普通组均值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.8</mn><mo stretchy="false">&#x00028;</mo><mn>6</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>0.2</mn><mo stretchy="false">&#x00028;</mo><mn>14</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>7.6</mn></mrow></math></span>，加急组 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.2</mn><mo stretchy="false">&#x00028;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>0.8</mn><mo stretchy="false">&#x00028;</mo><mn>12</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>10.4</mn></mrow></math></span>，粗比较加急慢 2.8 分钟。换成共同负荷构成，普通为 10、加急为 8，分层调整后加急快 2 分钟。要把这个量读作因果效应，还需负荷层内没有影响选择与结果的未测差异等条件。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若重负荷日从未使用普通策略，哪一项现在无法由日志算出？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>重负荷、普通策略的均值 14 无从观察。标准化中仍需这个格子，不能把它当成零。可改变比较人群、补采有依据的数据，或对缺失均值给出有根据的范围。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.5 决策研究与反事实对照</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-policy-improvement.html">7.3 策略改进、策略迭代与模型误差<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-off-policy-coverage.html">7.4 行为策略覆盖、重要性权重与双重稳健估计<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-search-guarantees.html">7.1 可采纳启发式、一致性与 A* 最优性<span>人工智能基础 · 延伸</span></a><a class="graph-neighbor" href="../lessons/data-science-4-2.html">4.2 随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应<span>数据科学 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-3-2.html">《数据科学》3.2 关联 (association)、分组比较 (group comparison) 与辛普森悖论 (Simpson&#x27;s paradox)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>有人提议把「分拣结束后的等候人数」也作为调整变量。该先问什么？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>先标出它在时间轴上的位置以及它是否由加急策略造成。处理后的队列可能是策略影响结果的中介，也可能引入选择偏差。应从决策前因果结构选变量。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

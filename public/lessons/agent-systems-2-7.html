@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.7 工作流、自治程度与执行预算 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.7 工作流、自治程度与执行预算</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-2-4.html">2.5 任务分解与重新规划<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-2-5.html">2.6 工具调用失败、重试与状态核对<span>智能体与安全 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/agent-systems-6-2.html">《智能体与安全》6.2 发布门槛 (release gate) 与降级路径 (fallback path)</a></li><li><a href="../lessons/agent-contract-state-machine.html">《智能体与安全》7.1 动作契约 (action contract)、允许的状态转移与权限不变式 (authorization invariant)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/agent-systems-and-security.html">智能体与安全</a></h2>
+      <details><summary>第 1 章 · 读懂语言模型的输入与输出</summary><ol class="contents"><li><a href="../lessons/agent-systems-1-1.html"><span class="lesson-number">1.1</span><span>词元、分词与嵌入</span></a></li><li><a href="../lessons/agent-systems-1-2.html"><span class="lesson-number">1.2</span><span>位置编码与上下文窗口</span></a></li><li><a href="../lessons/agent-systems-1-3.html"><span class="lesson-number">1.3</span><span>注意力与多头注意力</span></a></li><li><a href="../lessons/agent-systems-1-4.html"><span class="lesson-number">1.4</span><span>仅解码器 Transformer与自回归生成</span></a></li><li><a href="../lessons/agent-systems-1-5.html"><span class="lesson-number">1.5</span><span>预训练、指令微调与偏好信号</span></a></li><li><a href="../lessons/agent-systems-1-6.html"><span class="lesson-number">1.6</span><span>上下文学习与参数更新</span></a></li></ol></details><details open><summary>第 2 章 · 智能体怎样行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-2-1.html"><span class="lesson-number">2.1</span><span>智能体的观察、行动与反馈</span></a></li><li><a href="../lessons/agent-systems-2-2.html"><span class="lesson-number">2.2</span><span>工具调用与参数模式</span></a></li><li><a href="../lessons/agent-systems-minimal-tool.html"><span class="lesson-number">2.3</span><span>最小工具调用与验收用例</span></a></li><li><a href="../lessons/agent-systems-2-3.html"><span class="lesson-number">2.4</span><span>任务状态与持久化</span></a></li><li><a href="../lessons/agent-systems-2-4.html"><span class="lesson-number">2.5</span><span>任务分解与重新规划</span></a></li><li><a href="../lessons/agent-systems-2-5.html"><span class="lesson-number">2.6</span><span>工具调用失败、重试与状态核对</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.7</span><span>工作流、自治程度与执行预算</span></a></li><li><a href="../lessons/agent-systems-2-6.html"><span class="lesson-number">2.8</span><span>多智能体协作与结果合并</span></a></li><li><a href="../lessons/agent-systems-2-8.html"><span class="lesson-number">2.9</span><span>模型上下文协议与能力声明</span></a></li></ol></details><details><summary>第 3 章 · 从检索到有证据的回答</summary><ol class="contents"><li><a href="../lessons/agent-systems-3-1.html"><span class="lesson-number">3.1</span><span>检索、实体消歧与来源定位</span></a></li><li><a href="../lessons/agent-systems-3-2.html"><span class="lesson-number">3.2</span><span>检索增强生成</span></a></li><li><a href="../lessons/agent-systems-3-3.html"><span class="lesson-number">3.3</span><span>分块与上下文范围</span></a></li><li><a href="../lessons/agent-systems-3-4.html"><span class="lesson-number">3.4</span><span>幻觉与证据核查</span></a></li><li><a href="../lessons/agent-systems-3-5.html"><span class="lesson-number">3.5</span><span>倒排索引、稠密检索与重排序</span></a></li><li><a href="../lessons/agent-systems-3-6.html"><span class="lesson-number">3.6</span><span>会话记忆与记忆保留</span></a></li><li><a href="../lessons/agent-systems-3-7.html"><span class="lesson-number">3.7</span><span>BM25 相关性、混合检索与排序指标</span></a></li></ol></details><details><summary>第 4 章 · 怎样约束权限和行动</summary><ol class="contents"><li><a href="../lessons/agent-systems-4-1.html"><span class="lesson-number">4.1</span><span>外部内容的信任边界与提示注入防护</span></a></li><li><a href="../lessons/agent-systems-4-2.html"><span class="lesson-number">4.2</span><span>身份验证与授权</span></a></li><li><a href="../lessons/agent-systems-4-3.html"><span class="lesson-number">4.3</span><span>最小权限与工具隔离</span></a></li><li><a href="../lessons/agent-systems-4-4.html"><span class="lesson-number">4.4</span><span>人工确认与审计日志</span></a></li><li><a href="../lessons/agent-systems-4-5.html"><span class="lesson-number">4.5</span><span>秘密管理与数据访问控制</span></a></li></ol></details><details><summary>第 5 章 · 怎样验收与改进系统</summary><ol class="contents"><li><a href="../lessons/agent-systems-5-1.html"><span class="lesson-number">5.1</span><span>端到端验收与证据核对（是否检到证据、回答是否正确使用证据）</span></a></li><li><a href="../lessons/agent-systems-5-2.html"><span class="lesson-number">5.2</span><span>提示敏感性与结果稳定性</span></a></li><li><a href="../lessons/agent-systems-5-3.html"><span class="lesson-number">5.3</span><span>语言模型评审与评分一致性</span></a></li><li><a href="../lessons/agent-systems-5-4.html"><span class="lesson-number">5.4</span><span>执行记录与事件复盘</span></a></li><li><a href="../lessons/agent-systems-5-5.html"><span class="lesson-number">5.5</span><span>检索评估与端到端归因</span></a></li><li><a href="../lessons/agent-systems-5-6.html"><span class="lesson-number">5.6</span><span>评测基准、标注一致性与基准污染</span></a></li></ol></details><details><summary>第 6 章 · 从实验到受控发布</summary><ol class="contents"><li><a href="../lessons/agent-systems-6-1.html"><span class="lesson-number">6.1</span><span>隔离试验与回归评估</span></a></li><li><a href="../lessons/agent-systems-6-2.html"><span class="lesson-number">6.2</span><span>发布门槛与降级路径</span></a></li><li><a href="../lessons/agent-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与安全验收</span></a></li></ol></details><details><summary>第 7 章 · 可验证的执行边界与评估</summary><ol class="contents"><li><a href="../lessons/agent-contract-state-machine.html"><span class="lesson-number">7.1</span><span>动作契约、允许的状态转移与权限不变式</span></a></li><li><a href="../lessons/agent-state-replay.html"><span class="lesson-number">7.2</span><span>轨迹回放、重复调用与状态一致性</span></a></li><li><a href="../lessons/agent-repeated-evaluation.html"><span class="lesson-number">7.3</span><span>重复评估、全通过率与配对区间</span></a></li><li><a href="../lessons/agent-budgeted-evaluation.html"><span class="lesson-number">7.4</span><span>成本–可靠性权衡、预算上限与终止验证</span></a></li><li><a href="../lessons/agent-independent-review-mastery.html"><span class="lesson-number">7.5</span><span>按任务分组估计重复试验的单次成功率、连续全成功率与至少一次成功率</span></a></li><li><a href="../lessons/agent-independent-review.html"><span class="lesson-number">7.6</span><span>验收协议、回归集与发布证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">工作流、策略空间与资源预算</a></li><li><a href="#understanding">最坏情形成本与终止条件</a></li><li><a href="#example">例题 · 候选核验的调用预算</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.7</span> 智能体怎样行动</p>
+        <h1>工作流、自治程度与执行预算</h1>
+        <p class="translation" lang="en">(Workflows, autonomy, and execution budgets)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/agent-systems-2-4.html">《智能体与安全》2.5 任务分解 (task decomposition) 与重新规划 (replanning)</a></li><li><a href="../lessons/agent-systems-2-5.html">《智能体与安全》2.6 工具调用失败 (tool failure)、重试 (retry) 与状态核对 (state reconciliation)</a></li></ul></section><p><strong>工作流（workflow）</strong>预先规定可执行步骤及其依赖。自治程度（degree of autonomy）描述系统能够根据观察自行选择哪些步骤、顺序和参数。无论选择空间多大，执行预算都要覆盖必要的核验、结果记录与退出操作。</p>
+<section class="topic" id="method"><h2>工作流、策略空间与资源预算</h2><p>固定工作流预先编排步骤；自治程度提高时，系统按当前观察选择工具和子目标。预算可包含总调用数、时间、费用和可产生的外部变化。每一步开始前用剩余资源与操作的上界比较，结束后登记实际消耗。达到预算应保留已核实结果与未决事项，不能伪造完成状态。</p>
+<p>设剩余预算为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span>，下一可选动作最坏耗费 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span>，从其最不利结果完成必要核验还需 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span>。若承诺这个流程必能在预算内完成，就需 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x02265;</mo><mi>c</mi><mo>&#x0002B;</mo><mi>r</mi></mrow></math></span>；仅以平均费用替代 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 并不能给出同样保证。若时间、金额和调用数分别受限，应在每一个受约束的维度检验这项条件。</p>
+</section><section class="topic" id="understanding"><h2>最坏情形成本与终止条件</h2><p>若每个候选需一次查询与一次来源核实，最终又要一次库存复查，保证完整核验 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 个候选至少需要 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>m</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span> 次调用。预算 6 次最多能对两个候选给出该保证，即使前一轮偶然提前命中，也不能承诺三者。预先给必须动作保留预算，把可选扩展放在剩余部分，并把终止状态分成完成、证据不足、服务不可用，读者就能理解相同调用数为何会有不同交付。</p>
+<p>若每一步至少消耗一个不可补充的整数预算单位，最多 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span> 步后必须停止。但停止不等于完成。应分别记录有证据的成功、已知无法满足以及预算耗尽时仍未决的结果，这样停止规则可以被验证，用户也能理解哪些事实已经确认。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>候选核验的调用预算</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>总预算 4 次。第一轮已查关键词一次，得到两个同名不同版候选。每个候选要一次版次查证，最终所选版还需一次库存查询。能否同时查完？若首轮实际花了两次呢？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>第一种剩 3 次，恰可核两版再查库存。第二种只剩 2 次，无法保证两版和库存全验。可先用现有证据缩小候选，若仍有歧义则交付未决与已知信息。预算不足不会使一个候选自动变对。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若一次工具调用内部会自动重试三次，预算单位定义成外部请求数时该怎样计？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>应按真实外部尝试计数，或在调用前预留最坏次数并由执行器限制内部重试。仅计外层模型调用可能超预算。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.7 工作流、自治程度与执行预算</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/agent-systems-2-4.html">2.5 任务分解与重新规划<span>智能体与安全 · 先修</span></a><a class="graph-neighbor" href="../lessons/agent-systems-2-5.html">2.6 工具调用失败、重试与状态核对<span>智能体与安全 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/agent-systems-6-2.html">《智能体与安全》6.2 发布门槛 (release gate) 与降级路径 (fallback path)</a></li><li><a href="../lessons/agent-contract-state-machine.html">《智能体与安全》7.1 动作契约 (action contract)、允许的状态转移与权限不变式 (authorization invariant)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么预算耗尽与任务完成要用不同状态？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>前者说明系统按资源边界停止，后者表示可验收条件满足。分开才能使用户知道哪些结论已核实、哪些未完成。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

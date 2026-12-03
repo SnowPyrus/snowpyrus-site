@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 命题逻辑、可满足性与推理 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 命题逻辑、可满足性与推理</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/artificial-intelligence-3-1.html">3.1 约束满足问题<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-1-1.html">1.4 命题、量词与逻辑联结词<span>数学语言与证明 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/artificial-intelligence-3-3.html">《人工智能基础》3.3 一阶逻辑 (first-order logic) 与知识表示 (knowledge representation)</a></li><li><a href="../lessons/artificial-intelligence-5-1.html">《人工智能基础》5.1 经典规划 (classical planning) 与前置条件 (precondition)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/artificial-intelligence.html">人工智能基础</a></h2>
+      <details><summary>第 1 章 · 怎样把问题写成 AI 任务</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-1-1.html"><span class="lesson-number">1.1</span><span>智能体、环境与任务目标</span></a></li><li><a href="../lessons/artificial-intelligence-1-2.html"><span class="lesson-number">1.2</span><span>状态空间、动作与代价</span></a></li><li><a href="../lessons/artificial-intelligence-1-3.html"><span class="lesson-number">1.3</span><span>基线与评估协议</span></a></li><li><a href="../lessons/artificial-intelligence-1-4.html"><span class="lesson-number">1.4</span><span>任务环境、表现指标与理性行动</span></a></li></ol></details><details><summary>第 2 章 · 搜索与对抗决策</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-2-1.html"><span class="lesson-number">2.1</span><span>无信息搜索与一致代价搜索</span></a></li><li><a href="../lessons/artificial-intelligence-2-2.html"><span class="lesson-number">2.2</span><span>启发式搜索与 A* 算法</span></a></li><li><a href="../lessons/artificial-intelligence-2-3.html"><span class="lesson-number">2.3</span><span>对抗搜索、极小极大与 α–β 剪枝</span></a></li><li><a href="../lessons/artificial-intelligence-2-4.html"><span class="lesson-number">2.4</span><span>局部搜索、爬山法与随机重启</span></a></li></ol></details><details open><summary>第 3 章 · 约束、逻辑与知识表示</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-3-1.html"><span class="lesson-number">3.1</span><span>约束满足问题</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>命题逻辑、可满足性与推理</span></a></li><li><a href="../lessons/artificial-intelligence-3-3.html"><span class="lesson-number">3.3</span><span>一阶逻辑与知识表示</span></a></li><li><a href="../lessons/ai-rule-unification.html"><span class="lesson-number">3.4</span><span>一阶规则推理中的替换、合一与前向链推</span></a></li></ol></details><details><summary>第 4 章 · 在不确定性下推理</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-4-1.html"><span class="lesson-number">4.1</span><span>贝叶斯网络与条件独立</span></a></li><li><a href="../lessons/artificial-intelligence-4-2.html"><span class="lesson-number">4.2</span><span>变量消元与近似推断</span></a></li><li><a href="../lessons/artificial-intelligence-4-3.html"><span class="lesson-number">4.3</span><span>效用、决策网络与信息价值</span></a></li></ol></details><details><summary>第 5 章 · 规划与序贯决策</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-5-1.html"><span class="lesson-number">5.1</span><span>经典规划与前置条件</span></a></li><li><a href="../lessons/artificial-intelligence-5-2.html"><span class="lesson-number">5.2</span><span>马尔可夫决策过程与贝尔曼方程</span></a></li><li><a href="../lessons/artificial-intelligence-5-3.html"><span class="lesson-number">5.3</span><span>价值迭代与策略迭代</span></a></li><li><a href="../lessons/artificial-intelligence-5-4.html"><span class="lesson-number">5.4</span><span>部分可观测决策与信念状态</span></a></li></ol></details><details><summary>第 6 章 · 怎样从交互中学习</summary><ol class="contents"><li><a href="../lessons/artificial-intelligence-6-1.html"><span class="lesson-number">6.1</span><span>多臂老虎机与探索利用权衡</span></a></li><li><a href="../lessons/artificial-intelligence-6-2.html"><span class="lesson-number">6.2</span><span>强化学习、时序差分与 Q 学习</span></a></li><li><a href="../lessons/artificial-intelligence-6-3.html"><span class="lesson-number">6.3</span><span>策略梯度与训练评估</span></a></li><li><a href="../lessons/artificial-intelligence-6-4.html"><span class="lesson-number">6.4</span><span>奖励设计与规格错设</span></a></li><li><a href="../lessons/artificial-intelligence-6-5.html"><span class="lesson-number">6.5</span><span>异策略评估与重要性加权</span></a></li><li><a href="../lessons/artificial-intelligence-6-6.html"><span class="lesson-number">6.6</span><span>离线强化学习与分布约束</span></a></li><li><a href="../lessons/artificial-intelligence-6-7.html"><span class="lesson-number">6.7</span><span>综合项目与方法选择</span></a></li></ol></details><details><summary>第 7 章 · 搜索、决策与学习的理论保证</summary><ol class="contents"><li><a href="../lessons/ai-search-guarantees.html"><span class="lesson-number">7.1</span><span>可采纳启发式、一致性与 A* 最优性</span></a></li><li><a href="../lessons/ai-bellman-contraction.html"><span class="lesson-number">7.2</span><span>Bellman 算子、收缩映射与价值迭代误差</span></a></li><li><a href="../lessons/ai-policy-improvement.html"><span class="lesson-number">7.3</span><span>策略改进、策略迭代与模型误差</span></a></li><li><a href="../lessons/ai-off-policy-coverage.html"><span class="lesson-number">7.4</span><span>行为策略覆盖、重要性权重与双重稳健估计</span></a></li><li><a href="../lessons/ai-decision-study.html"><span class="lesson-number">7.5</span><span>决策研究与反事实对照</span></a></li><li><a href="../lessons/ai-decision-study-mastery.html"><span class="lesson-number">7.6</span><span>策略价值的可识别性与覆盖缺口</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">模型、可满足性与语义蕴含</a></li><li><a href="#understanding">反模型与不可满足性检验</a></li><li><a href="#example">例题 · 预约规则的所有模型与反模型</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.2</span> 约束、逻辑与知识表示</p>
+        <h1>命题逻辑、可满足性与推理</h1>
+        <p class="translation" lang="en">(Propositional logic, satisfiability, and entailment)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/artificial-intelligence-3-1.html">《人工智能基础》3.1 约束满足问题 (constraint satisfaction problem, CSP)</a></li><li><a href="../lessons/mathematics-1-1.html">《数学语言与证明》1.4 命题 (proposition)、量词 (quantifier) 与逻辑联结词 (logical connective)</a></li></ul></section><p><strong>命题与赋值</strong>　命题逻辑（propositional logic）用可以取真或假的符号描述事实，再用否定、合取、析取和蕴含构成公式。一个赋值（valuation）为每个符号指定真值。给定赋值后，复杂公式的真值可以从内到外计算。当我们说一条规则推出某个结论，谈的是所有与已知事实相容的赋值。</p>
+<section class="topic" id="method"><h2>模型、可满足性与语义蕴含</h2><p>将全部已知公式构成知识库 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span>。若赋值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 使其中每个公式都为真，写作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x022A7;</mo><mi>K</mi></mrow></math></span>，称 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 的模型（model）。这里的模型是符号的一种解释。可满足性（satisfiability）问是否至少存在一个这样的模型。语义蕴含（entailment）问每一个满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 的模型是否也满足待判断的公式 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math></span>。定义模型集合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℳ</mi><mo stretchy="false">(</mo><mi>K</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">{</mo><mi>v</mi><mi>:</mi><mi>v</mi><mo>⊧</mo><mi>K</mi><mo stretchy="false">}</mo></mrow></math></span>，便有</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>K</mi><mo>⊧</mo><mi>Q</mi><mspace width="1em" /><mi>⟺</mi><mspace width="1em" /><mi>ℳ</mi><mo stretchy="false">(</mo><mi>K</mi><mo stretchy="false">)</mo><mo>⊆</mo><mi>ℳ</mi><mo stretchy="false">(</mo><mi>Q</mi><mo stretchy="false">)</mo><mo>.</mo></mrow></math>
+</div>
+<p>这样就能区分「结论有可能为真」和「结论由前提保证」。给出一个同时满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math></span> 的赋值，只能证明二者相容。给出一个满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 却使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math></span> 为假的赋值，就足以推翻蕴含；这个赋值称为反模型（countermodel）。<a href="mathematics-1-1.html">自然语言中的条件与逻辑蕴含</a></p>
+</section><section class="topic" id="understanding"><h2>反模型与不可满足性检验</h2><p>对有限知识库，把各公式写成合取。一个赋值若同时满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x000AC;</mi><mi>Q</mi></mrow></math></span>，恰好就构成上面的反模型。因此</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>K</mi><mo>&#x022A7;</mo><mi>Q</mi><mspace width="1em" /><mi>&#x027FA;</mi><mspace width="1em" /><mi>K</mi><mo>&#x02227;</mo><mi>&#x000AC;</mi><mi>Q</mi><mtext>&#x000A0;</mtext><mtext>不可满足</mtext><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>这个等价式把证明任务化成了搜索任务。可以列真值表，或交给可满足性求解器（SAT solver）。若找到赋值，逐条代入便可核查它是否推翻了结论；若求解器只是在时间用尽后停止，搜索尚未完成，就不能宣称排除了所有反模型。</p>
+<p>还须先知道知识库本身是否一致。例如同时写下「所有已确认预约都有座」和「这笔预约已经确认且无座」，经典逻辑下不存在任何模型。空集是每个模型集合的子集，于是任意公式都被语义蕴含。这种结论暴露了规则与事实的冲突。审查系统应该回到产生矛盾的前提，再讨论哪一种预约状态有事实依据。</p>
+<p>下面例题的知识库则有不止一个模型。记录 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x021D2;</mo><mi>S</mi></mrow></math></span> 只排除了 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 真而 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 假的一行。若要从 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 推回 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span>，需要额外的反向规则或证据。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>预约规则的所有模型与反模型</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 表示预约已确认，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 表示有座。已知 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x021D2;</mo><mi>S</mi></mrow></math></span> 并观察到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 为真。列出全部相容情况，再判断 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 是否被蕴含。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 为真时，无论 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 为真还是为假，蕴含式都成立。于是有两种相容情况，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 为假的情况直接驳倒所求蕴含。若另知无座，即 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 为假，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 也必须为假，否则规则不成立。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>再加入「只有预约确认才会留座」，把两处的「有座」都严格定义成「系统为该人留座」，结论如何改变？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>新增的是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x021D2;</mo><mi>R</mi></mrow></math></span>。观察 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 为真后，只剩 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 同样为真的赋值。若原来的「有座」其实是「大厅还有空位」，两种 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 指不同事实，不能使用同一个符号偷偷替换。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 命题逻辑、可满足性与推理</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/artificial-intelligence-3-1.html">3.1 约束满足问题<span>人工智能基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-1-1.html">1.4 命题、量词与逻辑联结词<span>数学语言与证明 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/artificial-intelligence-3-3.html">《人工智能基础》3.3 一阶逻辑 (first-order logic) 与知识表示 (knowledge representation)</a></li><li><a href="../lessons/artificial-intelligence-5-1.html">《人工智能基础》5.1 经典规划 (classical planning) 与前置条件 (precondition)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>只演示一条「有座且预约成功」的记录，证明了可满足还是证明了必然性？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>一条这样的记录给出一个模型，足以证明前提和结论可以同时成立。要证明必然性，还需排除所有前提为真而结论为假的赋值。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

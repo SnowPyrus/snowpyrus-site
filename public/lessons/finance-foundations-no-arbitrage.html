@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 一价定律、套利与复制 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 一价定律、套利与复制</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-present-value.html">2.2 现值、折现因子与年金<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-risk-premium.html">4.1 风险溢价与风险分担<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/derivatives-forward-pricing.html">1.2 远期、交割价与持有成本<span>金融衍生品 · 延伸</span></a><a class="graph-neighbor" href="../lessons/fixed-income-spot-curve.html">2.1 即期利率、零息曲线与逐步剥离法<span>固定收益与利率 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-case.html">《金融学基础》4.3 情景估值 (scenario valuation) 与敏感性分析 (sensitivity analysis)</a></li><li><a href="../lessons/finance-foundations-state-prices.html">《金融学基础》5.1 状态价格 (state price)、支付矩阵 (payoff matrix) 与可复制支付 (replicable payoff)</a></li><li><a href="../lessons/money-banking-parity.html">《货币银行学》4.2 有担保利率平价 (covered interest parity) 与汇率风险 (exchange-rate risk)</a></li><li><a href="../lessons/investments-factors.html">《投资学与资产定价》3.1 套利定价理论 (arbitrage pricing theory, APT)、多因子模型 (multifactor model) 与因子暴露 (factor exposure)</a></li><li><a href="../lessons/corporate-finance-leverage.html">《公司金融》3.2 财务杠杆 (financial leverage)、资本结构 (capital structure) 与税盾 (tax shield)</a></li><li><a href="../lessons/fixed-income-spot-curve.html">《固定收益与利率》2.1 即期利率 (spot rate)、零息曲线 (zero-coupon yield curve) 与逐步剥离法 (bootstrapping)</a></li><li><a href="../lessons/derivatives-forward-pricing.html">《金融衍生品》1.2 远期 (forward)、交割价 (delivery price) 与持有成本 (cost of carry)</a></li><li><a href="../lessons/derivatives-option-parity.html">《金融衍生品》2.2 看涨期权 (call option)、看跌期权 (put option) 与看跌–看涨平价 (put–call parity)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/finance-foundations.html">金融学基础</a></h2>
+      <details><summary>第 1 章 · 金融问题怎样描述</summary><ol class="contents"><li><a href="../lessons/finance-foundations-decisions.html"><span class="lesson-number">1.1</span><span>金融决策、机会成本与资金约束</span></a></li><li><a href="../lessons/finance-foundations-cash-flows.html"><span class="lesson-number">1.2</span><span>现金流与现金流时间线</span></a></li></ol></details><details><summary>第 2 章 · 复利、现值与购买力</summary><ol class="contents"><li><a href="../lessons/finance-foundations-interest.html"><span class="lesson-number">2.1</span><span>单利、复利与有效利率</span></a></li><li><a href="../lessons/finance-foundations-present-value.html"><span class="lesson-number">2.2</span><span>现值、折现因子与年金</span></a></li><li><a href="../lessons/finance-foundations-real-rate.html"><span class="lesson-number">2.3</span><span>名义利率、实际利率与通货膨胀</span></a></li></ol></details><details><summary>第 3 章 · 金融工具与机构</summary><ol class="contents"><li><a href="../lessons/finance-foundations-claims.html"><span class="lesson-number">3.1</span><span>债权与股权的偿付顺序与估值（比较同一时间轴上的约定票息与预测股利）</span></a></li><li><a href="../lessons/finance-foundations-markets.html"><span class="lesson-number">3.2</span><span>一级市场、二级市场与金融中介</span></a></li></ol></details><details open><summary>第 4 章 · 风险、定价与合同选择</summary><ol class="contents"><li><a href="../lessons/finance-foundations-risk-premium.html"><span class="lesson-number">4.1</span><span>风险溢价与风险分担</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>一价定律、套利与复制</span></a></li><li><a href="../lessons/finance-foundations-case.html"><span class="lesson-number">4.3</span><span>情景估值与敏感性分析</span></a></li></ol></details><details><summary>第 5 章 · 从无套利推导一般定价关系</summary><ol class="contents"><li><a href="../lessons/finance-foundations-state-prices.html"><span class="lesson-number">5.1</span><span>状态价格、支付矩阵与可复制支付</span></a></li><li><a href="../lessons/finance-foundations-market-completeness.html"><span class="lesson-number">5.2</span><span>市场完备性、套利分离与价格区间</span></a></li><li><a href="../lessons/finance-foundations-stochastic-discount.html"><span class="lesson-number">5.3</span><span>随机折现因子、Euler 方程与风险溢价</span></a></li><li><a href="../lessons/finance-foundations-pricing-case.html"><span class="lesson-number">5.4</span><span>统一估值与假设比较</span></a></li><li><a href="../lessons/finance-foundations-pricing-case-mastery.html"><span class="lesson-number">5.5</span><span>三个状态中的无套利价格界</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">复制组合与一价定律</a></li><li><a href="#example">确定支付的复制与价格偏离</a></li><li><a href="#exercise">交易摩擦与套利净额</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 风险、定价与合同选择</p>
+        <h1>一价定律、套利与复制</h1>
+        <p class="translation" lang="en">(The law of one price, arbitrage, and replication)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/finance-foundations-present-value.html">《金融学基础》2.2 现值 (present value)、折现因子 (discount factor) 与年金 (annuity)</a></li><li><a href="../lessons/finance-foundations-risk-premium.html">《金融学基础》4.1 风险溢价 (risk premium) 与风险分担 (risk sharing)</a></li></ul></section><p><strong>无套利</strong>　套利（arbitrage）是指可以实际建立的一组头寸，它在所有可能状态下都不会造成净损失，并在至少一个正概率状态或起始日给出严格正的净收入。复制（replication）提供了一种检验手段。如果两个可交易组合在以后每一日期、每一状态给付都相同，今天的成本受到什么约束？</p>
+<section class="topic" id="method"><h2>复制组合与一价定律</h2><p>复制 (replication) 用已交易证券组成目标支付。理想市场中，若允许按报价同时买卖、卖空和融资且没有费用，复制组合与目标应满足一价定律。检验套利 (arbitrage) 时把买入和卖出合成一个组合：今天收入正而以后各处净付款为零，或者今天净投入为零且未来始终非负、某个正概率状态为正，均能形成套利。</p>
+<p><strong>一价定律的论证</strong>　记组合甲、乙的初始成本分别为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>A</mi></msub><mo>&#x0002C;</mo><msub><mi>P</mi><mi>B</mi></msub></mrow></math></span>，各状态的终值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>A</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><msub><mi>X</mi><mi>B</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若每个状态都有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>A</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>X</mi><mi>B</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>A</mi></msub><mo>&#x0003C;</mo><msub><mi>P</mi><mi>B</mi></msub></mrow></math></span>，在同一时刻买甲卖空乙，今天取得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>B</mi></msub><mo>&#x02212;</mo><msub><mi>P</mi><mi>A</mi></msub></mrow></math></span>，到期用甲的付款履行乙的义务。这个推导需要卖空许可、可成交的买卖报价，以及一致的清偿日与担保条款。单有相同的期望付款不够。例如两种等概率状态中，支付 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>200</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>100</mn><mo>&#x0002C;</mo><mn>100</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 都平均付 100 元，前者在低状态却不足以偿还后者。<a href="https://home.uchicago.edu/~lhansen/Hansen-Renault4.pdf">Hansen 与 Renault 对一价定律及无套利的表述</a></p>
+</section><section class="topic" id="example"><h2>确定支付的复制与价格偏离</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>一年后有晴、雨两种状态。凭证 A 只在晴天付 100 元，今天 52 元；B 只在雨天付 100 元，今天 44 元。确定支付 100 元的债券卖 99 元。可按同价买卖和借券，如何交易？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>买 A、B 各一张共付 96 元，卖空一张债券收 99 元，今天净收 3 元。明年不论晴雨，A+B 总给 100 元，恰好归还债券应付的 100 元。锁定价差来自逐状态一致。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>交易摩擦与套利净额</h2><section class="practice">
+<h3>练习</h3>
+<p>若借券与交易合计立即付 4 元，原交易仍能锁定盈利吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>初始净收入从 3 元降为 −1 元，未来净额仍为零。这一方向的交易失去套利收益，需要重新按实际买卖价和各项费用计算。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 一价定律、套利与复制</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/finance-foundations-present-value.html">2.2 现值、折现因子与年金<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/finance-foundations-risk-premium.html">4.1 风险溢价与风险分担<span>金融学基础 · 先修</span></a><a class="graph-neighbor" href="../lessons/derivatives-forward-pricing.html">1.2 远期、交割价与持有成本<span>金融衍生品 · 延伸</span></a><a class="graph-neighbor" href="../lessons/fixed-income-spot-curve.html">2.1 即期利率、零息曲线与逐步剥离法<span>固定收益与利率 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-case.html">《金融学基础》4.3 情景估值 (scenario valuation) 与敏感性分析 (sensitivity analysis)</a></li><li><a href="../lessons/finance-foundations-state-prices.html">《金融学基础》5.1 状态价格 (state price)、支付矩阵 (payoff matrix) 与可复制支付 (replicable payoff)</a></li><li><a href="../lessons/money-banking-parity.html">《货币银行学》4.2 有担保利率平价 (covered interest parity) 与汇率风险 (exchange-rate risk)</a></li><li><a href="../lessons/investments-factors.html">《投资学与资产定价》3.1 套利定价理论 (arbitrage pricing theory, APT)、多因子模型 (multifactor model) 与因子暴露 (factor exposure)</a></li><li><a href="../lessons/corporate-finance-leverage.html">《公司金融》3.2 财务杠杆 (financial leverage)、资本结构 (capital structure) 与税盾 (tax shield)</a></li><li><a href="../lessons/fixed-income-spot-curve.html">《固定收益与利率》2.1 即期利率 (spot rate)、零息曲线 (zero-coupon yield curve) 与逐步剥离法 (bootstrapping)</a></li><li><a href="../lessons/derivatives-forward-pricing.html">《金融衍生品》1.2 远期 (forward)、交割价 (delivery price) 与持有成本 (cost of carry)</a></li><li><a href="../lessons/derivatives-option-parity.html">《金融衍生品》2.2 看涨期权 (call option)、看跌期权 (put option) 与看跌–看涨平价 (put–call parity)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>两项权利的平均支付一样，一个晴天多付、另一个雨天多付，一价定律要求它们必然同价吗？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不要求。它们的状态支付不同，不能互相无风险抵销。两项支付分别出现在哪些状态，会影响愿意承担风险的价格。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

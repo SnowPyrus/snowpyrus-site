@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.4 崩溃一致性、持久化顺序与日志回放 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.4 崩溃一致性、持久化顺序与日志回放</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/operating-systems-5-3.html">5.3 磁盘布局、页缓存与读写策略<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-5-4.html">5.4 日志、持久性与崩溃恢复<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/database-write-ahead-logging.html">5.2 预写日志、重做与撤销<span>数据库系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/os-kernel-lab-report.html">《操作系统》7.5 内核机制实验 (kernel mechanism experiment) 与事件归因 (event attribution)</a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html">《操作系统》7.6 持久化顺序 (persistence ordering) 与可重复恢复</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/operating-systems.html">操作系统</a></h2>
+      <details><summary>第 1 章 · 程序如何向内核请求服务</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-1.html"><span class="lesson-number">1.1</span><span>进程、系统调用与运行环境</span></a></li><li><a href="../lessons/operating-systems-1-2.html"><span class="lesson-number">1.2</span><span>用户态、内核态与陷入</span></a></li><li><a href="../lessons/operating-systems-1-3.html"><span class="lesson-number">1.3</span><span>内核、保护边界与内核结构</span></a></li></ol></details><details><summary>第 2 章 · 进程、调度与实时性</summary><ol class="contents"><li><a href="../lessons/operating-systems-2-1.html"><span class="lesson-number">2.1</span><span>进程状态、创建与等待</span></a></li><li><a href="../lessons/computer-systems-3-5.html"><span class="lesson-number">2.2</span><span>调度、响应时间与资源限制</span></a></li><li><a href="../lessons/computer-systems-3-7.html"><span class="lesson-number">2.3</span><span>抢占、中断与实时调度</span></a></li></ol></details><details><summary>第 3 章 · 线程与同步</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-2.html"><span class="lesson-number">3.1</span><span>线程、并发与共享状态</span></a></li><li><a href="../lessons/operating-systems-3-2.html"><span class="lesson-number">3.2</span><span>互斥锁、条件变量与信号量</span></a></li><li><a href="../lessons/operating-systems-3-3.html"><span class="lesson-number">3.3</span><span>死锁、饥饿与活性</span></a></li><li><a href="../lessons/computer-systems-3-6.html"><span class="lesson-number">3.4</span><span>内存模型、先行发生与原子操作</span></a></li></ol></details><details><summary>第 4 章 · 虚拟内存与地址空间</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-3.html"><span class="lesson-number">4.1</span><span>虚拟内存、地址空间与分页</span></a></li><li><a href="../lessons/operating-systems-4-2.html"><span class="lesson-number">4.2</span><span>缺页、按需分配与页面置换</span></a></li><li><a href="../lessons/operating-systems-4-3.html"><span class="lesson-number">4.3</span><span>写时复制、内存映射与共享页</span></a></li></ol></details><details><summary>第 5 章 · 输入输出、文件与持久化</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-4.html"><span class="lesson-number">5.1</span><span>文件系统、文件描述符与持久化</span></a></li><li><a href="../lessons/operating-systems-5-2.html"><span class="lesson-number">5.2</span><span>阻塞、缓冲与设备完成</span></a></li><li><a href="../lessons/operating-systems-5-3.html"><span class="lesson-number">5.3</span><span>磁盘布局、页缓存与读写策略</span></a></li><li><a href="../lessons/operating-systems-5-4.html"><span class="lesson-number">5.4</span><span>日志、持久性与崩溃恢复</span></a></li></ol></details><details><summary>第 6 章 · 权限、隔离与虚拟化</summary><ol class="contents"><li><a href="../lessons/operating-systems-6-1.html"><span class="lesson-number">6.1</span><span>用户身份、访问权限与进程隔离</span></a></li><li><a href="../lessons/operating-systems-6-2.html"><span class="lesson-number">6.2</span><span>虚拟机、容器与资源配额</span></a></li><li><a href="../lessons/operating-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合练习与系统观测</span></a></li></ol></details><details open><summary>第 7 章 · 内核机制的测量和验证</summary><ol class="contents"><li><a href="../lessons/os-concurrency-invariants.html"><span class="lesson-number">7.1</span><span>临界区不变式、锁顺序与内存可见性</span></a></li><li><a href="../lessons/os-scheduler-accounting.html"><span class="lesson-number">7.2</span><span>调度延迟、响应时间与公平性</span></a></li><li><a href="../lessons/os-memory-faults.html"><span class="lesson-number">7.3</span><span>转换后备缓冲区、缺页开销与工作集</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.4</span><span>崩溃一致性、持久化顺序与日志回放</span></a></li><li><a href="../lessons/os-kernel-lab-report.html"><span class="lesson-number">7.5</span><span>内核机制实验与事件归因</span></a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html"><span class="lesson-number">7.6</span><span>持久化顺序与可重复恢复</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">崩溃一致性、持久化顺序与日志回放</a></li><li><a href="#method">持久化依赖图与日志重用</a></li><li><a href="#mechanism">可恢复前缀和提交标识</a></li><li><a href="#example">例题 · 磁盘块引用的崩溃一致性</a></li><li><a href="#exercise">练习 · 过早回收仍被引用的磁盘块</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.4</span> 内核机制的测量和验证</p>
+        <h1>崩溃一致性、持久化顺序与日志回放</h1>
+        <p class="translation" lang="en">(Persistence Ordering and Journal Replay)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/operating-systems-5-3.html">《操作系统》5.3 磁盘布局 (disk layout)、页缓存 (page cache) 与读写策略 (read/write policy)</a></li><li><a href="../lessons/operating-systems-5-4.html">《操作系统》5.4 日志 (journaling)、持久性 (durability) 与崩溃恢复 (crash recovery)</a></li></ul></section><p><strong>持久化顺序</strong>　处理器发起写入的代码顺序，与断电后哪些块已经留在介质上的顺序并不必然相同。崩溃一致性要求恢复程序面对协议允许的每种持久状态，都能得到符合规约的数据结构。重做日志据此规定日志内容、提交证据、就地写入与回收的先后关系。</p>
+<section class="topic" id="concept"><h2>崩溃一致性、持久化顺序与日志回放</h2><div class="formal definition">
+<h3>定义 7.4.1</h3>
+<p>崩溃一致性按允许的断电后持久状态定义。重做日志的有效提交需与完整事务负载匹配，回放需能应对恢复中再次崩溃，安装完之前须保留恢复信息。</p>
+</div>
+<p>磁盘按何种次序持有记录决定重启后能否解释它们。一条“已提交”标志若抢先落盘，恢复可能把残缺事务当完整事务。</p>
+</section><section class="topic" id="method"><h2>持久化依赖图与日志重用</h2><p>列持久化依赖图：有效负载先于提交，提交先于最终位置安装，完整安装先于日志回收。校验长度、序号和校验和帮助识别不完整记录；持久化顺序仍依赖明确的屏障与介质模型。</p>
+<p>设事务写两个新块值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>A</mi><mi>&#x02032;</mi></msup><mo>&#x0002C;</mo><msup><mi>B</mi><mi>&#x02032;</mi></msup></mrow></math></span>。在简化重做方案中，日志先持久保存足以恢复二者的内容，再持久写提交标识。确认提交后可陆续覆盖原位置，其间断电时依靠完整日志重做。待两个就地更新都可证明已持久，才允许回收旧日志空间。若只在内存中看见新块便提前回收，就会出现原位置部分更新、完整重做材料又已消失的持久状态。</p>
+<p><strong>模型条件</strong>　上述“前缀”指满足协议依赖的可达状态，若设备允许重排，没有屏障的程序指令前缀未必等于介质前缀。若设备写粒度允许撕裂，还要用协议规定的校验、长度、代际或原子写入条件辨认完整记录。证据不足的记录不能仅凭其位置紧随旧提交就作为新事务重放。</p>
+</section><section class="topic" id="mechanism"><h2>可恢复前缀和提交标识</h2><p>为事务写入 X、Y 两个新值后，考虑在安装 X 后、安装 Y 前断电。若此时仍保留完整提交日志，可以重放两项。若日志已提前回收，系统会留下 X 新、Y 旧且无恢复依据。故回收需要证据证明两个最终位置都已持久化；单纯把两项送入设备队列尚不能建立这个依赖。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>磁盘块引用的崩溃一致性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>事务把块 X 设为新指针、Y 设为匹配的新数据。提交已落盘，只有 X 已安装。怎样恢复 X、Y 的配对？若恢复只回放 X 就再次断电，下一次启动应怎么处理？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>恢复验证日志事务后，把 X 与 Y 写成记录的新值。若回放 X 后再次断电，未回收的日志可在下次重启继续完整回放，最终二者配对。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 过早回收仍被引用的磁盘块</h2><section class="practice">
+<p>若第一次安装 X 后就清空日志，什么信息丢失？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>Y 的目标内容可能仅存在日志，重启后无法把半安装状态修复为已提交的新状态。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.4 崩溃一致性、持久化顺序与日志回放</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/operating-systems-5-3.html">5.3 磁盘布局、页缓存与读写策略<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-5-4.html">5.4 日志、持久性与崩溃恢复<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/database-write-ahead-logging.html">5.2 预写日志、重做与撤销<span>数据库系统 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/os-kernel-lab-report.html">《操作系统》7.5 内核机制实验 (kernel mechanism experiment) 与事件归因 (event attribution)</a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html">《操作系统》7.6 持久化顺序 (persistence ordering) 与可重复恢复</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么软件发出先写负载再写提交仍可能不够？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>设备或缓存可重排并延迟持久化。必须使用协议支持的排序/刷写语义，并说明写入原子单位与损坏探测假设。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

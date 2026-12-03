@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>4.1 有限体积法、控制体与数值通量 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../styles.css?v=16">
   <link rel="stylesheet" href="../catalog.css?v=4">
   <script defer src="../catalog-navigation.js?v=3"></script>
   <script defer src="../lesson-navigation.js?v=1"></script>
@@ -16,7 +16,7 @@
     <nav class="header-links" aria-label="页首导航">
       <button type="button" popovertarget="related">知识图谱</button>
     </nav>
-    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 有限体积法、控制体与数值通量</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/continuous-modeling-balance.html">1.2 守恒方程与源汇项<span>连续系统建模 · 先修</span></a><div class="graph-neighbor graph-pending">4.3 有限差分与网格收敛<span>微分方程与动力系统 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="control-volume-card">控制体与单元平均<span>概念卡</span></button><button type="button" class="graph-neighbor" data-card="flux-card">数值通量<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-manufactured.html">《连续系统建模》4.2 制造解法 (method of manufactured solutions) 与网格收敛 (grid convergence)</a></li></ul></details></section></div>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 有限体积法、控制体与数值通量</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/continuous-modeling-balance.html">1.2 守恒方程与源汇项<span>连续系统建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/ode-pde-discretization.html">4.3 有限差分与网格收敛<span>微分方程与动力系统 · 先修</span></a><button type="button" class="graph-neighbor" data-card="control-volume-card">控制体与单元平均<span>概念卡</span></button><button type="button" class="graph-neighbor" data-card="flux-card">数值通量<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-manufactured.html">《连续系统建模》4.2 制造解法 (method of manufactured solutions) 与网格收敛 (grid convergence)</a></li></ul></details></section></div>
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
@@ -24,7 +24,7 @@
       <details><summary>第 1 章 · 从守恒关系写模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-1.html"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="../lessons/mathematical-modeling-4-3.html"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 仿真怎样检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details open><summary>第 4 章 · 从守恒方程到离散模型</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="../lessons/continuous-modeling-manufactured.html"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details><summary>第 5 章 · 带观测的逆问题与预测检验</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-inverse.html"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
       <div class="section-index" id="lesson-index">
         <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#cell-balance">对每一段管道做收支计算</a></li><li><a href="#flux">让相邻单元共用一份界面通量</a></li><li><a href="#example">例题 · 三格周期管道的物质量去向</a></li><li><a href="#exercise">按照真实边界重新记收支</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#cell-balance">控制体积分与单元平均</a></li><li><a href="#flux">共享数值通量与离散守恒</a></li><li><a href="#example">周期管道内的质量传递</a></li><li><a href="#exercise">开放边界的净通量</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
@@ -34,8 +34,9 @@
         <p class="translation" lang="en">(finite volume methods, control volumes, and numerical fluxes)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/continuous-modeling-balance.html">《连续系统建模》1.2 守恒方程 (conservation equation) 与源汇项 (source and sink terms)</a></li><li>《微分方程与动力系统》4.3 有限差分 (finite difference) 与网格收敛 (grid convergence) <small class="catalog-status">待发布</small></li></ul></section><p>把一根管道分成小段。每小段里的物质总量可以由两端的流入、流出和内部生成量更新。同一个界面一侧的流出，恰好是另一侧的流入。</p>
-<section class="topic" id="cell-balance"><h2>对每一段管道做收支计算</h2><div class="formal definition">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/continuous-modeling-balance.html">《连续系统建模》1.2 守恒方程 (conservation equation) 与源汇项 (source and sink terms)</a></li><li><a href="../lessons/ode-pde-discretization.html">《微分方程与动力系统》4.3 有限差分 (finite difference) 与网格收敛 (grid convergence)</a></li></ul></section><p><strong>有限体积</strong>　有限体积法（finite volume method）在每个网格单元上直接平衡所储存的总量与穿过边界的通量。相邻单元共用同一次界面输运，才有可能在局部更新后仍保持整体收支精确闭合。</p>
+<p>把一根管道分成小段。每小段里的物质总量可以由两端的流入、流出和内部生成量更新。同一个界面一侧的流出，恰好是另一侧的流入。</p>
+<section class="topic" id="cell-balance"><h2>控制体积分与单元平均</h2><div class="formal definition">
 <h3><span class="statement-label">定义 4.1.1</span> <button type="button" class="term" data-card="control-volume-card">控制体与单元平均 (control volume and cell average)</button></h3>
 <p>控制体是用来记收支的一块区域。在一维管道里可取一小段区间。它的单元平均是区间内物质量除以区间长度。有限体积法 (finite volume method) 通过更新这些平均量来推进时间。</p>
 </div>
@@ -43,16 +44,17 @@
 <div class="math block">
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>U</mi><mi>i</mi><mrow><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msubsup><mo>&#x0003D;</mo><msubsup><mi>U</mi><mi>i</mi><mi>n</mi></msubsup><mo>&#x0002B;</mo><mfrac><mrow><mi>&#x00394;</mi><mi>t</mi></mrow><mrow><mi>&#x00394;</mi><mi>x</mi></mrow></mfrac><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><msubsup><mi>F</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow><mi>n</mi></msubsup><mo>&#x02212;</mo><msubsup><mi>F</mi><mrow><mi>i</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow><mi>n</mi></msubsup><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo><mo>&#x0002B;</mo><mi>&#x00394;</mi><mi>t</mi><msubsup><mi>S</mi><mi>i</mi><mi>n</mi></msubsup></mrow></math>
 </div>
-</section><section class="topic" id="flux"><h2>让相邻单元共用一份界面通量</h2><div class="formal proposition">
+<p><strong>望远镜求和</strong>　对宽度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><msub><mi>x</mi><mi>j</mi></msub></mrow></math></span> 的单元，令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mover><mi>u</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi><mrow><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msubsup><mi>&#x00394;</mi><msub><mi>x</mi><mi>j</mi></msub><mo>&#x0003D;</mo><msubsup><mover><mi>u</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi><mi>n</mi></msubsup><mi>&#x00394;</mi><msub><mi>x</mi><mi>j</mi></msub><mo>&#x02212;</mo><mi>&#x00394;</mi><mi>t</mi><mo stretchy="false">&#x00028;</mo><msub><mi>F</mi><mrow><mi>j</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></msub><mo>&#x02212;</mo><msub><mi>F</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。遍历相邻单元求和，公共界面的两项恰好相消，只剩外边界通量。宽度不同时必须先乘各自 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><msub><mi>x</mi><mi>j</mi></msub></mrow></math></span>，直接相加单元平均值并非总物质量。守恒本身也不能保证精度，在错误方向输运但仍共享同一通量的程序可以总量无误，却得到错误分布。</p>
+</section><section class="topic" id="flux"><h2>共享数值通量与离散守恒</h2><div class="formal proposition">
 <h3><span class="statement-label">命题 4.1.1</span> 共享界面通量给出离散守恒 (discrete conservation)</h3>
 <p>将所有格的更新式乘格宽后相加。每个内部界面出现一次流出和一次流入，数值相同、符号相反，因而抵消。全域总量的变化等于边界净流入与源汇的贡献。周期边界下首尾也配对，无源时全域总量保持不变。</p>
 </div>
-<p>对于速度恒为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 的一维平流 (advection)，物质由左向右穿过界面。一阶迎风通量 (upwind flux) 使用界面左侧的单元平均。这个更新显式使用旧时刻的所有数据。无源时若每步移动的距离 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>&#x00394;</mi><mi>t</mi></mrow></math></span> 不超过格宽，每个新平均值是当前格与其左邻旧平均值的加权平均，因而保留非负性。</p>
+<p>对于速度恒为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 的一维平流 (advection)，物质由左向右穿过界面。一阶迎风通量 (upwind flux) 使用界面左侧的单元平均。这个更新显式使用旧时刻的所有数据。无源时若每步移动的距离 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>&#x00394;</mi><mi>t</mi></mrow></math></span> 不超过格宽，即满足本迎风格式的 CFL 条件 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>&#x00394;</mi><mi>t</mi><mo>&#x0002F;</mo><mi>&#x00394;</mi><mi>x</mi><mo>&#x02264;</mo><mn>1</mn></mrow></math></span>，每个新平均值是当前格与其左邻旧平均值的加权平均，因而保留非负性。</p>
 <div class="math block">
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>F</mi><mrow><mi>i</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow><mi>n</mi></msubsup><mo>&#x0003D;</mo><mi>a</mi><msubsup><mi>U</mi><mi>i</mi><mi>n</mi></msubsup></mrow></math>
 </div>
 <p>速度为负时要改用界面右侧的值。边界面也必须从物理边界条件计算通量，例如入口用给定的流入密度。 <a href="https://www.cambridge.org/core/books/abs/finite-volume-methods-for-hyperbolic-problems/finite-volume-methods/CB7B0A27A6D37AE3B906D4AE7C60A87E">LeVeque，有限体积法</a></p>
-</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>三格周期管道的物质量去向</span></h2><div class="worked-example">
+</section><section class="topic" id="example"><h2>周期管道内的质量传递</h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -66,7 +68,7 @@
 <p>乘以各自的格宽再相加，得到 <strong>7 千克</strong>，等于更新前的总量。第三格右面流出的物质已加进第一格，两端的周期界面用的是同一个通量。</p>
 </section>
 </div>
-</section><section class="topic" id="exercise"><h2>按照真实边界重新记收支</h2><section class="practice">
+</section><section class="topic" id="exercise"><h2>开放边界的净通量</h2><section class="practice">
 <h3>练习 · 把周期边界改成开口</h3>
 <p>保留例题的数据。左端没有物质流入，右端仍按速度乘第三格旧密度流出。新密度与总物质量是多少？</p>
 <details class="answer">
@@ -74,7 +76,7 @@
 <p>唯一改变的是第一格左面的通量，从 1 改成 0。三格新密度为 2、3、1.5 千克/米。总质量变为 6.5 千克，减少的 0.5 千克正是半秒内从右端流出的量。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 有限体积法、控制体与数值通量</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/continuous-modeling-balance.html">1.2 守恒方程与源汇项<span>连续系统建模 · 先修</span></a><div class="graph-neighbor graph-pending">4.3 有限差分与网格收敛<span>微分方程与动力系统 · 先修 · 待发布</span></div><button type="button" class="graph-neighbor" data-card="control-volume-card">控制体与单元平均<span>概念卡</span></button><button type="button" class="graph-neighbor" data-card="flux-card">数值通量<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-manufactured.html">《连续系统建模》4.2 制造解法 (method of manufactured solutions) 与网格收敛 (grid convergence)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 有限体积法、控制体与数值通量</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/continuous-modeling-balance.html">1.2 守恒方程与源汇项<span>连续系统建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/ode-pde-discretization.html">4.3 有限差分与网格收敛<span>微分方程与动力系统 · 先修</span></a><button type="button" class="graph-neighbor" data-card="control-volume-card">控制体与单元平均<span>概念卡</span></button><button type="button" class="graph-neighbor" data-card="flux-card">数值通量<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-manufactured.html">《连续系统建模》4.2 制造解法 (method of manufactured solutions) 与网格收敛 (grid convergence)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>为什么计算时要给相邻两格共用一份通量？这一点能单独保证计算的空间分布正确吗？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>

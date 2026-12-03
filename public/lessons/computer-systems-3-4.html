@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 文件系统、文件描述符与持久化 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 文件系统、文件描述符与持久化</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-1.html">1.1 进程、系统调用与运行环境<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-3.html">1.3 文件、输入输出与异常<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-5-2.html">《操作系统》5.2 阻塞 (blocking)、缓冲 (buffering) 与设备完成 (device completion)</a></li><li><a href="../lessons/operating-systems-5-3.html">《操作系统》5.3 磁盘布局 (disk layout)、页缓存 (page cache) 与读写策略 (read/write policy)</a></li><li><a href="../lessons/operating-systems-6-1.html">《操作系统》6.1 用户身份 (user identity)、访问权限 (access permission) 与进程隔离 (process isolation)</a></li><li><a href="../lessons/database-pages.html">《数据库系统》2.1 数据页 (data page)、记录布局 (record layout) 与堆文件 (heap file)</a></li><li><a href="../lessons/agent-systems-2-3.html">《智能体与安全》2.4 任务状态 (task state) 与持久化 (persistence)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/operating-systems.html">操作系统</a></h2>
+      <details><summary>第 1 章 · 程序如何向内核请求服务</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-1.html"><span class="lesson-number">1.1</span><span>进程、系统调用与运行环境</span></a></li><li><a href="../lessons/operating-systems-1-2.html"><span class="lesson-number">1.2</span><span>用户态、内核态与陷入</span></a></li><li><a href="../lessons/operating-systems-1-3.html"><span class="lesson-number">1.3</span><span>内核、保护边界与内核结构</span></a></li></ol></details><details><summary>第 2 章 · 进程、调度与实时性</summary><ol class="contents"><li><a href="../lessons/operating-systems-2-1.html"><span class="lesson-number">2.1</span><span>进程状态、创建与等待</span></a></li><li><a href="../lessons/computer-systems-3-5.html"><span class="lesson-number">2.2</span><span>调度、响应时间与资源限制</span></a></li><li><a href="../lessons/computer-systems-3-7.html"><span class="lesson-number">2.3</span><span>抢占、中断与实时调度</span></a></li></ol></details><details><summary>第 3 章 · 线程与同步</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-2.html"><span class="lesson-number">3.1</span><span>线程、并发与共享状态</span></a></li><li><a href="../lessons/operating-systems-3-2.html"><span class="lesson-number">3.2</span><span>互斥锁、条件变量与信号量</span></a></li><li><a href="../lessons/operating-systems-3-3.html"><span class="lesson-number">3.3</span><span>死锁、饥饿与活性</span></a></li><li><a href="../lessons/computer-systems-3-6.html"><span class="lesson-number">3.4</span><span>内存模型、先行发生与原子操作</span></a></li></ol></details><details><summary>第 4 章 · 虚拟内存与地址空间</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-3.html"><span class="lesson-number">4.1</span><span>虚拟内存、地址空间与分页</span></a></li><li><a href="../lessons/operating-systems-4-2.html"><span class="lesson-number">4.2</span><span>缺页、按需分配与页面置换</span></a></li><li><a href="../lessons/operating-systems-4-3.html"><span class="lesson-number">4.3</span><span>写时复制、内存映射与共享页</span></a></li></ol></details><details open><summary>第 5 章 · 输入输出、文件与持久化</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>文件系统、文件描述符与持久化</span></a></li><li><a href="../lessons/operating-systems-5-2.html"><span class="lesson-number">5.2</span><span>阻塞、缓冲与设备完成</span></a></li><li><a href="../lessons/operating-systems-5-3.html"><span class="lesson-number">5.3</span><span>磁盘布局、页缓存与读写策略</span></a></li><li><a href="../lessons/operating-systems-5-4.html"><span class="lesson-number">5.4</span><span>日志、持久性与崩溃恢复</span></a></li></ol></details><details><summary>第 6 章 · 权限、隔离与虚拟化</summary><ol class="contents"><li><a href="../lessons/operating-systems-6-1.html"><span class="lesson-number">6.1</span><span>用户身份、访问权限与进程隔离</span></a></li><li><a href="../lessons/operating-systems-6-2.html"><span class="lesson-number">6.2</span><span>虚拟机、容器与资源配额</span></a></li><li><a href="../lessons/operating-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合练习与系统观测</span></a></li></ol></details><details><summary>第 7 章 · 内核机制的测量和验证</summary><ol class="contents"><li><a href="../lessons/os-concurrency-invariants.html"><span class="lesson-number">7.1</span><span>临界区不变式、锁顺序与内存可见性</span></a></li><li><a href="../lessons/os-scheduler-accounting.html"><span class="lesson-number">7.2</span><span>调度延迟、响应时间与公平性</span></a></li><li><a href="../lessons/os-memory-faults.html"><span class="lesson-number">7.3</span><span>转换后备缓冲区、缺页开销与工作集</span></a></li><li><a href="../lessons/os-crash-consistency.html"><span class="lesson-number">7.4</span><span>崩溃一致性、持久化顺序与日志回放</span></a></li><li><a href="../lessons/os-kernel-lab-report.html"><span class="lesson-number">7.5</span><span>内核机制实验与事件归因</span></a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html"><span class="lesson-number">7.6</span><span>持久化顺序与可重复恢复</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">文件系统、文件描述符与持久化</a></li><li><a href="#method">目录项、打开文件描述与共享偏移</a></li><li><a href="#mechanism">独立打开和描述符复制的可观察差异</a></li><li><a href="#example">例题 · 文件描述符与共享偏移</a></li><li><a href="#exercise">练习 · 独立打开的文件偏移</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.1</span> 输入输出、文件与持久化</p>
+        <h1>文件系统、文件描述符与持久化</h1>
+        <p class="translation" lang="en">(Files Descriptors and Persistence)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-3-1.html">《操作系统》1.1 进程 (process)、系统调用 (system call) 与运行环境 (runtime environment)</a></li><li><a href="../lessons/computer-systems-1-3.html">《计算机基础与系统》1.3 文件 (file)、输入输出 (input/output, I/O) 与异常 (exception)</a></li></ul></section><p><strong>文件对象层次</strong>　文件系统用目录项关联名字与文件对象，进程通过打开操作得到文件描述符。描述符引用的一次打开状态可以保存当前位置与访问模式。名字、打开状态、文件实际内容以及数据是否已持久化分别位于不同层次。</p>
+<section class="topic" id="concept"><h2>文件系统、文件描述符与持久化</h2><div class="formal definition">
+<h3>定义 5.1.1</h3>
+<p>文件描述符是进程内的句柄。以 POSIX 语义为例，描述符引用打开文件描述，后者持有偏移等状态；目录名与已打开的对象也有不同生命周期。</p>
+</div>
+<p>程序拿到数字 3 后可以读文件，但另一个进程里的数字 3 可能指向完全不同的对象。</p>
+</section><section class="topic" id="method"><h2>目录项、打开文件描述与共享偏移</h2><p>追踪描述符表、打开文件描述、文件对象三层。dup 后多个描述符共享同一打开文件描述；独立 open 通常产生独立偏移。写成功与持久化完成要按接口分别判定。</p>
+<p>在类 Unix 接口中，两次单独打开同一路径，通常产生两个独立的打开文件描述，各自维护读写偏移。复制一个描述符得到的两个整数则可能引用同一个打开状态，从其一读取会推进二者共享的偏移。比较实验要固定文件内容，用两种方式各执行一次「先读一个字节、再从另一描述符读一个字节」，第二次读到哪个字节才能区分这个差别。</p>
+<p>路径随后被重新绑定或删除目录项，不必立即使已经打开的对象失效。类似地，写调用成功可能只表明字节被纳入内核缓存，掉电后是否存在还取决于文件系统与同步协议。文件创建、重命名等涉及目录元数据时，不能把数据文件的一次写返回直接解释为整组命名操作都已持久。</p>
+</section><section class="topic" id="mechanism"><h2>独立打开和描述符复制的可观察差异</h2><p>一次打开后复制句柄 f→g，两个句柄引用同一打开文件描述，读指针只记一份。若改成分别打开同一路径得到 f、g，文件对象可仍相同，却通常有两份读指针。第一个读走 AB 后，第二个独立句柄从起点仍读 AB。关闭一个句柄只减少一个引用，与立刻抹掉文件内容是不同事件。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>文件描述符与共享偏移</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>文件为 ABCDEF，从偏移 0 打开为 f，再 dup 得 g。f 读两字节，g 再读两字节。两次各读到什么，共享偏移最后是多少？关闭 f 后 g 还能读到什么？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>f 得 AB 并使共享偏移为 2；g 因共享偏移读 CD，偏移变 4。关闭 f 后 g 仍持有引用，可以继续读 EF。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 独立打开的文件偏移</h2><section class="practice">
+<p>若 g 是另一次独立 open 且没有显式偏移设置，g 会读到什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>它有自己的初始偏移 0，读两字节得 AB。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 文件系统、文件描述符与持久化</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-1.html">1.1 进程、系统调用与运行环境<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-3.html">1.3 文件、输入输出与异常<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/operating-systems-5-2.html">《操作系统》5.2 阻塞 (blocking)、缓冲 (buffering) 与设备完成 (device completion)</a></li><li><a href="../lessons/operating-systems-5-3.html">《操作系统》5.3 磁盘布局 (disk layout)、页缓存 (page cache) 与读写策略 (read/write policy)</a></li><li><a href="../lessons/operating-systems-6-1.html">《操作系统》6.1 用户身份 (user identity)、访问权限 (access permission) 与进程隔离 (process isolation)</a></li><li><a href="../lessons/database-pages.html">《数据库系统》2.1 数据页 (data page)、记录布局 (record layout) 与堆文件 (heap file)</a></li><li><a href="../lessons/agent-systems-2-3.html">《智能体与安全》2.4 任务状态 (task state) 与持久化 (persistence)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何正常 close 不能概括所有持久化要求？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>缓冲、设备刷写和目录项具有各自的保证；要给出崩溃后的承诺，须依据文件系统与同步接口的具体语义。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

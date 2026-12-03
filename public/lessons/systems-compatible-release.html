@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.3 渐进发布、版本共存与回滚 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 渐进发布、版本共存与回滚</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/systems-api-evolution.html">5.1 接口演进、兼容性与契约测试<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-8-4.html">3.4 静态站点、动态服务与发布测试<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-4-4.html">4.4 灰度发布与回滚<span>AI 工程基础设施 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/systems-service-acceptance.html">《计算机基础与系统》5.4 故障演练 (failure drill)、验收证据 (acceptance evidence) 与复盘 (postmortem)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+      <details><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details open><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">渐进发布、版本共存与回滚</a></li><li><a href="#method">版本共存、观测分组与可逆迁移</a></li><li><a href="#mechanism">新写旧读与回滚边界</a></li><li><a href="#example">例题 · 回滚后的业务兼容性</a></li><li><a href="#exercise">练习 · 流量构成与版本比较</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.3</span> 服务如何可靠地演进</p>
+        <h1>渐进发布、版本共存与回滚</h1>
+        <p class="translation" lang="en">(Progressive rollout and rollback)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/systems-api-evolution.html">《计算机基础与系统》5.1 接口演进 (API evolution)、兼容性 (compatibility) 与契约测试 (contract testing)</a></li><li><a href="../lessons/computer-systems-8-4.html">《计算机基础与系统》3.4 静态站点 (static site)、动态服务 (dynamic service) 与发布测试 (release testing)</a></li></ul></section><p><strong>发布状态</strong>　渐进发布把新版本先交给一部分流量，并根据事先定义的条件决定是否扩大范围。发布期间，旧程序、新程序、两版写出的数据和可能缓存的响应共同构成正在运行的服务。回滚能恢复哪个状态，要从这些对象分别判断。</p>
+<section class="topic" id="concept"><h2>渐进发布、版本共存与回滚</h2><div class="formal definition">
+<h3>定义 5.3.1</h3>
+<p>渐进发布 (progressive rollout) 分阶段扩大新版本暴露范围。回滚 (rollback) 把流量或产物恢复到已验证版本；已经发生的数据写入不随流量切换自动消失。</p>
+</div>
+<p>先将新版放到少量流量，只有在观测指标可比较、旧版本还能处理数据时，回滚才真正可行。</p>
+</section><section class="topic" id="method"><h2>版本共存、观测分组与可逆迁移</h2><p>在发布前定义停止条件、观测窗口和流量分组方式，检查新写入的数据能被旧版读取。保留旧产物和依赖，同时记录每组处理的请求构成。</p>
+<p><strong>比较人群</strong>　设两个版本的失败率分别为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>o</mi></msub><mo>&#x0002C;</mo><msub><mi>r</mi><mi>n</mi></msub></mrow></math></span>。只有请求类型、依赖条件和时段具有可比性，两组实际观测之差才适合用于定位版本引起的变化。若新版恰好只承接一类较简单的读请求，而旧版同时处理复杂写事务，新版总体失败率更低也不能说明新写入路径可用。应报告分组规则、各类请求分母和暂停发布的条件。</p>
+<p><strong>可逆性的判据</strong>　设旧存储值由新版迁移为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若承诺无损回滚到旧状态，就要有足够信息构造恢复 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span>，使得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>x</mi></mrow></math></span>。例如把多个旧状态合并成一个新标签，若没有另外保留原标签，就无法仅凭新值确定应还原哪一个。流量切换仍可能成功，历史语义却已经丢失。回滚演练应包括一次由新版真实写入、随后由回退版本读取的业务流程。</p>
+</section><section class="topic" id="mechanism"><h2>新写旧读与回滚边界</h2><p>设新版开始把订单状态写为 <code>awaiting_payment</code>，而旧版只识别 <code>pending</code>。先把新版写出的这一条订单交给旧版读，检查它会显示待付款、报错还是把未知值误判为完成。切走新版流量之后这条记录仍在，测试应覆盖切换前后两个方向。</p>
+<p>可拆成两个可回退阶段：先发布同时读懂新旧状态的读者，确认旧写入仍可用；再开始写新值。若回滚的最低版本仍是只能读旧值的版本，就还需兼容写入或经过验证的反向转换，才能兑现回滚承诺。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>回滚后的业务兼容性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>新版将订单状态写成旧版不认识的“已归档”。错误率超限，流量切回旧版后还有什么故障？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>旧版可能仍无法展示这些已写订单。回滚前须验证读兼容，或安排安全的数据迁移和恢复检查。仅切流量无法撤销历史写入。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 流量构成与版本比较</h2><section class="practice">
+<p>新版只跑大订单，旧版只跑小订单，新版时延更高能直接归因于代码吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。按订单规模比较或采用具有共同请求分布的对照分组，再检查同类请求中的差值。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 渐进发布、版本共存与回滚</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/systems-api-evolution.html">5.1 接口演进、兼容性与契约测试<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-8-4.html">3.4 静态站点、动态服务与发布测试<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-4-4.html">4.4 灰度发布与回滚<span>AI 工程基础设施 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/systems-service-acceptance.html">《计算机基础与系统》5.4 故障演练 (failure drill)、验收证据 (acceptance evidence) 与复盘 (postmortem)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何放量前必须验证旧版本仍能启动？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>镜像存在并不保证配置、凭据和下游接口兼容。应在当前环境实际复演恢复过程。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

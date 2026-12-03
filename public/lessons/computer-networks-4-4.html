@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.4 网络地址转换与网络边界 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.4 网络地址转换与网络边界</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-networks-4-2.html">4.2 转发、路由表与最长前缀匹配<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-3-1.html">3.1 端口、传输控制协议与用户数据报协议<span>计算机网络 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-networks.html">计算机网络</a></h2>
+      <details><summary>第 1 章 · 从一次请求读懂网络</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-1.html"><span class="lesson-number">1.1</span><span>请求、响应与协议</span></a></li><li><a href="../lessons/computer-systems-4-2.html"><span class="lesson-number">1.2</span><span>分层、封装与网络寻址</span></a></li><li><a href="../lessons/computer-networks-1-3.html"><span class="lesson-number">1.3</span><span>分组交换、排队与端到端时延</span></a></li></ol></details><details><summary>第 2 章 · 应用层与 Web</summary><ol class="contents"><li><a href="../lessons/computer-networks-2-1.html"><span class="lesson-number">2.1</span><span>域名系统、递归查询与缓存</span></a></li><li><a href="../lessons/computer-systems-4-3.html"><span class="lesson-number">2.2</span><span>超文本传输协议与传输层安全</span></a></li><li><a href="../lessons/computer-networks-2-3.html"><span class="lesson-number">2.3</span><span>HTTP 缓存、代理与内容分发网络</span></a></li></ol></details><details><summary>第 3 章 · 运输层与可靠传输</summary><ol class="contents"><li><a href="../lessons/computer-networks-3-1.html"><span class="lesson-number">3.1</span><span>端口、传输控制协议与用户数据报协议</span></a></li><li><a href="../lessons/computer-networks-3-2.html"><span class="lesson-number">3.2</span><span>可靠传输、确认与重传</span></a></li><li><a href="../lessons/computer-systems-4-8.html"><span class="lesson-number">3.3</span><span>流量控制与拥塞控制</span></a></li></ol></details><details open><summary>第 4 章 · 网络层与路由</summary><ol class="contents"><li><a href="../lessons/computer-networks-4-1.html"><span class="lesson-number">4.1</span><span>网际协议、子网与前缀</span></a></li><li><a href="../lessons/computer-networks-4-2.html"><span class="lesson-number">4.2</span><span>转发、路由表与最长前缀匹配</span></a></li><li><a href="../lessons/computer-networks-4-3.html"><span class="lesson-number">4.3</span><span>路由、自治系统与路由策略</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.4</span><span>网络地址转换与网络边界</span></a></li></ol></details><details><summary>第 5 章 · 链路层、局域网与无线</summary><ol class="contents"><li><a href="../lessons/computer-networks-5-1.html"><span class="lesson-number">5.1</span><span>链路帧、介质访问控制与差错检测</span></a></li><li><a href="../lessons/computer-networks-5-2.html"><span class="lesson-number">5.2</span><span>以太网交换、虚拟局域网与邻居发现</span></a></li><li><a href="../lessons/computer-networks-5-3.html"><span class="lesson-number">5.3</span><span>无线局域网、争用与链路重传</span></a></li></ol></details><details><summary>第 6 章 · 套接字、服务与排障</summary><ol class="contents"><li><a href="../lessons/computer-systems-4-5.html"><span class="lesson-number">6.1</span><span>套接字、阻塞 I/O与非阻塞 I/O</span></a></li><li><a href="../lessons/computer-systems-4-6.html"><span class="lesson-number">6.2</span><span>I/O 多路复用、epoll 与事件循环</span></a></li><li><a href="../lessons/computer-systems-4-7.html"><span class="lesson-number">6.3</span><span>连接复用、保活探测与连接池</span></a></li><li><a href="../lessons/computer-systems-4-4.html"><span class="lesson-number">6.4</span><span>网络诊断、抓包与时延分解</span></a></li></ol></details><details><summary>第 7 章 · 网络安全与综合实验</summary><ol class="contents"><li><a href="../lessons/computer-networks-7-1.html"><span class="lesson-number">7.1</span><span>身份验证、证书链与加密通道</span></a></li><li><a href="../lessons/computer-networks-7-2.html"><span class="lesson-number">7.2</span><span>网络隔离、访问控制与日志</span></a></li><li><a href="../lessons/computer-networks-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与跨层验证</span></a></li></ol></details><details><summary>第 8 章 · 协议行为与网络测量</summary><ol class="contents"><li><a href="../lessons/network-congestion-analysis.html"><span class="lesson-number">8.1</span><span>拥塞窗口、重传超时与带宽时延积</span></a></li><li><a href="../lessons/network-queue-dynamics.html"><span class="lesson-number">8.2</span><span>队列积压、缓冲膨胀与流间公平</span></a></li><li><a href="../lessons/network-route-convergence.html"><span class="lesson-number">8.3</span><span>链路状态收敛、路径向量与路由策略</span></a></li><li><a href="../lessons/network-end-to-end-diagnosis.html"><span class="lesson-number">8.4</span><span>端到端测量、握手时延与假设驱动排障</span></a></li><li><a href="../lessons/network-protocol-study.html"><span class="lesson-number">8.5</span><span>协议对照与可复跑测量</span></a></li><li><a href="../lessons/network-protocol-study-mastery.html"><span class="lesson-number">8.6</span><span>端到端测量的可识别性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">网络地址转换与网络边界</a></li><li><a href="#method">双向映射、端口复用与生存期</a></li><li><a href="#mechanism">跨边界记录的时间关联</a></li><li><a href="#example">例题 · 共享公网地址的端口映射</a></li><li><a href="#exercise">练习 · 映射状态过期</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.4</span> 网络层与路由</p>
+        <h1>网络地址转换与网络边界</h1>
+        <p class="translation" lang="en">(NAT and Network Boundaries)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-networks-4-2.html">《计算机网络》4.2 转发 (forwarding)、路由表 (routing table) 与最长前缀匹配 (longest prefix match)</a></li><li><a href="../lessons/computer-networks-3-1.html">《计算机网络》3.1 端口 (port)、传输控制协议 (Transmission Control Protocol, TCP) 与用户数据报协议 (User Datagram Protocol, UDP)</a></li></ul></section><p><strong>地址转换状态</strong>　网络地址转换（network address translation，NAT）在网络边界改写地址，某些形式还改写传输层端口，以便多个内部端点共享外部地址。映射表必须保留足够信息将返回流量交回原端点，因此协议类型、映射生存期和回包匹配规则都会影响结果。</p>
+<section class="topic" id="concept"><h2>网络地址转换与网络边界</h2><div class="formal definition">
+<h3>定义 4.4.1</h3>
+<p>常见有状态地址与端口转换把内网端点映射为外部端点，并维护用于反向转换的状态。映射规则、过滤策略和超时因实现而异。</p>
+</div>
+<p>家里两台设备同时使用同一私网端口连接网站，边界网关仍可辨别回复应该送回哪台。</p>
+</section><section class="topic" id="method"><h2>双向映射、端口复用与生存期</h2><p>画出转换前后的五元组及映射有效期。入站分组先查适用状态，再决定内部目的；地址转换、访问授权与应用身份验证是独立机制。</p>
+<p>假设两个内部端点使用相同源端口与同一远端通信。若共享同一外部地址且使用端口转换，边界需要给它们安排可区分的外部映射，否则返回数据相同的外部目的端口不能唯一指向正确内部流。对于映射是否还按目的端点区分，要以具体 NAT 行为为准。观察结果至少应保存协议、两侧地址端口和有效时段。</p>
+<p>映射到期后，外部端口可能分给新的内部通信。仅有「某时出现了某个端口」的记录，若时间精度不足或记录缺少相应映射，就不能可靠指认用户或业务操作。地址转换也不等于用户认证或资源授权；这些性质由不同层的机制提供。</p>
+</section><section class="topic" id="mechanism"><h2>跨边界记录的时间关联</h2><p>假设上午 10 点公开端口 41001 对应内部 B 的一条连接，状态过期后下午可重新分配给 C。只给公共地址和端口不足以把下午的回复归给 B；还应核对协议、对端与 NAT 的映射策略、活跃时段。转换改变网络端点表示，应用仍需用经过验证的账户和对象授权来判断谁能读取某份业务记录。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>共享公网地址的端口映射</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>内网 A:5000 与 B:5000 同时向同一服务器连接，公共地址为 P。网关分配 P:41000 与 P:41001。回复发往 P:41001 时应交给谁？为何仅看公共 IP 无法作出选择？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>发出的报文源端点分别改写；回复到 P:41001 由状态表映回 B:5000。只有公共 IP 而没有端口、协议和当时映射，无法唯一定位内部端点。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 映射状态过期</h2><section class="practice">
+<p>空闲映射超时后，服务端再向原外部端口发包，一定到达旧客户吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不一定。映射可能已失效或端口已重新分配，应依据当前状态和过滤规则处理。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.4 网络地址转换与网络边界</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-networks-4-2.html">4.2 转发、路由表与最长前缀匹配<span>计算机网络 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-networks-3-1.html">3.1 端口、传输控制协议与用户数据报协议<span>计算机网络 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何审计需记录时间与转换两端？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>端口可复用且地址共享。缺少对应时间段与内外端点，事后难把流量准确关联到内部会话。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

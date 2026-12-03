@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.3 Raft 共识、任期与提交索引 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 Raft 共识、任期与提交索引</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-replicated-log.html">3.2 复制日志与状态机复制<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-atomic-commit.html">《分布式系统》5.2 原子提交 (atomic commit) 与两阶段提交 (two-phase commit, 2PC)</a></li><li><a href="../lessons/distributed-service-lab.html">《分布式系统》6.3 故障恢复实验 (failure recovery experiment) 与读写历史 (read/write history)</a></li><li><a href="../lessons/distributed-raft-invariants.html">《分布式系统》7.2 日志匹配 (log matching)、领导者完备性 (leader completeness) 与提交条件 (commit condition)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details open><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">Raft 共识、任期与提交索引</a></li><li><a href="#method">任期选举与已提交前缀</a></li><li><a href="#mechanism">前缀匹配与当前任期提交</a></li><li><a href="#example">例题 · 三节点日志的提交</a></li><li><a href="#exercise">练习 · 旧任期条目的间接提交</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.3</span> 复制日志、选主与共识</p>
+        <h1>Raft 共识、任期与提交索引</h1>
+        <p class="translation" lang="en">(Raft Terms and Commit Indexes)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/distributed-replicated-log.html">《分布式系统》3.2 复制日志 (replicated log) 与状态机复制 (state machine replication)</a></li></ul></section><p><strong>Raft 共识</strong>　Raft 用连续的任期（term）区分领导者选举，用日志索引区分命令位置，用提交索引（commit index）标记已知可安全应用的前缀。节点在同一任期至多投一票，并在回复前将必要的任期、投票与日志状态持久化，从而在重启后继续遵守选举约束。</p>
+<section class="topic" id="concept"><h2>Raft 共识、任期与提交索引</h2><div class="formal definition">
+<h3>定义 3.3.1</h3>
+<p>Raft 用递增任期、每任期每节点至多一票、日志新旧比较和多数复制管理日志。提交索引标出已知可安全应用的最大日志位置，在固定成员与崩溃故障假设下运行。<a href="https://raft.github.io/raft.pdf">Raft 原论文</a></p>
+</div>
+<p>当网络分开，原领导者和新领导者有时都认为自己仍能服务，因此承诺成功要有比“自认领导”更强的证据。</p>
+</section><section class="topic" id="method"><h2>任期选举与已提交前缀</h2><p>领导者发条目时附前一日志的索引与任期，追随者匹配后才接续。领导者只按多数计数直接提交本任期条目，较老前缀可随本任期条目间接提交。</p>
+<p><strong>复制与提交</strong>　领导者在追加请求中给出前一个条目的索引和任期。接收方在该处匹配后才可接续相应的后缀；冲突的未提交后缀可以被替换。在固定成员配置下，领导者发现当前任期的某项已在多数节点持久化时，可把提交索引推进到该项，较早的前缀也随之提交。计算旧任期条目的当前存量并不足以单独推进提交。<a href="https://raft.github.io/raft.pdf">Raft 原论文，第 5 节</a></p>
+<p>候选日志的新旧按最后日志任期优先、再比较最后索引。该投票约束与多数集合的交点共同保住已提交记录。超时只是发起选举的条件，单机的计时器不能当作提交证明。</p>
+</section><section class="topic" id="mechanism"><h2>前缀匹配与当前任期提交</h2><p>领导者欲追加索引 8 时先给出前项 7 与其任期。若追随者同位置任期不同，就不能把新条目硬接到不相容历史上。追随者拒绝后，领导者回退寻找共同前缀，再以合法领导者的日志填补冲突后缀。收到追加、在多数节点持久保存、成为已提交、在本节点按序应用，是四个不同里程碑。<a href="https://raft.github.io/raft.pdf">Raft 原论文第 5 节</a></p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>三节点日志的提交</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>固定配置仅有 A、B、C。任期 4 的领导 A 已持久记录本任期索引 8，B 已持久追加并确认，C 离线。何时可将提交索引推进到 8，C 如何恢复一致前缀？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>A、B 构成固定三节点多数，且第 8 项属于当前任期，可将提交索引推进到 8，再按序应用。C 恢复后通过匹配前缀追上。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 旧任期条目的间接提交</h2><section class="practice">
+<p>若索引 8 属任期 3，任期 4 的 A 能否只因它现在在多数节点就用同一计数规则提交？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能直接按多数计数提交旧任期项；提交一个覆盖它的当前任期项后旧前缀才随之确定。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 Raft 共识、任期与提交索引</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-replicated-log.html">3.2 复制日志与状态机复制<span>分布式系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-atomic-commit.html">《分布式系统》5.2 原子提交 (atomic commit) 与两阶段提交 (two-phase commit, 2PC)</a></li><li><a href="../lessons/distributed-service-lab.html">《分布式系统》6.3 故障恢复实验 (failure recovery experiment) 与读写历史 (read/write history)</a></li><li><a href="../lessons/distributed-raft-invariants.html">《分布式系统》7.2 日志匹配 (log matching)、领导者完备性 (leader completeness) 与提交条件 (commit condition)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>收到更高任期为何领导者应退位？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>更高任期表明当前领导资格已过时，继续以旧任期要求他人接受新决定会破坏协议的任期纪律。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

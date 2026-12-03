@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.3 局部投影、脉冲响应与时间依赖推断 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 局部投影、脉冲响应与时间依赖推断</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/money-banking-shock-identification.html">5.2 货币政策冲击、内生反应与识别假设<span>货币银行学 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-5.html">3.5 区块自助法与依赖样本<span>统计学习 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/money-banking-stress-study.html">《货币银行学》5.4 政策事件分析 (policy event analysis) 与资产负债压力复核 (balance-sheet stress review)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/money-and-banking.html">货币银行学</a></h2>
+      <details><summary>第 1 章 · 货币与银行账本</summary><ol class="contents"><li><a href="../lessons/money-banking-money.html"><span class="lesson-number">1.1</span><span>货币职能、现金与存款</span></a></li><li><a href="../lessons/money-banking-balances.html"><span class="lesson-number">1.2</span><span>资产负债表、银行贷款与存款创造</span></a></li><li><a href="../lessons/money-banking-payments.html"><span class="lesson-number">1.3</span><span>银行准备金、支付系统与最终交收</span></a></li></ol></details><details><summary>第 2 章 · 信贷、中介与银行风险</summary><ol class="contents"><li><a href="../lessons/money-banking-transformation.html"><span class="lesson-number">2.1</span><span>期限转换与流动性转换</span></a></li><li><a href="../lessons/money-banking-information.html"><span class="lesson-number">2.2</span><span>逆向选择、道德风险与抵押品</span></a></li><li><a href="../lessons/money-banking-runs.html"><span class="lesson-number">2.3</span><span>挤兑、存款保险与最后贷款人</span></a></li></ol></details><details><summary>第 3 章 · 中央银行与货币政策</summary><ol class="contents"><li><a href="../lessons/money-banking-policy.html"><span class="lesson-number">3.1</span><span>中央银行资产负债表、政策利率与公开市场操作</span></a></li><li><a href="../lessons/money-banking-money-demand.html"><span class="lesson-number">3.2</span><span>货币需求、流动性偏好与持币的利息机会成本</span></a></li><li><a href="../lessons/money-banking-output-inflation.html"><span class="lesson-number">3.3</span><span>产品市场均衡、政策反应规则与菲利普斯曲线下的利率、产出和通胀</span></a></li><li><a href="../lessons/money-banking-transmission.html"><span class="lesson-number">3.4</span><span>货币政策传导、信贷渠道与通胀预期</span></a></li></ol></details><details><summary>第 4 章 · 外汇与跨境金融</summary><ol class="contents"><li><a href="../lessons/money-banking-fx.html"><span class="lesson-number">4.1</span><span>汇率、即期与远期</span></a></li><li><a href="../lessons/money-banking-parity.html"><span class="lesson-number">4.2</span><span>有担保利率平价与汇率风险</span></a></li><li><a href="../lessons/money-banking-external.html"><span class="lesson-number">4.3</span><span>国际收支与汇率制度</span></a></li></ol></details><details open><summary>第 5 章 · 银行压力与政策传导的证据</summary><ol class="contents"><li><a href="../lessons/money-banking-balance-sheet-constraints.html"><span class="lesson-number">5.1</span><span>资本与流动性约束、再定价缺口与期限结构</span></a></li><li><a href="../lessons/money-banking-shock-identification.html"><span class="lesson-number">5.2</span><span>货币政策冲击、内生反应与识别假设</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>局部投影、脉冲响应与时间依赖推断</span></a></li><li><a href="../lessons/money-banking-stress-study.html"><span class="lesson-number">5.4</span><span>政策事件分析与资产负债压力复核</span></a></li><li><a href="../lessons/money-banking-stress-study-mastery.html"><span class="lesson-number">5.5</span><span>政策反应与冲击的识别</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">局部投影与冲击单位</a></li><li><a href="#derivation">预测跨度与因变量构造</a></li><li><a href="#example">政策冲击的响应缩放</a></li><li><a href="#exercise">相关误差下的区间推断</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.3</span> 银行压力与政策传导的证据</p>
+        <h1>局部投影、脉冲响应与时间依赖推断</h1>
+        <p class="translation" lang="en">(Local projections and dependent-data inference)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/money-banking-shock-identification.html">《货币银行学》5.2 货币政策冲击 (monetary policy shock)、内生反应 (endogenous response) 与识别假设 (identification assumption)</a></li><li><a href="../lessons/statistical-learning-3-5.html">《统计学习》3.5 区块自助法 (block bootstrap) 与依赖样本 (dependent observations)</a></li></ul></section><p><strong>局部投影</strong>　局部投影（local projection）对每一个未来跨度分别估计冲击对应的结果变化，得到一条脉冲响应曲线。选择水平、累计变化或增长率作因变量，会赋予每个系数不同的含义。图上的横轴还应明确按日、会议次数还是自然季度计量。</p>
+<section class="topic" id="method"><h2>局部投影与冲击单位</h2><p>对跨度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span>，把 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0002B;</mo><mi>h</mi></mrow></math></span> 的结果（或从冲击前起点到该日的累计变化）作为因变量，在各期 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 的政策冲击和事前控制变量上回归。冲击系数是一单位冲击在该跨度的响应；各跨度的结果定义必须一致。重叠观察窗口会使残差序列相关，推断需采用与数据频率和依赖结构相符的标准误或区块方法。识别冲击和估计响应是两个环节。<a href="https://www.aeaweb.org/articles?id=10.1257/0002828053828518">Jordà 的局部投影原文</a></p>
+<p><strong>响应的可比性</strong>　写 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mi>h</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x003B1;</mi><mi>h</mi></msub><mo>&#x0002B;</mo><msub><mi>&#x003B2;</mi><mi>h</mi></msub><msub><mi>u</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msubsup><mi>&#x003B3;</mi><mi>h</mi><mo>&#x022A4;</mo></msubsup><msub><mi>z</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>e</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>h</mi></mrow></msub></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mi>t</mi></msub></mrow></math></span> 用百分点表示，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B2;</mi><mi>h</mi></msub></mrow></math></span> 就对应一次整整一个百分点的冲击，25 基点的响应为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.25</mn><msub><mi>&#x003B2;</mi><mi>h</mi></msub></mrow></math></span>。若改用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mi>h</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mi>h</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></span>，系数描述第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 期单期变化，不能直接当作自冲击以来的累计响应。未来观察区间的交叠还会使相邻回归误差相关。标准误的计算须与这种时序依赖以及样本长度相适应，外生冲击的识别仍由另行给出的假设承担。<a href="money-banking-shock-identification.html">政策冲击与公告信息</a></p>
+</section><section class="topic" id="derivation"><h2>预测跨度与因变量构造</h2><p>若用对数产出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mi>t</mi></msub></mrow></math></span>，定义 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Y</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>h</mi></mrow></msub><mo>&#x0003D;</mo><mn>100</mn><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mi>h</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，每个会议或观测日 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 贡献一行。对每个 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 单独拟合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Y</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>h</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>a</mi><mi>h</mi></msub><mo>&#x0002B;</mo><msub><mi>b</mi><mi>h</mi></msub><msub><mi>s</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msubsup><mi>c</mi><mi>h</mi><mo>&#x022A4;</mo></msubsup><msub><mi>W</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>e</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>h</mi></mrow></msub></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>t</mi></msub></mrow></math></span> 是事前无法预测的政策成分。紧邻两行的一年期产出变化通常含有相同月份，因此即使原始月度扰动独立，回归残差仍可能相关。按序列依赖重估标准误可以修正抽样不确定性的度量；若会议同时披露经济好消息而 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>t</mi></msub></mrow></math></span> 混入这项信息，修正标准误本身无法使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>h</mi></msub></mrow></math></span> 成为纯政策效应。</p>
+</section><section class="topic" id="example"><h2>政策冲击的响应缩放</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>假设冲击以「100 基点」为一单位，累计产出变化以百分比计。已经控制事前变量，三个月系数 −0.8，一年系数 −1.2。一场会议意外紧缩 25 基点。求各跨度的拟合反应。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>25 基点为 0.25 个冲击单位，两项分别为 −0.20% 和 −0.30%。因为因变量已是从同一起点起算的累计变化，不能再把它们相加当作一年累计反应。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>相关误差下的区间推断</h2><section class="practice">
+<h3>练习</h3>
+<p>若一年期系数的依赖稳健标准误是 0.5，按题设用 1.96 倍正态近似，25 基点结果的区间是多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>先缩放标准误到 0.125 个百分点，点估计 −0.30。近似区间为 −0.30±0.245，即 [−0.545,−0.055]%。这是单一跨度的点态区间。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 局部投影、脉冲响应与时间依赖推断</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/money-banking-shock-identification.html">5.2 货币政策冲击、内生反应与识别假设<span>货币银行学 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-5.html">3.5 区块自助法与依赖样本<span>统计学习 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/money-banking-stress-study.html">《货币银行学》5.4 政策事件分析 (policy event analysis) 与资产负债压力复核 (balance-sheet stress review)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>画出十二个跨度各自的 95% 区间，能否声称整条真实响应曲线以 95% 概率同时在带内？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>逐点构造没有保证跨跨度同时覆盖。需要考虑估计量之间的相关性并用适合的联合置信带。各期是否同一单位、同一冲击定义也须先核实。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

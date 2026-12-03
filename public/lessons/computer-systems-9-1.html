@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 并行计算、任务依赖与加速上限 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 并行计算、任务依赖与加速上限</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-2-5.html">1.3 执行时间、吞吐量与加速比<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-2.html">3.1 线程、并发与共享状态<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-failure-models.html">《分布式系统》1.2 消息延迟 (message delay)、进程崩溃 (process crash) 与网络分区 (network partition)</a></li><li><a href="../lessons/distributed-batch-data.html">《分布式系统》6.2 数据并行 (data parallelism)、MapReduce 与失败重跑 (task re-execution)</a></li><li><a href="../lessons/advanced-algorithms-6-3.html">《高级算法》6.3 并行算法 (parallel algorithm) 的工作量 (work) 与关键路径 (span)</a></li><li><a href="../lessons/graphics-and-visualization-2-4.html">《计算机图形学与可视化》2.4 图形流水线 (graphics pipeline) 与着色器 (shader)</a></li><li><a href="../lessons/ai-infrastructure-3-1.html">《AI 工程基础设施》3.1 数据并行 (data parallelism) 与梯度聚合 (gradient aggregation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+      <details open><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="../lessons/distributed-rpc.html"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">并行计算、任务依赖与加速上限</a></li><li><a href="#method">工作量、跨度与处理器数</a></li><li><a href="#mechanism">贪心调度的时间上界</a></li><li><a href="#example">例题 · 任务依赖图的调度下界</a></li><li><a href="#exercise">练习 · 处理器数量与依赖跨度</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 多进程怎样合作</p>
+        <h1>并行计算、任务依赖与加速上限</h1>
+        <p class="translation" lang="en">(Parallel Work and Critical Paths)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-2-5.html">《计算机组成原理》1.3 执行时间 (execution time)、吞吐量 (throughput) 与加速比 (speedup)</a></li><li><a href="../lessons/computer-systems-3-2.html">《操作系统》3.1 线程 (thread)、并发 (concurrency) 与共享状态 (shared state)</a></li></ul></section><p><strong>并行计算模型</strong>　把一次计算写成有向无环任务图，每个顶点有执行成本，边表示前置任务完成后后继才能开始。工作量（work）是全部成本之和，跨度（span）是最长依赖路径的总成本。二者分别刻画可以分摊的总工作和无论有多少处理器都必须等待的顺序。</p>
+<section class="topic" id="concept"><h2>并行计算、任务依赖与加速上限</h2><div class="formal definition">
+<h3>定义 1.1.1</h3>
+<p>任务依赖图是有向无环图。总工作量 W 是所有任务时长之和，跨度 S 是最长依赖链的时长。p 个相同处理单元的完成时间至少为 max(W/p,S)。</p>
+</div>
+<p>两名编辑可同时校对不同章节，但封面要等所有章节定稿后才能印。增加编辑不会缩短最后这段等待。</p>
+</section><section class="topic" id="method"><h2>工作量、跨度与处理器数</h2><p>先在拓扑次序中算每个结点最早完成时刻，再与工作量界比较。若讨论固定串行比例 f 的理想加速，Amdahl 上界为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>f</mi><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>f</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，忽略通信等开销。</p>
+<p>设任务为单位成本，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math></span> 个相同处理器，每轮尽可能执行全部就绪任务。安排满 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math></span> 项的轮数至多为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi><mo>&#x0002F;</mo><mi>P</mi></mrow></math></span>。某轮未满时，剩余图中所有可执行的任务都完成了，因此任一最长剩余路径都失去其首项，剩余跨度至少减少 1。这类轮数至多为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span>，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>&#x02264;</mo><mi>W</mi><mo>&#x0002F;</mo><mi>P</mi><mo>&#x0002B;</mo><mi>D</mi></mrow></math></span>。结合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>&#x02265;</mo><mo>max</mo><mo stretchy="false">&#x00028;</mo><mi>W</mi><mo>&#x0002F;</mo><mi>P</mi><mo>&#x0002C;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，可解释为何继续增加处理器有时几乎无益。</p>
+<p>这个推导假设顶点工作可以按模型分配且不另计通信。一棵归约树具有对数级依赖深度，跨机器等待、内存带宽和任务调度开销仍可能使实测耗时显著增加。对实测工作量使用相同精度与输入规模才有比较意义。</p>
+</section><section class="topic" id="mechanism"><h2>贪心调度的时间上界</h2><p>即使任务可任意分配，p 个处理器在 T 时间最多提供 pT 工作，故 T 至少 W/p。依赖链上的操作必须依次完成，即使无限多个处理器也要花至少一条最长链的长度 S。二者取最大只给下界，是否能达到还要给实际调度。例如三个同时就绪、各长 2 的不可拆任务用两核执行，工作量界为 3、跨度为 2，实际仍需 4。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>任务依赖图的调度下界</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>A 耗时 2，随后 B 耗 4 与 C 耗 3 可并行，D 耗 1 且需等 B,C。两核最快多久？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>W=10，跨度 A–B–D=7，双核下界 max(5,7)=7。0–2 做 A，2–6 做 B、2–5 做 C，6–7 做 D，达到下界。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 处理器数量与依赖跨度</h2><section class="practice">
+<p>四核能否把上述任务缩为 4 个时间单位？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>不能。A、B、D 必串行，跨度 7 已是与核数无关的下界。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 并行计算、任务依赖与加速上限</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-2-5.html">1.3 执行时间、吞吐量与加速比<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-2.html">3.1 线程、并发与共享状态<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/distributed-failure-models.html">《分布式系统》1.2 消息延迟 (message delay)、进程崩溃 (process crash) 与网络分区 (network partition)</a></li><li><a href="../lessons/distributed-batch-data.html">《分布式系统》6.2 数据并行 (data parallelism)、MapReduce 与失败重跑 (task re-execution)</a></li><li><a href="../lessons/advanced-algorithms-6-3.html">《高级算法》6.3 并行算法 (parallel algorithm) 的工作量 (work) 与关键路径 (span)</a></li><li><a href="../lessons/graphics-and-visualization-2-4.html">《计算机图形学与可视化》2.4 图形流水线 (graphics pipeline) 与着色器 (shader)</a></li><li><a href="../lessons/ai-infrastructure-3-1.html">《AI 工程基础设施》3.1 数据并行 (data parallelism) 与梯度聚合 (gradient aggregation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何 W/p 不能直接视作实际运行时间？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>任务未必可任意切分，且存在依赖、负载不均和通信成本；它只是理想下界。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

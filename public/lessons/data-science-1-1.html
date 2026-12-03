@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 分析问题、观测单位与总体 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 分析问题、观测单位与总体</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/trustworthy-ml-1-1.html">1.1 使用场景、样本与目标标签<span>可信机器学习 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-1-2.html">《数据科学》1.2 抽样 (sampling)、覆盖偏差 (coverage bias) 与非响应 (nonresponse)</a></li><li><a href="../lessons/data-science-1-3.html">《数据科学》1.3 数据来源 (data provenance)、数据字典 (data dictionary) 与使用许可 (data license)</a></li><li><a href="../lessons/data-science-1-4.html">《数据科学》1.4 数据生成过程 (data-generating process)、测量有效性 (measurement validity) 与观测误差 (measurement error)</a></li><li><a href="../lessons/machine-learning-1-1.html">《机器学习》1.1 样本 (sample)、特征 (feature) 与标签 (label)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-science.html">数据科学</a></h2>
+      <details open><summary>第 1 章 · 从问题到可用的记录</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>分析问题、观测单位与总体</span></a></li><li><a href="../lessons/data-science-1-2.html"><span class="lesson-number">1.2</span><span>抽样、覆盖偏差与非响应</span></a></li><li><a href="../lessons/data-science-1-3.html"><span class="lesson-number">1.3</span><span>数据来源、数据字典与使用许可</span></a></li><li><a href="../lessons/data-science-1-4.html"><span class="lesson-number">1.4</span><span>数据生成过程、测量有效性与观测误差</span></a></li></ol></details><details><summary>第 2 章 · 怎样整理并核对数据</summary><ol class="contents"><li><a href="../lessons/data-science-2-1.html"><span class="lesson-number">2.1</span><span>整洁数据、类型与缺失值</span></a></li><li><a href="../lessons/data-science-2-2.html"><span class="lesson-number">2.2</span><span>连接、主键与基数</span></a></li><li><a href="../lessons/data-science-2-3.html"><span class="lesson-number">2.3</span><span>分组聚合与指标口径</span></a></li><li><a href="../lessons/data-science-2-4.html"><span class="lesson-number">2.4</span><span>数据质量检查与可复现清洗</span></a></li><li><a href="../lessons/data-science-2-5.html"><span class="lesson-number">2.5</span><span>缺失机制与插补</span></a></li></ol></details><details><summary>第 3 章 · 用图和统计量读懂数据</summary><ol class="contents"><li><a href="../lessons/data-science-3-1.html"><span class="lesson-number">3.1</span><span>探索性数据分析与分布</span></a></li><li><a href="../lessons/data-science-3-2.html"><span class="lesson-number">3.2</span><span>关联、分组比较与辛普森悖论</span></a></li><li><a href="../lessons/data-science-3-3.html"><span class="lesson-number">3.3</span><span>分析图表与不确定性区间</span></a></li></ol></details><details><summary>第 4 章 · 怎样用数据支持结论</summary><ol class="contents"><li><a href="../lessons/data-science-4-1.html"><span class="lesson-number">4.1</span><span>重抽样与置换检验</span></a></li><li><a href="../lessons/data-science-4-2.html"><span class="lesson-number">4.2</span><span>随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应</span></a></li><li><a href="../lessons/data-science-4-3.html"><span class="lesson-number">4.3</span><span>混杂、因果图与观察性研究</span></a></li><li><a href="../lessons/data-science-4-4.html"><span class="lesson-number">4.4</span><span>双重差分、面板数据与固定效应</span></a></li><li><a href="../lessons/data-science-4-5.html"><span class="lesson-number">4.5</span><span>工具变量与识别假设</span></a></li><li><a href="../lessons/data-science-4-6.html"><span class="lesson-number">4.6</span><span>生存分析、右删失与 Kaplan–Meier 估计</span></a></li></ol></details><details><summary>第 5 章 · 会变化的数据怎样比较</summary><ol class="contents"><li><a href="../lessons/data-science-5-1.html"><span class="lesson-number">5.1</span><span>时间戳、时间窗口与同期比较</span></a></li><li><a href="../lessons/data-science-5-2.html"><span class="lesson-number">5.2</span><span>队列分析、留存与分组构成</span></a></li><li><a href="../lessons/data-science-5-3.html"><span class="lesson-number">5.3</span><span>变更评估与持续分析</span></a></li><li><a href="../lessons/data-science-5-4.html"><span class="lesson-number">5.4</span><span>时点数据与信息可得时间</span></a></li><li><a href="../lessons/data-science-5-5.html"><span class="lesson-number">5.5</span><span>特征准备与预测基线</span></a></li></ol></details><details><summary>第 6 章 · 怎样交付可复查的数据分析</summary><ol class="contents"><li><a href="../lessons/data-science-6-1.html"><span class="lesson-number">6.1</span><span>可复现分析与数据版本</span></a></li><li><a href="../lessons/data-science-6-2.html"><span class="lesson-number">6.2</span><span>沟通不确定性与数据伦理</span></a></li><li><a href="../lessons/data-science-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与分析报告</span></a></li></ol></details><details><summary>第 7 章 · 从研究设计到可复核的因果结论</summary><ol class="contents"><li><a href="../lessons/data-science-estimand.html"><span class="lesson-number">7.1</span><span>潜在结果、估计目标与目标人群的界定</span></a></li><li><a href="../lessons/data-science-identification.html"><span class="lesson-number">7.2</span><span>后门调整、可交换性与正值性</span></a></li><li><a href="../lessons/data-science-doubly-robust.html"><span class="lesson-number">7.3</span><span>逆概率加权、双重稳健估计与交叉拟合</span></a></li><li><a href="../lessons/data-science-robustness-audit.html"><span class="lesson-number">7.4</span><span>未测混杂、敏感性分析与可迁移性</span></a></li><li><a href="../lessons/data-science-study-package.html"><span class="lesson-number">7.5</span><span>研究复现与独立复核</span></a></li><li><a href="../lessons/data-science-study-package-mastery.html"><span class="lesson-number">7.6</span><span>失访下的部分识别与敏感性分析</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#method">目标总体、观测单位与抽样单位</a></li><li><a href="#understanding">事件记录、零事件单位与观察窗</a></li><li><a href="#example">例题 · 在册会员与到访会员的平均次数</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.1</span> 从问题到可用的记录</p>
+        <h1>分析问题、观测单位与总体</h1>
+        <p class="translation" lang="en">(Analytical questions, observation units, and populations)</p>
+      </div></header>
+      <div class="lesson-body">
+        <p><strong>分析单位</strong>　一项数据分析首先需要确定结论说的是谁，以及每个对象对结论贡献什么。一扇门一天记录了三百次通行，足以描述门的工作量，却未必能说明有三百名不同读者来过。同一份资料可以回答多个问题，只有在明确总体、单位、时间窗和目标量之后，一个平均数才有确定含义。</p>
+<section class="topic" id="method"><h2>目标总体、观测单位与抽样单位</h2><p>总体是一段时间和一组资格条件限定的全部对象。观测单位是每个测量值所指的对象，抽样单位是实际被抽中的对象，两者可以不同。一张事件表记录一次操作一行，回答按人计的问题时应先合并同一人的多次事件，并确定未发生事件的人是否也属于总体。<a href="trustworthy-ml-1-1.html">设备预约怎样定义一次样本</a></p>
+<p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span> 是某月内具有完整资格的会员集合，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x0007C;</mo><mi>U</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mi>i</mi></msub></mrow></math></span> 是人 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 在约定时段内的到访次数。每人在册会员的平均次数和每位到访者的平均次数分别是</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover><mi>v</mi><mo stretchy="true">¯</mo></mover><mrow><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><mo>=</mo><mfrac><mrow><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>U</mi></mrow></msub><msub><mi>v</mi><mi>i</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo>,</mo><mspace width="2em" /><msub><mover><mi>v</mi><mo stretchy="true">¯</mo></mover><mrow><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi></mrow></mrow></msub><mo>=</mo><mfrac><mrow><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>U</mi></mrow></msub><msub><mi>v</mi><mi>i</mi></msub></mrow><mrow><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>U</mi></mrow></msub><mn>𝟏</mn><mo stretchy="false">{</mo><msub><mi>v</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn><mo stretchy="false">}</mo></mrow></mfrac><mo>.</mo></mrow></math>
+</div>
+<p>两项分子相同，因为没来的人贡献零次。若至少有一人到访，两者满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>v</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>p</mi><mrow><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi></mrow></mrow></msub><msub><mover><mi>v</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi></mrow></mrow></msub></mrow></math></span>，其中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mrow><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi></mrow></mrow></msub></mrow></math></span> 是到访会员占比。这个分解把「有多少人来过」与「来过的人有多常来」分开。运营变化可能只影响其中一项。</p>
+</section><section class="topic" id="understanding"><h2>事件记录、零事件单位与观察窗</h2><p>想估计「每位会员的平均到访次数」，可以先为每位在册会员建立一行，再用门禁事件计数补上这一行。确知门禁完整时，没有记录的会员记零。若周末有两小时断电，同样的空白也可能来自停记；这时要标记受影响的观察窗，再决定改估哪些时段。观测单位相同，并不自动保证观察机会相同。</p>
+<p>还有一种更隐蔽的权重来自抽样方式。若随机抽一条门禁记录，询问对应会员这个月来过几次，来过十次的人有十次被抽中的机会。在记录完整且每次到访恰好一行时，这种抽样所对应的平均值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>v</mi><mi>i</mi><mn>2</mn></msubsup><mo>&#x0002F;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>v</mi><mi>i</mi></msub></mrow></math></span>。它会给高频读者更大的权重，甚至和「每位到访会员」的平均也不相同。研究个人行为需要保留可恢复个人单位的依据；若所有标识在采集时已被不可逆地去掉，有些按人去重的指标将无法从事件总数恢复。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>在册会员与到访会员的平均次数</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>一个月共有 100 位有效会员。20 人来过，其中 15 人各一次，5 人各三次。求每位会员和每位到访会员的平均来馆数。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>事件总数为 15＋15＝30。面向全部会员的均值为 30/100＝0.30 次；面向来过的会员则为 30/20＝1.5 次。只凭门禁日志能数到后一个分母，前一个分母还需会员名册。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若一次进门被两台读头重复登记，会员数与次数各受什么影响？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>按会员去重的人数可能不变，事件数却会增加。需定义一次访问的边界并用可靠的事件标识去重，不能仅因时间相近就合并两次真实进出。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 分析问题、观测单位与总体</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/trustworthy-ml-1-1.html">1.1 使用场景、样本与目标标签<span>可信机器学习 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-1-2.html">《数据科学》1.2 抽样 (sampling)、覆盖偏差 (coverage bias) 与非响应 (nonresponse)</a></li><li><a href="../lessons/data-science-1-3.html">《数据科学》1.3 数据来源 (data provenance)、数据字典 (data dictionary) 与使用许可 (data license)</a></li><li><a href="../lessons/data-science-1-4.html">《数据科学》1.4 数据生成过程 (data-generating process)、测量有效性 (measurement validity) 与观测误差 (measurement error)</a></li><li><a href="../lessons/machine-learning-1-1.html">《机器学习》1.1 样本 (sample)、特征 (feature) 与标签 (label)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>向新馆员解释为什么「每位会员平均 0.3 次」允许有的会员一次也没来。</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>总体包括全部有效会员，零访问也是有效测量。均值是把全部访问分摊给所有会员，未要求每位会员真的做过 0.3 次访问。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

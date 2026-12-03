@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.4 内存模型、先行发生与原子操作 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.4 内存模型、先行发生与原子操作</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/operating-systems-3-2.html">3.2 互斥锁、条件变量与信号量<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-2-4.html">5.1 内存层次结构、局部性与缓存<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-7-1.html">7.1 多核处理器、共享内存与缓存一致性<span>计算机组成原理 · 延伸</span></a><a class="graph-neighbor" href="../lessons/architecture-memory-ordering.html">8.3 内存一致性模型、顺序一致性与内存屏障<span>计算机组成原理 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-7-1.html">《计算机组成原理》7.1 多核处理器 (multicore processor)、共享内存 (shared memory) 与缓存一致性 (cache coherence)</a></li><li><a href="../lessons/architecture-memory-ordering.html">《计算机组成原理》8.3 内存一致性模型 (memory consistency model)、顺序一致性 (sequential consistency) 与内存屏障 (memory fence)</a></li><li><a href="../lessons/os-concurrency-invariants.html">《操作系统》7.1 临界区不变式 (critical-section invariant)、锁顺序 (lock ordering) 与内存可见性 (memory visibility)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/operating-systems.html">操作系统</a></h2>
+      <details><summary>第 1 章 · 程序如何向内核请求服务</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-1.html"><span class="lesson-number">1.1</span><span>进程、系统调用与运行环境</span></a></li><li><a href="../lessons/operating-systems-1-2.html"><span class="lesson-number">1.2</span><span>用户态、内核态与陷入</span></a></li><li><a href="../lessons/operating-systems-1-3.html"><span class="lesson-number">1.3</span><span>内核、保护边界与内核结构</span></a></li></ol></details><details><summary>第 2 章 · 进程、调度与实时性</summary><ol class="contents"><li><a href="../lessons/operating-systems-2-1.html"><span class="lesson-number">2.1</span><span>进程状态、创建与等待</span></a></li><li><a href="../lessons/computer-systems-3-5.html"><span class="lesson-number">2.2</span><span>调度、响应时间与资源限制</span></a></li><li><a href="../lessons/computer-systems-3-7.html"><span class="lesson-number">2.3</span><span>抢占、中断与实时调度</span></a></li></ol></details><details open><summary>第 3 章 · 线程与同步</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-2.html"><span class="lesson-number">3.1</span><span>线程、并发与共享状态</span></a></li><li><a href="../lessons/operating-systems-3-2.html"><span class="lesson-number">3.2</span><span>互斥锁、条件变量与信号量</span></a></li><li><a href="../lessons/operating-systems-3-3.html"><span class="lesson-number">3.3</span><span>死锁、饥饿与活性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.4</span><span>内存模型、先行发生与原子操作</span></a></li></ol></details><details><summary>第 4 章 · 虚拟内存与地址空间</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-3.html"><span class="lesson-number">4.1</span><span>虚拟内存、地址空间与分页</span></a></li><li><a href="../lessons/operating-systems-4-2.html"><span class="lesson-number">4.2</span><span>缺页、按需分配与页面置换</span></a></li><li><a href="../lessons/operating-systems-4-3.html"><span class="lesson-number">4.3</span><span>写时复制、内存映射与共享页</span></a></li></ol></details><details><summary>第 5 章 · 输入输出、文件与持久化</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-4.html"><span class="lesson-number">5.1</span><span>文件系统、文件描述符与持久化</span></a></li><li><a href="../lessons/operating-systems-5-2.html"><span class="lesson-number">5.2</span><span>阻塞、缓冲与设备完成</span></a></li><li><a href="../lessons/operating-systems-5-3.html"><span class="lesson-number">5.3</span><span>磁盘布局、页缓存与读写策略</span></a></li><li><a href="../lessons/operating-systems-5-4.html"><span class="lesson-number">5.4</span><span>日志、持久性与崩溃恢复</span></a></li></ol></details><details><summary>第 6 章 · 权限、隔离与虚拟化</summary><ol class="contents"><li><a href="../lessons/operating-systems-6-1.html"><span class="lesson-number">6.1</span><span>用户身份、访问权限与进程隔离</span></a></li><li><a href="../lessons/operating-systems-6-2.html"><span class="lesson-number">6.2</span><span>虚拟机、容器与资源配额</span></a></li><li><a href="../lessons/operating-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合练习与系统观测</span></a></li></ol></details><details><summary>第 7 章 · 内核机制的测量和验证</summary><ol class="contents"><li><a href="../lessons/os-concurrency-invariants.html"><span class="lesson-number">7.1</span><span>临界区不变式、锁顺序与内存可见性</span></a></li><li><a href="../lessons/os-scheduler-accounting.html"><span class="lesson-number">7.2</span><span>调度延迟、响应时间与公平性</span></a></li><li><a href="../lessons/os-memory-faults.html"><span class="lesson-number">7.3</span><span>转换后备缓冲区、缺页开销与工作集</span></a></li><li><a href="../lessons/os-crash-consistency.html"><span class="lesson-number">7.4</span><span>崩溃一致性、持久化顺序与日志回放</span></a></li><li><a href="../lessons/os-kernel-lab-report.html"><span class="lesson-number">7.5</span><span>内核机制实验与事件归因</span></a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html"><span class="lesson-number">7.6</span><span>持久化顺序与可重复恢复</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">内存模型、先行发生与原子操作</a></li><li><a href="#method">发布、获取与跨线程顺序</a></li><li><a href="#mechanism">同步边的传递与失效条件</a></li><li><a href="#example">例题 · 原子发布与数据可见性</a></li><li><a href="#exercise">练习 · 宽松原子次序的可见行为</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.4</span> 线程与同步</p>
+        <h1>内存模型、先行发生与原子操作</h1>
+        <p class="translation" lang="en">(Atomics and Happens Before)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/operating-systems-3-2.html">《操作系统》3.2 互斥锁 (mutex)、条件变量 (condition variable) 与信号量 (semaphore)</a></li><li><a href="../lessons/computer-systems-2-4.html">《计算机组成原理》5.1 内存层次结构 (memory hierarchy)、局部性 (locality) 与缓存 (cache)</a></li></ul></section><p><strong>可见性关系</strong>　内存模型规定并发程序的操作在何种情况下互相可见。先行发生（happens-before）是由线程内顺序以及同步关系生成的偏序。一个原子对象的修改不会撕裂成两半，但要通过它发布其他对象的数据，还需要相应的跨线程同步语义。</p>
+<section class="topic" id="concept"><h2>内存模型、先行发生与原子操作</h2><div class="formal definition">
+<h3>定义 3.4.1</h3>
+<p>先行发生关系由线程内顺序与跨线程同步关系传递闭包产生。原子性约束单次操作的不可分割性；内存序额外约束周围操作对其他线程的可见性。</p>
+</div>
+<p>“就绪”标志变成真时，另一个线程应该看见随它发布的数据。这需要内存模型给出顺序关系。</p>
+</section><section class="topic" id="method"><h2>发布、获取与跨线程顺序</h2><p>单次发布中，生产者先写负载，再对标志作 release 存储；消费者对同一标志作 acquire 加载且读到该次发布的值后再读负载。此链将负载写与之后的读排序。</p>
+<p>若要把这条发布链对应到底层读写重排，可再核对<a href="architecture-memory-ordering.html">处理器内存顺序与屏障</a>的硬件假设。</p>
+<p>设生产者先写普通数据字段，再以释放语义把就绪标志置为一。消费者以获取语义读取该标志，确实读到了相应释放写发布的值，随后再读取数据。此时生产者线程内的先后、标志操作建立的跨线程同步以及消费者线程内的先后可以传递连接，数据写因而先行发生于数据读。在对象生存期等条件也满足时，就能解释消费者为何读取已发布的内容。</p>
+<p>若消费者读到了初始化的零，预期的同步边没有建立，不能据此访问尚未发布的数据。若标志仅使用宽松原子访问，标志自身的原子性仍在，却未由此建立所需的发布关系。在教学推演中应逐条标明哪次读取观察了哪次写入，并将硬件层的存储顺序与语言层的数据竞争规则分开。</p>
+</section><section class="topic" id="mechanism"><h2>同步边的传递与失效条件</h2><p>把写入普通负载记为 W，发布标志记为 S，读到该发布的 acquire 记为 L，随后读取负载记为 R。生产者的程序顺序给 W→S，匹配的发布与获取给 S→L，消费者的程序顺序给 L→R。传递性才把 W 排在 R 前面。把标志访问全部改为 relaxed 虽仍可原子读写这个标志，却缺少中间那条跨线程同步边。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>原子发布与数据可见性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>初始 ready=false，生产者写 data=42 再 release 置真；消费者 acquire 读到真且期间无人再写 data。消费者能否安全读到 42？写出建立先行发生关系的完整事件链。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>线程内先有 data 写，发布与取得形成同步，再到消费者读取。传递后写先于读，消费者可使用 42。若读到假，则尚无这条发布证据。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 宽松原子次序的可见行为</h2><section class="practice">
+<p>只将标志读写改用 relaxed，普通 data 是否自动受到保护？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>标志本身仍是原子对象，但不再由这对操作建立负载的跨线程同步。需另有恰当同步才能安全访问普通 data。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.4 内存模型、先行发生与原子操作</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/operating-systems-3-2.html">3.2 互斥锁、条件变量与信号量<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-2-4.html">5.1 内存层次结构、局部性与缓存<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-organization-7-1.html">7.1 多核处理器、共享内存与缓存一致性<span>计算机组成原理 · 延伸</span></a><a class="graph-neighbor" href="../lessons/architecture-memory-ordering.html">8.3 内存一致性模型、顺序一致性与内存屏障<span>计算机组成原理 · 正文引用</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-organization-7-1.html">《计算机组成原理》7.1 多核处理器 (multicore processor)、共享内存 (shared memory) 与缓存一致性 (cache coherence)</a></li><li><a href="../lessons/architecture-memory-ordering.html">《计算机组成原理》8.3 内存一致性模型 (memory consistency model)、顺序一致性 (sequential consistency) 与内存屏障 (memory fence)</a></li><li><a href="../lessons/os-concurrency-invariants.html">《操作系统》7.1 临界区不变式 (critical-section invariant)、锁顺序 (lock ordering) 与内存可见性 (memory visibility)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何原子加载再原子存储不等于原子加一？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>两个动作之间仍可插入其他线程更新。需要原子读改写或锁将读旧值与写新值作为一个整体。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

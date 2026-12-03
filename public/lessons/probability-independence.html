@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.3 独立性与全概率公式 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 独立性与全概率公式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-1.html">1.2 条件概率与贝叶斯公式<span>概率论 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/probability-borel-cantelli.html">《概率论》5.2 Borel–Cantelli 引理 (Borel–Cantelli lemmas) 与几乎必然收敛 (almost sure convergence)</a></li><li><a href="../lessons/probability-tail-diagnostics-mastery.html">《概率论》5.6 重复试验的尾概率与依赖 (tail probabilities under dependence)</a></li><li><a href="../lessons/physical-ai-sampling-planners.html">《物理人工智能》5.3 采样运动规划 (sampling-based motion planning)、概率完备性与渐近最优性</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/probability-theory.html">概率论</a></h2>
+      <details open><summary>第 1 章 · 随机试验与条件概率</summary><ol class="contents"><li><a href="../lessons/probability-events.html"><span class="lesson-number">1.1</span><span>样本空间、事件与概率公理</span></a></li><li><a href="../lessons/mathematics-5-1.html"><span class="lesson-number">1.2</span><span>条件概率与贝叶斯公式</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.3</span><span>独立性与全概率公式</span></a></li></ol></details><details><summary>第 2 章 · 随机变量、分布与尾部</summary><ol class="contents"><li><a href="../lessons/mathematics-5-2.html"><span class="lesson-number">2.1</span><span>随机变量、期望与方差</span></a></li><li><a href="../lessons/mathematics-5-3.html"><span class="lesson-number">2.2</span><span>常见分布与概率密度</span></a></li><li><a href="../lessons/probability-distribution-functions.html"><span class="lesson-number">2.3</span><span>累积分布函数与分布变换</span></a></li><li><a href="../lessons/mathematics-5-11.html"><span class="lesson-number">2.4</span><span>分位数、尾部概率与分位数损失</span></a></li></ol></details><details><summary>第 3 章 · 联合结构与条件化</summary><ol class="contents"><li><a href="../lessons/mathematics-5-4.html"><span class="lesson-number">3.1</span><span>联合分布、条件期望与协方差</span></a></li><li><a href="../lessons/probability-covariance-projection.html"><span class="lesson-number">3.2</span><span>全期望公式与全方差公式</span></a></li><li><a href="../lessons/probability-joint-density.html"><span class="lesson-number">3.3</span><span>联合密度与独立随机变量之和</span></a></li></ol></details><details><summary>第 4 章 · 大样本规律</summary><ol class="contents"><li><a href="../lessons/probability-concentration.html"><span class="lesson-number">4.1</span><span>马尔可夫不等式与切比雪夫不等式</span></a></li><li><a href="../lessons/mathematics-5-5.html"><span class="lesson-number">4.2</span><span>大数定律与中心极限定理</span></a></li><li><a href="../lessons/probability-convergence-modes.html"><span class="lesson-number">4.3</span><span>依概率收敛、依分布收敛与标准化</span></a></li></ol></details><details><summary>第 5 章 · 从极限定理到概率保证</summary><ol class="contents"><li><a href="../lessons/probability-moments-functions.html"><span class="lesson-number">5.1</span><span>特征函数与矩母函数</span></a></li><li><a href="../lessons/probability-borel-cantelli.html"><span class="lesson-number">5.2</span><span>Borel–Cantelli 引理与几乎必然收敛</span></a></li><li><a href="../lessons/probability-clt-proof.html"><span class="lesson-number">5.3</span><span>Lévy 连续性定理与中心极限定理证明</span></a></li><li><a href="../lessons/probability-exponential-bounds.html"><span class="lesson-number">5.4</span><span>Chernoff 界、次高斯与 Hoeffding 不等式</span></a></li><li><a href="../lessons/probability-tail-diagnostics.html"><span class="lesson-number">5.5</span><span>尾概率保证与重尾反例</span></a></li><li><a href="../lessons/probability-tail-diagnostics-mastery.html"><span class="lesson-number">5.6</span><span>重复试验的尾概率与依赖</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">事件独立性与互斥划分</a></li><li><a href="#example">例题 · 设备类型混合与边缘失效率</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.3</span> 随机试验与条件概率</p>
+        <h1>独立性与全概率公式</h1>
+        <p class="translation" lang="en">(independence and law of total probability)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematics-5-1.html">《概率论》1.2 条件概率 (conditional probability) 与贝叶斯公式 (Bayes&#x27; rule)</a></li></ul></section><p><strong>独立与全概率</strong>　两事件独立（independent）意指 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x02229;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。互斥事件的交概率为零，若二者都具有正概率便不独立。计算由多个来源混合而成的事件概率，通常先根据来源作不交划分，再在各来源内部考虑独立性。</p>
+<section class="topic" id="method"><h2>事件独立性与互斥划分</h2><p>若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mi>i</mi></msub></mrow></math></span> 构成互斥且覆盖全空间的有限划分，并各有正概率，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x02223;</mo><msub><mi>H</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>H</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。这一拆分只依赖划分，无需假设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span> 与各层独立。</p>
+<p><strong>条件独立与边际依赖</strong>　设有两个等可能批次。好批次的两次故障各自以 0.1 的概率发生，差批次各以 0.9 发生，同一给定批次内两次条件独立。随机取一个批次，两次都故障的概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msup><mn>0.1</mn><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mn>0.9</mn><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>0.41</mn></mrow></math></span>。单次边际故障概率是 0.5，平方只有 0.25。共享的批次状态在合并时引入了相关性。这一计算正是全概率公式 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo>&#x02223;</mo><msub><mi>B</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>B</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，其中正概率事件 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi>i</mi></msub></mrow></math></span> 两两不交并覆盖样本空间。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>设备类型混合与边缘失效率</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>一半机器在热区，失效率 12%，另一半在冷区，失效率 2%。求随机一台的失效率及热区与失效是否独立。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>热区贡献 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.5</mn><mo stretchy="false">&#x00028;</mo><mn>0.12</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.06</mn></mrow></math></span>，冷区贡献 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.5</mn><mo stretchy="false">&#x00028;</mo><mn>0.02</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.01</mn></mrow></math></span>，总失效率 7%。给定热区时为 12%，不同于边际值，故两事件不独立。若误把两项都取 7%，会掩盖层间差异。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>若热区比例改成 20%，组内失效率不变，总率多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.2</mn><mo stretchy="false">&#x00028;</mo><mn>0.12</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>0.8</mn><mo stretchy="false">&#x00028;</mo><mn>0.02</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.04</mn></mrow></math></span>，总失效率降为 4%。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 独立性与全概率公式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematics-5-1.html">1.2 条件概率与贝叶斯公式<span>概率论 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/probability-borel-cantelli.html">《概率论》5.2 Borel–Cantelli 引理 (Borel–Cantelli lemmas) 与几乎必然收敛 (almost sure convergence)</a></li><li><a href="../lessons/probability-tail-diagnostics-mastery.html">《概率论》5.6 重复试验的尾概率与依赖 (tail probabilities under dependence)</a></li><li><a href="../lessons/physical-ai-sampling-planners.html">《物理人工智能》5.3 采样运动规划 (sampling-based motion planning)、概率完备性与渐近最优性</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何算全概率不应直接平均两个条件概率？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>所抽个体落入两组的概率可能不同，必须以组占比加权；仅当等权时简单平均才适用。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.4 数据契约与特征一致性 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 数据契约与特征一致性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-1-1.html">1.1 数据流水线与数据血缘<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-1-3.html">1.3 实验追踪、版本控制与产物<span>AI 工程基础设施 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ai-infrastructure-3-4.html">《AI 工程基础设施》3.5 流水线编排 (pipeline orchestration) 与产物验证 (artifact validation)</a></li><li><a href="../lessons/infra-delayed-label-retraining.html">《AI 工程基础设施》5.5 标签延迟 (label delay) 下的重训触发、影子评估与回滚条件</a></li><li><a href="../lessons/ai-infrastructure-7-2.html">《AI 工程基础设施》7.2 索引版本 (index version)、数据新鲜度 (data freshness) 与删除可见性 (deletion visibility)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/ai-infrastructure.html">AI 工程基础设施</a></h2>
+      <details open><summary>第 1 章 · 数据、实验与复现</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-1-1.html"><span class="lesson-number">1.1</span><span>数据流水线与数据血缘</span></a></li><li><a href="../lessons/ai-infrastructure-1-2.html"><span class="lesson-number">1.2</span><span>随机种子与可复现性</span></a></li><li><a href="../lessons/ai-infrastructure-1-3.html"><span class="lesson-number">1.3</span><span>实验追踪、版本控制与产物</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.4</span><span>数据契约与特征一致性</span></a></li></ol></details><details><summary>第 2 章 · 计算资源、运行环境与调度</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-2-1.html"><span class="lesson-number">2.1</span><span>中央处理器、图形处理器与显存</span></a></li><li><a href="../lessons/ai-infrastructure-2-2.html"><span class="lesson-number">2.2</span><span>容器、依赖锁定与环境隔离</span></a></li><li><a href="../lessons/ai-infrastructure-2-3.html"><span class="lesson-number">2.3</span><span>作业调度、排队与超时</span></a></li><li><a href="../lessons/ai-infrastructure-2-4.html"><span class="lesson-number">2.4</span><span>性能剖析与资源预算</span></a></li></ol></details><details><summary>第 3 章 · 规模化训练与产物管理</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-3-1.html"><span class="lesson-number">3.1</span><span>数据并行与梯度聚合</span></a></li><li><a href="../lessons/ai-infrastructure-3-2.html"><span class="lesson-number">3.2</span><span>模型并行与混合精度</span></a></li><li><a href="../lessons/ai-infrastructure-state-sharding.html"><span class="lesson-number">3.3</span><span>训练状态分片与峰值显存</span></a></li><li><a href="../lessons/ai-infrastructure-3-3.html"><span class="lesson-number">3.4</span><span>检查点与训练恢复</span></a></li><li><a href="../lessons/ai-infrastructure-3-4.html"><span class="lesson-number">3.5</span><span>流水线编排与产物验证</span></a></li></ol></details><details><summary>第 4 章 · 模型怎样上线</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-4-1.html"><span class="lesson-number">4.1</span><span>模型注册表、版本与别名</span></a></li><li><a href="../lessons/ai-infrastructure-4-2.html"><span class="lesson-number">4.2</span><span>在线推理与批量推理</span></a></li><li><a href="../lessons/ai-infrastructure-4-3.html"><span class="lesson-number">4.3</span><span>影子模式与在线评估</span></a></li><li><a href="../lessons/ai-infrastructure-4-4.html"><span class="lesson-number">4.4</span><span>灰度发布与回滚</span></a></li><li><a href="../lessons/ai-infrastructure-4-5.html"><span class="lesson-number">4.5</span><span>部署配置与模型压缩</span></a></li><li><a href="../lessons/ai-infrastructure-4-6.html"><span class="lesson-number">4.6</span><span>键值缓存、前缀缓存与失效</span></a></li><li><a href="../lessons/ai-infrastructure-4-7.html"><span class="lesson-number">4.7</span><span>在线对照实验、分配单位与效果评估</span></a></li></ol></details><details><summary>第 5 章 · 怎样看出线上有问题</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-5-1.html"><span class="lesson-number">5.1</span><span>可观测性、监控与告警</span></a></li><li><a href="../lessons/ai-infrastructure-5-2.html"><span class="lesson-number">5.2</span><span>配置管理与配置漂移</span></a></li><li><a href="../lessons/ai-infrastructure-5-3.html"><span class="lesson-number">5.3</span><span>服务容量、限流与尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-5-4.html"><span class="lesson-number">5.4</span><span>服务等级目标与线上漂移</span></a></li><li><a href="../lessons/infra-delayed-label-retraining.html"><span class="lesson-number">5.5</span><span>标签延迟下的重训触发、影子评估与回滚条件</span></a></li><li><a href="../lessons/ai-infrastructure-5-5.html"><span class="lesson-number">5.6</span><span>错误预算与燃尽率</span></a></li><li><a href="../lessons/ai-infrastructure-5-6.html"><span class="lesson-number">5.7</span><span>多租户、容量规划与资源配额</span></a></li><li><a href="../lessons/ai-infrastructure-5-7.html"><span class="lesson-number">5.8</span><span>分布式追踪与单位请求成本</span></a></li></ol></details><details><summary>第 6 章 · 故障恢复与发布验收</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-6-1.html"><span class="lesson-number">6.1</span><span>备份、恢复点目标与恢复时间目标</span></a></li><li><a href="../lessons/ai-infrastructure-6-2.html"><span class="lesson-number">6.2</span><span>事件响应与证据保全</span></a></li><li><a href="../lessons/ai-infrastructure-6-3.html"><span class="lesson-number">6.3</span><span>访问控制与供应链验证</span></a></li><li><a href="../lessons/ai-infrastructure-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与发布验收</span></a></li></ol></details><details><summary>第 7 章 · 检索基础设施与索引演进</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-7-1.html"><span class="lesson-number">7.1</span><span>向量索引、近似近邻搜索与召回–延迟权衡</span></a></li><li><a href="../lessons/ai-infrastructure-7-2.html"><span class="lesson-number">7.2</span><span>索引版本、数据新鲜度与删除可见性</span></a></li><li><a href="../lessons/ai-infrastructure-7-3.html"><span class="lesson-number">7.3</span><span>索引重建、并行写入与一致切换</span></a></li><li><a href="../lessons/ai-infrastructure-7-4.html"><span class="lesson-number">7.4</span><span>检索服务验收与可观测性</span></a></li></ol></details><details><summary>第 8 章 · 训练扩展与推理服务容量</summary><ol class="contents"><li><a href="../lessons/ai-infrastructure-training-scaling.html"><span class="lesson-number">8.1</span><span>扩展效率、通信重叠与瓶颈</span></a></li><li><a href="../lessons/ai-infrastructure-inference-budget.html"><span class="lesson-number">8.2</span><span>预填充、解码、连续批处理与分页缓存</span></a></li><li><a href="../lessons/ai-infrastructure-latency-reliability.html"><span class="lesson-number">8.3</span><span>尾部延迟、排队效应与过载控制</span></a></li><li><a href="../lessons/ai-infrastructure-version-protocol.html"><span class="lesson-number">8.4</span><span>跨版本兼容性与回滚验证</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report-mastery.html"><span class="lesson-number">8.5</span><span>并行扇出与相关尾延迟</span></a></li><li><a href="../lessons/ai-infrastructure-capacity-report.html"><span class="lesson-number">8.6</span><span>容量验收与运行证据</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">数据契约、单位与训练服务一致性</a></li><li><a href="#example">毫秒与秒的跨系统误差</a></li><li><a href="#exercise">缺失值策略的版本一致性</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.4</span> 数据、实验与复现</p>
+        <h1>数据契约与特征一致性</h1>
+        <p class="translation" lang="en">(data contract and feature consistency)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/ai-infrastructure-1-1.html">《AI 工程基础设施》1.1 数据流水线 (data pipeline) 与数据血缘 (data lineage)</a></li><li><a href="../lessons/ai-infrastructure-1-3.html">《AI 工程基础设施》1.3 实验追踪 (experiment tracking)、版本控制 (version control) 与产物 (artifact)</a></li></ul></section><p><strong>特征契约</strong>　数据契约（data contract）约定服务调用双方如何理解一个字段。对机器学习而言，浮点类型一致还不够，时间窗口、物理单位、缺失含义、类别词表和可用时刻都可能改变同一数值的预测含义。</p>
+<section class="topic" id="method"><h2>数据契约、单位与训练服务一致性</h2><p>数据契约描述字段类型、单位、取值范围、是否可空、默认值和时间语义。特征一致性还需保证训练与线上采用同一转换及相同截止时刻，仅 schema 名称一致并不充分。</p>
+<p>可选一组覆盖正常值、缺失、边界和迟到数据的黄金记录，在离线回放与真实服务入口比较特征值。差异要定位于来源、时间窗口或转换规则，先确保契约再谈模型漂移。</p>
+<p>写一个最小的契约样例：输入事件包含数值 1500、单位 ms、版本 2；转换后的特征要求单位 s、值 1.5。如果另一条记录的数值本来为 1.5 而单位已是 s，重复除千会得到 0.0015。两条记录都可能通过“数据为非负浮点数”的检查，却只应触发一次单位转换。让训练流水线和服务各自对这对记录产出特征，再比较数值、缺失处理和版本，就能发现语义漂移。</p>
+<p><strong>边界样本</strong>　若字段为过去一天累计时长，离线的日历日与线上最近 24 小时在午夜边界会对应不同事件。可以构造跨越午夜、缺失一段、重复到达和刚好落在端点的明确样本，让训练与线上入口分别输出中间特征和模型分数。验收先比特征值，再比模型输出。单看最终分类可能因阈值较宽而掩盖输入已偏离，待临界请求出现才造成动作反转。</p>
+</section><section class="topic" id="example"><h2>毫秒与秒的跨系统误差</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>原始事件时长 1500 ms，模型训练特征定义为秒，线上字段的数值也叫 duration 却传 1500。若线性权重 2，偏置零，两边预测多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>离线先除 1000，特征 1.5，预测 3。线上误传 1500 得 3000。即使字段类型同为浮点也会错。为单位转换增加固定记录测试，并保存契约版本以便识别旧生产者。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>缺失值策略的版本一致性</h2><section class="practice">
+<h3>练习</h3>
+<p>若线上缺失值被默认填 0，离线却使用训练均值 5，同一权重的预测差多少？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>线上得到 0，离线得到 10，差 10。缺失处理策略也必须写进契约并同时回放。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 数据契约与特征一致性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ai-infrastructure-1-1.html">1.1 数据流水线与数据血缘<span>AI 工程基础设施 · 先修</span></a><a class="graph-neighbor" href="../lessons/ai-infrastructure-1-3.html">1.3 实验追踪、版本控制与产物<span>AI 工程基础设施 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ai-infrastructure-3-4.html">《AI 工程基础设施》3.5 流水线编排 (pipeline orchestration) 与产物验证 (artifact validation)</a></li><li><a href="../lessons/infra-delayed-label-retraining.html">《AI 工程基础设施》5.5 标签延迟 (label delay) 下的重训触发、影子评估与回滚条件</a></li><li><a href="../lessons/ai-infrastructure-7-2.html">《AI 工程基础设施》7.2 索引版本 (index version)、数据新鲜度 (data freshness) 与删除可见性 (deletion visibility)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何仅比较两侧总体平均特征还会漏错？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>不同记录的相反偏差可能抵消，逐记录对齐更能暴露时序错配、列交换或单位错误。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

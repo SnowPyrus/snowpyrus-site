@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 稳定性、相轨线与李雅普诺夫函数 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 稳定性、相轨线与李雅普诺夫函数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ode-linear-system-response.html">2.2 线性系统、矩阵指数与受迫振子的变参数公式<span>微分方程与动力系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/physical-ai-4-3.html">4.3 闭环稳定性与 PID 控制<span>物理人工智能 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ode-lyapunov-analysis.html">《微分方程与动力系统》5.3 Lyapunov 直接法 (Lyapunov direct method) 与吸引域 (basin of attraction)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/differential-equations.html">微分方程与动力系统</a></h2>
+      <details><summary>第 1 章 · 从变化率到常微分方程</summary><ol class="contents"><li><a href="../lessons/mathematics-7-1.html"><span class="lesson-number">1.1</span><span>常微分方程与初值问题</span></a></li><li><a href="../lessons/ode-linear-equations.html"><span class="lesson-number">1.2</span><span>线性常微分方程、积分因子与初值条件</span></a></li><li><a href="../lessons/ode-existence-uniqueness.html"><span class="lesson-number">1.3</span><span>存在唯一性与 Lipschitz 条件</span></a></li></ol></details><details open><summary>第 2 章 · 方程组、相图与稳定性</summary><ol class="contents"><li><a href="../lessons/mathematics-7-2.html"><span class="lesson-number">2.1</span><span>方程组与平衡点</span></a></li><li><a href="../lessons/ode-linear-system-response.html"><span class="lesson-number">2.2</span><span>线性系统、矩阵指数与受迫振子的变参数公式</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>稳定性、相轨线与李雅普诺夫函数</span></a></li></ol></details><details><summary>第 3 章 · 时间离散与数值稳定性</summary><ol class="contents"><li><a href="../lessons/mathematics-7-3.html"><span class="lesson-number">3.1</span><span>时间积分与欧拉法</span></a></li><li><a href="../lessons/ode-stiffness.html"><span class="lesson-number">3.2</span><span>刚性、显式方法与隐式方法</span></a></li></ol></details><details><summary>第 4 章 · 傅里叶方法与边界条件</summary><ol class="contents"><li><a href="../lessons/mathematics-7-4.html"><span class="lesson-number">4.1</span><span>傅里叶级数与偏微分方程</span></a></li><li><a href="../lessons/mathematics-7-5.html"><span class="lesson-number">4.2</span><span>边值问题与偏微分方程分类</span></a></li><li><a href="../lessons/ode-pde-discretization.html"><span class="lesson-number">4.3</span><span>有限差分与网格收敛</span></a></li></ol></details><details><summary>第 5 章 · 非线性动力系统与分岔</summary><ol class="contents"><li><a href="../lessons/ode-linearization-proof.html"><span class="lesson-number">5.1</span><span>双曲平衡点与线性化</span></a></li><li><a href="../lessons/ode-bifurcations.html"><span class="lesson-number">5.2</span><span>分岔、鞍结分岔与稳定分支</span></a></li><li><a href="../lessons/ode-lyapunov-analysis.html"><span class="lesson-number">5.3</span><span>Lyapunov 直接法与吸引域</span></a></li></ol></details><details><summary>第 6 章 · 弱形式与离散误差</summary><ol class="contents"><li><a href="../lessons/ode-sobolev-weak.html"><span class="lesson-number">6.1</span><span>弱导数、Sobolev 空间与边界条件</span></a></li><li><a href="../lessons/ode-elliptic-existence.html"><span class="lesson-number">6.2</span><span>弱形式、强制性与 Lax–Milgram 定理</span></a></li><li><a href="../lessons/ode-galerkin-error.html"><span class="lesson-number">6.3</span><span>Galerkin 逼近、能量范数与 Céa 引理</span></a></li><li><a href="../lessons/ode-solution-verification.html"><span class="lesson-number">6.4</span><span>弱解验证与离散收敛</span></a></li><li><a href="../lessons/ode-solution-verification-mastery.html"><span class="lesson-number">6.5</span><span>弱解的能量误差</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">Lyapunov 稳定性与渐近吸引</a></li><li><a href="#example">例题 · 无阻尼小振动的稳定性</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>2.3</span> 方程组、相图与稳定性</p>
+        <h1>稳定性、相轨线与李雅普诺夫函数</h1>
+        <p class="translation" lang="en">(stability, phase trajectory, and Lyapunov function)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/ode-linear-system-response.html">《微分方程与动力系统》2.2 线性系统、矩阵指数 (matrix exponential) 与受迫振子的变参数公式 (variation of parameters)</a></li></ul></section><p><strong>两种稳定结论</strong>　平衡点稳定指任意给定容许偏离，都有足够小的初始邻域，其中轨道在全部未来时间内不越界。渐近稳定还要求邻域内的轨道最终趋近平衡。一次短期仿真或某个时刻的位置很近，都不能独立保证这两个长期性质。</p>
+<section class="topic" id="method"><h2>Lyapunov 稳定性与渐近吸引</h2><p>若连续可微 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span> 在平衡点为零、附近其余点为正，且沿解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>V</mi><mo>&#x002D9;</mo></mover><mo>&#x0003D;</mo><mo>&#x02207;</mo><msup><mi>V</mi><mi>T</mi></msup><mi>F</mi><mo>&#x02264;</mo><mn>0</mn></mrow></math></span>，可用子水平集围住轨道证明稳定。要证明趋近还需严格耗散或不变集论证。</p>
+<p><strong>阻尼的作用</strong>　对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mi>&#x02033;</mi></msup><mo>&#x0002B;</mo><mi>c</mi><msup><mi>x</mi><mi>&#x02032;</mi></msup><mo>&#x0002B;</mo><mi>k</mi><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003E;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>c</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>，取能量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>v</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>k</mi><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，沿轨道有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>V</mi><mo>&#x002D9;</mo></mover><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>c</mi><msup><mi>v</mi><mn>2</mn></msup></mrow></math></span>。当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，能量恒定，小能量轨道一直靠近原点却不趋零，给出稳定而非渐近稳定的实例。当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，能量不增，且能够永久停在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 内的轨道只可能是原点，因为任何 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x02260;</mo><mn>0</mn></mrow></math></span> 会给出非零加速度。由不变性原理可进一步得到吸引性。只凭 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>V</mi><mo>&#x002D9;</mo></mover><mo>&#x02264;</mo><mn>0</mn></mrow></math></span> 这一个符号还不能省略对零导数集合的检查。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>无阻尼小振动的稳定性</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>v</mi><mo>&#x0002C;</mo><msup><mi>v</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>x</mi></mrow></math></span>，取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>。判断原点稳定性及相轨线。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>V</mi><mo>&#x002D9;</mo></mover><mo>&#x0003D;</mo><mi>x</mi><mi>v</mi><mo>&#x0002B;</mo><mi>v</mi><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，圆形能量等值线保持。起点半径小，未来半径一样小，所以稳定；非零起点一直保持原半径，不能趋原点，所以非渐近稳定。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
+<h3>练习</h3>
+<p>加入 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>v</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>x</mi><mo>&#x02212;</mo><mi>v</mi></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>V</mi><mo>&#x002D9;</mo></mover></mrow></math></span> 怎样变？能仅从瞬时等号点说明已静止吗？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>V</mi><mo>&#x002D9;</mo></mover><mo>&#x0003D;</mo><mo>&#x02212;</mo><msup><mi>v</mi><mn>2</mn></msup></mrow></math></span>。在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>x</mi><mo>&#x02260;</mo><mn>0</mn></mrow></math></span> 时瞬时能量导数为零，但 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>v</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>x</mi><mo>&#x02260;</mo><mn>0</mn></mrow></math></span>，会离开该直线。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 稳定性、相轨线与李雅普诺夫函数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/ode-linear-system-response.html">2.2 线性系统、矩阵指数与受迫振子的变参数公式<span>微分方程与动力系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/physical-ai-4-3.html">4.3 闭环稳定性与 PID 控制<span>物理人工智能 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/ode-lyapunov-analysis.html">《微分方程与动力系统》5.3 Lyapunov 直接法 (Lyapunov direct method) 与吸引域 (basin of attraction)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何稳定的定义用“以后所有时刻”而不只看一个终点？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>轨道可能先远离再回来，单一终点无法保证全过程始终在指定邻域。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

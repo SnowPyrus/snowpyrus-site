@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.2 计算几何与凸包 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.2 计算几何与凸包</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-6-3.html">6.3 区间处理与扫描线<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-3-2.html">1.2 点积、矩阵与线性变换<span>线性代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-4.html">1.1 浮点误差与数值稳定性<span>数值分析 · 先修</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/advanced-algorithms.html">高级算法</a></h2>
+      <details><summary>第 1 章 · 进阶分析与数据结构</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>摊还分析与势能法</span></a></li><li><a href="../lessons/advanced-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>平衡搜索树与旋转</span></a></li><li><a href="../lessons/advanced-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>线段树与树状数组</span></a></li><li><a href="../lessons/advanced-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>可持久化结构与路径复制</span></a></li></ol></details><details><summary>第 2 章 · 图上的结构与优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>强连通分量与缩点</span></a></li><li><a href="../lessons/advanced-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>负边权最短路与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>最大流与最小割</span></a></li><li><a href="../lessons/advanced-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>二分图匹配与最小费用流</span></a></li><li><a href="../lessons/advanced-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>拟阵与贪心最优性</span></a></li></ol></details><details><summary>第 3 章 · 随机算法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>随机选择与期望运行时间</span></a></li><li><a href="../lessons/advanced-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>概率尾界与成功概率放大</span></a></li><li><a href="../lessons/advanced-algorithms-3-3.html"><span class="lesson-number">3.3</span><span>拉斯维加斯算法与蒙特卡罗算法</span></a></li><li><a href="../lessons/advanced-algorithms-3-4.html"><span class="lesson-number">3.4</span><span>随机散列与随机采样</span></a></li><li><a href="../lessons/advanced-algorithms-3-5.html"><span class="lesson-number">3.5</span><span>伪随机输入与随机化保证</span></a></li></ol></details><details><summary>第 4 章 · 线性与整数优化</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>线性规划与多面体</span></a></li><li><a href="../lessons/advanced-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>有限维线性规划的弱对偶界与最优性证书</span></a></li><li><a href="../lessons/advanced-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>整数规划与松弛</span></a></li><li><a href="../lessons/advanced-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>线性规划算法与数值校验</span></a></li></ol></details><details><summary>第 5 章 · 怎样处理难问题</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>精确指数时间算法与分支定界</span></a></li><li><a href="../lessons/advanced-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>参数化算法与固定参数可解性</span></a></li><li><a href="../lessons/advanced-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>近似算法与近似比</span></a></li><li><a href="../lessons/advanced-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>线性规划舍入与整数性差距</span></a></li><li><a href="../lessons/advanced-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>原始–对偶近似与近似证书</span></a></li></ol></details><details><summary>第 6 章 · 数据规模和机器资源受限时怎么办</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-6-1.html"><span class="lesson-number">6.1</span><span>流式算法与摘要结构</span></a></li><li><a href="../lessons/advanced-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>外存算法与块传输</span></a></li><li><a href="../lessons/advanced-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>并行算法的工作量与关键路径</span></a></li><li><a href="../lessons/advanced-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>分布式算法与通信代价</span></a></li></ol></details><details open><summary>第 7 章 · 在线、几何与谱方法</summary><ol class="contents"><li><a href="../lessons/advanced-algorithms-7-1.html"><span class="lesson-number">7.1</span><span>在线算法与竞争比</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.2</span><span>计算几何与凸包</span></a></li><li><a href="../lessons/advanced-algorithms-7-3.html"><span class="lesson-number">7.3</span><span>图拉普拉斯矩阵与谱划分</span></a></li><li><a href="../lessons/advanced-algorithms-7-4.html"><span class="lesson-number">7.4</span><span>元启发式、模拟退火、遗传算法与禁忌搜索</span></a></li><li><a href="../lessons/advanced-algorithms-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与算法选型</span></a></li></ol></details><details><summary>第 8 章 · 受限资源算法的上界和下界</summary><ol class="contents"><li><a href="../lessons/advanced-stream-sketch.html"><span class="lesson-number">8.1</span><span>频率矩、AMS 草图与相对误差</span></a></li><li><a href="../lessons/advanced-stream-lower-bounds.html"><span class="lesson-number">8.2</span><span>单向通信、Index 问题与流式空间下界</span></a></li><li><a href="../lessons/advanced-approx-certificate.html"><span class="lesson-number">8.3</span><span>可行解证书、松弛下界与近似差距</span></a></li><li><a href="../lessons/advanced-resource-evaluation-mastery.html"><span class="lesson-number">8.4</span><span>流式草图合并与随机种子</span></a></li><li><a href="../lessons/advanced-resource-evaluation.html"><span class="lesson-number">8.5</span><span>资源边界、误差分布与基线</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">计算几何与凸包</a></li><li><a href="#method">有向面积、极点与共线策略</a></li><li><a href="#mechanism">单调链下包的不变量</a></li><li><a href="#example">例题 · 凸包构造中的内点排除</a></li><li><a href="#exercise">练习 · 三点共线时的边界约定</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>7.2</span> 在线、几何与谱方法</p>
+        <h1>计算几何与凸包</h1>
+        <p class="translation" lang="en">(Computational Geometry and Convex Hulls)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-6-3.html">《数据结构与算法》6.3 区间处理 (interval processing) 与扫描线 (sweep line)</a></li><li><a href="../lessons/mathematics-3-2.html">《线性代数》1.2 点积 (dot product)、矩阵 (matrix) 与线性变换 (linear transformation)</a></li><li><a href="../lessons/mathematics-6-4.html">《数值分析》1.1 浮点误差 (floating-point error) 与数值稳定性 (numerical stability)</a></li></ul></section><p><strong>平面凸包</strong>　平面点集的凸包（convex hull）是包含全部输入点的最小凸集。对有限非共线点，其边界可由按序排列的极点描述。方向谓词通过有向面积符号判断三点形成左转、右转或共线，是构造和验证凸包的基本运算。</p>
+<section class="topic" id="concept"><h2>计算几何与凸包</h2><div class="formal definition">
+<h3>定义 7.2.1</h3>
+<p>凸包是包含给定点集的最小凸集。方向谓词取二维叉积 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo>&#x02212;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo>&#x02212;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，正值为逆时针，零为共线。浮点舍入与重合点会影响几何谓词。</p>
+</div>
+<p>把平面点围上最紧的一圈橡皮筋，只需保留外围的点。判断转左还是转右是构造边界的基本测试。</p>
+</section><section class="topic" id="method"><h2>有向面积、极点与共线策略</h2><p>单调链先按 x 再按 y 排序去重，依次建上下链。若只保留角点，遇非左转就弹栈，直至可接入下一点；若要求保留边上所有点，需显式改变共线约定及去重。</p>
+<p>将点按横坐标及纵坐标排序，逐个构造下侧边界。如果栈末两点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi></mrow></math></span> 和新点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 形成右转，则 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 在新的下凸边界内侧，可从栈中移除，再检查新的末端。若要只保留极点，也移除中间共线点；若输出需包含所有边界采样点，则要修改平局政策。上包反向扫描后合并。</p>
+<p>排序后每点最多入栈和出栈各一次，扫描成本为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，总时间由排序的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mi>log</mi><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 支配。整数坐标也需为叉积预留足够位宽；浮点点对几乎共线时，一个符号误判可破坏栈的不变量，最终得到非凸边界。</p>
+</section><section class="topic" id="mechanism"><h2>单调链下包的不变量</h2><p>给按 x 排序的 A=(0,0)、B=(1,1)、C=(2,0)，向量 AB 与 BC 的二维叉积为 1×(−1)−1×1=−2。构建下凸链需要持续左转或符合约定的共线，故弹去 B 后直接连 A、C。B 可能仍在上凸链，弹出只是当前下链的结论。若坐标是大整数，叉积需足够位宽才能可靠判断符号。</p>
+<p><strong>方向谓词的数值边界</strong>　取整数点 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>50000</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>50000</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，准确的有向面积行列式为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002C;</mo><mn>500</mn><mo>&#x0002C;</mo><mn>000</mn><mo>&#x0002C;</mo><mn>000</mn><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，应判左转。即使输入坐标可放入有符号 32 位整数，该乘积已超过其正数上界 2,147,483,647。应先在足够宽的类型中作差和乘法，而非把已经溢出的结果再转成宽类型。若坐标是带测量误差的实数，算术可靠与真实点的方向可判定还须分别讨论。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>凸包构造中的内点排除</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>点集 (0,0),(2,0),(2,2),(0,2),(1,1)，给出凸包并查一个转向。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>四角构成方形，中心为对角线中点，已在凸包中。沿 (0,0)→(2,0)→(2,2) 叉积 2×2−0=4，左转，保留中角。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 三点共线时的边界约定</h2><section class="practice">
+<p>输入 (0,0),(1,0),(2,0)，只要极点时应输出什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>首尾两点。中点可由两端的凸组合表达，方向值为 0，应按既定共线策略去掉。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.2 计算几何与凸包</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-6-3.html">6.3 区间处理与扫描线<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-3-2.html">1.2 点积、矩阵与线性变换<span>线性代数 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-4.html">1.1 浮点误差与数值稳定性<span>数值分析 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能给全部输入随意套固定小 ε 判断共线？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>叉积量纲与坐标尺度相关，固定阈值会随缩放改变拓扑判断。整数可用足够宽的精确运算，浮点可选有误差界的稳健谓词。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

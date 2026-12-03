@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1 麦考利久期、修正久期与基点价值 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 麦考利久期、修正久期与基点价值</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-ytm.html">1.2 到期收益率、应计利息与净价<span>固定收益与利率 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-2.html">1.2 导数与梯度<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-2-3.html">2.3 债券头寸、票息入账与曲线情景<span>量化研究 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/money-banking-balance-sheet-constraints.html">《货币银行学》5.1 资本与流动性约束 (capital and liquidity constraints)、再定价缺口 (repricing gap) 与期限结构 (term structure)</a></li><li><a href="../lessons/fixed-income-curve-scenarios.html">《固定收益与利率》3.2 凸性 (convexity)、关键利率久期 (key-rate duration) 与曲线变形 (curve shift)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/fixed-income.html">固定收益与利率</a></h2>
+      <details><summary>第 1 章 · 债券现金流与报价</summary><ol class="contents"><li><a href="../lessons/fixed-income-bond-price.html"><span class="lesson-number">1.1</span><span>票息、本金与债券定价</span></a></li><li><a href="../lessons/fixed-income-ytm.html"><span class="lesson-number">1.2</span><span>到期收益率、应计利息与净价</span></a></li></ol></details><details><summary>第 2 章 · 利率曲线怎样构造</summary><ol class="contents"><li><a href="../lessons/fixed-income-spot-curve.html"><span class="lesson-number">2.1</span><span>即期利率、零息曲线与逐步剥离法</span></a></li><li><a href="../lessons/fixed-income-forward-rates.html"><span class="lesson-number">2.2</span><span>远期利率与期限溢价</span></a></li></ol></details><details open><summary>第 3 章 · 利率变动与风险</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">3.1</span><span>麦考利久期、修正久期与基点价值</span></a></li><li><a href="../lessons/fixed-income-curve-scenarios.html"><span class="lesson-number">3.2</span><span>凸性、关键利率久期与曲线变形</span></a></li><li><a href="../lessons/fixed-income-immunization.html"><span class="lesson-number">3.3</span><span>久期免疫与现金流匹配</span></a></li></ol></details><details><summary>第 4 章 · 信用与市场流动性</summary><ol class="contents"><li><a href="../lessons/fixed-income-credit.html"><span class="lesson-number">4.1</span><span>信用利差、违约与回收率</span></a></li><li><a href="../lessons/fixed-income-repo.html"><span class="lesson-number">4.2</span><span>回购协议、质押品与折扣</span></a></li></ol></details><details><summary>第 5 章 · 从报价校准曲线到组合风险</summary><ol class="contents"><li><a href="../lessons/fixed-income-multicurve.html"><span class="lesson-number">5.1</span><span>多曲线估值、折现曲线与远期曲线</span></a></li><li><a href="../lessons/fixed-income-curve-calibration.html"><span class="lesson-number">5.2</span><span>曲线校准、形状限制与校准残差</span></a></li><li><a href="../lessons/fixed-income-credit-intensity.html"><span class="lesson-number">5.3</span><span>违约强度、存活概率与回收约定</span></a></li><li><a href="../lessons/fixed-income-advanced-study.html"><span class="lesson-number">5.4</span><span>曲线情景、关键期限敞口与重估验证</span></a></li><li><a href="../lessons/fixed-income-advanced-study-mastery.html"><span class="lesson-number">5.5</span><span>贴现远期与指数远期</span></a></li><li><a href="../lessons/fixed-income-callable-tree.html"><span class="lesson-number">5.6</span><span>选读 · 短利率树、可赎回债券与有效久期</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">麦考利久期、修正久期与 DV01</a></li><li><a href="#derivation">现值权重与价格导数</a></li><li><a href="#example">零息债的利率敏感性</a></li><li><a href="#exercise">头寸规模与基点价值</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.1</span> 利率变动与风险</p>
+        <h1>麦考利久期、修正久期与基点价值</h1>
+        <p class="translation" lang="en">(Duration and DV01)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/fixed-income-ytm.html">《固定收益与利率》1.2 到期收益率 (yield to maturity, YTM)、应计利息 (accrued interest) 与净价 (clean price)</a></li><li><a href="../lessons/mathematics-4-2.html">《微积分》1.2 导数 (derivative) 与梯度 (gradient)</a></li></ul></section><p><strong>利率敏感性</strong>　久期（duration）概括债券现值随收益率发生小幅变化时的敏感程度。麦考利久期按各期支付的现值权重平均收款时间，修正久期则直接给出收益率单位变动对应的相对价格变化。价格口径、收益率复利频率和变动单位必须配套。</p>
+<section class="topic" id="method"><h2>麦考利久期、修正久期与 DV01</h2><p>年付息且按年复利时，麦考利久期 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>M</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>t</mi></msub><mi>t</mi><mspace width="0.167em" /><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">F</mi></mrow><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>P</mi></mrow></math></span>，修正久期 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>D</mi><mi>M</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若收益率变动以小数记，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>P</mi><mo>&#x02248;</mo><mo>&#x02212;</mo><mi>P</mi><msub><mi>D</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mi>&#x00394;</mi><mi>y</mi></mrow></math></span>。这里把 DV01 定义为收益率上升一基点所造成的正的价格损失尺度，即 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><msub><mi>D</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup></mrow></math></span>。</p>
+<p><strong>符号与单位</strong>　以年复利为例，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><msup><mi>P</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，因此上升一个基点即 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>y</mi><mo>&#x0003D;</mo><mn>0.0001</mn></mrow></math></span> 时，价格变化近似 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>P</mi><msub><mi>D</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></msub><mspace width="0.167em" /><mn>0.0001</mn></mrow></math></span>。常用的 DV01 可报告为这一金额下降的正值，也可按持仓报带方向的变动，应明确约定。近似只留一阶项。付息债现金流固定时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>P</mi><mi>&#x02033;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，等幅降息导致的上涨一般大于等幅加息造成的下跌。现金流会随利率变化的可赎回债需要重新估计行权行为。</p>
+</section><section class="topic" id="derivation"><h2>现值权重与价格导数</h2><p>在现金流固定、所有期限共用同一年有效收益率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 时，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>t</mi></msub><msub><mi>C</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>y</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mi>t</mi></mrow></msup></mrow></math></span>。每项对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 求导得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>t</mi><msub><mi>C</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>y</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math></span>。将负导数除以价格，就得到修正久期 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>t</mi></msub><mi>t</mi><mo stretchy="false">[</mo><msub><mi>C</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>y</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mi>t</mi></mrow></msup><mo>&#x0002F;</mo><mi>P</mi><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>；方括号是各期的现值权重。乘回价格再乘 0.0001，才把百分比敏感度变成每上升一个基点的大约金额损失。</p>
+</section><section class="topic" id="example"><h2>零息债的利率敏感性</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>面额 100、年收益率 5%、两年后一次付款。求久期与每百元面额 DV01。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>价格 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mo>&#x0002F;</mo><msup><mn>1.05</mn><mn>2</mn></msup><mo>&#x02248;</mo><mn>90.703</mn></mrow></math></span>；全部现金在两年末，麦考利久期为 2 年，修正久期约 1.9048，DV01 约 0.01728 元。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>头寸规模与基点价值</h2><section class="practice">
+<h3>练习</h3>
+<p>若持有 1 万份这种债券，收益率上升 3 个基点，按 DV01 作一阶估算，总市值会减少多少元？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>一阶损失为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>10000</mn><mo>&#x000D7;</mo><mn>3</mn><mo>&#x000D7;</mo><mn>0.01728</mn><mo>&#x02248;</mo><mn>518.4</mn></mrow></math></span> 元，较大变动还要处理曲率。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 麦考利久期、修正久期与基点价值</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/fixed-income-ytm.html">1.2 到期收益率、应计利息与净价<span>固定收益与利率 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-4-2.html">1.2 导数与梯度<span>微积分 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-2-3.html">2.3 债券头寸、票息入账与曲线情景<span>量化研究 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/money-banking-balance-sheet-constraints.html">《货币银行学》5.1 资本与流动性约束 (capital and liquidity constraints)、再定价缺口 (repricing gap) 与期限结构 (term structure)</a></li><li><a href="../lessons/fixed-income-curve-scenarios.html">《固定收益与利率》3.2 凸性 (convexity)、关键利率久期 (key-rate duration) 与曲线变形 (curve shift)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>同到期日的附息债通常为何低于零息债的麦考利久期？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>部分正现金提前到账，现金现值加权平均时间因而短于最终到期日。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

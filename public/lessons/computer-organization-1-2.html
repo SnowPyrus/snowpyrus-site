@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 定点数、浮点数与舍入 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 定点数、浮点数与舍入</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-2-1.html">1.1 二进制表示、补码与溢出<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-4.html">1.1 浮点误差与数值稳定性<span>数值分析 · 延伸</span></a></div></div></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/computer-organization.html">计算机组成原理</a></h2>
+      <details open><summary>第 1 章 · 位、机器数与性能</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-1.html"><span class="lesson-number">1.1</span><span>二进制表示、补码与溢出</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>定点数、浮点数与舍入</span></a></li><li><a href="../lessons/computer-systems-2-5.html"><span class="lesson-number">1.3</span><span>执行时间、吞吐量与加速比</span></a></li></ol></details><details><summary>第 2 章 · 逻辑与时序电路</summary><ol class="contents"><li><a href="../lessons/computer-organization-2-1.html"><span class="lesson-number">2.1</span><span>逻辑门、布尔运算与组合电路</span></a></li><li><a href="../lessons/computer-systems-2-2.html"><span class="lesson-number">2.2</span><span>时序电路、寄存器与时钟</span></a></li><li><a href="../lessons/computer-organization-2-3.html"><span class="lesson-number">2.3</span><span>有限状态机与时序约束</span></a></li></ol></details><details><summary>第 3 章 · 指令集与汇编</summary><ol class="contents"><li><a href="../lessons/computer-organization-3-1.html"><span class="lesson-number">3.1</span><span>指令集架构与机器状态</span></a></li><li><a href="../lessons/computer-organization-3-2.html"><span class="lesson-number">3.2</span><span>指令编码、寻址与访存</span></a></li><li><a href="../lessons/computer-systems-2-6.html"><span class="lesson-number">3.3</span><span>汇编、栈帧与调用约定</span></a></li></ol></details><details><summary>第 4 章 · 处理器如何执行指令</summary><ol class="contents"><li><a href="../lessons/computer-organization-4-1.html"><span class="lesson-number">4.1</span><span>数据通路与控制单元</span></a></li><li><a href="../lessons/computer-systems-2-3.html"><span class="lesson-number">4.2</span><span>处理器流水线与指令吞吐</span></a></li><li><a href="../lessons/computer-organization-4-3.html"><span class="lesson-number">4.3</span><span>流水线冒险、转发与分支预测</span></a></li></ol></details><details><summary>第 5 章 · 存储层次与地址转换</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-4.html"><span class="lesson-number">5.1</span><span>内存层次结构、局部性与缓存</span></a></li><li><a href="../lessons/computer-organization-5-2.html"><span class="lesson-number">5.2</span><span>缓存映射、替换与写策略</span></a></li><li><a href="../lessons/computer-organization-5-3.html"><span class="lesson-number">5.3</span><span>主存、存储带宽与内存控制器</span></a></li><li><a href="../lessons/computer-organization-5-4.html"><span class="lesson-number">5.4</span><span>内存管理单元与地址转换缓存</span></a></li></ol></details><details><summary>第 6 章 · 设备、输入输出与互连</summary><ol class="contents"><li><a href="../lessons/computer-organization-6-1.html"><span class="lesson-number">6.1</span><span>内存映射 I/O、轮询与中断</span></a></li><li><a href="../lessons/computer-organization-6-2.html"><span class="lesson-number">6.2</span><span>直接内存访问与总线</span></a></li><li><a href="../lessons/computer-organization-6-3.html"><span class="lesson-number">6.3</span><span>设备延迟、存储设备与互连</span></a></li></ol></details><details><summary>第 7 章 · 多核与并行处理器</summary><ol class="contents"><li><a href="../lessons/computer-organization-7-1.html"><span class="lesson-number">7.1</span><span>多核处理器、共享内存与缓存一致性</span></a></li><li><a href="../lessons/computer-organization-7-2.html"><span class="lesson-number">7.2</span><span>单指令多数据与图形处理器</span></a></li><li><a href="../lessons/computer-organization-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与性能证据</span></a></li></ol></details><details><summary>第 8 章 · 现代处理器设计与性能验证</summary><ol class="contents"><li><a href="../lessons/architecture-out-of-order.html"><span class="lesson-number">8.1</span><span>乱序执行、寄存器重命名与重排序缓冲区</span></a></li><li><a href="../lessons/architecture-cache-coherence.html"><span class="lesson-number">8.2</span><span>缓存一致性、MESI 协议与伪共享</span></a></li><li><a href="../lessons/architecture-memory-ordering.html"><span class="lesson-number">8.3</span><span>内存一致性模型、顺序一致性与内存屏障</span></a></li><li><a href="../lessons/architecture-performance-model.html"><span class="lesson-number">8.4</span><span>硬件性能计数、运算强度与 Roofline 模型</span></a></li><li><a href="../lessons/architecture-multicore-study.html"><span class="lesson-number">8.5</span><span>基准实验与归因</span></a></li><li><a href="../lessons/architecture-multicore-study-mastery.html"><span class="lesson-number">8.6</span><span>缓存行所有权与共享写入</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">定点数、浮点数与舍入</a></li><li><a href="#method">量化间距、有效数字与舍入误差</a></li><li><a href="#mechanism">二进制格点的绝对与相对误差</a></li><li><a href="#example">例题 · 量化间隔与舍入误差</a></li><li><a href="#exercise">练习 · 中点舍入规则</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 位、机器数与性能</p>
+        <h1>定点数、浮点数与舍入</h1>
+        <p class="translation" lang="en">(Fixed-point and floating-point rounding)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-2-1.html">《计算机组成原理》1.1 二进制表示 (binary representation)、补码 (two&#x27;s complement) 与溢出 (overflow)</a></li></ul></section><p><strong>表示精度</strong>　定点数（fixed point）对所有编码使用同一个缩放因子。浮点数（floating point）将有效数字与指数分别编码，使可表示值的间隔随数量级变化。舍入把精确数映到某个可表示值，误差大小取决于该处格点的间距和边界处采用的规则。</p>
+<section class="topic" id="concept"><h2>定点数、浮点数与舍入</h2><div class="formal definition">
+<h3>定义 1.2.1</h3>
+<p>定点数 (fixed point) 把整数按固定比例解释。浮点数 (floating point) 建模为符号、有效数字与指数，邻点间隔随指数变化。舍入 (rounding) 选择格式可表示的近似值。</p>
+</div>
+<p>数值在内存中占用固定位数，决定了能表示的范围和邻近数之间的间隔。</p>
+</section><section class="topic" id="method"><h2>量化间距、有效数字与舍入误差</h2><p>先问数值落在哪个区间，再用规定的舍入规则找邻点。定点不会自行扩大量程；浮点即使数值远未溢出，也可能抹去小于当前间隔的增量。</p>
+<p><strong>定点格点</strong>　设编码整数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span>，数值解释为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mi>&#x00394;</mi></mrow></math></span>。在可表示范围内按最近点舍入时，任意格点之间的数到最近端点的距离至多为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>。居中的值须按指定的平局规则选端点。若数值超出范围，饱和或回绕属于额外规则，前述误差界随之失效。真实值接近零时，即使绝对误差很小，其相对误差也可能很大。</p>
+<p><strong>指数分段</strong>　二进制正常浮点数若有效数有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 位（包括前导 1），在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><msup><mn>2</mn><mi>e</mi></msup><mo>&#x0002C;</mo><msup><mn>2</mn><mrow><mi>e</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span> 内相邻值通常相差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mi>e</mi><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></msup></mrow></math></span>。跨过数量级边界后，间距随指数加倍。因此同样的绝对增量在小数值处可能清晰可辨，在大数值处却会因舍入消失。连续两次加法各自舍入，改变结合顺序便可能改变结果。零附近的次正常数需按其采用的固定间距单独分析。</p>
+</section><section class="topic" id="mechanism"><h2>二进制格点的绝对与相对误差</h2><p>把有两位小数的定点格式想成整数刻度乘以四分之一。数 1.25 对应刻度 5，1.50 对应刻度 6，恰在中点时应照约定断平局，例如取偶数刻度会得到 1.50。未约定断平局时，不能从“最近”唯一确定答案。</p>
+<p>浮点将有效数与指数分开。若有三位有效二进制数字，正规数在 [1,2) 间相邻间隔为四分之一，而 [2,4) 间变成二分之一；两段使用同样数目的有效位，却覆盖不同宽度。这是固定绝对精度与近似固定相对精度的区别。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>量化间隔与舍入误差</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>定点格式的间隔为 0.25，采用最近值舍入。存入 1.36 与 1.39 分别得到什么？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>相邻值是 1.25 和 1.50，中点为 1.375。1.36 更近 1.25，1.39 更近 1.50。绝对误差分别为 0.11、0.11。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 中点舍入规则</h2><section class="practice">
+<p>恰为 1.375，采用“正好一半时取偶数整数码”。结果如何？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>乘 4 后为 5.5，整数码 5 与 6 等距，选偶数码 6，解码得 1.5。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 定点数、浮点数与舍入</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-2-1.html">1.1 二进制表示、补码与溢出<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-4.html">1.1 浮点误差与数值稳定性<span>数值分析 · 延伸</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么从大浮点数反复减去很小的量时结果可能一直不变？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>若一次减量小于附近可表示间距的一半，精确结果每次都舍回原值，后续迭代并没有累积先前的舍入差。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

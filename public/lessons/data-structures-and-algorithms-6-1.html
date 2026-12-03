@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.1 模式匹配与前缀函数 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.1 模式匹配与前缀函数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-2.html">1.2 循环不变式与终止性<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-1.html">2.1 数组与链表<span>数据结构与算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-6-2.html">《数据结构与算法》6.2 字典树 (trie) 与前缀索引 (prefix index)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-structures-and-algorithms.html">数据结构与算法</a></h2>
+      <details><summary>第 1 章 · 怎样分析一个算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-1-1.html"><span class="lesson-number">1.1</span><span>输入规模与渐近复杂度</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-2.html"><span class="lesson-number">1.2</span><span>循环不变式与终止性</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-3.html"><span class="lesson-number">1.3</span><span>递归与分治</span></a></li><li><a href="../lessons/data-structures-and-algorithms-1-4.html"><span class="lesson-number">1.4</span><span>递归树与主定理</span></a></li></ol></details><details><summary>第 2 章 · 线性结构与查找</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-2-1.html"><span class="lesson-number">2.1</span><span>数组与链表</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-2.html"><span class="lesson-number">2.2</span><span>栈与队列</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-3.html"><span class="lesson-number">2.3</span><span>散列表与冲突</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-4.html"><span class="lesson-number">2.4</span><span>双端队列与滑动窗口</span></a></li><li><a href="../lessons/data-structures-and-algorithms-2-5.html"><span class="lesson-number">2.5</span><span>位运算、位图与位集</span></a></li></ol></details><details><summary>第 3 章 · 树、优先级与有序数据</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-3-1.html"><span class="lesson-number">3.1</span><span>有序数组的二分查找、二叉搜索树与树遍历</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-2.html"><span class="lesson-number">3.2</span><span>堆与优先队列</span></a></li><li><a href="../lessons/dsa-comparison-sorts.html"><span class="lesson-number">3.3</span><span>归并排序与快速排序的稳定性、额外空间和最坏时间</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-3.html"><span class="lesson-number">3.4</span><span>比较排序的决策树与最坏情形下界</span></a></li><li><a href="../lessons/data-structures-and-algorithms-3-4.html"><span class="lesson-number">3.5</span><span>计数排序与基数排序</span></a></li></ol></details><details><summary>第 4 章 · 经典算法设计方法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-4-1.html"><span class="lesson-number">4.1</span><span>贪心算法与交换论证</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-2.html"><span class="lesson-number">4.2</span><span>动态规划与状态转移</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-3.html"><span class="lesson-number">4.3</span><span>回溯与剪枝</span></a></li><li><a href="../lessons/data-structures-and-algorithms-4-4.html"><span class="lesson-number">4.4</span><span>编辑距离与解的重建</span></a></li></ol></details><details><summary>第 5 章 · 图算法</summary><ol class="contents"><li><a href="../lessons/data-structures-and-algorithms-5-1.html"><span class="lesson-number">5.1</span><span>广度优先搜索与深度优先搜索</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-2.html"><span class="lesson-number">5.2</span><span>拓扑排序与有向无环图</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-3.html"><span class="lesson-number">5.3</span><span>最短路径与 Dijkstra 算法</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-4.html"><span class="lesson-number">5.4</span><span>并查集与最小生成树</span></a></li><li><a href="../lessons/data-structures-and-algorithms-5-5.html"><span class="lesson-number">5.5</span><span>二分图、割点与图结构校验</span></a></li></ol></details><details open><summary>第 6 章 · 字符串、索引与综合练习</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">6.1</span><span>模式匹配与前缀函数</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-2.html"><span class="lesson-number">6.2</span><span>字典树与前缀索引</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-3.html"><span class="lesson-number">6.3</span><span>区间处理与扫描线</span></a></li><li><a href="../lessons/data-structures-and-algorithms-6-4.html"><span class="lesson-number">6.4</span><span>综合项目与算法验证</span></a></li></ol></details><details><summary>第 7 章 · 数据结构设计与复杂度证据</summary><ol class="contents"><li><a href="../lessons/dsa-amortized-certificate.html"><span class="lesson-number">7.1</span><span>势能法、摊还复杂度与扩容策略</span></a></li><li><a href="../lessons/dsa-union-find-bounds.html"><span class="lesson-number">7.2</span><span>路径压缩、按秩合并与并查集复杂度</span></a></li><li><a href="../lessons/dsa-hash-analysis.html"><span class="lesson-number">7.3</span><span>装载因子、期望查找成本与哈希假设</span></a></li><li><a href="../lessons/dsa-order-statistics.html"><span class="lesson-number">7.4</span><span>子树大小、秩查询与选择查询</span></a></li><li><a href="../lessons/dsa-implementation-study.html"><span class="lesson-number">7.5</span><span>差分检验、最坏情形负载与性能基准</span></a></li><li><a href="../lessons/dsa-implementation-study-mastery.html"><span class="lesson-number">7.6</span><span>回滚并查集与离线动态连通性</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">模式匹配与前缀函数</a></li><li><a href="#method">前缀函数、边界与失配回退</a></li><li><a href="#mechanism">重叠匹配与线性扫描</a></li><li><a href="#example">例题 · 重叠模式的连续匹配</a></li><li><a href="#exercise">练习 · 前缀函数的构造</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>6.1</span> 字符串、索引与综合练习</p>
+        <h1>模式匹配与前缀函数</h1>
+        <p class="translation" lang="en">(Prefix Functions and Pattern Matching)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-structures-and-algorithms-1-2.html">《数据结构与算法》1.2 循环不变式 (loop invariant) 与终止性 (termination)</a></li><li><a href="../lessons/data-structures-and-algorithms-2-1.html">《数据结构与算法》2.1 数组 (array) 与链表 (linked list)</a></li></ul></section><p><strong>匹配状态</strong>　模式匹配要找出文本中哪些位置包含给定模式。KMP 算法把扫描状态压缩为一个长度：已经读过的文本后缀中，最长有多少个字符与模式前缀相同。失败时可利用模式自身的前后缀关系缩短这个长度，文本扫描位置无需退回。</p>
+<section class="topic" id="concept"><h2>模式匹配与前缀函数</h2><div class="formal definition">
+<h3>定义 6.1.1</h3>
+<p>前缀函数 π[i] 是模式前缀 P[0:i+1] 的最长真前缀且同时为后缀的长度，真前缀不能等于整个串。KMP 用它恢复下一个仍可行的已匹配长度。</p>
+</div>
+<p>在重复的字符串中匹配失败时，已经匹配过的后缀可能恰好是下一次尝试的前缀。</p>
+</section><section class="topic" id="method"><h2>前缀函数、边界与失配回退</h2><p>设当前已匹配 j 个字符，失配则反复令 j=π[j−1] 直至可接上或 j=0；匹配时 j 加一。完整命中后回退到 π[m−1] 可发现重叠匹配。</p>
+<p>设模式为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math></span>，已匹配 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 个字符。若下一个文本字符与 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo></mrow></math></span> 不同，任何仍可能匹配的较短前缀都必须同时是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">[</mo><mn>0</mn><mrow><mi>:</mi></mrow><mi>j</mi><mo stretchy="false">]</mo></mrow></math></span> 的后缀。最长这样的真前缀长度由 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi><mo stretchy="false">[</mo><mi>j</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span> 给出。将 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 替换为它，再比较同一个待处理字符。若成功，已匹配长度增加一。若长度成了零且仍失配，才跳过这个文本字符。</p>
+<p>一次失配可能沿多级边界回退，但每次回退都严格减少 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span>，此前每消耗一个文本字符至多把它增加一。因此整段扫描的回退次数受总增加次数限制。完整命中后沿同一边界回退可保留重叠候选。空模式的返回位置属于接口约定，应在访问 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">[</mo><mn>0</mn><mo stretchy="false">]</mo></mrow></math></span> 之前单独处理。</p>
+</section><section class="topic" id="mechanism"><h2>重叠匹配与线性扫描</h2><p>对模式 abab，前缀函数为 [0,0,1,2]。例如读过 aba 后，下一个字符若是 a，期待的 b 失配。从 j=3 回退到 π[2]=1，仍期待 b，再回到 0；此时 a 匹配首字符，更新到 1。全过程都不必把文本指针倒退，因为每个回退长度正是已匹配前缀的一个可行后缀。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>重叠模式的连续匹配</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>模式 aba 在文本 ababa 中的起点有哪些？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>模式前缀表为 [0,0,1]。读前三字符命中起点 0，此时回退 j=1，最后一个 a 已是下一轮的开头。继续读 b,a 又命中起点 2。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习 · 前缀函数的构造</h2><section class="practice">
+<p>模式 abab 的前缀表是什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>a 无真匹配，ab 无真匹配，aba 的首末 a 相同，abab 的边界为 ab。得到 [0,0,1,2]。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">6.1 模式匹配与前缀函数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-1-2.html">1.2 循环不变式与终止性<span>数据结构与算法 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-structures-and-algorithms-2-1.html">2.1 数组与链表<span>数据结构与算法 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-structures-and-algorithms-6-2.html">《数据结构与算法》6.2 字典树 (trie) 与前缀索引 (prefix index)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>回退为什么不移动文本读头？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>已读串的后缀恰与较短模式前缀相等；当前位置字符只须与新候选的下一位比较。成功扩展和累计回退都受文本长度约束。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

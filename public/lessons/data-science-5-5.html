@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.5 特征准备与预测基线 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 特征准备与预测基线</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-5-4.html">5.4 时点数据与信息可得时间<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/machine-learning-3-3.html">3.3 基线、评估指标与误差代价<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-2-5.html">2.5 数据泄漏与测试集污染<span>可信机器学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-6-3.html">《数据科学》6.3 综合项目 (capstone project) 与分析报告 (analysis report)</a></li><li><a href="../lessons/statistical-learning-7-2.html">《统计学习》7.2 自回归 (autoregression) 与滚动评估 (rolling evaluation)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/data-science.html">数据科学</a></h2>
+      <details><summary>第 1 章 · 从问题到可用的记录</summary><ol class="contents"><li><a href="../lessons/data-science-1-1.html"><span class="lesson-number">1.1</span><span>分析问题、观测单位与总体</span></a></li><li><a href="../lessons/data-science-1-2.html"><span class="lesson-number">1.2</span><span>抽样、覆盖偏差与非响应</span></a></li><li><a href="../lessons/data-science-1-3.html"><span class="lesson-number">1.3</span><span>数据来源、数据字典与使用许可</span></a></li><li><a href="../lessons/data-science-1-4.html"><span class="lesson-number">1.4</span><span>数据生成过程、测量有效性与观测误差</span></a></li></ol></details><details><summary>第 2 章 · 怎样整理并核对数据</summary><ol class="contents"><li><a href="../lessons/data-science-2-1.html"><span class="lesson-number">2.1</span><span>整洁数据、类型与缺失值</span></a></li><li><a href="../lessons/data-science-2-2.html"><span class="lesson-number">2.2</span><span>连接、主键与基数</span></a></li><li><a href="../lessons/data-science-2-3.html"><span class="lesson-number">2.3</span><span>分组聚合与指标口径</span></a></li><li><a href="../lessons/data-science-2-4.html"><span class="lesson-number">2.4</span><span>数据质量检查与可复现清洗</span></a></li><li><a href="../lessons/data-science-2-5.html"><span class="lesson-number">2.5</span><span>缺失机制与插补</span></a></li></ol></details><details><summary>第 3 章 · 用图和统计量读懂数据</summary><ol class="contents"><li><a href="../lessons/data-science-3-1.html"><span class="lesson-number">3.1</span><span>探索性数据分析与分布</span></a></li><li><a href="../lessons/data-science-3-2.html"><span class="lesson-number">3.2</span><span>关联、分组比较与辛普森悖论</span></a></li><li><a href="../lessons/data-science-3-3.html"><span class="lesson-number">3.3</span><span>分析图表与不确定性区间</span></a></li></ol></details><details><summary>第 4 章 · 怎样用数据支持结论</summary><ol class="contents"><li><a href="../lessons/data-science-4-1.html"><span class="lesson-number">4.1</span><span>重抽样与置换检验</span></a></li><li><a href="../lessons/data-science-4-2.html"><span class="lesson-number">4.2</span><span>随机对照实验与 A/B 测试中的目标人群、干预对比和平均处理效应</span></a></li><li><a href="../lessons/data-science-4-3.html"><span class="lesson-number">4.3</span><span>混杂、因果图与观察性研究</span></a></li><li><a href="../lessons/data-science-4-4.html"><span class="lesson-number">4.4</span><span>双重差分、面板数据与固定效应</span></a></li><li><a href="../lessons/data-science-4-5.html"><span class="lesson-number">4.5</span><span>工具变量与识别假设</span></a></li><li><a href="../lessons/data-science-4-6.html"><span class="lesson-number">4.6</span><span>生存分析、右删失与 Kaplan–Meier 估计</span></a></li></ol></details><details open><summary>第 5 章 · 会变化的数据怎样比较</summary><ol class="contents"><li><a href="../lessons/data-science-5-1.html"><span class="lesson-number">5.1</span><span>时间戳、时间窗口与同期比较</span></a></li><li><a href="../lessons/data-science-5-2.html"><span class="lesson-number">5.2</span><span>队列分析、留存与分组构成</span></a></li><li><a href="../lessons/data-science-5-3.html"><span class="lesson-number">5.3</span><span>变更评估与持续分析</span></a></li><li><a href="../lessons/data-science-5-4.html"><span class="lesson-number">5.4</span><span>时点数据与信息可得时间</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.5</span><span>特征准备与预测基线</span></a></li></ol></details><details><summary>第 6 章 · 怎样交付可复查的数据分析</summary><ol class="contents"><li><a href="../lessons/data-science-6-1.html"><span class="lesson-number">6.1</span><span>可复现分析与数据版本</span></a></li><li><a href="../lessons/data-science-6-2.html"><span class="lesson-number">6.2</span><span>沟通不确定性与数据伦理</span></a></li><li><a href="../lessons/data-science-6-3.html"><span class="lesson-number">6.3</span><span>综合项目与分析报告</span></a></li></ol></details><details><summary>第 7 章 · 从研究设计到可复核的因果结论</summary><ol class="contents"><li><a href="../lessons/data-science-estimand.html"><span class="lesson-number">7.1</span><span>潜在结果、估计目标与目标人群的界定</span></a></li><li><a href="../lessons/data-science-identification.html"><span class="lesson-number">7.2</span><span>后门调整、可交换性与正值性</span></a></li><li><a href="../lessons/data-science-doubly-robust.html"><span class="lesson-number">7.3</span><span>逆概率加权、双重稳健估计与交叉拟合</span></a></li><li><a href="../lessons/data-science-robustness-audit.html"><span class="lesson-number">7.4</span><span>未测混杂、敏感性分析与可迁移性</span></a></li><li><a href="../lessons/data-science-study-package.html"><span class="lesson-number">7.5</span><span>研究复现与独立复核</span></a></li><li><a href="../lessons/data-science-study-package-mastery.html"><span class="lesson-number">7.6</span><span>失访下的部分识别与敏感性分析</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">预测起点、时距与可用特征</a></li><li><a href="#understanding">滚动起点评估与季节性基线</a></li><li><a href="#example">例题 · 三日预测的配对绝对误差</a></li><li><a href="#exercise">练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>5.5</span> 会变化的数据怎样比较</p>
+        <h1>特征准备与预测基线</h1>
+        <p class="translation" lang="en">(Feature preparation and prediction baselines)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/data-science-5-4.html">《数据科学》5.4 时点数据 (point-in-time data) 与信息可得时间 (availability timestamp)</a></li><li><a href="../lessons/machine-learning-3-3.html">《机器学习》3.3 基线 (baseline)、评估指标 (evaluation metric) 与误差代价 (error cost)</a></li></ul></section><p><strong>预测基线</strong>　预测基线（forecasting baseline）是在同一预测时点确实可运行的参照方法。明日借阅量若有明显的星期规律，「沿用上周同日」便代表一个具体假设。若更复杂的模型胜过昨天值却无法胜过这个参照，额外复杂度取得的改善要重新解释。</p>
+<section class="topic" id="method"><h2>预测起点、时距与可用特征</h2><p>规定预测单位、时距和损失。对每个历史时点只用当时可见信息提取滞后量、滞后窗口均值及节假日标记，再滚动向前评价。选择基线时要使它反映可预见的规律，例如最近值或季节性最近值；同时报告极端日和整体损失。若目标为每天开馆前预测，当天收盘统计不能作为输入。</p>
+<p>设预测在时刻 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 发出，预测目标为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Y</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mi>h</mi></mrow></msub></mrow></math></span>。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>ℱ</mi><mi>t</mi></msub></mrow></math></span> 表示当时已可获得的全部信息，特征和预测都应只依赖 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>ℱ</mi><mi>t</mi></msub></mrow></math></span>。若此时今天最后一批借阅尚未到库，当日最终总量也不在该集合中。窗口均值除了要固定长度和截止边界，还要按历史报表延迟重建。若每周有某天固定闭馆，把闭馆日的零值与开馆日一起学，会改变目标是「所有日历日」还是「实际营业日」。</p>
+</section><section class="topic" id="understanding"><h2>滚动起点评估与季节性基线</h2><p>对同一天分别取两种基线的绝对误差，再相减，天气、闭馆或临时活动等影响至少对应同一天。若某方法在节假日缺预测，比较时要么按预定规则记失败损失，要么明确只估两种方法都能预测的日期。切勿由每种方法自行删掉困难日期后再拿两个平均数相比。</p>
+<p>对同一个目标日，用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mi>h</mi></mrow></msub><mo>&#x02212;</mo><msubsup><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>t</mi><mo>&#x0002B;</mo><mi>h</mi><mo>&#x02223;</mo><mi>t</mi></mrow><mrow><mi>A</mi></mrow></msubsup><mo stretchy="false">&#x0007C;</mo><mo>&#x02212;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mi>h</mi></mrow></msub><mo>&#x02212;</mo><msubsup><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>t</mi><mo>&#x0002B;</mo><mi>h</mi><mo>&#x02223;</mo><mi>t</mi></mrow><mrow><mi>B</mi></mrow></msubsup><mo stretchy="false">&#x0007C;</mo></mrow></math></span> 比较模型 A 与基线 B。逐起点滚动评价只在每个训练窗里拟合预处理与模型，不能把最后几周的均值提前用于最初的预测。相邻起点若采用相同 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 并覆盖同一段需求冲击，差值会相关；平均绝对误差的点估计仍可计算，而比较的不确定性需要按时间块或其他有依据的依赖结构处理。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>三日预测的配对绝对误差</span></h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>真值依次为 10、18、12。昨日本数基线预测 14、10、18；上周同日基线预测 9、16、14。以平均绝对误差比较。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>昨日基线绝对误差为 4、8、6，均值 6。本周星期对齐的基线绝对误差为 1、2、2，均值 5/3。后者在三个时点均占优，但只有三天，尚未检验节假日或长期趋势。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>练习</h2><section class="practice">
+<p>若上周同日没有开馆，直接用它的零借出量预报本周正常开馆日，有何问题？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>零来自闭馆机制，不能代表正常营业的需求。可以提前约定节假日匹配或使用可用的相近工作日，同时把这种替补的表现单独评估。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.5 特征准备与预测基线</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/data-science-5-4.html">5.4 时点数据与信息可得时间<span>数据科学 · 先修</span></a><a class="graph-neighbor" href="../lessons/machine-learning-3-3.html">3.3 基线、评估指标与误差代价<span>机器学习 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-2-5.html">2.5 数据泄漏与测试集污染<span>可信机器学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/data-science-6-3.html">《数据科学》6.3 综合项目 (capstone project) 与分析报告 (analysis report)</a></li><li><a href="../lessons/statistical-learning-7-2.html">《统计学习》7.2 自回归 (autoregression) 与滚动评估 (rolling evaluation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能先拿整段历史算出全期平均，再把它作为最早一天的基线？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>平均中含预测时点以后的真值。基线也须和候选模型遵守同一信息截止时刻，否则胜负比较不对应实际可部署的任务。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

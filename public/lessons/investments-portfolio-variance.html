@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 投资组合、协方差与分散化 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 投资组合、协方差与分散化</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-returns.html">1.1 持有期收益、复合收益与基准<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-3-7.html">3.7 组合收益、协方差与分散化<span>量化研究 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-risk-premium.html">《金融学基础》4.1 风险溢价 (risk premium) 与风险分担 (risk sharing)</a></li><li><a href="../lessons/investments-efficient-frontier.html">《投资学与资产定价》2.1 两项风险资产的均值–方差优化 (mean–variance optimization) 与有效前沿 (efficient frontier)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/investments-and-asset-pricing.html">投资学与资产定价</a></h2>
+      <details open><summary>第 1 章 · 收益、风险与基准</summary><ol class="contents"><li><a href="../lessons/investments-returns.html"><span class="lesson-number">1.1</span><span>持有期收益、复合收益与基准</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.2</span><span>投资组合、协方差与分散化</span></a></li></ol></details><details><summary>第 2 章 · 有效前沿与市场风险</summary><ol class="contents"><li><a href="../lessons/investments-efficient-frontier.html"><span class="lesson-number">2.1</span><span>两项风险资产的均值–方差优化与有效前沿</span></a></li><li><a href="../lessons/investments-equilibrium.html"><span class="lesson-number">2.2</span><span>无风险资产、资本配置线与切点组合</span></a></li><li><a href="../lessons/investments-capm.html"><span class="lesson-number">2.3</span><span>市场出清、市场组合与资本资产定价模型中的贝塔和系统性风险</span></a></li></ol></details><details><summary>第 3 章 · 多因子与市场证据</summary><ol class="contents"><li><a href="../lessons/investments-factors.html"><span class="lesson-number">3.1</span><span>套利定价理论、多因子模型与因子暴露</span></a></li><li><a href="../lessons/investments-efficiency.html"><span class="lesson-number">3.2</span><span>有效市场假说与行为金融</span></a></li></ol></details><details><summary>第 4 章 · 组合管理与绩效</summary><ol class="contents"><li><a href="../lessons/investments-active-passive.html"><span class="lesson-number">4.1</span><span>指数跟踪、主动权重与再平衡</span></a></li><li><a href="../lessons/investments-performance.html"><span class="lesson-number">4.2</span><span>风险调整绩效、跟踪误差与归因</span></a></li></ol></details><details><summary>第 5 章 · 实证资产定价的模型与检验</summary><ol class="contents"><li><a href="../lessons/investments-factor-regression.html"><span class="lesson-number">5.1</span><span>时间序列回归、因子暴露与定价误差</span></a></li><li><a href="../lessons/investments-cross-sectional-prices.html"><span class="lesson-number">5.2</span><span>Fama–MacBeth 两步回归与风险价格</span></a></li><li><a href="../lessons/investments-model-diagnosis.html"><span class="lesson-number">5.3</span><span>特征与风险暴露、联合检验与模型比较</span></a></li><li><a href="../lessons/investments-empirical-study.html"><span class="lesson-number">5.4</span><span>资产定价报告、误差归因与样本外复核</span></a></li><li><a href="../lessons/investments-empirical-study-mastery.html"><span class="lesson-number">5.5</span><span>风险价格的横截面识别</span></a></li><li><a href="../lessons/investments-sdf-moments.html"><span class="lesson-number">5.6</span><span>选读 · 定价矩条件与广义矩估计</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">协方差矩阵与组合方差</a></li><li><a href="#derivation">交叉乘积的系数</a></li><li><a href="#example">双资产的相关性与风险</a></li><li><a href="#exercise">相关性退化的边界</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>1.2</span> 收益、风险与基准</p>
+        <h1>投资组合、协方差与分散化</h1>
+        <p class="translation" lang="en">(Portfolio Variance and Diversification)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/investments-returns.html">《投资学与资产定价》1.1 持有期收益 (holding-period return)、复合收益 (geometric return) 与基准 (benchmark)</a></li><li><a href="../lessons/mathematics-5-4.html">《概率论》3.1 联合分布 (joint distribution)、条件期望 (conditional expectation) 与协方差 (covariance)</a></li></ul></section><p><strong>组合风险</strong>　投资组合方差（portfolio variance）衡量组合收益偏离其均值的平方偏差。每项资产各自波动多大只是问题的一部分，资产偏离均值时是否同向还决定了这些波动会相互放大还是抵消。</p>
+<section class="topic" id="method"><h2>协方差矩阵与组合方差</h2><p>两项资产权重 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><mi>w</mi></mrow></math></span>，方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>w</mi><mn>2</mn></msup><msubsup><mi>&#x003C3;</mi><mi>A</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>w</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><msubsup><mi>&#x003C3;</mi><mi>B</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><mn>2</mn><mi>w</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mi>&#x003C1;</mi><msub><mi>&#x003C3;</mi><mi>A</mi></msub><msub><mi>&#x003C3;</mi><mi>B</mi></msub></mrow></math></span>。先将两组收益按同一期限对齐，估计相关性后再开方得到波动率。相关性的绝对大小决定分散潜力；结果也取决于权重。</p>
+<p><strong>边际风险贡献</strong>　若投资权重为列向量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></span>、收益协方差矩阵为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A3;</mi></mrow></math></span>，组合方差为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>w</mi><mo>&#x022A4;</mo></msup><mi>&#x003A3;</mi><mi>w</mi></mrow></math></span>。将第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 项持仓增加很小的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi></mrow></math></span>，其他风险持仓不变且由现金融资，方差改变量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003B4;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003A3;</mi><mi>w</mi><msub><mo stretchy="false">&#x00029;</mo><mi>i</mi></msub><mo>&#x0002B;</mo><msup><mi>&#x003B4;</mi><mn>2</mn></msup><msub><mi>&#x003A3;</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub></mrow></math></span>。首项中的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>&#x003A3;</mi><mi>w</mi><msub><mo stretchy="false">&#x00029;</mo><mi>i</mi></msub></mrow></math></span> 正是资产 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 与整个组合收益的协方差。因此一项自身波动很大的资产若在组合下跌时往往上涨，少量加入仍可能降低总方差。若要求总风险资产权重固定，则还须减去被卖出资产的相应贡献。</p>
+</section><section class="topic" id="derivation"><h2>交叉乘积的系数</h2><p>先把每项收益减去自己的均值，记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi></mrow></math></span>。组合偏离均值是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>A</mi></msub><mi>a</mi><mo>&#x0002B;</mo><msub><mi>w</mi><mi>B</mi></msub><mi>b</mi></mrow></math></span>。展开平方得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>w</mi><mi>A</mi><mn>2</mn></msubsup><msup><mi>a</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>2</mn><msub><mi>w</mi><mi>A</mi></msub><msub><mi>w</mi><mi>B</mi></msub><mi>a</mi><mi>b</mi><mo>&#x0002B;</mo><msubsup><mi>w</mi><mi>B</mi><mn>2</mn></msubsup><msup><mi>b</mi><mn>2</mn></msup></mrow></math></span>，取期望才得到方差式。交叉项乘二来自 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>b</mi></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mi>a</mi></mrow></math></span> 两项。若两资产总是一涨一跌，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>b</mi></mrow></math></span> 常为负，它会抵减两项各自方差；相关系数要先乘两个波动率才是协方差，最后别忘了开平方把量纲还原成收益率。</p>
+</section><section class="topic" id="example"><h2>双资产的相关性与风险</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>两资产年波动率均为 20%，各占一半，相关系数 0.25。求组合波动率。</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>两项自身方差贡献各 0.01，交叉项 0.005。合计方差 0.025，波动率约 15.81%。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>相关性退化的边界</h2><section class="practice">
+<h3>练习</h3>
+<p>若两项资产收益率的相关系数升至 1，保持权重和各自波动率不变，重新计算组合方差和波动率。</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>交叉项变成 0.02，总方差 0.04，组合波动率回到 20%。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.2 投资组合、协方差与分散化</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/investments-returns.html">1.1 持有期收益、复合收益与基准<span>投资学与资产定价 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-3-7.html">3.7 组合收益、协方差与分散化<span>量化研究 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/finance-foundations-risk-premium.html">《金融学基础》4.1 风险溢价 (risk premium) 与风险分担 (risk sharing)</a></li><li><a href="../lessons/investments-efficient-frontier.html">《投资学与资产定价》2.1 两项风险资产的均值–方差优化 (mean–variance optimization) 与有效前沿 (efficient frontier)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么不能直接平均两项波动率？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>组合相加的是随机收益，离均差乘积的期望贡献了协方差。仅凭两个单项波动率无法还原它。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

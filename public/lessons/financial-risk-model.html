@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 模型风险、风险回测与操作风险 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 模型风险、风险回测与操作风险</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/financial-risk-market-measures.html">2.1 在险价值与预期尾部损失<span>金融风险管理 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-9.html">3.2 假设检验、检验功效与多重比较<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-9-1.html">9.1 怎样读模型评估结论与适用边界<span>可信机器学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-vol-surface.html">《金融衍生品》4.2 波动率微笑 (volatility smile)、波动率曲面 (volatility surface) 与模型风险 (model risk)</a></li><li><a href="../lessons/financial-risk-report.html">《金融风险管理》4.3 风险归因 (risk attribution)、事件记录 (incident logging) 与风险报告 (risk reporting)</a></li><li><a href="../lessons/financial-risk-joint-backtesting.html">《金融风险管理》5.2 覆盖率检验 (coverage test)、穿越聚集 (exceedance clustering) 与联合评分 (joint scoring)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/financial-risk-management.html">金融风险管理</a></h2>
+      <details><summary>第 1 章 · 识别风险敞口</summary><ol class="contents"><li><a href="../lessons/financial-risk-exposure.html"><span class="lesson-number">1.1</span><span>风险敞口、风险因子与损失分布</span></a></li><li><a href="../lessons/financial-risk-limits.html"><span class="lesson-number">1.2</span><span>风险限额、风险偏好与风险预算</span></a></li></ol></details><details><summary>第 2 章 · 市场风险与尾部</summary><ol class="contents"><li><a href="../lessons/financial-risk-market-measures.html"><span class="lesson-number">2.1</span><span>在险价值与预期尾部损失</span></a></li><li><a href="../lessons/financial-risk-valuation.html"><span class="lesson-number">2.2</span><span>全量重估、敏感度近似与历史模拟</span></a></li></ol></details><details><summary>第 3 章 · 信用与流动性</summary><ol class="contents"><li><a href="../lessons/financial-risk-credit.html"><span class="lesson-number">3.1</span><span>违约概率、违约损失率与违约风险敞口</span></a></li><li><a href="../lessons/financial-risk-credit-portfolio.html"><span class="lesson-number">3.2</span><span>信用组合损失与共同因子：比较相同边际违约概率下两笔贷款的独立违约与相关违约</span></a></li><li><a href="../lessons/financial-risk-liquidity.html"><span class="lesson-number">3.3</span><span>融资流动性、市场流动性与流动性缺口</span></a></li></ol></details><details open><summary>第 4 章 · 压力测试、模型风险与治理</summary><ol class="contents"><li><a href="../lessons/financial-risk-stress.html"><span class="lesson-number">4.1</span><span>压力测试与联合情景</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>模型风险、风险回测与操作风险</span></a></li><li><a href="../lessons/financial-risk-report.html"><span class="lesson-number">4.3</span><span>风险归因、事件记录与风险报告</span></a></li></ol></details><details><summary>第 5 章 · 风险模型的样本外验证</summary><ol class="contents"><li><a href="../lessons/financial-risk-extreme-value.html"><span class="lesson-number">5.1</span><span>超阈值法、广义 Pareto 分布与外推误差</span></a></li><li><a href="../lessons/financial-risk-joint-backtesting.html"><span class="lesson-number">5.2</span><span>覆盖率检验、穿越聚集与联合评分</span></a></li><li><a href="../lessons/financial-risk-dependence-stress.html"><span class="lesson-number">5.3</span><span>尾部依赖、组合集中度与流动性反馈</span></a></li><li><a href="../lessons/financial-risk-model-review.html"><span class="lesson-number">5.4</span><span>独立模型验证、模型限制与压力复核</span></a></li><li><a href="../lessons/financial-risk-model-review-mastery.html"><span class="lesson-number">5.5</span><span>概率质量点与共同极端损失</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">风险预测、损益口径与回测</a></li><li><a href="#example">同一时期连续出现的门槛穿越</a></li><li><a href="#exercise">波动突变与连续穿越</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>4.2</span> 压力测试、模型风险与治理</p>
+        <h1>模型风险、风险回测与操作风险</h1>
+        <p class="translation" lang="en">(Model Backtests and Operational Failures)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/financial-risk-market-measures.html">《金融风险管理》2.1 在险价值 (value at risk, VaR) 与预期尾部损失 (expected shortfall, ES)</a></li><li><a href="../lessons/mathematics-5-9.html">《数理统计》3.2 假设检验 (hypothesis testing)、检验功效 (power) 与多重比较 (multiple comparisons)</a></li></ul></section><p><strong>风险回测</strong>　风险模型回测（backtesting）把每一次在事前冻结的风险预测，与它对应期间、对应持仓的实际或假想损益配对。以 99% 一日 VaR 为例，检验对象是损失超过预测门槛的频率及其条件分布。</p>
+<section class="topic" id="method"><h2>风险预测、损益口径与回测</h2><p>留存前一日收市时已发布的 VaR、估值输入、当日损益定义及修订版本。以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mi>t</mi></msub><mo>&#x0003E;</mo><msub><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></span> 标记穿越。核对覆盖率、时间聚集、严重度，再用冻结头寸的假设损益与含交易的实际损益区分市场估值误差和盘中活动。操作风险来自流程、人员或系统故障等。</p>
+<p><strong>对齐的必要性</strong>　今天收盘后取得的信息不能用于「预测」已结束的今天。若昨日预测对应冻结的昨日头寸，但比较对象含今日盘中新交易、手续费或不同估值时刻，穿越可能来自口径变化。先把损益分解并固定时间戳，再定义 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mi>t</mi></msub><mo>=</mo><msub><mn>𝟏</mn><mrow><mo stretchy="false">{</mo><msub><mi>L</mi><mi>t</mi></msub><mo>&gt;</mo><msub><mi>v</mi><mi>t</mi></msub><mo stretchy="false">}</mo></mrow></msub></mrow></math></span>。若模型声称每期条件穿越概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>，预测应在平静和压力状态下都与该条件概率相容。检验频数只检查平均水平，成串越界还可能揭示对波动变化响应过慢。</p>
+</section><section class="topic" id="example"><h2>同一时期连续出现的门槛穿越</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>某台 99% 单日 VaR 连续五日均报 5，损失为 2、6、7、8、1。后来发现三笔大损失中间一天重复记了 4。列出修正前后所有穿越日，判断穿越是否仍连续。哪些证据需要保留？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>原有三次穿越且连续。修正后损失为 2、6、3、8、1，只剩两次且不连续。应保留更正前后序列，调查数据流程，再对长样本做覆盖和独立性判断。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>波动突变与连续穿越</h2><section class="practice">
+<h3>练习</h3>
+<p>若复查证明三笔大损失都属实，且发生在同一次波动跳升期间，还能按数据错误删掉其中一笔吗？此时应对模型和估值基准复核什么？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>保留三次穿越，检查波动更新迟滞、相关性变化和基准估值；五天不足以单独给模型作总体合格判定。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 模型风险、风险回测与操作风险</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/financial-risk-market-measures.html">2.1 在险价值与预期尾部损失<span>金融风险管理 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-9.html">3.2 假设检验、检验功效与多重比较<span>数理统计 · 先修</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-9-1.html">9.1 怎样读模型评估结论与适用边界<span>可信机器学习 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-vol-surface.html">《金融衍生品》4.2 波动率微笑 (volatility smile)、波动率曲面 (volatility surface) 与模型风险 (model risk)</a></li><li><a href="../lessons/financial-risk-report.html">《金融风险管理》4.3 风险归因 (risk attribution)、事件记录 (incident logging) 与风险报告 (risk reporting)</a></li><li><a href="../lessons/financial-risk-joint-backtesting.html">《金融风险管理》5.2 覆盖率检验 (coverage test)、穿越聚集 (exceedance clustering) 与联合评分 (joint scoring)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为什么追溯改写过去 VaR 会损害回测？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>会把事后可得信息塞回先前预测，应保留原始预测用于表现检验，改版模型另作历史重演。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>

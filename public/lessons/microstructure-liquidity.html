@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1 买卖价差、深度与价格冲击 · 雪梨的学林</title>
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../catalog.css?v=4">
+  <script defer src="../catalog-navigation.js?v=3"></script>
+  <script defer src="../lesson-navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到讲义正文</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/snowpyrus-avatar.png" width="34" height="34" alt="" decoding="async">雪梨的学林</a>
+    <nav class="header-links" aria-label="页首导航">
+      <button type="button" popovertarget="related">知识图谱</button>
+    </nav>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 买卖价差、深度与价格冲击</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-order-book.html">2.1 限价订单簿、价格–时间优先与部分成交<span>金融市场微观结构 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-7-3.html">7.3 滑点、市场冲击与部分成交<span>量化研究 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-model-comparison-mastery.html">《金融衍生品》5.5 可成交报价下的蝶式价差 (executable butterfly spread)</a></li><li><a href="../lessons/microstructure-price-discovery.html">《金融市场微观结构》3.2 价格发现 (price discovery) 与做市商的条件期望报价：知情订单的逆向选择价差 (adverse selection spread) 与库存风险 (inventory risk)</a></li><li><a href="../lessons/microstructure-execution-cost.html">《金融市场微观结构》4.1 有效价差 (effective spread)、执行缺口 (implementation shortfall) 与成交基准 (execution benchmark)</a></li><li><a href="../lessons/financial-risk-liquidity.html">《金融风险管理》3.3 融资流动性 (funding liquidity)、市场流动性 (market liquidity) 与流动性缺口 (liquidity gap)</a></li></ul></details></section></div>
+  </div></header>
+  <div class="layout">
+    <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
+      <h2 class="outline-book-title"><a href="../books/market-microstructure.html">金融市场微观结构</a></h2>
+      <details><summary>第 1 章 · 一笔交易怎样发生</summary><ol class="contents"><li><a href="../lessons/microstructure-participants.html"><span class="lesson-number">1.1</span><span>经纪商、做市商与交易场所</span></a></li><li><a href="../lessons/microstructure-orders.html"><span class="lesson-number">1.2</span><span>市价单、限价单与有效期</span></a></li></ol></details><details><summary>第 2 章 · 订单簿与市场设计</summary><ol class="contents"><li><a href="../lessons/microstructure-order-book.html"><span class="lesson-number">2.1</span><span>限价订单簿、价格–时间优先与部分成交</span></a></li><li><a href="../lessons/microstructure-venue-design.html"><span class="lesson-number">2.2</span><span>连续竞价、集合竞价与报价驱动市场</span></a></li></ol></details><details open><summary>第 3 章 · 流动性与价格发现</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">3.1</span><span>买卖价差、深度与价格冲击</span></a></li><li><a href="../lessons/microstructure-price-discovery.html"><span class="lesson-number">3.2</span><span>价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险</span></a></li></ol></details><details><summary>第 4 章 · 执行评估、清算与控制</summary><ol class="contents"><li><a href="../lessons/microstructure-execution-cost.html"><span class="lesson-number">4.1</span><span>有效价差、执行缺口与成交基准</span></a></li><li><a href="../lessons/microstructure-posttrade.html"><span class="lesson-number">4.2</span><span>清算、交收与交收风险</span></a></li><li><a href="../lessons/microstructure-venue-case.html"><span class="lesson-number">4.3</span><span>市场设计与交易质量</span></a></li></ol></details><details><summary>第 5 章 · 订单数据与执行研究</summary><ol class="contents"><li><a href="../lessons/microstructure-event-reconstruction.html"><span class="lesson-number">5.1</span><span>订单事件、时间对齐与盘口重建</span></a></li><li><a href="../lessons/microstructure-impact-identification.html"><span class="lesson-number">5.2</span><span>暂时冲击、持久冲击与选择偏差</span></a></li><li><a href="../lessons/microstructure-cost-risk.html"><span class="lesson-number">5.3</span><span>执行成本模型、不确定性与基准敏感性</span></a></li><li><a href="../lessons/microstructure-professional-study.html"><span class="lesson-number">5.4</span><span>成交研究底稿与测量偏差复核</span></a></li><li><a href="../lessons/microstructure-professional-study-mastery.html"><span class="lesson-number">5.5</span><span>成交价差的时间分解</span></a></li></ol></details>
+      <div class="section-index" id="lesson-index">
+        <h2>本节导航</h2>
+        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">报价价差、深度与成交均价</a></li><li><a href="#example">跨档买入的平均执行成本</a></li><li><a href="#exercise">成交规模变化的边际成本</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      </div>
+    </nav>
+    <main class="reading" id="main" tabindex="-1"><article>
+      <header class="lesson-header overview-header"><div class="lesson-heading">
+        <p class="chapter-label"><span>3.1</span> 流动性与价格发现</p>
+        <h1>买卖价差、深度与价格冲击</h1>
+        <p class="translation" lang="en">(Spreads, Order-Book Depth and Price Impact)</p>
+      </div></header>
+      <div class="lesson-body">
+        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/microstructure-order-book.html">《金融市场微观结构》2.1 限价订单簿 (limit order book)、价格–时间优先 (price–time priority) 与部分成交 (partial fill)</a></li></ul></section><p><strong>市场流动性</strong>　市场流动性（market liquidity）描述在一定时间内交易一定数量时，价格会偏离多少、未成交风险有多大以及深度恢复得多快。最优买卖报价只刻画最先可执行的一小部分，规模较大的委托还会走到更远的价格档。</p>
+<section class="topic" id="method"><h2>报价价差、深度与成交均价</h2><p>中价 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x0002B;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>，报价价差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x02212;</mo><mi>B</mi></mrow></math></span>。从最优对手档向外累计，均价为按成交量加权的均值。相对中价的单边偏离包括跨越半价差和吃掉深度的账面成本。未来中价也可能移动，需另外选取时间窗测量，更不能仅凭当时跨档判断因果冲击。</p>
+<p><strong>边际价与均价</strong>　若买入 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math></span> 股依次使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mi>k</mi></msub></mrow></math></span> 股在卖价 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>k</mi></msub></mrow></math></span> 成交，成交均价为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>p</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>q</mi><mi>k</mi></msub><msub><mi>a</mi><mi>k</mi></msub><mo>&#x0002F;</mo><mi>Q</mi></mrow></math></span>，最后一档的价格表示最后一股的边际成本。若最优卖价 10 元有 50 股，下一档 10.10 元有 50 股，买入 60 股的均价为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>10</mn><mo>&#x0002B;</mo><mn>0.10</mn><mo stretchy="false">&#x00028;</mo><mn>10</mn><mo>&#x0002F;</mo><mn>60</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 元，最后一股却花 10.10 元。与中价比较能衡量跨价差成本。若估算实际可执行规模，还要说明快照到下单之间是否允许撤单与补单。</p>
+<p><strong>瞬时深度与后续价格</strong>　把买单以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>p</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span> 成交时的中价记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mn>0</mn></msub></mrow></math></span>，过一个预定窗口的中价记为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mn>1</mn></msub></mrow></math></span>，则每股支付超过原中价的金额可写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>p</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><msub><mi>m</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mover><mi>p</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><msub><mi>m</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>m</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。第一项衡量成交价相对后续中价的差距，第二项记录窗口内中价变化。若其他人在同一窗口收到新消息，第二项也受公共信息驱动。用成交前后两个快照完成会计分解，并不能单独识别自己这笔订单对市场造成的因果冲击。</p>
+</section><section class="topic" id="example"><h2>跨档买入的平均执行成本</h2><div class="worked-example">
+<section class="example-part">
+<h3>题目</h3>
+<p>买一 9.98，卖一 10.02 有 40 股，下一卖档 10.06 有 60 股。买 100 股的即时成交成本是多少？</p>
+</section>
+<section class="example-part">
+<h3>解答</h3>
+<p>中价 10，报价价差 0.04，成交均价 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>40</mn><mo stretchy="false">&#x00028;</mo><mn>10.02</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>60</mn><mo stretchy="false">&#x00028;</mo><mn>10.06</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mn>100</mn><mo>&#x0003D;</mo><mn>10.044</mn></mrow></math></span>。比中价多付 4.40，其中按全部都能在最优卖价成交来比较，跨档多付 2.40。</p>
+</section>
+</div>
+</section><section class="topic" id="exercise"><h2>成交规模变化的边际成本</h2><section class="practice">
+<h3>练习</h3>
+<p>若买单只有 20 股，成交均价是多少？相对买入前中价共多付多少，有没有跨档成交？</p>
+<details class="answer">
+<summary>查看解答</summary>
+<p>均价 10.02，相对中价共多付 0.40，无需取第二档。</p>
+</details>
+</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.1 买卖价差、深度与价格冲击</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-order-book.html">2.1 限价订单簿、价格–时间优先与部分成交<span>金融市场微观结构 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-7-3.html">7.3 滑点、市场冲击与部分成交<span>量化研究 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/derivatives-model-comparison-mastery.html">《金融衍生品》5.5 可成交报价下的蝶式价差 (executable butterfly spread)</a></li><li><a href="../lessons/microstructure-price-discovery.html">《金融市场微观结构》3.2 价格发现 (price discovery) 与做市商的条件期望报价：知情订单的逆向选择价差 (adverse selection spread) 与库存风险 (inventory risk)</a></li><li><a href="../lessons/microstructure-execution-cost.html">《金融市场微观结构》4.1 有效价差 (effective spread)、执行缺口 (implementation shortfall) 与成交基准 (execution benchmark)</a></li><li><a href="../lessons/financial-risk-liquidity.html">《金融风险管理》3.3 融资流动性 (funding liquidity)、市场流动性 (market liquidity) 与流动性缺口 (liquidity gap)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+<p>为何不能将买一卖一差价视为任意数量订单的固定费率？</p>
+<details class="answer">
+<summary>查看讲解要点</summary>
+<p>较大订单越过价档，且公开快照可能在抵达前变化，数量与时延都会改变实际成本。</p>
+</details>
+</div>
+</section>
+      </div>
+    </article></main>
+  </div>
+</body>
+</html>
