@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>4.5 仿真实验设计与方案比较 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,23 +20,30 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/stochastic-modeling.html">随机建模与仿真</a></h2>
-      <details><summary>第 1 章 · 随机输入与重复模拟</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-1.html"><span class="lesson-number">1.1</span><span>离散概率模型</span></a></li><li><a href="../lessons/stochastic-modeling-input-distributions.html"><span class="lesson-number">1.2</span><span>用到达间隔建立输入分布，比较经验分布与参数拟合、留出检验与抽样</span></a></li><li><a href="../lessons/mathematical-modeling-2-2.html"><span class="lesson-number">1.3</span><span>蒙特卡罗模拟与模拟误差</span></a></li><li><a href="../lessons/stochastic-modeling-mc-error.html"><span class="lesson-number">1.4</span><span>模拟重复、标准误与共同随机数</span></a></li></ol></details><details><summary>第 2 章 · 事件、队列与可靠性</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-4.html"><span class="lesson-number">2.1</span><span>随机过程与离散事件仿真</span></a></li><li><a href="../lessons/mathematical-modeling-2-5.html"><span class="lesson-number">2.2</span><span>状态转移、吸收状态与可靠性模型</span></a></li><li><a href="../lessons/stochastic-modeling-initialization.html"><span class="lesson-number">2.3</span><span>预热期与稳态输出分析</span></a></li></ol></details><details><summary>第 3 章 · 随机环境下选方案</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-3.html"><span class="lesson-number">3.1</span><span>决策论与期望损失</span></a></li><li><a href="../lessons/stochastic-modeling-scenarios.html"><span class="lesson-number">3.2</span><span>情景分析、尾部风险与方案比较</span></a></li></ol></details><details open><summary>第 4 章 · 高精度仿真与输出分析</summary><ol class="contents"><li><a href="../lessons/stochastic-modeling-variance-reduction.html"><span class="lesson-number">4.1</span><span>控制变量与分层抽样</span></a></li><li><a href="../lessons/stochastic-modeling-importance.html"><span class="lesson-number">4.2</span><span>重要性采样、似然比与罕见事件</span></a></li><li><a href="../lessons/stochastic-modeling-batch-means.html"><span class="lesson-number">4.3</span><span>批均值、初值偏差与自相关</span></a></li><li><a href="../lessons/stochastic-modeling-calibration.html"><span class="lesson-number">4.4</span><span>输入模型不确定性与仿真输出误差</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.5</span><span>仿真实验设计与方案比较</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study-mastery.html"><span class="lesson-number">4.6</span><span>罕见事件的加权抽样</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#estimands">比较目标、成本和风险阈值</a></li><li><a href="#paired-study">分层配对与输入不确定性</a></li><li><a href="#example">备用设备的工作日决策</a></li><li><a href="#exercise">输入概率的决策敏感性</a></li><li><a href="#simulation-evidence">独立日证据与约束门槛</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/stochastic-modeling.html">随机建模与仿真</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 随机输入与独立重复模拟</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-1.html"><span class="lesson-number">1.1</span><span>离散概率模型</span></a></li><li><a href="../lessons/stochastic-modeling-input-distributions.html"><span class="lesson-number">1.2</span><span>用到达间隔建立输入分布，比较经验分布与参数拟合、留出检验与抽样</span></a></li><li><a href="../lessons/mathematical-modeling-2-2.html"><span class="lesson-number">1.3</span><span>蒙特卡罗模拟与模拟误差</span></a></li><li><a href="../lessons/stochastic-modeling-mc-error.html"><span class="lesson-number">1.4</span><span>模拟重复、标准误与共同随机数</span></a></li></ol></details><details><summary>第 2 章 · 离散事件仿真、排队与可靠性</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-4.html"><span class="lesson-number">2.1</span><span>随机过程与离散事件仿真</span></a></li><li><a href="../lessons/mathematical-modeling-2-5.html"><span class="lesson-number">2.2</span><span>状态转移、吸收状态与可靠性模型</span></a></li><li><a href="../lessons/stochastic-modeling-initialization.html"><span class="lesson-number">2.3</span><span>预热期与稳态输出分析</span></a></li></ol></details><details><summary>第 3 章 · 随机决策与情景分析</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-3.html"><span class="lesson-number">3.1</span><span>决策论与期望损失</span></a></li><li><a href="../lessons/stochastic-modeling-scenarios.html"><span class="lesson-number">3.2</span><span>情景分析、尾部风险与方案比较</span></a></li></ol></details><details open><summary>第 4 章 · 方差缩减与仿真输出分析</summary><ol class="contents"><li><a href="../lessons/stochastic-modeling-variance-reduction.html"><span class="lesson-number">4.1</span><span>控制变量与分层抽样</span></a></li><li><a href="../lessons/stochastic-modeling-importance.html"><span class="lesson-number">4.2</span><span>重要性采样、似然比与罕见事件</span></a></li><li><a href="../lessons/stochastic-modeling-batch-means.html"><span class="lesson-number">4.3</span><span>批均值、初值偏差与自相关</span></a></li><li><a href="../lessons/stochastic-modeling-calibration.html"><span class="lesson-number">4.4</span><span>输入模型不确定性与仿真输出误差</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.5</span><span>仿真实验设计与方案比较</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study-mastery.html"><span class="lesson-number">4.6</span><span>罕见事件的加权抽样</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#estimands">比较目标、成本和风险阈值</a></li><li><a href="#paired-study">分层配对与输入不确定性</a></li><li><a href="#example">例题 4.5.1　备用设备的工作日决策</a></li><li><a href="#exercise">输入概率的决策敏感性</a></li><li><a href="#simulation-evidence">独立日证据与约束门槛</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>4.5</span> 高精度仿真与输出分析</p>
-        <h1>仿真实验设计与方案比较</h1>
+        <p class="chapter-label">第 4 章　方差缩减与仿真输出分析</p>
+        <h1><span class="section-number">4.5</span> 仿真实验设计与方案比较</h1>
         <p class="translation" lang="en">(simulation experiment design and policy comparison)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/stochastic-modeling-importance.html">《随机建模与仿真》4.2 重要性采样 (importance sampling)、似然比 (likelihood ratio) 与罕见事件 (rare event)</a></li><li><a href="../lessons/stochastic-modeling-calibration.html">《随机建模与仿真》4.4 输入模型不确定性 (input-model uncertainty) 与仿真输出误差 (simulation output error)</a></li><li><a href="../lessons/stochastic-modeling-scenarios.html">《随机建模与仿真》3.2 情景分析 (scenario analysis)、尾部风险 (tail risk) 与方案比较 (policy comparison)</a></li></ul></section><p><strong>仿真研究</strong>　仿真实验设计（simulation experiment design）先定义研究所针对的总体、指标和可实施的比较方案。计划为整个工作日保留备用设备时，核心观察单位是完整运营日，日内多个顾客提供了过程信息，却不自动增加独立运营日的数量。</p>
-<p>工作日要不要常备第二台打印机？有余量的方案平日成本更高，但能减少高负荷下的严重延误。可以先定义可接受的超限风险，再在满足约束的方案中比较平均代价。</p>
-<section class="topic" id="estimands"><h2>比较目标、成本和风险阈值</h2><p>把一天或一段完整服务窗口作为实验单位。规定候选规则、到达和处理需求模型、预热策略、统计窗口和终止条件。设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 为方案编号，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mi>s</mi></msub></mrow></math></span> 为一次完整实验的总损失，包含等待代价和设备成本。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>E</mi><mi>s</mi></msub></mrow></math></span> 是当日出现严重延误的事件。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝔼</mi><mo stretchy="false">[</mo><msub><mi>L</mi><mi>s</mi></msub><mo stretchy="false">]</mo></mrow></math></span> 表示长期平均损失，用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo movablelimits="true">Pr</mo><mo stretchy="false">&#x00028;</mo><msub><mi>E</mi><mi>s</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示延误发生概率。先规定概率上限，再在可接受的方案中选平均损失较小的一种。</p>
+        <div class="lesson-intro"><p>仿真实验设计（simulation experiment design）须确定目标总体、独立观测单位、评价指标与比较方案。若决策是为整个工作日预留备用设备，独立单位应为完整运营日。可将严重延误的概率设为约束，再比较满足约束的方案在普通日和高负荷日的加权平均损失。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/stochastic-modeling.html#chapter-4">第 4 章 · 方差缩减与仿真输出分析</a><p>分层抽样与控制变量利用已知结构降低方差，重要性采样通过似然比估计罕见事件概率。输出分析进一步区分时间相关、输入参数估计和方案比较中的不确定性。</p></div><div class="prerequisite"><a href="../lessons/stochastic-modeling-importance.html">4.2 重要性采样、似然比与罕见事件</a><p>重要性采样（importance sampling）从提议分布抽样，以增加罕见但重要事件的出现次数。若提议分布覆盖原分布中对目标有贡献的区域，可用原分布相对于提议分布的似然比加权，恢复原事件的概率。未经加权的出现频率估计的是提议分布下的概率。</p>
+</div><div class="prerequisite"><a href="../lessons/stochastic-modeling-calibration.html">4.4 输入模型不确定性与仿真输出误差</a><p>仿真输入分布通常由有限的实测数据拟合。输入模型不确定性（input model uncertainty）来自更换观测样本时拟合分布的变化，路径随机性则来自固定输入分布下的随机抽样。增加同一模型的仿真次数可以降低条件均值的模拟误差，却不能消除输入参数的估计误差。</p>
+</div><div class="prerequisite"><a href="../lessons/stochastic-modeling-scenarios.html">3.2 情景分析、尾部风险与方案比较</a><p>情景模型将需求、服务能力等相关输入组合为若干可能的运行环境。各方案在同一情景集合与概率权重下比较，才能区分方案差异与负荷差异。期望损失衡量平均表现，尾部平均损失则反映严重拥堵等不利情景的影响。</p>
+</div></details><section class="topic" id="estimands"><h2>比较目标、成本和风险阈值</h2><p>把一天或一段完整服务窗口作为实验单位。规定候选规则、到达和处理需求模型、预热策略、统计窗口和终止条件。设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 为方案编号，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mi>s</mi></msub></mrow></math></span> 为一次完整实验的总损失，包含等待代价和设备成本。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>E</mi><mi>s</mi></msub></mrow></math></span> 是当日出现严重延误的事件。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝔼</mi><mo stretchy="false">[</mo><msub><mi>L</mi><mi>s</mi></msub><mo stretchy="false">]</mo></mrow></math></span> 表示长期平均损失，用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo movablelimits="true">Pr</mo><mo stretchy="false">&#x00028;</mo><msub><mi>E</mi><mi>s</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示延误发生概率。先规定概率上限，再在可接受的方案中选平均损失较小的一种。</p>
 <div class="formal definition">
 <h3><span class="statement-label">定义 4.5.1</span> <button type="button" class="term" data-card="experiment-design-card">仿真实验设计 (simulation experiment design)</button></h3>
 <p>把规则、输入情景、重复数、比较指标及决策准则写在运行记录中。用同一情景的外部需求比较方案，全程保留能够复算的输入种子、参数、运行设置和汇总结果。</p>
@@ -48,7 +55,7 @@
 </div>
 <p>层内可共享同一批任务流，逐个情景计算方案差。极端事件可用重要性采样单独估计，再按原分布汇总。正式统计所需的精度可在试运行后评估。若现场记录只把 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 限在一个区间内，就检查整个区间内的方案排序和约束是否会改变。真实研究还应计入条件损失与条件概率自身的估计误差。</p>
 <p>同时比较许多规则时，最好的那条模拟结果容易含有偶然优势。选好规则后，可以用事先保留的独立工况重新核对表现。报告同时保留超限概率、平均损失及其误差来源。</p>
-</section><section class="topic" id="example"><h2>备用设备的工作日决策</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 4.5.1</span> <span>备用设备的工作日决策</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -72,14 +79,15 @@
 </section>
 </section><section class="topic" id="simulation-evidence"><h2>独立日证据与约束门槛</h2><p>已知高负荷日占 5%，普通日不会超限。取 10 个独立生成的高负荷日，每天用同一份需求分别运行甲乙：其中 1 天两者都超限、1 天仅甲超限、其余 8 天均未超限。点估计为甲 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.05</mn><mo>&#x000D7;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>10</mn><mo>&#x0003D;</mo><mn>1</mn><mi>&#x00025;</mi></mrow></math></span>、乙 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.05</mn><mo>&#x000D7;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>10</mn><mo>&#x0003D;</mo><mn>0.5</mn><mi>&#x00025;</mi></mrow></math></span>。这些数是抽样估计，不能当成已知的真实风险。</p>
 <p>即使真实的高负荷日条件风险为 20%，十天中至多出现一次的概率也有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.8</mn><mrow><mn>10</mn></mrow></msup><mo>&#x0002B;</mo><mn>10</mn><mo stretchy="false">&#x00028;</mo><mn>0.2</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>0.8</mn><msup><mo stretchy="false">&#x00029;</mo><mn>9</mn></msup><mo>&#x02248;</mo><mn>0.376</mn></mrow></math></span>。乙的记录在这个门槛上并不稀奇，仍不足以确认其真实全天风险低于 1%。正式验收可事先规定单侧置信界、独立日数与达标准则，用每个方案的风险上界判断约束，再用同日配对损失比较通过的方案。</p>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.5 仿真实验设计与方案比较</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/stochastic-modeling-importance.html">4.2 重要性采样、似然比与罕见事件<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/stochastic-modeling-calibration.html">4.4 输入模型不确定性与仿真输出误差<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/stochastic-modeling-scenarios.html">3.2 情景分析、尾部风险与方案比较<span>随机建模与仿真 · 先修</span></a><button type="button" class="graph-neighbor" data-card="experiment-design-card">仿真实验设计<span>概念卡</span></button></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>仿真算出甲平均代价更低，却建议用乙。报告中要分别交代哪些证据，读者才能判断这个选择？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>先交代可接受的超限风险，再列出两种方案的平均损失、风险估计及不确定性。明确哪个方案满足约束，以及输入概率的合理变化会不会改变结论。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.5 仿真实验设计与方案比较</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/stochastic-modeling-importance.html">4.2 重要性采样、似然比与罕见事件<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/stochastic-modeling-calibration.html">4.4 输入模型不确定性与仿真输出误差<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/stochastic-modeling-scenarios.html">3.2 情景分析、尾部风险与方案比较<span>随机建模与仿真 · 先修</span></a><button type="button" class="graph-neighbor" data-card="experiment-design-card">仿真实验设计<span>概念卡</span></button></div></div></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/stochastic-modeling.html#stochastic-modeling-pro-study">随机建模与仿真 · 第 14 / 15 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/stochastic-modeling-calibration.html"><span>上一节</span>4.4 输入模型不确定性与仿真输出误差</a><a rel="next" href="../lessons/stochastic-modeling-pro-study-mastery.html"><span>下一节</span>4.6 罕见事件的加权抽样</a></div></nav>
       </div>
     </article></main>
   </div>

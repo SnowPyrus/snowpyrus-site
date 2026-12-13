@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>4.4 密码散列、数字签名与依赖完整性 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,22 +20,29 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
-      <details><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details open><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">密码散列、数字签名与依赖完整性</a></li><li><a href="#method">摘要匹配、签名验证与发布身份</a></li><li><a href="#mechanism">签名清单到实际产物的完整性链</a></li><li><a href="#example">例题 · 镜像与依赖包的完整性</a></li><li><a href="#exercise">练习 · 版本回退与来源核验</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 程序执行与数据表示</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · 网页交互与服务通信</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details open><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details><summary>第 5 章 · 服务演进与可靠性</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#concept">密码散列、数字签名与依赖完整性</a></li><li><a href="#method">摘要匹配、签名验证与发布身份</a></li><li><a href="#mechanism">签名清单到实际产物的完整性链</a></li><li><a href="#example">例题 4.4.1　镜像与依赖包的完整性</a></li><li><a href="#exercise">练习 · 版本回退与来源核验</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>4.4</span> 系统安全与综合实践</p>
-        <h1>密码散列、数字签名与依赖完整性</h1>
+        <p class="chapter-label">第 4 章　系统安全与综合实践</p>
+        <h1><span class="section-number">4.4</span> 密码散列、数字签名与依赖完整性</h1>
         <p class="translation" lang="en">(Cryptographic hashes, signatures and dependency integrity)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-5-6.html">《计算机基础与系统》2.6 持续集成 (continuous integration, CI) 与构建 (build)</a></li><li><a href="../lessons/computer-systems-10-1.html">《计算机基础与系统》4.1 威胁建模 (threat modeling) 与信任边界 (trust boundary)</a></li></ul></section><p><strong>完整性的两层证据</strong>　密码学散列（cryptographic hash）将输入字节映射到固定长度的摘要。数字签名（digital signature）让验证者检查一段消息是否与某个公钥所对应的签名相符。要据此判断软件包是否可以采用，还应知道公钥属于谁、签名覆盖哪些内容以及哪个版本得到批准。</p>
-<section class="topic" id="concept"><h2>密码散列、数字签名与依赖完整性</h2><div class="formal definition">
+        <div class="lesson-intro"><p>密码学散列（cryptographic hash）将输入字节映射到固定长度的摘要。数字签名（digital signature）让验证者检查一段消息是否与某个公钥所对应的签名相符。要据此判断软件包是否可以采用，还应知道公钥属于谁、签名覆盖哪些内容以及哪个版本得到批准。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/computer-systems.html#chapter-4">第 4 章 · 系统安全与综合实践</a><p>服务的信任边界决定需要核验的身份、操作权限与输入条件。结合报销和预约服务，分别分析访问控制、组件隔离和软件来源验证的作用，并将这些要求转化为可复核的验收条件。</p></div><div class="prerequisite"><a href="../lessons/computer-systems-5-6.html">2.6 持续集成与构建</a><p>构建（build）将源文件、配置、工具和依赖转换为可发布的软件产物。持续集成（continuous integration）在整合代码变更时重复执行构建与检查，将失败结果关联到具体的输入版本。复用已有构建结果的前提是明确影响产物的全部输入。</p>
+</div><div class="prerequisite"><a href="../lessons/computer-systems-10-1.html">4.1 威胁建模与信任边界</a><p>威胁建模（threat modeling）从系统应保护的性质出发，辨认哪些参与方能够影响该性质，以及系统在哪些边界上必须重新验证假设。财务审批流程既要保护票据内容，也要保证批准决定由有权者作出。这两种性质涉及不同的资产、证据和控制点。</p>
+</div></details><section class="topic" id="concept"><h2>密码散列、数字签名与依赖完整性</h2><div class="formal definition">
 <h3>定义 4.4.1</h3>
 <p>密码散列 (cryptographic hash) 把任意长度数据映成固定长度摘要。数字签名 (digital signature) 允许使用经信任途径绑定的公钥验证签名者对特定内容的承诺。</p>
 </div>
@@ -45,7 +52,7 @@
 <p><strong>保证的边界</strong>　诚实发布者也可能签署带有普通功能错误的软件。签名提供来源与完整性依据，功能行为还要靠审查、测试和运行约束验证。依赖树中的每个允许版本也应当可追踪。仅核对最上层应用的包，无法推知构建时动态取得的第三方输入是否与上次一样。这一层可以和持续集成中的<a href="computer-systems-5-6.html">构建依赖与缓存</a>结合理解。</p>
 </section><section class="topic" id="mechanism"><h2>签名清单到实际产物的完整性链</h2><p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span> 为收到的产物，清单上记着版本和摘要 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span>。第一步用已信任的发布密钥验证清单签名，确定这份清单确由相应密钥签署；第二步计算 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 与清单中 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 比较，把收到的具体字节绑定到清单。只做第一步，文件可能在清单之外换过；只做第二步，文件与清单可能来自同一不可信渠道。</p>
 <p>若策略要求版本至少为 3.2，还应把已签名的版本与本地允许版本比较。较旧版本的签名仍可能有效，签名验证本身无法回答“这个版本现在是否准用”。</p>
-</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>镜像与依赖包的完整性</span></h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 4.4.1</span> <span>镜像与依赖包的完整性</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <p>下载文件和它的裸摘要同来自一个未经核实的镜像。二者相符能证明什么？</p>
@@ -62,14 +69,15 @@
 <p>不一定。还应核对目标版本和更新策略；签名只承诺被签内容，没有自行规定最新版本。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.4 密码散列、数字签名与依赖完整性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-5-6.html">2.6 持续集成与构建<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-1.html">4.1 威胁建模与信任边界<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-10-5.html">《计算机基础与系统》4.5 综合项目 (capstone project) 与服务验收 (service acceptance)</a></li><li><a href="../lessons/trustworthy-ml-8-4.html">《可信机器学习》8.4 模型供应链 (model supply chain) 与完整性验证 (integrity verification)</a></li><li><a href="../lessons/ai-infrastructure-6-3.html">《AI 工程基础设施》6.3 访问控制 (access control) 与供应链验证 (supply-chain verification)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>公钥为什么也需要可信来源？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>若公钥身份不明，验证只能说明某人用与之配对的私钥签过，不能把此人绑定为预期发布者。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.4 密码散列、数字签名与依赖完整性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-5-6.html">2.6 持续集成与构建<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-1.html">4.1 威胁建模与信任边界<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-10-5.html">《计算机基础与系统》4.5 综合项目 (capstone project) 与服务验收 (service acceptance)</a></li><li><a href="../lessons/trustworthy-ml-8-4.html">《可信机器学习》8.4 模型供应链 (model supply chain) 与完整性验证 (integrity verification)</a></li><li><a href="../lessons/ai-infrastructure-6-3.html">《AI 工程基础设施》6.3 访问控制 (access control) 与供应链验证 (supply-chain verification)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/computer-systems.html#computer-systems-10-4">计算机基础与系统 · 第 20 / 26 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/computer-systems-10-3.html"><span>上一节</span>4.3 输入验证、隔离与纵深防御</a><a rel="next" href="../lessons/computer-systems-10-5.html"><span>下一节</span>4.5 综合项目与服务验收</a></div></nav>
       </div>
     </article></main>
   </div>

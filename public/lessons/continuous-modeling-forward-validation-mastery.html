@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>5.4 借助受控输入区分参数 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,23 +20,29 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
-      <details><summary>第 1 章 · 从守恒关系写模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-1.html"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="../lessons/mathematical-modeling-4-3.html"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 仿真怎样检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details><summary>第 4 章 · 从守恒方程到离散模型</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="../lessons/continuous-modeling-manufactured.html"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details open><summary>第 5 章 · 带观测的逆问题与预测检验</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-inverse.html"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#controlled-input">受控输入与参数可辨识性</a></li><li><a href="#two-observables">平台值和瞬态时间尺度</a></li><li><a href="#example">稳态与六百秒读数的热参数识别</a></li><li><a href="#exercise">试验时程对信息量的影响</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 连续状态方程与守恒关系</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-1.html"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="../lessons/mathematical-modeling-4-3.html"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 数值核验与模型有效性检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details><summary>第 4 章 · 守恒离散与误差预算</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="../lessons/continuous-modeling-manufactured.html"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details open><summary>第 5 章 · 逆问题、参数校准与预测检验</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-inverse.html"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#controlled-input">受控输入与参数可辨识性</a></li><li><a href="#two-observables">平台值和瞬态时间尺度</a></li><li><a href="#example">例题 5.4.1　稳态与六百秒读数的热参数识别</a></li><li><a href="#exercise">试验时程对信息量的影响</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>5.4</span> 带观测的逆问题与预测检验</p>
-        <h1>借助受控输入区分参数</h1>
+        <p class="chapter-label">第 5 章　逆问题、参数校准与预测检验</p>
+        <h1><span class="section-number">5.4</span> 借助受控输入区分参数</h1>
         <p class="translation" lang="en">(parameter identifiability under controlled input)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/continuous-modeling-identifiability.html">《连续系统建模》2.3 灵敏度矩阵 (sensitivity matrix) 与参数可识别性 (parameter identifiability)</a></li><li><a href="../lessons/mathematical-modeling-4-4.html">《连续系统建模》3.1 数值实现核验 (verification) 与离散化误差 (discretization error)</a></li></ul></section><p><strong>受控辨识</strong>　热模型的稳态温升与趋向稳态的速度分别携带不同参数信息。受控输入（controlled input）通过已知功率阶跃激发系统，再按指定时间记录响应，可以使原先在自然冷却曲线中混合出现的参数分开。</p>
-<p>两台加热器用了同样功率，最终温升也一样。它们的升温速度仍可能不同。把输入从零切到已知功率，并记录随时间变化的温度，可以获取稳态试验缺失的信息。</p>
-<section class="topic" id="controlled-input"><h2>受控输入与参数可辨识性</h2><p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 为从加热开始经过的时间，以秒计，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为温度，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mi>a</mi></msub></mrow></math></span> 为恒定环境温度，下标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 表示环境。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为已知功率，以瓦计。热阻 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 用开尔文/瓦计，热容 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 用焦耳/开尔文计。升温速率记作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mi>T</mi><mo>&#x0002F;</mo><mi>d</mi><mi>t</mi></mrow></math></span>。输入热量扣掉向环境的热流，得到传进物体并使它升温的净功率。</p>
+        <div class="lesson-intro"><p>对单热容模型施加已知的功率阶跃，稳态温升和达到稳态的时间尺度分别提供不同的参数信息。受控输入（controlled input）配合瞬态测量，可区分仅凭稳态温度无法辨识的热阻与热容。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/continuous-modeling.html#chapter-5">第 5 章 · 逆问题、参数校准与预测检验</a><p>奇异值分解刻画观测误差在反演中的放大，正则化则在估计偏差与方差之间取舍。将校准参数的不确定性传递到新工况后，可借助独立观测和受控输入检验预测并改进辨识。</p></div><div class="prerequisite"><a href="../lessons/continuous-modeling-identifiability.html">2.3 灵敏度矩阵与参数可识别性</a><p>给定参数向量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi></mrow></math></span> 与可测输出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，灵敏度矩阵（sensitivity matrix）的各列表示输出对不同参数的局部变化率。若两列成比例，相应参数的影响就无法由一阶变化独立区分。估计环境温度与热阻时，改变加热功率可使两者产生不同的观测变化。</p>
+</div><div class="prerequisite"><a href="../lessons/mathematical-modeling-4-4.html">3.1 数值实现核验与离散化误差</a><p>数值核验（numerical verification）考察程序求解指定方程的精度。对具有精确解的衰减方程，可固定终止时刻并逐次减半步长，比较数值误差的衰减比例与理论收敛阶。方程对实际过程的适用性还须由独立观测检验。</p>
+</div></details><section class="topic" id="controlled-input"><h2>受控输入与参数可辨识性</h2><p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 为从加热开始经过的时间，以秒计，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为温度，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mi>a</mi></msub></mrow></math></span> 为恒定环境温度，下标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 表示环境。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为已知功率，以瓦计。热阻 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 用开尔文/瓦计，热容 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 用焦耳/开尔文计。升温速率记作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mi>T</mi><mo>&#x0002F;</mo><mi>d</mi><mi>t</mi></mrow></math></span>。输入热量扣掉向环境的热流，得到传进物体并使它升温的净功率。</p>
 <div class="math block">
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mfrac><mrow><mi>d</mi><mi>T</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>T</mi><mi>a</mi></msub></mrow><mrow><mi>R</mi></mrow></mfrac></mrow></math>
 </div>
@@ -55,7 +61,7 @@
 <p>最终温升只含热阻。固定热阻后，在任一正的有限时刻，温升随热容严格下降，所以瞬态信息能区分不同热容。</p>
 </div>
 <p>理想条件的唯一性叫结构可识别性 (structural identifiability)。实际有噪声，如果只在接近平台时读数，两个热容给出的温度变化可能小到无法区分。可在明显升温的时段记录多点，检查观测灵敏度，然后用另一次功率轨迹测试预测。</p>
-</section><section class="topic" id="example"><h2>稳态与六百秒读数的热参数识别</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 5.4.1</span> <span>稳态与六百秒读数的热参数识别</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -77,14 +83,15 @@
 <p>另一个稳态可检验温升与功率是否大致成比例，并为热阻增加证据。应记录至少一次已知输入变化后的时间和中途温度。实际可在升温过程中测多个点，减少单次测量误差的影响。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 借助受控输入区分参数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/continuous-modeling-identifiability.html">2.3 灵敏度矩阵与参数可识别性<span>连续系统建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-4-4.html">3.1 数值实现核验与离散化误差<span>连续系统建模 · 先修</span></a><button type="button" class="graph-neighbor" data-card="controlled-input-card">受控输入与可识别性<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-4-1.html">《连续系统建模》1.1 常微分方程模型 (ordinary differential equation model)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>为什么始终测稳态，即使测得越来越准，也可能估不出热容？把部分测量移到哪里会更有用？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>稳态方程没有热容量这一项，重复稳态读数无法增加它的灵敏度。把测量覆盖到阶跃后的升温过程，可以观察不同热容造成的时程差异。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 借助受控输入区分参数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/continuous-modeling-identifiability.html">2.3 灵敏度矩阵与参数可识别性<span>连续系统建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-4-4.html">3.1 数值实现核验与离散化误差<span>连续系统建模 · 先修</span></a><button type="button" class="graph-neighbor" data-card="controlled-input-card">受控输入与可识别性<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-4-1.html">《连续系统建模》1.1 常微分方程模型 (ordinary differential equation model)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/continuous-modeling.html#continuous-modeling-forward-validation-mastery">连续系统建模 · 第 14 / 14 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/continuous-modeling-forward-validation.html"><span>上一节</span>5.3 参数不确定性与独立场景验证</a></div></nav>
       </div>
     </article></main>
   </div>

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>4.3 输入验证、隔离与纵深防御 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,22 +20,30 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
-      <details><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details open><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">输入验证、隔离与纵深防御</a></li><li><a href="#method">语法约束、语义校验与资源预算</a></li><li><a href="#mechanism">图像解码中的输入大小与像素上界</a></li><li><a href="#example">例题 · 纵深防御中控制措施的独立性</a></li><li><a href="#exercise">练习 · 语法有效输入的业务约束</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 程序执行与数据表示</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details><summary>第 3 章 · 网页交互与服务通信</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="../lessons/computer-systems-8-2.html"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details open><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details><summary>第 5 章 · 服务演进与可靠性</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#concept">输入验证、隔离与纵深防御</a></li><li><a href="#method">语法约束、语义校验与资源预算</a></li><li><a href="#mechanism">图像解码中的输入大小与像素上界</a></li><li><a href="#example">例题 4.3.1　纵深防御中控制措施的独立性</a></li><li><a href="#exercise">练习 · 语法有效输入的业务约束</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>4.3</span> 系统安全与综合实践</p>
-        <h1>输入验证、隔离与纵深防御</h1>
+        <p class="chapter-label">第 4 章　系统安全与综合实践</p>
+        <h1><span class="section-number">4.3</span> 输入验证、隔离与纵深防御</h1>
         <p class="translation" lang="en">(Input validation, isolation and defense in depth)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-3-3.html">《操作系统》4.1 虚拟内存 (virtual memory)、地址空间 (address space) 与分页 (paging)</a></li><li><a href="../lessons/computer-systems-10-1.html">《计算机基础与系统》4.1 威胁建模 (threat modeling) 与信任边界 (trust boundary)</a></li><li><a href="../lessons/computer-systems-10-2.html">《计算机基础与系统》4.2 身份验证 (authentication)、授权 (authorization) 与最小权限 (least privilege)</a></li></ul></section><p><strong>输入与影响范围</strong>　输入验证（input validation）要求外部数据满足处理程序的格式和业务前提。隔离为即使处理失败时仍应保持的边界设限，例如任务可写入的目录、可占用的内存和运行时间。纵深防御要求理解每项约束覆盖哪个故障，以及其有效性依赖什么共同条件。</p>
-<section class="topic" id="concept"><h2>输入验证、隔离与纵深防御</h2><div class="formal definition">
+        <div class="lesson-intro"><p>输入验证（input validation）检查外部数据是否符合格式、值域和业务约束。隔离机制限制任务可访问的资源及故障的影响范围。纵深防御还须区分各项控制能够覆盖的故障，并分析它们是否依赖同一前提。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/computer-systems.html#chapter-4">第 4 章 · 系统安全与综合实践</a><p>服务的信任边界决定需要核验的身份、操作权限与输入条件。结合报销和预约服务，分别分析访问控制、组件隔离和软件来源验证的作用，并将这些要求转化为可复核的验收条件。</p></div><div class="prerequisite"><a href="../lessons/computer-systems-3-3.html">《操作系统》4.1 虚拟内存、地址空间与分页</a><p>虚拟内存让每个进程在自己的地址空间中组织指令和数据。分页以固定大小的页为单位建立虚拟页到物理页框的映射，并为不同访问赋予相应权限。程序能够形成一个数值地址，不等于该地址已经映射或允许当前操作。</p>
+</div><div class="prerequisite"><a href="../lessons/computer-systems-10-1.html">4.1 威胁建模与信任边界</a><p>威胁建模（threat modeling）从系统应保护的性质出发，辨认哪些参与方能够影响该性质，以及系统在哪些边界上必须重新验证假设。财务审批流程既要保护票据内容，也要保证批准决定由有权者作出。这两种性质涉及不同的资产、证据和控制点。</p>
+</div><div class="prerequisite"><a href="../lessons/computer-systems-10-2.html">4.2 身份验证、授权与最小权限</a><p>身份验证（authentication）核实请求主体的身份，授权（authorization）依据该主体、目标资源、操作及当前条件判定权限。最小权限原则将授权范围限定在完成指定任务所需的对象、动作与有效期内。</p>
+</div></details><section class="topic" id="concept"><h2>输入验证、隔离与纵深防御</h2><div class="formal definition">
 <h3>定义 4.3.1</h3>
 <p>输入验证 (input validation) 检查类型、格式、大小及业务约束；隔离 (isolation) 限制组件可访问的资源。纵深防御 (defense in depth) 将职责不同的控制组合起来。</p>
 </div>
@@ -45,7 +53,7 @@
 <p><strong>独立性</strong>　两个组件若读取同一份未经核对的尺寸元数据，并调用同一个无边界的分配函数，在其中重复检查文件扩展名不会为内存消耗增加第二重约束。进程级资源限额能从另一层约束损害范围，但触及限额后仍需让外部服务释放任务、报告失败并保持其他用户可用。每次验收都应说明观察的是拒绝决定、错误后的状态，还是对邻近任务的影响。</p>
 </section><section class="topic" id="mechanism"><h2>图像解码中的输入大小与像素上界</h2><p>上传一张图片时，字节长度限制约束传输和暂存，解码所得宽高的上限约束像素分配，写入目录和执行账户权限约束转换任务可以影响的资源。小字节文件也可能声明过大的尺寸，因此应在实际分配前用可检查的整数计算核对像素预算。</p>
 <p>在测试环境给一个结构合法但超出尺寸上限的样本，预期是明确拒绝、没有公开缩略图、临时资源释放。再给尺寸正常但格式不完整的样本，拒绝原因应与前者可区分，便于查出是哪一道限制触发。</p>
-</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>纵深防御中控制措施的独立性</span></h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 4.3.1</span> <span>纵深防御中控制措施的独立性</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <p>上传服务只接受 1 MiB 以内文档，解析进程仅可写临时目录。如果文档大小合规但解析器异常，哪些控制仍起效？</p>
@@ -62,14 +70,15 @@
 <p>还须检验年龄取值范围。解析成功只说明表示形式合规。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 输入验证、隔离与纵深防御</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-3.html">4.1 虚拟内存、地址空间与分页<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-1.html">4.1 威胁建模与信任边界<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-2.html">4.2 身份验证、授权与最小权限<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-10-5.html">《计算机基础与系统》4.5 综合项目 (capstone project) 与服务验收 (service acceptance)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>为什么反复做三次同一种格式检查不等于三层隔离？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>同样的检查可能同时漏掉相同条件；权限与资源隔离保护的是遗漏或运行时错误造成的后果。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 输入验证、隔离与纵深防御</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-3-3.html">4.1 虚拟内存、地址空间与分页<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-1.html">4.1 威胁建模与信任边界<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-10-2.html">4.2 身份验证、授权与最小权限<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-10-5.html">《计算机基础与系统》4.5 综合项目 (capstone project) 与服务验收 (service acceptance)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/computer-systems.html#computer-systems-10-3">计算机基础与系统 · 第 19 / 26 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/computer-systems-10-2.html"><span>上一节</span>4.2 身份验证、授权与最小权限</a><a rel="next" href="../lessons/computer-systems-10-4.html"><span>下一节</span>4.4 密码散列、数字签名与依赖完整性</a></div></nav>
       </div>
     </article></main>
   </div>

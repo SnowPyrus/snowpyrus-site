@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>8.6 仿真验证、安全案例与失败复盘 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -16,34 +16,41 @@
     <nav class="header-links" aria-label="页首导航">
       <button type="button" popovertarget="related">知识图谱</button>
     </nav>
-    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.6 仿真验证、安全案例与失败复盘</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/physical-ai-closed-loop-uncertainty.html">8.4 闭环误差、不确定性界与安全停机<span>物理人工智能 · 先修</span></a><a class="graph-neighbor" href="../lessons/physical-ai-7-5.html">7.5 综合项目与安全验收<span>物理人工智能 · 先修</span></a></div></div></section></div>
+    <div class="header-panel" id="related" popover><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.6 仿真验证、安全案例与失败复盘</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/physical-ai-closed-loop-uncertainty.html">8.4 闭环误差、不确定性界与安全停机<span>物理人工智能 · 先修</span></a><a class="graph-neighbor" href="../lessons/physical-ai-7-5.html">7.5 综合项目与安全验收<span>物理人工智能 · 先修</span></a><a class="graph-neighbor" href="../lessons/physical-ai-mpc-feasibility.html">8.3 滚动时域控制、终端约束与递归可行性<span>物理人工智能 · 正文引用</span></a></div></div></section></div>
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/physical-ai.html">物理人工智能</a></h2>
-      <details><summary>第 1 章 · 机器怎样知道外面发生了什么</summary><ol class="contents"><li><a href="../lessons/physical-ai-1-1.html"><span class="lesson-number">1.1</span><span>传感器与观测</span></a></li><li><a href="../lessons/physical-ai-1-2.html"><span class="lesson-number">1.2</span><span>时间同步与测量延迟</span></a></li><li><a href="../lessons/physical-ai-1-3.html"><span class="lesson-number">1.3</span><span>传感器标定与测量漂移</span></a></li><li><a href="../lessons/physical-ai-1-4.html"><span class="lesson-number">1.4</span><span>测量噪声与误差模型</span></a></li></ol></details><details><summary>第 2 章 · 从坐标到机器人运动</summary><ol class="contents"><li><a href="../lessons/physical-ai-2-1.html"><span class="lesson-number">2.1</span><span>坐标系、姿态与刚体变换</span></a></li><li><a href="../lessons/physical-ai-2-2.html"><span class="lesson-number">2.2</span><span>自由度、构型空间与工作空间</span></a></li><li><a href="../lessons/physical-ai-2-3.html"><span class="lesson-number">2.3</span><span>正向运动学与逆向运动学</span></a></li><li><a href="../lessons/physical-ai-2-4.html"><span class="lesson-number">2.4</span><span>速度运动学与奇异位形</span></a></li><li><a href="../lessons/robot-jacobian-statics.html"><span class="lesson-number">2.5</span><span>二关节机械臂的静力学与雅可比转置的末端力到关节力矩映射</span></a></li><li><a href="../lessons/physical-ai-2-5.html"><span class="lesson-number">2.6</span><span>外参标定与坐标配准</span></a></li><li><a href="../lessons/physical-ai-2-6.html"><span class="lesson-number">2.7</span><span>空间表示、占据栅格与点云</span></a></li></ol></details><details><summary>第 3 章 · 感知、定位与状态估计</summary><ol class="contents"><li><a href="../lessons/physical-ai-3-1.html"><span class="lesson-number">3.1</span><span>感知与观测模型</span></a></li><li><a href="../lessons/physical-ai-3-2.html"><span class="lesson-number">3.2</span><span>状态估计与部分可观测性</span></a></li><li><a href="../lessons/physical-ai-3-3.html"><span class="lesson-number">3.3</span><span>传感器融合与卡尔曼滤波</span></a></li><li><a href="../lessons/physical-ai-3-4.html"><span class="lesson-number">3.4</span><span>定位、建图与同时定位建图</span></a></li><li><a href="../lessons/physical-ai-3-5.html"><span class="lesson-number">3.5</span><span>非线性状态估计、扩展与无迹卡尔曼滤波与粒子滤波</span></a></li><li><a href="../lessons/physical-ai-3-6.html"><span class="lesson-number">3.6</span><span>图优化建图与回环约束</span></a></li></ol></details><details><summary>第 4 章 · 动力学与反馈控制</summary><ol class="contents"><li><a href="../lessons/physical-ai-4-1.html"><span class="lesson-number">4.1</span><span>开环控制、闭环控制与停止距离</span></a></li><li><a href="../lessons/physical-ai-4-2.html"><span class="lesson-number">4.2</span><span>动力学、执行器与状态空间模型</span></a></li><li><a href="../lessons/physical-ai-4-3.html"><span class="lesson-number">4.3</span><span>闭环稳定性与 PID 控制</span></a></li><li><a href="../lessons/physical-ai-4-4.html"><span class="lesson-number">4.4</span><span>执行器饱和与控制延迟</span></a></li><li><a href="../lessons/physical-ai-4-5.html"><span class="lesson-number">4.5</span><span>状态反馈、可控性与可观性</span></a></li><li><a href="../lessons/physical-ai-4-6.html"><span class="lesson-number">4.6</span><span>线性二次调节与模型预测控制</span></a></li><li><a href="../lessons/physical-ai-4-7.html"><span class="lesson-number">4.7</span><span>力控制、位置–力混合控制与顺应性</span></a></li></ol></details><details><summary>第 5 章 · 从规划到行动</summary><ol class="contents"><li><a href="../lessons/physical-ai-5-1.html"><span class="lesson-number">5.1</span><span>感知–规划–行动与任务状态</span></a></li><li><a href="../lessons/physical-ai-5-2.html"><span class="lesson-number">5.2</span><span>路径规划与碰撞约束</span></a></li><li><a href="../lessons/physical-ai-sampling-planners.html"><span class="lesson-number">5.3</span><span>采样运动规划、概率完备性与渐近最优性</span></a></li><li><a href="../lessons/physical-ai-5-3.html"><span class="lesson-number">5.4</span><span>轨迹生成与时间参数化</span></a></li><li><a href="../lessons/physical-ai-5-4.html"><span class="lesson-number">5.5</span><span>多机器人协作与资源竞争</span></a></li><li><a href="../lessons/physical-ai-5-5.html"><span class="lesson-number">5.6</span><span>模仿学习与策略验证</span></a></li></ol></details><details><summary>第 6 章 · 真实环境里怎样评估</summary><ol class="contents"><li><a href="../lessons/physical-ai-6-1.html"><span class="lesson-number">6.1</span><span>仿真、软件在环与硬件在环</span></a></li><li><a href="../lessons/physical-ai-6-2.html"><span class="lesson-number">6.2</span><span>仿真到现实的差距与域随机化</span></a></li><li><a href="../lessons/physical-ai-6-3.html"><span class="lesson-number">6.3</span><span>端到端延迟与实时性</span></a></li><li><a href="../lessons/physical-ai-6-4.html"><span class="lesson-number">6.4</span><span>重复试验与场景覆盖</span></a></li></ol></details><details><summary>第 7 章 · 出现故障时怎样保持安全</summary><ol class="contents"><li><a href="../lessons/physical-ai-7-1.html"><span class="lesson-number">7.1</span><span>控制权移交与人工接管</span></a></li><li><a href="../lessons/physical-ai-7-2.html"><span class="lesson-number">7.2</span><span>失效模式、冗余与安全停机</span></a></li><li><a href="../lessons/physical-ai-7-3.html"><span class="lesson-number">7.3</span><span>重复命令与物理副作用</span></a></li><li><a href="../lessons/physical-ai-7-4.html"><span class="lesson-number">7.4</span><span>事件时间线与责任记录</span></a></li><li><a href="../lessons/physical-ai-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与安全验收</span></a></li></ol></details><details open><summary>第 8 章 · 估计到控制的联合验证</summary><ol class="contents"><li><a href="../lessons/physical-ai-estimation-geometry.html"><span class="lesson-number">8.1</span><span>位姿扰动、协方差传播与观测雅可比</span></a></li><li><a href="../lessons/physical-ai-observability.html"><span class="lesson-number">8.2</span><span>可观性、规范自由度与因子图</span></a></li><li><a href="../lessons/physical-ai-mpc-feasibility.html"><span class="lesson-number">8.3</span><span>滚动时域控制、终端约束与递归可行性</span></a></li><li><a href="../lessons/physical-ai-closed-loop-uncertainty.html"><span class="lesson-number">8.4</span><span>闭环误差、不确定性界与安全停机</span></a></li><li><a href="../lessons/physical-ai-professional-report-mastery.html"><span class="lesson-number">8.5</span><span>观测可辨识性与噪声放大</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">8.6</span><span>仿真验证、安全案例与失败复盘</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">验证主张、失效归因与独立复验</a></li><li><a href="#example">例题 · 停机验收中的检测、决策与执行时延</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/physical-ai.html">物理人工智能</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 传感器观测与测量误差</summary><ol class="contents"><li><a href="../lessons/physical-ai-1-1.html"><span class="lesson-number">1.1</span><span>传感器与观测</span></a></li><li><a href="../lessons/physical-ai-1-2.html"><span class="lesson-number">1.2</span><span>时间同步与测量延迟</span></a></li><li><a href="../lessons/physical-ai-1-3.html"><span class="lesson-number">1.3</span><span>传感器标定与测量漂移</span></a></li><li><a href="../lessons/physical-ai-1-4.html"><span class="lesson-number">1.4</span><span>测量噪声与误差模型</span></a></li></ol></details><details><summary>第 2 章 · 坐标变换与机器人运动学</summary><ol class="contents"><li><a href="../lessons/physical-ai-2-1.html"><span class="lesson-number">2.1</span><span>坐标系、姿态与刚体变换</span></a></li><li><a href="../lessons/physical-ai-2-2.html"><span class="lesson-number">2.2</span><span>自由度、构型空间与工作空间</span></a></li><li><a href="../lessons/physical-ai-2-3.html"><span class="lesson-number">2.3</span><span>正向运动学与逆向运动学</span></a></li><li><a href="../lessons/physical-ai-2-4.html"><span class="lesson-number">2.4</span><span>速度运动学与奇异位形</span></a></li><li><a href="../lessons/robot-jacobian-statics.html"><span class="lesson-number">2.5</span><span>二关节机械臂的静力学与雅可比转置的末端力到关节力矩映射</span></a></li><li><a href="../lessons/physical-ai-2-5.html"><span class="lesson-number">2.6</span><span>外参标定与坐标配准</span></a></li><li><a href="../lessons/physical-ai-2-6.html"><span class="lesson-number">2.7</span><span>空间表示、占据栅格与点云</span></a></li></ol></details><details><summary>第 3 章 · 感知、定位与状态估计</summary><ol class="contents"><li><a href="../lessons/physical-ai-3-1.html"><span class="lesson-number">3.1</span><span>感知与观测模型</span></a></li><li><a href="../lessons/physical-ai-3-2.html"><span class="lesson-number">3.2</span><span>状态估计与部分可观测性</span></a></li><li><a href="../lessons/physical-ai-3-3.html"><span class="lesson-number">3.3</span><span>传感器融合与卡尔曼滤波</span></a></li><li><a href="../lessons/physical-ai-3-4.html"><span class="lesson-number">3.4</span><span>定位、建图与同时定位建图</span></a></li><li><a href="../lessons/physical-ai-3-5.html"><span class="lesson-number">3.5</span><span>非线性状态估计、扩展与无迹卡尔曼滤波与粒子滤波</span></a></li><li><a href="../lessons/physical-ai-3-6.html"><span class="lesson-number">3.6</span><span>图优化建图与回环约束</span></a></li></ol></details><details><summary>第 4 章 · 动力学与反馈控制</summary><ol class="contents"><li><a href="../lessons/physical-ai-4-1.html"><span class="lesson-number">4.1</span><span>开环控制、闭环控制与停止距离</span></a></li><li><a href="../lessons/physical-ai-4-2.html"><span class="lesson-number">4.2</span><span>动力学、执行器与状态空间模型</span></a></li><li><a href="../lessons/physical-ai-4-3.html"><span class="lesson-number">4.3</span><span>闭环稳定性与 PID 控制</span></a></li><li><a href="../lessons/physical-ai-4-4.html"><span class="lesson-number">4.4</span><span>执行器饱和与控制延迟</span></a></li><li><a href="../lessons/physical-ai-4-5.html"><span class="lesson-number">4.5</span><span>状态反馈、可控性与可观性</span></a></li><li><a href="../lessons/physical-ai-4-6.html"><span class="lesson-number">4.6</span><span>线性二次调节与模型预测控制</span></a></li><li><a href="../lessons/physical-ai-4-7.html"><span class="lesson-number">4.7</span><span>力控制、位置–力混合控制与顺应性</span></a></li></ol></details><details><summary>第 5 章 · 运动规划与策略执行</summary><ol class="contents"><li><a href="../lessons/physical-ai-5-1.html"><span class="lesson-number">5.1</span><span>感知–规划–行动与任务状态</span></a></li><li><a href="../lessons/physical-ai-5-2.html"><span class="lesson-number">5.2</span><span>路径规划与碰撞约束</span></a></li><li><a href="../lessons/physical-ai-sampling-planners.html"><span class="lesson-number">5.3</span><span>采样运动规划、概率完备性与渐近最优性</span></a></li><li><a href="../lessons/physical-ai-5-3.html"><span class="lesson-number">5.4</span><span>轨迹生成与时间参数化</span></a></li><li><a href="../lessons/physical-ai-5-4.html"><span class="lesson-number">5.5</span><span>多机器人协作与资源竞争</span></a></li><li><a href="../lessons/physical-ai-5-5.html"><span class="lesson-number">5.6</span><span>模仿学习与策略验证</span></a></li></ol></details><details><summary>第 6 章 · 仿真验证与实物评估</summary><ol class="contents"><li><a href="../lessons/physical-ai-6-1.html"><span class="lesson-number">6.1</span><span>仿真、软件在环与硬件在环</span></a></li><li><a href="../lessons/physical-ai-6-2.html"><span class="lesson-number">6.2</span><span>仿真到现实的差距与域随机化</span></a></li><li><a href="../lessons/physical-ai-6-3.html"><span class="lesson-number">6.3</span><span>端到端延迟与实时性</span></a></li><li><a href="../lessons/physical-ai-6-4.html"><span class="lesson-number">6.4</span><span>重复试验与场景覆盖</span></a></li></ol></details><details><summary>第 7 章 · 故障处置与安全验收</summary><ol class="contents"><li><a href="../lessons/physical-ai-7-1.html"><span class="lesson-number">7.1</span><span>控制权移交与人工接管</span></a></li><li><a href="../lessons/physical-ai-7-2.html"><span class="lesson-number">7.2</span><span>失效模式、冗余与安全停机</span></a></li><li><a href="../lessons/physical-ai-7-3.html"><span class="lesson-number">7.3</span><span>重复命令与物理副作用</span></a></li><li><a href="../lessons/physical-ai-7-4.html"><span class="lesson-number">7.4</span><span>事件时间线与责任记录</span></a></li><li><a href="../lessons/physical-ai-7-5.html"><span class="lesson-number">7.5</span><span>综合项目与安全验收</span></a></li></ol></details><details open><summary>第 8 章 · 状态估计与闭环控制的联合验证</summary><ol class="contents"><li><a href="../lessons/physical-ai-estimation-geometry.html"><span class="lesson-number">8.1</span><span>位姿扰动、协方差传播与观测雅可比</span></a></li><li><a href="../lessons/physical-ai-observability.html"><span class="lesson-number">8.2</span><span>可观性、规范自由度与因子图</span></a></li><li><a href="../lessons/physical-ai-mpc-feasibility.html"><span class="lesson-number">8.3</span><span>滚动时域控制、终端约束与递归可行性</span></a></li><li><a href="../lessons/physical-ai-closed-loop-uncertainty.html"><span class="lesson-number">8.4</span><span>闭环误差、不确定性界与安全停机</span></a></li><li><a href="../lessons/physical-ai-professional-report-mastery.html"><span class="lesson-number">8.5</span><span>观测可辨识性与噪声放大</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">8.6</span><span>仿真验证、安全案例与失败复盘</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#method">验证主张、失效归因与独立复验</a></li><li><a href="#example">例题 8.6.1　停机验收中的检测、决策与执行时延</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#capstone">综合练习 · 用同一段仿真检查估计误差和终端约束</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>8.6</span> 估计到控制的联合验证</p>
-        <h1>仿真验证、安全案例与失败复盘</h1>
+        <p class="chapter-label">第 8 章　状态估计与闭环控制的联合验证</p>
+        <h1><span class="section-number">8.6</span> 仿真验证、安全案例与失败复盘</h1>
         <p class="translation" lang="en">(Simulation Evidence and Failure Review)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/physical-ai-closed-loop-uncertainty.html">《物理人工智能》8.4 闭环误差 (closed-loop error)、不确定性界 (uncertainty bound) 与安全停机 (safe stop)</a></li><li><a href="../lessons/physical-ai-7-5.html">《物理人工智能》7.5 综合项目 (capstone project) 与安全验收 (safety acceptance)</a></li></ul></section><p><strong>安全案例</strong>　安全案例（safety case）将一项具体主张、支撑它的论证及原始证据组织起来。对于桌面绘图机构，主张可以是“在所列速度与通信条件下，失联后在规定时间内静止”。其中失联和静止都必须有可观测的定义。</p>
-<section class="topic" id="method"><h2>验证主张、失效归因与独立复验</h2><p><strong>分段归因</strong>　总停机时间是检测、决策与实际减速三个相继时段之和，但各自的起止事件要统一时钟并保留不确定性。未达标时，先确认资料能否支持事件顺序，再检查哪一段违反了模型或预算。修复后的同轨迹回放可检验原异常是否消失，独立边界场景可检验修复是否只能解释单一轨迹。报告应将仿真证据与硬件或实物证据分别关联到其所支持的主张，记录尚无测量依据的参数范围。</p>
-</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>停机验收中的检测、决策与执行时延</span></h2><div class="worked-example">
+        <div class="lesson-intro"><p><strong>安全案例（safety case）</strong>将一项具体主张、支撑它的论证及原始证据组织起来。对于桌面绘图机构，主张可以是“在所列速度与通信条件下，失联后在规定时间内静止”。其中失联和静止都必须有可观测的定义。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/physical-ai.html#chapter-8">第 8 章 · 状态估计与闭环控制的联合验证</a><p>位姿协方差、观测零空间和灵敏度限定定位结果的精度与可辨识范围。递归可行性和误差区间把模型假设转化为闭环约束，最终由试验记录支撑规定条件下的安全主张。</p></div><div class="prerequisite"><a href="../lessons/physical-ai-closed-loop-uncertainty.html">8.4 闭环误差、不确定性界与安全停机</a><p>闭环误差是实际状态与名义轨迹之间的偏离。若误差递推具有统一的收缩系数，且每步扰动存在共同的有限上界，就可以构造正不变误差区间。在初始误差属于该区间时，按区间半径收紧名义轨迹的允许范围，可为实际位置留出约束余量。</p>
+</div><div class="prerequisite"><a href="../lessons/physical-ai-7-5.html">7.5 综合项目与安全验收</a><p><strong>安全验收（safety acceptance）</strong>针对给定装置、软件版本与运行边界判定一组可检验主张。边界包括允许工作空间、速度范围、外部干扰与控制权条件。每项主张还需规定观测变量、单位、成功阈值和充分的试验记录。</p>
+</div></details><section class="topic" id="method"><h2>验证主张、失效归因与独立复验</h2><p><strong>分段归因</strong>　总停机时间是检测、决策与实际减速三个相继时段之和，但各自的起止事件要统一时钟并保留不确定性。未达标时，先确认资料能否支持事件顺序，再检查哪一段违反了模型或预算。修复后的同轨迹回放可检验原异常是否消失，独立边界场景可检验修复是否只能解释单一轨迹。报告应将仿真证据与硬件或实物证据分别关联到其所支持的主张，记录尚无测量依据的参数范围。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 8.6.1</span> <span>停机验收中的检测、决策与执行时延</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
-<p>仿真报告要求失联后 0.30 s 内静止。一次回放中最后可信输入为 1.00 s，故障检测为 1.12 s，停止命令为 1.15 s，速度首次稳定低于定义阈值为 1.34 s。分别计算从输入丢失到检测、决策和实际静止的耗时，判断是否通过原验收条件。</p>
+<p>仿真协议把最后一条可信输入的接收时刻定为计时起点，把速度连续 0.02 s 低于阈值的首个区间的起点记为静止时刻，要求两者间隔至多 0.30 s。回放使用同一模拟时钟。最后可信输入在 1.00 s 到达，故障检测在 1.12 s 完成，停止命令在 1.15 s 发出，满足静止条件的首个区间从 1.34 s 开始。各段用了多久？是否通过？</p>
 </section>
 <section class="example-part">
 <h3>解答</h3>
-<p>端到端为 0.34 s，超限 0.04。检测、命令形成、动作至静止各耗 0.12、0.03、0.19 s。应先核时钟和静止判据，再据分段证据定位修复，不因命令在 0.15 s 内发出便判通过。</p>
+<p>检测、命令形成和动作至静止依次耗时 0.12、0.03、0.19 s。总耗时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1.34</mn><mo>&#x02212;</mo><mn>1.00</mn><mo>&#x0003D;</mo><mn>0.34</mn></mrow></math></span> s，超限 0.04 s，本次未通过。回放要观察到 1.36 s 才能确认持续时间，计分时仍按协议取区间起点 1.34 s。若协议要求从实际断联时刻计时，还需要独立记录断联时刻。</p>
 </section>
 </div>
 </section><section class="topic" id="exercise"><h2>变式练习</h2><section class="practice">
@@ -54,14 +61,64 @@
 <p>仅支持该仿真版本与该场景复验达标。还需独立场景、延迟边界、模型与真实教学装置的一致性证据才能扩大主张。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.6 仿真验证、安全案例与失败复盘</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/physical-ai-closed-loop-uncertainty.html">8.4 闭环误差、不确定性界与安全停机<span>物理人工智能 · 先修</span></a><a class="graph-neighbor" href="../lessons/physical-ai-7-5.html">7.5 综合项目与安全验收<span>物理人工智能 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="capstone"><h2>综合练习 · 用同一段仿真检查估计误差和终端约束</h2><section class="practice">
+<p>在无量纲离散仿真中，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 为当前位置，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 为本步输入，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mo>&#x0002B;</mo></msup></mrow></math></span> 为下一步位置。名义模型为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mo>&#x0002B;</mo></msup><mo>&#x0003D;</mo><mi>x</mi><mo>&#x0002B;</mo><mi>u</mi></mrow></math></span>，要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mn>3</mn></mrow></math></span>、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>u</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mn>1</mn></mrow></math></span>，两步后的终端位置须在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mo>&#x02212;</mo><mn>0.5</mn><mo>&#x0002C;</mo><mn>0.5</mn><mo stretchy="false">]</mo></mrow></math></span> 内。取真实初值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>2.4</mn></mrow></math></span>，名义两步输入为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。</p>
+<ol>
+<li>检查名义计划。用终端控制 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>x</mi></mrow></math></span> 说明在精确状态和名义模型下如何构造下一次的可行计划。</li>
+<li>若初始观测为 2.6，估计误差是多少？按观测作初值还能找到可行的两步计划吗？</li>
+<li>从真实初值分别回放两种变化。一次输入延迟一拍，实际生效序列为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>。另一次无延迟，但模型变为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mo>&#x0002B;</mo></msup><mo>&#x0003D;</mo><mi>x</mi><mo>&#x0002B;</mo><mn>0.9</mn><mi>u</mi></mrow></math></span>。记录两步状态、途中约束与终端条件。</li>
+</ol>
+<details class="answer">
+<summary>查看解答</summary>
+<p>名义轨迹为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2.4</mn><mo>&#x02192;</mo><mn>1.4</mn><mo>&#x02192;</mo><mn>0.4</mn></mrow></math></span>。执行第一步后，把剩下的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 前移，再接 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>0.4</mn></mrow></math></span>，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1.4</mn><mo>&#x02192;</mo><mn>0.4</mn><mo>&#x02192;</mo><mn>0</mn></mrow></math></span>。一般地，对终端集合内任意 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 都有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mo>&#x02212;</mo><mi>x</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mn>0.5</mn></mrow></math></span>，下一状态为 0，仍在终端集合内。只要实际下一状态等于原预测，余下轨迹就能接上这一步。这就是<a href="physical-ai-mpc-feasibility.html">递归可行性的平移证明</a>。</p>
+<p>估计值减真值得 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0002B;</mo><mn>0.2</mn></mrow></math></span>。从 2.6 出发，两步最多向左移动 2，终点至少为 0.6，超出终端上限。因此按估计值求解会报告不可行，尽管原真实状态存在可行计划。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead>
+<tr>
+<th>回放</th>
+<th style="text-align:right">第一步</th>
+<th style="text-align:right">第二步</th>
+<th>途中状态和输入</th>
+<th>终端</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>名义</td>
+<td style="text-align:right">1.4</td>
+<td style="text-align:right">0.4</td>
+<td>合规</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>延迟一拍</td>
+<td style="text-align:right">2.4</td>
+<td style="text-align:right">1.4</td>
+<td>合规</td>
+<td>超出 0.9</td>
+</tr>
+<tr>
+<td>输入增益为 0.9</td>
+<td style="text-align:right">1.5</td>
+<td style="text-align:right">0.6</td>
+<td>合规</td>
+<td>超出 0.1</td>
+</tr>
+</tbody>
+</table></div>
+<p>两次回放分别改变一个因素，检验的是给定计划在变化后的表现。记录中还应区分计划输入和实际生效输入。不能把基于名义模型的证明直接推广到含延迟和模型误差的系统。</p>
+</details>
+</section>
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>失败复盘为何要保留未修改的回放与配置？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>独立者可重现修复前现象，区分真正消除根因与偶然改变随机轨迹，并核实新的验收条件没有放宽原要求。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.6 仿真验证、安全案例与失败复盘</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/physical-ai-closed-loop-uncertainty.html">8.4 闭环误差、不确定性界与安全停机<span>物理人工智能 · 先修</span></a><a class="graph-neighbor" href="../lessons/physical-ai-7-5.html">7.5 综合项目与安全验收<span>物理人工智能 · 先修</span></a><a class="graph-neighbor" href="../lessons/physical-ai-mpc-feasibility.html">8.3 滚动时域控制、终端约束与递归可行性<span>物理人工智能 · 正文引用</span></a></div></div></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/physical-ai.html#physical-ai-professional-report">物理人工智能 · 第 45 / 45 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/physical-ai-professional-report-mastery.html"><span>上一节</span>8.5 观测可辨识性与噪声放大</a></div></nav>
+        <nav class="pagination" aria-label="路线阅读顺序" data-track="感知与控制" hidden><p class="reading-order">路线 · <a href="../tracks/感知与控制.html#physical-ai-professional-report">感知与控制 · 第 84 / 84 节</a> · 联合验证估计与控制</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/physical-ai-professional-report-mastery.html?track=%E6%84%9F%E7%9F%A5%E4%B8%8E%E6%8E%A7%E5%88%B6"><span>上一节</span>观测可辨识性与噪声放大</a></div></nav>
       </div>
     </article></main>
   </div>

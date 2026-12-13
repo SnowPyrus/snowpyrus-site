@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>4.3 Benders 分解、主问题与子问题 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,23 +20,29 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
-      <details><summary>第 1 章 · 把离散选择变成约束</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details><summary>第 2 章 · 在网络上建模</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模、网络优化与分阶段决策</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 互动决策与多目标权衡</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details open><summary>第 4 章 · 大规模离散优化的建模与证书</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#partition">主问题与运输子问题</a></li><li><a href="#cuts">对偶下界与最优性割</a></li><li><a href="#example">运输切割对开站决策的影响</a></li><li><a href="#exercise">容量不足的可行性割</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 整数变量、固定成本与任务指派</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details><summary>第 2 章 · 最短路与网络流</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模、网络优化与分阶段决策</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 博弈均衡与多目标决策</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details open><summary>第 4 章 · 整数优化的松弛、分解与最优性证明</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#partition">主问题与运输子问题</a></li><li><a href="#cuts">对偶下界与最优性割</a></li><li><a href="#example">例题 4.3.1　运输切割对开站决策的影响</a></li><li><a href="#exercise">容量不足的可行性割</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>4.3</span> 大规模离散优化的建模与证书</p>
-        <h1>Benders 分解、主问题与子问题</h1>
+        <p class="chapter-label">第 4 章　整数优化的松弛、分解与最优性证明</p>
+        <h1><span class="section-number">4.3</span> Benders 分解、主问题与子问题</h1>
         <p class="translation" lang="en">(Benders decomposition, master problems, and subproblems)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/discrete-modeling-cuts.html">《离散与优化建模》4.2 有效不等式 (valid inequality)、分支定界 (branch and bound) 与最优性差距 (optimality gap)</a></li><li><a href="../lessons/optimization-duality.html">《最优化》3.3 拉格朗日对偶、强对偶、互补松弛与 KKT 条件 (Lagrange duality, strong duality, complementary slackness, and KKT conditions)</a></li></ul></section><p><strong>分解</strong>　Benders 分解（Benders decomposition）把较少的设施启停等主决策与给定这些决策后的连续运输问题分开。主问题必须逐步学习不同开站方式至少带来多少运输成本，以及哪些方式根本无法满足需求。</p>
-<p>先选开哪些站点，再安排货物怎么走。站点开关是整数选择，给定站点后的运输却可用线性规划。Benders 分解利用这两部分的结构，让运输问题把可证明的费用或可行性条件逐步反馈给选站问题。</p>
-<section class="topic" id="partition"><h2>主问题与运输子问题</h2><div class="formal definition">
+        <div class="lesson-intro"><p>Benders 分解（Benders decomposition）将设施启停等离散决策置于主问题中，固定这些决策后，以连续线性规划求解运输子问题。子问题的对偶信息可以给出运输费用的下界，或导出排除不可行设施组合的约束。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/discrete-modeling.html#chapter-4">第 4 章 · 整数优化的松弛、分解与最优性证明</a><p>有效不等式和分支定界逐步改进整数问题的界，主问题与子问题的分解利用决策层次降低求解难度。通过压力测试、最优性证书和残量网络检验，可分别判断可行性、目标值界和改进方向。</p></div><div class="prerequisite"><a href="../lessons/discrete-modeling-cuts.html">4.2 有效不等式、分支定界与最优性差距</a><p>有效不等式（valid inequality）是所有可行整数方案都满足的不等式。割平面利用有效不等式排除当前分数解，分支定界（branch and bound）则将整数可行集划分为若干子问题，分别计算界并排除不可能改进当前方案的分支。</p>
+</div><div class="prerequisite"><a href="../lessons/optimization-duality.html">《最优化》3.3 拉格朗日对偶、强对偶、互补松弛与 KKT 条件</a><p>对最小化问题，原问题的可行值给出最优值的上界，对偶问题的可行值给出下界。若两者相等，则相应的原解和对偶解均为最优解。例如，一项可行运输方案的成本为 9，若对偶可行方案也给出下界 9，就证明了这项运输方案的最优性。</p>
+</div></details><section class="topic" id="partition"><h2>主问题与运输子问题</h2><div class="formal definition">
 <h3><span class="statement-label">定义 4.3.1</span> <button type="button" class="term" data-card="benders-card">Benders 分解 (Benders decomposition)</button></h3>
 <p>把变量分成上层决策和给定上层决策后才能求出的变量。主问题 (master problem) 选上层决策并保留对后续费用的下界。子问题 (subproblem) 在这个选择下检查可行性并求最优后续费用。</p>
 </div>
@@ -49,7 +55,7 @@
 </div>
 <p>这条下界也可以用对偶乘子复核。把等式 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0002B;</mo><mi>v</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math></span> 乘以 4，再把容量不等式改写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>u</mi><mo>&#x02265;</mo><mo>&#x02212;</mo><mn>3</mn><mi>y</mi></mrow></math></span> 并乘以 3。两式相加给出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0002B;</mo><mn>4</mn><mi>v</mi><mo>&#x02265;</mo><mn>16</mn><mo>&#x02212;</mo><mn>9</mn><mi>y</mi></mrow></math></span>。同一组权重适用于两种开关，因此这条下界可以用在主问题中。</p>
 <p>若某个开关方案下送不到需求，可以从矛盾约束推导可行性切割 (feasibility cut)，让主问题排除整类无效选择。<a href="https://doi.org/10.1007/BF01386316">Benders，1962</a></p>
-</section><section class="topic" id="example"><h2>运输切割对开站决策的影响</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 4.3.1</span> <span>运输切割对开站决策的影响</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -70,14 +76,15 @@
 <p>关闭时最大运输量为零，达不到 2。任何可行开关都必须满足三倍开关至少为 2，也就是只可开启。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 Benders 分解、主问题与子问题</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-modeling-cuts.html">4.2 有效不等式、分支定界与最优性差距<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-duality.html">3.3 拉格朗日对偶、强对偶、互补松弛与 KKT 条件<span>最优化 · 先修</span></a><button type="button" class="graph-neighbor" data-card="benders-card">Benders 分解<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-modeling-capstone-pro.html">《离散与优化建模》4.5 方案报告 (solution report) 与可复核求解证书 (reproducible solver certificate)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>为什么不能只把当前开关对应的实际运输费用当成所有开关的下界？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>换开关会改变可用的运输选择。切割需要对每个允许的开关都成立，例如从同一条容量不等式推出带开关变量的费用下界。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 Benders 分解、主问题与子问题</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-modeling-cuts.html">4.2 有效不等式、分支定界与最优性差距<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-duality.html">3.3 拉格朗日对偶、强对偶、互补松弛与 KKT 条件<span>最优化 · 先修</span></a><button type="button" class="graph-neighbor" data-card="benders-card">Benders 分解<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-modeling-capstone-pro.html">《离散与优化建模》4.5 方案报告 (solution report) 与可复核求解证书 (reproducible solver certificate)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/discrete-modeling.html#discrete-modeling-decomposition">离散与优化建模 · 第 11 / 14 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/discrete-modeling-cuts.html"><span>上一节</span>4.2 有效不等式、分支定界与最优性差距</a><a rel="next" href="../lessons/discrete-modeling-stress.html"><span>下一节</span>4.4 实例族、可行性诊断与求解性能</a></div></nav>
       </div>
     </article></main>
   </div>

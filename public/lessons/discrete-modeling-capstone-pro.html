@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>4.5 方案报告与可复核求解证书 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,23 +20,29 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
-      <details><summary>第 1 章 · 把离散选择变成约束</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details><summary>第 2 章 · 在网络上建模</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模、网络优化与分阶段决策</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 互动决策与多目标权衡</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details open><summary>第 4 章 · 大规模离散优化的建模与证书</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#certificate">可行解、对偶界与最优性证书</a></li><li><a href="#independent">独立复核的输入与约束</a></li><li><a href="#example">小规模实例的可验证证书</a></li><li><a href="#exercise">上下界未闭合时的保证</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 整数变量、固定成本与任务指派</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details><summary>第 2 章 · 最短路与网络流</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模、网络优化与分阶段决策</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 博弈均衡与多目标决策</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details open><summary>第 4 章 · 整数优化的松弛、分解与最优性证明</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#certificate">可行解、对偶界与最优性证书</a></li><li><a href="#independent">独立复核的输入与约束</a></li><li><a href="#example">例题 4.5.1　小规模实例的可验证证书</a></li><li><a href="#exercise">上下界未闭合时的保证</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>4.5</span> 大规模离散优化的建模与证书</p>
-        <h1>方案报告与可复核求解证书</h1>
+        <p class="chapter-label">第 4 章　整数优化的松弛、分解与最优性证明</p>
+        <h1><span class="section-number">4.5</span> 方案报告与可复核求解证书</h1>
         <p class="translation" lang="en">(solution reports and independently checkable solver certificates)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/discrete-modeling-decomposition.html">《离散与优化建模》4.3 Benders 分解 (Benders decomposition)、主问题 (master problem) 与子问题 (subproblem)</a></li><li><a href="../lessons/discrete-modeling-stress.html">《离散与优化建模》4.4 实例族 (instance family)、可行性诊断 (feasibility diagnosis) 与求解性能 (solver performance)</a></li></ul></section><p><strong>最优性证书</strong>　最优性证书（optimality certificate）让第三方用比重新搜索更少的工作验证解的品质。对最小化任务，一份可行方案证明最优值不高于其成本，一个对所有可行方案成立的下界证明最优值不低于该数。</p>
-<p>报告说「最低成本为 6」，复核者可以拆开检查两件事。一件是记录里的计划真能做，且重新计费得到 6。另一件是所有允许的计划都花至少 6 分。</p>
-<section class="topic" id="certificate"><h2>可行解、对偶界与最优性证书</h2><div class="formal definition">
+        <div class="lesson-intro"><p>对最小化问题，最优性证书（optimality certificate）由可独立核验的可行方案和最优值下界构成。可行方案的成本给出上界，若能证明所有允许方案的成本均不低于这一数值，则上下界相等，最优性成立。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/discrete-modeling.html#chapter-4">第 4 章 · 整数优化的松弛、分解与最优性证明</a><p>有效不等式和分支定界逐步改进整数问题的界，主问题与子问题的分解利用决策层次降低求解难度。通过压力测试、最优性证书和残量网络检验，可分别判断可行性、目标值界和改进方向。</p></div><div class="prerequisite"><a href="../lessons/discrete-modeling-decomposition.html">4.3 Benders 分解、主问题与子问题</a><p>Benders 分解（Benders decomposition）将设施启停等离散决策置于主问题中，固定这些决策后，以连续线性规划求解运输子问题。子问题的对偶信息可以给出运输费用的下界，或导出排除不可行设施组合的约束。</p>
+</div><div class="prerequisite"><a href="../lessons/discrete-modeling-stress.html">4.4 实例族、可行性诊断与求解性能</a><p>离散模型的压力测试通过有控制地改变规模、兼容性、容量余量或固定成本，检验模型表述和求解方法对不同实例的适用性。在排班问题中，即使资源总量充足，一组任务所能使用的设备仍可能容量不足，由此可构造不可行性的证明。</p>
+</div></details><section class="topic" id="certificate"><h2>可行解、对偶界与最优性证书</h2><div class="formal definition">
 <h3><span class="statement-label">定义 4.5.1</span> <button type="button" class="term" data-card="certificate-card">最优性证书 (optimality certificate)</button></h3>
 <p>一组可以独立检查的信息，用来说明声称的最优解确实可行，且没有别的可行解更优。最小化问题中，一份可行解给上界，可核查的全局下界与它相等时就证实最优。</p>
 </div>
@@ -69,7 +75,7 @@
 <p>部署前把实际舍入和原单位代回模型复查。若上下界仍有差距，可以明确报告当前能保证的范围。成本恰等与在给定容差内接近也要分别说明。</p>
 <p><strong>整值目标</strong>　若已经证明每个整数可行解的目标都是整数，求得线性松弛下界 7.2，同时有成本 8 的整数方案，就可利用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x02308;</mi><mn>7.2</mn><mi>&#x02309;</mi><mo>&#x0003D;</mo><mn>8</mn></mrow></math></span> 证实最优。若目标允许任意小数，则 7.2 与 8 之间仍可能有更好的解。故证书除报两个数字，还须给出单位和整值性的依据。算法返回「optimal」只是求解状态，独立复核还要能重算可行方案成本与下界。</p>
 </section><section class="topic" id="independent"><h2>独立复核的输入与约束</h2><p>将方案与所用实例绑定。同一组变量数值放在不同需求或容量下，可能具有不同的可行性。先检查每条限制，再核对每个成本项，最后检查下界证明所用的每个前提。证书中若用到了整数约束，复核时也要核对变量是否确实声明为整数。</p>
-</section><section class="topic" id="example"><h2>小规模实例的可验证证书</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 4.5.1</span> <span>小规模实例的可验证证书</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -90,14 +96,15 @@
 <p>允许分数成本时，最优成本在闭区间 [5.5, 6] 内，当前方案至多比最优多花 0.5 分。若所有可行成本都取整数，这个区间内只有 6，当前方案已证最优。报告要保留原始下界，并写清取整所依据的目标值性质。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.5 方案报告与可复核求解证书</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-modeling-decomposition.html">4.3 Benders 分解、主问题与子问题<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/discrete-modeling-stress.html">4.4 实例族、可行性诊断与求解性能<span>离散与优化建模 · 先修</span></a><button type="button" class="graph-neighbor" data-card="certificate-card">求解证书<span>概念卡</span></button></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>两次运行的求解日志都说到达最优，为什么还要保留实例数据和可复核下界？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>要确认两次计算的是哪个原问题、求解器按什么容差停止。独立核对可行性与下界，才能说明报告里的费用和结论对得上。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.5 方案报告与可复核求解证书</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-modeling-decomposition.html">4.3 Benders 分解、主问题与子问题<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/discrete-modeling-stress.html">4.4 实例族、可行性诊断与求解性能<span>离散与优化建模 · 先修</span></a><button type="button" class="graph-neighbor" data-card="certificate-card">求解证书<span>概念卡</span></button></div></div></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/discrete-modeling.html#discrete-modeling-capstone-pro">离散与优化建模 · 第 13 / 14 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/discrete-modeling-stress.html"><span>上一节</span>4.4 实例族、可行性诊断与求解性能</a><a rel="next" href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span>下一节</span>4.6 运输网络的最优性证书</a></div></nav>
       </div>
     </article></main>
   </div>

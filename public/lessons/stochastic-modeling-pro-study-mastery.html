@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>4.6 罕见事件的加权抽样 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,23 +20,29 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/stochastic-modeling.html">随机建模与仿真</a></h2>
-      <details><summary>第 1 章 · 随机输入与重复模拟</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-1.html"><span class="lesson-number">1.1</span><span>离散概率模型</span></a></li><li><a href="../lessons/stochastic-modeling-input-distributions.html"><span class="lesson-number">1.2</span><span>用到达间隔建立输入分布，比较经验分布与参数拟合、留出检验与抽样</span></a></li><li><a href="../lessons/mathematical-modeling-2-2.html"><span class="lesson-number">1.3</span><span>蒙特卡罗模拟与模拟误差</span></a></li><li><a href="../lessons/stochastic-modeling-mc-error.html"><span class="lesson-number">1.4</span><span>模拟重复、标准误与共同随机数</span></a></li></ol></details><details><summary>第 2 章 · 事件、队列与可靠性</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-4.html"><span class="lesson-number">2.1</span><span>随机过程与离散事件仿真</span></a></li><li><a href="../lessons/mathematical-modeling-2-5.html"><span class="lesson-number">2.2</span><span>状态转移、吸收状态与可靠性模型</span></a></li><li><a href="../lessons/stochastic-modeling-initialization.html"><span class="lesson-number">2.3</span><span>预热期与稳态输出分析</span></a></li></ol></details><details><summary>第 3 章 · 随机环境下选方案</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-3.html"><span class="lesson-number">3.1</span><span>决策论与期望损失</span></a></li><li><a href="../lessons/stochastic-modeling-scenarios.html"><span class="lesson-number">3.2</span><span>情景分析、尾部风险与方案比较</span></a></li></ol></details><details open><summary>第 4 章 · 高精度仿真与输出分析</summary><ol class="contents"><li><a href="../lessons/stochastic-modeling-variance-reduction.html"><span class="lesson-number">4.1</span><span>控制变量与分层抽样</span></a></li><li><a href="../lessons/stochastic-modeling-importance.html"><span class="lesson-number">4.2</span><span>重要性采样、似然比与罕见事件</span></a></li><li><a href="../lessons/stochastic-modeling-batch-means.html"><span class="lesson-number">4.3</span><span>批均值、初值偏差与自相关</span></a></li><li><a href="../lessons/stochastic-modeling-calibration.html"><span class="lesson-number">4.4</span><span>输入模型不确定性与仿真输出误差</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study.html"><span class="lesson-number">4.5</span><span>仿真实验设计与方案比较</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.6</span><span>罕见事件的加权抽样</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#path-weight">整条路径的似然比</a></li><li><a href="#benchmark">二项枚举与解析基准</a></li><li><a href="#example">十台设备的联合失效概率</a></li><li><a href="#exercise">提议失效率变化的复算</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/stochastic-modeling.html">随机建模与仿真</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 随机输入与独立重复模拟</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-1.html"><span class="lesson-number">1.1</span><span>离散概率模型</span></a></li><li><a href="../lessons/stochastic-modeling-input-distributions.html"><span class="lesson-number">1.2</span><span>用到达间隔建立输入分布，比较经验分布与参数拟合、留出检验与抽样</span></a></li><li><a href="../lessons/mathematical-modeling-2-2.html"><span class="lesson-number">1.3</span><span>蒙特卡罗模拟与模拟误差</span></a></li><li><a href="../lessons/stochastic-modeling-mc-error.html"><span class="lesson-number">1.4</span><span>模拟重复、标准误与共同随机数</span></a></li></ol></details><details><summary>第 2 章 · 离散事件仿真、排队与可靠性</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-4.html"><span class="lesson-number">2.1</span><span>随机过程与离散事件仿真</span></a></li><li><a href="../lessons/mathematical-modeling-2-5.html"><span class="lesson-number">2.2</span><span>状态转移、吸收状态与可靠性模型</span></a></li><li><a href="../lessons/stochastic-modeling-initialization.html"><span class="lesson-number">2.3</span><span>预热期与稳态输出分析</span></a></li></ol></details><details><summary>第 3 章 · 随机决策与情景分析</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-3.html"><span class="lesson-number">3.1</span><span>决策论与期望损失</span></a></li><li><a href="../lessons/stochastic-modeling-scenarios.html"><span class="lesson-number">3.2</span><span>情景分析、尾部风险与方案比较</span></a></li></ol></details><details open><summary>第 4 章 · 方差缩减与仿真输出分析</summary><ol class="contents"><li><a href="../lessons/stochastic-modeling-variance-reduction.html"><span class="lesson-number">4.1</span><span>控制变量与分层抽样</span></a></li><li><a href="../lessons/stochastic-modeling-importance.html"><span class="lesson-number">4.2</span><span>重要性采样、似然比与罕见事件</span></a></li><li><a href="../lessons/stochastic-modeling-batch-means.html"><span class="lesson-number">4.3</span><span>批均值、初值偏差与自相关</span></a></li><li><a href="../lessons/stochastic-modeling-calibration.html"><span class="lesson-number">4.4</span><span>输入模型不确定性与仿真输出误差</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study.html"><span class="lesson-number">4.5</span><span>仿真实验设计与方案比较</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.6</span><span>罕见事件的加权抽样</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#path-weight">整条路径的似然比</a></li><li><a href="#benchmark">二项枚举与解析基准</a></li><li><a href="#example">例题 4.6.1　十台设备的联合失效概率</a></li><li><a href="#exercise">提议失效率变化的复算</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>4.6</span> 高精度仿真与输出分析</p>
-        <h1>罕见事件的加权抽样</h1>
+        <p class="chapter-label">第 4 章　方差缩减与仿真输出分析</p>
+        <h1><span class="section-number">4.6</span> 罕见事件的加权抽样</h1>
         <p class="translation" lang="en">(importance sampling for rare events)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/stochastic-modeling-importance.html">《随机建模与仿真》4.2 重要性采样 (importance sampling)、似然比 (likelihood ratio) 与罕见事件 (rare event)</a></li><li><a href="../lessons/mathematics-5-3.html">《概率论》2.2 常见分布 (common distributions) 与概率密度 (probability density)</a></li></ul></section><p><strong>路径加权</strong>　在稀有系统失效的模拟中，人为提高各部件的失效率可以生成更多关键路径。若目标仍是原系统的失效概率，就必须同时考虑所有发生和未发生的事件对路径概率的改变。</p>
-<p>单次失效概率很小，但一批设备同时出现多次失效才会触发应急处理。直接模拟可能只观察到几次超限。可以提高每个设备在仿真中的失效概率，再按整条试验的似然比恢复真实风险。</p>
-<section class="topic" id="path-weight"><h2>整条路径的似然比</h2><p>设一批有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 台设备，原模型中每台独立地以概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 失效。提议分布把每台的失效概率改为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>，仍保持设备之间独立。两概率都严格介于 0 和 1。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 表示一批的失效台数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 表示一次抽样得到的台数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 表示触发应急的最小台数。原分布和提议分布对同一条结果各自连乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 次概率。记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为这条结果在两分布下的概率比。它只取决于失效台数。</p>
+        <div class="lesson-intro"><p>当应急事件由多台设备同时失效触发时，可在仿真中提高各设备的失效概率，以增加应急事件的观测次数。估计原模型下的概率时，须按整批设备状态的似然比加权，既计入失效设备，也计入未失效设备。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/stochastic-modeling.html#chapter-4">第 4 章 · 方差缩减与仿真输出分析</a><p>分层抽样与控制变量利用已知结构降低方差，重要性采样通过似然比估计罕见事件概率。输出分析进一步区分时间相关、输入参数估计和方案比较中的不确定性。</p></div><div class="prerequisite"><a href="../lessons/stochastic-modeling-importance.html">4.2 重要性采样、似然比与罕见事件</a><p>重要性采样（importance sampling）从提议分布抽样，以增加罕见但重要事件的出现次数。若提议分布覆盖原分布中对目标有贡献的区域，可用原分布相对于提议分布的似然比加权，恢复原事件的概率。未经加权的出现频率估计的是提议分布下的概率。</p>
+</div><div class="prerequisite"><a href="../lessons/mathematics-5-3.html">《概率论》2.2 常见分布与概率密度</a><p>离散分布由各可能值的概率质量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 描述。绝对连续分布则有非负密度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math></span>，通过 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0003C;</mo><mi>X</mi><mo>&#x02264;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mi>d</mi><mi>x</mi></mrow></math></span> 计算区间概率。密度在一点的数值可以超过一，限制为一的是它在整个取值空间上的积分。</p>
+</div></details><section class="topic" id="path-weight"><h2>整条路径的似然比</h2><p>设一批有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 台设备，原模型中每台独立地以概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 失效。提议分布把每台的失效概率改为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>，仍保持设备之间独立。两概率都严格介于 0 和 1。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 表示一批的失效台数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 表示一次抽样得到的台数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 表示触发应急的最小台数。原分布和提议分布对同一条结果各自连乘 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 次概率。记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为这条结果在两分布下的概率比。它只取决于失效台数。</p>
 <div class="math block">
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mi>p</mi><mi>q</mi></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>k</mi></msup><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>q</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mi>m</mi><mo>&#x02212;</mo><mi>k</mi></mrow></msup></mrow></math>
 </div>
@@ -51,7 +57,7 @@
 <p>所以多次独立贡献的平均无偏估计原风险。按同样方法求二阶矩，将平方贡献乘其提议概率相加，再减去概率平方即可得单次方差。</p>
 </div>
 <p>提议概率可先通过解析基准或独立试运行挑选，让关键结果产生足够样本，同时检查权重是否集中在少数结果上。对组合更多的问题，可在对数域累加权重的各项，再按需要还原。 <a href="https://artowen.su.domains/mc/Ch-var-is.pdf">Owen，重要性采样</a></p>
-</section><section class="topic" id="example"><h2>十台设备的联合失效概率</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 4.6.1</span> <span>十台设备的联合失效概率</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -131,14 +137,15 @@ for rate in (original_rate, 0.35):
 <p>还须知道前五台中失效几台，因为只有它们的概率改变。可按前五台的失效数和未失效数计算比值，后五台的分子和分母相同，贡献因子为 1。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.6 罕见事件的加权抽样</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/stochastic-modeling-importance.html">4.2 重要性采样、似然比与罕见事件<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-3.html">2.2 常见分布与概率密度<span>概率论 · 先修</span></a><button type="button" class="graph-neighbor" data-card="weighted-event-card">加权命中在原分布下的贡献<span>概念卡</span></button><button type="button" class="graph-neighbor" data-card="weighted-sampling-card">路径似然比<span>概念卡</span></button></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>提议抽样有七成多的批次触发超限，为什么估计的原风险只有千分之一左右？你会怎样判断这次改抽样是否划算？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>每次超限都乘原分布和提议分布的比值，提议中容易发生的结果只带回它在原分布下应有的贡献。在相同计算预算下比较加权贡献与直接指示量的方差，检查提议是否覆盖目标事件，并用可精确计算的小例子校验。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.6 罕见事件的加权抽样</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/stochastic-modeling-importance.html">4.2 重要性采样、似然比与罕见事件<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-3.html">2.2 常见分布与概率密度<span>概率论 · 先修</span></a><button type="button" class="graph-neighbor" data-card="weighted-event-card">加权命中在原分布下的贡献<span>概念卡</span></button><button type="button" class="graph-neighbor" data-card="weighted-sampling-card">路径似然比<span>概念卡</span></button></div></div></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/stochastic-modeling.html#stochastic-modeling-pro-study-mastery">随机建模与仿真 · 第 15 / 15 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/stochastic-modeling-pro-study.html"><span>上一节</span>4.5 仿真实验设计与方案比较</a></div></nav>
       </div>
     </article></main>
   </div>

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>4.1 混合整数规划、线性松弛与紧形式 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,30 +20,37 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
-      <details><summary>第 1 章 · 把离散选择变成约束</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details><summary>第 2 章 · 在网络上建模</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模、网络优化与分阶段决策</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 互动决策与多目标权衡</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details open><summary>第 4 章 · 大规模离散优化的建模与证书</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#relaxation">整数模型的线性松弛</a></li><li><a href="#tightening">有效容量界与紧形式</a></li><li><a href="#example">两种开机模型的松弛下界</a></li><li><a href="#exercise">整数可行集的等价性</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 整数变量、固定成本与任务指派</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details><summary>第 2 章 · 最短路与网络流</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模、网络优化与分阶段决策</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 博弈均衡与多目标决策</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details open><summary>第 4 章 · 整数优化的松弛、分解与最优性证明</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#relaxation">整数模型的线性松弛</a></li><li><a href="#tightening">有效容量界与紧形式</a></li><li><a href="#example">例题 4.1.1　两种开机模型的松弛下界</a></li><li><a href="#exercise">整数可行集的等价性</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>4.1</span> 大规模离散优化的建模与证书</p>
-        <h1>混合整数规划、线性松弛与紧形式</h1>
+        <p class="chapter-label">第 4 章　整数优化的松弛、分解与最优性证明</p>
+        <h1><span class="section-number">4.1</span> 混合整数规划、线性松弛与紧形式</h1>
         <p class="translation" lang="en">(mixed-integer programming, linear relaxation, and tight formulations)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-3-1.html">《离散与优化建模》1.1 离散优化 (discrete optimization) 与整数规划 (integer programming)</a></li><li><a href="../lessons/optimization-linear-programming.html">《最优化》1.2 线性规划 (linear programming, LP) 与极点 (extreme point)</a></li><li><a href="../lessons/discrete-network-integrality.html">《离散与优化建模》2.3 网络矩阵的全幺模性 (total unimodularity) 与整数流</a></li></ul></section><p><strong>模型形式</strong>　同一个整数问题可以有多种表述，它们对真实整数方案作出相同约束，却在允许分数变量的线性松弛（linear relaxation）中给出不同下界。较紧的有效描述能减少证明最优所需的搜索。</p>
-<p>两种式子可能刻画完全相同的开机计划，却给求解器不同的起始下界。容量写得更准确，允许小数开机时留下的虚假空间就更小。</p>
-<section class="topic" id="relaxation"><h2>整数模型的线性松弛</h2><p>混合整数规划 (mixed-integer programming, MIP) 同时含有整数决策和连续决策。这里考虑约束与目标都是线性的情形。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 表示开机开关，0 或 1。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 表示连续可计的货物量。线性松弛 (linear relaxation) 先把二元要求放宽为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 可以在 0 到 1 之间取任意实数，保留其他约束。</p>
+        <div class="lesson-intro"><p>同一整数问题的不同表述可具有相同的整数可行集，却在允许变量取分数的线性松弛（linear relaxation）下产生不同的最优值。对最小化问题，收紧松弛可行域而保留全部整数可行解，可提高或保持原有下界。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/discrete-modeling.html#chapter-4">第 4 章 · 整数优化的松弛、分解与最优性证明</a><p>有效不等式和分支定界逐步改进整数问题的界，主问题与子问题的分解利用决策层次降低求解难度。通过压力测试、最优性证书和残量网络检验，可分别判断可行性、目标值界和改进方向。</p></div><div class="prerequisite"><a href="../lessons/mathematical-modeling-3-1.html">1.1 离散优化与整数规划</a><p>整数规划（integer programming）用整数变量表示不可拆分的任务数量，用二元变量表示设备启停等离散决策。存在固定启动费用时，须用约束将处理数量与启用状态联系起来，确保未启用的设备不承担任务，启用费用按设备计取。</p>
+</div><div class="prerequisite"><a href="../lessons/optimization-linear-programming.html">《最优化》1.2 线性规划与极点</a><p>线性规划（linear programming）在由线性等式和不等式定义的可行域上优化线性目标。生产量模型中，固定单位收益和单位资源耗用使目标及约束可加。连续变量与只能取整数的变量对应不同问题。</p>
+</div><div class="prerequisite"><a href="../lessons/discrete-network-integrality.html">2.3 网络矩阵的全幺模性与整数流</a><p>对仅含节点流量守恒和弧流量上下界的标准有向网络，若节点净供需及各弧有限界均为整数，则可行多面体的顶点均为整数点。因此，在可行集非空且有界时，允许连续流量的线性规划也有整数最优解。这一性质来自节点与弧的关联矩阵结构。</p>
+</div></details><section class="topic" id="relaxation"><h2>整数模型的线性松弛</h2><p>混合整数规划 (mixed-integer programming, MIP) 同时含有整数决策和连续决策。这里考虑约束与目标都是线性的情形。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 表示开机开关，0 或 1。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 表示连续可计的货物量。线性松弛 (linear relaxation) 先把二元要求放宽为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 可以在 0 到 1 之间取任意实数，保留其他约束。</p>
 <div class="formal proposition">
 <h3><span class="statement-label">命题 4.1.1</span> <button type="button" class="term" data-card="relaxation-card">最小化的线性松弛给出下界</button></h3>
 <p>每项整数可行方案也在松弛的范围内。松弛模型允许更多选择，它的最小值小于或等于整数最优值。若松弛最优解恰好满足整数约束，就同时得到了原问题的一个最优解。</p>
 </div>
 <p><strong>界的方向</strong>　若整数可行集 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mi>I</mi></msub><mo>&#x02286;</mo><msub><mi>F</mi><mn>1</mn></msub><mo>&#x02286;</mo><msub><mi>F</mi><mn>2</mn></msub></mrow></math></span>，最小化同一费用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 时有 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>min</mo><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></msub><mi>c</mi><mo>&#x02264;</mo><msub><mo>min</mo><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></msub><mi>c</mi><mo>&#x02264;</mo><msub><mo>min</mo><mrow><msub><mi>F</mi><mi>I</mi></msub></mrow></msub><mi>c</mi></mrow></math></span>。这条包含关系直接说明缩小松弛怎样提高下界。关键条件是每个原可行整数解仍在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></math></span> 内。若把一个未经证明的平均需求当作绝对容量，得到很高的下界也可能仅因误删了真正的最优方案。容量可从设备物理上限、总需求或时段长度推得，并保存其证明。</p>
 </section><section class="topic" id="tightening"><h2>有效容量界与紧形式</h2><p>用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 表示开机时货物量的一个有效上限。在原有容量限制之外，可以用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x02264;</mo><mi>M</mi><mi>y</mi></mrow></math></span> 把开关与流量连接起来。有更小的有效上限时，换进去仍保留原来的整数方案。对于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0003C;</mo><mi>y</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math></span> 的松弛解，较小的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 会限制从小数开关取得的流量。这类保留整数可行集、缩小松弛范围的写法称为更紧的形式 (tighter formulation)。</p>
-</section><section class="topic" id="example"><h2>两种开机模型的松弛下界</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 4.1.1</span> <span>两种开机模型的松弛下界</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -64,14 +71,15 @@
 <p>真实设备可以处理 7，但用 6 倍开机变量时，即使开机为 1 也至多 6。模型被改成不可行，原来的整数方案被错误删掉。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 混合整数规划、线性松弛与紧形式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-1.html">1.1 离散优化与整数规划<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-linear-programming.html">1.2 线性规划与极点<span>最优化 · 先修</span></a><a class="graph-neighbor" href="../lessons/discrete-network-integrality.html">2.3 网络矩阵的全幺模性与整数流<span>离散与优化建模 · 先修</span></a><button type="button" class="graph-neighbor" data-card="relaxation-card">线性松弛与紧形式<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-3-1.html">《离散与优化建模》1.1 离散优化 (discrete optimization) 与整数规划 (integer programming)</a></li><li><a href="../lessons/discrete-modeling-cuts.html">《离散与优化建模》4.2 有效不等式 (valid inequality)、分支定界 (branch and bound) 与最优性差距 (optimality gap)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>为什么“越小的连接常数越好”还需要加一条前提？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>上限要覆盖所有真实开机可行的数量。只有在保持原整数可行集合的前提下，才能通过缩紧改善线性松弛。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 混合整数规划、线性松弛与紧形式</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-1.html">1.1 离散优化与整数规划<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-linear-programming.html">1.2 线性规划与极点<span>最优化 · 先修</span></a><a class="graph-neighbor" href="../lessons/discrete-network-integrality.html">2.3 网络矩阵的全幺模性与整数流<span>离散与优化建模 · 先修</span></a><button type="button" class="graph-neighbor" data-card="relaxation-card">线性松弛与紧形式<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-3-1.html">《离散与优化建模》1.1 离散优化 (discrete optimization) 与整数规划 (integer programming)</a></li><li><a href="../lessons/discrete-modeling-cuts.html">《离散与优化建模》4.2 有效不等式 (valid inequality)、分支定界 (branch and bound) 与最优性差距 (optimality gap)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/discrete-modeling.html#discrete-modeling-strong-formulations">离散与优化建模 · 第 9 / 14 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/discrete-modeling-tradeoffs.html"><span>上一节</span>3.3 支配关系与 ε-约束法</a><a rel="next" href="../lessons/discrete-modeling-cuts.html"><span>下一节</span>4.2 有效不等式、分支定界与最优性差距</a></div></nav>
       </div>
     </article></main>
   </div>

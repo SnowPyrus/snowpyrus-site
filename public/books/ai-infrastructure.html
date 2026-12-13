@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI 工程基础设施 · 雪梨的学林</title>
   <link rel="stylesheet" href="../styles.css?v=11">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到目录</a>
@@ -20,8 +20,9 @@
   </div></header>
   <main class="reading home-reading" id="main" tabindex="-1"><article><header class="lesson-header overview-header"><div class="lesson-heading"><nav class="crumbs" aria-label="当前位置"><a href="../index.html#textbooks">教材目录</a> / 人工智能</nav><h1>AI 工程基础设施</h1></div></header><div class="lesson-body overview-body"><div class="catalog" id="course-outline">
 <details id="chapter-1">
-<summary><span class="catalog-label">第 1 章 · 数据、实验与复现</span></summary>
-<div class="catalog-children"><span id="reading-ai-infrastructure-1-1"></span><ol class="catalog-sections" role="list">
+<summary><span class="catalog-label">第 1 章 · 数据血缘与实验复现</span></summary>
+<div class="catalog-children"><span id="reading-ai-infrastructure-1-1"></span><p class="stage-goal">数据血缘连接原始记录、特征变换与模型产物。运行追踪保存复现实验所需的版本和条件，数据契约进一步保证训练与服务对字段含义的解释一致。</p>
+<ol class="catalog-sections" role="list">
 <li id="ai-infrastructure-1-1"><span class="lesson-number">1.1</span> <a class="catalog-label" href="../lessons/ai-infrastructure-1-1.html">数据流水线 (data pipeline) 与数据血缘 (data lineage)</a></li>
 <li id="ai-infrastructure-1-2"><span class="lesson-number">1.2</span> <a class="catalog-label" href="../lessons/ai-infrastructure-1-2.html">随机种子 (random seed) 与可复现性 (reproducibility)</a></li>
 <li id="ai-infrastructure-1-3"><span class="lesson-number">1.3</span> <a class="catalog-label" href="../lessons/ai-infrastructure-1-3.html">实验追踪 (experiment tracking)、版本控制 (version control) 与产物 (artifact)</a></li>
@@ -31,7 +32,8 @@
 </details>
 <details id="chapter-2">
 <summary><span class="catalog-label">第 2 章 · 计算资源、运行环境与调度</span></summary>
-<div class="catalog-children"><span id="reading-ai-infrastructure-2-1"></span><ol class="catalog-sections" role="list">
+<div class="catalog-children"><span id="reading-ai-infrastructure-2-1"></span><p class="stage-goal">显存峰值与设备吞吐分别限制训练能否运行及其执行速度。运行环境和作业调度影响端到端耗时，性能剖析则利用阶段依赖确定关键路径。</p>
+<ol class="catalog-sections" role="list">
 <li id="ai-infrastructure-2-1"><span class="lesson-number">2.1</span> <a class="catalog-label" href="../lessons/ai-infrastructure-2-1.html">中央处理器 (CPU)、图形处理器 (GPU) 与显存 (device memory)</a></li>
 <li id="ai-infrastructure-2-2"><span class="lesson-number">2.2</span> <a class="catalog-label" href="../lessons/ai-infrastructure-2-2.html">容器 (container)、依赖锁定 (dependency locking) 与环境隔离 (environment isolation)</a></li>
 <li id="ai-infrastructure-2-3"><span class="lesson-number">2.3</span> <a class="catalog-label" href="../lessons/ai-infrastructure-2-3.html">作业调度 (job scheduling)、排队 (queueing) 与超时 (timeout)</a></li>
@@ -41,7 +43,8 @@
 </details>
 <details id="chapter-3">
 <summary><span class="catalog-label">第 3 章 · 规模化训练与产物管理</span></summary>
-<div class="catalog-children"><span id="reading-ai-infrastructure-3-1"></span><ol class="catalog-sections" role="list">
+<div class="catalog-children"><span id="reading-ai-infrastructure-3-1"></span><p class="stage-goal">数据并行与模型并行分别划分训练样本和计算过程，状态分片进一步减少重复存储。检查点和作业编排需要在设备与任务之间维持一致的更新边界及产物依赖。</p>
+<ol class="catalog-sections" role="list">
 <li id="ai-infrastructure-3-1"><span class="lesson-number">3.1</span> <a class="catalog-label" href="../lessons/ai-infrastructure-3-1.html">数据并行 (data parallelism) 与梯度聚合 (gradient aggregation)</a></li>
 <li id="ai-infrastructure-3-2"><span class="lesson-number">3.2</span> <a class="catalog-label" href="../lessons/ai-infrastructure-3-2.html">模型并行 (model parallelism) 与混合精度 (mixed precision)</a></li>
 <li id="ai-infrastructure-state-sharding"><span class="lesson-number">3.3</span> <a class="catalog-label" href="../lessons/ai-infrastructure-state-sharding.html">训练状态分片 (optimizer state, gradient and parameter sharding) 与峰值显存</a></li>
@@ -51,8 +54,9 @@
 </div>
 </details>
 <details id="chapter-4">
-<summary><span class="catalog-label">第 4 章 · 模型怎样上线</span></summary>
-<div class="catalog-children"><span id="reading-ai-infrastructure-4-1"></span><ol class="catalog-sections" role="list">
+<summary><span class="catalog-label">第 4 章 · 模型部署与在线实验</span></summary>
+<div class="catalog-children"><span id="reading-ai-infrastructure-4-1"></span><p class="stage-goal">注册版本和推理方式决定服务使用的模型及其交付时限。影子评估、灰度发布与在线实验逐步引入真实流量和干预，压缩及缓存带来的性能变化也需在相同条件下衡量。</p>
+<ol class="catalog-sections" role="list">
 <li id="ai-infrastructure-4-1"><span class="lesson-number">4.1</span> <a class="catalog-label" href="../lessons/ai-infrastructure-4-1.html">模型注册表 (model registry)、版本 (version) 与别名 (alias)</a></li>
 <li id="ai-infrastructure-4-2"><span class="lesson-number">4.2</span> <a class="catalog-label" href="../lessons/ai-infrastructure-4-2.html">在线推理 (online inference) 与批量推理 (batch inference)</a></li>
 <li id="ai-infrastructure-4-3"><span class="lesson-number">4.3</span> <a class="catalog-label" href="../lessons/ai-infrastructure-4-3.html">影子模式 (shadow mode) 与在线评估 (online evaluation)</a></li>
@@ -64,8 +68,9 @@
 </div>
 </details>
 <details id="chapter-5">
-<summary><span class="catalog-label">第 5 章 · 怎样看出线上有问题</span></summary>
-<div class="catalog-children"><span id="reading-ai-infrastructure-5-1"></span><ol class="catalog-sections" role="list">
+<summary><span class="catalog-label">第 5 章 · 服务监测与资源管理</span></summary>
+<div class="catalog-children"><span id="reading-ai-infrastructure-5-1"></span><p class="stage-goal">运行信号和配置记录为定位服务异常提供依据，分布变化与标签延迟影响预测质量的判断。错误预算、多租户资源分配和请求追踪将服务目标落实到容量与成本核算。</p>
+<ol class="catalog-sections" role="list">
 <li id="ai-infrastructure-5-1"><span class="lesson-number">5.1</span> <a class="catalog-label" href="../lessons/ai-infrastructure-5-1.html">可观测性 (observability)、监控 (monitoring) 与告警 (alerting)</a></li>
 <li id="ai-infrastructure-5-2"><span class="lesson-number">5.2</span> <a class="catalog-label" href="../lessons/ai-infrastructure-5-2.html">配置管理 (configuration management) 与配置漂移 (configuration drift)</a></li>
 <li id="ai-infrastructure-5-3"><span class="lesson-number">5.3</span> <a class="catalog-label" href="../lessons/ai-infrastructure-5-3.html">服务容量 (service capacity)、限流 (rate limiting) 与尾延迟 (tail latency)</a></li>
@@ -79,7 +84,8 @@
 </details>
 <details id="chapter-6">
 <summary><span class="catalog-label">第 6 章 · 故障恢复与发布验收</span></summary>
-<div class="catalog-children"><span id="reading-ai-infrastructure-6-1"></span><ol class="catalog-sections" role="list">
+<div class="catalog-children"><span id="reading-ai-infrastructure-6-1"></span><p class="stage-goal">恢复点和恢复时间规定故障处置的目标，事件记录用于核验影响范围及恢复过程。发布前还需确认产物来源，并在指定负载和恢复条件下验证服务表现。</p>
+<ol class="catalog-sections" role="list">
 <li id="ai-infrastructure-6-1"><span class="lesson-number">6.1</span> <a class="catalog-label" href="../lessons/ai-infrastructure-6-1.html">备份 (backup)、恢复点目标 (recovery point objective, RPO) 与恢复时间目标 (recovery time objective, RTO)</a></li>
 <li id="ai-infrastructure-6-2"><span class="lesson-number">6.2</span> <a class="catalog-label" href="../lessons/ai-infrastructure-6-2.html">事件响应 (incident response) 与证据保全 (evidence preservation)</a></li>
 <li id="ai-infrastructure-6-3"><span class="lesson-number">6.3</span> <a class="catalog-label" href="../lessons/ai-infrastructure-6-3.html">访问控制 (access control) 与供应链验证 (supply-chain verification)</a></li>
@@ -89,7 +95,8 @@
 </details>
 <details id="chapter-7">
 <summary><span class="catalog-label">第 7 章 · 检索基础设施与索引演进</span></summary>
-<div class="catalog-children"><span id="reading-ai-infrastructure-7-1"></span><ol class="catalog-sections" role="list">
+<div class="catalog-children"><span id="reading-ai-infrastructure-7-1"></span><p class="stage-goal">近似索引以精确近邻为参照衡量查找误差。更新与重建期间，增量事件、版本切换和缓存共同决定入口可见的数据，检索验收还需兼顾过滤条件和时延。</p>
+<ol class="catalog-sections" role="list">
 <li id="ai-infrastructure-7-1"><span class="lesson-number">7.1</span> <a class="catalog-label" href="../lessons/ai-infrastructure-7-1.html">向量索引 (vector index)、近似近邻搜索 (approximate nearest neighbor search, ANN) 与召回–延迟权衡</a></li>
 <li id="ai-infrastructure-7-2"><span class="lesson-number">7.2</span> <a class="catalog-label" href="../lessons/ai-infrastructure-7-2.html">索引版本 (index version)、数据新鲜度 (data freshness) 与删除可见性 (deletion visibility)</a></li>
 <li id="ai-infrastructure-7-3"><span class="lesson-number">7.3</span> <a class="catalog-label" href="../lessons/ai-infrastructure-7-3.html">索引重建 (index rebuild)、并行写入 (dual write) 与一致切换 (atomic cutover)</a></li>
@@ -99,7 +106,8 @@
 </details>
 <details id="chapter-8">
 <summary><span class="catalog-label">第 8 章 · 训练扩展与推理服务容量</span></summary>
-<div class="catalog-children"><span id="reading-ai-infrastructure-training-scaling"></span><ol class="catalog-sections" role="list">
+<div class="catalog-children"><span id="reading-ai-infrastructure-training-scaling"></span><p class="stage-goal">训练扩展以固定工作量或固定单卡负载衡量资源效率。生成服务的容量还取决于缓存占用、排队、并行分支的尾延迟及滚动发布期间的版本兼容性。</p>
+<ol class="catalog-sections" role="list">
 <li id="ai-infrastructure-training-scaling"><span class="lesson-number">8.1</span> <a class="catalog-label" href="../lessons/ai-infrastructure-training-scaling.html">扩展效率 (scaling efficiency)、通信重叠 (communication overlap) 与瓶颈 (bottleneck)</a></li>
 <li id="ai-infrastructure-inference-budget"><span class="lesson-number">8.2</span> <a class="catalog-label" href="../lessons/ai-infrastructure-inference-budget.html">预填充 (prefill)、解码 (decoding)、连续批处理 (continuous batching) 与分页缓存 (paged cache)</a></li>
 <li id="ai-infrastructure-latency-reliability"><span class="lesson-number">8.3</span> <a class="catalog-label" href="../lessons/ai-infrastructure-latency-reliability.html">尾部延迟 (tail latency)、排队效应 (queueing effect) 与过载控制 (overload control)</a></li>

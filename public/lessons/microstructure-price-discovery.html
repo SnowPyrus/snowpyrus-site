@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3.2 价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,25 +20,33 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/market-microstructure.html">金融市场微观结构</a></h2>
-      <details><summary>第 1 章 · 一笔交易怎样发生</summary><ol class="contents"><li><a href="../lessons/microstructure-participants.html"><span class="lesson-number">1.1</span><span>经纪商、做市商与交易场所</span></a></li><li><a href="../lessons/microstructure-orders.html"><span class="lesson-number">1.2</span><span>市价单、限价单与有效期</span></a></li></ol></details><details><summary>第 2 章 · 订单簿与市场设计</summary><ol class="contents"><li><a href="../lessons/microstructure-order-book.html"><span class="lesson-number">2.1</span><span>限价订单簿、价格–时间优先与部分成交</span></a></li><li><a href="../lessons/microstructure-venue-design.html"><span class="lesson-number">2.2</span><span>连续竞价、集合竞价与报价驱动市场</span></a></li></ol></details><details open><summary>第 3 章 · 流动性与价格发现</summary><ol class="contents"><li><a href="../lessons/microstructure-liquidity.html"><span class="lesson-number">3.1</span><span>买卖价差、深度与价格冲击</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险</span></a></li></ol></details><details><summary>第 4 章 · 执行评估、清算与控制</summary><ol class="contents"><li><a href="../lessons/microstructure-execution-cost.html"><span class="lesson-number">4.1</span><span>有效价差、执行缺口与成交基准</span></a></li><li><a href="../lessons/microstructure-posttrade.html"><span class="lesson-number">4.2</span><span>清算、交收与交收风险</span></a></li><li><a href="../lessons/microstructure-venue-case.html"><span class="lesson-number">4.3</span><span>市场设计与交易质量</span></a></li></ol></details><details><summary>第 5 章 · 订单数据与执行研究</summary><ol class="contents"><li><a href="../lessons/microstructure-event-reconstruction.html"><span class="lesson-number">5.1</span><span>订单事件、时间对齐与盘口重建</span></a></li><li><a href="../lessons/microstructure-impact-identification.html"><span class="lesson-number">5.2</span><span>暂时冲击、持久冲击与选择偏差</span></a></li><li><a href="../lessons/microstructure-cost-risk.html"><span class="lesson-number">5.3</span><span>执行成本模型、不确定性与基准敏感性</span></a></li><li><a href="../lessons/microstructure-professional-study.html"><span class="lesson-number">5.4</span><span>成交研究底稿与测量偏差复核</span></a></li><li><a href="../lessons/microstructure-professional-study-mastery.html"><span class="lesson-number">5.5</span><span>成交价差的时间分解</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">条件期望报价与逆向选择</a></li><li><a href="#derivation">订单方向的贝叶斯更新</a></li><li><a href="#example">观察买单后的公平报价</a></li><li><a href="#exercise">知情交易比例的影响</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/market-microstructure.html">金融市场微观结构</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 交易参与者与订单类型</summary><ol class="contents"><li><a href="../lessons/microstructure-participants.html"><span class="lesson-number">1.1</span><span>经纪商、做市商与交易场所</span></a></li><li><a href="../lessons/microstructure-orders.html"><span class="lesson-number">1.2</span><span>市价单、限价单与有效期</span></a></li></ol></details><details><summary>第 2 章 · 限价订单簿与竞价机制</summary><ol class="contents"><li><a href="../lessons/microstructure-order-book.html"><span class="lesson-number">2.1</span><span>限价订单簿、价格–时间优先与部分成交</span></a></li><li><a href="../lessons/microstructure-venue-design.html"><span class="lesson-number">2.2</span><span>连续竞价、集合竞价与报价驱动市场</span></a></li></ol></details><details open><summary>第 3 章 · 市场流动性与价格发现</summary><ol class="contents"><li><a href="../lessons/microstructure-liquidity.html"><span class="lesson-number">3.1</span><span>买卖价差、深度与价格冲击</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险</span></a></li></ol></details><details><summary>第 4 章 · 执行质量、清算与交易控制</summary><ol class="contents"><li><a href="../lessons/microstructure-execution-cost.html"><span class="lesson-number">4.1</span><span>有效价差、执行缺口与成交基准</span></a></li><li><a href="../lessons/microstructure-posttrade.html"><span class="lesson-number">4.2</span><span>清算、交收与交收风险</span></a></li><li><a href="../lessons/microstructure-venue-case.html"><span class="lesson-number">4.3</span><span>市场设计与交易质量</span></a></li></ol></details><details><summary>第 5 章 · 订单数据与执行成本研究</summary><ol class="contents"><li><a href="../lessons/microstructure-event-reconstruction.html"><span class="lesson-number">5.1</span><span>订单事件、时间对齐与盘口重建</span></a></li><li><a href="../lessons/microstructure-impact-identification.html"><span class="lesson-number">5.2</span><span>暂时冲击、持久冲击与选择偏差</span></a></li><li><a href="../lessons/microstructure-cost-risk.html"><span class="lesson-number">5.3</span><span>执行成本模型、不确定性与基准敏感性</span></a></li><li><a href="../lessons/microstructure-professional-study.html"><span class="lesson-number">5.4</span><span>成交研究底稿与测量偏差复核</span></a></li><li><a href="../lessons/microstructure-professional-study-mastery.html"><span class="lesson-number">5.5</span><span>成交价差的时间分解</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#method">条件期望报价与逆向选择</a></li><li><a href="#derivation">订单方向的贝叶斯更新</a></li><li><a href="#example">例题 3.2.1　观察买单后的公平报价</a></li><li><a href="#exercise">知情交易比例的影响</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>3.2</span> 流动性与价格发现</p>
-        <h1>价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险</h1>
+        <p class="chapter-label">第 3 章　市场流动性与价格发现</p>
+        <h1><span class="section-number">3.2</span> 价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险</h1>
         <p class="translation" lang="en">(Price Discovery and Conditional Quotes)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/microstructure-liquidity.html">《金融市场微观结构》3.1 买卖价差 (bid–ask spread)、深度 (market depth) 与价格冲击 (price impact)</a></li><li><a href="../lessons/money-banking-information.html">《货币银行学》2.2 逆向选择 (adverse selection)、道德风险 (moral hazard) 与抵押品 (collateral)</a></li><li><a href="../lessons/mathematics-5-4.html">《概率论》3.1 联合分布 (joint distribution)、条件期望 (conditional expectation) 与协方差 (covariance)</a></li></ul></section><p><strong>价格发现</strong>　价格发现（price discovery）是新信息通过报价与成交进入价格的过程。一个简化的交易商模型假设部分投资者了解真实价值，其他投资者因流动性需求交易。即使交易商无法观察每位来者的类型，买卖方向仍会改变他对价值的条件判断。</p>
-<section class="topic" id="method"><h2>条件期望报价与逆向选择</h2><p>竞争、风险中性、无库存和处理成本的做市商令卖价等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>V</mi><mo>&#x02223;</mo><mtext>买单</mtext><mo stretchy="false">]</mo></mrow></math></span>，买价等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>V</mi><mo>&#x02223;</mo><mtext>卖单</mtext><mo stretchy="false">]</mo></mrow></math></span>。信息型交易者按价值方向交易，噪声交易者随机选边，贝叶斯更新使两侧条件期望分离。现实报价还可能为减库存偏移报价中心，需与信息机制区分。<a href="https://business.columbia.edu/faculty/research/bid-ask-and-transaction-prices-specialist-market-heterogeneously-informed-traders">Glosten 与 Milgrom 原文</a></p>
+        <div class="lesson-intro"><p>价格发现（price discovery）是新信息通过报价与成交进入价格的过程。一个简化的交易商模型假设部分投资者了解真实价值，其他投资者因流动性需求交易。即使交易商无法观察每位来者的类型，买卖方向仍会改变他对价值的条件判断。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/market-microstructure.html#chapter-3">第 3 章 · 市场流动性与价格发现</a><p>买卖价差和市场深度分别刻画即时交易的价格成本与数量条件。成交后的报价变化可以用来分析订单流中包含的信息及其对价格发现的贡献。</p></div><div class="prerequisite"><a href="../lessons/microstructure-liquidity.html">3.1 买卖价差、深度与价格冲击</a><p>市场流动性（market liquidity）描述在一定期限内完成给定规模交易的成本与可行性。买卖价差反映小额即时交易的报价成本，市场深度衡量各报价上的可成交数量，流动性恢复速度则描述交易冲击后的动态调整。</p>
+</div><div class="prerequisite"><a href="../lessons/money-banking-information.html">《货币银行学》2.2 逆向选择、道德风险与抵押品</a><p>逆向选择（adverse selection）源于签约前的隐藏信息，借款人的风险类型影响其接受贷款条件的意愿。道德风险（moral hazard）源于签约后的隐藏行动，借款人可以改变项目风险或努力程度，并将部分后果转移给债权人。两者分别影响贷款筛选与履约激励。</p>
+</div><div class="prerequisite"><a href="../lessons/mathematics-5-4.html">《概率论》3.1 联合分布、条件期望与协方差</a><p>联合分布（joint distribution）给出多个随机变量同时落入指定区域的概率。边缘分布只描述各变量单独的取值规律，通常不足以确定联合分布。条件期望则描述给定部分变量的信息后，另一变量的条件平均值。</p>
+</div></details><section class="topic" id="method"><h2>条件期望报价与逆向选择</h2><p>记资产最终价值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span>，买单和卖单都从客户一侧命名。假设做市商风险中性且不承担库存和处理成本，竞争使其卖价等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>V</mi><mo>&#x02223;</mo><mtext>买单</mtext><mo stretchy="false">]</mo></mrow></math></span>，买价等于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>V</mi><mo>&#x02223;</mo><mtext>卖单</mtext><mo stretchy="false">]</mo></mrow></math></span>。信息型交易者按价值方向交易，噪声交易者随机选边，贝叶斯更新使两侧条件期望分离。现实报价还可能为减库存偏移报价中心，需与信息机制区分。<a href="https://business.columbia.edu/faculty/research/bid-ask-and-transaction-prices-specialist-market-heterogeneously-informed-traders">Glosten 与 Milgrom 原文</a></p>
 <p><strong>竞争性报价</strong>　假设交易商风险中性、无库存和处理成本，竞争使接受一笔买单后的条件期望利润为零。设最终价值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span>，其卖价应为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>V</mi><mo>&#x02223;</mo><mtext>买单</mtext><mo stretchy="false">]</mo></mrow></math></span>，买价相应为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>V</mi><mo>&#x02223;</mo><mtext>卖单</mtext><mo stretchy="false">]</mo></mrow></math></span>。若高价值状态更容易产生买单，这两个条件均值会分开，形成逆向选择价差。当买单方向与价值独立时，更新回到先验均值，这一成分消失。现实报价还可能补偿库存与运营成本，不能把全部观察到的价差都解释为信息交易。</p>
-</section><section class="topic" id="derivation"><h2>订单方向的贝叶斯更新</h2><p>若高、低价值各出现 50 次，知情比例为 20%，则高值组预计有 10 个知情买单及 20 个随机买单；低值组只有 20 个随机买单。把两组买单合并后，50 个买单中有 30 个来自高值组。卖给买方的做市商面对的是这 30∶20 的条件组成，得按 102 报价才平均收支相抵。若改为两状态先验不等，应重新计算两组的联合数量，不能直接沿用 60%。</p>
-</section><section class="topic" id="example"><h2>观察买单后的公平报价</h2><div class="worked-example">
+</section><section class="topic" id="derivation"><h2>订单方向的贝叶斯更新</h2><p>若资产最终价值为 110 和 90 的情况各出现 50 次，知情比例为 20%，则高值组预计有 10 个知情买单及 20 个随机买单；低值组只有 20 个随机买单。把两组买单合并后，50 个买单中有 30 个来自高值组。卖给买方的做市商面对的是这 30∶20 的条件组成，得按 102 报价才平均收支相抵。若改为两状态先验不等，应重新计算两组的联合数量，不能直接沿用 60%。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 3.2.1</span> <span>观察买单后的公平报价</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <p>价值 90 或 110，先验等概率。20% 交易来自知情者，高时买低时卖；其余等概率买卖。观察到买单后高价值的条件概率是多少？求风险中性竞争做市商的买价、卖价及价差。</p>
@@ -56,14 +64,15 @@
 <p>买单后的高值概率升至 0.75，卖价 105、买价 95，信息价差扩大到 10。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-liquidity.html">3.1 买卖价差、深度与价格冲击<span>金融市场微观结构 · 先修</span></a><a class="graph-neighbor" href="../lessons/money-banking-information.html">2.2 逆向选择、道德风险与抵押品<span>货币银行学 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/microstructure-impact-identification.html">《金融市场微观结构》5.2 暂时冲击 (temporary impact)、持久冲击 (permanent impact) 与选择偏差 (selection bias)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>做市商想减掉过多库存时，报价变化一定表示价值预期下调吗？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>不一定。它可能降低报价中心以吸引买方或减少继续买入，需用库存、订单流和后续价值信息区分。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-liquidity.html">3.1 买卖价差、深度与价格冲击<span>金融市场微观结构 · 先修</span></a><a class="graph-neighbor" href="../lessons/money-banking-information.html">2.2 逆向选择、道德风险与抵押品<span>货币银行学 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-4.html">3.1 联合分布、条件期望与协方差<span>概率论 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/microstructure-impact-identification.html">《金融市场微观结构》5.2 暂时冲击 (temporary impact)、持久冲击 (permanent impact) 与选择偏差 (selection bias)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/market-microstructure.html#microstructure-price-discovery">金融市场微观结构 · 第 6 / 14 节</a></p><p class="reading-transition"><strong>下一章 · 执行质量、清算与交易控制</strong>以订单到达时和成交后的市场报价为参照，可以区分即时执行成本与后续价格变化。清算交收将成交转化为资金和证券义务，市场规则则限定各环节的风险承担。</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/microstructure-liquidity.html"><span>上一节</span>3.1 买卖价差、深度与价格冲击</a><a rel="next" href="../lessons/microstructure-execution-cost.html"><span>下一节</span>4.1 有效价差、执行缺口与成交基准</a></div></nav>
       </div>
     </article></main>
   </div>

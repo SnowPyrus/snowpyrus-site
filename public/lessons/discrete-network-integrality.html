@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>2.3 网络矩阵的全幺模性与整数流 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,23 +20,30 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
-      <details><summary>第 1 章 · 把离散选择变成约束</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details open><summary>第 2 章 · 在网络上建模</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模、网络优化与分阶段决策</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 互动决策与多目标权衡</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details><summary>第 4 章 · 大规模离散优化的建模与证书</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#determinants">节点弧关联矩阵与子式</a></li><li><a href="#integer-vertices">整数可行域顶点</a></li><li><a href="#example">运输流量区间的两个顶点</a></li><li><a href="#exercise">附加约束与整数性</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 整数变量、固定成本与任务指派</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details open><summary>第 2 章 · 最短路与网络流</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模、网络优化与分阶段决策</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details><summary>第 3 章 · 博弈均衡与多目标决策</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="../lessons/discrete-modeling-tradeoffs.html"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details><summary>第 4 章 · 整数优化的松弛、分解与最优性证明</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#determinants">节点弧关联矩阵与子式</a></li><li><a href="#integer-vertices">整数可行域顶点</a></li><li><a href="#example">例题 2.3.1　运输流量区间的两个顶点</a></li><li><a href="#exercise">附加约束与整数性</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>2.3</span> 在网络上建模</p>
-        <h1>网络矩阵的全幺模性与整数流</h1>
+        <p class="chapter-label">第 2 章　最短路与网络流</p>
+        <h1><span class="section-number">2.3</span> 网络矩阵的全幺模性与整数流</h1>
         <p class="translation" lang="en">(total unimodularity and integral network flows)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/discrete-modeling-flow.html">《离散与优化建模》2.2 费用流 (min-cost flow) 与守恒约束 (flow conservation)</a></li><li><a href="../lessons/optimization-linear-programming.html">《最优化》1.2 线性规划 (linear programming, LP) 与极点 (extreme point)</a></li><li><a href="../lessons/mathematics-3-9.html">《线性代数》2.3 行列式 (determinant)、可逆性 (invertibility) 与体积缩放 (volume scaling)</a></li></ul></section><p><strong>整数性</strong>　网络流的特别之处在于，许多本来要求整件运输的模型可先作为线性规划求解。在标准有向网络、整数供需和整数容量条件下，可行多面体的顶点是整数点。因此存在有限最优解时，至少可以选择一个整数最优顶点。</p>
-<p>运输计划要用整箱计数。设费用流模型只含节点守恒和各弧的流量上下界，且节点的净供需和弧的上下界都是整数。若可行集非空且有界，求解允许小数的线性规划时，也能在最优顶点找到整箱方案。这个性质来自网络方程里的矩阵结构。</p>
-<section class="topic" id="determinants"><h2>节点弧关联矩阵与子式</h2><p>把节点的守恒式排成矩阵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span>。每一列对应一条弧，在出发节点行是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span>，到达节点行是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>，其余为零。这叫节点—弧关联矩阵 (node–arc incidence matrix)。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 表示全部流量列向量，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 表示各节点的净供应量，则守恒可写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>b</mi></mrow></math></span>。</p>
+        <div class="lesson-intro"><p>对仅含节点流量守恒和弧流量上下界的标准有向网络，若节点净供需及各弧有限界均为整数，则可行多面体的顶点均为整数点。因此，在可行集非空且有界时，允许连续流量的线性规划也有整数最优解。这一性质来自节点与弧的关联矩阵结构。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/discrete-modeling.html#chapter-2">第 2 章 · 最短路与网络流</a><p>有向图刻画可用路径，节点守恒和弧容量将单一路径选择推广为多路径流量分配。关联矩阵的结构解释了整数供需条件下标准网络流模型的整数性。</p></div><div class="prerequisite"><a href="../lessons/discrete-modeling-flow.html">2.2 费用流与守恒约束</a><p>最小费用流（minimum-cost flow）以各弧流量为决策变量，在满足节点供需和弧容量的条件下最小化总费用。对只负责转运的节点，流入量等于流出量。对供应点和需求点，流出量与流入量之差由净供应量确定。</p>
+</div><div class="prerequisite"><a href="../lessons/optimization-linear-programming.html">《最优化》1.2 线性规划与极点</a><p>线性规划（linear programming）在由线性等式和不等式定义的可行域上优化线性目标。生产量模型中，固定单位收益和单位资源耗用使目标及约束可加。连续变量与只能取整数的变量对应不同问题。</p>
+</div><div class="prerequisite"><a href="../lessons/mathematics-3-9.html">《线性代数》2.3 行列式、可逆性与体积缩放</a><p>二维线性变换把单位正方形送成以两列向量为边的平行四边形。行列式（determinant）的绝对值给出面积放缩倍数，符号记录两列的定向。对方阵，行列式为零恰好表示变换把空间压缩到较低维。</p>
+</div></details><section class="topic" id="determinants"><h2>节点弧关联矩阵与子式</h2><p>把节点的守恒式排成矩阵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span>。每一列对应一条弧，在出发节点行是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span>，到达节点行是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>，其余为零。这叫节点—弧关联矩阵 (node–arc incidence matrix)。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 表示全部流量列向量，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 表示各节点的净供应量，则守恒可写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>b</mi></mrow></math></span>。</p>
 <div class="formal definition">
 <h3><span class="statement-label">定义 2.3.1</span> <button type="button" class="term" data-card="integrality-card">全幺模性 (total unimodularity)</button></h3>
 <p>若矩阵任意方形子矩阵的行列式 (determinant) 都是 0、1 或 −1，称该矩阵全幺模。</p>
@@ -48,7 +55,7 @@
 <p><strong>整数顶点与整张面</strong>　若两条平行路线单位成本相同，一箱货既可全部走第一条，也可全部走第二条。这两个整数端点之间的每个凸组合都同样最优，包含各走半箱的分数解。因此「存在整数最优解」不意味着每一种求解器返回的每个最优点都整数。再加入耦合约束可能切掉原顶点并产生新的分数顶点，需要重新检验矩阵结构，不能仅因模型仍画成一张网络就沿用整数性结论。</p>
 </section><section class="topic" id="integer-vertices"><h2>整数可行域顶点</h2><p>假设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 与每条弧的上下界都是整数。在线性规划的顶点 (vertex) 处，先把固定在容量上下界的变量代入等式。它们是整数。余下没有贴住上下界的那些弧，对应的列必须线性无关，否则可以沿零空间方向向前后各挪一点，该点就不是顶点。于是可选同样多的独立方程解出剩余变量。这个方阵的行列式是正负 1，整数右端项经克拉默法则 (Cramer's rule) 得到整数解。</p>
 <p>有界且可行时，至少有一个最优顶点，所以有整数最优解。若再加入不同形式的额外约束，要重新检查矩阵和整数性。<a href="https://ocw.mit.edu/courses/15-083j-integer-programming-and-combinatorial-optimization-fall-2009/resources/mit15_083jf09_lec05/">MIT 15.083J 关于全幺模性的讲义</a></p>
-</section><section class="topic" id="example"><h2>运输流量区间的两个顶点</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 2.3.1</span> <span>运输流量区间的两个顶点</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -69,14 +76,15 @@
 <p>两段流量都等于 x，新约束相当于 2x 至多为 3。线性规划会取 x 等于 1.5。原来只靠网络守恒和整数弧容量得到的整数性，不能直接覆盖这个额外上限。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 网络矩阵的全幺模性与整数流</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-modeling-flow.html">2.2 费用流与守恒约束<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-linear-programming.html">1.2 线性规划与极点<span>最优化 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-3-9.html">2.3 行列式、可逆性与体积缩放<span>线性代数 · 先修</span></a><button type="button" class="graph-neighbor" data-card="integrality-card">全幺模性与整数流<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-modeling-strong-formulations.html">《离散与优化建模》4.1 混合整数规划 (mixed-integer programming, MIP)、线性松弛 (linear relaxation) 与紧形式 (tight formulation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>为什么整数性结论要说「存在整数最优顶点」？如果两端都是最优，取两端中间会怎样？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>整数性论证对应顶点。线性目标若在两端相同，中间的组合也最优，组合中可以出现小数。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.3 网络矩阵的全幺模性与整数流</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-modeling-flow.html">2.2 费用流与守恒约束<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/optimization-linear-programming.html">1.2 线性规划与极点<span>最优化 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-3-9.html">2.3 行列式、可逆性与体积缩放<span>线性代数 · 先修</span></a><button type="button" class="graph-neighbor" data-card="integrality-card">全幺模性与整数流<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/discrete-modeling-strong-formulations.html">《离散与优化建模》4.1 混合整数规划 (mixed-integer programming, MIP)、线性松弛 (linear relaxation) 与紧形式 (tight formulation)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/discrete-modeling.html#discrete-network-integrality">离散与优化建模 · 第 5 / 14 节</a></p><p class="reading-transition"><strong>下一章 · 博弈均衡与多目标决策</strong>纳什均衡以各参与者的单方偏离检验策略组合，帕累托支配则比较多个评价指标下的可行方案。将次要目标转为可调约束，可进一步识别离散方案之间的折中关系。</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/discrete-modeling-flow.html"><span>上一节</span>2.2 费用流与守恒约束</a><a rel="next" href="../lessons/mathematical-modeling-3-3.html"><span>下一节</span>3.1 博弈论与纳什均衡</a></div></nav>
       </div>
     </article></main>
   </div>

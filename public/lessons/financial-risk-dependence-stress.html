@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>5.3 尾部依赖、组合集中度与流动性反馈 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,25 +20,33 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/financial-risk-management.html">金融风险管理</a></h2>
-      <details><summary>第 1 章 · 识别风险敞口</summary><ol class="contents"><li><a href="../lessons/financial-risk-exposure.html"><span class="lesson-number">1.1</span><span>风险敞口、风险因子与损失分布</span></a></li><li><a href="../lessons/financial-risk-limits.html"><span class="lesson-number">1.2</span><span>风险限额、风险偏好与风险预算</span></a></li></ol></details><details><summary>第 2 章 · 市场风险与尾部</summary><ol class="contents"><li><a href="../lessons/financial-risk-market-measures.html"><span class="lesson-number">2.1</span><span>在险价值与预期尾部损失</span></a></li><li><a href="../lessons/financial-risk-valuation.html"><span class="lesson-number">2.2</span><span>全量重估、敏感度近似与历史模拟</span></a></li></ol></details><details><summary>第 3 章 · 信用与流动性</summary><ol class="contents"><li><a href="../lessons/financial-risk-credit.html"><span class="lesson-number">3.1</span><span>违约概率、违约损失率与违约风险敞口</span></a></li><li><a href="../lessons/financial-risk-credit-portfolio.html"><span class="lesson-number">3.2</span><span>信用组合损失与共同因子：比较相同边际违约概率下两笔贷款的独立违约与相关违约</span></a></li><li><a href="../lessons/financial-risk-liquidity.html"><span class="lesson-number">3.3</span><span>融资流动性、市场流动性与流动性缺口</span></a></li></ol></details><details><summary>第 4 章 · 压力测试、模型风险与治理</summary><ol class="contents"><li><a href="../lessons/financial-risk-stress.html"><span class="lesson-number">4.1</span><span>压力测试与联合情景</span></a></li><li><a href="../lessons/financial-risk-model.html"><span class="lesson-number">4.2</span><span>模型风险、风险回测与操作风险</span></a></li><li><a href="../lessons/financial-risk-report.html"><span class="lesson-number">4.3</span><span>风险归因、事件记录与风险报告</span></a></li></ol></details><details open><summary>第 5 章 · 风险模型的样本外验证</summary><ol class="contents"><li><a href="../lessons/financial-risk-extreme-value.html"><span class="lesson-number">5.1</span><span>超阈值法、广义 Pareto 分布与外推误差</span></a></li><li><a href="../lessons/financial-risk-joint-backtesting.html"><span class="lesson-number">5.2</span><span>覆盖率检验、穿越聚集与联合评分</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>尾部依赖、组合集中度与流动性反馈</span></a></li><li><a href="../lessons/financial-risk-model-review.html"><span class="lesson-number">5.4</span><span>独立模型验证、模型限制与压力复核</span></a></li><li><a href="../lessons/financial-risk-model-review-mastery.html"><span class="lesson-number">5.5</span><span>概率质量点与共同极端损失</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">尾部依赖、抵押折扣与流动性反馈</a></li><li><a href="#derivation">分轮清算和被迫出售</a></li><li><a href="#example">联合尾部下的融资缺口</a></li><li><a href="#exercise">压力折价与可出售规模</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/financial-risk-management.html">金融风险管理</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 风险敞口与风险限额</summary><ol class="contents"><li><a href="../lessons/financial-risk-exposure.html"><span class="lesson-number">1.1</span><span>风险敞口、风险因子与损失分布</span></a></li><li><a href="../lessons/financial-risk-limits.html"><span class="lesson-number">1.2</span><span>风险限额、风险偏好与风险预算</span></a></li></ol></details><details><summary>第 2 章 · 市场损失分布与尾部风险</summary><ol class="contents"><li><a href="../lessons/financial-risk-market-measures.html"><span class="lesson-number">2.1</span><span>在险价值与预期尾部损失</span></a></li><li><a href="../lessons/financial-risk-valuation.html"><span class="lesson-number">2.2</span><span>全量重估、敏感度近似与历史模拟</span></a></li></ol></details><details><summary>第 3 章 · 信用组合与融资流动性风险</summary><ol class="contents"><li><a href="../lessons/financial-risk-credit.html"><span class="lesson-number">3.1</span><span>违约概率、违约损失率与违约风险敞口</span></a></li><li><a href="../lessons/financial-risk-credit-portfolio.html"><span class="lesson-number">3.2</span><span>信用组合损失与共同因子：比较相同边际违约概率下两笔贷款的独立违约与相关违约</span></a></li><li><a href="../lessons/financial-risk-liquidity.html"><span class="lesson-number">3.3</span><span>融资流动性、市场流动性与流动性缺口</span></a></li></ol></details><details><summary>第 4 章 · 压力测试、模型风险与风险治理</summary><ol class="contents"><li><a href="../lessons/financial-risk-stress.html"><span class="lesson-number">4.1</span><span>压力测试与联合情景</span></a></li><li><a href="../lessons/financial-risk-model.html"><span class="lesson-number">4.2</span><span>模型风险、风险回测与操作风险</span></a></li><li><a href="../lessons/financial-risk-report.html"><span class="lesson-number">4.3</span><span>风险归因、事件记录与风险报告</span></a></li></ol></details><details open><summary>第 5 章 · 风险模型的样本外验证</summary><ol class="contents"><li><a href="../lessons/financial-risk-extreme-value.html"><span class="lesson-number">5.1</span><span>超阈值法、广义 Pareto 分布与外推误差</span></a></li><li><a href="../lessons/financial-risk-joint-backtesting.html"><span class="lesson-number">5.2</span><span>覆盖率检验、穿越聚集与联合评分</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>尾部依赖、组合集中度与流动性反馈</span></a></li><li><a href="../lessons/financial-risk-model-review.html"><span class="lesson-number">5.4</span><span>独立模型验证、模型限制与压力复核</span></a></li><li><a href="../lessons/financial-risk-model-review-mastery.html"><span class="lesson-number">5.5</span><span>概率质量点与共同极端损失</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#method">尾部依赖、抵押折扣与流动性反馈</a></li><li><a href="#derivation">分轮清算和被迫出售</a></li><li><a href="#example">例题 5.3.1　联合尾部下的融资缺口</a></li><li><a href="#exercise">压力折价与可出售规模</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>5.3</span> 风险模型的样本外验证</p>
-        <h1>尾部依赖、组合集中度与流动性反馈</h1>
+        <p class="chapter-label">第 5 章　风险模型的样本外验证</p>
+        <h1><span class="section-number">5.3</span> 尾部依赖、组合集中度与流动性反馈</h1>
         <p class="translation" lang="en">(Dependence, Concentration and Liquidity Feedback)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/financial-risk-credit-portfolio.html">《金融风险管理》3.2 信用组合损失 (credit portfolio loss) 与共同因子：比较相同边际违约概率下两笔贷款的独立违约与相关违约</a></li><li><a href="../lessons/financial-risk-liquidity.html">《金融风险管理》3.3 融资流动性 (funding liquidity)、市场流动性 (market liquidity) 与流动性缺口 (liquidity gap)</a></li><li><a href="../lessons/financial-risk-stress.html">《金融风险管理》4.1 压力测试 (stress testing) 与联合情景 (joint scenario)</a></li></ul></section><p><strong>依赖与反馈</strong>　联合尾部风险来自多个损失在同一不利状态中出现。流动性反馈则产生于初始损失触发保证金或提款，继而迫使机构卖出资产并再次影响价格。前者描述状态共现，后者描述随时间发生的因果链，建模时须分别写清。</p>
-<section class="topic" id="method"><h2>尾部依赖、抵押折扣与流动性反馈</h2><p>相同尾分位下可计算 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>B</mi><mtext>极端</mtext><mo>&#x02223;</mo><mi>A</mi><mtext>极端</mtext><mo stretchy="false">&#x00029;</mo></mrow></math></span>，不同阈值与样本量要并列；极限概念是阈值趋向分布端点时的尾依赖。用发行人、行业与抵押品分组查看集中度，再逐轮模拟跌价、折扣升高、资金缺口、出售量与冲击。标明冲击函数和可售限额。</p>
+        <div class="lesson-intro"><p>联合尾部风险反映多项损失在同一不利状态下集中的程度。流动性反馈则描述损失触发保证金追缴或提款、资产变现又进一步影响价格的动态过程。分析前者需要联合分布，分析后者还需明确事件顺序和行为机制。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/financial-risk-management.html#chapter-5">第 5 章 · 风险模型的样本外验证</a><p>极值模型用于估计稀少的大额损失。样本外验证需要分别检查分位点的覆盖率、超限事件的时间依赖和多个风险因子的尾部关联，并处理离散损失分布中的概率质量点。</p></div><div class="prerequisite"><a href="../lessons/financial-risk-credit-portfolio.html">3.2 信用组合损失与共同因子：比较相同边际违约概率下两笔贷款的独立违约与相关违约</a><p>组合的期望损失等于各笔贷款期望损失之和，不要求违约事件相互独立。组合损失的高分位点还取决于违约的联合分布。例如，两笔贷款的违约概率均为 10% 时，只有在两者独立的条件下，联合违约概率才等于两项边际概率之积 1%。</p>
+</div><div class="prerequisite"><a href="../lessons/financial-risk-liquidity.html">3.3 融资流动性、市场流动性与流动性缺口</a><p>融资流动性风险（funding liquidity risk）是指未能按约定日期、币种和结算地点取得足够可用资金的风险。资产总值超过负债总额时，若资产变现、到期或解除质押的时间晚于付款日，仍可能出现现金缺口。</p>
+</div><div class="prerequisite"><a href="../lessons/financial-risk-stress.html">4.1 压力测试与联合情景</a><p>压力测试（stress testing）对预先规定的不利情景进行条件重估，考察持仓价值、资金需求与资本水平的变化。历史情景与假设情景都可以用于估计给定条件下的损失。对情景发生概率的估计则需要额外的概率模型或统计证据。</p>
+</div></details><section class="topic" id="method"><h2>尾部依赖、抵押折扣与流动性反馈</h2><p>相同尾分位下可计算 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>B</mi><mtext>极端</mtext><mo>&#x02223;</mo><mi>A</mi><mtext>极端</mtext><mo stretchy="false">&#x00029;</mo></mrow></math></span>，不同阈值与样本量要并列；极限概念是阈值趋向分布端点时的尾依赖。用发行人、行业与抵押品分组查看集中度，再逐轮模拟跌价、折扣升高、资金缺口、出售量与冲击。标明冲击函数和可售限额。</p>
 <p><strong>分轮核算</strong>　第一轮先按给定市场冲击重估抵押品并算追加现金 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span>。若现有可用现金为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span>，需另筹 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi><mo>&#x0003D;</mo><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>M</mi><mo>&#x02212;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。出售账面单位价值为一、只能按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 兑现的资产时，至少要卖出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 个单位。只有模型另行规定出售量如何影响其他持仓价格，才有依据产生下一轮价格冲击。原先资产下跌的估值损失若已经计入，出售时只应再计相对新估值的追加折价，以免重复扣损。</p>
-</section><section class="topic" id="derivation"><h2>分轮清算和被迫出售</h2><p>例中为补足 18 的资金缺口，若卖出另一资产按市场深度只能筹到 16，还差 2。另设余下抵押品原市值 90，这笔出售影响相关市场报价，重估后只剩 85。按同一 80% 放款比例，可支持的融资从 72 再降至 68，又多出 4 的补款需要。把原缺口、卖得现金和新增追保逐笔记账，第二轮待筹是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>18</mn><mo>&#x02212;</mo><mn>16</mn><mo>&#x0002B;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>6</mn></mrow></math></span>。这一轮的价格影响需由情景给定或另行估计。</p>
-</section><section class="topic" id="example"><h2>联合尾部下的融资缺口</h2><div class="worked-example">
+</section><section class="topic" id="derivation"><h2>分轮清算和被迫出售</h2><p>设原融资额为 90，抵押品跌至 90，按跌后市值的 80% 最多可融资 72，资金缺口为 18。若卖出另一资产只能筹到 16，还差 2。假设这笔出售影响相关市场报价，抵押品重估后只剩 85。按同一 80% 放款比例，可支持的融资从 72 再降至 68，又多出 4 的补款需要。把原缺口、卖得现金和新增追保逐笔记账，第二轮待筹是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>18</mn><mo>&#x02212;</mo><mn>16</mn><mo>&#x0002B;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>6</mn></mrow></math></span>。这一轮的价格影响需由情景给定或另行估计。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 5.3.1</span> <span>联合尾部下的融资缺口</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <p>同一 1,000 日中，A、B 各有 50 个极端日，其中 20 日重合。压力日以市值 100 的资产融资 90，资产下跌 10%，折扣由 10% 升为 20%。估计在 A 到极端时 B 同时到极端的样本频率，再算压力后的可融资额和补款需求。</p>
@@ -56,14 +64,15 @@
 <p>最多得 17，仍有 1 的缺口。若售出会进一步压低共有抵押品，应按新价格再算融资额。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 尾部依赖、组合集中度与流动性反馈</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/financial-risk-credit-portfolio.html">3.2 信用组合损失与共同因子：比较相同边际违约概率下两笔贷款的独立违约与相关违约<span>金融风险管理 · 先修</span></a><a class="graph-neighbor" href="../lessons/financial-risk-liquidity.html">3.3 融资流动性、市场流动性与流动性缺口<span>金融风险管理 · 先修</span></a><a class="graph-neighbor" href="../lessons/financial-risk-stress.html">4.1 压力测试与联合情景<span>金融风险管理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/financial-risk-model-review.html">《金融风险管理》5.4 独立模型验证 (independent model validation)、模型限制 (model limitation) 与压力复核 (stress review)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>危机中仅把历史线性相关系数乘大为何不够？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>尾部共振可能与整体线性相关不同，且融资、折扣及处置反馈不包含在静态相关矩阵中。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 尾部依赖、组合集中度与流动性反馈</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/financial-risk-credit-portfolio.html">3.2 信用组合损失与共同因子：比较相同边际违约概率下两笔贷款的独立违约与相关违约<span>金融风险管理 · 先修</span></a><a class="graph-neighbor" href="../lessons/financial-risk-liquidity.html">3.3 融资流动性、市场流动性与流动性缺口<span>金融风险管理 · 先修</span></a><a class="graph-neighbor" href="../lessons/financial-risk-stress.html">4.1 压力测试与联合情景<span>金融风险管理 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/financial-risk-model-review.html">《金融风险管理》5.4 独立模型验证 (independent model validation)、模型限制 (model limitation) 与压力复核 (stress review)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/financial-risk-management.html#financial-risk-dependence-stress">金融风险管理 · 第 13 / 15 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/financial-risk-joint-backtesting.html"><span>上一节</span>5.2 覆盖率检验、穿越聚集与联合评分</a><a rel="next" href="../lessons/financial-risk-model-review.html"><span>下一节</span>5.4 独立模型验证、模型限制与压力复核</a></div></nav>
       </div>
     </article></main>
   </div>

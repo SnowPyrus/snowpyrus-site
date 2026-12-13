@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>5.1 逆问题、观测算子与 Tikhonov 正则化 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,23 +20,29 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
-      <details><summary>第 1 章 · 从守恒关系写模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-1.html"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="../lessons/mathematical-modeling-4-3.html"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 仿真怎样检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details><summary>第 4 章 · 从守恒方程到离散模型</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="../lessons/continuous-modeling-manufactured.html"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details open><summary>第 5 章 · 带观测的逆问题与预测检验</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#observation">观测算子与逆问题</a></li><li><a href="#regularization">Tikhonov 正则化与惩罚尺度</a></li><li><a href="#example">强弱观测方向的恢复</a></li><li><a href="#exercise">数据约束与先验约束</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 连续状态方程与守恒关系</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-1.html"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="../lessons/mathematical-modeling-4-3.html"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 数值核验与模型有效性检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details><summary>第 4 章 · 守恒离散与误差预算</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="../lessons/continuous-modeling-manufactured.html"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details open><summary>第 5 章 · 逆问题、参数校准与预测检验</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#observation">观测算子与逆问题</a></li><li><a href="#regularization">Tikhonov 正则化与惩罚尺度</a></li><li><a href="#example">例题 5.1.1　强弱观测方向的恢复</a></li><li><a href="#exercise">数据约束与先验约束</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>5.1</span> 带观测的逆问题与预测检验</p>
-        <h1>逆问题、观测算子与 Tikhonov 正则化</h1>
+        <p class="chapter-label">第 5 章　逆问题、参数校准与预测检验</p>
+        <h1><span class="section-number">5.1</span> 逆问题、观测算子与 Tikhonov 正则化</h1>
         <p class="translation" lang="en">(inverse problems, observation operators, and Tikhonov regularization)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/continuous-modeling-identifiability.html">《连续系统建模》2.3 灵敏度矩阵 (sensitivity matrix) 与参数可识别性 (parameter identifiability)</a></li><li><a href="../lessons/mathematics-3-7.html">《线性代数》5.1 奇异值分解 (singular value decomposition, SVD)</a></li></ul></section><p><strong>逆问题</strong>　逆问题（inverse problem）从部分、带噪观测反推状态或参数。先明确正模型如何把未知量映射成传感器能够测到的量，才能判断数据缺少了哪个方向的信息，以及正则化替它加入了什么假设。</p>
-<p>给定水箱初始状态，可以模拟传感器接下来会读到什么。反过来，只知道传感器读数时，可能有好几种初始状态都解释得通。要解这个问题，需要把观测如何产生写清楚。</p>
-<section class="topic" id="observation"><h2>观测算子与逆问题</h2><p>给定模型输入求输出，叫正问题 (forward problem)。用输出反推未知状态或参数，叫逆问题 (inverse problem)。观测算子 (observation operator) 把内部状态变成仪器可以测的量，例如在某个位置采样，或在一段时间内求平均。在反推初值的线性问题中，可以把演化与取样合成一个线性映射。</p>
+        <div class="lesson-intro"><p>逆问题（inverse problem）由部分或带噪观测反推系统状态或参数。观测模型规定未知量到传感器读数的映射。该映射是否为单射决定理想观测能否唯一确定未知量，映射对各方向的灵敏度则影响噪声在反演中的放大程度。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/continuous-modeling.html#chapter-5">第 5 章 · 逆问题、参数校准与预测检验</a><p>奇异值分解刻画观测误差在反演中的放大，正则化则在估计偏差与方差之间取舍。将校准参数的不确定性传递到新工况后，可借助独立观测和受控输入检验预测并改进辨识。</p></div><div class="prerequisite"><a href="../lessons/continuous-modeling-identifiability.html">2.3 灵敏度矩阵与参数可识别性</a><p>给定参数向量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi></mrow></math></span> 与可测输出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，灵敏度矩阵（sensitivity matrix）的各列表示输出对不同参数的局部变化率。若两列成比例，相应参数的影响就无法由一阶变化独立区分。估计环境温度与热阻时，改变加热功率可使两者产生不同的观测变化。</p>
+</div><div class="prerequisite"><a href="../lessons/mathematics-3-7.html">《线性代数》5.1 奇异值分解</a><p>任意实矩阵都具有奇异值分解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>U</mi><mi>&#x003A3;</mi><msup><mi>V</mi><mi>T</mi></msup></mrow></math></span>。正交矩阵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span> 和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span> 的列分别为右奇异向量和左奇异向量，矩形对角矩阵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A3;</mi></mrow></math></span> 中的非负奇异值（singular values）刻画对应输入方向的伸缩比例。最大奇异值等于单位输入所能达到的最大输出长度。</p>
+</div></details><section class="topic" id="observation"><h2>观测算子与逆问题</h2><p>给定模型输入求输出，叫正问题 (forward problem)。用输出反推未知状态或参数，叫逆问题 (inverse problem)。观测算子 (observation operator) 把内部状态变成仪器可以测的量，例如在某个位置采样，或在一段时间内求平均。在反推初值的线性问题中，可以把演化与取样合成一个线性映射。</p>
 <p>记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 为待估的状态向量，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 为整理到同一尺度的观测向量，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span> 为从状态到理想观测的线性映射矩阵，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math></span> 为观测扰动。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>x</mi></mrow></math></span> 表示把该映射作用于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>。观测可写成</p>
 <div class="math block">
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>b</mi><mo>&#x0003D;</mo><mi>A</mi><mi>x</mi><mo>&#x0002B;</mo><mi>&#x003B7;</mi></mrow></math>
@@ -55,7 +61,7 @@
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>A</mi><mo>&#x022A4;</mo></msup><mi>A</mi><mo>&#x0002B;</mo><mi>&#x003BB;</mi><mi>I</mi><mo stretchy="false">&#x00029;</mo><msub><mover accent="true"><mi>x</mi><mo>&#x0005E;</mo></mover><mi>&#x003BB;</mi></msub><mo>&#x0003D;</mo><msup><mi>A</mi><mo>&#x022A4;</mo></msup><mi>b</mi></mrow></math>
 </div>
 <p>这个方程有唯一解。对任一非零方向 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span>，矩阵在该方向的二次型是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02016;</mo><mi>A</mi><mi>v</mi><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup><mo>&#x0002B;</mo><mi>&#x003BB;</mi><mo>&#x02016;</mo><mi>v</mi><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup></mrow></math></span>，严格为正。所以矩阵正定 (positive definite)，目标也有唯一最小值。惩罚大小会改变解及拟合残差。若对状态有独立的非零参考值，也可惩罚它和参考值的差。 <a href="https://www.sintef.no/globalassets/project/evitameeting/2005/deconv.pdf">Hansen，反卷积与正则化</a></p>
-</section><section class="topic" id="example"><h2>强弱观测方向的恢复</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 5.1.1</span> <span>强弱观测方向的恢复</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -80,14 +86,16 @@
 <p>最小平方长度的零中心惩罚会把它设成 0。该分量没有出现在读数模型里，观测无法验证这个值。要验证它，需要增加有灵敏度的观测或独立的状态信息。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 逆问题、观测算子与 Tikhonov 正则化</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/continuous-modeling-identifiability.html">2.3 灵敏度矩阵与参数可识别性<span>连续系统建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-3-7.html">5.1 奇异值分解<span>线性代数 · 先修</span></a><button type="button" class="graph-neighbor" data-card="inverse-card">Tikhonov 正则化<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-inverse-error.html">《连续系统建模》5.2 正则化偏差 (regularization bias) 与噪声放大 (noise amplification)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>为什么正则化后的逆问题可以有唯一解，但实验本身仍可能无法区分某个方向上的状态？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>唯一性来自数据残差和惩罚共同构成的目标。某个方向如果不影响观测，该方向的估计由惩罚决定。实验能区分什么，需要另查观测算子的灵敏度或可识别性。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.1 逆问题、观测算子与 Tikhonov 正则化</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/continuous-modeling-identifiability.html">2.3 灵敏度矩阵与参数可识别性<span>连续系统建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-3-7.html">5.1 奇异值分解<span>线性代数 · 先修</span></a><button type="button" class="graph-neighbor" data-card="inverse-card">Tikhonov 正则化<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-inverse-error.html">《连续系统建模》5.2 正则化偏差 (regularization bias) 与噪声放大 (noise amplification)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/continuous-modeling.html#continuous-modeling-inverse">连续系统建模 · 第 11 / 14 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/continuous-modeling-errors.html"><span>上一节</span>4.3 误差分解、边界失配与模型验证</a><a rel="next" href="../lessons/continuous-modeling-inverse-error.html"><span>下一节</span>5.2 正则化偏差与噪声放大</a></div></nav>
+        <nav class="pagination" aria-label="路线阅读顺序" data-track="数学建模" hidden><p class="reading-order">路线 · <a href="../tracks/数学建模.html#continuous-modeling-inverse">数学建模 · 第 83 / 89 节</a> · 验证新场景中的预测</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/continuous-modeling-identifiability.html?track=%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1"><span>上一节</span>灵敏度矩阵与参数可识别性</a><a rel="next" href="../lessons/continuous-modeling-inverse-error.html?track=%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1"><span>下一节</span>正则化偏差与噪声放大</a></div></nav>
       </div>
     </article></main>
   </div>

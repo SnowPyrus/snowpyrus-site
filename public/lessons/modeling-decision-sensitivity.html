@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>5.4 情景敏感性、决策阈值与稳健性边界 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,23 +20,30 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/mathematical-modeling.html">建模方法与验证</a></h2>
-      <details><summary>第 1 章 · 从现实问题到模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-1.html"><span class="lesson-number">1.1</span><span>问题抽象与建模假设</span></a></li><li><a href="../lessons/modeling-objectives-criteria.html"><span class="lesson-number">1.2</span><span>评价标准与适用范围</span></a></li><li><a href="../lessons/mathematical-modeling-1-5.html"><span class="lesson-number">1.3</span><span>量纲分析与无量纲化</span></a></li></ol></details><details><summary>第 2 章 · 从基线到经验模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-2.html"><span class="lesson-number">2.1</span><span>离散时间模型</span></a></li><li><a href="../lessons/mathematical-modeling-1-3.html"><span class="lesson-number">2.2</span><span>模型拟合与残差</span></a></li><li><a href="../lessons/mathematical-modeling-1-4.html"><span class="lesson-number">2.3</span><span>实验设计与经验模型</span></a></li><li><a href="../lessons/modeling-baseline-outliers.html"><span class="lesson-number">2.4</span><span>基线模型与异常观测</span></a></li></ol></details><details><summary>第 3 章 · 怎样验证和比较</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-1.html"><span class="lesson-number">3.1</span><span>模型验证与灵敏度分析</span></a></li><li><a href="../lessons/mathematical-modeling-5-2.html"><span class="lesson-number">3.2</span><span>模型比较与建模报告</span></a></li><li><a href="../lessons/modeling-evidence-report.html"><span class="lesson-number">3.3</span><span>证据链与结果复核</span></a></li></ol></details><details><summary>第 4 章 · 从不确定性到综合项目</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-3.html"><span class="lesson-number">4.1</span><span>不确定性传播与稳健决策</span></a></li><li><a href="../lessons/mathematical-modeling-5-4.html"><span class="lesson-number">4.2</span><span>综合项目第一阶段与资源配置</span></a></li></ol></details><details open><summary>第 5 章 · 校准、验证与模型外推</summary><ol class="contents"><li><a href="../lessons/modeling-calibration-design.html"><span class="lesson-number">5.1</span><span>结构可辨识性、实际可辨识性与试验设计</span></a></li><li><a href="../lessons/modeling-discrepancy.html"><span class="lesson-number">5.2</span><span>模型偏差、观测误差与校准混淆</span></a></li><li><a href="../lessons/modeling-independent-validation.html"><span class="lesson-number">5.3</span><span>外部验证、验证域与外推</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>情景敏感性、决策阈值与稳健性边界</span></a></li><li><a href="../lessons/modeling-validation-dossier-mastery.html"><span class="lesson-number">5.5</span><span>服务成本与方案翻转</span></a></li><li><a href="../lessons/modeling-validation-dossier.html"><span class="lesson-number">5.6</span><span>验证论证与独立复核</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#threshold">成本交点与决策边界</a></li><li><a href="#robustness">参数扰动和结论稳定区间</a></li><li><a href="#example">三个工作量下的方案选择</a></li><li><a href="#exercise">阈值对成本结构的依赖</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/mathematical-modeling.html">建模方法与验证</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 建模目标、变量与量纲</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-1.html"><span class="lesson-number">1.1</span><span>问题抽象与建模假设</span></a></li><li><a href="../lessons/modeling-objectives-criteria.html"><span class="lesson-number">1.2</span><span>评价标准与适用范围</span></a></li><li><a href="../lessons/mathematical-modeling-1-5.html"><span class="lesson-number">1.3</span><span>量纲分析与无量纲化</span></a></li></ol></details><details><summary>第 2 章 · 状态递推、模型拟合与实验设计</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-2.html"><span class="lesson-number">2.1</span><span>离散时间模型</span></a></li><li><a href="../lessons/mathematical-modeling-1-3.html"><span class="lesson-number">2.2</span><span>模型拟合与残差</span></a></li><li><a href="../lessons/mathematical-modeling-1-4.html"><span class="lesson-number">2.3</span><span>实验设计与经验模型</span></a></li><li><a href="../lessons/modeling-baseline-outliers.html"><span class="lesson-number">2.4</span><span>基线模型与异常观测</span></a></li></ol></details><details><summary>第 3 章 · 模型验证、比较与证据记录</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-1.html"><span class="lesson-number">3.1</span><span>模型验证与灵敏度分析</span></a></li><li><a href="../lessons/mathematical-modeling-5-2.html"><span class="lesson-number">3.2</span><span>模型比较与建模报告</span></a></li><li><a href="../lessons/modeling-evidence-report.html"><span class="lesson-number">3.3</span><span>证据链与结果复核</span></a></li></ol></details><details><summary>第 4 章 · 不确定性传播与资源配置</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-3.html"><span class="lesson-number">4.1</span><span>不确定性传播与稳健决策</span></a></li><li><a href="../lessons/mathematical-modeling-5-4.html"><span class="lesson-number">4.2</span><span>综合项目第一阶段与资源配置</span></a></li></ol></details><details open><summary>第 5 章 · 校准、验证与模型外推</summary><ol class="contents"><li><a href="../lessons/modeling-calibration-design.html"><span class="lesson-number">5.1</span><span>结构可辨识性、实际可辨识性与试验设计</span></a></li><li><a href="../lessons/modeling-discrepancy.html"><span class="lesson-number">5.2</span><span>模型偏差、观测误差与校准混淆</span></a></li><li><a href="../lessons/modeling-independent-validation.html"><span class="lesson-number">5.3</span><span>外部验证、验证域与外推</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.4</span><span>情景敏感性、决策阈值与稳健性边界</span></a></li><li><a href="../lessons/modeling-validation-dossier-mastery.html"><span class="lesson-number">5.5</span><span>服务成本与方案翻转</span></a></li><li><a href="../lessons/modeling-validation-dossier.html"><span class="lesson-number">5.6</span><span>验证论证与独立复核</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#threshold">成本交点与决策边界</a></li><li><a href="#robustness">参数扰动和结论稳定区间</a></li><li><a href="#example">例题 5.4.1　三个工作量下的方案选择</a></li><li><a href="#exercise">阈值对成本结构的依赖</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>5.4</span> 校准、验证与模型外推</p>
-        <h1>情景敏感性、决策阈值与稳健性边界</h1>
+        <p class="chapter-label">第 5 章　校准、验证与模型外推</p>
+        <h1><span class="section-number">5.4</span> 情景敏感性、决策阈值与稳健性边界</h1>
         <p class="translation" lang="en">(scenario sensitivity, decision thresholds, and robustness boundaries)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/modeling-independent-validation.html">《建模方法与验证》5.3 外部验证 (external validation)、验证域 (validation domain) 与外推 (extrapolation)</a></li><li><a href="../lessons/mathematical-modeling-5-3.html">《建模方法与验证》4.1 不确定性传播 (uncertainty propagation) 与稳健决策 (robust decision-making)</a></li></ul></section><p><strong>决策灵敏度</strong>　决策灵敏度（decision sensitivity）关心输入变化何时会改变所选行动。两种方案的预测时间都可能对同一参数敏感，但若它们同向等量改变，方案的优劣次序仍可保持不变。</p>
-<p>为打印服务加开一台设备，需要多付启动成本，却可以降低每份材料的平均处理成本。工作量小时可能适合维持原设备，工作量大时另一种方案可能更便宜。接下来求出哪一项条件跨过去以后，方案的排序就会变。</p>
-<section class="topic" id="threshold"><h2>成本交点与决策边界</h2><div class="formal definition">
+        <div class="lesson-intro"><p>决策灵敏度（decision sensitivity）考察输入或参数变化引起的最优方案变更。比较固定成本与单位成本均不同的两种服务方案时，成本差为零的工作量是候选决策阈值。参数不确定时，应同时考察阈值的变动范围和两方案的可行性。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/mathematical-modeling.html#chapter-5">第 5 章 · 校准、验证与模型外推</a><p>参数可辨识性限制校准所能提供的信息，独立测量有助于区分模型偏差与观测误差。结合验证域、决策阈值与配对比较，可判定模型结论在新条件下的适用范围。</p></div><div class="prerequisite"><a href="../lessons/modeling-independent-validation.html">5.3 外部验证、验证域与外推</a><p>验证域（validation domain）描述已有证据覆盖的输入范围、对象、环境、测量程序和用途。新任务的单个输入落在原数值范围内，只说明该维度无需外推，不能保证材料、设备或行为机制也一致。</p>
+<p>以打印耗时为例，原设备与新设备在某一页数下的总耗时相同，仍可能同时存在准备时间和逐页用时的差异。跨设备验证须覆盖能够区分这两项影响的输入水平。</p>
+</div><div class="prerequisite"><a href="../lessons/mathematical-modeling-5-3.html">4.1 不确定性传播与稳健决策</a><p>不确定性传播（uncertainty propagation）研究输入、参数与随机工况的变化对模型输出的影响。安排打印工期时，准备时间和设备速度的取值范围决定可能的耗时，工况概率决定各耗时出现的可能性，超时与空闲的代价则决定预留时间的选择。</p>
+</div></details><section class="topic" id="threshold"><h2>成本交点与决策边界</h2><div class="formal definition">
 <h3><span class="statement-label">定义 5.4.1</span> <button type="button" class="term" data-card="threshold-card">决策阈值 (decision threshold)</button></h3>
 <p>决策阈值是让选择发生改变的临界条件。若两种方案都满足约束，且按成本选，成本差由正变负的位置就是一条选择边界。</p>
 </div>
@@ -56,7 +63,7 @@
 <p><strong>推导。</strong> 代入两个端点，得到最小差值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>50</mn><mo>&#x02212;</mo><mn>1.2</mn><mi>n</mi></mrow></math></span>，最大差值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>50</mn><mo>&#x02212;</mo><mn>0.8</mn><mi>n</mi></mrow></math></span>。在区间内部改变 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>，差值沿直线在这两个结果之间变化。因此，比较整个差值范围与 0 的位置，就能判断排序是否完全一致。</p>
 </div>
 <p>以整数工作量计，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 至多 41 时，甲在给定情景里都更便宜。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 至少 63 时，乙在给定情景里都更便宜。42 到 62 这一段需要知道甲的实际逐项成本才能选。把这些区间分开的条件是这个例子里的稳健性边界 (robustness boundary)。</p>
-</section><section class="topic" id="example"><h2>三个工作量下的方案选择</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 5.4.1</span> <span>三个工作量下的方案选择</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -108,14 +115,16 @@
 <p>乙比甲多付的启动成本变成 60 分，每追加一项可少付 1 分的逐项成本，所以需要 60 项才抵消固定成本差。低于 60 项时甲便宜，高于 60 项时乙便宜。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 情景敏感性、决策阈值与稳健性边界</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/modeling-independent-validation.html">5.3 外部验证、验证域与外推<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-3.html">4.1 不确定性传播与稳健决策<span>建模方法与验证 · 先修</span></a><button type="button" class="graph-neighbor" data-card="threshold-card">决策阈值<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/modeling-validation-dossier-mastery.html">《建模方法与验证》5.5 服务成本与方案翻转 (decision thresholds for service capacity)</a></li><li><a href="../lessons/modeling-validation-dossier.html">《建模方法与验证》5.6 验证论证 (validation argument) 与独立复核 (independent review)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>报告只说「工作量 50 项时应该加开设备」。你会查哪一项成本区间，怎样判断结论会不会换一个工况就翻转？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>固定 50 项，用有依据的成本范围重算乙减甲。整个范围若在零的一侧，排序一致。若范围跨过零，就要报告在哪些成本下选甲、哪些条件下选乙。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.4 情景敏感性、决策阈值与稳健性边界</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/modeling-independent-validation.html">5.3 外部验证、验证域与外推<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-3.html">4.1 不确定性传播与稳健决策<span>建模方法与验证 · 先修</span></a><button type="button" class="graph-neighbor" data-card="threshold-card">决策阈值<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/modeling-validation-dossier-mastery.html">《建模方法与验证》5.5 服务成本与方案翻转 (decision thresholds for service capacity)</a></li><li><a href="../lessons/modeling-validation-dossier.html">《建模方法与验证》5.6 验证论证 (validation argument) 与独立复核 (independent review)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/mathematical-modeling.html#modeling-decision-sensitivity">建模方法与验证 · 第 16 / 18 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/modeling-independent-validation.html"><span>上一节</span>5.3 外部验证、验证域与外推</a><a rel="next" href="../lessons/modeling-validation-dossier-mastery.html"><span>下一节</span>5.5 服务成本与方案翻转</a></div></nav>
+        <nav class="pagination" aria-label="路线阅读顺序" data-track="数学建模" hidden><p class="reading-order">路线 · <a href="../tracks/数学建模.html#modeling-decision-sensitivity">数学建模 · 第 79 / 89 节</a> · 核对数值误差并验证模型</p><p class="reading-transition"><strong>下一阶段 · 验证新场景中的预测</strong>用带有已知解的数值试验核对实现，再用独立工况评估模型预测。给出误差及不确定性预算、可复算记录和结论改变的条件。</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/mathematical-modeling-5-3.html?track=%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1"><span>上一节</span>不确定性传播与稳健决策</a><a rel="next" href="../lessons/mathematics-6-2.html?track=%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1"><span>下一节</span>梯度下降与学习率</a></div></nav>
       </div>
     </article></main>
   </div>

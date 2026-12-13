@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3.2 情景分析、尾部风险与方案比较 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,23 +20,30 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/stochastic-modeling.html">随机建模与仿真</a></h2>
-      <details><summary>第 1 章 · 随机输入与重复模拟</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-1.html"><span class="lesson-number">1.1</span><span>离散概率模型</span></a></li><li><a href="../lessons/stochastic-modeling-input-distributions.html"><span class="lesson-number">1.2</span><span>用到达间隔建立输入分布，比较经验分布与参数拟合、留出检验与抽样</span></a></li><li><a href="../lessons/mathematical-modeling-2-2.html"><span class="lesson-number">1.3</span><span>蒙特卡罗模拟与模拟误差</span></a></li><li><a href="../lessons/stochastic-modeling-mc-error.html"><span class="lesson-number">1.4</span><span>模拟重复、标准误与共同随机数</span></a></li></ol></details><details><summary>第 2 章 · 事件、队列与可靠性</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-4.html"><span class="lesson-number">2.1</span><span>随机过程与离散事件仿真</span></a></li><li><a href="../lessons/mathematical-modeling-2-5.html"><span class="lesson-number">2.2</span><span>状态转移、吸收状态与可靠性模型</span></a></li><li><a href="../lessons/stochastic-modeling-initialization.html"><span class="lesson-number">2.3</span><span>预热期与稳态输出分析</span></a></li></ol></details><details open><summary>第 3 章 · 随机环境下选方案</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-3.html"><span class="lesson-number">3.1</span><span>决策论与期望损失</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>情景分析、尾部风险与方案比较</span></a></li></ol></details><details><summary>第 4 章 · 高精度仿真与输出分析</summary><ol class="contents"><li><a href="../lessons/stochastic-modeling-variance-reduction.html"><span class="lesson-number">4.1</span><span>控制变量与分层抽样</span></a></li><li><a href="../lessons/stochastic-modeling-importance.html"><span class="lesson-number">4.2</span><span>重要性采样、似然比与罕见事件</span></a></li><li><a href="../lessons/stochastic-modeling-batch-means.html"><span class="lesson-number">4.3</span><span>批均值、初值偏差与自相关</span></a></li><li><a href="../lessons/stochastic-modeling-calibration.html"><span class="lesson-number">4.4</span><span>输入模型不确定性与仿真输出误差</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study.html"><span class="lesson-number">4.5</span><span>仿真实验设计与方案比较</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study-mastery.html"><span class="lesson-number">4.6</span><span>罕见事件的加权抽样</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#scenario-model">联合情景与备选决策</a></li><li><a href="#tail">尾部均值与条件风险价值</a></li><li><a href="#example">长期平均和极端成本的权衡</a></li><li><a href="#exercise">分位边界的部分概率</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/stochastic-modeling.html">随机建模与仿真</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 随机输入与独立重复模拟</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-1.html"><span class="lesson-number">1.1</span><span>离散概率模型</span></a></li><li><a href="../lessons/stochastic-modeling-input-distributions.html"><span class="lesson-number">1.2</span><span>用到达间隔建立输入分布，比较经验分布与参数拟合、留出检验与抽样</span></a></li><li><a href="../lessons/mathematical-modeling-2-2.html"><span class="lesson-number">1.3</span><span>蒙特卡罗模拟与模拟误差</span></a></li><li><a href="../lessons/stochastic-modeling-mc-error.html"><span class="lesson-number">1.4</span><span>模拟重复、标准误与共同随机数</span></a></li></ol></details><details><summary>第 2 章 · 离散事件仿真、排队与可靠性</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-4.html"><span class="lesson-number">2.1</span><span>随机过程与离散事件仿真</span></a></li><li><a href="../lessons/mathematical-modeling-2-5.html"><span class="lesson-number">2.2</span><span>状态转移、吸收状态与可靠性模型</span></a></li><li><a href="../lessons/stochastic-modeling-initialization.html"><span class="lesson-number">2.3</span><span>预热期与稳态输出分析</span></a></li></ol></details><details open><summary>第 3 章 · 随机决策与情景分析</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-3.html"><span class="lesson-number">3.1</span><span>决策论与期望损失</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>情景分析、尾部风险与方案比较</span></a></li></ol></details><details><summary>第 4 章 · 方差缩减与仿真输出分析</summary><ol class="contents"><li><a href="../lessons/stochastic-modeling-variance-reduction.html"><span class="lesson-number">4.1</span><span>控制变量与分层抽样</span></a></li><li><a href="../lessons/stochastic-modeling-importance.html"><span class="lesson-number">4.2</span><span>重要性采样、似然比与罕见事件</span></a></li><li><a href="../lessons/stochastic-modeling-batch-means.html"><span class="lesson-number">4.3</span><span>批均值、初值偏差与自相关</span></a></li><li><a href="../lessons/stochastic-modeling-calibration.html"><span class="lesson-number">4.4</span><span>输入模型不确定性与仿真输出误差</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study.html"><span class="lesson-number">4.5</span><span>仿真实验设计与方案比较</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study-mastery.html"><span class="lesson-number">4.6</span><span>罕见事件的加权抽样</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#scenario-model">联合情景与备选决策</a></li><li><a href="#tail">尾部均值与条件风险价值</a></li><li><a href="#example">例题 3.2.1　长期平均和极端成本的权衡</a></li><li><a href="#exercise">分位边界的部分概率</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>3.2</span> 随机环境下选方案</p>
-        <h1>情景分析、尾部风险与方案比较</h1>
+        <p class="chapter-label">第 3 章　随机决策与情景分析</p>
+        <h1><span class="section-number">3.2</span> 情景分析、尾部风险与方案比较</h1>
         <p class="translation" lang="en">(scenario analysis, tail risk, and policy comparison)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-2-3.html">《随机建模与仿真》3.1 决策论 (decision theory) 与期望损失 (expected loss)</a></li><li><a href="../lessons/mathematics-5-11.html">《概率论》2.4 分位数 (quantile)、尾部概率 (tail probability) 与分位数损失 (quantile loss)</a></li><li><a href="../lessons/stochastic-modeling-mc-error.html">《随机建模与仿真》1.4 模拟重复 (simulation replication)、标准误 (standard error) 与共同随机数 (common random numbers)</a></li></ul></section><p><strong>情景模型</strong>　情景模型将需求、服务能力等相关输入放在同一可能环境中逐项列出。比较多个方案时，应让它们面对同一组情景与权重，否则成本差异可能主要来自各自遇到的环境难度。</p>
-<p>某个设备方案平日省钱，赶上大型活动时却可能积累严重延迟。比较方案时，可以先算长期平均损失，再问最糟的一小部分工况会损失多少。</p>
-<section class="topic" id="scenario-model"><h2>联合情景与备选决策</h2><p>情景分析 (scenario analysis) 根据问题划分工况，并记录每种工况的概率及各方案在其中的损失。要把多个情景合成长期平均，概率应覆盖全部情景且总和为 1。对概率缺乏依据的极端工况，可单独报告压力测试 (stress test) 的结果，并说明结论在不同概率假设下怎样变化。</p>
+        <div class="lesson-intro"><p>情景模型将需求、服务能力等相关输入组合为若干可能的运行环境。各方案在同一情景集合与概率权重下比较，才能区分方案差异与负荷差异。期望损失衡量平均表现，尾部平均损失则反映严重拥堵等不利情景的影响。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/stochastic-modeling.html#chapter-3">第 3 章 · 随机决策与情景分析</a><p>工况概率与条件损失共同确定行动的期望代价。以同一情景集合比较各方案的平均损失和尾部损失，可以识别极端工况对方案排序的影响。</p></div><div class="prerequisite"><a href="../lessons/mathematical-modeling-2-3.html">3.1 决策论与期望损失</a><p>随机决策要求在工况尚未确定时选择行动。期望损失（expected loss）按工况发生概率对各行动的条件损失加权。安排工期时，资源占用与超时惩罚对预留时间的影响方向相反，因此使期望损失最小的预留时间未必等于任务的平均耗时。</p>
+</div><div class="prerequisite"><a href="../lessons/mathematics-5-11.html">《概率论》2.4 分位数、尾部概率与分位数损失</a><p>设随机变量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 的分布函数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span>。对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0003C;</mo><mi>&#x003C4;</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math></span>，下分位数定义为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mi>&#x003C4;</mi></msub><mo>&#x0003D;</mo><mo>inf</mo><mo stretchy="false">&#x0007B;</mo><mi>x</mi><mi>:</mi><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mi>&#x003C4;</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span>。当分布函数发生跳跃时，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo stretchy="false">&#x00028;</mo><msub><mi>q</mi><mi>&#x003C4;</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 可以严格大于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi></mrow></math></span>。严格上尾概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0003E;</mo><msub><mi>q</mi><mi>&#x003C4;</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><msub><mi>q</mi><mi>&#x003C4;</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，包含端点的上尾概率还须加上 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0003D;</mo><msub><mi>q</mi><mi>&#x003C4;</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。</p>
+</div><div class="prerequisite"><a href="../lessons/stochastic-modeling-mc-error.html">1.4 模拟重复、标准误与共同随机数</a><p>独立重复（independent replication）是从规定初始条件出发，利用独立随机流完成的一次仿真运行。比较两种排队规则时，可让两者在同一天内处理相同的随机工作负荷，以日平均等待时间之差作为一项观测。不同运营日独立生成，同一日内两种方案的结果则允许相关。</p>
+</div></details><section class="topic" id="scenario-model"><h2>联合情景与备选决策</h2><p>情景分析 (scenario analysis) 根据问题划分工况，并记录每种工况的概率及各方案在其中的损失。要把多个情景合成长期平均，概率应覆盖全部情景且总和为 1。对概率缺乏依据的极端工况，可单独报告压力测试 (stress test) 的结果，并说明结论在不同概率假设下怎样变化。</p>
 <p>记 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 为情景编号，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 为情景数，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>j</mi></msub></mrow></math></span> 为第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 个情景的概率，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x02113;</mi><mi>j</mi></msub></mrow></math></span> 为某方案在该情景的损失。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span> 表示随机情景下的损失，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝔼</mi></mrow></math></span> 表示期望。该方案的期望损失为</p>
 <div class="math block">
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>𝔼</mi><mo stretchy="false">[</mo><mi>L</mi><mo stretchy="false">]</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></munderover><msub><mi>p</mi><mi>j</mi></msub><msub><mi>ℓ</mi><mi>j</mi></msub></mrow></math>
@@ -50,7 +57,7 @@
 </div>
 </div>
 <p>如果某个离散损失跨过了分位线，只取使尾部概率凑足的那部分。把该情景的概率全算进去会改变所比较的尾部大小。实际使用时可预先规定平均损失与尾部风险的优先级，例如先满足尾部上限，再比较期望损失。 <a href="https://sites.math.washington.edu/~rtr/papers/rtr187-CVaR2.pdf">Rockafellar 与 Uryasev，一般损失分布的条件风险价值</a></p>
-</section><section class="topic" id="example"><h2>长期平均和极端成本的权衡</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 3.2.1</span> <span>长期平均和极端成本的权衡</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -72,14 +79,15 @@
 <p>极端工况本身占 2%，从这一类各取 1% 已经足够。甲、乙的最坏 1% 的平均损失分别为 120 和 45。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 情景分析、尾部风险与方案比较</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-3.html">3.1 决策论与期望损失<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-11.html">2.4 分位数、尾部概率与分位数损失<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/stochastic-modeling-mc-error.html">1.4 模拟重复、标准误与共同随机数<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-3.html">4.1 不确定性传播与稳健决策<span>建模方法与验证 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="tail-risk-card">条件风险价值<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-pro-study.html">《随机建模与仿真》4.5 仿真实验设计 (simulation experiment design) 与方案比较 (policy comparison)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>为什么报告只写平均损失，可能让人忽略一个方案在大型活动时的表现？你会同时报告哪两种信息？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>极端工况概率较低，平均值会把较大的极端损失稀释。可以一起报告期望损失和事先规定尾部大小的平均损失，并说明尾部概率从什么证据获得。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 情景分析、尾部风险与方案比较</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-3.html">3.1 决策论与期望损失<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-11.html">2.4 分位数、尾部概率与分位数损失<span>概率论 · 先修</span></a><a class="graph-neighbor" href="../lessons/stochastic-modeling-mc-error.html">1.4 模拟重复、标准误与共同随机数<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-3.html">4.1 不确定性传播与稳健决策<span>建模方法与验证 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="tail-risk-card">条件风险价值<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-pro-study.html">《随机建模与仿真》4.5 仿真实验设计 (simulation experiment design) 与方案比较 (policy comparison)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/stochastic-modeling.html#stochastic-modeling-scenarios">随机建模与仿真 · 第 9 / 15 节</a></p><p class="reading-transition"><strong>下一章 · 方差缩减与仿真输出分析</strong>分层抽样与控制变量利用已知结构降低方差，重要性采样通过似然比估计罕见事件概率。输出分析进一步区分时间相关、输入参数估计和方案比较中的不确定性。</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/mathematical-modeling-2-3.html"><span>上一节</span>3.1 决策论与期望损失</a><a rel="next" href="../lessons/stochastic-modeling-variance-reduction.html"><span>下一节</span>4.1 控制变量与分层抽样</a></div></nav>
       </div>
     </article></main>
   </div>

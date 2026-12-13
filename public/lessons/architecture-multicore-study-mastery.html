@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>8.6 缓存行所有权与共享写入 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,22 +20,29 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/computer-organization.html">计算机组成原理</a></h2>
-      <details><summary>第 1 章 · 位、机器数与性能</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-1.html"><span class="lesson-number">1.1</span><span>二进制表示、补码与溢出</span></a></li><li><a href="../lessons/computer-organization-1-2.html"><span class="lesson-number">1.2</span><span>定点数、浮点数与舍入</span></a></li><li><a href="../lessons/computer-systems-2-5.html"><span class="lesson-number">1.3</span><span>执行时间、吞吐量与加速比</span></a></li></ol></details><details><summary>第 2 章 · 逻辑与时序电路</summary><ol class="contents"><li><a href="../lessons/computer-organization-2-1.html"><span class="lesson-number">2.1</span><span>逻辑门、布尔运算与组合电路</span></a></li><li><a href="../lessons/computer-systems-2-2.html"><span class="lesson-number">2.2</span><span>时序电路、寄存器与时钟</span></a></li><li><a href="../lessons/computer-organization-2-3.html"><span class="lesson-number">2.3</span><span>有限状态机与时序约束</span></a></li></ol></details><details><summary>第 3 章 · 指令集与汇编</summary><ol class="contents"><li><a href="../lessons/computer-organization-3-1.html"><span class="lesson-number">3.1</span><span>指令集架构与机器状态</span></a></li><li><a href="../lessons/computer-organization-3-2.html"><span class="lesson-number">3.2</span><span>指令编码、寻址与访存</span></a></li><li><a href="../lessons/computer-systems-2-6.html"><span class="lesson-number">3.3</span><span>汇编、栈帧与调用约定</span></a></li></ol></details><details><summary>第 4 章 · 处理器如何执行指令</summary><ol class="contents"><li><a href="../lessons/computer-organization-4-1.html"><span class="lesson-number">4.1</span><span>数据通路与控制单元</span></a></li><li><a href="../lessons/computer-systems-2-3.html"><span class="lesson-number">4.2</span><span>处理器流水线与指令吞吐</span></a></li><li><a href="../lessons/computer-organization-4-3.html"><span class="lesson-number">4.3</span><span>流水线冒险、转发与分支预测</span></a></li></ol></details><details><summary>第 5 章 · 存储层次与地址转换</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-4.html"><span class="lesson-number">5.1</span><span>内存层次结构、局部性与缓存</span></a></li><li><a href="../lessons/computer-organization-5-2.html"><span class="lesson-number">5.2</span><span>缓存映射、替换与写策略</span></a></li><li><a href="../lessons/computer-organization-5-3.html"><span class="lesson-number">5.3</span><span>主存、存储带宽与内存控制器</span></a></li><li><a href="../lessons/computer-organization-5-4.html"><span class="lesson-number">5.4</span><span>内存管理单元与地址转换缓存</span></a></li></ol></details><details><summary>第 6 章 · 设备、输入输出与互连</summary><ol class="contents"><li><a href="../lessons/computer-organization-6-1.html"><span class="lesson-number">6.1</span><span>内存映射 I/O、轮询与中断</span></a></li><li><a href="../lessons/computer-organization-6-2.html"><span class="lesson-number">6.2</span><span>直接内存访问与总线</span></a></li><li><a href="../lessons/computer-organization-6-3.html"><span class="lesson-number">6.3</span><span>设备延迟、存储设备与互连</span></a></li></ol></details><details><summary>第 7 章 · 多核与并行处理器</summary><ol class="contents"><li><a href="../lessons/computer-organization-7-1.html"><span class="lesson-number">7.1</span><span>多核处理器、共享内存与缓存一致性</span></a></li><li><a href="../lessons/computer-organization-7-2.html"><span class="lesson-number">7.2</span><span>单指令多数据与图形处理器</span></a></li><li><a href="../lessons/computer-organization-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与性能证据</span></a></li></ol></details><details open><summary>第 8 章 · 现代处理器设计与性能验证</summary><ol class="contents"><li><a href="../lessons/architecture-out-of-order.html"><span class="lesson-number">8.1</span><span>乱序执行、寄存器重命名与重排序缓冲区</span></a></li><li><a href="../lessons/architecture-cache-coherence.html"><span class="lesson-number">8.2</span><span>缓存一致性、MESI 协议与伪共享</span></a></li><li><a href="../lessons/architecture-memory-ordering.html"><span class="lesson-number">8.3</span><span>内存一致性模型、顺序一致性与内存屏障</span></a></li><li><a href="../lessons/architecture-performance-model.html"><span class="lesson-number">8.4</span><span>硬件性能计数、运算强度与 Roofline 模型</span></a></li><li><a href="../lessons/architecture-multicore-study.html"><span class="lesson-number">8.5</span><span>基准实验与归因</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">8.6</span><span>缓存行所有权与共享写入</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">缓存行所有权与共享写入</a></li><li><a href="#method">按缓存行投影的写者序列</a></li><li><a href="#mechanism">所有权交接下界与初始条件</a></li><li><a href="#example">例题 · 多核任务的调度与共享成本</a></li><li><a href="#exercise">练习 · 缓存行隔离后的开销</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/computer-organization.html">计算机组成原理</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 机器数表示与性能度量</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-1.html"><span class="lesson-number">1.1</span><span>二进制表示、补码与溢出</span></a></li><li><a href="../lessons/computer-organization-1-2.html"><span class="lesson-number">1.2</span><span>定点数、浮点数与舍入</span></a></li><li><a href="../lessons/computer-systems-2-5.html"><span class="lesson-number">1.3</span><span>执行时间、吞吐量与加速比</span></a></li></ol></details><details><summary>第 2 章 · 组合逻辑与时序电路</summary><ol class="contents"><li><a href="../lessons/computer-organization-2-1.html"><span class="lesson-number">2.1</span><span>逻辑门、布尔运算与组合电路</span></a></li><li><a href="../lessons/computer-systems-2-2.html"><span class="lesson-number">2.2</span><span>时序电路、寄存器与时钟</span></a></li><li><a href="../lessons/computer-organization-2-3.html"><span class="lesson-number">2.3</span><span>有限状态机与时序约束</span></a></li></ol></details><details><summary>第 3 章 · 指令集架构与汇编程序</summary><ol class="contents"><li><a href="../lessons/computer-organization-3-1.html"><span class="lesson-number">3.1</span><span>指令集架构与机器状态</span></a></li><li><a href="../lessons/computer-organization-3-2.html"><span class="lesson-number">3.2</span><span>指令编码、寻址与访存</span></a></li><li><a href="../lessons/computer-systems-2-6.html"><span class="lesson-number">3.3</span><span>汇编、栈帧与调用约定</span></a></li></ol></details><details><summary>第 4 章 · 处理器数据通路与流水线</summary><ol class="contents"><li><a href="../lessons/computer-organization-4-1.html"><span class="lesson-number">4.1</span><span>数据通路与控制单元</span></a></li><li><a href="../lessons/computer-systems-2-3.html"><span class="lesson-number">4.2</span><span>处理器流水线与指令吞吐</span></a></li><li><a href="../lessons/computer-organization-4-3.html"><span class="lesson-number">4.3</span><span>流水线冒险、转发与分支预测</span></a></li></ol></details><details><summary>第 5 章 · 存储层次与地址转换</summary><ol class="contents"><li><a href="../lessons/computer-systems-2-4.html"><span class="lesson-number">5.1</span><span>内存层次结构、局部性与缓存</span></a></li><li><a href="../lessons/computer-organization-5-2.html"><span class="lesson-number">5.2</span><span>缓存映射、替换与写策略</span></a></li><li><a href="../lessons/computer-organization-5-3.html"><span class="lesson-number">5.3</span><span>主存、存储带宽与内存控制器</span></a></li><li><a href="../lessons/computer-organization-5-4.html"><span class="lesson-number">5.4</span><span>内存管理单元与地址转换缓存</span></a></li></ol></details><details><summary>第 6 章 · 设备通信与输入输出</summary><ol class="contents"><li><a href="../lessons/computer-organization-6-1.html"><span class="lesson-number">6.1</span><span>内存映射 I/O、轮询与中断</span></a></li><li><a href="../lessons/computer-organization-6-2.html"><span class="lesson-number">6.2</span><span>直接内存访问与总线</span></a></li><li><a href="../lessons/computer-organization-6-3.html"><span class="lesson-number">6.3</span><span>设备延迟、存储设备与互连</span></a></li></ol></details><details><summary>第 7 章 · 多核与数据并行</summary><ol class="contents"><li><a href="../lessons/computer-organization-7-1.html"><span class="lesson-number">7.1</span><span>多核处理器、共享内存与缓存一致性</span></a></li><li><a href="../lessons/computer-organization-7-2.html"><span class="lesson-number">7.2</span><span>单指令多数据与图形处理器</span></a></li><li><a href="../lessons/computer-organization-7-3.html"><span class="lesson-number">7.3</span><span>综合练习与性能证据</span></a></li></ol></details><details open><summary>第 8 章 · 现代处理器设计与性能验证</summary><ol class="contents"><li><a href="../lessons/architecture-out-of-order.html"><span class="lesson-number">8.1</span><span>乱序执行、寄存器重命名与重排序缓冲区</span></a></li><li><a href="../lessons/architecture-cache-coherence.html"><span class="lesson-number">8.2</span><span>缓存一致性、MESI 协议与伪共享</span></a></li><li><a href="../lessons/architecture-memory-ordering.html"><span class="lesson-number">8.3</span><span>内存一致性模型、顺序一致性与内存屏障</span></a></li><li><a href="../lessons/architecture-performance-model.html"><span class="lesson-number">8.4</span><span>硬件性能计数、运算强度与 Roofline 模型</span></a></li><li><a href="../lessons/architecture-multicore-study.html"><span class="lesson-number">8.5</span><span>基准实验与归因</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">8.6</span><span>缓存行所有权与共享写入</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#concept">缓存行所有权与共享写入</a></li><li><a href="#method">按缓存行投影的写者序列</a></li><li><a href="#mechanism">所有权交接下界与初始条件</a></li><li><a href="#example">例题 8.6.1　多核任务的调度与共享成本</a></li><li><a href="#exercise">练习 · 缓存行隔离后的开销</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>8.6</span> 现代处理器设计与性能验证</p>
-        <h1>缓存行所有权与共享写入</h1>
+        <p class="chapter-label">第 8 章　现代处理器设计与性能验证</p>
+        <h1><span class="section-number">8.6</span> 缓存行所有权与共享写入</h1>
         <p class="translation" lang="en">(Cache-line ownership and shared writes)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/architecture-cache-coherence.html">《计算机组成原理》8.2 缓存一致性 (cache coherence)、MESI 协议 (MESI protocol) 与伪共享 (false sharing)</a></li><li><a href="../lessons/architecture-performance-model.html">《计算机组成原理》8.4 硬件性能计数 (hardware performance counter)、运算强度 (operational intensity) 与 Roofline 模型 (Roofline model)</a></li></ul></section><p><strong>写所有权</strong>　在采用失效式一致性协议的共享内存系统中，某核对缓存行的写入需要相应的排他权。同一核心连续多写同一行与多核心轮流修改该行，产生的写操作总数可以相等，行的权限迁移数却可能相差一个数量级。推理的对象应是每一条缓存行实际遇到的写者序列。</p>
-<section class="topic" id="concept"><h2>缓存行所有权与共享写入</h2><div class="formal definition">
+        <div class="lesson-intro"><p>在采用失效式一致性协议的共享内存系统中，核心写入缓存行前须取得相应的排他权。若无其他读者和驱逐，写权限的转移次数取决于该行初始归属及相邻两次写入是否来自不同核心。相同的写入总数可以对应不同的核间通信量。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/computer-organization.html#chapter-8">第 8 章 · 现代处理器设计与性能验证</a><p>乱序执行和缓存副本改变指令的内部执行过程，体系结构规定的提交次序与内存一致性模型约束程序可观察的结果。在此基础上，利用硬件计数、运算强度和对照实验区分计算、访存与共享写入的成本。</p></div><div class="prerequisite"><a href="../lessons/architecture-cache-coherence.html">8.2 缓存一致性、MESI 协议与伪共享</a><p>MESI 用修改、独占、共享和无效四种稳定状态描述某个缓存对一条缓存行的读写权限。协议必须协调多个缓存对同一行的副本，使获得写权的一方不会与仍可读旧副本的一方同时造成不相容的观察。跟踪对象是缓存行，因此同一行内不同字也会参与同一套权限交接。</p>
+</div><div class="prerequisite"><a href="../lessons/architecture-performance-model.html">8.4 硬件性能计数、运算强度与 Roofline 模型</a><p>Roofline 模型把一个计算核的工作量和某一存储层的传输量放在同一张图上。设浮点运算数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span>，经过所选边界的字节数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math></span>，运算强度（operational intensity）是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo>&#x0003D;</mo><mi>F</mi><mo>&#x0002F;</mo><mi>Q</mi></mrow></math></span>。在运算量相同的情况下，算法的数据复用不同，可以使 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math></span> 和可达到的吞吐上限显著不同。</p>
+</div></details><section class="topic" id="concept"><h2>缓存行所有权与共享写入</h2><div class="formal definition">
 <h3>定义 8.6.1</h3>
 <p>写所有权指某个核在一致性协议下可修改该缓存行的资格。一次进入可写状态后，在没有其他核争用时可连续写多次，所有权不必每次转移。</p>
 </div>
@@ -45,7 +52,7 @@
 <p><strong>模型局限</strong>　相同写者之间若插入其他核读取，就可能使原持有者降级，随后再次写入还需重新获取权限。缓存容量压力也可能造成驱逐。此时只用写者序列计算的交接数不足以还原全部一致性消息。实验应把每个地址映射到真实行号，区分首次获取、写者切换、只读共享及替换，再将预测与硬件事件对照。</p>
 </section><section class="topic" id="mechanism"><h2>所有权交接下界与初始条件</h2><p>将连续同一写者压成一段。AABB 变为 A、B，有两段，跨段一次；ABAB 则四段，跨段三次。从全无副本开始时第一次取得权限也有成本，但它不属于从一个现有写者移交给另一个写者。</p>
 <p>若 B 中间只读 A 正在写的行，状态也可能改变，后续 A 写还须重新取得许可，即使统计到的写者序列全是 A。因此应把“写者切换”注明为给定假设下的指标，同时说明读者与驱逐是否已控制。</p>
-</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>多核任务的调度与共享成本</span></h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 8.6.1</span> <span>多核任务的调度与共享成本</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <p>同一行已由 A 持有，无其他读者和驱逐。写者序列 AABB 与 ABAB 各写四次，需要几次核间所有权切换？</p>
@@ -56,20 +63,21 @@
 </section>
 </div>
 </section><section class="topic" id="exercise"><h2>练习 · 缓存行隔离后的开销</h2><section class="practice">
-<p>A 和 B 各写专用缓存行，各自行初始已由对应核持有，还会产生上述切换吗？</p>
+<p>两个核心 A、B 各写一条专用缓存行，初始各自持有自己的缓存行。若没有其他读者和驱逐，两核交替写入时还会发生写权限转移吗？</p>
 <details class="answer">
 <summary>查看解答</summary>
 <p>在给定假设下不会。汇总两个变量时可能发生新的读共享或所有权变化，应单独计算。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.6 缓存行所有权与共享写入</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/architecture-cache-coherence.html">8.2 缓存一致性、MESI 协议与伪共享<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/architecture-performance-model.html">8.4 硬件性能计数、运算强度与 Roofline 模型<span>计算机组成原理 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>为什么不能把写者切换数直接乘固定纳秒预测整段耗时？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>转换可能重叠、互连会争用，缓存层级和初态也会改变成本。模型需要与实测一起解释。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">8.6 缓存行所有权与共享写入</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/architecture-cache-coherence.html">8.2 缓存一致性、MESI 协议与伪共享<span>计算机组成原理 · 先修</span></a><a class="graph-neighbor" href="../lessons/architecture-performance-model.html">8.4 硬件性能计数、运算强度与 Roofline 模型<span>计算机组成原理 · 先修</span></a></div></div></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/computer-organization.html#architecture-multicore-study-mastery">计算机组成原理 · 第 28 / 28 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/architecture-multicore-study.html"><span>上一节</span>8.5 基准实验与归因</a></div></nav>
       </div>
     </article></main>
   </div>

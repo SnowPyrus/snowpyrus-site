@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>7.1 临界区不变式、锁顺序与内存可见性 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,22 +20,30 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/operating-systems.html">操作系统</a></h2>
-      <details><summary>第 1 章 · 程序如何向内核请求服务</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-1.html"><span class="lesson-number">1.1</span><span>进程、系统调用与运行环境</span></a></li><li><a href="../lessons/operating-systems-1-2.html"><span class="lesson-number">1.2</span><span>用户态、内核态与陷入</span></a></li><li><a href="../lessons/operating-systems-1-3.html"><span class="lesson-number">1.3</span><span>内核、保护边界与内核结构</span></a></li></ol></details><details><summary>第 2 章 · 进程、调度与实时性</summary><ol class="contents"><li><a href="../lessons/operating-systems-2-1.html"><span class="lesson-number">2.1</span><span>进程状态、创建与等待</span></a></li><li><a href="../lessons/computer-systems-3-5.html"><span class="lesson-number">2.2</span><span>调度、响应时间与资源限制</span></a></li><li><a href="../lessons/computer-systems-3-7.html"><span class="lesson-number">2.3</span><span>抢占、中断与实时调度</span></a></li></ol></details><details><summary>第 3 章 · 线程与同步</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-2.html"><span class="lesson-number">3.1</span><span>线程、并发与共享状态</span></a></li><li><a href="../lessons/operating-systems-3-2.html"><span class="lesson-number">3.2</span><span>互斥锁、条件变量与信号量</span></a></li><li><a href="../lessons/operating-systems-3-3.html"><span class="lesson-number">3.3</span><span>死锁、饥饿与活性</span></a></li><li><a href="../lessons/computer-systems-3-6.html"><span class="lesson-number">3.4</span><span>内存模型、先行发生与原子操作</span></a></li></ol></details><details><summary>第 4 章 · 虚拟内存与地址空间</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-3.html"><span class="lesson-number">4.1</span><span>虚拟内存、地址空间与分页</span></a></li><li><a href="../lessons/operating-systems-4-2.html"><span class="lesson-number">4.2</span><span>缺页、按需分配与页面置换</span></a></li><li><a href="../lessons/operating-systems-4-3.html"><span class="lesson-number">4.3</span><span>写时复制、内存映射与共享页</span></a></li></ol></details><details><summary>第 5 章 · 输入输出、文件与持久化</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-4.html"><span class="lesson-number">5.1</span><span>文件系统、文件描述符与持久化</span></a></li><li><a href="../lessons/operating-systems-5-2.html"><span class="lesson-number">5.2</span><span>阻塞、缓冲与设备完成</span></a></li><li><a href="../lessons/operating-systems-5-3.html"><span class="lesson-number">5.3</span><span>磁盘布局、页缓存与读写策略</span></a></li><li><a href="../lessons/operating-systems-5-4.html"><span class="lesson-number">5.4</span><span>日志、持久性与崩溃恢复</span></a></li></ol></details><details><summary>第 6 章 · 权限、隔离与虚拟化</summary><ol class="contents"><li><a href="../lessons/operating-systems-6-1.html"><span class="lesson-number">6.1</span><span>用户身份、访问权限与进程隔离</span></a></li><li><a href="../lessons/operating-systems-6-2.html"><span class="lesson-number">6.2</span><span>虚拟机、容器与资源配额</span></a></li><li><a href="../lessons/operating-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合练习与系统观测</span></a></li></ol></details><details open><summary>第 7 章 · 内核机制的测量和验证</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">7.1</span><span>临界区不变式、锁顺序与内存可见性</span></a></li><li><a href="../lessons/os-scheduler-accounting.html"><span class="lesson-number">7.2</span><span>调度延迟、响应时间与公平性</span></a></li><li><a href="../lessons/os-memory-faults.html"><span class="lesson-number">7.3</span><span>转换后备缓冲区、缺页开销与工作集</span></a></li><li><a href="../lessons/os-crash-consistency.html"><span class="lesson-number">7.4</span><span>崩溃一致性、持久化顺序与日志回放</span></a></li><li><a href="../lessons/os-kernel-lab-report.html"><span class="lesson-number">7.5</span><span>内核机制实验与事件归因</span></a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html"><span class="lesson-number">7.6</span><span>持久化顺序与可重复恢复</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">临界区不变式、锁顺序与内存可见性</a></li><li><a href="#method">保护集合、锁顺序与观察边界</a></li><li><a href="#mechanism">跨对象不变式的保持与发布</a></li><li><a href="#example">例题 · 转账操作的并发不变量</a></li><li><a href="#exercise">练习 · 相反方向转账时的锁序</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/operating-systems.html">操作系统</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 系统调用与内核结构</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-1.html"><span class="lesson-number">1.1</span><span>进程、系统调用与运行环境</span></a></li><li><a href="../lessons/operating-systems-1-2.html"><span class="lesson-number">1.2</span><span>用户态、内核态与陷入</span></a></li><li><a href="../lessons/operating-systems-1-3.html"><span class="lesson-number">1.3</span><span>内核、保护边界与内核结构</span></a></li></ol></details><details><summary>第 2 章 · 进程、调度与实时性</summary><ol class="contents"><li><a href="../lessons/operating-systems-2-1.html"><span class="lesson-number">2.1</span><span>进程状态、创建与等待</span></a></li><li><a href="../lessons/computer-systems-3-5.html"><span class="lesson-number">2.2</span><span>调度、响应时间与资源限制</span></a></li><li><a href="../lessons/computer-systems-3-7.html"><span class="lesson-number">2.3</span><span>抢占、中断与实时调度</span></a></li></ol></details><details><summary>第 3 章 · 线程与同步</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-2.html"><span class="lesson-number">3.1</span><span>线程、并发与共享状态</span></a></li><li><a href="../lessons/operating-systems-3-2.html"><span class="lesson-number">3.2</span><span>互斥锁、条件变量与信号量</span></a></li><li><a href="../lessons/operating-systems-3-3.html"><span class="lesson-number">3.3</span><span>死锁、饥饿与活性</span></a></li><li><a href="../lessons/computer-systems-3-6.html"><span class="lesson-number">3.4</span><span>内存模型、先行发生与原子操作</span></a></li></ol></details><details><summary>第 4 章 · 虚拟内存与地址空间</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-3.html"><span class="lesson-number">4.1</span><span>虚拟内存、地址空间与分页</span></a></li><li><a href="../lessons/operating-systems-4-2.html"><span class="lesson-number">4.2</span><span>缺页、按需分配与页面置换</span></a></li><li><a href="../lessons/operating-systems-4-3.html"><span class="lesson-number">4.3</span><span>写时复制、内存映射与共享页</span></a></li></ol></details><details><summary>第 5 章 · 输入输出、文件与持久化</summary><ol class="contents"><li><a href="../lessons/computer-systems-3-4.html"><span class="lesson-number">5.1</span><span>文件系统、文件描述符与持久化</span></a></li><li><a href="../lessons/operating-systems-5-2.html"><span class="lesson-number">5.2</span><span>阻塞、缓冲与设备完成</span></a></li><li><a href="../lessons/operating-systems-5-3.html"><span class="lesson-number">5.3</span><span>磁盘布局、页缓存与读写策略</span></a></li><li><a href="../lessons/operating-systems-5-4.html"><span class="lesson-number">5.4</span><span>日志、持久性与崩溃恢复</span></a></li></ol></details><details><summary>第 6 章 · 权限、隔离与虚拟化</summary><ol class="contents"><li><a href="../lessons/operating-systems-6-1.html"><span class="lesson-number">6.1</span><span>用户身份、访问权限与进程隔离</span></a></li><li><a href="../lessons/operating-systems-6-2.html"><span class="lesson-number">6.2</span><span>虚拟机、容器与资源配额</span></a></li><li><a href="../lessons/operating-systems-6-3.html"><span class="lesson-number">6.3</span><span>综合练习与系统观测</span></a></li></ol></details><details open><summary>第 7 章 · 内核机制的测量与验证</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">7.1</span><span>临界区不变式、锁顺序与内存可见性</span></a></li><li><a href="../lessons/os-scheduler-accounting.html"><span class="lesson-number">7.2</span><span>调度延迟、响应时间与公平性</span></a></li><li><a href="../lessons/os-memory-faults.html"><span class="lesson-number">7.3</span><span>转换后备缓冲区、缺页开销与工作集</span></a></li><li><a href="../lessons/os-crash-consistency.html"><span class="lesson-number">7.4</span><span>崩溃一致性、持久化顺序与日志回放</span></a></li><li><a href="../lessons/os-kernel-lab-report.html"><span class="lesson-number">7.5</span><span>内核机制实验与事件归因</span></a></li><li><a href="../lessons/os-kernel-lab-report-mastery.html"><span class="lesson-number">7.6</span><span>持久化顺序与可重复恢复</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#concept">临界区不变式、锁顺序与内存可见性</a></li><li><a href="#method">保护集合、锁顺序与观察边界</a></li><li><a href="#mechanism">跨对象不变式的保持与发布</a></li><li><a href="#example">例题 7.1.1　转账操作的并发不变量</a></li><li><a href="#exercise">练习 · 相反方向转账时的锁序</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>7.1</span> 内核机制的测量和验证</p>
-        <h1>临界区不变式、锁顺序与内存可见性</h1>
+        <p class="chapter-label">第 7 章　内核机制的测量与验证</p>
+        <h1><span class="section-number">7.1</span> 临界区不变式、锁顺序与内存可见性</h1>
         <p class="translation" lang="en">(Critical Section Invariants)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/operating-systems-3-2.html">《操作系统》3.2 互斥锁 (mutex)、条件变量 (condition variable) 与信号量 (semaphore)</a></li><li><a href="../lessons/operating-systems-3-3.html">《操作系统》3.3 死锁 (deadlock)、饥饿 (starvation) 与活性 (liveness)</a></li><li><a href="../lessons/computer-systems-3-6.html">《操作系统》3.4 内存模型 (memory model)、先行发生 (happens-before) 与原子操作 (atomic operation)</a></li></ul></section><p><strong>临界区契约</strong>　锁保护的是一组操作共同维护的性质。若读者和写者都在规定的锁下访问状态，就可以在进入、退出临界区的边界断言不变式。多个字段之间的关系往往比每个字段自身的取值更重要，这决定了哪些更新必须作为一组完成。</p>
-<section class="topic" id="concept"><h2>临界区不变式、锁顺序与内存可见性</h2><div class="formal definition">
+        <div class="lesson-intro"><p>临界区不变式规定共享状态在受保护操作的入口和出口必须满足的性质。若不变式涉及多个字段，写入者须保证关联修改整体可见，读取者也须在同一个一致的状态上检查这些字段。多把锁的获取顺序还会影响等待关系和进展。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/operating-systems.html#chapter-7">第 7 章 · 内核机制的测量与验证</a><p>内核行为的验证从可检查的条件出发，利用事件次序判断并发访问的正确性，利用等待与访存记录解释调度延迟和工作集开销。对持久化机制还需检验日志回放在恢复再次中断时能否保持一致性。</p></div><div class="prerequisite"><a href="../lessons/operating-systems-3-2.html">3.2 互斥锁、条件变量与信号量</a><p>互斥锁（mutex）串行化对共同状态的临界区访问。条件变量（condition variable）允许线程在某个谓词未满足时释放锁并等待变化。计数信号量（semaphore）维护可获取的许可数，释放许可可以先于后续获取发生。三种抽象保存的状态不同，不能只因都支持等待就互换。</p>
+</div><div class="prerequisite"><a href="../lessons/operating-systems-3-3.html">3.3 死锁、饥饿与活性</a><p>并发程序的安全性要求禁止的状态始终不可达，活性要求满足条件的请求最终取得进展。死锁是指一组执行者相互等待，因而均无法继续。饥饿是指系统仍在推进，但特定执行者持续得不到所需资源。区分二者需要检查等待关系和调度条件。</p>
+</div><div class="prerequisite"><a href="../lessons/computer-systems-3-6.html">3.4 内存模型、先行发生与原子操作</a><p>内存模型规定并发读写所允许的观察结果。先行发生（happens-before）关系由线程内的顺序与跨线程的同步关系经传递闭包得到。原子操作保证单次访问的不可分割性，若通过原子标志发布普通数据，还需建立从写入到读取的同步关系。</p>
+</div></details><section class="topic" id="concept"><h2>临界区不变式、锁顺序与内存可见性</h2><div class="formal definition">
 <h3>定义 7.1.1</h3>
 <p>临界区不变式应在对外可观察的同步边界成立。互斥防止冲突交错；对同一锁的释放和随后成功获得还建立相应内存可见性。多锁设计须统一取锁次序。</p>
 </div>
@@ -44,7 +52,7 @@
 <p>从账户 A 向 B 转账 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>，初态满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0002B;</mo><mi>B</mi><mo>&#x0003D;</mo><mi>S</mi></mrow></math></span>。只要资金充足，程序可先减 A 再加 B。两条写入之间单看内存，代数和暂为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x02212;</mo><mi>q</mi></mrow></math></span>；若规格要求持锁的其他读者只看前后状态，就必须让它们同样获得保护两个余额的锁，或使用能给出一致快照的协议。给每个字段单独加原子读写，仍不能自动形成对余额和的一次原子观察。</p>
 <p>若不同账户分别有锁，操作在获取两个账户锁时遵循固定全序，可避免这类交叉转账形成等待环。释放锁之前还应恢复余额与账务记录之间承诺的关系。调试读取若绕过同一同步协议，可能读到过渡状态，甚至违反语言的并发访问规则，不能用这种读数证明受保护的不变式已经失效。</p>
 </section><section class="topic" id="mechanism"><h2>跨对象不变式的保持与发布</h2><p>设可观察状态必须满足 A＋B=100。转出者可在持有两把锁时暂将 A 减 10 而 B 尚未加 10，因为遵守锁约定的读者此时无法看到中间态。若读者改成先锁 A 读完释放、再锁 B 读取，可能跨越一次完整转账拼出并不存在的快照。保护对象因而是两个余额构成的关系。</p>
-</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>转账操作的并发不变量</span></h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 7.1.1</span> <span>转账操作的并发不变量</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <p>A 有 60 元，B 有 40 元。写者同时持有两把账户锁，从 A 向 B 转 10 元，完成后释放锁。读者先锁 A、读取后立即释放，再锁 B、读取后释放。若两次读取恰好分处整笔转账前后，读者会算出多少？若读者也一次取得两把锁，又有哪些可能的结果？</p>
@@ -55,20 +63,21 @@
 </section>
 </div>
 </section><section class="topic" id="exercise"><h2>练习 · 相反方向转账时的锁序</h2><section class="practice">
-<p>另一线程从 B 向 A 转账，应先拿哪把锁？</p>
+<p>约定所有转账按账户编号从小到大拿锁，且 A 的编号小于 B。另一线程从 B 向 A 转账，应先拿哪把锁？</p>
 <details class="answer">
 <summary>查看解答</summary>
-<p>仍先拿编号较小者，再拿较大者。锁顺序依据静态编号，不随资金流向变化。</p>
+<p>先拿 A 的锁，再拿 B 的锁。锁顺序依据静态编号，不随资金流向变化。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.1 临界区不变式、锁顺序与内存可见性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/operating-systems-3-2.html">3.2 互斥锁、条件变量与信号量<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-3-3.html">3.3 死锁、饥饿与活性<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-6.html">3.4 内存模型、先行发生与原子操作<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/os-kernel-lab-report.html">《操作系统》7.5 内核机制实验 (kernel mechanism experiment) 与事件归因 (event attribution)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>锁保护的究竟是代码行还是数据约定？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>所有访问者都须遵守同一锁与数据的映射。只给写者加锁，任由读者绕开约定，既破坏一致观察也可能产生数据竞争。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.1 临界区不变式、锁顺序与内存可见性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/operating-systems-3-2.html">3.2 互斥锁、条件变量与信号量<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/operating-systems-3-3.html">3.3 死锁、饥饿与活性<span>操作系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-3-6.html">3.4 内存模型、先行发生与原子操作<span>操作系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/os-kernel-lab-report.html">《操作系统》7.5 内核机制实验 (kernel mechanism experiment) 与事件归因 (event attribution)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/operating-systems.html#os-concurrency-invariants">操作系统 · 第 21 / 26 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/operating-systems-6-3.html"><span>上一节</span>6.3 综合练习与系统观测</a><a rel="next" href="../lessons/os-scheduler-accounting.html"><span>下一节</span>7.2 调度延迟、响应时间与公平性</a></div></nav>
       </div>
     </article></main>
   </div>

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1.1 常微分方程模型 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,23 +20,30 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
-      <details open><summary>第 1 章 · 从守恒关系写模型</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="../lessons/mathematical-modeling-4-3.html"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 仿真怎样检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details><summary>第 4 章 · 从守恒方程到离散模型</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="../lessons/continuous-modeling-manufactured.html"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details><summary>第 5 章 · 带观测的逆问题与预测检验</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-inverse.html"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#rates">状态微分方程与温差驱动</a></li><li><a href="#solution">初始条件与指数衰减</a></li><li><a href="#example">十分钟后的温度预测</a></li><li><a href="#exercise">热时间常数与半衰时间</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details open><summary>第 1 章 · 连续状态方程与守恒关系</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="../lessons/mathematical-modeling-4-3.html"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 数值核验与模型有效性检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details><summary>第 4 章 · 守恒离散与误差预算</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="../lessons/continuous-modeling-manufactured.html"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details><summary>第 5 章 · 逆问题、参数校准与预测检验</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-inverse.html"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#rates">状态微分方程与温差驱动</a></li><li><a href="#solution">初始条件与指数衰减</a></li><li><a href="#example">例题 1.1.1　十分钟后的温度预测</a></li><li><a href="#exercise">热时间常数与半衰时间</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>1.1</span> 从守恒关系写模型</p>
-        <h1>常微分方程模型</h1>
+        <p class="chapter-label">第 1 章　连续状态方程与守恒关系</p>
+        <h1><span class="section-number">1.1</span> 常微分方程模型</h1>
         <p class="translation" lang="en">(ordinary differential equation models)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-1-2.html">《建模方法与验证》2.1 离散时间模型 (discrete-time model)</a></li><li><a href="../lessons/mathematical-modeling-1-5.html">《建模方法与验证》1.3 量纲分析 (dimensional analysis) 与无量纲化 (nondimensionalization)</a></li><li><a href="../lessons/mathematics-7-1.html">《微分方程与动力系统》1.1 常微分方程 (ordinary differential equation, ODE) 与初值问题 (initial value problem)</a></li></ul></section><p><strong>状态演化</strong>　常微分方程（ordinary differential equation）以状态当前的变化率描述连续时间演化。冷却模型选物体温度作为状态，把环境温度视为已知输入，在给定初始温度后预测一条随时间连续变化的温度曲线。</p>
-<p>热水刚放下时降温很快，后来越来越慢。与其规定每分钟都减同一个数，可以规定「当前温度与室温差得越多，降温越快」。这样写下的是温度在每一时刻的变化率。</p>
-<section class="topic" id="rates"><h2>状态微分方程与温差驱动</h2><div class="formal definition">
+        <div class="lesson-intro"><p>常微分方程（ordinary differential equation）以状态和外部输入确定连续时间系统的瞬时变化率。在恒温环境下的牛顿冷却模型中，物体温度为状态，降温速率与物体和环境的温差成正比。给定初始温度和冷却系数后，即可确定温度随时间的变化。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/continuous-modeling.html#chapter-1">第 1 章 · 连续状态方程与守恒关系</a><p>温度和溶质量分别提供连续状态变量的实例。由温差或物质收支确定变化率，再结合初始条件得到系统的时间演化。</p></div><div class="prerequisite"><a href="../lessons/mathematical-modeling-1-2.html">《建模方法与验证》2.1 离散时间模型</a><p>离散时间模型（discrete-time model）在规定时点记录系统状态，用递推方程表示相邻状态的关系。在任务队列中，期末积压量等于期初积压量加当期到达量再减实际完成量。实际完成量取决于设备容量，以及新到任务在本期能否接受处理。</p>
+</div><div class="prerequisite"><a href="../lessons/mathematical-modeling-1-5.html">《建模方法与验证》1.3 量纲分析与无量纲化</a><p>量纲（dimension）描述物理量的性质，单位规定计量尺度。模型关系应满足量纲一致性，单位换算后所表示的物理结果应当不变。例如，打印速度以页每秒表示时，页数除以速度得到逐页处理的总秒数，固定准备时间须换算到相同单位后相加。</p>
+</div><div class="prerequisite"><a href="../lessons/mathematics-7-1.html">《微分方程与动力系统》1.1 常微分方程与初值问题</a><p>常微分方程（ordinary differential equation）规定未知函数与其导数之间的关系。一阶初值问题 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>y</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>y</mi><mn>0</mn></msub></mrow></math></span> 把瞬时变化规则与初始状态结合起来。解必须在指定时间区间内满足方程，并取得给定初值。</p>
+</div></details><section class="topic" id="rates"><h2>状态微分方程与温差驱动</h2><div class="formal definition">
 <h3><span class="statement-label">定义 1.1.1</span> <button type="button" class="term" data-card="ode-card">常微分方程 (ordinary differential equation, ODE)</button></h3>
 <p>当未知量是一个自变量的函数，用它的导数与现有状态、外部输入建立等式，就得到常微分方程模型。给定初始时刻的状态后，可用方程求此后可能的演变。</p>
 </div>
@@ -51,7 +58,7 @@
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>T</mi><mi>a</mi></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>T</mi><mn>0</mn></msub><mo>&#x02212;</mo><msub><mi>T</mi><mi>a</mi></msub><mo stretchy="false">&#x00029;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>k</mi><mi>t</mi></mrow></msup></mrow></math>
 </div>
 <p>验证时先把 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 代回，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mn>0</mn></msub></mrow></math></span>。再求导，常数室温不变，指数项乘上 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>k</mi></mrow></math></span>，刚好等于右边所需的负系数乘温差。这个模型假设水内部温度近似均匀，环境温度和系数在考察期间可视为常数。</p>
-</section><section class="topic" id="example"><h2>十分钟后的温度预测</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 1.1.1</span> <span>十分钟后的温度预测</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -72,14 +79,16 @@
 <p>此时温差从 60 变成 30。指数因子等于二分之一，因此时间为自然对数 2 除以 0.1，约 6.93 分钟。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 常微分方程模型</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-2.html">2.1 离散时间模型<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-5.html">1.3 量纲分析与无量纲化<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-7-1.html">1.1 常微分方程与初值问题<span>微分方程与动力系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/continuous-modeling-forward-validation-mastery.html">5.4 借助受控输入区分参数<span>连续系统建模 · 正文引用</span></a><button type="button" class="graph-neighbor" data-card="ode-card">常微分方程模型<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-balance.html">《连续系统建模》1.2 守恒方程 (conservation equation) 与源汇项 (source and sink terms)</a></li><li><a href="../lessons/mathematical-modeling-4-2.html">《连续系统建模》2.1 耦合方程组 (coupled system of equations) 与参数估计 (parameter estimation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>为什么同一个冷却方程能描述从 80 摄氏度出发和从 60 摄氏度出发的两条曲线？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>方程规定当下温差对应的变化率。出发点由各自的初始温度选择，因而后面的温差和曲线会不同。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.1 常微分方程模型</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-2.html">2.1 离散时间模型<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-5.html">1.3 量纲分析与无量纲化<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-7-1.html">1.1 常微分方程与初值问题<span>微分方程与动力系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/continuous-modeling-forward-validation-mastery.html">5.4 借助受控输入区分参数<span>连续系统建模 · 正文引用</span></a><button type="button" class="graph-neighbor" data-card="ode-card">常微分方程模型<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-balance.html">《连续系统建模》1.2 守恒方程 (conservation equation) 与源汇项 (source and sink terms)</a></li><li><a href="../lessons/mathematical-modeling-4-2.html">《连续系统建模》2.1 耦合方程组 (coupled system of equations) 与参数估计 (parameter estimation)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/continuous-modeling.html#mathematical-modeling-4-1">连续系统建模 · 第 1 / 14 节</a></p><div class="lesson-neighbors"><a rel="next" href="../lessons/continuous-modeling-balance.html"><span>下一节</span>1.2 守恒方程与源汇项</a></div></nav>
+        <nav class="pagination" aria-label="路线阅读顺序" data-track="数学建模" hidden><p class="reading-order">路线 · <a href="../tracks/数学建模.html#mathematical-modeling-4-1">数学建模 · 第 31 / 89 节</a> · 给不同问题选对模型</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/mathematics-7-1.html?track=%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1"><span>上一节</span>用变化率建立微分方程</a><a rel="next" href="../lessons/mathematics-3-6.html?track=%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1"><span>下一节</span>特征值与特征向量</a></div></nav>
       </div>
     </article></main>
   </div>

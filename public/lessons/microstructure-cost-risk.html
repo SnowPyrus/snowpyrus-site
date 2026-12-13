@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>5.3 执行成本模型、不确定性与基准敏感性 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,28 +20,35 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/market-microstructure.html">金融市场微观结构</a></h2>
-      <details><summary>第 1 章 · 一笔交易怎样发生</summary><ol class="contents"><li><a href="../lessons/microstructure-participants.html"><span class="lesson-number">1.1</span><span>经纪商、做市商与交易场所</span></a></li><li><a href="../lessons/microstructure-orders.html"><span class="lesson-number">1.2</span><span>市价单、限价单与有效期</span></a></li></ol></details><details><summary>第 2 章 · 订单簿与市场设计</summary><ol class="contents"><li><a href="../lessons/microstructure-order-book.html"><span class="lesson-number">2.1</span><span>限价订单簿、价格–时间优先与部分成交</span></a></li><li><a href="../lessons/microstructure-venue-design.html"><span class="lesson-number">2.2</span><span>连续竞价、集合竞价与报价驱动市场</span></a></li></ol></details><details><summary>第 3 章 · 流动性与价格发现</summary><ol class="contents"><li><a href="../lessons/microstructure-liquidity.html"><span class="lesson-number">3.1</span><span>买卖价差、深度与价格冲击</span></a></li><li><a href="../lessons/microstructure-price-discovery.html"><span class="lesson-number">3.2</span><span>价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险</span></a></li></ol></details><details><summary>第 4 章 · 执行评估、清算与控制</summary><ol class="contents"><li><a href="../lessons/microstructure-execution-cost.html"><span class="lesson-number">4.1</span><span>有效价差、执行缺口与成交基准</span></a></li><li><a href="../lessons/microstructure-posttrade.html"><span class="lesson-number">4.2</span><span>清算、交收与交收风险</span></a></li><li><a href="../lessons/microstructure-venue-case.html"><span class="lesson-number">4.3</span><span>市场设计与交易质量</span></a></li></ol></details><details open><summary>第 5 章 · 订单数据与执行研究</summary><ol class="contents"><li><a href="../lessons/microstructure-event-reconstruction.html"><span class="lesson-number">5.1</span><span>订单事件、时间对齐与盘口重建</span></a></li><li><a href="../lessons/microstructure-impact-identification.html"><span class="lesson-number">5.2</span><span>暂时冲击、持久冲击与选择偏差</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>执行成本模型、不确定性与基准敏感性</span></a></li><li><a href="../lessons/microstructure-professional-study.html"><span class="lesson-number">5.4</span><span>成交研究底稿与测量偏差复核</span></a></li><li><a href="../lessons/microstructure-professional-study-mastery.html"><span class="lesson-number">5.5</span><span>成交价差的时间分解</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">期望执行成本与等待风险</a></li><li><a href="#derivation">风险惩罚的量纲</a></li><li><a href="#example">立即成交与分批执行</a></li><li><a href="#exercise">风险偏好与最优安排</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/market-microstructure.html">金融市场微观结构</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 交易参与者与订单类型</summary><ol class="contents"><li><a href="../lessons/microstructure-participants.html"><span class="lesson-number">1.1</span><span>经纪商、做市商与交易场所</span></a></li><li><a href="../lessons/microstructure-orders.html"><span class="lesson-number">1.2</span><span>市价单、限价单与有效期</span></a></li></ol></details><details><summary>第 2 章 · 限价订单簿与竞价机制</summary><ol class="contents"><li><a href="../lessons/microstructure-order-book.html"><span class="lesson-number">2.1</span><span>限价订单簿、价格–时间优先与部分成交</span></a></li><li><a href="../lessons/microstructure-venue-design.html"><span class="lesson-number">2.2</span><span>连续竞价、集合竞价与报价驱动市场</span></a></li></ol></details><details><summary>第 3 章 · 市场流动性与价格发现</summary><ol class="contents"><li><a href="../lessons/microstructure-liquidity.html"><span class="lesson-number">3.1</span><span>买卖价差、深度与价格冲击</span></a></li><li><a href="../lessons/microstructure-price-discovery.html"><span class="lesson-number">3.2</span><span>价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险</span></a></li></ol></details><details><summary>第 4 章 · 执行质量、清算与交易控制</summary><ol class="contents"><li><a href="../lessons/microstructure-execution-cost.html"><span class="lesson-number">4.1</span><span>有效价差、执行缺口与成交基准</span></a></li><li><a href="../lessons/microstructure-posttrade.html"><span class="lesson-number">4.2</span><span>清算、交收与交收风险</span></a></li><li><a href="../lessons/microstructure-venue-case.html"><span class="lesson-number">4.3</span><span>市场设计与交易质量</span></a></li></ol></details><details open><summary>第 5 章 · 订单数据与执行成本研究</summary><ol class="contents"><li><a href="../lessons/microstructure-event-reconstruction.html"><span class="lesson-number">5.1</span><span>订单事件、时间对齐与盘口重建</span></a></li><li><a href="../lessons/microstructure-impact-identification.html"><span class="lesson-number">5.2</span><span>暂时冲击、持久冲击与选择偏差</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>执行成本模型、不确定性与基准敏感性</span></a></li><li><a href="../lessons/microstructure-professional-study.html"><span class="lesson-number">5.4</span><span>成交研究底稿与测量偏差复核</span></a></li><li><a href="../lessons/microstructure-professional-study-mastery.html"><span class="lesson-number">5.5</span><span>成交价差的时间分解</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#method">期望执行成本与等待风险</a></li><li><a href="#derivation">风险惩罚的量纲</a></li><li><a href="#example">例题 5.3.1　立即成交与分批执行</a></li><li><a href="#exercise">风险偏好与最优安排</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>5.3</span> 订单数据与执行研究</p>
-        <h1>执行成本模型、不确定性与基准敏感性</h1>
+        <p class="chapter-label">第 5 章　订单数据与执行成本研究</p>
+        <h1><span class="section-number">5.3</span> 执行成本模型、不确定性与基准敏感性</h1>
         <p class="translation" lang="en">(Execution Cost, Risk and Benchmark Choice)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/microstructure-impact-identification.html">《金融市场微观结构》5.2 暂时冲击 (temporary impact)、持久冲击 (permanent impact) 与选择偏差 (selection bias)</a></li><li><a href="../lessons/microstructure-execution-cost.html">《金融市场微观结构》4.1 有效价差 (effective spread)、执行缺口 (implementation shortfall) 与成交基准 (execution benchmark)</a></li></ul></section><p><strong>最优执行</strong>　最优执行（optimal execution）在给定期限内完成既定头寸调整，权衡立即交易引起的价差和冲击，与等待时继续暴露于市场所产生的成本不确定性。选得更慢或更快是否合适，取决于目标函数及其参数。</p>
-<section class="topic" id="method"><h2>期望执行成本与等待风险</h2><p>设总体执行成本随机为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span>，可用预先说明的目标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>C</mi><mo stretchy="false">]</mo><mo>&#x0002B;</mo><mi>&#x003BB;</mi><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 比较计划。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> 以元计，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 的单位为每元，选择反映对成本不确定性的定价。也可用明确的上尾约束。样本成本须注明决策价、到达价或 VWAP，改变基准会改变所含延迟成本。</p>
+        <div class="lesson-intro"><p>最优执行（optimal execution）在给定期限内完成既定头寸调整，权衡立即交易引起的价差和冲击，与等待时继续暴露于市场所产生的成本不确定性。选得更慢或更快是否合适，取决于目标函数及其参数。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/market-microstructure.html#chapter-5">第 5 章 · 订单数据与执行成本研究</a><p>按事件顺序重建订单簿和委托状态，是估计交易冲击与执行成本的基础。实证比较需要统一参照价格、观察窗口、订单样本及未成交部分的处理方法。</p></div><div class="prerequisite"><a href="../lessons/microstructure-impact-identification.html">5.2 暂时冲击、持久冲击与选择偏差</a><p>市场冲击（market impact）可以指成交周围观察到的有方向价格变动，也可以指在其他条件相同时该笔交易造成的价格变化。前者可从带时间戳的报价计算，后者还需给出没有该订单时价格本会如何演化的对照。</p>
+</div><div class="prerequisite"><a href="../lessons/microstructure-execution-cost.html">4.1 有效价差、执行缺口与成交基准</a><p>实施缺口（implementation shortfall）比较实际执行形成的财富与在决策时按基准价立即取得目标持仓的假想财富。其范围既包括已成交部分的价差与费用，也包括未完成目标留下的机会损益。</p>
+</div></details><section class="topic" id="method"><h2>期望执行成本与等待风险</h2><p>设总体执行成本随机为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span>，可用预先说明的目标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>C</mi><mo stretchy="false">]</mo><mo>&#x0002B;</mo><mi>&#x003BB;</mi><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 比较计划。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> 以元计，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 的单位为每元，选择反映对成本不确定性的定价。也可用明确的上尾约束。样本成本须注明决策价、到达价或成交量加权平均价（VWAP），改变基准会改变所含延迟成本。</p>
 <p><strong>无差异的风险权重</strong>　若目标为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi><mo>&#x0003D;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>C</mi><mo stretchy="false">]</mo><mo>&#x0002B;</mo><mi>&#x003BB;</mi><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，慢计划比快计划预计便宜 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>c</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 元，却多出 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>v</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 元平方的方差，则慢计划具有较小目标值的条件为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi><mo>&#x0003C;</mo><mi>&#x00394;</mi><mi>c</mi><mo>&#x0002F;</mo><mi>&#x00394;</mi><mi>v</mi></mrow></math></span>。因此 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 的单位是每元。改用标准差时阈值和惩罚系数的单位都必须调整。Almgren 与 Chriss 用这类权衡描述执行策略的效率前沿，交易量、波动和冲击函数共同决定可达的成本组合。<a href="https://doi.org/10.21314/JOR.2001.041">Almgren 与 Chriss 原文</a></p>
 </section><section class="topic" id="derivation"><h2>风险惩罚的量纲</h2><p>成本均值以元计，方差却是元平方。若把两者相加，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 的单位应为每元。把相同例子改用分报告时，均值扩大 100 倍、方差扩大 10000 倍，惩罚系数就得缩小为原来的百分之一，选择才不会因货币单位改变。找临界偏好时，可用「愿为减少一单位成本方差最多增加多少平均费用」解读两方案均值差与方差差的比值。</p>
-</section><section class="topic" id="example"><h2>立即成交与分批执行</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 5.3.1</span> <span>立即成交与分批执行</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
-<p>立即执行预计成本 12 元、方差 4；拆单成本 8 元、方差 25。取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi><mo>&#x0003D;</mo><mn>0.25</mn></mrow></math></span>。追加风险惩罚后应选哪种方案？求使两方案评分相同的风险偏好系数。</p>
+<p>立即执行与拆单的预计成本分别为 12 元、8 元，成本方差分别为 4 和 25，单位为元的平方。取风险惩罚系数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi><mo>&#x0003D;</mo><mn>0.25</mn></mrow></math></span>，单位为每元。追加风险惩罚后应选哪种方案？求使两方案评分相同的风险偏好系数。</p>
 </section>
 <section class="example-part">
 <h3>解答</h3>
@@ -56,14 +63,15 @@
 <p>评分为 12.4 和 10.5，拆单更低。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 执行成本模型、不确定性与基准敏感性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-impact-identification.html">5.2 暂时冲击、持久冲击与选择偏差<span>金融市场微观结构 · 先修</span></a><a class="graph-neighbor" href="../lessons/microstructure-execution-cost.html">4.1 有效价差、执行缺口与成交基准<span>金融市场微观结构 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/microstructure-professional-study.html">《金融市场微观结构》5.4 成交研究底稿 (execution study workbook) 与测量偏差复核 (measurement bias review)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>为何换成到达价基准后，执行评分可能改善但投资人没有多赚？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>决策到到达的价格移动被移出计算口径，最终付出的现金并未因此减少。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 执行成本模型、不确定性与基准敏感性</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-impact-identification.html">5.2 暂时冲击、持久冲击与选择偏差<span>金融市场微观结构 · 先修</span></a><a class="graph-neighbor" href="../lessons/microstructure-execution-cost.html">4.1 有效价差、执行缺口与成交基准<span>金融市场微观结构 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/microstructure-professional-study.html">《金融市场微观结构》5.4 成交研究底稿 (execution study workbook) 与测量偏差复核 (measurement bias review)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/market-microstructure.html#microstructure-cost-risk">金融市场微观结构 · 第 12 / 14 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/microstructure-impact-identification.html"><span>上一节</span>5.2 暂时冲击、持久冲击与选择偏差</a><a rel="next" href="../lessons/microstructure-professional-study.html"><span>下一节</span>5.4 成交研究底稿与测量偏差复核</a></div></nav>
       </div>
     </article></main>
   </div>

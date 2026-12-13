@@ -146,9 +146,10 @@ var { font-family: Georgia, var(--serif); }
   background: var(--paper);
   box-shadow: inset 0 -1px var(--line);
 }
-.chapter-label { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-bottom: .68rem; color: var(--muted); font-size: .86rem; line-height: 1.35; }
-.chapter-label span { background: var(--blue-soft); color: var(--blue-dark); border-radius: .27rem; padding: .22rem .41rem; font: 730 .87rem/1.1 var(--mono); }
+.chapter-label { margin-bottom: .65rem; color: var(--muted); font-size: .9rem; line-height: 1.45; }
 .lesson-header h1 { font: 800 clamp(1.9rem, 3.2vw, 3.05rem)/1.17 var(--serif); letter-spacing: -.025em; }
+.layout .lesson-header h1 { font-size: clamp(1.65rem, 2.85vw, 2.5rem); line-height: 1.3; letter-spacing: normal; }
+.section-number { margin-inline-end: .12em; font-family: Georgia, var(--serif); font-variant-numeric: lining-nums; }
 .lesson-header.overview-header { grid-template-columns: minmax(0, 1fr); }
 .translation { margin-top: .43rem; font: italic .94rem/1.45 Georgia, serif; overflow-wrap: anywhere; }
 .lesson-header .translation { color: var(--muted); }
@@ -168,11 +169,20 @@ var { font-family: Georgia, var(--serif); }
 .lesson-body { padding: clamp(1.45rem, 3.25vw, 3rem); overflow-wrap: break-word; }
 .lesson-body p + p { margin-top: .65rem; }
 .layout .lesson-body p + p { margin-top: .95rem; }
-.learning-goals { padding: .84rem 1rem; border-left: 3px solid var(--blue-accent); border-radius: 0 .42rem .42rem 0; box-shadow: inset 0 0 0 1px var(--line); }
-.learning-goals h2 { color: var(--blue-dark); font-size: .87rem; margin-bottom: .22rem; }
+.learning-goals { margin-top: .85rem; }
+.learning-goals > summary { width: fit-content; padding-block: .32rem; font-size: .9rem; font-weight: 500; }
+.learning-goals[open] { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.learning-goals > div { margin-top: .8rem; }
+.learning-goals > div > a { font-size: .92rem; font-weight: 650; overflow-wrap: anywhere; }
+.learning-goals .prerequisite { padding-top: .8rem; border-top: 1px solid var(--line); }
+.learning-goals a + p { margin-top: .35rem; }
 .learning-goals p { font-size: .94rem; }
+.reading-transition { font-size: .94rem; }
+.reading-transition strong { display: block; margin-bottom: .25rem; }
 .topic { margin-top: 2.2rem; }
-.layout .lesson-body > .topic { margin-top: clamp(2.35rem, 4.8vw, 3.25rem); }
+.layout .lesson-body > .topic { margin-top: clamp(1.85rem, 3.7vw, 2.6rem); }
+.layout .lesson-body > .learning-goals + .topic { margin-top: 1.4rem; }
+.layout .topic > h2 { font-size: clamp(1.26rem, 2vw, 1.56rem); }
 .topic > h2 { margin-bottom: .63rem; font: 800 clamp(1.38rem, 2.5vw, 1.9rem)/1.3 var(--serif); }
 .topic > p { margin-bottom: .75rem; }
 .home-reading { width: min(100% - 1.7rem, 52rem); margin: clamp(1.4rem, 4vw, 3rem) auto 4rem; }
@@ -306,7 +316,7 @@ var { font-family: Georgia, var(--serif); }
   padding-inline-end: .68rem;
   border-inline-end: 1px solid var(--line);
   color: var(--muted);
-  font: 700 .82rem/1.35 var(--sans);
+  font: 700 1.05rem/1.35 var(--serif);
   white-space: nowrap;
 }
 .example-section .worked-example { margin-block: .9rem 0; }
@@ -450,6 +460,8 @@ summary { cursor: pointer; color: var(--blue-dark); font-size: .95rem; font-weig
   .section-index ol { display: flex; flex-wrap: wrap; gap: .05rem .8rem; }
   .section-index a { min-height: 2rem; }
   .lesson-header, .lesson-body { padding: 1.18rem; }
+  .example-section .example-heading { display: grid; }
+  .example-section .example-kind { padding-inline-end: 0; border: 0; font-size: .95rem; }
   .topic { margin-top: 1.75rem; }
   .graph-neighbor, .presets button { min-height: 2.75rem; }
 }
@@ -458,6 +470,7 @@ summary { cursor: pointer; color: var(--blue-dark); font-size: .95rem; font-weig
   .header-inner { width: calc(100% - 1.25rem); gap: .45rem; }
   .header-links { gap: .4rem; }
   .lesson-header { grid-template-columns: minmax(0, 1fr); gap: .86rem; }
+  .layout .math.block math { font-size: clamp(1.05rem, 4.7vw, 1.18rem); }
   .hero-figure { max-width: 21rem; }
   .hero-figures, .decision-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-figures div + div { border: 0; padding: 0; }

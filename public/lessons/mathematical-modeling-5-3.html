@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>4.1 不确定性传播与稳健决策 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,23 +20,31 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/mathematical-modeling.html">建模方法与验证</a></h2>
-      <details><summary>第 1 章 · 从现实问题到模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-1.html"><span class="lesson-number">1.1</span><span>问题抽象与建模假设</span></a></li><li><a href="../lessons/modeling-objectives-criteria.html"><span class="lesson-number">1.2</span><span>评价标准与适用范围</span></a></li><li><a href="../lessons/mathematical-modeling-1-5.html"><span class="lesson-number">1.3</span><span>量纲分析与无量纲化</span></a></li></ol></details><details><summary>第 2 章 · 从基线到经验模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-2.html"><span class="lesson-number">2.1</span><span>离散时间模型</span></a></li><li><a href="../lessons/mathematical-modeling-1-3.html"><span class="lesson-number">2.2</span><span>模型拟合与残差</span></a></li><li><a href="../lessons/mathematical-modeling-1-4.html"><span class="lesson-number">2.3</span><span>实验设计与经验模型</span></a></li><li><a href="../lessons/modeling-baseline-outliers.html"><span class="lesson-number">2.4</span><span>基线模型与异常观测</span></a></li></ol></details><details><summary>第 3 章 · 怎样验证和比较</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-1.html"><span class="lesson-number">3.1</span><span>模型验证与灵敏度分析</span></a></li><li><a href="../lessons/mathematical-modeling-5-2.html"><span class="lesson-number">3.2</span><span>模型比较与建模报告</span></a></li><li><a href="../lessons/modeling-evidence-report.html"><span class="lesson-number">3.3</span><span>证据链与结果复核</span></a></li></ol></details><details open><summary>第 4 章 · 从不确定性到综合项目</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>不确定性传播与稳健决策</span></a></li><li><a href="../lessons/mathematical-modeling-5-4.html"><span class="lesson-number">4.2</span><span>综合项目第一阶段与资源配置</span></a></li></ol></details><details><summary>第 5 章 · 校准、验证与模型外推</summary><ol class="contents"><li><a href="../lessons/modeling-calibration-design.html"><span class="lesson-number">5.1</span><span>结构可辨识性、实际可辨识性与试验设计</span></a></li><li><a href="../lessons/modeling-discrepancy.html"><span class="lesson-number">5.2</span><span>模型偏差、观测误差与校准混淆</span></a></li><li><a href="../lessons/modeling-independent-validation.html"><span class="lesson-number">5.3</span><span>外部验证、验证域与外推</span></a></li><li><a href="../lessons/modeling-decision-sensitivity.html"><span class="lesson-number">5.4</span><span>情景敏感性、决策阈值与稳健性边界</span></a></li><li><a href="../lessons/modeling-validation-dossier-mastery.html"><span class="lesson-number">5.5</span><span>服务成本与方案翻转</span></a></li><li><a href="../lessons/modeling-validation-dossier.html"><span class="lesson-number">5.6</span><span>验证论证与独立复核</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#propagation">输入不确定性与输出分布</a></li><li><a href="#monte-carlo">蒙特卡罗超时概率</a></li><li><a href="#decision">决策损失与评价准则</a></li><li><a href="#example">最坏情景下的预留时间</a></li><li><a href="#exercise">有概率情景的期望损失</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/mathematical-modeling.html">建模方法与验证</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 建模目标、变量与量纲</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-1.html"><span class="lesson-number">1.1</span><span>问题抽象与建模假设</span></a></li><li><a href="../lessons/modeling-objectives-criteria.html"><span class="lesson-number">1.2</span><span>评价标准与适用范围</span></a></li><li><a href="../lessons/mathematical-modeling-1-5.html"><span class="lesson-number">1.3</span><span>量纲分析与无量纲化</span></a></li></ol></details><details><summary>第 2 章 · 状态递推、模型拟合与实验设计</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-2.html"><span class="lesson-number">2.1</span><span>离散时间模型</span></a></li><li><a href="../lessons/mathematical-modeling-1-3.html"><span class="lesson-number">2.2</span><span>模型拟合与残差</span></a></li><li><a href="../lessons/mathematical-modeling-1-4.html"><span class="lesson-number">2.3</span><span>实验设计与经验模型</span></a></li><li><a href="../lessons/modeling-baseline-outliers.html"><span class="lesson-number">2.4</span><span>基线模型与异常观测</span></a></li></ol></details><details><summary>第 3 章 · 模型验证、比较与证据记录</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-1.html"><span class="lesson-number">3.1</span><span>模型验证与灵敏度分析</span></a></li><li><a href="../lessons/mathematical-modeling-5-2.html"><span class="lesson-number">3.2</span><span>模型比较与建模报告</span></a></li><li><a href="../lessons/modeling-evidence-report.html"><span class="lesson-number">3.3</span><span>证据链与结果复核</span></a></li></ol></details><details open><summary>第 4 章 · 不确定性传播与资源配置</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>不确定性传播与稳健决策</span></a></li><li><a href="../lessons/mathematical-modeling-5-4.html"><span class="lesson-number">4.2</span><span>综合项目第一阶段与资源配置</span></a></li></ol></details><details><summary>第 5 章 · 校准、验证与模型外推</summary><ol class="contents"><li><a href="../lessons/modeling-calibration-design.html"><span class="lesson-number">5.1</span><span>结构可辨识性、实际可辨识性与试验设计</span></a></li><li><a href="../lessons/modeling-discrepancy.html"><span class="lesson-number">5.2</span><span>模型偏差、观测误差与校准混淆</span></a></li><li><a href="../lessons/modeling-independent-validation.html"><span class="lesson-number">5.3</span><span>外部验证、验证域与外推</span></a></li><li><a href="../lessons/modeling-decision-sensitivity.html"><span class="lesson-number">5.4</span><span>情景敏感性、决策阈值与稳健性边界</span></a></li><li><a href="../lessons/modeling-validation-dossier-mastery.html"><span class="lesson-number">5.5</span><span>服务成本与方案翻转</span></a></li><li><a href="../lessons/modeling-validation-dossier.html"><span class="lesson-number">5.6</span><span>验证论证与独立复核</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#propagation">输入不确定性与输出分布</a></li><li><a href="#monte-carlo">蒙特卡罗超时概率</a></li><li><a href="#decision">决策损失与评价准则</a></li><li><a href="#example">例题 4.1.1　最坏情景下的预留时间</a></li><li><a href="#exercise">有概率情景的期望损失</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>4.1</span> 从不确定性到综合项目</p>
-        <h1>不确定性传播与稳健决策</h1>
+        <p class="chapter-label">第 4 章　不确定性传播与资源配置</p>
+        <h1><span class="section-number">4.1</span> 不确定性传播与稳健决策</h1>
         <p class="translation" lang="en">(uncertainty propagation and robust decision-making)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-2-2.html">《随机建模与仿真》1.3 蒙特卡罗模拟 (Monte Carlo simulation) 与模拟误差 (Monte Carlo error)</a></li><li><a href="../lessons/mathematical-modeling-2-3.html">《随机建模与仿真》3.1 决策论 (decision theory) 与期望损失 (expected loss)</a></li><li><a href="../lessons/mathematical-modeling-5-1.html">《建模方法与验证》3.1 模型验证 (model validation) 与灵敏度分析 (sensitivity analysis)</a></li></ul></section><p><strong>不确定性传播</strong>　不确定性传播（uncertainty propagation）将输入条件、参数或随机工况的变化传到最终结果。给出可能范围、给各状态分配概率、规定决策者对超时的代价，是三项不同的信息。</p>
-<p>安排打印时间时，机器的准备时间和速度每天都会有些变化。即使同一个模型能预测平均用时，临近活动开始时还得决定预留多少分钟。我们可以先列出几种要考虑的工况，看每种工况会怎样改变预测与决定。</p>
-<section class="topic" id="propagation"><h2>输入不确定性与输出分布</h2><div class="formal definition">
+        <div class="lesson-intro"><p>不确定性传播（uncertainty propagation）研究输入、参数与随机工况的变化对模型输出的影响。安排打印工期时，准备时间和设备速度的取值范围决定可能的耗时，工况概率决定各耗时出现的可能性，超时与空闲的代价则决定预留时间的选择。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/mathematical-modeling.html#chapter-4">第 4 章 · 不确定性传播与资源配置</a><p>工况变化决定任务耗时的可能范围，概率与损失函数进一步决定时间预留方案。将完工期限和设备差异纳入并行作业模型，可比较不同资源分配的可行性和完成时间。</p></div><div class="prerequisite"><a href="../lessons/mathematical-modeling-2-2.html">《随机建模与仿真》1.3 蒙特卡罗模拟与模拟误差</a><p>蒙特卡罗方法（Monte Carlo method）通过随机抽样估计模型下的期望或事件概率。模拟打印任务时，每次根据工况概率生成耗时。各次耗时的平均值估计期望耗时，超过 95 秒的次数占比估计该期限下的超时概率。两种估计的抽样误差取决于相应输出的方差与独立重复次数。</p>
+</div><div class="prerequisite"><a href="../lessons/mathematical-modeling-2-3.html">《随机建模与仿真》3.1 决策论与期望损失</a><p>随机决策要求在工况尚未确定时选择行动。期望损失（expected loss）按工况发生概率对各行动的条件损失加权。安排工期时，资源占用与超时惩罚对预留时间的影响方向相反，因此使期望损失最小的预留时间未必等于任务的平均耗时。</p>
+</div><div class="prerequisite"><a href="../lessons/mathematical-modeling-5-1.html">3.1 模型验证与灵敏度分析</a><p>验证（validation）利用独立观测检验模型在预定用途下的误差，灵敏度分析（sensitivity analysis）则研究输入或参数变化对输出及决策的影响。</p>
+<p>在一次<a href="mathematical-modeling-1-4.html#example">打印实验</a>中，10 页与 30 页任务的平均耗时分别为 50 秒和 90 秒。线性插值得到 20 页的预测值为 70 秒。两次独立实测为 71 秒和 74 秒，第二次超出预定的 3 秒容差。检验这一偏差与分析每页用时变化的影响是两个不同的问题。</p>
+</div></details><section class="topic" id="propagation"><h2>输入不确定性与输出分布</h2><div class="formal definition">
 <h3><span class="statement-label">定义 4.1.1</span> <button type="button" class="term" data-card="uncertainty-card">不确定性传播 (uncertainty propagation)</button></h3>
 <p>不确定性传播根据输入、参数或模型的允许变化，得到输出可能怎样变化。用允许的区间可以求输出范围，有依据的情景概率则可用来计算某个事件发生的概率。</p>
 </div>
@@ -54,11 +62,11 @@
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo>&#x0002C;</mo><mi>T</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>b</mi><mo>&#x0002B;</mo><mn>4</mn><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>T</mi><mo>&#x02212;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math>
 </div>
 <p>4 这个系数表达这个场景对迟到的重视程度。决定使用它之前，要先和负责安排的人说清提前预留与超时各有什么代价。</p>
-</section><section class="topic" id="example"><h2>最坏情景下的预留时间</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 4.1.1</span> <span>最坏情景下的预留时间</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
-  <div><dt>已知</dt><dd>同一份任务在正常工况用 90 秒，在慢工况用 110 秒。可预留 95 秒或 115 秒。按前面的代价计算规则比较。</dd></div>
+  <div><dt>已知</dt><dd>同一份打印任务在正常工况用 90 秒，在慢工况用 110 秒。可预留 95 秒或 115 秒。每预留 1 秒计 1 分，每超时 1 秒另计 4 分。</dd></div>
   <div><dt>问题</dt><dd>算出四个代价。若选最坏结果较小的方案，应该预留多少秒？</dd></div>
 </dl>
 </section>
@@ -100,14 +108,16 @@
 <p>95 秒方案的平均代价为九成乘 95 加一成乘 155，得到 101。115 秒方案始终是 115。按平均代价会选 95 秒，并接受慢工况下的超时。题目假设的发生比例在这里影响决定。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 不确定性传播与稳健决策</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-2.html">1.3 蒙特卡罗模拟与模拟误差<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-3.html">3.1 决策论与期望损失<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-1.html">3.1 模型验证与灵敏度分析<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-5.html">3.5 区块自助法与依赖样本<span>统计学习 · 延伸</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-3-5.html">3.5 数据不确定性与模型不确定性<span>可信机器学习 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="uncertainty-card">不确定性传播<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-5-4.html">《建模方法与验证》4.2 综合项目第一阶段 (capstone project, first stage) 与资源配置 (resource allocation)</a></li><li><a href="../lessons/modeling-decision-sensitivity.html">《建模方法与验证》5.4 情景敏感性 (scenario sensitivity)、决策阈值 (decision threshold) 与稳健性边界 (robustness boundary)</a></li><li><a href="../lessons/stochastic-modeling-scenarios.html">《随机建模与仿真》3.2 情景分析 (scenario analysis)、尾部风险 (tail risk) 与方案比较 (policy comparison)</a></li><li><a href="../lessons/quantitative-research-8-4.html">《量化研究》8.4 压力测试 (stress testing) 与情景分析 (scenario analysis)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>你只知道打印用时在 90 到 110 秒之间。凭这个区间可以判断预留 115 秒能否覆盖所有允许情景吗？要计算预留 95 秒的超时概率，还需要什么？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>115 秒超过区间上界，覆盖了题设的所有允许用时。要算 95 秒的超时概率，还需要知道用时怎样分布，或有理由为各类工况估计出现比例。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 不确定性传播与稳健决策</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-2.html">1.3 蒙特卡罗模拟与模拟误差<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-3.html">3.1 决策论与期望损失<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-1.html">3.1 模型验证与灵敏度分析<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/statistical-learning-3-5.html">3.5 区块自助法与依赖样本<span>统计学习 · 延伸</span></a><a class="graph-neighbor" href="../lessons/trustworthy-ml-3-5.html">3.5 数据不确定性与模型不确定性<span>可信机器学习 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="uncertainty-card">不确定性传播<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-5-4.html">《建模方法与验证》4.2 综合项目第一阶段 (capstone project, first stage) 与资源配置 (resource allocation)</a></li><li><a href="../lessons/modeling-decision-sensitivity.html">《建模方法与验证》5.4 情景敏感性 (scenario sensitivity)、决策阈值 (decision threshold) 与稳健性边界 (robustness boundary)</a></li><li><a href="../lessons/stochastic-modeling-scenarios.html">《随机建模与仿真》3.2 情景分析 (scenario analysis)、尾部风险 (tail risk) 与方案比较 (policy comparison)</a></li><li><a href="../lessons/quantitative-research-8-4.html">《量化研究》8.4 压力测试 (stress testing) 与情景分析 (scenario analysis)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/mathematical-modeling.html#mathematical-modeling-5-3">建模方法与验证 · 第 11 / 18 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/modeling-evidence-report.html"><span>上一节</span>3.3 证据链与结果复核</a><a rel="next" href="../lessons/mathematical-modeling-5-4.html"><span>下一节</span>4.2 综合项目第一阶段与资源配置</a></div></nav>
+        <nav class="pagination" aria-label="路线阅读顺序" data-track="数学建模" hidden><p class="reading-order">路线 · <a href="../tracks/数学建模.html#mathematical-modeling-5-3">数学建模 · 第 78 / 89 节</a> · 核对数值误差并验证模型</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/modeling-independent-validation.html?track=%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1"><span>上一节</span>外部验证与外推</a><a rel="next" href="../lessons/modeling-decision-sensitivity.html?track=%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1"><span>下一节</span>决策的敏感性</a></div></nav>
       </div>
     </article></main>
   </div>

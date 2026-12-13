@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3.3 支配关系与 ε-约束法 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,23 +20,29 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
-      <details><summary>第 1 章 · 把离散选择变成约束</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details><summary>第 2 章 · 在网络上建模</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模、网络优化与分阶段决策</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details open><summary>第 3 章 · 互动决策与多目标权衡</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details><summary>第 4 章 · 大规模离散优化的建模与证书</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#epsilon">ε-约束法与指标上限</a></li><li><a href="#unsupported">非凸前沿的非支撑点</a></li><li><a href="#example">加权和遗漏的六分钟方案</a></li><li><a href="#exercise">时间上限与最优选择</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/discrete-modeling.html">离散与优化建模</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 整数变量、固定成本与任务指派</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-1.html"><span class="lesson-number">1.1</span><span>离散优化与整数规划</span></a></li><li><a href="../lessons/discrete-modeling-scheduling.html"><span class="lesson-number">1.2</span><span>指派问题、容量约束与可行性</span></a></li></ol></details><details><summary>第 2 章 · 最短路与网络流</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-2.html"><span class="lesson-number">2.1</span><span>图建模、网络优化与分阶段决策</span></a></li><li><a href="../lessons/discrete-modeling-flow.html"><span class="lesson-number">2.2</span><span>费用流与守恒约束</span></a></li><li><a href="../lessons/discrete-network-integrality.html"><span class="lesson-number">2.3</span><span>网络矩阵的全幺模性与整数流</span></a></li></ol></details><details open><summary>第 3 章 · 博弈均衡与多目标决策</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-3-3.html"><span class="lesson-number">3.1</span><span>博弈论与纳什均衡</span></a></li><li><a href="../lessons/mathematical-modeling-3-4.html"><span class="lesson-number">3.2</span><span>多目标优化与帕累托前沿</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.3</span><span>支配关系与 ε-约束法</span></a></li></ol></details><details><summary>第 4 章 · 整数优化的松弛、分解与最优性证明</summary><ol class="contents"><li><a href="../lessons/discrete-modeling-strong-formulations.html"><span class="lesson-number">4.1</span><span>混合整数规划、线性松弛与紧形式</span></a></li><li><a href="../lessons/discrete-modeling-cuts.html"><span class="lesson-number">4.2</span><span>有效不等式、分支定界与最优性差距</span></a></li><li><a href="../lessons/discrete-modeling-decomposition.html"><span class="lesson-number">4.3</span><span>Benders 分解、主问题与子问题</span></a></li><li><a href="../lessons/discrete-modeling-stress.html"><span class="lesson-number">4.4</span><span>实例族、可行性诊断与求解性能</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro.html"><span class="lesson-number">4.5</span><span>方案报告与可复核求解证书</span></a></li><li><a href="../lessons/discrete-modeling-capstone-pro-mastery.html"><span class="lesson-number">4.6</span><span>运输网络的最优性证书</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#epsilon">ε-约束法与指标上限</a></li><li><a href="#unsupported">非凸前沿的非支撑点</a></li><li><a href="#example">例题 3.3.1　加权和遗漏的六分钟方案</a></li><li><a href="#exercise">时间上限与最优选择</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>3.3</span> 互动决策与多目标权衡</p>
-        <h1>支配关系与 ε-约束法</h1>
+        <p class="chapter-label">第 3 章　博弈均衡与多目标决策</p>
+        <h1><span class="section-number">3.3</span> 支配关系与 ε-约束法</h1>
         <p class="translation" lang="en">(dominance and the epsilon-constraint method)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-3-4.html">《离散与优化建模》3.2 多目标优化 (multi-objective optimization) 与帕累托前沿 (Pareto frontier)</a></li><li><a href="../lessons/discrete-modeling-scheduling.html">《离散与优化建模》1.2 指派问题 (assignment problem)、容量约束 (capacity constraint) 与可行性 (feasibility)</a></li></ul></section><p><strong>约束式权衡</strong>　ε-约束法（epsilon-constraint method）保留一个需要优化的目标，将其他指标写成可调上限或下限。对不能任意拆分的离散方案，它能揭示线性加权和遗漏的折中选择。</p>
-<p>负责人要求 6 分钟内到达，同时希望尽量便宜。这时可以把时间上限直接写成约束。它还能找到一些用任意正权重加总都选不到的离散方案。</p>
-<section class="topic" id="epsilon"><h2>ε-约束法与指标上限</h2><div class="formal definition">
+        <div class="lesson-intro"><p>ε-约束法（epsilon-constraint method）保留一个优化目标，将其余指标转化为可调上限或下限。例如，在运输模型中最小化费用并逐步调整送达期限，可得到不同的非支配方案，其中某些离散方案无法通过正权重线性加权获得。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/discrete-modeling.html#chapter-3">第 3 章 · 博弈均衡与多目标决策</a><p>纳什均衡以各参与者的单方偏离检验策略组合，帕累托支配则比较多个评价指标下的可行方案。将次要目标转为可调约束，可进一步识别离散方案之间的折中关系。</p></div><div class="prerequisite"><a href="../lessons/mathematical-modeling-3-4.html">3.2 多目标优化与帕累托前沿</a><p>多目标决策（multiobjective decision making）同时评价成本、时间等多个指标。若方案 A 在每项指标上都不劣于 B，且至少一项严格优于 B，则称 A 支配 B。剔除被支配方案后，仍须引入偏好或额外约束才能在非支配方案中作出选择。</p>
+</div><div class="prerequisite"><a href="../lessons/discrete-modeling-scheduling.html">1.2 指派问题、容量约束与可行性</a><p>指派问题（assignment problem）将每个不可拆分的任务分配给允许的资源。在带容量约束的指派模型中，任务的唯一分配、资源容量和设备兼容性须同时满足。总工时不超过总容量只是可行的必要条件。</p>
+</div></details><section class="topic" id="epsilon"><h2>ε-约束法与指标上限</h2><div class="formal definition">
 <h3><span class="statement-label">定义 3.3.1</span> <button type="button" class="term" data-card="epsilon-card">ε-约束法 (epsilon-constraint method)</button></h3>
 <p>把一个目标留作要优化的指标，其他目标设上限或下限。用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 表示满足原条件的方案，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是成本，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是时间。<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></span>（读作 epsilon）表示允许的最大时间。现在选成本最低的方案，同时要求</p>
 <div class="math block">
@@ -50,7 +56,7 @@
 </div>
 <p><strong>前沿恢复</strong>　设某方案 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 在费用和时间上非支配。把时间上限设为它的时间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mi>j</mi></msub></mrow></math></span>，并在可行方案中最小化费用。如果存在另一个可行方案费用更低，它就会支配 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span>，与条件矛盾。因而 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 至少是一个最优解。若多个方案费用并列，可在第二层选时间最短以剔除弱支配点。扫描上限时只需在已有方案的时间值处检查，两个相邻可行时间之间没有新方案进入。</p>
 </section><section class="topic" id="unsupported"><h2>非凸前沿的非支撑点</h2><p>在离散问题中，前沿上的点可能落在两种极端取舍的连线外侧。即便每项目标都得互相牺牲，也可能没有任何固定权重能让某一项的加总分数最小。可以用不等式检验权重区间是否有交集。</p>
-</section><section class="topic" id="example"><h2>加权和遗漏的六分钟方案</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 3.3.1</span> <span>加权和遗漏的六分钟方案</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -71,14 +77,15 @@
 <p>3 分钟时无可行方案。5 分钟时选丙。8 分钟时三项都可行，选成本最低的甲。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 支配关系与 ε-约束法</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-4.html">3.2 多目标优化与帕累托前沿<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/discrete-modeling-scheduling.html">1.2 指派问题、容量约束与可行性<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-4.html">4.2 综合项目第一阶段与资源配置<span>建模方法与验证 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="epsilon-card">ε-约束法<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-3-4.html">《离散与优化建模》3.2 多目标优化 (multi-objective optimization) 与帕累托前沿 (Pareto frontier)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>对方说「越快越好，但必须在 15 分预算内」。你会把哪个指标留下作目标，给另一个指标加什么要求？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>把时间留下最小化，给成本加一个 15 分的上限。成本正好等于预算也可以参加比较。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.3 支配关系与 ε-约束法</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-4.html">3.2 多目标优化与帕累托前沿<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/discrete-modeling-scheduling.html">1.2 指派问题、容量约束与可行性<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-5-4.html">4.2 综合项目第一阶段与资源配置<span>建模方法与验证 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="epsilon-card">ε-约束法<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/mathematical-modeling-3-4.html">《离散与优化建模》3.2 多目标优化 (multi-objective optimization) 与帕累托前沿 (Pareto frontier)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/discrete-modeling.html#discrete-modeling-tradeoffs">离散与优化建模 · 第 8 / 14 节</a></p><p class="reading-transition"><strong>下一章 · 整数优化的松弛、分解与最优性证明</strong>有效不等式和分支定界逐步改进整数问题的界，主问题与子问题的分解利用决策层次降低求解难度。通过压力测试、最优性证书和残量网络检验，可分别判断可行性、目标值界和改进方向。</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/mathematical-modeling-3-4.html"><span>上一节</span>3.2 多目标优化与帕累托前沿</a><a rel="next" href="../lessons/discrete-modeling-strong-formulations.html"><span>下一节</span>4.1 混合整数规划、线性松弛与紧形式</a></div></nav>
       </div>
     </article></main>
   </div>

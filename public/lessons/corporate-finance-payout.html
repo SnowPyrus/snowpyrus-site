@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>4.1 股利、股份回购与代理问题 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,25 +20,31 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/corporate-finance.html">公司金融</a></h2>
-      <details><summary>第 1 章 · 企业怎样取得并使用资金</summary><ol class="contents"><li><a href="../lessons/corporate-finance-statements.html"><span class="lesson-number">1.1</span><span>财务报表、资产与负债</span></a></li><li><a href="../lessons/corporate-finance-operating.html"><span class="lesson-number">1.2</span><span>经营现金流、资本性支出与自由现金流</span></a></li></ol></details><details><summary>第 2 章 · 项目应该怎样比较</summary><ol class="contents"><li><a href="../lessons/corporate-finance-incremental.html"><span class="lesson-number">2.1</span><span>增量现金流、沉没成本与机会成本</span></a></li><li><a href="../lessons/corporate-finance-npv.html"><span class="lesson-number">2.2</span><span>净现值与内部收益率</span></a></li><li><a href="../lessons/corporate-finance-scenarios.html"><span class="lesson-number">2.3</span><span>敏感性分析与盈亏平衡点</span></a></li></ol></details><details><summary>第 3 章 · 贴现率与融资成本</summary><ol class="contents"><li><a href="../lessons/corporate-finance-capital-cost.html"><span class="lesson-number">3.1</span><span>权益成本、债务成本与加权平均资本成本</span></a></li><li><a href="../lessons/corporate-finance-leverage.html"><span class="lesson-number">3.2</span><span>财务杠杆、资本结构与税盾</span></a></li><li><a href="../lessons/corporate-finance-leverage-tradeoffs.html"><span class="lesson-number">3.3</span><span>从无税 MM 定理到杠杆选择：税盾、财务困境成本与债股激励冲突</span></a></li></ol></details><details open><summary>第 4 章 · 资本分配、治理与估值</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>股利、股份回购与代理问题</span></a></li><li><a href="../lessons/corporate-finance-working-capital.html"><span class="lesson-number">4.2</span><span>营运资本、应收与存货周转</span></a></li><li><a href="../lessons/corporate-finance-valuation.html"><span class="lesson-number">4.3</span><span>贴现现金流估值、终值与企业价值</span></a></li></ol></details><details><summary>第 5 章 · 不同融资政策下的公司估值</summary><ol class="contents"><li><a href="../lessons/corporate-finance-apv.html"><span class="lesson-number">5.1</span><span>调整现值、税盾与融资政策</span></a></li><li><a href="../lessons/corporate-finance-valuation-bridges.html"><span class="lesson-number">5.2</span><span>企业价值、权益价值与现金流一致性</span></a></li><li><a href="../lessons/corporate-finance-real-options.html"><span class="lesson-number">5.3</span><span>融资约束、实物期权与分阶段投资</span></a></li><li><a href="../lessons/corporate-finance-professional-case.html"><span class="lesson-number">5.4</span><span>估值底稿与逆向压力测试</span></a></li><li><a href="../lessons/corporate-finance-professional-case-mastery.html"><span class="lesson-number">5.5</span><span>延迟投资权与排他权价格</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">现金股利与公平价回购</a></li><li><a href="#derivation">自制股利与持股比例</a></li><li><a href="#example">股数变化和每股价值</a></li><li><a href="#exercise">溢价回购的财富转移</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/corporate-finance.html">公司金融</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 财务报表与经营现金流</summary><ol class="contents"><li><a href="../lessons/corporate-finance-statements.html"><span class="lesson-number">1.1</span><span>财务报表、资产与负债</span></a></li><li><a href="../lessons/corporate-finance-operating.html"><span class="lesson-number">1.2</span><span>经营现金流、资本性支出与自由现金流</span></a></li></ol></details><details><summary>第 2 章 · 资本预算与项目评价</summary><ol class="contents"><li><a href="../lessons/corporate-finance-incremental.html"><span class="lesson-number">2.1</span><span>增量现金流、沉没成本与机会成本</span></a></li><li><a href="../lessons/corporate-finance-npv.html"><span class="lesson-number">2.2</span><span>净现值与内部收益率</span></a></li><li><a href="../lessons/corporate-finance-scenarios.html"><span class="lesson-number">2.3</span><span>敏感性分析与盈亏平衡点</span></a></li></ol></details><details><summary>第 3 章 · 资本成本与财务杠杆</summary><ol class="contents"><li><a href="../lessons/corporate-finance-capital-cost.html"><span class="lesson-number">3.1</span><span>权益成本、债务成本与加权平均资本成本</span></a></li><li><a href="../lessons/corporate-finance-leverage.html"><span class="lesson-number">3.2</span><span>财务杠杆、资本结构与税盾</span></a></li><li><a href="../lessons/corporate-finance-leverage-tradeoffs.html"><span class="lesson-number">3.3</span><span>从无税 MM 定理到杠杆选择：税盾、财务困境成本与债股激励冲突</span></a></li></ol></details><details open><summary>第 4 章 · 利润分配、公司治理与企业估值</summary><ol class="contents"><li><a href="#main" aria-current="page"><span class="lesson-number">4.1</span><span>股利、股份回购与代理问题</span></a></li><li><a href="../lessons/corporate-finance-working-capital.html"><span class="lesson-number">4.2</span><span>营运资本、应收与存货周转</span></a></li><li><a href="../lessons/corporate-finance-valuation.html"><span class="lesson-number">4.3</span><span>贴现现金流估值、终值与企业价值</span></a></li></ol></details><details><summary>第 5 章 · 融资政策与投资决策的估值</summary><ol class="contents"><li><a href="../lessons/corporate-finance-apv.html"><span class="lesson-number">5.1</span><span>调整现值、税盾与融资政策</span></a></li><li><a href="../lessons/corporate-finance-valuation-bridges.html"><span class="lesson-number">5.2</span><span>企业价值、权益价值与现金流一致性</span></a></li><li><a href="../lessons/corporate-finance-real-options.html"><span class="lesson-number">5.3</span><span>融资约束、实物期权与分阶段投资</span></a></li><li><a href="../lessons/corporate-finance-professional-case.html"><span class="lesson-number">5.4</span><span>估值底稿与逆向压力测试</span></a></li><li><a href="../lessons/corporate-finance-professional-case-mastery.html"><span class="lesson-number">5.5</span><span>延迟投资权与排他权价格</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#method">现金股利与公平价回购</a></li><li><a href="#derivation">自制股利与持股比例</a></li><li><a href="#example">例题 4.1.1　股数变化和每股价值</a></li><li><a href="#exercise">溢价回购的财富转移</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>4.1</span> 资本分配、治理与估值</p>
-        <h1>股利、股份回购与代理问题</h1>
+        <p class="chapter-label">第 4 章　利润分配、公司治理与企业估值</p>
+        <h1><span class="section-number">4.1</span> 股利、股份回购与代理问题</h1>
         <p class="translation" lang="en">(Dividends, Repurchases and Agency)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/corporate-finance-leverage.html">《公司金融》3.2 财务杠杆 (financial leverage)、资本结构 (capital structure) 与税盾 (tax shield)</a></li></ul></section><p><strong>分配政策</strong>　现金股利（cash dividend）按持股比例向股东支付现金。股票回购（share repurchase）则向出售股份的持有人支付现金，同时减少流通股数。相同现金分配给不同交易对手时，要分别追踪公司剩余资产和各股东的持股比例。</p>
-<section class="topic" id="method"><h2>现金股利与公平价回购</h2><p>在无税费、无信息效应的基线下，除息后每股价值减少每股现金股利；公平价格回购则以现金换回相称的股份，余下每股价值不变。回购的成交价偏离内在价值时会在退出者和留下者间转移价值。分配可约束自由现金的浪费，也可能挤出有价值项目。</p>
+        <div class="lesson-intro"><p>现金股利（cash dividend）按持股比例向股东支付现金。股票回购（share repurchase）则向出售股份的持有人支付现金，同时减少流通股数。相同现金分配给不同交易对手时，要分别追踪公司剩余资产和各股东的持股比例。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/corporate-finance.html#chapter-4">第 4 章 · 利润分配、公司治理与企业估值</a><p>股利、回购和营运资本政策改变可供分配的现金流。贴现现金流估值需要区分企业整体与权益持有人的索取权，并为各自的现金流选择相应的贴现率。</p></div><div class="prerequisite"><a href="../lessons/corporate-finance-leverage.html">3.2 财务杠杆、资本结构与税盾</a><p>财务杠杆（financial leverage）通过债务融资改变经营收益在债权人和股东之间的分配。在给定经营风险下，固定偿债义务使权益收益对经营收益的变化更加敏感。利息抵税和财务困境成本还可能改变企业整体价值。</p>
+</div></details><section class="topic" id="method"><h2>现金股利与公平价回购</h2><p>在无税费、无信息效应的基线下，除息后每股价值减少每股现金股利；公平价格回购则以现金换回相称的股份，余下每股价值不变。回购的成交价偏离内在价值时会在退出者和留下者间转移价值。分配可约束自由现金的浪费，也可能挤出有价值项目。</p>
 <p><strong>公平价条件</strong>　公司股权市值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span>、股数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span>，拿 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003C;</mo><mi>V</mi></mrow></math></span> 元回购。如回购价为原每股价值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo>&#x0002F;</mo><mi>N</mi></mrow></math></span>，公司回购 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mi>N</mi><mo>&#x0002F;</mo><mi>V</mi></mrow></math></span> 股。余下每股价值为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>V</mi><mo>&#x02212;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo>&#x02212;</mo><mi>C</mi><mi>N</mi><mo>&#x0002F;</mo><mi>V</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>V</mi><mo>&#x0002F;</mo><mi>N</mi></mrow></math></span>。现金和股数按同一比例下降，留下股东每股价值相同。若回购价高于公平价值，相同的一元现金购回的股份较少，继续持有者分得的剩余价值会受影响。这个比较固定经营价值，而且暂不计税费、信息信号和股东不同的现金需求。</p>
-</section><section class="topic" id="derivation"><h2>自制股利与持股比例</h2><p>按下例每股 10 元，一名投资者持有 5 股，回购前财富为 50。现金股利方案让他收到 10 元并保有价值 40 的股份。若公司改按 10 元回购，在可按比例出售且无交易费时，他卖 1 股也得现金 10，余下 4 股值 40。若他坚持不卖，其现金收入为零，在公司剩余股份中的比例却上升；评估分配政策要先说清投资者采取哪种行为。</p>
-</section><section class="topic" id="example"><h2>股数变化和每股价值</h2><div class="worked-example">
+</section><section class="topic" id="derivation"><h2>自制股利与持股比例</h2><p>设分配前每股值 10 元，公司打算每股分配 2 元。一名持有 5 股的投资者原有股票价值 50 元，分红后收到 10 元现金并保有价值 40 元的股份。若公司改按 10 元回购，在可按比例出售且无交易费时，他卖 1 股也得现金 10，余下 4 股值 40。若他坚持不卖，其现金收入为零，在公司剩余股份中的比例却上升；评估分配政策要先说清投资者采取哪种行为。</p>
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 4.1.1</span> <span>股数变化和每股价值</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <p>公司总权益价值 100，其中可分现金 20，共 10 股。比较每股发 2 与按每股 10 回购。</p>
@@ -56,14 +62,15 @@
 <p>买回 1.6 股，剩 8.4 股分享 80，每股约 9.52。较高成交价有利于卖方。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 股利、股份回购与代理问题</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/corporate-finance-leverage.html">3.2 财务杠杆、资本结构与税盾<span>公司金融 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>每股收益在回购后上升，足以证明创造了价值吗？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>分母股数会机械下降，同时公司失去现金及其收益。需检查支付价格、剩余投资机会及风险。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.1 股利、股份回购与代理问题</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/corporate-finance-leverage.html">3.2 财务杠杆、资本结构与税盾<span>公司金融 · 先修</span></a></div></div></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/corporate-finance.html#corporate-finance-payout">公司金融 · 第 9 / 16 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/corporate-finance-leverage-tradeoffs.html"><span>上一节</span>3.3 从无税 MM 定理到杠杆选择：税盾、财务困境成本与债股激励冲突</a><a rel="next" href="../lessons/corporate-finance-working-capital.html"><span>下一节</span>4.2 营运资本、应收与存货周转</a></div></nav>
       </div>
     </article></main>
   </div>

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>2.2 连续竞价、集合竞价与报价驱动市场 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,28 +20,34 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/market-microstructure.html">金融市场微观结构</a></h2>
-      <details><summary>第 1 章 · 一笔交易怎样发生</summary><ol class="contents"><li><a href="../lessons/microstructure-participants.html"><span class="lesson-number">1.1</span><span>经纪商、做市商与交易场所</span></a></li><li><a href="../lessons/microstructure-orders.html"><span class="lesson-number">1.2</span><span>市价单、限价单与有效期</span></a></li></ol></details><details open><summary>第 2 章 · 订单簿与市场设计</summary><ol class="contents"><li><a href="../lessons/microstructure-order-book.html"><span class="lesson-number">2.1</span><span>限价订单簿、价格–时间优先与部分成交</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>连续竞价、集合竞价与报价驱动市场</span></a></li></ol></details><details><summary>第 3 章 · 流动性与价格发现</summary><ol class="contents"><li><a href="../lessons/microstructure-liquidity.html"><span class="lesson-number">3.1</span><span>买卖价差、深度与价格冲击</span></a></li><li><a href="../lessons/microstructure-price-discovery.html"><span class="lesson-number">3.2</span><span>价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险</span></a></li></ol></details><details><summary>第 4 章 · 执行评估、清算与控制</summary><ol class="contents"><li><a href="../lessons/microstructure-execution-cost.html"><span class="lesson-number">4.1</span><span>有效价差、执行缺口与成交基准</span></a></li><li><a href="../lessons/microstructure-posttrade.html"><span class="lesson-number">4.2</span><span>清算、交收与交收风险</span></a></li><li><a href="../lessons/microstructure-venue-case.html"><span class="lesson-number">4.3</span><span>市场设计与交易质量</span></a></li></ol></details><details><summary>第 5 章 · 订单数据与执行研究</summary><ol class="contents"><li><a href="../lessons/microstructure-event-reconstruction.html"><span class="lesson-number">5.1</span><span>订单事件、时间对齐与盘口重建</span></a></li><li><a href="../lessons/microstructure-impact-identification.html"><span class="lesson-number">5.2</span><span>暂时冲击、持久冲击与选择偏差</span></a></li><li><a href="../lessons/microstructure-cost-risk.html"><span class="lesson-number">5.3</span><span>执行成本模型、不确定性与基准敏感性</span></a></li><li><a href="../lessons/microstructure-professional-study.html"><span class="lesson-number">5.4</span><span>成交研究底稿与测量偏差复核</span></a></li><li><a href="../lessons/microstructure-professional-study-mastery.html"><span class="lesson-number">5.5</span><span>成交价差的时间分解</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">连续竞价与集合竞价规则</a></li><li><a href="#derivation">交易规则下的可成交集合</a></li><li><a href="#example">集合竞价的清算价格</a></li><li><a href="#exercise">多重清算价的裁定</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/market-microstructure.html">金融市场微观结构</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 交易参与者与订单类型</summary><ol class="contents"><li><a href="../lessons/microstructure-participants.html"><span class="lesson-number">1.1</span><span>经纪商、做市商与交易场所</span></a></li><li><a href="../lessons/microstructure-orders.html"><span class="lesson-number">1.2</span><span>市价单、限价单与有效期</span></a></li></ol></details><details open><summary>第 2 章 · 限价订单簿与竞价机制</summary><ol class="contents"><li><a href="../lessons/microstructure-order-book.html"><span class="lesson-number">2.1</span><span>限价订单簿、价格–时间优先与部分成交</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>连续竞价、集合竞价与报价驱动市场</span></a></li></ol></details><details><summary>第 3 章 · 市场流动性与价格发现</summary><ol class="contents"><li><a href="../lessons/microstructure-liquidity.html"><span class="lesson-number">3.1</span><span>买卖价差、深度与价格冲击</span></a></li><li><a href="../lessons/microstructure-price-discovery.html"><span class="lesson-number">3.2</span><span>价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险</span></a></li></ol></details><details><summary>第 4 章 · 执行质量、清算与交易控制</summary><ol class="contents"><li><a href="../lessons/microstructure-execution-cost.html"><span class="lesson-number">4.1</span><span>有效价差、执行缺口与成交基准</span></a></li><li><a href="../lessons/microstructure-posttrade.html"><span class="lesson-number">4.2</span><span>清算、交收与交收风险</span></a></li><li><a href="../lessons/microstructure-venue-case.html"><span class="lesson-number">4.3</span><span>市场设计与交易质量</span></a></li></ol></details><details><summary>第 5 章 · 订单数据与执行成本研究</summary><ol class="contents"><li><a href="../lessons/microstructure-event-reconstruction.html"><span class="lesson-number">5.1</span><span>订单事件、时间对齐与盘口重建</span></a></li><li><a href="../lessons/microstructure-impact-identification.html"><span class="lesson-number">5.2</span><span>暂时冲击、持久冲击与选择偏差</span></a></li><li><a href="../lessons/microstructure-cost-risk.html"><span class="lesson-number">5.3</span><span>执行成本模型、不确定性与基准敏感性</span></a></li><li><a href="../lessons/microstructure-professional-study.html"><span class="lesson-number">5.4</span><span>成交研究底稿与测量偏差复核</span></a></li><li><a href="../lessons/microstructure-professional-study-mastery.html"><span class="lesson-number">5.5</span><span>成交价差的时间分解</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#method">连续竞价与集合竞价规则</a></li><li><a href="#derivation">交易规则下的可成交集合</a></li><li><a href="#example">例题 2.2.1　集合竞价的清算价格</a></li><li><a href="#exercise">多重清算价的裁定</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>2.2</span> 订单簿与市场设计</p>
-        <h1>连续竞价、集合竞价与报价驱动市场</h1>
+        <p class="chapter-label">第 2 章　限价订单簿与竞价机制</p>
+        <h1><span class="section-number">2.2</span> 连续竞价、集合竞价与报价驱动市场</h1>
         <p class="translation" lang="en">(Continuous, Call and Quote-Driven Markets)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/microstructure-order-book.html">《金融市场微观结构》2.1 限价订单簿 (limit order book)、价格–时间优先 (price–time priority) 与部分成交 (partial fill)</a></li></ul></section><p><strong>竞价机制</strong>　连续竞价按订单到达顺序与当时可用挂单撮合，集合竞价（call auction）则先汇集委托，再按同一清算价集中匹配。订单的到达时刻、价格限制和清算价的择优规则共同决定可能的成交量和价格。</p>
-<section class="topic" id="method"><h2>连续竞价与集合竞价规则</h2><p>集合竞价在价格 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 的可执行买量为限价至少为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 的总量，可执行卖量为限价至多为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 的总量，成交量取二者较小者。常选最大成交量，平手时须查具体规则。连续市场通常在已有对手报价上成交；报价驱动市场由交易商报出承诺价格和数量。</p>
+        <div class="lesson-intro"><p>连续竞价按订单到达次序与当时可用的挂单撮合。集合竞价（call auction）先汇集委托，再按统一的清算价格集中撮合。相同的订单集合在两种机制下可能产生不同的成交价和成交量。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/market-microstructure.html#chapter-2">第 2 章 · 限价订单簿与竞价机制</a><p>价格和时间优先规则决定限价订单的排列与执行次序。连续竞价逐笔撮合，集合竞价集中确定成交价，两种机制下的可成交量和价格形成过程有所不同。</p></div><div class="prerequisite"><a href="../lessons/microstructure-order-book.html">2.1 限价订单簿、价格–时间优先与部分成交</a><p>限价订单簿（limit order book）保存尚未成交或撤销的订单。在价格优先、同价时间优先的规则下，最优价格决定先处理哪一档，订单进入同价队列的先后决定先使用哪笔数量。队列规则是交易机制的一部分，其他市场可能使用比例分配。</p>
+</div></details><section class="topic" id="method"><h2>连续竞价与集合竞价规则</h2><p>集合竞价在价格 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 的可执行买量为限价至少为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 的总量，可执行卖量为限价至多为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 的总量，成交量取二者较小者。常选最大成交量，平手时须查具体规则。连续市场通常在已有对手报价上成交；报价驱动市场由交易商报出承诺价格和数量。</p>
 <p><strong>成交量函数</strong>　在候选价格 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>，愿意买入的量是限价不低于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 的买单之和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，愿意卖出的量是限价不高于 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 的卖单之和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。可清算量为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>B</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>S</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span>。当相邻价位都取得相同最大量时，「最大成交量」不足以唯一决定成交价，还需制度规定的失衡量、参考价或其他次级规则。研究不同场所时应分别记录各自的规则和版本，不应自行以两价均值填补未给出的裁定。</p>
 </section><section class="topic" id="derivation"><h2>交易规则下的可成交集合</h2><p>设连续簿上先有 40 股卖价 10、另 70 股卖价 11，立即来一张愿付 11 的 60 股买单。按价格优先会先买 40 股价 10、再买 20 股价 11。若交易规则是以一家做市商承诺的双边报价成交，且它当时报卖价 10.40、显示数量 60，则在报价有效、数量可成交的前提下，同一买单可以全部按 10.40 成交。集合竞价还须等收单期结束后，用全体订单共同确定统一成交价。</p>
-</section><section class="topic" id="example"><h2>集合竞价的清算价格</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 2.2.1</span> <span>集合竞价的清算价格</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
-<p>买单 11 元 50 股、10 元 80 股；卖单 9 元 40 股、10 元 70 股。比较候选价 9、10、11。</p>
+<p>买单 11 元 50 股、10 元 80 股；卖单 9 元 40 股、10 元 70 股。按集合竞价规则计算 9、10、11 元三个候选价各能成交多少股。若以成交量最大为准，清算价是多少？</p>
 </section>
 <section class="example-part">
 <h3>解答</h3>
@@ -56,14 +62,15 @@
 <p>这三个候选价都可成交 40 股，必须再用场所规定的不平衡量、参考价等破平规则，无法只靠最大量决定。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 连续竞价、集合竞价与报价驱动市场</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-order-book.html">2.1 限价订单簿、价格–时间优先与部分成交<span>金融市场微观结构 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-9-3.html">9.3 交易日历、集合竞价与连续交易<span>量化研究 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/microstructure-posttrade.html">《金融市场微观结构》4.2 清算 (clearing)、交收 (settlement) 与交收风险 (settlement risk)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>集合竞价能消除一切交易成本吗？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>统一成交价减少同一批次中的价格差，但有等待、未成交和集合结束时的价格不确定性。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 连续竞价、集合竞价与报价驱动市场</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-order-book.html">2.1 限价订单簿、价格–时间优先与部分成交<span>金融市场微观结构 · 先修</span></a><a class="graph-neighbor" href="../lessons/quantitative-research-9-3.html">9.3 交易日历、集合竞价与连续交易<span>量化研究 · 延伸</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/microstructure-posttrade.html">《金融市场微观结构》4.2 清算 (clearing)、交收 (settlement) 与交收风险 (settlement risk)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/market-microstructure.html#microstructure-venue-design">金融市场微观结构 · 第 4 / 14 节</a></p><p class="reading-transition"><strong>下一章 · 市场流动性与价格发现</strong>买卖价差和市场深度分别刻画即时交易的价格成本与数量条件。成交后的报价变化可以用来分析订单流中包含的信息及其对价格发现的贡献。</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/microstructure-order-book.html"><span>上一节</span>2.1 限价订单簿、价格–时间优先与部分成交</a><a rel="next" href="../lessons/microstructure-liquidity.html"><span>下一节</span>3.1 买卖价差、深度与价格冲击</a></div></nav>
       </div>
     </article></main>
   </div>

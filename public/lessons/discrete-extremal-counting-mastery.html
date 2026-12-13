@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>5.6 匹配存在性的构造证据 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,25 +20,31 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/discrete-mathematics.html">离散数学</a></h2>
-      <details><summary>第 1 章 · 怎样计数与写递推</summary><ol class="contents"><li><a href="../lessons/mathematics-2-1.html"><span class="lesson-number">1.1</span><span>组合计数</span></a></li><li><a href="../lessons/discrete-comb-exclusion.html"><span class="lesson-number">1.2</span><span>容斥原理与鸽巢原理</span></a></li><li><a href="../lessons/mathematics-2-2.html"><span class="lesson-number">1.3</span><span>递推关系</span></a></li><li><a href="../lessons/discrete-generating-functions.html"><span class="lesson-number">1.4</span><span>生成函数与系数提取</span></a></li></ol></details><details><summary>第 2 章 · 整除与有限周期</summary><ol class="contents"><li><a href="../lessons/mathematics-2-4.html"><span class="lesson-number">2.1</span><span>整除与模运算</span></a></li><li><a href="../lessons/discrete-modular-congruences.html"><span class="lesson-number">2.2</span><span>线性同余方程与中国剩余定理</span></a></li></ol></details><details><summary>第 3 章 · 图、树与匹配</summary><ol class="contents"><li><a href="../lessons/mathematics-2-3.html"><span class="lesson-number">3.1</span><span>图的路径、连通分量与树</span></a></li><li><a href="../lessons/discrete-graph-matching.html"><span class="lesson-number">3.2</span><span>二分图、匹配与 Hall 条件</span></a></li></ol></details><details><summary>第 4 章 · 关系、偏序与依赖</summary><ol class="contents"><li><a href="../lessons/mathematics-2-5.html"><span class="lesson-number">4.1</span><span>偏序与等价关系</span></a></li><li><a href="../lessons/discrete-poset-topological.html"><span class="lesson-number">4.2</span><span>哈斯图、线性扩张与有向无环图的拓扑序</span></a></li></ol></details><details open><summary>第 5 章 · 从递推公式到组合与图的定理</summary><ol class="contents"><li><a href="../lessons/discrete-counting-bijections.html"><span class="lesson-number">5.1</span><span>双射证明与双重计数</span></a></li><li><a href="../lessons/discrete-generating-recurrence.html"><span class="lesson-number">5.2</span><span>有理生成函数与线性递推</span></a></li><li><a href="../lessons/discrete-matching-proof.html"><span class="lesson-number">5.3</span><span>Hall 婚配定理与增广路</span></a></li><li><a href="../lessons/discrete-posets-width.html"><span class="lesson-number">5.4</span><span>链分解、反链与 Dilworth 定理</span></a></li><li><a href="../lessons/discrete-extremal-counting.html"><span class="lesson-number">5.5</span><span>极值图、平均度与计数下界</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.6</span><span>匹配存在性的构造证据</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">最大匹配与最小顶点覆盖的证书</a></li><li><a href="#example">例题 · 最优排班的匹配证书</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/discrete-mathematics.html">离散数学</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 组合计数、递推关系与生成函数</summary><ol class="contents"><li><a href="../lessons/mathematics-2-1.html"><span class="lesson-number">1.1</span><span>组合计数</span></a></li><li><a href="../lessons/discrete-comb-exclusion.html"><span class="lesson-number">1.2</span><span>容斥原理与鸽巢原理</span></a></li><li><a href="../lessons/mathematics-2-2.html"><span class="lesson-number">1.3</span><span>递推关系</span></a></li><li><a href="../lessons/discrete-generating-functions.html"><span class="lesson-number">1.4</span><span>生成函数与系数提取</span></a></li></ol></details><details><summary>第 2 章 · 整除与同余方程</summary><ol class="contents"><li><a href="../lessons/mathematics-2-4.html"><span class="lesson-number">2.1</span><span>整除与模运算</span></a></li><li><a href="../lessons/discrete-modular-congruences.html"><span class="lesson-number">2.2</span><span>线性同余方程与中国剩余定理</span></a></li></ol></details><details><summary>第 3 章 · 图、树与匹配</summary><ol class="contents"><li><a href="../lessons/mathematics-2-3.html"><span class="lesson-number">3.1</span><span>图的路径、连通分量与树</span></a></li><li><a href="../lessons/discrete-graph-matching.html"><span class="lesson-number">3.2</span><span>二分图、匹配与 Hall 条件</span></a></li></ol></details><details><summary>第 4 章 · 等价关系与偏序结构</summary><ol class="contents"><li><a href="../lessons/mathematics-2-5.html"><span class="lesson-number">4.1</span><span>偏序与等价关系</span></a></li><li><a href="../lessons/discrete-poset-topological.html"><span class="lesson-number">4.2</span><span>哈斯图、线性扩张与有向无环图的拓扑序</span></a></li></ol></details><details open><summary>第 5 章 · 组合恒等式与图的极值问题</summary><ol class="contents"><li><a href="../lessons/discrete-counting-bijections.html"><span class="lesson-number">5.1</span><span>双射证明与双重计数</span></a></li><li><a href="../lessons/discrete-generating-recurrence.html"><span class="lesson-number">5.2</span><span>有理生成函数与线性递推</span></a></li><li><a href="../lessons/discrete-matching-proof.html"><span class="lesson-number">5.3</span><span>Hall 婚配定理与增广路</span></a></li><li><a href="../lessons/discrete-posets-width.html"><span class="lesson-number">5.4</span><span>链分解、反链与 Dilworth 定理</span></a></li><li><a href="../lessons/discrete-extremal-counting.html"><span class="lesson-number">5.5</span><span>极值图、平均度与计数下界</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.6</span><span>匹配存在性的构造证据</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#method">最大匹配与最小顶点覆盖的证书</a></li><li><a href="#example">例题 5.6.1　最优排班的匹配证书</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>5.6</span> 从递推公式到组合与图的定理</p>
-        <h1>匹配存在性的构造证据</h1>
+        <p class="chapter-label">第 5 章　组合恒等式与图的极值问题</p>
+        <h1><span class="section-number">5.6</span> 匹配存在性的构造证据</h1>
         <p class="translation" lang="en">(certificates for bipartite matching)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/discrete-matching-proof.html">《离散数学》5.3 Hall 婚配定理 (Hall&#x27;s marriage theorem) 与增广路 (augmenting path)</a></li></ul></section><p><strong>可核验的最优性</strong>　一个匹配证明至少能完成多少分配。顶点覆盖（vertex cover）是与每条边至少接触一次的顶点集合。任何匹配的边彼此没有端点重叠，所以任一顶点覆盖的大小都不小于匹配数。二者大小相等时，便同时得到可行解与最优性证明。</p>
-<p>要证覆盖全部左点，提交一组边，逐条查它们存在、左点齐全、右端互异。要证不可能，提交左点集 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span>，枚举其全部邻居并验 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mo>&#x0003C;</mo><mo stretchy="false">&#x0007C;</mo><mi>S</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>。</p>
-<section class="topic" id="method"><h2>最大匹配与最小顶点覆盖的证书</h2><p>若还要证明某个非完美匹配已经最大，可同时给一个同样大小的顶点覆盖，即每条边至少碰到一个所选顶点。匹配边彼此不相交，每个覆盖顶点至多照顾其中一条，于是匹配大小永远不超过覆盖大小。</p>
+        <div class="lesson-intro"><p>匹配是没有公共端点的一组边，顶点覆盖（vertex cover）是包含每条边至少一个端点的顶点集。覆盖中至少要为匹配的每条边选取一个不同的端点。若找到大小相等的匹配与顶点覆盖，就同时证明了匹配最大、覆盖最小。</p>
+<p>在二分图中，若左部顶点子集 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 的邻集满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mo>&#x0003C;</mo><mo stretchy="false">&#x0007C;</mo><mi>S</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>，则不存在覆盖全部左部顶点的匹配。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/discrete-mathematics.html#chapter-5">第 5 章 · 组合恒等式与图的极值问题</a><p>双射和双重计数用于证明组合恒等式，生成函数将线性递推转化为代数问题。匹配、链分解和极值图的最优性证明都需要将可行构造与相应的界结合起来。</p></div><div class="prerequisite"><a href="../lessons/discrete-matching-proof.html">5.3 Hall 婚配定理与增广路</a><p>相对于一个已有匹配，交替路在未匹配边和匹配边之间轮流前进。若两个端点都未被覆盖，首尾又都是未匹配边，就得到增广路（augmenting path）。沿路交换已选与未选边后，内部顶点仍各被覆盖一次，而匹配大小增加一。</p>
+</div></details><section class="topic" id="method"><h2>最大匹配与最小顶点覆盖的证书</h2><p>对有限二分图，最大匹配与最小顶点覆盖的大小相等。即使不存在覆盖全部左部顶点的匹配，也可以由一个最大匹配构造出与之等大的顶点覆盖。</p>
 <p><strong>覆盖的构造</strong>　设二分图左右两侧分别为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0002C;</mo><mi>R</mi></mrow></math></span>。从未匹配左点进行交替路搜索，记可达顶点为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi></mrow></math></span>，并假设已无增广路。集合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>L</mi><mi>&#x029F5;</mi><mi>Z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0222A;</mo><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo>&#x02229;</mo><mi>Z</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 覆盖所有边。若某边左端可达、右端不可达，它既不能是未匹配边，因为搜索会沿它前进，也不能是匹配边，因为可达的已匹配左点恰从它的匹配伙伴到来。每条匹配边的两端同时可达或同时不可达，所以恰有一个端点被选中。未匹配顶点都不进入所选集合，覆盖的大小恰等于匹配大小。</p>
-</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>最优排班的匹配证书</span></h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 5.6.1</span> <span>最优排班的匹配证书</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <p>A、B 都只连 1，C 连 2、3。给出最大匹配、最大性的证据，并指出为何无法覆盖左部。</p>
@@ -56,14 +62,15 @@
 <p>新边两端都不在旧覆盖内。选 A–1、B–3、C–2 即可覆盖全部左点。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.6 匹配存在性的构造证据</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-matching-proof.html">5.3 Hall 婚配定理与增广路<span>离散数学 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>若声称邻集只有 1，却只检查了若干已匹配边，证明缺了什么？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>邻集取自原图的全部候选边。任何尚未匹配的外部邻居都可能破坏所声称的大小上界。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.6 匹配存在性的构造证据</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/discrete-matching-proof.html">5.3 Hall 婚配定理与增广路<span>离散数学 · 先修</span></a></div></div></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/discrete-mathematics.html#discrete-extremal-counting-mastery">离散数学 · 第 16 / 16 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/discrete-extremal-counting.html"><span>上一节</span>5.5 极值图、平均度与计数下界</a></div></nav>
       </div>
     </article></main>
   </div>

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>深度学习 · 雪梨的学林</title>
   <link rel="stylesheet" href="../styles.css?v=11">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到目录</a>
@@ -20,8 +20,9 @@
   </div></header>
   <main class="reading home-reading" id="main" tabindex="-1"><article><header class="lesson-header overview-header"><div class="lesson-heading"><nav class="crumbs" aria-label="当前位置"><a href="../index.html#textbooks">教材目录</a> / 人工智能</nav><h1>深度学习</h1></div></header><div class="lesson-body overview-body"><div class="catalog" id="course-outline">
 <details id="chapter-1">
-<summary><span class="catalog-label">第 1 章 · 从数据到可训练的模型</span></summary>
-<div class="catalog-children"><span id="reading-deep-learning-1-1"></span><ol class="catalog-sections" role="list">
+<summary><span class="catalog-label">第 1 章 · 张量、计算图与分类损失</span></summary>
+<div class="catalog-children"><span id="reading-deep-learning-1-1"></span><p class="stage-goal">张量各轴的含义规定输入和输出的对应关系，计算图描述由输入到类别分数的依赖。将分数归一化并计算交叉熵，就能构造训练所需的标量目标。</p>
+<ol class="catalog-sections" role="list">
 <li id="deep-learning-1-1"><span class="lesson-number">1.1</span> <a class="catalog-label" href="../lessons/deep-learning-1-1.html">张量 (tensor)、形状 (shape) 与批次 (batch)</a></li>
 <li id="deep-learning-1-2"><span class="lesson-number">1.2</span> <a class="catalog-label" href="../lessons/deep-learning-1-2.html">计算图 (computational graph) 与前向传播 (forward pass)</a></li>
 <li id="deep-learning-1-3"><span class="lesson-number">1.3</span> <a class="catalog-label" href="../lessons/deep-learning-1-3.html">训练循环 (training loop)、交叉熵 (cross-entropy) 与基线 (baseline)</a></li>
@@ -29,8 +30,9 @@
 </div>
 </details>
 <details id="chapter-2">
-<summary><span class="catalog-label">第 2 章 · 从线性模型到深层网络</span></summary>
-<div class="catalog-children"><span id="reading-deep-learning-2-1"></span><ol class="catalog-sections" role="list">
+<summary><span class="catalog-label">第 2 章 · 前馈网络与梯度计算</span></summary>
+<div class="catalog-children"><span id="reading-deep-learning-2-1"></span><p class="stage-goal">非线性激活使多层感知机能够表示分段或弯曲的函数。反向传播沿计算图汇总各路径的梯度，小批量抽样则以有限计算量估计经验风险的梯度。</p>
+<ol class="catalog-sections" role="list">
 <li id="deep-learning-2-1"><span class="lesson-number">2.1</span> <a class="catalog-label" href="../lessons/deep-learning-2-1.html">多层感知机 (multilayer perceptron, MLP) 与激活函数 (activation function)</a></li>
 <li id="deep-learning-2-2"><span class="lesson-number">2.2</span> <a class="catalog-label" href="../lessons/deep-learning-2-2.html">反向传播 (backpropagation) 与自动微分 (automatic differentiation)</a></li>
 <li id="deep-learning-2-3"><span class="lesson-number">2.3</span> <a class="catalog-label" href="../lessons/deep-learning-2-3.html">小批量随机梯度下降 (mini-batch stochastic gradient descent)</a></li>
@@ -38,8 +40,9 @@
 </div>
 </details>
 <details id="chapter-3">
-<summary><span class="catalog-label">第 3 章 · 深层网络怎样训练稳定</span></summary>
-<div class="catalog-children"><span id="reading-deep-learning-3-1"></span><ol class="catalog-sections" role="list">
+<summary><span class="catalog-label">第 3 章 · 优化稳定性与正则化</span></summary>
+<div class="catalog-children"><span id="reading-deep-learning-3-1"></span><p class="stage-goal">初始化、归一化和残差连接共同影响信号与梯度的传播。优化器和学习率决定参数轨迹，正则化和学习曲线为控制过拟合及选择检查点提供依据。</p>
+<ol class="catalog-sections" role="list">
 <li id="deep-learning-3-1"><span class="lesson-number">3.1</span> <a class="catalog-label" href="../lessons/deep-learning-3-1.html">初始化 (initialization) 与梯度消失 (vanishing gradients)</a></li>
 <li id="deep-learning-3-2"><span class="lesson-number">3.2</span> <a class="catalog-label" href="../lessons/deep-learning-3-2.html">归一化 (normalization) 与残差连接 (residual connection)</a></li>
 <li id="deep-learning-3-3"><span class="lesson-number">3.3</span> <a class="catalog-label" href="../lessons/deep-learning-3-3.html">动量 (momentum)、自适应优化器 (adaptive optimizer) 与学习率计划 (learning rate schedule)</a></li>
@@ -49,8 +52,9 @@
 </div>
 </details>
 <details id="chapter-4">
-<summary><span class="catalog-label">第 4 章 · 图像与空间结构</span></summary>
-<div class="catalog-children"><span id="reading-deep-learning-4-1"></span><ol class="catalog-sections" role="list">
+<summary><span class="catalog-label">第 4 章 · 卷积网络与空间预测</span></summary>
+<div class="catalog-children"><span id="reading-deep-learning-4-1"></span><p class="stage-goal">卷积通过局部连接和参数共享提取空间特征，多层组合扩大感受野。由图像分类转向目标检测和语义分割时，输出与评价单位相应细化到物体或像素。</p>
+<ol class="catalog-sections" role="list">
 <li id="deep-learning-4-1"><span class="lesson-number">4.1</span> <a class="catalog-label" href="../lessons/deep-learning-4-1.html">卷积 (convolution)、填充 (padding) 与感受野 (receptive field)</a></li>
 <li id="deep-learning-4-2"><span class="lesson-number">4.2</span> <a class="catalog-label" href="../lessons/deep-learning-4-2.html">卷积神经网络 (convolutional neural network, CNN) 与特征层次 (feature hierarchy)</a></li>
 <li id="deep-learning-4-3"><span class="lesson-number">4.3</span> <a class="catalog-label" href="../lessons/deep-learning-4-3.html">检测 (object detection)、分割 (segmentation) 与交并比 (intersection over union, IoU)</a></li>
@@ -59,7 +63,8 @@
 </details>
 <details id="chapter-5">
 <summary><span class="catalog-label">第 5 章 · 序列、注意力与 Transformer</span></summary>
-<div class="catalog-children"><span id="reading-deep-learning-5-1"></span><ol class="catalog-sections" role="list">
+<div class="catalog-children"><span id="reading-deep-learning-5-1"></span><p class="stage-goal">词元嵌入将离散序列转化为向量，循环网络和注意力机制以不同方式传递上下文。编解码器的可见范围、位置表示及专家路由进一步限定模型能使用的信息和计算量。</p>
+<ol class="catalog-sections" role="list">
 <li id="deep-learning-5-1"><span class="lesson-number">5.1</span> <a class="catalog-label" href="../lessons/deep-learning-5-1.html">词元 (token)、嵌入 (embedding) 与序列建模 (sequence modeling)</a></li>
 <li id="deep-learning-5-2"><span class="lesson-number">5.2</span> <a class="catalog-label" href="../lessons/deep-learning-5-2.html">循环神经网络 (recurrent neural network, RNN) 与门控 (gating)</a></li>
 <li id="deep-learning-5-3"><span class="lesson-number">5.3</span> <a class="catalog-label" href="../lessons/deep-learning-5-3.html">自注意力 (self-attention)、位置编码 (positional encoding) 与掩码 (mask)</a></li>
@@ -71,7 +76,8 @@
 </details>
 <details id="chapter-6">
 <summary><span class="catalog-label">第 6 章 · 表示学习、预训练与适配</span></summary>
-<div class="catalog-children"><span id="reading-deep-learning-6-1"></span><ol class="catalog-sections" role="list">
+<div class="catalog-children"><span id="reading-deep-learning-6-1"></span><p class="stage-goal">自监督目标和对比学习从数据中构造训练信号，迁移学习将所得表示用于新任务。图、图文和音频输入需要与各自结构相符的表示，复用开放权重还需核对组件版本和许可范围。</p>
+<ol class="catalog-sections" role="list">
 <li id="deep-learning-6-1"><span class="lesson-number">6.1</span> <a class="catalog-label" href="../lessons/deep-learning-6-1.html">自监督学习 (self-supervised learning) 与预训练目标 (pretraining objective)</a></li>
 <li id="deep-learning-6-2"><span class="lesson-number">6.2</span> <a class="catalog-label" href="../lessons/deep-learning-6-2.html">对比学习 (contrastive learning) 与多模态表示 (multimodal representation)</a></li>
 <li id="deep-learning-6-3"><span class="lesson-number">6.3</span> <a class="catalog-label" href="../lessons/deep-learning-6-3.html">迁移学习 (transfer learning)、微调 (fine-tuning) 与参数高效适配 (parameter-efficient fine-tuning, PEFT)</a></li>
@@ -84,7 +90,8 @@
 </details>
 <details id="chapter-7">
 <summary><span class="catalog-label">第 7 章 · 深度生成模型</span></summary>
-<div class="catalog-children"><span id="reading-deep-learning-7-1"></span><ol class="catalog-sections" role="list">
+<div class="catalog-children"><span id="reading-deep-learning-7-1"></span><p class="stage-goal">自回归模型分解序列概率，隐变量模型、对抗学习、扩散过程和可逆变换则采用不同的生成机制。比较生成结果时，采样方法、筛选过程和测试时计算预算共同决定评价对象。</p>
+<ol class="catalog-sections" role="list">
 <li id="deep-learning-7-1"><span class="lesson-number">7.1</span> <a class="catalog-label" href="../lessons/deep-learning-7-1.html">自回归生成 (autoregressive generation) 与解码策略 (decoding strategy)</a></li>
 <li id="deep-learning-7-2"><span class="lesson-number">7.2</span> <a class="catalog-label" href="../lessons/deep-learning-7-2.html">变分自编码器 (variational autoencoder, VAE) 与隐变量 (latent variable)</a></li>
 <li id="deep-learning-7-3"><span class="lesson-number">7.3</span> <a class="catalog-label" href="../lessons/deep-learning-7-3.html">生成对抗网络 (generative adversarial network, GAN) 与模式崩塌 (mode collapse)</a></li>
@@ -96,8 +103,9 @@
 </div>
 </details>
 <details id="chapter-8">
-<summary><span class="catalog-label">第 8 章 · 人类偏好、对齐与发布评估</span></summary>
-<div class="catalog-children"><span id="reading-deep-learning-8-1"></span><ol class="catalog-sections" role="list">
+<summary><span class="catalog-label">第 8 章 · 人类偏好与策略对齐</span></summary>
+<div class="catalog-children"><span id="reading-deep-learning-8-1"></span><p class="stage-goal">示范数据给出目标回复，成对偏好提供候选之间的相对评价。奖励建模与直接偏好优化利用这些信息改进生成策略，独立评价检验代理目标的改善能否转化为预期行为。</p>
+<ol class="catalog-sections" role="list">
 <li id="deep-learning-8-1"><span class="lesson-number">8.1</span> <a class="catalog-label" href="../lessons/deep-learning-8-1.html">监督指令微调 (supervised instruction fine-tuning, SFT) 与偏好数据 (preference data)</a></li>
 <li id="deep-learning-8-2"><span class="lesson-number">8.2</span> <a class="catalog-label" href="../lessons/deep-learning-8-2.html">奖励建模 (reward modeling) 与奖励过度优化 (reward overoptimization)</a></li>
 <li id="deep-learning-8-3"><span class="lesson-number">8.3</span> <a class="catalog-label" href="../lessons/deep-learning-8-3.html">人类反馈强化学习 (reinforcement learning from human feedback, RLHF) 与近端策略优化 (proximal policy optimization, PPO)</a></li>
@@ -108,7 +116,8 @@
 </details>
 <details id="chapter-9">
 <summary><span class="catalog-label">第 9 章 · 训练稳定性与尺度实验</span></summary>
-<div class="catalog-children"><span id="reading-deep-learning-gradient-propagation"></span><ol class="catalog-sections" role="list">
+<div class="catalog-children"><span id="reading-deep-learning-gradient-propagation"></span><p class="stage-goal">残差支路的相关性和浮点格式分别影响信号尺度与数值误差。控制这些因素后，可以在固定计算预算下比较参数规模与训练数据量的不同配比。</p>
+<ol class="catalog-sections" role="list">
 <li id="deep-learning-gradient-propagation"><span class="lesson-number">9.1</span> <a class="catalog-label" href="../lessons/deep-learning-gradient-propagation.html">梯度传播 (gradient propagation)、残差支路 (residual branch) 与激活方差 (activation variance)</a></li>
 <li id="deep-learning-precision"><span class="lesson-number">9.2</span> <a class="catalog-label" href="../lessons/deep-learning-precision.html">混合精度 (mixed precision)、损失缩放 (loss scaling) 与数值溢出 (numerical overflow)</a></li>
 <li id="deep-learning-scale-design"><span class="lesson-number">9.3</span> <a class="catalog-label" href="../lessons/deep-learning-scale-design.html">训练尺度规律 (training scaling law)、参数规模 (parameter count) 与计算预算 (compute budget)</a></li>
@@ -116,8 +125,9 @@
 </div>
 </details>
 <details id="chapter-10">
-<summary><span class="catalog-label">第 10 章 · 参数高效适配与发布前复查</span></summary>
-<div class="catalog-children"><span id="reading-deep-learning-lora-analysis"></span><ol class="catalog-sections" role="list">
+<summary><span class="catalog-label">第 10 章 · 低秩适配与实验复现</span></summary>
+<div class="catalog-children"><span id="reading-deep-learning-lora-analysis"></span><p class="stage-goal">低秩分解将权重更新限制在较小的参数空间，匹配预算的实验同时衡量新任务收益和旧任务变化。复现实验需保留失败记录，近似误差的分析还需考虑实际输入的方向分布。</p>
+<ol class="catalog-sections" role="list">
 <li id="deep-learning-lora-analysis"><span class="lesson-number">10.1</span> <a class="catalog-label" href="../lessons/deep-learning-lora-analysis.html">低秩适配 (low-rank adaptation, LoRA) 与秩约束 (rank constraint)</a></li>
 <li id="deep-learning-adaptation-benchmark"><span class="lesson-number">10.2</span> <a class="catalog-label" href="../lessons/deep-learning-adaptation-benchmark.html">适配基准 (adaptation benchmark)、匹配预算 (matched budget) 与性能遗忘 (forgetting)</a></li>
 <li id="deep-learning-training-report"><span class="lesson-number">10.3</span> <a class="catalog-label" href="../lessons/deep-learning-training-report.html">训练复现报告 (training reproducibility report) 与失效区间 (failure regime)</a></li>

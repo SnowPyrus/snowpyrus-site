@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1.3 远程过程调用与失败语义 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,22 +20,29 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
-      <details open><summary>第 1 章 · 多进程怎样合作</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性与分区期间的取舍</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details><summary>第 6 章 · 分布式作业与验证</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details><summary>第 7 章 · 分布式协议的正确性与故障验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">远程过程调用与失败语义</a></li><li><a href="#method">调用标识、服务端提交与可见结果</a></li><li><a href="#mechanism">未知结果下的重试与查询</a></li><li><a href="#example">例题 · 订单超时的提交不确定性</a></li><li><a href="#exercise">练习 · 读取请求的重试语义</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/distributed-systems.html">分布式系统</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details open><summary>第 1 章 · 并行任务与进程通信</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-1.html"><span class="lesson-number">1.1</span><span>并行计算、任务依赖与加速上限</span></a></li><li><a href="../lessons/distributed-failure-models.html"><span class="lesson-number">1.2</span><span>消息延迟、进程崩溃与网络分区</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.3</span><span>远程过程调用与失败语义</span></a></li></ol></details><details><summary>第 2 章 · 事件顺序、超时与重试</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-2.html"><span class="lesson-number">2.1</span><span>消息传递、超时与幂等性</span></a></li><li><a href="../lessons/distributed-logical-clocks.html"><span class="lesson-number">2.2</span><span>先行发生关系与逻辑时钟</span></a></li><li><a href="../lessons/distributed-deduplication.html"><span class="lesson-number">2.3</span><span>请求标识、去重记录与重试语义</span></a></li></ol></details><details><summary>第 3 章 · 复制日志、选主与共识</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-3.html"><span class="lesson-number">3.1</span><span>复制、仲裁与共识</span></a></li><li><a href="../lessons/distributed-replicated-log.html"><span class="lesson-number">3.2</span><span>复制日志与状态机复制</span></a></li><li><a href="../lessons/distributed-consensus.html"><span class="lesson-number">3.3</span><span>Raft 共识、任期与提交索引</span></a></li></ol></details><details><summary>第 4 章 · 一致性模型与网络分区</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-4.html"><span class="lesson-number">4.1</span><span>一致性模型与网络分区</span></a></li><li><a href="../lessons/distributed-linearizability.html"><span class="lesson-number">4.2</span><span>线性一致性、真实时间约束与并发历史</span></a></li><li><a href="../lessons/distributed-replica-convergence.html"><span class="lesson-number">4.3</span><span>线性一致、因果一致与最终一致允许的并发历史及副本冲突合并</span></a></li></ol></details><details><summary>第 5 章 · 跨分片存储与事务</summary><ol class="contents"><li><a href="../lessons/distributed-sharding.html"><span class="lesson-number">5.1</span><span>分片、路由与再分配</span></a></li><li><a href="../lessons/distributed-atomic-commit.html"><span class="lesson-number">5.2</span><span>原子提交与两阶段提交</span></a></li></ol></details><details><summary>第 6 章 · 分布式作业与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-9-5.html"><span class="lesson-number">6.1</span><span>分布式作业与背压</span></a></li><li><a href="../lessons/distributed-batch-data.html"><span class="lesson-number">6.2</span><span>数据并行、MapReduce 与失败重跑</span></a></li><li><a href="../lessons/distributed-service-lab.html"><span class="lesson-number">6.3</span><span>故障恢复实验与读写历史</span></a></li></ol></details><details><summary>第 7 章 · 分布式协议的正确性验证</summary><ol class="contents"><li><a href="../lessons/distributed-spec-safety.html"><span class="lesson-number">7.1</span><span>状态机规约、安全性与活性</span></a></li><li><a href="../lessons/distributed-raft-invariants.html"><span class="lesson-number">7.2</span><span>日志匹配、领导者完备性与提交条件</span></a></li><li><a href="../lessons/distributed-history-checks.html"><span class="lesson-number">7.3</span><span>历史检查、线性化点与可见状态</span></a></li><li><a href="../lessons/distributed-model-replay.html"><span class="lesson-number">7.4</span><span>模型检查、公平性条件与失败回放</span></a></li><li><a href="../lessons/distributed-service-proof-mastery.html"><span class="lesson-number">7.5</span><span>部分操作历史与线性化见证</span></a></li><li><a href="../lessons/distributed-service-proof.html"><span class="lesson-number">7.6</span><span>协议验收与证据对应</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#concept">远程过程调用与失败语义</a></li><li><a href="#method">调用标识、服务端提交与可见结果</a></li><li><a href="#mechanism">未知结果下的重试与查询</a></li><li><a href="#example">例题 1.3.1　订单超时的提交不确定性</a></li><li><a href="#exercise">练习 · 读取请求的重试语义</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>1.3</span> 多进程怎样合作</p>
-        <h1>远程过程调用与失败语义</h1>
+        <p class="chapter-label">第 1 章　并行任务与进程通信</p>
+        <h1><span class="section-number">1.3</span> 远程过程调用与失败语义</h1>
         <p class="translation" lang="en">(RPC and Failure Semantics)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/distributed-failure-models.html">《分布式系统》1.2 消息延迟 (message delay)、进程崩溃 (process crash) 与网络分区 (network partition)</a></li><li><a href="../lessons/computer-systems-5-5.html">《计算机基础与系统》2.5 模块化 (modularity) 与接口契约 (interface contract)</a></li></ul></section><p><strong>远程过程调用</strong>　远程过程调用（remote procedure call，RPC）用请求和应答实现跨地址空间的操作。一次客户端调用包含请求传输、服务端执行、可能的持久提交和应答返回。每个边界都可能失去连接，因此应分别描述客户端看到的完成状态与服务器已经产生的效果。</p>
-<section class="topic" id="concept"><h2>远程过程调用与失败语义</h2><div class="formal definition">
+        <div class="lesson-intro"><p>远程过程调用（remote procedure call，RPC）用请求和应答实现跨地址空间的操作。一次客户端调用包含请求传输、服务端执行、可能的持久提交和应答返回。每个边界都可能失去连接，因此应分别描述客户端看到的完成状态与服务器已经产生的效果。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/distributed-systems.html#chapter-1">第 1 章 · 并行任务与进程通信</a><p>任务依赖限制可同时执行的工作量，进程间通信则引入消息延迟和部分故障。将一次调用拆分为请求、远端执行与响应三个阶段，可分析进程崩溃或网络分区时调用方能够确认的结果。</p></div><div class="prerequisite"><a href="../lessons/distributed-failure-models.html">1.2 消息延迟、进程崩溃与网络分区</a><p>故障模型（failure model）规定系统容许哪些进程或信道偏离正常行为。崩溃停止意味着进程停下后永不恢复，崩溃恢复允许它重新启动，网络分区则使某些仍在运行的节点之间长期无法通信。另须规定消息延迟、时钟误差和持久存储的假设。</p>
+</div><div class="prerequisite"><a href="../lessons/computer-systems-5-5.html">《计算机基础与系统》2.5 模块化与接口契约</a><p>接口契约（interface contract）规定调用的前置条件、返回结果、允许的状态变化与失败语义。实现之间的可替换性取决于相同契约下的可观察行为。例如，若库存不足时契约要求整笔请求失败，存储层从内存改为数据库后仍须保证库存数量不变。</p>
+</div></details><section class="topic" id="concept"><h2>远程过程调用与失败语义</h2><div class="formal definition">
 <h3>定义 1.3.1</h3>
 <p>RPC 将参数序列化、传输到服务端执行并返回结果。调用语义需区分至多一次执行、至少一次尝试与对外业务效果；连接断开可能发生在提交后回复前。</p>
 </div>
@@ -44,7 +51,7 @@
 <p><strong>不可区分性</strong>　在请求从未到达和服务端已提交但应答丢失这两条执行中，调用方都只看到超时。如果操作是追加一次支付，盲目换新标识重试可造成两笔支付；若一律放弃则可能漏付。即使传输层保证单条连接中的有序字节，也无法消去断连时的提交不确定性。</p>
 <p>使提交持久化时同时写入业务调用号及结果，客户端才可带原调用号查询或重试。服务器还应核对同一号绑定的业务参数，在保存期限内返回前次结果。外部支付系统若不参与这项事务，需让它也能识别该标识，或通过可核对的流水处理不确定结果。</p>
 </section><section class="topic" id="mechanism"><h2>未知结果下的重试与查询</h2><p>客户端观察到的是请求发送和响应等待，服务端观察到的是收到、执行、持久提交、回复。故障若发生在最后两个事件之间，客户端不能靠本地重试计数判断结果。发送相同编号的查询可让服务端返回已保存结果，前提是结果仍在规定保留期内；若效果位于一个外部支付系统，还要确认外部系统也承认这个编号。</p>
-</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>订单超时的提交不确定性</span></h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 1.3.1</span> <span>订单超时的提交不确定性</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <p>一笔建立订单的 RPC 在服务端落盘后回复丢失，客户以新请求号重试。新号重试可能产生几笔订单？怎样用可核对的同号结果保留一次逻辑效果？</p>
@@ -61,14 +68,17 @@
 <p>不一定。幂等关联作用于状态；两次读之间库存可被别人修改，返回值变化不等于这两次读自行扣减。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 远程过程调用与失败语义</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-failure-models.html">1.2 消息延迟、进程崩溃与网络分区<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-5.html">2.5 模块化与接口契约<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-8-3.html">《计算机基础与系统》3.3 应用接口 (application programming interface, API) 与会话 (session)</a></li><li><a href="../lessons/database-engine-evidence-mastery.html">《数据库系统》7.6 写偏差 (write skew) 的串行化证明与事务重试</a></li><li><a href="../lessons/computer-systems-9-2.html">《分布式系统》2.1 消息传递 (message passing)、超时 (timeout) 与幂等性 (idempotency)</a></li><li><a href="../lessons/distributed-logical-clocks.html">《分布式系统》2.2 先行发生关系 (happened-before relation) 与逻辑时钟 (logical clock)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>为什么“网络层可靠”仍不能消除结果未知？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>可靠字节传输无法将客户取得答复与服务端的数据库提交合成一个原子事件。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.3 远程过程调用与失败语义</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/distributed-failure-models.html">1.2 消息延迟、进程崩溃与网络分区<span>分布式系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-5-5.html">2.5 模块化与接口契约<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-8-3.html">《计算机基础与系统》3.3 应用接口 (application programming interface, API) 与会话 (session)</a></li><li><a href="../lessons/database-engine-evidence-mastery.html">《数据库系统》7.6 写偏差 (write skew) 的串行化证明与事务重试</a></li><li><a href="../lessons/computer-systems-9-2.html">《分布式系统》2.1 消息传递 (message passing)、超时 (timeout) 与幂等性 (idempotency)</a></li><li><a href="../lessons/distributed-logical-clocks.html">《分布式系统》2.2 先行发生关系 (happened-before relation) 与逻辑时钟 (logical clock)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/distributed-systems.html#distributed-rpc">分布式系统 · 第 3 / 23 节</a></p><p class="reading-transition"><strong>下一章 · 事件顺序、超时与重试</strong>消息发送与接收约束跨进程事件的先行发生关系，逻辑时钟可记录与该关系相容的次序。超时本身无法确定远端执行结果，重试语义还取决于操作的幂等性、请求标识和去重记录的保留范围。</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/distributed-failure-models.html"><span>上一节</span>1.2 消息延迟、进程崩溃与网络分区</a><a rel="next" href="../lessons/computer-systems-9-2.html"><span>下一节</span>2.1 消息传递、超时与幂等性</a></div></nav>
+        <nav class="pagination" aria-label="路线阅读顺序" data-track="计算机系统" hidden><p class="reading-order">路线 · <a href="../tracks/计算机系统.html#distributed-rpc">计算机系统 · 第 42 / 66 节</a> · 并发、可靠传输与持久化</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/computer-systems-5-5.html?track=%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F"><span>上一节</span>模块化与接口契约</a><a rel="next" href="../lessons/computer-systems-9-2.html?track=%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F"><span>下一节</span>消息传递、超时与幂等性</a></div></nav>
+        <nav class="pagination" aria-label="路线阅读顺序" data-track="智能体评估" hidden><p class="reading-order">路线 · <a href="../tracks/智能体评估.html#distributed-rpc">智能体评估 · 第 77 / 91 节</a> · 让评估可以重复核对</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/distributed-failure-models.html?track=%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0"><span>上一节</span>消息延迟、进程崩溃与网络分区</a><a rel="next" href="../lessons/computer-systems-9-2.html?track=%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0"><span>下一节</span>消息传递、超时与幂等性</a></div></nav>
       </div>
     </article></main>
   </div>

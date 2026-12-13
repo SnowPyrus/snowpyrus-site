@@ -17,7 +17,7 @@ function openBookmarkedSection() {
     if (opened) target.scrollIntoView();
   } else if (document.querySelector(".front-page")) {
     const script = document.createElement("script");
-    script.src = "legacy-sections.js";
+    script.src = "legacy-sections.js?v=2";
     document.head.append(script);
   }
 }

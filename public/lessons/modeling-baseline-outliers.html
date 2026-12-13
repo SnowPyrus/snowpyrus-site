@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>2.4 基线模型与异常观测 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,23 +20,29 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/mathematical-modeling.html">建模方法与验证</a></h2>
-      <details><summary>第 1 章 · 从现实问题到模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-1.html"><span class="lesson-number">1.1</span><span>问题抽象与建模假设</span></a></li><li><a href="../lessons/modeling-objectives-criteria.html"><span class="lesson-number">1.2</span><span>评价标准与适用范围</span></a></li><li><a href="../lessons/mathematical-modeling-1-5.html"><span class="lesson-number">1.3</span><span>量纲分析与无量纲化</span></a></li></ol></details><details open><summary>第 2 章 · 从基线到经验模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-2.html"><span class="lesson-number">2.1</span><span>离散时间模型</span></a></li><li><a href="../lessons/mathematical-modeling-1-3.html"><span class="lesson-number">2.2</span><span>模型拟合与残差</span></a></li><li><a href="../lessons/mathematical-modeling-1-4.html"><span class="lesson-number">2.3</span><span>实验设计与经验模型</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.4</span><span>基线模型与异常观测</span></a></li></ol></details><details><summary>第 3 章 · 怎样验证和比较</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-1.html"><span class="lesson-number">3.1</span><span>模型验证与灵敏度分析</span></a></li><li><a href="../lessons/mathematical-modeling-5-2.html"><span class="lesson-number">3.2</span><span>模型比较与建模报告</span></a></li><li><a href="../lessons/modeling-evidence-report.html"><span class="lesson-number">3.3</span><span>证据链与结果复核</span></a></li></ol></details><details><summary>第 4 章 · 从不确定性到综合项目</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-3.html"><span class="lesson-number">4.1</span><span>不确定性传播与稳健决策</span></a></li><li><a href="../lessons/mathematical-modeling-5-4.html"><span class="lesson-number">4.2</span><span>综合项目第一阶段与资源配置</span></a></li></ol></details><details><summary>第 5 章 · 校准、验证与模型外推</summary><ol class="contents"><li><a href="../lessons/modeling-calibration-design.html"><span class="lesson-number">5.1</span><span>结构可辨识性、实际可辨识性与试验设计</span></a></li><li><a href="../lessons/modeling-discrepancy.html"><span class="lesson-number">5.2</span><span>模型偏差、观测误差与校准混淆</span></a></li><li><a href="../lessons/modeling-independent-validation.html"><span class="lesson-number">5.3</span><span>外部验证、验证域与外推</span></a></li><li><a href="../lessons/modeling-decision-sensitivity.html"><span class="lesson-number">5.4</span><span>情景敏感性、决策阈值与稳健性边界</span></a></li><li><a href="../lessons/modeling-validation-dossier-mastery.html"><span class="lesson-number">5.5</span><span>服务成本与方案翻转</span></a></li><li><a href="../lessons/modeling-validation-dossier.html"><span class="lesson-number">5.6</span><span>验证论证与独立复核</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#baseline">基线模型与比较对象</a></li><li><a href="#median">均值、中位数与异常观测</a></li><li><a href="#example">单次停顿对典型值的影响</a></li><li><a href="#exercise">异常记录的来源与保留</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/mathematical-modeling.html">建模方法与验证</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 建模目标、变量与量纲</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-1.html"><span class="lesson-number">1.1</span><span>问题抽象与建模假设</span></a></li><li><a href="../lessons/modeling-objectives-criteria.html"><span class="lesson-number">1.2</span><span>评价标准与适用范围</span></a></li><li><a href="../lessons/mathematical-modeling-1-5.html"><span class="lesson-number">1.3</span><span>量纲分析与无量纲化</span></a></li></ol></details><details open><summary>第 2 章 · 状态递推、模型拟合与实验设计</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-1-2.html"><span class="lesson-number">2.1</span><span>离散时间模型</span></a></li><li><a href="../lessons/mathematical-modeling-1-3.html"><span class="lesson-number">2.2</span><span>模型拟合与残差</span></a></li><li><a href="../lessons/mathematical-modeling-1-4.html"><span class="lesson-number">2.3</span><span>实验设计与经验模型</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.4</span><span>基线模型与异常观测</span></a></li></ol></details><details><summary>第 3 章 · 模型验证、比较与证据记录</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-1.html"><span class="lesson-number">3.1</span><span>模型验证与灵敏度分析</span></a></li><li><a href="../lessons/mathematical-modeling-5-2.html"><span class="lesson-number">3.2</span><span>模型比较与建模报告</span></a></li><li><a href="../lessons/modeling-evidence-report.html"><span class="lesson-number">3.3</span><span>证据链与结果复核</span></a></li></ol></details><details><summary>第 4 章 · 不确定性传播与资源配置</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-5-3.html"><span class="lesson-number">4.1</span><span>不确定性传播与稳健决策</span></a></li><li><a href="../lessons/mathematical-modeling-5-4.html"><span class="lesson-number">4.2</span><span>综合项目第一阶段与资源配置</span></a></li></ol></details><details><summary>第 5 章 · 校准、验证与模型外推</summary><ol class="contents"><li><a href="../lessons/modeling-calibration-design.html"><span class="lesson-number">5.1</span><span>结构可辨识性、实际可辨识性与试验设计</span></a></li><li><a href="../lessons/modeling-discrepancy.html"><span class="lesson-number">5.2</span><span>模型偏差、观测误差与校准混淆</span></a></li><li><a href="../lessons/modeling-independent-validation.html"><span class="lesson-number">5.3</span><span>外部验证、验证域与外推</span></a></li><li><a href="../lessons/modeling-decision-sensitivity.html"><span class="lesson-number">5.4</span><span>情景敏感性、决策阈值与稳健性边界</span></a></li><li><a href="../lessons/modeling-validation-dossier-mastery.html"><span class="lesson-number">5.5</span><span>服务成本与方案翻转</span></a></li><li><a href="../lessons/modeling-validation-dossier.html"><span class="lesson-number">5.6</span><span>验证论证与独立复核</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#baseline">基线模型与比较对象</a></li><li><a href="#median">均值、中位数与异常观测</a></li><li><a href="#example">例题 2.4.1　单次停顿对典型值的影响</a></li><li><a href="#exercise">异常记录的来源与保留</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>2.4</span> 从基线到经验模型</p>
-        <h1>基线模型与异常观测</h1>
+        <p class="chapter-label">第 2 章　状态递推、模型拟合与实验设计</p>
+        <h1><span class="section-number">2.4</span> 基线模型与异常观测</h1>
         <p class="translation" lang="en">(baseline models and outliers)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-1-2.html">《建模方法与验证》2.1 离散时间模型 (discrete-time model)</a></li><li><a href="../lessons/mathematical-modeling-1-3.html">《建模方法与验证》2.2 模型拟合 (model fitting) 与残差 (residual)</a></li></ul></section><p><strong>基线模型</strong>　基线（baseline）是一种简单、可实现且与当前目标相容的参照方法。它规定复杂方法必须超过什么水平。少数很大的计时记录可能是录入错误，也可能是真实停顿，对二者的处置取决于研究目标和原始事件证据。</p>
-<p>预测下一次同类任务要多久，可以先用一个固定值。这个办法很简单，却能给更复杂的模型一个实在的比较对象。如果记录里有一次异常长的任务，固定值应该选平均数还是中位数？答案取决于想预测什么，以及怎样给误差计分。</p>
-<section class="topic" id="baseline"><h2>基线模型与比较对象</h2><div class="formal definition">
+        <div class="lesson-intro"><p>基线（baseline）是与建模目标和信息条件相容的参照方法。预测同类任务的耗时时，可根据损失函数选用历史均值或中位数作为固定预测。异常长的耗时既可能来自记录错误，也可能来自真实停顿，是否纳入拟合须依据原始记录和目标总体判定。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/mathematical-modeling.html#chapter-2">第 2 章 · 状态递推、模型拟合与实验设计</a><p>状态递推描述任务的到达与处理，损失函数规定参数拟合的标准。实验设计区分重复测量与输入变化的作用，参照模型和异常记录分析用于评价拟合结果。</p></div><div class="prerequisite"><a href="../lessons/mathematical-modeling-1-2.html">2.1 离散时间模型</a><p>离散时间模型（discrete-time model）在规定时点记录系统状态，用递推方程表示相邻状态的关系。在任务队列中，期末积压量等于期初积压量加当期到达量再减实际完成量。实际完成量取决于设备容量，以及新到任务在本期能否接受处理。</p>
+</div><div class="prerequisite"><a href="../lessons/mathematical-modeling-1-3.html">2.2 模型拟合与残差</a><p>模型拟合（model fitting）根据观测数据估计候选模型中的参数。残差是观测值与拟合值之差，损失函数将各次偏差转化为可比较的代价。即使只拟合一个常数，最小化平方误差与最小化绝对误差也可能得到不同估计。</p>
+</div></details><section class="topic" id="baseline"><h2>基线模型与比较对象</h2><div class="formal definition">
 <h3><span class="statement-label">定义 2.4.1</span> <button type="button" class="term" data-card="baseline-card">基线模型 (baseline model)</button></h3>
 <p>基线模型是用来比较的简单方法。固定估计可以用历史平均数或中位数，按分钟预测队列也可以把当前值当作下一分钟的估计。比较时，要给基线和新模型相同的输入、预测时点和验证任务。</p>
 </div>
@@ -54,7 +60,7 @@
 <p>对所有配对，最里面的一对给出了最窄的区间。取这个区间内的值，就同时让每一对的误差最小。如果条数为奇数，还剩正中间的一点，取它可以令那一项的误差为零，同时仍在每一对的区间内。</p>
 </div>
 <p>中位数 (median) 在奇数条记录时就是中间值，偶数条时通常取两个中间值的平均。若样本至少有三条，只增大其中一条最大记录，排序后的中间位置不受影响，中位数保持原值。只有两条时，最大值也是两个中间值之一。例如把 1、3 改为 1、5，中位数就从 2 变为 3。</p>
-</section><section class="topic" id="example"><h2>单次停顿对典型值的影响</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 2.4.1</span> <span>单次停顿对典型值的影响</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -76,14 +82,16 @@
 <p>第一条是可能会再次发生的真实场景，保留记录和停顿标签。若模型限定正常运行，可以按这个条件筛选并说明范围。第二条属于计时错误，应根据原始时间戳重算。若原始时间戳缺失，标记这条记录无法用于计算，并留存原因。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.4 基线模型与异常观测</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-2.html">2.1 离散时间模型<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-3.html">2.2 模型拟合与残差<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-2-4.html">2.4 数据质量检查与可复现清洗<span>数据科学 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="baseline-card">基线模型<span>概念卡</span></button></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>一个复杂模型在训练记录上误差比固定估计小。要判断它值不值得用，你会让两种方法预测什么，按什么来比较？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>先固定两种方法，再让它们预测同一批没用于拟合的新任务。用符合用途的同一误差标准比较。也要看异常长的任务会不会在这个使用场景中出现，这决定要不要单独报告它们的表现。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.4 基线模型与异常观测</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-2.html">2.1 离散时间模型<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-1-3.html">2.2 模型拟合与残差<span>建模方法与验证 · 先修</span></a><a class="graph-neighbor" href="../lessons/data-science-2-4.html">2.4 数据质量检查与可复现清洗<span>数据科学 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="baseline-card">基线模型<span>概念卡</span></button></div></div></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/mathematical-modeling.html#modeling-baseline-outliers">建模方法与验证 · 第 7 / 18 节</a></p><p class="reading-transition"><strong>下一章 · 模型验证、比较与证据记录</strong>独立观测用于检验预测误差，灵敏度分析用于评估参数扰动的影响。统一样本和评价标准后，模型间的差异才能由原始记录和计算步骤复核。</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/mathematical-modeling-1-4.html"><span>上一节</span>2.3 实验设计与经验模型</a><a rel="next" href="../lessons/mathematical-modeling-5-1.html"><span>下一节</span>3.1 模型验证与灵敏度分析</a></div></nav>
+        <nav class="pagination" aria-label="路线阅读顺序" data-track="数学建模" hidden><p class="reading-order">路线 · <a href="../tracks/数学建模.html#modeling-baseline-outliers">数学建模 · 第 18 / 89 节</a> · 从简单基线开始</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/mathematics-5-2.html?track=%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1"><span>上一节</span>随机变量、期望与方差</a><a rel="next" href="../lessons/mathematical-modeling-5-1.html?track=%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1"><span>下一节</span>模型校准与独立验证</a></div></nav>
       </div>
     </article></main>
   </div>

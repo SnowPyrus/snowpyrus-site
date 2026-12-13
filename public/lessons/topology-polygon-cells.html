@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>5.3 多边形粘合与胞腔分解 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,24 +20,31 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/geometry-and-topology.html">几何与拓扑</a></h2>
-      <details><summary>第 1 章 · 怎样描述一个空间</summary><ol class="contents"><li><a href="../lessons/topology-spaces.html"><span class="lesson-number">1.1</span><span>拓扑空间、开集与度量拓扑</span></a></li><li><a href="../lessons/topology-bases.html"><span class="lesson-number">1.2</span><span>拓扑基、子空间拓扑与积拓扑</span></a></li></ol></details><details><summary>第 2 章 · 连续、粘接与整体性质</summary><ol class="contents"><li><a href="../lessons/topology-maps.html"><span class="lesson-number">2.1</span><span>连续映射、同胚与商拓扑</span></a></li><li><a href="../lessons/topology-connected-compact.html"><span class="lesson-number">2.2</span><span>连通性、紧致性与 Hausdorff 性</span></a></li></ol></details><details><summary>第 3 章 · 曲线、曲面与坐标</summary><ol class="contents"><li><a href="../lessons/geometry-parametrization.html"><span class="lesson-number">3.1</span><span>参数曲线、曲面与坐标图</span></a></li><li><a href="../lessons/geometry-tangent-metric.html"><span class="lesson-number">3.2</span><span>切空间、诱导度量与弧长</span></a></li></ol></details><details><summary>第 4 章 · 曲率与最短路径</summary><ol class="contents"><li><a href="../lessons/geometry-curvature.html"><span class="lesson-number">4.1</span><span>曲率、主曲率与高斯曲率</span></a></li><li><a href="../lessons/geometry-geodesics.html"><span class="lesson-number">4.2</span><span>测地线与测地距离</span></a></li></ol></details><details open><summary>第 5 章 · 从变形到拓扑不变量</summary><ol class="contents"><li><a href="../lessons/topology-fundamental-group.html"><span class="lesson-number">5.1</span><span>同伦、闭路与基本群</span></a></li><li><a href="../lessons/topology-euler-characteristic.html"><span class="lesson-number">5.2</span><span>三角剖分与欧拉示性数</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>多边形粘合与胞腔分解</span></a></li></ol></details><details><summary>第 6 章 · 从局部曲率到整体不变量</summary><ol class="contents"><li><a href="../lessons/topology-chain-complex.html"><span class="lesson-number">6.1</span><span>定向单形、边界算子与链复形</span></a></li><li><a href="../lessons/topology-homology.html"><span class="lesson-number">6.2</span><span>单纯同调、循环与边界</span></a></li><li><a href="../lessons/geometry-curvature-forms.html"><span class="lesson-number">6.3</span><span>曲面定向、曲率形式与测地曲率</span></a></li><li><a href="../lessons/geometry-gauss-bonnet.html"><span class="lesson-number">6.4</span><span>Gauss–Bonnet 定理与 Euler 示性数</span></a></li><li><a href="../lessons/geometry-topology-check.html"><span class="lesson-number">6.5</span><span>不变量对照与曲面验证</span></a></li><li><a href="../lessons/geometry-topology-check-mastery.html"><span class="lesson-number">6.6</span><span>同调中的定向与挠元</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">多边形边配对与胞腔附着</a></li><li><a href="#example">例题 · 方形对边的粘合空间</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/geometry-and-topology.html">几何与拓扑</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 拓扑空间与开集基</summary><ol class="contents"><li><a href="../lessons/topology-spaces.html"><span class="lesson-number">1.1</span><span>拓扑空间、开集与度量拓扑</span></a></li><li><a href="../lessons/topology-bases.html"><span class="lesson-number">1.2</span><span>拓扑基、子空间拓扑与积拓扑</span></a></li></ol></details><details><summary>第 2 章 · 连续映射、商空间与分离性质</summary><ol class="contents"><li><a href="../lessons/topology-maps.html"><span class="lesson-number">2.1</span><span>连续映射、同胚与商拓扑</span></a></li><li><a href="../lessons/topology-connected-compact.html"><span class="lesson-number">2.2</span><span>连通性、紧致性与 Hausdorff 性</span></a></li></ol></details><details><summary>第 3 章 · 正则参数化与第一基本形式</summary><ol class="contents"><li><a href="../lessons/geometry-parametrization.html"><span class="lesson-number">3.1</span><span>参数曲线、曲面与坐标图</span></a></li><li><a href="../lessons/geometry-tangent-metric.html"><span class="lesson-number">3.2</span><span>切空间、诱导度量与弧长</span></a></li></ol></details><details><summary>第 4 章 · 曲率与测地线</summary><ol class="contents"><li><a href="../lessons/geometry-curvature.html"><span class="lesson-number">4.1</span><span>曲率、主曲率与高斯曲率</span></a></li><li><a href="../lessons/geometry-geodesics.html"><span class="lesson-number">4.2</span><span>测地线与测地距离</span></a></li></ol></details><details open><summary>第 5 章 · 基本群、欧拉示性数与胞腔分解</summary><ol class="contents"><li><a href="../lessons/topology-fundamental-group.html"><span class="lesson-number">5.1</span><span>同伦、闭路与基本群</span></a></li><li><a href="../lessons/topology-euler-characteristic.html"><span class="lesson-number">5.2</span><span>三角剖分与欧拉示性数</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">5.3</span><span>多边形粘合与胞腔分解</span></a></li></ol></details><details><summary>第 6 章 · 同调、曲率积分与曲面分类</summary><ol class="contents"><li><a href="../lessons/topology-chain-complex.html"><span class="lesson-number">6.1</span><span>定向单形、边界算子与链复形</span></a></li><li><a href="../lessons/topology-homology.html"><span class="lesson-number">6.2</span><span>单纯同调、循环与边界</span></a></li><li><a href="../lessons/geometry-curvature-forms.html"><span class="lesson-number">6.3</span><span>曲面定向、曲率形式与测地曲率</span></a></li><li><a href="../lessons/geometry-gauss-bonnet.html"><span class="lesson-number">6.4</span><span>Gauss–Bonnet 定理与 Euler 示性数</span></a></li><li><a href="../lessons/geometry-topology-check.html"><span class="lesson-number">6.5</span><span>不变量对照与曲面验证</span></a></li><li><a href="../lessons/geometry-topology-check-mastery.html"><span class="lesson-number">6.6</span><span>同调中的定向与挠元</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#method">多边形边配对与胞腔附着</a></li><li><a href="#example">例题 5.3.1　方形对边的粘合空间</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>5.3</span> 从变形到拓扑不变量</p>
-        <h1>多边形粘合与胞腔分解</h1>
+        <p class="chapter-label">第 5 章　基本群、欧拉示性数与胞腔分解</p>
+        <h1><span class="section-number">5.3</span> 多边形粘合与胞腔分解</h1>
         <p class="translation" lang="en">(polygon identifications and cell decompositions)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/topology-euler-characteristic.html">《几何与拓扑》5.2 三角剖分 (triangulation) 与欧拉示性数 (Euler characteristic)</a></li><li><a href="../lessons/topology-maps.html">《几何与拓扑》2.1 连续映射 (continuous map)、同胚 (homeomorphism) 与商拓扑 (quotient topology)</a></li></ul></section><p><strong>商空间构造</strong>　给多边形的边指定标签、箭头和配对，按规定方向粘合后得到一个商空间。零维胞腔要按粘合后的顶点等价类计数，一维胞腔对应配对后的边，二维胞腔来自原来的内部。</p>
-<section class="topic" id="method"><h2>多边形边配对与胞腔附着</h2><p>可由一、二胞腔求基本群表示：先在一维骨架选最大树并收缩，剩余有向边给生成元，每个二胞腔边界给一个关系。粘合若改变箭头，关系与可定向性都可能改变。</p>
+        <div class="lesson-intro"><p>给多边形的边指定标签、箭头和配对，按规定方向粘合后得到一个商空间。零维胞腔要按粘合后的顶点等价类计数，一维胞腔对应配对后的边，二维胞腔来自原来的内部。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/geometry-and-topology.html#chapter-5">第 5 章 · 基本群、欧拉示性数与胞腔分解</a><p>基本群记录闭路的同伦类，欧拉示性数由各维单形数的交替和给出。多边形的边配对确定粘合后的胞腔及边界关系，为计算这些不变量提供具体表示。</p></div><div class="prerequisite"><a href="../lessons/topology-euler-characteristic.html">5.2 三角剖分与欧拉示性数</a><p>有限三角剖分把空间分解成沿公共面粘合的单形。若二维剖分含 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span> 个顶点、<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math></span> 条边和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span> 个三角面，交替和 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C7;</mi><mo>&#x0003D;</mo><mi>V</mi><mo>&#x02212;</mo><mi>E</mi><mo>&#x0002B;</mo><mi>F</mi></mrow></math></span> 称为 Euler 示性数。更高维情形按单形维数交替计数。该数值与具体剖分无关。</p>
+</div><div class="prerequisite"><a href="../lessons/topology-maps.html">2.1 连续映射、同胚与商拓扑</a><p>映射 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mi>:</mi><mi>X</mi><mo>&#x02192;</mo><mi>Y</mi></mrow></math></span> 连续意指每个开集 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo>&#x02286;</mo><mi>Y</mi></mrow></math></span> 的原像 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>f</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo stretchy="false">&#x00028;</mo><mi>V</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 在 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 中开。连续双射若逆也连续，称为同胚（homeomorphism）。连续性不要求像把每个开集送成开集，因此一个方向连续不能代替逆向的检验。</p>
+</div></details><section class="topic" id="method"><h2>多边形边配对与胞腔附着</h2><p>可由一、二胞腔求基本群表示：先在一维骨架选最大树并收缩，剩余有向边给生成元，每个二胞腔边界给一个关系。粘合若改变箭头，关系与可定向性都可能改变。</p>
 <p><strong>边界词的信息</strong>　方形按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>b</mi><msup><mi>a</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msup><mi>b</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math></span> 粘合时，四个角合并为一个点，两组边变成两条回路，一个二维胞腔沿交换子附着。欧拉示性数为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。若某一对边的方向翻转，可以仍有相同的胞腔计数，但附着词与可定向性会不同。若要由边界词求整系数一阶胞腔边界，沿同一条一胞腔正向与反向的出现次数应带符号相加。只保留「每条边出现几次」会丢掉决定挠元的重要信息。</p>
-</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>方形对边的粘合空间</span></h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 5.3.1</span> <span>方形对边的粘合空间</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <p>取边界词 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>b</mi><msup><mi>a</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msup><mi>b</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math></span>，数实际顶点、边、面，并读出基本群关系。</p>
@@ -55,14 +62,15 @@
 <p>生成元 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>，边界词 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></math></span>，故 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>⟨</mi><mi>a</mi><mo>∣</mo><msup><mi>a</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mi>⟩</mi><mo>≅</mo><mi>ℤ</mi><mo>/</mo><mn>2</mn></mrow></math></span>，这是实射影平面的胞腔模型。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 多边形粘合与胞腔分解</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/topology-euler-characteristic.html">5.2 三角剖分与欧拉示性数<span>几何与拓扑 · 先修</span></a><a class="graph-neighbor" href="../lessons/topology-maps.html">2.1 连续映射、同胚与商拓扑<span>几何与拓扑 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/topology-homology.html">《几何与拓扑》6.2 单纯同调 (simplicial homology)、循环 (cycle) 与边界 (boundary)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>为何不能直接拿原多边形的四个角来算商空间的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span>？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>配边会同时识别其端点，必须先求顶点的等价类，才是粘合后的零胞腔个数。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">5.3 多边形粘合与胞腔分解</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/topology-euler-characteristic.html">5.2 三角剖分与欧拉示性数<span>几何与拓扑 · 先修</span></a><a class="graph-neighbor" href="../lessons/topology-maps.html">2.1 连续映射、同胚与商拓扑<span>几何与拓扑 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/topology-homology.html">《几何与拓扑》6.2 单纯同调 (simplicial homology)、循环 (cycle) 与边界 (boundary)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/geometry-and-topology.html#topology-polygon-cells">几何与拓扑 · 第 11 / 17 节</a></p><p class="reading-transition"><strong>下一章 · 同调、曲率积分与曲面分类</strong>边界算子的复合为零，使循环群可以对边界群取商得到同调群。曲率积分与欧拉示性数的关系将几何量联系到拓扑不变量，可定向性与系数选择进一步影响对曲面的区分。</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/topology-euler-characteristic.html"><span>上一节</span>5.2 三角剖分与欧拉示性数</a><a rel="next" href="../lessons/topology-chain-complex.html"><span>下一节</span>6.1 定向单形、边界算子与链复形</a></div></nav>
       </div>
     </article></main>
   </div>

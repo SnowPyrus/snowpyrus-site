@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>4.2 熵率与有记忆信源 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,24 +20,31 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/information-theory.html">信息论</a></h2>
-      <details><summary>第 1 章 · 几种信息量怎样计算</summary><ol class="contents"><li><a href="../lessons/mathematics-10-3.html"><span class="lesson-number">1.1</span><span>熵、互信息与相对熵</span></a></li><li><a href="../lessons/information-chain-rules.html"><span class="lesson-number">1.2</span><span>条件熵、链式法则与 Gibbs 不等式</span></a></li></ol></details><details><summary>第 2 章 · 无损压缩与信源编码</summary><ol class="contents"><li><a href="../lessons/information-prefix-codes.html"><span class="lesson-number">2.1</span><span>前缀码、Kraft 不等式与 Huffman 编码</span></a></li><li><a href="../lessons/information-typical-sets.html"><span class="lesson-number">2.2</span><span>典型集、渐近等分性质与无记忆信源的近无损定长压缩定理</span></a></li></ol></details><details><summary>第 3 章 · 噪声信道与信息边界</summary><ol class="contents"><li><a href="../lessons/information-data-processing.html"><span class="lesson-number">3.1</span><span>数据处理不等式与马尔可夫结构</span></a></li><li><a href="../lessons/information-channel-capacity.html"><span class="lesson-number">3.2</span><span>信道容量与二元对称信道</span></a></li><li><a href="../lessons/information-gaussian-channel.html"><span class="lesson-number">3.3</span><span>微分熵与高斯信道</span></a></li></ol></details><details open><summary>第 4 章 · 信息论在统计中的应用</summary><ol class="contents"><li><a href="../lessons/information-cross-entropy.html"><span class="lesson-number">4.1</span><span>交叉熵、对数损失与分布拟合</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>熵率与有记忆信源</span></a></li></ol></details><details><summary>第 5 章 · 通信与有损压缩的可达界</summary><ol class="contents"><li><a href="../lessons/information-fano.html"><span class="lesson-number">5.1</span><span>Fano 不等式与信道编码反定理</span></a></li><li><a href="../lessons/information-coding-achievability.html"><span class="lesson-number">5.2</span><span>随机编码、联合典型性与可达性</span></a></li><li><a href="../lessons/information-rate-distortion.html"><span class="lesson-number">5.3</span><span>率失真函数与有损压缩</span></a></li><li><a href="../lessons/information-finite-blocklength.html"><span class="lesson-number">5.4</span><span>有限码长、误码率与传输速率</span></a></li><li><a href="../lessons/information-finite-blocklength-mastery.html"><span class="lesson-number">5.5</span><span>重复码与相关信道</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">熵率与条件熵的极限</a></li><li><a href="#example">例题 · 边缘均匀二元链的熵率</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/information-theory.html">信息论</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 熵、互信息与链式法则</summary><ol class="contents"><li><a href="../lessons/mathematics-10-3.html"><span class="lesson-number">1.1</span><span>熵、互信息与相对熵</span></a></li><li><a href="../lessons/information-chain-rules.html"><span class="lesson-number">1.2</span><span>条件熵、链式法则与 Gibbs 不等式</span></a></li></ol></details><details><summary>第 2 章 · 无损压缩与信源编码</summary><ol class="contents"><li><a href="../lessons/information-prefix-codes.html"><span class="lesson-number">2.1</span><span>前缀码、Kraft 不等式与 Huffman 编码</span></a></li><li><a href="../lessons/information-typical-sets.html"><span class="lesson-number">2.2</span><span>典型集、渐近等分性质与无记忆信源的近无损定长压缩定理</span></a></li></ol></details><details><summary>第 3 章 · 数据处理不等式与信道容量</summary><ol class="contents"><li><a href="../lessons/information-data-processing.html"><span class="lesson-number">3.1</span><span>数据处理不等式与马尔可夫结构</span></a></li><li><a href="../lessons/information-channel-capacity.html"><span class="lesson-number">3.2</span><span>信道容量与二元对称信道</span></a></li><li><a href="../lessons/information-gaussian-channel.html"><span class="lesson-number">3.3</span><span>微分熵与高斯信道</span></a></li></ol></details><details open><summary>第 4 章 · 交叉熵与平稳信源的熵率</summary><ol class="contents"><li><a href="../lessons/information-cross-entropy.html"><span class="lesson-number">4.1</span><span>交叉熵、对数损失与分布拟合</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>熵率与有记忆信源</span></a></li></ol></details><details><summary>第 5 章 · 通信速率与率失真理论</summary><ol class="contents"><li><a href="../lessons/information-fano.html"><span class="lesson-number">5.1</span><span>Fano 不等式与信道编码反定理</span></a></li><li><a href="../lessons/information-coding-achievability.html"><span class="lesson-number">5.2</span><span>随机编码、联合典型性与可达性</span></a></li><li><a href="../lessons/information-rate-distortion.html"><span class="lesson-number">5.3</span><span>率失真函数与有损压缩</span></a></li><li><a href="../lessons/information-finite-blocklength.html"><span class="lesson-number">5.4</span><span>有限码长、误码率与传输速率</span></a></li><li><a href="../lessons/information-finite-blocklength-mastery.html"><span class="lesson-number">5.5</span><span>重复码与相关信道</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#method">熵率与条件熵的极限</a></li><li><a href="#example">例题 4.2.1　边缘均匀二元链的熵率</a></li><li><a href="#exercise">变式练习</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>4.2</span> 信息论在统计中的应用</p>
-        <h1>熵率与有记忆信源</h1>
+        <p class="chapter-label">第 4 章　交叉熵与平稳信源的熵率</p>
+        <h1><span class="section-number">4.2</span> 熵率与有记忆信源</h1>
         <p class="translation" lang="en">(entropy rate and source with memory)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/information-typical-sets.html">《信息论》2.2 典型集 (typical set)、渐近等分性质 (AEP) 与无记忆信源的近无损定长压缩定理</a></li><li><a href="../lessons/mathematics-10-1.html">《随机过程》1.1 随机过程 (stochastic process)、马尔可夫链 (Markov chain) 与平稳分布 (stationary distribution)</a></li></ul></section><p><strong>有记忆信源</strong>　若连续输出之间有关联，只看单个符号的边缘分布会高估每步新增的信息。熵率定义为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>lim</mo><mi>n</mi></msub><mi>H</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>X</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span>（存在时），把长块总不确定性摊到每个位置。</p>
-<section class="topic" id="method"><h2>熵率与条件熵的极限</h2><p><strong>记忆与可压缩性</strong>　先公平选择初始位 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span>，以后每位都复制它。每个位置的边缘熵均为一比特，整段 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 位却只有两种可能，块熵保持一比特，摊到每位为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span>。这个例子说明编码器若保存历史，重复输出并不需要重新付出一比特。计算熵率要保留联合分布，不能只统计单符号频数。</p>
+        <div class="lesson-intro"><p>离散随机过程的熵率定义为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>lim</mo><mi>n</mi></msub><mi>H</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>X</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span>（若极限存在），表示长序列中每个符号平均贡献的信息量。对于平稳信源，已知历史后的条件熵不超过单个符号的边缘熵，时间依赖因而可能降低熵率。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/information-theory.html#chapter-4">第 4 章 · 交叉熵与平稳信源的熵率</a><p>对数损失的期望将预测误差分解为真实熵与相对熵。对于有记忆的信源，长序列的平均联合熵进一步刻画已知过去后每个符号新增的不确定性。</p></div><div class="prerequisite"><a href="../lessons/information-typical-sets.html">2.2 典型集、渐近等分性质与无记忆信源的近无损定长压缩定理</a><p>有限字母独立同分布信源的每符号负对数概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msub><mi>log</mi><mn>2</mn></msub><mi>p</mi><mo stretchy="false">&#x00028;</mo><msup><mi>X</mi><mi>n</mi></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是独立自信息的平均，因而依概率趋近熵 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span>。这称为渐近等分性质（AEP）。在典型集合内，每个长序列的概率都位于以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>n</mi><mi>H</mi></mrow></msup></mrow></math></span> 为中心的指数尺度内。</p>
+</div><div class="prerequisite"><a href="../lessons/mathematics-10-1.html">《随机过程》1.1 随机过程、马尔可夫链与平稳分布</a><p>随机过程是一族按时刻编号的随机变量。离散时间马尔可夫链（Markov chain）要求给定当前状态后，过去历史对下一状态的条件分布不再提供额外信息。齐次链的转移规则还与时刻无关。</p>
+</div></details><section class="topic" id="method"><h2>熵率与条件熵的极限</h2><p><strong>记忆与可压缩性</strong>　先公平选择初始位 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span>，以后每位都复制它。每个位置的边缘熵均为一比特，整段 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 位却只有两种可能，块熵保持一比特，摊到每位为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span>。这个例子说明编码器若保存历史，重复输出并不需要重新付出一比特。计算熵率要保留联合分布，不能只统计单符号频数。</p>
 <p><strong>平稳性与链式法则</strong>　对有限字母平稳过程，给定越来越长过去的单步条件熵递减且有零下界，因此有极限。链式法则将块熵写成这串条件熵的和，其平均趋向同一极限。一阶平稳马尔可夫链只需给定上一状态，熵率可写成 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>&#x003C0;</mi><mi>i</mi></msub><mi>H</mi><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mrow><mi>i</mi><mo>&#x000B7;</mo></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。若链以概率 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 翻转公平比特，其每期边缘熵恒为一，但熵率仅为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。当 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 时序列确定性交替，知道起点后没有新增不确定性。</p>
-</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>边缘均匀二元链的熵率</span></h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 4.2.1</span> <span>边缘均匀二元链的熵率</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <p>平稳二元链以 0.9 概率保留上一位、0.1 概率翻转。求边缘熵、熵率及长度 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 的块熵。</p>
@@ -55,14 +62,15 @@
 <p>每项边缘熵仍为 1，但整块只由初位决定，块熵恒 1，因此熵率为零。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 熵率与有记忆信源</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/information-typical-sets.html">2.2 典型集、渐近等分性质与无记忆信源的近无损定长压缩定理<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-10-1.html">1.1 随机过程、马尔可夫链与平稳分布<span>随机过程 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>为什么不能把每个时刻的熵简单相加来估计存储下限？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>那会重复计算从过去已知的部分，链式法则要求加的是每一步的条件熵。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 熵率与有记忆信源</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/information-typical-sets.html">2.2 典型集、渐近等分性质与无记忆信源的近无损定长压缩定理<span>信息论 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-10-1.html">1.1 随机过程、马尔可夫链与平稳分布<span>随机过程 · 先修</span></a></div></div></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/information-theory.html#information-dependent-sources">信息论 · 第 9 / 14 节</a></p><p class="reading-transition"><strong>下一章 · 通信速率与率失真理论</strong>译码错误概率的下界限制可靠通信速率，随机编码则给出可达性证明。允许重构失真会改变压缩极限，有限块长与噪声相关性还会影响具体编码的性能。</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/information-cross-entropy.html"><span>上一节</span>4.1 交叉熵、对数损失与分布拟合</a><a rel="next" href="../lessons/information-fano.html"><span>下一节</span>5.1 Fano 不等式与信道编码反定理</a></div></nav>
       </div>
     </article></main>
   </div>

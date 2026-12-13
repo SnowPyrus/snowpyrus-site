@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>数据库系统 · 雪梨的学林</title>
   <link rel="stylesheet" href="../styles.css?v=11">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到目录</a>
@@ -20,8 +20,9 @@
   </div></header>
   <main class="reading home-reading" id="main" tabindex="-1"><article><header class="lesson-header overview-header"><div class="lesson-heading"><nav class="crumbs" aria-label="当前位置"><a href="../index.html#textbooks">教材目录</a> / 计算机科学</nav><h1>数据库系统</h1></div></header><div class="lesson-body overview-body"><div class="catalog" id="course-outline">
 <details id="chapter-1">
-<summary><span class="catalog-label">第 1 章 · 从业务记录到关系查询</span></summary>
-<div class="catalog-children"><span id="reading-computer-systems-6-1"></span><ol class="catalog-sections" role="list">
+<summary><span class="catalog-label">第 1 章 · 关系模型、查询与模式设计</span></summary>
+<div class="catalog-children"><span id="reading-computer-systems-6-1"></span><p class="stage-goal">关系模型以元组表示业务事实，查询通过选择、连接和聚合形成所需结果。以选课记录为例，先明确记录的统计单位与关联关系，再依据键和函数依赖设计完整性约束并检验分解的无损性。</p>
+<ol class="catalog-sections" role="list">
 <li id="computer-systems-6-1"><span class="lesson-number">1.1</span> <a class="catalog-label" href="../lessons/computer-systems-6-1.html">关系模型 (relational model) 与结构化查询语言 (Structured Query Language, SQL)</a></li>
 <li id="database-relational-algebra"><span class="lesson-number">1.2</span> <a class="catalog-label" href="../lessons/database-relational-algebra.html">关系代数 (relational algebra)、连接 (join) 与聚合 (aggregation)</a></li>
 <li id="database-er-design"><span class="lesson-number">1.3</span> <a class="catalog-label" href="../lessons/database-er-design.html">多对多关系的实体–关系建模 (ER modeling) 与关联表的候选键、外键和参照完整性</a></li>
@@ -31,7 +32,8 @@
 </details>
 <details id="chapter-2">
 <summary><span class="catalog-label">第 2 章 · 数据页、缓冲与索引</span></summary>
-<div class="catalog-children"><span id="reading-database-pages"></span><ol class="catalog-sections" role="list">
+<div class="catalog-children"><span id="reading-database-pages"></span><p class="stage-goal">记录布局决定每个数据页的容量，缓冲池管理页面在内存中的驻留与写回。以页面访问次数为成本单位，可进一步比较树形索引和散列索引在等值查找与范围查询中的适用性。</p>
+<ol class="catalog-sections" role="list">
 <li id="database-pages"><span class="lesson-number">2.1</span> <a class="catalog-label" href="../lessons/database-pages.html">数据页 (data page)、记录布局 (record layout) 与堆文件 (heap file)</a></li>
 <li id="database-buffer-pool"><span class="lesson-number">2.2</span> <a class="catalog-label" href="../lessons/database-buffer-pool.html">缓冲池 (buffer pool)、脏页 (dirty page) 与页替换 (page replacement)</a></li>
 <li id="database-index-structures"><span class="lesson-number">2.3</span> <a class="catalog-label" href="../lessons/database-index-structures.html">B+ 树索引 (B+ tree index)、哈希索引 (hash index) 与范围查询 (range query)</a></li>
@@ -39,8 +41,9 @@
 </div>
 </details>
 <details id="chapter-3">
-<summary><span class="catalog-label">第 3 章 · 查询怎样执行并选计划</span></summary>
-<div class="catalog-children"><span id="reading-computer-systems-6-2"></span><ol class="catalog-sections" role="list">
+<summary><span class="catalog-label">第 3 章 · 查询执行与代价优化</span></summary>
+<div class="catalog-children"><span id="reading-computer-systems-6-2"></span><p class="stage-goal">同一关系查询可由不同的访问路径、连接算法和连接顺序实现。估计各算子的输入与输出行数后，可结合页面访问和中间结果的处理成本比较候选计划。</p>
+<ol class="catalog-sections" role="list">
 <li id="computer-systems-6-2"><span class="lesson-number">3.1</span> <a class="catalog-label" href="../lessons/computer-systems-6-2.html">索引 (index) 与查询计划 (query plan)</a></li>
 <li id="database-operators"><span class="lesson-number">3.2</span> <a class="catalog-label" href="../lessons/database-operators.html">查询算子 (query operator)、哈希连接 (hash join) 与排序归并连接 (sort–merge join)</a></li>
 <li id="database-cost-planning"><span class="lesson-number">3.3</span> <a class="catalog-label" href="../lessons/database-cost-planning.html">基数估计 (cardinality estimation)、代价模型 (cost model) 与连接顺序 (join order)</a></li>
@@ -49,7 +52,8 @@
 </details>
 <details id="chapter-4">
 <summary><span class="catalog-label">第 4 章 · 事务与并发控制</span></summary>
-<div class="catalog-children"><span id="reading-computer-systems-6-3"></span><ol class="catalog-sections" role="list">
+<div class="catalog-children"><span id="reading-computer-systems-6-3"></span><p class="stage-goal">隔离级别约束并发事务可以观察到的读写结果，冲突图提供检验冲突可串行化的方法。比较两阶段加锁与多版本并发控制时，需分别分析等待关系、版本可见性和写入冲突。</p>
+<ol class="catalog-sections" role="list">
 <li id="computer-systems-6-3"><span class="lesson-number">4.1</span> <a class="catalog-label" href="../lessons/computer-systems-6-3.html">事务 (transaction) 与隔离级别 (isolation level)</a></li>
 <li id="database-serializability"><span class="lesson-number">4.2</span> <a class="catalog-label" href="../lessons/database-serializability.html">可串行化 (serializability)、冲突图 (conflict graph) 与隔离异常 (isolation anomaly)</a></li>
 <li id="database-locking"><span class="lesson-number">4.3</span> <a class="catalog-label" href="../lessons/database-locking.html">两阶段加锁 (two-phase locking, 2PL) 与死锁 (deadlock)</a></li>
@@ -59,7 +63,8 @@
 </details>
 <details id="chapter-5">
 <summary><span class="catalog-label">第 5 章 · 持久化与故障恢复</span></summary>
-<div class="catalog-children"><span id="reading-computer-systems-6-4"></span><ol class="catalog-sections" role="list">
+<div class="catalog-children"><span id="reading-computer-systems-6-4"></span><p class="stage-goal">事务提交与数据页写回可以发生在不同时刻，因此故障后的磁盘状态可能缺少已提交更新，也可能包含未提交更新。预写日志约束日志与数据页的持久化顺序，为恢复过程中的重做和撤销提供依据。</p>
+<ol class="catalog-sections" role="list">
 <li id="computer-systems-6-4"><span class="lesson-number">5.1</span> <a class="catalog-label" href="../lessons/computer-systems-6-4.html">存储引擎 (storage engine) 与故障恢复 (crash recovery)</a></li>
 <li id="database-write-ahead-logging"><span class="lesson-number">5.2</span> <a class="catalog-label" href="../lessons/database-write-ahead-logging.html">预写日志 (write-ahead logging, WAL)、重做 (redo) 与撤销 (undo)</a></li>
 </ol>
@@ -67,7 +72,8 @@
 </details>
 <details id="chapter-6">
 <summary><span class="catalog-label">第 6 章 · 分析型存储与数据库实验</span></summary>
-<div class="catalog-children"><span id="reading-computer-systems-6-6"></span><ol class="catalog-sections" role="list">
+<div class="catalog-children"><span id="reading-computer-systems-6-6"></span><p class="stage-goal">分析型查询常需扫描大量记录并汇总少数属性，行列布局与批处理方式影响本地读取成本。将查询扩展到多个分区后，还需估算局部聚合对通信量的影响，并通过独立复算检验不同执行方式的结果。</p>
+<ol class="catalog-sections" role="list">
 <li id="computer-systems-6-6"><span class="lesson-number">6.1</span> <a class="catalog-label" href="../lessons/computer-systems-6-6.html">行式与列式存储 (row and column storage) 与批处理查询 (batch query)</a></li>
 <li id="database-partitioning"><span class="lesson-number">6.2</span> <a class="catalog-label" href="../lessons/database-partitioning.html">数据分区 (data partitioning)、分布式查询 (distributed query) 与数据局部性 (data locality)</a></li>
 <li id="database-capstone"><span class="lesson-number">6.3</span> <a class="catalog-label" href="../lessons/database-capstone.html">性能实验 (performance experiment) 与正确性校验 (correctness check)</a></li>
@@ -76,7 +82,8 @@
 </details>
 <details id="chapter-7">
 <summary><span class="catalog-label">第 7 章 · 查询、事务与恢复的验证</span></summary>
-<div class="catalog-children"><span id="reading-database-optimizer-errors"></span><ol class="catalog-sections" role="list">
+<div class="catalog-children"><span id="reading-database-optimizer-errors"></span><p class="stage-goal">估计行数与实际行数的差异有助于解释查询计划的偏差，并发历史与恢复日志则分别用于检验隔离和持久性保证。结合负载分布、尾部延迟和重试结果，可判断事务异常及其处理方式对系统性能的影响。</p>
+<ol class="catalog-sections" role="list">
 <li id="database-optimizer-errors"><span class="lesson-number">7.1</span> <a class="catalog-label" href="../lessons/database-optimizer-errors.html">代价估计误差 (cost estimation error)、选择率 (selectivity) 与连接搜索空间 (join search space)</a></li>
 <li id="database-snapshot-isolation"><span class="lesson-number">7.2</span> <a class="catalog-label" href="../lessons/database-snapshot-isolation.html">快照隔离 (snapshot isolation)、写偏差 (write skew) 与序列化图 (serialization graph)</a></li>
 <li id="database-aries"><span class="lesson-number">7.3</span> <a class="catalog-label" href="../lessons/database-aries.html">ARIES 恢复算法 (ARIES recovery)、日志序列号 (log sequence number, LSN) 与补偿日志记录 (compensation log record)</a></li>

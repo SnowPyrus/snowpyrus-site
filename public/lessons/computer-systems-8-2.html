@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3.2 文档对象模型与浏览器事件 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,22 +20,29 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
-      <details><summary>第 1 章 · 编程入门与工具</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details open><summary>第 3 章 · Web 开发</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details><summary>第 5 章 · 服务如何可靠地演进</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">文档对象模型与浏览器事件</a></li><li><a href="#method">事件派发、监听器与状态更新</a></li><li><a href="#mechanism">事件目标与当前监听节点</a></li><li><a href="#example">例题 · 事件来源与绑定位置</a></li><li><a href="#exercise">练习 · 动态新增节点的事件传播</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/computer-systems.html">计算机基础与系统</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 程序执行与数据表示</summary><ol class="contents"><li><a href="../lessons/computer-systems-1-1.html"><span class="lesson-number">1.1</span><span>变量、控制流与函数</span></a></li><li><a href="../lessons/computer-systems-1-2.html"><span class="lesson-number">1.2</span><span>数据结构与序列化</span></a></li><li><a href="../lessons/computer-systems-1-3.html"><span class="lesson-number">1.3</span><span>文件、输入输出与异常</span></a></li><li><a href="../lessons/computer-systems-1-4.html"><span class="lesson-number">1.4</span><span>用命令行跟踪程序从源文件到进程与文件读写的过程（模块、依赖、编译或解释）</span></a></li></ol></details><details><summary>第 2 章 · 软件工程实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-5-1.html"><span class="lesson-number">2.1</span><span>版本控制与代码变更</span></a></li><li><a href="../lessons/computer-systems-5-2.html"><span class="lesson-number">2.2</span><span>软件测试与调试</span></a></li><li><a href="../lessons/computer-systems-5-3.html"><span class="lesson-number">2.3</span><span>日志、版本与时间戳</span></a></li><li><a href="../lessons/computer-systems-5-4.html"><span class="lesson-number">2.4</span><span>AI 辅助编程与代码评审</span></a></li><li><a href="../lessons/computer-systems-5-5.html"><span class="lesson-number">2.5</span><span>模块化与接口契约</span></a></li><li><a href="../lessons/computer-systems-5-6.html"><span class="lesson-number">2.6</span><span>持续集成与构建</span></a></li><li><a href="../lessons/computer-systems-5-7.html"><span class="lesson-number">2.7</span><span>需求追踪与软件演进</span></a></li></ol></details><details open><summary>第 3 章 · 网页交互与服务通信</summary><ol class="contents"><li><a href="../lessons/computer-systems-8-1.html"><span class="lesson-number">3.1</span><span>语义化页面、样式与可访问性</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">3.2</span><span>文档对象模型与浏览器事件</span></a></li><li><a href="../lessons/computer-systems-8-3.html"><span class="lesson-number">3.3</span><span>应用接口与会话</span></a></li><li><a href="../lessons/computer-systems-8-4.html"><span class="lesson-number">3.4</span><span>静态站点、动态服务与发布测试</span></a></li><li><a href="../lessons/computer-systems-8-5.html"><span class="lesson-number">3.5</span><span>异步请求处理、取消与背压</span></a></li></ol></details><details><summary>第 4 章 · 系统安全与综合实践</summary><ol class="contents"><li><a href="../lessons/computer-systems-10-1.html"><span class="lesson-number">4.1</span><span>威胁建模与信任边界</span></a></li><li><a href="../lessons/computer-systems-10-2.html"><span class="lesson-number">4.2</span><span>身份验证、授权与最小权限</span></a></li><li><a href="../lessons/computer-systems-10-3.html"><span class="lesson-number">4.3</span><span>输入验证、隔离与纵深防御</span></a></li><li><a href="../lessons/computer-systems-10-4.html"><span class="lesson-number">4.4</span><span>密码散列、数字签名与依赖完整性</span></a></li><li><a href="../lessons/computer-systems-10-5.html"><span class="lesson-number">4.5</span><span>综合项目与服务验收</span></a></li></ol></details><details><summary>第 5 章 · 服务演进与可靠性</summary><ol class="contents"><li><a href="../lessons/systems-api-evolution.html"><span class="lesson-number">5.1</span><span>接口演进、兼容性与契约测试</span></a></li><li><a href="../lessons/systems-observability.html"><span class="lesson-number">5.2</span><span>服务水平指标、服务水平目标与调用链</span></a></li><li><a href="../lessons/systems-compatible-release.html"><span class="lesson-number">5.3</span><span>渐进发布、版本共存与回滚</span></a></li><li><a href="../lessons/systems-service-acceptance.html"><span class="lesson-number">5.4</span><span>故障演练、验收证据与复盘</span></a></li><li><a href="../lessons/systems-service-acceptance-mastery.html"><span class="lesson-number">5.5</span><span>提交超时后的幂等重试</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#concept">文档对象模型与浏览器事件</a></li><li><a href="#method">事件派发、监听器与状态更新</a></li><li><a href="#mechanism">事件目标与当前监听节点</a></li><li><a href="#example">例题 3.2.1　事件来源与绑定位置</a></li><li><a href="#exercise">练习 · 动态新增节点的事件传播</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>3.2</span> Web 开发</p>
-        <h1>文档对象模型与浏览器事件</h1>
+        <p class="chapter-label">第 3 章　网页交互与服务通信</p>
+        <h1><span class="section-number">3.2</span> 文档对象模型与浏览器事件</h1>
         <p class="translation" lang="en">(The DOM and browser events)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/computer-systems-8-1.html">《计算机基础与系统》3.1 语义化页面 (semantic HTML)、样式 (CSS) 与可访问性 (accessibility)</a></li><li><a href="../lessons/computer-systems-1-1.html">《计算机基础与系统》1.1 变量 (variable)、控制流 (control flow) 与函数 (function)</a></li></ul></section><p><strong>文档与事件</strong>　浏览器把文档组织成由节点组成的树，脚本可以通过文档对象模型（Document Object Model，DOM）读取和修改它。一次点击会产生一个事件对象。事件沿规定的路径送达监听器，各个监听器获得的目标、执行时机和默认行为共同决定一次交互产生什么结果。</p>
-<section class="topic" id="concept"><h2>文档对象模型与浏览器事件</h2><div class="formal definition">
+        <div class="lesson-intro"><p>浏览器把文档组织成由节点组成的树，脚本可以通过文档对象模型（Document Object Model，DOM）读取和修改它。一次点击会产生一个事件对象。事件沿规定的路径送达监听器，各个监听器获得的目标、执行时机和默认行为共同决定一次交互产生什么结果。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/computer-systems.html#chapter-3">第 3 章 · 网页交互与服务通信</a><p>网页的语义结构决定可交互的对象，浏览器事件将用户操作转化为状态更新和服务请求。结合接口与会话约定，可进一步检验不同发布环境下的资源访问及异步响应的处理次序。</p></div><div class="prerequisite"><a href="../lessons/computer-systems-8-1.html">3.1 语义化页面、样式与可访问性</a><p>语义化 HTML 通过元素及其关系表示文档结构与控件用途，样式表规定视觉呈现。可访问性要求使用键盘、放大显示或辅助技术的读者也能识别信息和完成操作，因此控件的名称、角色和可操作性均需独立于外观检查。</p>
+</div><div class="prerequisite"><a href="../lessons/computer-systems-1-1.html">1.1 变量、控制流与函数</a><p>在顺序执行模型中，程序状态包括变量的当前取值和下一条待执行指令的位置。赋值更新变量，分支与循环决定控制转移，函数则用参数、返回值和可观察的副作用规定调用者与函数体之间的关系。沿执行路径追踪状态变化，可以验证程序是否满足输入输出规格。</p>
+</div></details><section class="topic" id="concept"><h2>文档对象模型与浏览器事件</h2><div class="formal definition">
 <h3>定义 3.2.1</h3>
 <p>文档对象模型 (DOM) 将元素与文本组织成树。事件 (event) 在支持传播的情形下沿树经过捕获、目标和冒泡阶段。目标与当前执行监听器的元素可不同。</p>
 </div>
@@ -45,7 +52,7 @@
 <p><strong>默认行为与状态来源</strong>　链接导航、表单提交等默认行为可能与脚本更新同时发生。阻止可取消事件的默认行为和阻止它继续传播，解决的是两个不同问题。若一次点击导致数量加二，应先查看是否有两个监听器都修改了同一状态，或者重新渲染后重复注册了处理器。单纯把显示文本改回期望值，仍会让内部数量与界面分离。</p>
 </section><section class="topic" id="mechanism"><h2>事件目标与当前监听节点</h2><p>例如一条记录的节点嵌套为 <code>ul &gt; li &gt; button &gt; span</code>。点击文字图标时，事件先命中 <code>span</code>；在冒泡阶段向上经过按钮、列表项和列表。监听器若绑在 <code>ul</code>，执行期间可从 <code>target</code> 向上查找对应按钮，再从该按钮取记录编号。</p>
 <p>再点击列表两项之间的空白，命中对象可能就是 <code>ul</code>，并没有对应按钮。找不到匹配项时应结束处理。这个对照可发现把“列表收到事件”误解成“某个条目必定被选中”的代码。</p>
-</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>事件来源与绑定位置</span></h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 3.2.1</span> <span>事件来源与绑定位置</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <p>列表监听点击，列表项内按钮中还有图标。点击图标后，列表监听器的 target 和 currentTarget 各是什么？</p>
@@ -62,14 +69,15 @@
 <p>可冒泡的点击仍经过列表，因此能处理。若事件不冒泡或传播途中被拦住，则需重新审视监听方式。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 文档对象模型与浏览器事件</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-8-1.html">3.1 语义化页面、样式与可访问性<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-1.html">1.1 变量、控制流与函数<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-8-3.html">《计算机基础与系统》3.3 应用接口 (application programming interface, API) 与会话 (session)</a></li><li><a href="../lessons/graphics-and-visualization-5-1.html">《计算机图形学与可视化》5.1 筛选 (filtering)、缩放 (zooming) 与联动视图 (linked views)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>阻止默认动作与停止冒泡解决的是同一件事吗？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>前者影响浏览器原本要执行的动作，后者影响后续传播；它们可以分别发生。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">3.2 文档对象模型与浏览器事件</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/computer-systems-8-1.html">3.1 语义化页面、样式与可访问性<span>计算机基础与系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/computer-systems-1-1.html">1.1 变量、控制流与函数<span>计算机基础与系统 · 先修</span></a></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/computer-systems-8-3.html">《计算机基础与系统》3.3 应用接口 (application programming interface, API) 与会话 (session)</a></li><li><a href="../lessons/graphics-and-visualization-5-1.html">《计算机图形学与可视化》5.1 筛选 (filtering)、缩放 (zooming) 与联动视图 (linked views)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/computer-systems.html#computer-systems-8-2">计算机基础与系统 · 第 13 / 26 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/computer-systems-8-1.html"><span>上一节</span>3.1 语义化页面、样式与可访问性</a><a rel="next" href="../lessons/computer-systems-8-3.html"><span>下一节</span>3.3 应用接口与会话</a></div></nav>
       </div>
     </article></main>
   </div>

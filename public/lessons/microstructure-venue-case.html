@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>4.3 市场设计与交易质量 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,27 +20,34 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/market-microstructure.html">金融市场微观结构</a></h2>
-      <details><summary>第 1 章 · 一笔交易怎样发生</summary><ol class="contents"><li><a href="../lessons/microstructure-participants.html"><span class="lesson-number">1.1</span><span>经纪商、做市商与交易场所</span></a></li><li><a href="../lessons/microstructure-orders.html"><span class="lesson-number">1.2</span><span>市价单、限价单与有效期</span></a></li></ol></details><details><summary>第 2 章 · 订单簿与市场设计</summary><ol class="contents"><li><a href="../lessons/microstructure-order-book.html"><span class="lesson-number">2.1</span><span>限价订单簿、价格–时间优先与部分成交</span></a></li><li><a href="../lessons/microstructure-venue-design.html"><span class="lesson-number">2.2</span><span>连续竞价、集合竞价与报价驱动市场</span></a></li></ol></details><details><summary>第 3 章 · 流动性与价格发现</summary><ol class="contents"><li><a href="../lessons/microstructure-liquidity.html"><span class="lesson-number">3.1</span><span>买卖价差、深度与价格冲击</span></a></li><li><a href="../lessons/microstructure-price-discovery.html"><span class="lesson-number">3.2</span><span>价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险</span></a></li></ol></details><details open><summary>第 4 章 · 执行评估、清算与控制</summary><ol class="contents"><li><a href="../lessons/microstructure-execution-cost.html"><span class="lesson-number">4.1</span><span>有效价差、执行缺口与成交基准</span></a></li><li><a href="../lessons/microstructure-posttrade.html"><span class="lesson-number">4.2</span><span>清算、交收与交收风险</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>市场设计与交易质量</span></a></li></ol></details><details><summary>第 5 章 · 订单数据与执行研究</summary><ol class="contents"><li><a href="../lessons/microstructure-event-reconstruction.html"><span class="lesson-number">5.1</span><span>订单事件、时间对齐与盘口重建</span></a></li><li><a href="../lessons/microstructure-impact-identification.html"><span class="lesson-number">5.2</span><span>暂时冲击、持久冲击与选择偏差</span></a></li><li><a href="../lessons/microstructure-cost-risk.html"><span class="lesson-number">5.3</span><span>执行成本模型、不确定性与基准敏感性</span></a></li><li><a href="../lessons/microstructure-professional-study.html"><span class="lesson-number">5.4</span><span>成交研究底稿与测量偏差复核</span></a></li><li><a href="../lessons/microstructure-professional-study-mastery.html"><span class="lesson-number">5.5</span><span>成交价差的时间分解</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#method">执行机制、等待成本与完成率</a></li><li><a href="#example">立即成交与被动等待的比较</a></li><li><a href="#exercise">期限末价格与未成交成本</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/market-microstructure.html">金融市场微观结构</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 交易参与者与订单类型</summary><ol class="contents"><li><a href="../lessons/microstructure-participants.html"><span class="lesson-number">1.1</span><span>经纪商、做市商与交易场所</span></a></li><li><a href="../lessons/microstructure-orders.html"><span class="lesson-number">1.2</span><span>市价单、限价单与有效期</span></a></li></ol></details><details><summary>第 2 章 · 限价订单簿与竞价机制</summary><ol class="contents"><li><a href="../lessons/microstructure-order-book.html"><span class="lesson-number">2.1</span><span>限价订单簿、价格–时间优先与部分成交</span></a></li><li><a href="../lessons/microstructure-venue-design.html"><span class="lesson-number">2.2</span><span>连续竞价、集合竞价与报价驱动市场</span></a></li></ol></details><details><summary>第 3 章 · 市场流动性与价格发现</summary><ol class="contents"><li><a href="../lessons/microstructure-liquidity.html"><span class="lesson-number">3.1</span><span>买卖价差、深度与价格冲击</span></a></li><li><a href="../lessons/microstructure-price-discovery.html"><span class="lesson-number">3.2</span><span>价格发现与做市商的条件期望报价：知情订单的逆向选择价差与库存风险</span></a></li></ol></details><details open><summary>第 4 章 · 执行质量、清算与交易控制</summary><ol class="contents"><li><a href="../lessons/microstructure-execution-cost.html"><span class="lesson-number">4.1</span><span>有效价差、执行缺口与成交基准</span></a></li><li><a href="../lessons/microstructure-posttrade.html"><span class="lesson-number">4.2</span><span>清算、交收与交收风险</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.3</span><span>市场设计与交易质量</span></a></li></ol></details><details><summary>第 5 章 · 订单数据与执行成本研究</summary><ol class="contents"><li><a href="../lessons/microstructure-event-reconstruction.html"><span class="lesson-number">5.1</span><span>订单事件、时间对齐与盘口重建</span></a></li><li><a href="../lessons/microstructure-impact-identification.html"><span class="lesson-number">5.2</span><span>暂时冲击、持久冲击与选择偏差</span></a></li><li><a href="../lessons/microstructure-cost-risk.html"><span class="lesson-number">5.3</span><span>执行成本模型、不确定性与基准敏感性</span></a></li><li><a href="../lessons/microstructure-professional-study.html"><span class="lesson-number">5.4</span><span>成交研究底稿与测量偏差复核</span></a></li><li><a href="../lessons/microstructure-professional-study-mastery.html"><span class="lesson-number">5.5</span><span>成交价差的时间分解</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#method">执行机制、等待成本与完成率</a></li><li><a href="#example">例题 4.3.1　立即成交与被动等待的比较</a></li><li><a href="#exercise">期限末价格与未成交成本</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>4.3</span> 执行评估、清算与控制</p>
-        <h1>市场设计与交易质量</h1>
+        <p class="chapter-label">第 4 章　执行质量、清算与交易控制</p>
+        <h1><span class="section-number">4.3</span> 市场设计与交易质量</h1>
         <p class="translation" lang="en">(Market Design and Execution Quality)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/microstructure-execution-cost.html">《金融市场微观结构》4.1 有效价差 (effective spread)、执行缺口 (implementation shortfall) 与成交基准 (execution benchmark)</a></li><li><a href="../lessons/microstructure-posttrade.html">《金融市场微观结构》4.2 清算 (clearing)、交收 (settlement) 与交收风险 (settlement risk)</a></li></ul></section><p><strong>场所比较</strong>　对同一方向和规模的母单，比较两个执行场所时要固定委托目标、决策时刻和最晚完成期限。被动报价有机会节省价差，却可能在不利的新信息到达时才成交，或直到期限结束仍未成交。</p>
-<section class="topic" id="method"><h2>执行机制、等待成本与完成率</h2><p>先固定订单规模、方向、时段和难度，报告成交量占目标量、成交价相对同一到达基准的成本，以及未成交部分的期末估值。交易者会选择场所，成交样本可能自带偏差；随机分配相似委托或可信的配对是更有信息的对照。</p>
+        <div class="lesson-intro"><p>执行场所的比较以同一母单的目标数量、交易方向、决策时刻和完成期限为基准。较优的成交价格可能伴随较低的成交率，因此评价执行质量时还需计入未成交部分的机会成本。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/market-microstructure.html#chapter-4">第 4 章 · 执行质量、清算与交易控制</a><p>以订单到达时和成交后的市场报价为参照，可以区分即时执行成本与后续价格变化。清算交收将成交转化为资金和证券义务，市场规则则限定各环节的风险承担。</p></div><div class="prerequisite"><a href="../lessons/microstructure-execution-cost.html">4.1 有效价差、执行缺口与成交基准</a><p>实施缺口（implementation shortfall）比较实际执行形成的财富与在决策时按基准价立即取得目标持仓的假想财富。其范围既包括已成交部分的价差与费用，也包括未完成目标留下的机会损益。</p>
+</div><div class="prerequisite"><a href="../lessons/microstructure-posttrade.html">4.2 清算、交收与交收风险</a><p>清算（clearing）确认交易并计算各方应收应付，交收（settlement）完成证券与资金的最终转移。一笔已成交委托在结算期间仍可能需要融资或面临对手方不能履约的风险。</p>
+</div></details><section class="topic" id="method"><h2>执行机制、等待成本与完成率</h2><p>先固定订单规模、方向、时段和难度，报告成交量占目标量、成交价相对同一到达基准的成本，以及未成交部分的期末估值。交易者会选择场所，成交样本可能自带偏差；随机分配相似委托或可信的配对是更有信息的对照。</p>
 <p><strong>分支成本</strong>　设被动委托在期限内成交的概率为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>，成交时相对决策价的成本为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>f</mi></msub></mrow></math></span>，未成交时改走备用渠道的成本为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>u</mi></msub></mrow></math></span>。在各自条件期望已计入费用的口径下，预计成本是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><msub><mi>c</mi><mi>f</mi></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><msub><mi>c</mi><mi>u</mi></msub></mrow></math></span>。直接把成交样本的平均 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>f</mi></msub></mrow></math></span> 与立即执行的成本比较，实际上假设所有委托都会成交。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>u</mi></msub></mrow></math></span> 与消息方向相关，应从未成交分支自身估计；使用全部交易日的平均终价会削弱或扭曲这种选择效应。</p>
-</section><section class="topic" id="example"><h2>立即成交与被动等待的比较</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 4.3.1</span> <span>立即成交与被动等待的比较</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
-<p>相同买单 100 股，到达价 10。场所 A 全部以 10.03 成交；B 在 10.01 成交 50 股，余量到期市价 10.08。无费用。同一预定任务下，哪个场所的整单执行缺口更小？把未完成部分也计入。</p>
+<p>相同买单 100 股，到达价 10。场所 A 全部以 10.03 成交；场所 B 在 10.01 成交 50 股，余下 50 股到评价期末仍未成交，期末市价为 10.08。无费用。同一预定任务下，哪个场所的整单执行缺口更小？把未完成部分也计入。</p>
 </section>
 <section class="example-part">
 <h3>解答</h3>
@@ -55,14 +62,15 @@
 <p>B 机会成本 −1，净缺口 −0.5，排序翻转；要用多次有代表性的委托评估机制。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 市场设计与交易质量</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-execution-cost.html">4.1 有效价差、执行缺口与成交基准<span>金融市场微观结构 · 先修</span></a><a class="graph-neighbor" href="../lessons/microstructure-posttrade.html">4.2 清算、交收与交收风险<span>金融市场微观结构 · 先修</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>比较两个场所时为何需要事先固定期限？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>若给未成交部分随意选有利价格时点，报告可人为改变排名。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.3 市场设计与交易质量</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/microstructure-execution-cost.html">4.1 有效价差、执行缺口与成交基准<span>金融市场微观结构 · 先修</span></a><a class="graph-neighbor" href="../lessons/microstructure-posttrade.html">4.2 清算、交收与交收风险<span>金融市场微观结构 · 先修</span></a></div></div></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/market-microstructure.html#microstructure-venue-case">金融市场微观结构 · 第 9 / 14 节</a></p><p class="reading-transition"><strong>下一章 · 订单数据与执行成本研究</strong>按事件顺序重建订单簿和委托状态，是估计交易冲击与执行成本的基础。实证比较需要统一参照价格、观察窗口、订单样本及未成交部分的处理方法。</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/microstructure-posttrade.html"><span>上一节</span>4.2 清算、交收与交收风险</a><a rel="next" href="../lessons/microstructure-event-reconstruction.html"><span>下一节</span>5.1 订单事件、时间对齐与盘口重建</a></div></nav>
       </div>
     </article></main>
   </div>

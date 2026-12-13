@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>编译原理 · 雪梨的学林</title>
   <link rel="stylesheet" href="../styles.css?v=11">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到目录</a>
@@ -20,8 +20,9 @@
   </div></header>
   <main class="reading home-reading" id="main" tabindex="-1"><article><header class="lesson-header overview-header"><div class="lesson-heading"><nav class="crumbs" aria-label="当前位置"><a href="../index.html#textbooks">教材目录</a> / 计算机科学</nav><h1>编译原理</h1></div></header><div class="lesson-body overview-body"><div class="catalog" id="course-outline">
 <details id="chapter-1">
-<summary><span class="catalog-label">第 1 章 · 从程序文本到执行</span></summary>
-<div class="catalog-children"><span id="reading-compiler-principles-1-1"></span><ol class="catalog-sections" role="list">
+<summary><span class="catalog-label">第 1 章 · 程序翻译与执行语义</span></summary>
+<div class="catalog-children"><span id="reading-compiler-principles-1-1"></span><p class="stage-goal">程序文本是编译器或解释器处理的对象，运行时输入则参与具体执行。区分这两类输入后，可沿前端、中端与后端的阶段产物定位翻译错误，并以可观察行为界定语义保持的要求。</p>
+<ol class="catalog-sections" role="list">
 <li id="compiler-principles-1-1"><span class="lesson-number">1.1</span> <a class="catalog-label" href="../lessons/compiler-principles-1-1.html">编译器 (compiler)、解释器 (interpreter) 与程序输入输出 (program input and output)</a></li>
 <li id="compiler-principles-1-2"><span class="lesson-number">1.2</span> <a class="catalog-label" href="../lessons/compiler-principles-1-2.html">前端 (front end)、中端 (middle end) 与后端 (back end)</a></li>
 <li id="compiler-principles-1-3"><span class="lesson-number">1.3</span> <a class="catalog-label" href="../lessons/compiler-principles-1-3.html">语义保持 (semantics preservation) 与可观察行为 (observable behavior)</a></li>
@@ -30,7 +31,8 @@
 </details>
 <details id="chapter-2">
 <summary><span class="catalog-label">第 2 章 · 词法与语法分析</span></summary>
-<div class="catalog-children"><span id="reading-compiler-principles-2-1"></span><ol class="catalog-sections" role="list">
+<div class="catalog-children"><span id="reading-compiler-principles-2-1"></span><p class="stage-goal">词法分析依据字符模式识别词法单元，语法分析依据文法及优先级、结合性规则确定表达式结构。对同一输入分别考察自顶向下的预测与自底向上的归约，可以比较两类方法的推导过程。</p>
+<ol class="catalog-sections" role="list">
 <li id="compiler-principles-2-1"><span class="lesson-number">2.1</span> <a class="catalog-label" href="../lessons/compiler-principles-2-1.html">词法分析 (lexical analysis)、词法单元 (token) 与正则表达式 (regular expression)</a></li>
 <li id="computer-systems-7-1"><span class="lesson-number">2.2</span> <a class="catalog-label" href="../lessons/computer-systems-7-1.html">语法分析 (parsing)、上下文无关文法 (context-free grammar, CFG) 与抽象语法树 (abstract syntax tree, AST)</a></li>
 <li id="compiler-principles-2-3"><span class="lesson-number">2.3</span> <a class="catalog-label" href="../lessons/compiler-principles-2-3.html">递归下降 (recursive descent)、预测分析 (predictive parsing) 与移进归约 (shift–reduce parsing)</a></li>
@@ -38,8 +40,9 @@
 </div>
 </details>
 <details id="chapter-3">
-<summary><span class="catalog-label">第 3 章 · 名字、类型与语义</span></summary>
-<div class="catalog-children"><span id="reading-compiler-principles-3-1"></span><ol class="catalog-sections" role="list">
+<summary><span class="catalog-label">第 3 章 · 名字绑定、类型检查与求值</span></summary>
+<div class="catalog-children"><span id="reading-compiler-principles-3-1"></span><p class="stage-goal">作用域规则决定变量引用所对应的声明，静态类型规则据此判断表达式允许的运算。解释执行进一步将名字与运行时环境和存储位置联系起来，确定表达式的值及程序状态的变化。</p>
+<ol class="catalog-sections" role="list">
 <li id="compiler-principles-3-1"><span class="lesson-number">3.1</span> <a class="catalog-label" href="../lessons/compiler-principles-3-1.html">作用域 (scope)、名字绑定 (name binding) 与符号表 (symbol table)</a></li>
 <li id="computer-systems-7-5"><span class="lesson-number">3.2</span> <a class="catalog-label" href="../lessons/computer-systems-7-5.html">类型系统 (type system)、静态检查 (static checking) 与语言范式 (programming paradigm)</a></li>
 <li id="computer-systems-7-2"><span class="lesson-number">3.3</span> <a class="catalog-label" href="../lessons/computer-systems-7-2.html">解释执行 (interpretation)、求值 (evaluation) 与运行时状态 (runtime state)</a></li>
@@ -48,7 +51,8 @@
 </details>
 <details id="chapter-4">
 <summary><span class="catalog-label">第 4 章 · 中间表示与程序分析</span></summary>
-<div class="catalog-children"><span id="reading-computer-systems-7-3"></span><ol class="catalog-sections" role="list">
+<div class="catalog-children"><span id="reading-computer-systems-7-3"></span><p class="stage-goal">基本块及其控制转移关系构成控制流图，支配关系为确定变量定义与使用之间的联系提供依据。静态单赋值形式显式表示分支汇合处的值来源，数据流分析则通过不动点迭代处理包含循环的传播关系。</p>
+<ol class="catalog-sections" role="list">
 <li id="computer-systems-7-3"><span class="lesson-number">4.1</span> <a class="catalog-label" href="../lessons/computer-systems-7-3.html">中间表示 (intermediate representation, IR)、基本块 (basic block) 与控制流图 (control-flow graph, CFG)</a></li>
 <li id="compiler-principles-4-2"><span class="lesson-number">4.2</span> <a class="catalog-label" href="../lessons/compiler-principles-4-2.html">支配关系 (dominance) 与静态单赋值 (static single assignment, SSA)</a></li>
 <li id="compiler-principles-4-3"><span class="lesson-number">4.3</span> <a class="catalog-label" href="../lessons/compiler-principles-4-3.html">数据流分析 (data-flow analysis)、活跃变量 (live variable) 与不动点 (fixed point)</a></li>
@@ -56,8 +60,9 @@
 </div>
 </details>
 <details id="chapter-5">
-<summary><span class="catalog-label">第 5 章 · 优化与正确性</span></summary>
-<div class="catalog-children"><span id="reading-compiler-principles-5-1"></span><ol class="catalog-sections" role="list">
+<summary><span class="catalog-label">第 5 章 · 程序优化与语义保持</span></summary>
+<div class="catalog-children"><span id="reading-compiler-principles-5-1"></span><p class="stage-goal">常量传播和死代码消除依据可证明的程序性质简化计算。将计算移出循环时，还需利用别名和副作用分析检验读取、输出与异常行为是否保持，并在变换有效的前提下测量性能变化。</p>
+<ol class="catalog-sections" role="list">
 <li id="compiler-principles-5-1"><span class="lesson-number">5.1</span> <a class="catalog-label" href="../lessons/compiler-principles-5-1.html">常量传播 (constant propagation)、死代码消除 (dead-code elimination) 与优化验证 (optimization validation)</a></li>
 <li id="compiler-principles-5-2"><span class="lesson-number">5.2</span> <a class="catalog-label" href="../lessons/compiler-principles-5-2.html">别名分析 (alias analysis) 与副作用 (side effect)</a></li>
 <li id="compiler-principles-5-3"><span class="lesson-number">5.3</span> <a class="catalog-label" href="../lessons/compiler-principles-5-3.html">循环不变代码外提 (loop-invariant code motion) 与性能测量 (performance measurement)</a></li>
@@ -65,8 +70,9 @@
 </div>
 </details>
 <details id="chapter-6">
-<summary><span class="catalog-label">第 6 章 · 目标代码与运行时</span></summary>
-<div class="catalog-children"><span id="reading-compiler-principles-6-1"></span><ol class="catalog-sections" role="list">
+<summary><span class="catalog-label">第 6 章 · 目标代码生成与运行时系统</span></summary>
+<div class="catalog-children"><span id="reading-compiler-principles-6-1"></span><p class="stage-goal">指令选择和寄存器分配将中间表示映射到目标机器的运算与存储资源。调用约定、链接和装载保证跨函数与跨模块的执行，运行时系统进一步负责堆对象的分配与回收。</p>
+<ol class="catalog-sections" role="list">
 <li id="compiler-principles-6-1"><span class="lesson-number">6.1</span> <a class="catalog-label" href="../lessons/compiler-principles-6-1.html">指令选择 (instruction selection) 与目标指令集 (target instruction set)</a></li>
 <li id="compiler-principles-6-2"><span class="lesson-number">6.2</span> <a class="catalog-label" href="../lessons/compiler-principles-6-2.html">寄存器分配 (register allocation)、溢出到栈 (spill) 与调用约定 (calling convention)</a></li>
 <li id="computer-systems-7-4"><span class="lesson-number">6.3</span> <a class="catalog-label" href="../lessons/computer-systems-7-4.html">目标代码 (target code)、链接 (linking)、装载 (loading) 与运行时 (runtime)</a></li>
@@ -75,16 +81,18 @@
 </div>
 </details>
 <details id="chapter-7">
-<summary><span class="catalog-label">第 7 章 · 综合实验</span></summary>
-<div class="catalog-children"><span id="reading-compiler-principles-7-1"></span><ol class="catalog-sections" role="list">
+<summary><span class="catalog-label">第 7 章 · 编译器测试与小型语言实现</span></summary>
+<div class="catalog-children"><span id="reading-compiler-principles-7-1"></span><p class="stage-goal">对同一源程序比较解释执行与编译执行的可观察结果，可发现翻译差异并提取可复现的测试用例。小型语言的综合实现将这一检验方法应用于从源文本解析到栈指令执行的完整过程。</p>
+<ol class="catalog-sections" role="list">
 <li id="compiler-principles-7-1"><span class="lesson-number">7.1</span> <a class="catalog-label" href="../lessons/compiler-principles-7-1.html">编译测试 (compiler testing)、差分测试 (differential testing) 与可复现诊断</a></li>
 <li id="compiler-principles-7-2"><span class="lesson-number">7.2</span> <a class="catalog-label" href="../lessons/compiler-principles-7-2.html">综合项目 (capstone project) 与可运行的小语言 (runnable small language)</a></li>
 </ol>
 </div>
 </details>
 <details id="chapter-8">
-<summary><span class="catalog-label">第 8 章 · 中间表示的优化正确性</span></summary>
-<div class="catalog-children"><span id="reading-compiler-ssa-invariants"></span><ol class="catalog-sections" role="list">
+<summary><span class="catalog-label">第 8 章 · 中间表示与优化验证</span></summary>
+<div class="catalog-children"><span id="reading-compiler-ssa-invariants"></span><p class="stage-goal">支配边界和数据流不动点确定优化可依赖的程序性质，副作用、位宽与已定义行为进一步限定变换的适用条件。翻译验证与有界等价检查用于核对具体变换，性能回归实验则评价已验证变换的实际收益。</p>
+<ol class="catalog-sections" role="list">
 <li id="compiler-ssa-invariants"><span class="lesson-number">8.1</span> <a class="catalog-label" href="../lessons/compiler-ssa-invariants.html">支配边界 (dominance frontier)、φ 节点 (phi node) 与 SSA 不变式 (SSA invariant)</a></li>
 <li id="compiler-dataflow-fixedpoint"><span class="lesson-number">8.2</span> <a class="catalog-label" href="../lessons/compiler-dataflow-fixedpoint.html">格 (lattice)、单调框架 (monotone framework) 与迭代不动点 (iterative fixed point)</a></li>
 <li id="compiler-transform-safety"><span class="lesson-number">8.3</span> <a class="catalog-label" href="../lessons/compiler-transform-safety.html">变换前提 (transformation precondition)、副作用 (side effect) 与已定义行为 (defined behavior)</a></li>

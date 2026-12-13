@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>4.2 制造解法与网格收敛 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,23 +20,30 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
-      <details><summary>第 1 章 · 从守恒关系写模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-1.html"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="../lessons/mathematical-modeling-4-3.html"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 仿真怎样检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details open><summary>第 4 章 · 从守恒方程到离散模型</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details><summary>第 5 章 · 带观测的逆问题与预测检验</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-inverse.html"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#manufactured">制造解与源项构造</a></li><li><a href="#grid-convergence">可观测量和网格收敛阶</a></li><li><a href="#example">迎风离散的制造解核验</a></li><li><a href="#exercise">非平凡测试解的选择</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 连续状态方程与守恒关系</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-1.html"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="../lessons/mathematical-modeling-4-3.html"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 数值核验与模型有效性检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details open><summary>第 4 章 · 守恒离散与误差预算</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details><summary>第 5 章 · 逆问题、参数校准与预测检验</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-inverse.html"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#manufactured">制造解与源项构造</a></li><li><a href="#grid-convergence">可观测量和网格收敛阶</a></li><li><a href="#example">例题 4.2.1　迎风离散的制造解核验</a></li><li><a href="#exercise">非平凡测试解的选择</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>4.2</span> 从守恒方程到离散模型</p>
-        <h1>制造解法与网格收敛</h1>
+        <p class="chapter-label">第 4 章　守恒离散与误差预算</p>
+        <h1><span class="section-number">4.2</span> 制造解法与网格收敛</h1>
         <p class="translation" lang="en">(method of manufactured solutions and grid convergence)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/continuous-modeling-flux-balance.html">《连续系统建模》4.1 有限体积法 (finite volume method)、控制体 (control volume) 与数值通量 (numerical flux)</a></li><li><a href="../lessons/mathematical-modeling-4-4.html">《连续系统建模》3.1 数值实现核验 (verification) 与离散化误差 (discretization error)</a></li><li><a href="../lessons/numerical-adaptive-verification.html">《数值分析》5.4 收敛阶检验 (order verification)、Richardson 外推 (Richardson extrapolation) 与舍入平台 (roundoff plateau)</a></li></ul></section><p><strong>制造解</strong>　制造解法（method of manufactured solutions）先选一条足够光滑的已知函数，代入待核验方程反推出所需源项、初值和边界值。程序求解这道自造问题时，已知函数就是可以逐点比较的精确参照。</p>
-<p>只拿一个处处相同的解来测试输运程序，少算一项空间通量也可能通过。可以主动挑一个在空间和时间上都变化的解，再反推维持该解需要怎样的源项和边界。</p>
-<section class="topic" id="manufactured"><h2>制造解与源项构造</h2><div class="formal definition">
+        <div class="lesson-intro"><p>制造解法（method of manufactured solutions）选取足够光滑的已知函数，由待核验方程反推出相应源项、初值和边界值。核验输运程序时，选取同时随空间和时间变化的解，可检验常值解或总量守恒条件未能约束的局部通量计算。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/continuous-modeling.html#chapter-4">第 4 章 · 守恒离散与误差预算</a><p>有限体积法通过共享界面通量保持单元间的收支平衡。制造解检验局部离散误差与收敛阶，控制输入和网格的对照计算进一步划分预测偏差的来源。</p></div><div class="prerequisite"><a href="../lessons/continuous-modeling-flux-balance.html">4.1 有限体积法、控制体与数值通量</a><p>有限体积法（finite volume method）在每个网格单元上平衡存量变化、界面通量与内部源汇。对首尾相接的管道，相邻单元以相反符号计入同一界面通量。将各单元方程相加时，内部通量逐项抵消，因而在无源汇时保持总量守恒。</p>
+</div><div class="prerequisite"><a href="../lessons/mathematical-modeling-4-4.html">3.1 数值实现核验与离散化误差</a><p>数值核验（numerical verification）考察程序求解指定方程的精度。对具有精确解的衰减方程，可固定终止时刻并逐次减半步长，比较数值误差的衰减比例与理论收敛阶。方程对实际过程的适用性还须由独立观测检验。</p>
+</div><div class="prerequisite"><a href="../lessons/numerical-adaptive-verification.html">《数值分析》5.4 收敛阶检验、Richardson 外推与舍入平台</a><p>对同一连续问题采用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x0002C;</mo><mi>h</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mi>h</mi><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span> 三个步长，比较相邻两层近似值之差，可估计离散化误差的收敛阶。只有离散化误差的主项占主导时，该估计才反映理论阶数。数据误差、迭代误差与舍入误差都可能破坏这一关系。</p>
+</div></details><section class="topic" id="manufactured"><h2>制造解与源项构造</h2><div class="formal definition">
 <h3><span class="statement-label">定义 4.2.1</span> <button type="button" class="term" data-card="manufactured-card">制造解 (manufactured solution)</button></h3>
 <p>先选一个足够光滑的试验函数。把它代入方程构造所需源项，并从同一函数提取初值、边界条件和参考观测。计算程序以这些数据为输入，精确试验函数用来比较误差。</p>
 </div>
@@ -54,11 +61,12 @@
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>E</mi><mi>h</mi></msub><mo>&#x0003D;</mo><mi>h</mi><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><mo stretchy="false">&#x0007C;</mo><msubsup><mi>U</mi><mi>i</mi><mi>n</mi></msubsup><mo>&#x02212;</mo><msubsup><mover><mi>u</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>i</mi><mo>&#x0002A;</mo></msubsup><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math>
 </div>
 <p>用格中心点值替代精确平均值会引入额外近似。为了隔离待测方法的误差，这次用解析积分计算初值、参考值和每个时刻的源项平均。</p>
-</section><section class="topic" id="example"><h2>迎风离散的制造解核验</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 4.2.1</span> <span>迎风离散的制造解核验</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
+<p>在周期区间 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span> 上，选定精确解 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>u</mi><mo>&#x0002A;</mo></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002B;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>t</mi></mrow></msup><mi>sin</mi><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>&#x003C0;</mi><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。从它取初值，以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><msubsup><mi>u</mi><mi>t</mi><mo>&#x0002A;</mo></msubsup><mo>&#x0002B;</mo><msubsup><mi>u</mi><mi>x</mi><mo>&#x0002A;</mo></msubsup></mrow></math></span> 作为输运方程 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>u</mi><mi>x</mi></msub><mo>&#x0003D;</mo><mi>s</mi></mrow></math></span> 的源项。</p>
 <dl class="example-facts">
-  <div><dt>已知</dt><dd>使用上面的周期制造解。单元均匀划分，时间步长取格宽的一半，终点为 0.5。每一步的源项取步起始时刻的精确单元平均。</dd></div>
+  <div><dt>已知</dt><dd>用一阶迎风通量和显式欧拉法更新单元平均值。网格均匀，时间步长取格宽的一半，终点为 0.5。每一步的源项取步起始时刻的精确单元平均。</dd></div>
   <div><dt>问题</dt><dd>说明怎样更新每一格，并由加密结果判断是否接近一阶收敛。</dd></div>
 </dl>
 </section>
@@ -116,14 +124,16 @@
 <p>两个偏导都为零，源项为零。删掉源项不会改变这个测试结果。常数解适合核对常量保持，再配合有非零导数和源项的解，才能检查这些代码路径。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 制造解法与网格收敛</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/continuous-modeling-flux-balance.html">4.1 有限体积法、控制体与数值通量<span>连续系统建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-4-4.html">3.1 数值实现核验与离散化误差<span>连续系统建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/numerical-adaptive-verification.html">5.4 收敛阶检验、Richardson 外推与舍入平台<span>数值分析 · 先修</span></a><button type="button" class="graph-neighbor" data-card="manufactured-card">制造解法<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-errors.html">《连续系统建模》4.3 误差分解 (error decomposition)、边界失配 (boundary-condition mismatch) 与模型验证 (model validation)</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>制造解如何让你知道程序的误差来自哪里？为什么要同时核对边界、源项和比较指标？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>通过给定独立计算的精确解，可以把它与数值结果直接相减。源项、初值和边界条件必须都对应同一解。比较指标还要匹配程序输出的量，例如把单元平均与单元平均比较。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">4.2 制造解法与网格收敛</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/continuous-modeling-flux-balance.html">4.1 有限体积法、控制体与数值通量<span>连续系统建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematical-modeling-4-4.html">3.1 数值实现核验与离散化误差<span>连续系统建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/numerical-adaptive-verification.html">5.4 收敛阶检验、Richardson 外推与舍入平台<span>数值分析 · 先修</span></a><button type="button" class="graph-neighbor" data-card="manufactured-card">制造解法<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/continuous-modeling-errors.html">《连续系统建模》4.3 误差分解 (error decomposition)、边界失配 (boundary-condition mismatch) 与模型验证 (model validation)</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/continuous-modeling.html#continuous-modeling-manufactured">连续系统建模 · 第 9 / 14 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/continuous-modeling-flux-balance.html"><span>上一节</span>4.1 有限体积法、控制体与数值通量</a><a rel="next" href="../lessons/continuous-modeling-errors.html"><span>下一节</span>4.3 误差分解、边界失配与模型验证</a></div></nav>
+        <nav class="pagination" aria-label="路线阅读顺序" data-track="数学建模" hidden><p class="reading-order">路线 · <a href="../tracks/数学建模.html#continuous-modeling-manufactured">数学建模 · 第 73 / 89 节</a> · 核对数值误差并验证模型</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/continuous-modeling-flux-balance.html?track=%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1"><span>上一节</span>有限体积法、控制体与数值通量</a><a rel="next" href="../lessons/continuous-modeling-errors.html?track=%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1"><span>下一节</span>误差分解、边界失配与模型验证</a></div></nav>
       </div>
     </article></main>
   </div>

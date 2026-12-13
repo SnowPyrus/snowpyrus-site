@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1.4 模拟重复、标准误与共同随机数 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,23 +20,29 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/stochastic-modeling.html">随机建模与仿真</a></h2>
-      <details open><summary>第 1 章 · 随机输入与重复模拟</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-1.html"><span class="lesson-number">1.1</span><span>离散概率模型</span></a></li><li><a href="../lessons/stochastic-modeling-input-distributions.html"><span class="lesson-number">1.2</span><span>用到达间隔建立输入分布，比较经验分布与参数拟合、留出检验与抽样</span></a></li><li><a href="../lessons/mathematical-modeling-2-2.html"><span class="lesson-number">1.3</span><span>蒙特卡罗模拟与模拟误差</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.4</span><span>模拟重复、标准误与共同随机数</span></a></li></ol></details><details><summary>第 2 章 · 事件、队列与可靠性</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-4.html"><span class="lesson-number">2.1</span><span>随机过程与离散事件仿真</span></a></li><li><a href="../lessons/mathematical-modeling-2-5.html"><span class="lesson-number">2.2</span><span>状态转移、吸收状态与可靠性模型</span></a></li><li><a href="../lessons/stochastic-modeling-initialization.html"><span class="lesson-number">2.3</span><span>预热期与稳态输出分析</span></a></li></ol></details><details><summary>第 3 章 · 随机环境下选方案</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-3.html"><span class="lesson-number">3.1</span><span>决策论与期望损失</span></a></li><li><a href="../lessons/stochastic-modeling-scenarios.html"><span class="lesson-number">3.2</span><span>情景分析、尾部风险与方案比较</span></a></li></ol></details><details><summary>第 4 章 · 高精度仿真与输出分析</summary><ol class="contents"><li><a href="../lessons/stochastic-modeling-variance-reduction.html"><span class="lesson-number">4.1</span><span>控制变量与分层抽样</span></a></li><li><a href="../lessons/stochastic-modeling-importance.html"><span class="lesson-number">4.2</span><span>重要性采样、似然比与罕见事件</span></a></li><li><a href="../lessons/stochastic-modeling-batch-means.html"><span class="lesson-number">4.3</span><span>批均值、初值偏差与自相关</span></a></li><li><a href="../lessons/stochastic-modeling-calibration.html"><span class="lesson-number">4.4</span><span>输入模型不确定性与仿真输出误差</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study.html"><span class="lesson-number">4.5</span><span>仿真实验设计与方案比较</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study-mastery.html"><span class="lesson-number">4.6</span><span>罕见事件的加权抽样</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#replication">独立重复与观测单位</a></li><li><a href="#common-random-numbers">共同随机数和配对差值</a></li><li><a href="#example">按运行日配对的等待时间</a></li><li><a href="#exercise">配对设计的方差诊断</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/stochastic-modeling.html">随机建模与仿真</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details open><summary>第 1 章 · 随机输入与独立重复模拟</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-1.html"><span class="lesson-number">1.1</span><span>离散概率模型</span></a></li><li><a href="../lessons/stochastic-modeling-input-distributions.html"><span class="lesson-number">1.2</span><span>用到达间隔建立输入分布，比较经验分布与参数拟合、留出检验与抽样</span></a></li><li><a href="../lessons/mathematical-modeling-2-2.html"><span class="lesson-number">1.3</span><span>蒙特卡罗模拟与模拟误差</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">1.4</span><span>模拟重复、标准误与共同随机数</span></a></li></ol></details><details><summary>第 2 章 · 离散事件仿真、排队与可靠性</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-4.html"><span class="lesson-number">2.1</span><span>随机过程与离散事件仿真</span></a></li><li><a href="../lessons/mathematical-modeling-2-5.html"><span class="lesson-number">2.2</span><span>状态转移、吸收状态与可靠性模型</span></a></li><li><a href="../lessons/stochastic-modeling-initialization.html"><span class="lesson-number">2.3</span><span>预热期与稳态输出分析</span></a></li></ol></details><details><summary>第 3 章 · 随机决策与情景分析</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-2-3.html"><span class="lesson-number">3.1</span><span>决策论与期望损失</span></a></li><li><a href="../lessons/stochastic-modeling-scenarios.html"><span class="lesson-number">3.2</span><span>情景分析、尾部风险与方案比较</span></a></li></ol></details><details><summary>第 4 章 · 方差缩减与仿真输出分析</summary><ol class="contents"><li><a href="../lessons/stochastic-modeling-variance-reduction.html"><span class="lesson-number">4.1</span><span>控制变量与分层抽样</span></a></li><li><a href="../lessons/stochastic-modeling-importance.html"><span class="lesson-number">4.2</span><span>重要性采样、似然比与罕见事件</span></a></li><li><a href="../lessons/stochastic-modeling-batch-means.html"><span class="lesson-number">4.3</span><span>批均值、初值偏差与自相关</span></a></li><li><a href="../lessons/stochastic-modeling-calibration.html"><span class="lesson-number">4.4</span><span>输入模型不确定性与仿真输出误差</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study.html"><span class="lesson-number">4.5</span><span>仿真实验设计与方案比较</span></a></li><li><a href="../lessons/stochastic-modeling-pro-study-mastery.html"><span class="lesson-number">4.6</span><span>罕见事件的加权抽样</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#replication">独立重复与观测单位</a></li><li><a href="#common-random-numbers">共同随机数和配对差值</a></li><li><a href="#example">例题 1.4.1　按运行日配对的等待时间</a></li><li><a href="#exercise">配对设计的方差诊断</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>1.4</span> 随机输入与重复模拟</p>
-        <h1>模拟重复、标准误与共同随机数</h1>
+        <p class="chapter-label">第 1 章　随机输入与独立重复模拟</p>
+        <h1><span class="section-number">1.4</span> 模拟重复、标准误与共同随机数</h1>
         <p class="translation" lang="en">(simulation replications, standard errors, and common random numbers)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-2-2.html">《随机建模与仿真》1.3 蒙特卡罗模拟 (Monte Carlo simulation) 与模拟误差 (Monte Carlo error)</a></li><li><a href="../lessons/mathematics-5-12.html">《数理统计》5.1 伪随机数发生器 (pseudorandom number generator, PRNG) 与随机性检验 (randomness test)</a></li></ul></section><p><strong>模拟重复</strong>　独立重复（independent replication）是从规定初始条件出发，以独立随机流完成一次能够产生目标统计量的运行。若决策是比较每天两台设备的表现，就应以一整天的配对差作为一项观测。</p>
-<p>要比较两种打印排队规则，可以让它们处理同一批随机到达的任务。两套规则都遇到相同的忙碌时段，观测差距就更容易反映规则本身的影响。</p>
-<section class="topic" id="replication"><h2>独立重复与观测单位</h2><div class="formal definition">
+        <div class="lesson-intro"><p>独立重复（independent replication）是从规定初始条件出发，利用独立随机流完成的一次仿真运行。比较两种排队规则时，可让两者在同一天内处理相同的随机工作负荷，以日平均等待时间之差作为一项观测。不同运营日独立生成，同一日内两种方案的结果则允许相关。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/stochastic-modeling.html#chapter-1">第 1 章 · 随机输入与独立重复模拟</a><p>输入分布决定各类工况的发生概率，蒙特卡罗模拟据此估计平均表现与超时概率。比较方案时，可在同一负荷下构造配对差，并以独立重复估计比较误差。</p></div><div class="prerequisite"><a href="../lessons/mathematical-modeling-2-2.html">1.3 蒙特卡罗模拟与模拟误差</a><p>蒙特卡罗方法（Monte Carlo method）通过随机抽样估计模型下的期望或事件概率。模拟打印任务时，每次根据工况概率生成耗时。各次耗时的平均值估计期望耗时，超过 95 秒的次数占比估计该期限下的超时概率。两种估计的抽样误差取决于相应输出的方差与独立重复次数。</p>
+</div><div class="prerequisite"><a href="../lessons/mathematics-5-12.html">《数理统计》5.1 伪随机数发生器与随机性检验</a><p>伪随机数发生器（PRNG）用确定性状态更新和输出函数生成序列。给定算法、参数和种子，序列可复现。有限状态机终会重复某个状态，此后进入周期。周期长只限制何时重复，未说明短片段的联合分布是否适合特定模拟。</p>
+</div></details><section class="topic" id="replication"><h2>独立重复与观测单位</h2><div class="formal definition">
 <h3><span class="statement-label">定义 1.4.1</span> <button type="button" class="term" data-card="replication-card">独立模拟重复 (independent simulation replication)</button></h3>
 <p>每次按同一实验设计重新生成独立的随机输入，并算出一个汇总量。例如模拟一天后记录平均等待。一天内的顾客可能同时被早高峰影响。计算标准误时，独立重复的单位可以是一天，而每个顾客的等待由该天整条轨迹共同产生。</p>
 </div>
@@ -56,7 +62,7 @@
 <p>把差的平方展开后取期望即可得到。若共享情景使协方差为正，在边际方差不变时，差值方差小于两种方案分开抽样的方差。重复之间仍保持独立，再用配对差的样本标准差估计均值差的标准误。</p>
 </div>
 <p>为保持配对，先明确哪些随机变量代表同一输入。两套程序用相同种子，但按事件进展以不同顺序取随机数时，实际处理的任务可能没有配对。 <a href="https://artowen.su.domains/mc/Ch-var-basic.pdf">Owen，蒙特卡罗方差缩减</a></p>
-</section><section class="topic" id="example"><h2>按运行日配对的等待时间</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 1.4.1</span> <span>按运行日配对的等待时间</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -77,14 +83,17 @@
 <p>配对差的方差为 12，独立时协方差为零，差的方差为 8。这个情形中负协方差会增大差值波动，应重新检查共用输入的设计。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 模拟重复、标准误与共同随机数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-2.html">1.3 蒙特卡罗模拟与模拟误差<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-12.html">5.1 伪随机数发生器与随机性检验<span>数理统计 · 先修</span></a><button type="button" class="graph-neighbor" data-card="replication-card">独立模拟重复<span>概念卡</span></button><button type="button" class="graph-neighbor" data-card="crn-card">共同随机数<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-initialization.html">《随机建模与仿真》2.3 预热期 (warm-up period) 与稳态输出分析 (steady-state output analysis)</a></li><li><a href="../lessons/stochastic-modeling-scenarios.html">《随机建模与仿真》3.2 情景分析 (scenario analysis)、尾部风险 (tail risk) 与方案比较 (policy comparison)</a></li><li><a href="../lessons/stochastic-modeling-variance-reduction.html">《随机建模与仿真》4.1 控制变量 (control variate) 与分层抽样 (stratified sampling)</a></li><li><a href="../lessons/graphics-path-estimator.html">《计算机图形学与可视化》7.1 路径估计量 (path estimator) 的期望、偏差与方差</a></li></ul></details></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>两套规则在忙的一天都排得很久。为什么把两条输出曲线分别取误差条，可能掩盖它们的稳定差异？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>共同繁忙程度会让两套输出同时升高，单独估计时这部分波动保留在两条误差条里。同一天先求差，可以抵消大部分共同变化，再用独立日期之间的差来估精度。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">1.4 模拟重复、标准误与共同随机数</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-2-2.html">1.3 蒙特卡罗模拟与模拟误差<span>随机建模与仿真 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-5-12.html">5.1 伪随机数发生器与随机性检验<span>数理统计 · 先修</span></a><button type="button" class="graph-neighbor" data-card="replication-card">独立模拟重复<span>概念卡</span></button><button type="button" class="graph-neighbor" data-card="crn-card">共同随机数<span>概念卡</span></button></div></div><details class="link-group"><summary>引用本节</summary><ul><li><a href="../lessons/stochastic-modeling-initialization.html">《随机建模与仿真》2.3 预热期 (warm-up period) 与稳态输出分析 (steady-state output analysis)</a></li><li><a href="../lessons/stochastic-modeling-scenarios.html">《随机建模与仿真》3.2 情景分析 (scenario analysis)、尾部风险 (tail risk) 与方案比较 (policy comparison)</a></li><li><a href="../lessons/stochastic-modeling-variance-reduction.html">《随机建模与仿真》4.1 控制变量 (control variate) 与分层抽样 (stratified sampling)</a></li><li><a href="../lessons/graphics-path-estimator.html">《计算机图形学与可视化》7.1 路径估计量 (path estimator) 的期望、偏差与方差</a></li></ul></details></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/stochastic-modeling.html#stochastic-modeling-mc-error">随机建模与仿真 · 第 4 / 15 节</a></p><p class="reading-transition"><strong>下一章 · 离散事件仿真、排队与可靠性</strong>事件次序决定队列状态的演化，设备状态转移则用于计算持续运行的可靠性。有限时段与稳态目标对初始状态的要求不同，因而需要分别评估初始化偏差。</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/mathematical-modeling-2-2.html"><span>上一节</span>1.3 蒙特卡罗模拟与模拟误差</a><a rel="next" href="../lessons/mathematical-modeling-2-4.html"><span>下一节</span>2.1 随机过程与离散事件仿真</a></div></nav>
+        <nav class="pagination" aria-label="路线阅读顺序" data-track="数学建模" hidden><p class="reading-order">路线 · <a href="../tracks/数学建模.html#stochastic-modeling-mc-error">数学建模 · 第 49 / 89 节</a> · 给不同问题选对模型</p><p class="reading-transition"><strong>下一阶段 · 核对数值误差并验证模型</strong>能分别检查求解误差、参数估计和模型结构偏差，说明哪种网格试验或独立观测可用于判断。</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/mathematics-5-12.html?track=%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1"><span>上一节</span>伪随机数发生器与随机性检验</a><a rel="next" href="../lessons/mathematical-modeling-5-4.html?track=%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1"><span>下一节</span>完成一次建模对照</a></div></nav>
+        <nav class="pagination" aria-label="路线阅读顺序" data-track="机器学习与可信评估" hidden><p class="reading-order">路线 · <a href="../tracks/机器学习与可信评估.html#stochastic-modeling-mc-error">机器学习与可信评估 · 第 91 / 115 节</a> · 独立核验模型能否使用</p><div class="lesson-neighbors"><a rel="prev" href="../lessons/mathematics-5-12.html?track=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E5%8F%AF%E4%BF%A1%E8%AF%84%E4%BC%B0"><span>上一节</span>伪随机数发生器与随机性检验</a><a rel="next" href="../lessons/stochastic-modeling-variance-reduction.html?track=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E5%8F%AF%E4%BF%A1%E8%AF%84%E4%BC%B0"><span>下一节</span>控制变量与分层抽样</a></div></nav>
       </div>
     </article></main>
   </div>

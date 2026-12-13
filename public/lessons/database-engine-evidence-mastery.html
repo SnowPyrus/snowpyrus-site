@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>7.6 写偏差的串行化证明与事务重试 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,22 +20,28 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
-      <details><summary>第 1 章 · 从业务记录到关系查询</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-1.html"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="../lessons/database-relational-algebra.html"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="../lessons/computer-systems-6-7.html"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="../lessons/database-pages.html"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="../lessons/database-buffer-pool.html"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details><summary>第 3 章 · 查询怎样执行并选计划</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="../lessons/database-operators.html"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-3.html"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="../lessons/database-serializability.html"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="../lessons/database-locking.html"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="../lessons/computer-systems-6-5.html"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-4.html"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="../lessons/database-write-ahead-logging.html"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="../lessons/database-capstone.html"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details open><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="../lessons/database-snapshot-isolation.html"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="../lessons/database-aries.html"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="../lessons/database-engine-evidence.html"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#concept">写偏差的串行化证明与事务重试</a></li><li><a href="#method">串行顺序反证与整笔事务重试</a></li><li><a href="#mechanism">重新读取前提与外部副作用</a></li><li><a href="#example">例题 · 跨行教师值班约束</a></li><li><a href="#exercise">练习 · 通知投递的事务边界</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/database-systems.html">数据库系统</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 关系模型、查询与模式设计</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-1.html"><span class="lesson-number">1.1</span><span>关系模型与结构化查询语言</span></a></li><li><a href="../lessons/database-relational-algebra.html"><span class="lesson-number">1.2</span><span>关系代数、连接与聚合</span></a></li><li><a href="../lessons/database-er-design.html"><span class="lesson-number">1.3</span><span>多对多关系的实体–关系建模与关联表的候选键、外键和参照完整性</span></a></li><li><a href="../lessons/computer-systems-6-7.html"><span class="lesson-number">1.4</span><span>函数依赖、规范化与无损分解</span></a></li></ol></details><details><summary>第 2 章 · 数据页、缓冲与索引</summary><ol class="contents"><li><a href="../lessons/database-pages.html"><span class="lesson-number">2.1</span><span>数据页、记录布局与堆文件</span></a></li><li><a href="../lessons/database-buffer-pool.html"><span class="lesson-number">2.2</span><span>缓冲池、脏页与页替换</span></a></li><li><a href="../lessons/database-index-structures.html"><span class="lesson-number">2.3</span><span>B+ 树索引、哈希索引与范围查询</span></a></li></ol></details><details><summary>第 3 章 · 查询执行与代价优化</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-2.html"><span class="lesson-number">3.1</span><span>索引与查询计划</span></a></li><li><a href="../lessons/database-operators.html"><span class="lesson-number">3.2</span><span>查询算子、哈希连接与排序归并连接</span></a></li><li><a href="../lessons/database-cost-planning.html"><span class="lesson-number">3.3</span><span>基数估计、代价模型与连接顺序</span></a></li></ol></details><details><summary>第 4 章 · 事务与并发控制</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-3.html"><span class="lesson-number">4.1</span><span>事务与隔离级别</span></a></li><li><a href="../lessons/database-serializability.html"><span class="lesson-number">4.2</span><span>可串行化、冲突图与隔离异常</span></a></li><li><a href="../lessons/database-locking.html"><span class="lesson-number">4.3</span><span>两阶段加锁与死锁</span></a></li><li><a href="../lessons/computer-systems-6-5.html"><span class="lesson-number">4.4</span><span>多版本并发控制与读写冲突</span></a></li></ol></details><details><summary>第 5 章 · 持久化与故障恢复</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-4.html"><span class="lesson-number">5.1</span><span>存储引擎与故障恢复</span></a></li><li><a href="../lessons/database-write-ahead-logging.html"><span class="lesson-number">5.2</span><span>预写日志、重做与撤销</span></a></li></ol></details><details><summary>第 6 章 · 分析型存储与数据库实验</summary><ol class="contents"><li><a href="../lessons/computer-systems-6-6.html"><span class="lesson-number">6.1</span><span>行式与列式存储与批处理查询</span></a></li><li><a href="../lessons/database-partitioning.html"><span class="lesson-number">6.2</span><span>数据分区、分布式查询与数据局部性</span></a></li><li><a href="../lessons/database-capstone.html"><span class="lesson-number">6.3</span><span>性能实验与正确性校验</span></a></li></ol></details><details open><summary>第 7 章 · 查询、事务与恢复的验证</summary><ol class="contents"><li><a href="../lessons/database-optimizer-errors.html"><span class="lesson-number">7.1</span><span>代价估计误差、选择率与连接搜索空间</span></a></li><li><a href="../lessons/database-snapshot-isolation.html"><span class="lesson-number">7.2</span><span>快照隔离、写偏差与序列化图</span></a></li><li><a href="../lessons/database-aries.html"><span class="lesson-number">7.3</span><span>ARIES 恢复算法、日志序列号与补偿日志记录</span></a></li><li><a href="../lessons/database-benchmark-design.html"><span class="lesson-number">7.4</span><span>工作负载建模、并发基准与尾部延迟</span></a></li><li><a href="../lessons/database-engine-evidence.html"><span class="lesson-number">7.5</span><span>数据库验证报告与故障复核</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">7.6</span><span>写偏差的串行化证明与事务重试</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#concept">写偏差的串行化证明与事务重试</a></li><li><a href="#method">串行顺序反证与整笔事务重试</a></li><li><a href="#mechanism">重新读取前提与外部副作用</a></li><li><a href="#example">例题 7.6.1　跨行教师值班约束</a></li><li><a href="#exercise">练习 · 通知投递的事务边界</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>7.6</span> 查询、事务与恢复的验证</p>
-        <h1>写偏差的串行化证明与事务重试</h1>
+        <p class="chapter-label">第 7 章　查询、事务与恢复的验证</p>
+        <h1><span class="section-number">7.6</span> 写偏差的串行化证明与事务重试</h1>
         <p class="translation" lang="en">(Serialization Proofs and Transaction Retries)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/database-snapshot-isolation.html">《数据库系统》7.2 快照隔离 (snapshot isolation)、写偏差 (write skew) 与序列化图 (serialization graph)</a></li></ul></section><p><strong>重试语义</strong>　可串行化执行若发现某事务不能同其他事务共同解释为合法串行历史，可以令其失败并要求重试。重试应重新读取当前条件，并重新决定是否允许业务动作。只重新发送旧快照下生成的最终写语句，可能保留了正需要被推翻的判断。</p>
-<section class="topic" id="concept"><h2>写偏差的串行化证明与事务重试</h2><div class="formal definition">
+        <div class="lesson-intro"><p>为保证可串行化，数据库可以中止无法纳入合法串行历史的事务。重试应覆盖读取、条件判断和写入组成的完整事务，使新的决策依据当前可见状态作出。仅重放先前的写语句可能违反依赖多行数据的业务约束。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/database-systems.html#chapter-7">第 7 章 · 查询、事务与恢复的验证</a><p>估计行数与实际行数的差异有助于解释查询计划的偏差，并发历史与恢复日志则分别用于检验隔离和持久性保证。结合负载分布、尾部延迟和重试结果，可判断事务异常及其处理方式对系统性能的影响。</p></div><div class="prerequisite"><a href="../lessons/database-snapshot-isolation.html">7.2 快照隔离、写偏差与序列化图</a><p>在典型快照隔离（snapshot isolation）模型中，事务读取从其快照可见的已提交版本及自己的写入，并对并发更新相同对象施加冲突规则。两个事务若读取同一组旧事实，却分别修改不同记录，就可能都通过写写冲突检查而共同破坏跨行约束。</p>
+</div></details><section class="topic" id="concept"><h2>写偏差的串行化证明与事务重试</h2><div class="formal definition">
 <h3>定义 7.6.1</h3>
 <p>可串行化重试要从新事务重新获得输入、读业务条件并计算写集。不可逆外部动作应与事务提交协调，例如用事务内唯一事件记录，提交后幂等投递。</p>
 </div>
@@ -45,7 +51,7 @@
 <p>在至少留一位教师值班的例子里，若两个事务都已读到另一人在岗并分别离开，串行顺序只能是 T1 在前或 T2 在前。若 T1 在前，T2 随后应看到 T1 已离开，决定就不应继续。交换顺序同理。因此两次成功与各自的读值不可并存。一个事务因序列化冲突失败后，业务仍可以重试，但第二次读到「只剩自己」时，应合法返回拒绝。</p>
 <p>事务之外发送的邮件、通知或外部支付不能由数据库事务中止自动撤回。若重试过程包含这些动作，需按业务语义使用事务性待发送记录、稳定标识或具有独立幂等契约的外部服务。报告重试成功率时，也应区分「因并发而重算后获准」和「并发冲突消除后按新状态合法拒绝」。</p>
 </section><section class="topic" id="mechanism"><h2>重新读取前提与外部副作用</h2><p>事务甲若在旧快照算得“还有另一人在班”，随后被中止，它没有得到沿用这个布尔值的许可。新事务需重读值班集合，按新状态重新决定离岗；若只重发一条早已算好的更新，即使数据库串行地执行它，程序本身也已经不再保护不变量。相同逻辑也适用于依赖当前库存、限额或余额的更新。</p>
-</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题</span> <span>跨行教师值班约束</span></h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 7.6.1</span> <span>跨行教师值班约束</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <p>规则至少留一位带班者，初始 A、B 在场。两笔事务都试图让自己离开。用任一串行顺序证明约束，再说明其中一笔遭序列化中止后如何重新判断。</p>
@@ -62,14 +68,15 @@
 <p>数据库回滚不能收回邮件。把待通知事件和合法变更一起提交，并以唯一标识在外部去重，可令通知追随已提交结果。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.6 写偏差的串行化证明与事务重试</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-snapshot-isolation.html">7.2 快照隔离、写偏差与序列化图<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-rpc.html">1.3 远程过程调用与失败语义<span>分布式系统 · 正文引用</span></a></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>何时足以只重试最后写入？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>只有当全部先前决定与新版本无关且接口明确允许时才可能成立。本例决策依赖跨行人数，必须重新读取并判断。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">7.6 写偏差的串行化证明与事务重试</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/database-snapshot-isolation.html">7.2 快照隔离、写偏差与序列化图<span>数据库系统 · 先修</span></a><a class="graph-neighbor" href="../lessons/distributed-rpc.html">1.3 远程过程调用与失败语义<span>分布式系统 · 正文引用</span></a></div></div></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/database-systems.html#database-engine-evidence-mastery">数据库系统 · 第 25 / 25 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/database-engine-evidence.html"><span>上一节</span>7.5 数据库验证报告与故障复核</a></div></nav>
       </div>
     </article></main>
   </div>

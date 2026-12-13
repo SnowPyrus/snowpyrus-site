@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>2.2 连续优化与约束校验 · 雪梨的学林</title>
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../catalog.css?v=4">
-  <script defer src="../catalog-navigation.js?v=3"></script>
-  <script defer src="../lesson-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="stylesheet" href="../catalog.css?v=5">
+  <script defer src="../catalog-navigation.js?v=4"></script>
+  <script defer src="../lesson-navigation.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到讲义正文</a>
@@ -20,23 +20,29 @@
   </div></header>
   <div class="layout">
     <nav class="outline" id="course-outline" aria-label="教材目录和本节导航">
-      <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
-      <details><summary>第 1 章 · 从守恒关系写模型</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-1.html"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details open><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 仿真怎样检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details><summary>第 4 章 · 从守恒方程到离散模型</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="../lessons/continuous-modeling-manufactured.html"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details><summary>第 5 章 · 带观测的逆问题与预测检验</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-inverse.html"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
-      <div class="section-index" id="lesson-index">
-        <h2>本节导航</h2>
-        <ol><li><a href="#preparation">预备知识</a></li><li><a href="#constraints">变量消元与可行区间</a></li><li><a href="#candidates">一阶驻点与边界最优解</a></li><li><a href="#example">容量约束下的最优分配</a></li><li><a href="#exercise">容量变化与活动约束</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li><li><a href="#practice">费曼自测</a></li></ol>
+      <div class="outline-heading">
+        <h2 class="outline-book-title"><a href="../books/continuous-modeling.html">连续系统建模</a></h2>
+        <button type="button" aria-expanded="true" aria-controls="outline-links" hidden>目录与导航</button>
+      </div>
+      <div id="outline-links">
+        <details><summary>第 1 章 · 连续状态方程与守恒关系</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-1.html"><span class="lesson-number">1.1</span><span>常微分方程模型</span></a></li><li><a href="../lessons/continuous-modeling-balance.html"><span class="lesson-number">1.2</span><span>守恒方程与源汇项</span></a></li></ol></details><details open><summary>第 2 章 · 参数辨识与受约束求解</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-2.html"><span class="lesson-number">2.1</span><span>耦合方程组与参数估计</span></a></li><li><a href="#main" aria-current="page"><span class="lesson-number">2.2</span><span>连续优化与约束校验</span></a></li><li><a href="../lessons/continuous-modeling-identifiability.html"><span class="lesson-number">2.3</span><span>灵敏度矩阵与参数可识别性</span></a></li></ol></details><details><summary>第 3 章 · 数值核验与模型有效性检验</summary><ol class="contents"><li><a href="../lessons/mathematical-modeling-4-4.html"><span class="lesson-number">3.1</span><span>数值实现核验与离散化误差</span></a></li><li><a href="../lessons/continuous-modeling-validation.html"><span class="lesson-number">3.2</span><span>模型有效性检验、观测不确定性与求解器误差</span></a></li></ol></details><details><summary>第 4 章 · 守恒离散与误差预算</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-flux-balance.html"><span class="lesson-number">4.1</span><span>有限体积法、控制体与数值通量</span></a></li><li><a href="../lessons/continuous-modeling-manufactured.html"><span class="lesson-number">4.2</span><span>制造解法与网格收敛</span></a></li><li><a href="../lessons/continuous-modeling-errors.html"><span class="lesson-number">4.3</span><span>误差分解、边界失配与模型验证</span></a></li></ol></details><details><summary>第 5 章 · 逆问题、参数校准与预测检验</summary><ol class="contents"><li><a href="../lessons/continuous-modeling-inverse.html"><span class="lesson-number">5.1</span><span>逆问题、观测算子与 Tikhonov 正则化</span></a></li><li><a href="../lessons/continuous-modeling-inverse-error.html"><span class="lesson-number">5.2</span><span>正则化偏差与噪声放大</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation.html"><span class="lesson-number">5.3</span><span>参数不确定性与独立场景验证</span></a></li><li><a href="../lessons/continuous-modeling-forward-validation-mastery.html"><span class="lesson-number">5.4</span><span>借助受控输入区分参数</span></a></li></ol></details>
+        <div class="section-index" id="lesson-index">
+          <h2>本节导航</h2>
+          <ol><li><a href="#preparation">本章概述与预备知识</a></li><li><a href="#constraints">变量消元与可行区间</a></li><li><a href="#candidates">一阶驻点与边界最优解</a></li><li><a href="#example">例题 2.2.1　容量约束下的最优分配</a></li><li><a href="#exercise">容量变化与活动约束</a></li><li><a href="#practice">费曼自测</a></li><li><a href="#knowledge-graph">局部知识图谱</a></li></ol>
+        </div>
       </div>
     </nav>
     <main class="reading" id="main" tabindex="-1"><article>
       <header class="lesson-header overview-header"><div class="lesson-heading">
-        <p class="chapter-label"><span>2.2</span> 参数辨识与受约束求解</p>
-        <h1>连续优化与约束校验</h1>
+        <p class="chapter-label">第 2 章　参数辨识与受约束求解</p>
+        <h1><span class="section-number">2.2</span> 连续优化与约束校验</h1>
         <p class="translation" lang="en">(continuous optimization and constraint checking)</p>
       </div></header>
       <div class="lesson-body">
-        <section class="learning-goals" id="preparation"><h2>预备知识</h2><ul class="steps"><li><a href="../lessons/mathematical-modeling-3-1.html">《离散与优化建模》1.1 离散优化 (discrete optimization) 与整数规划 (integer programming)</a></li><li><a href="../lessons/mathematics-6-3.html">《最优化》3.2 凸优化 (convex optimization) 与拉格朗日函数 (Lagrangian)</a></li></ul></section><p><strong>受约束选择</strong>　约束优化（constrained optimization）只在物理容量、守恒或服务要求共同允许的范围内比较目标。把等式约束代入目标可减少自由变量，但原来的不等式与单位限制仍须一并转换。</p>
-<p>两台设备的负荷可以在正的范围内平滑调节。成本最低的数学点可能要求让一台设备超过上限。连续优化既要算出代价的变化方向，也要把候选值带回约束里检查。</p>
-<section class="topic" id="constraints"><h2>变量消元与可行区间</h2><div class="formal definition">
+        <div class="lesson-intro"><p>约束优化（constrained optimization）在容量、守恒和服务要求共同确定的可行域上比较目标值。将固定总负荷分给两台设备时，可利用负荷总量约束消去一个变量。两台设备的非负性和容量上限同时限定剩余变量的可行区间。</p>
+</div><details class="learning-goals" id="preparation"><summary>本章概述与预备知识</summary><div class="chapter-overview"><a href="../books/continuous-modeling.html#chapter-2">第 2 章 · 参数辨识与受约束求解</a><p>内部交换使多个状态的演化相互耦合，守恒量和差值变化可用于估计交换系数。容量约束限定负荷分配的可行域，观测灵敏度则衡量不同实验条件区分参数的能力。</p></div><div class="prerequisite"><a href="../lessons/mathematical-modeling-3-1.html">《离散与优化建模》1.1 离散优化与整数规划</a><p>整数规划（integer programming）用整数变量表示不可拆分的任务数量，用二元变量表示设备启停等离散决策。存在固定启动费用时，须用约束将处理数量与启用状态联系起来，确保未启用的设备不承担任务，启用费用按设备计取。</p>
+</div><div class="prerequisite"><a href="../lessons/mathematics-6-3.html">《最优化》3.2 凸优化与拉格朗日函数</a><p>最小化 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 且要求 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 时，拉格朗日函数写作 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>&#x003BB;</mi><mo>&#x0002C;</mo><mi>&#x003BD;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>&#x003BB;</mi><mi>i</mi></msub><msub><mi>g</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msup><mi>&#x003BD;</mi><mi>T</mi></msup><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。不等式乘子规定非负，等式乘子无符号限制。在这些符号约定下，拉格朗日函数对原变量的下确界不超过任一原问题可行点的目标值。</p>
+</div></details><section class="topic" id="constraints"><h2>变量消元与可行区间</h2><div class="formal definition">
 <h3><span class="statement-label">定义 2.2.1</span> <button type="button" class="term" data-card="continuous-opt-card">连续优化 (continuous optimization)</button></h3>
 <p>决策变量可在某些实数范围内取值，对满足所有约束的选择优化目标。约束可能把无约束的最佳点排除，最优点也可能在边界。</p>
 </div>
@@ -47,7 +53,7 @@
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>2</mn><mo stretchy="false">&#x00028;</mo><mn>6</mn><mo>&#x02212;</mo><mi>x</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math>
 </div>
 <p>在区间内部达到最小时，若函数可微，导数必须为零。在闭区间上比较时，还要算两个端点。对于这里的二次函数，也可以平方配项，找最靠近无约束最佳点的可行负荷。</p>
-</section><section class="topic" id="example"><h2>容量约束下的最优分配</h2><div class="worked-example">
+</section><section class="topic example-section" id="example"><h2 class="example-heading"><span class="example-kind">例题 2.2.1</span> <span>容量约束下的最优分配</span></h2><div class="worked-example">
 <section class="example-part">
 <h3>题目</h3>
 <dl class="example-facts">
@@ -68,14 +74,15 @@
 <p>零点 4 已经可行。导数在 4 左边为负、右边为正，所以选 4 和 2，成本为 16 加 8，共 24。</p>
 </details>
 </section>
-</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 连续优化与约束校验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-1.html">1.1 离散优化与整数规划<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-3.html">3.2 凸优化与拉格朗日函数<span>最优化 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-9.html">3.4 投影梯度、二次规划与约束求解<span>最优化 · 延伸</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-4-4.html">4.4 线性规划算法与数值校验<span>高级算法 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="continuous-opt-card">连续最优与约束<span>概念卡</span></button></div></div></section></div><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
+</section><section class="topic" id="practice"><h2>费曼自测</h2><div class="teach-back">
 <p>用求导得到一个代价最低的点后，你会带回哪些条件核对？</p>
 <details class="answer">
 <summary>查看讲解要点</summary>
 <p>检查它是否满足各设备容量、总需求及任何单位或符号限制。如果超界，要在实际可行区间内重算并检查边界。</p>
 </details>
 </div>
-</section>
+</section><div class="topic inline-graph" id="knowledge-graph"><section class="relationship-panel" aria-label="局部知识图谱"><h2>局部知识图谱</h2><div class="graph"><p class="graph-current">2.2 连续优化与约束校验</p><div class="graph-neighbors"><a class="graph-neighbor" href="../lessons/mathematical-modeling-3-1.html">1.1 离散优化与整数规划<span>离散与优化建模 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-3.html">3.2 凸优化与拉格朗日函数<span>最优化 · 先修</span></a><a class="graph-neighbor" href="../lessons/mathematics-6-9.html">3.4 投影梯度、二次规划与约束求解<span>最优化 · 延伸</span></a><a class="graph-neighbor" href="../lessons/advanced-algorithms-4-4.html">4.4 线性规划算法与数值校验<span>高级算法 · 延伸</span></a><button type="button" class="graph-neighbor" data-card="continuous-opt-card">连续最优与约束<span>概念卡</span></button></div></div></section></div>
+        <nav class="pagination" aria-label="教材阅读顺序"><p class="reading-order">教材 · <a href="../books/continuous-modeling.html#mathematical-modeling-4-3">连续系统建模 · 第 4 / 14 节</a></p><div class="lesson-neighbors"><a rel="prev" href="../lessons/mathematical-modeling-4-2.html"><span>上一节</span>2.1 耦合方程组与参数估计</a><a rel="next" href="../lessons/continuous-modeling-identifiability.html"><span>下一节</span>2.3 灵敏度矩阵与参数可识别性</a></div></nav>
       </div>
     </article></main>
   </div>
